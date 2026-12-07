@@ -148,6 +148,37 @@ pub fn NSView::set_corner_radius(
 }
 
 ///|
+/// Set layer-backed border color `(r, g, b, a)` on `self` without modifying
+/// `borderWidth`.
+pub fn NSView::set_border_color_rgba(
+  self : NSView,
+  r : Double,
+  g : Double,
+  b : Double,
+  a : Double,
+) -> Unit {
+  match self.ensure_layer() {
+    Some(layer) => layer.set_border_color_rgba(r, g, b, a)
+    None => ()
+  }
+}
+
+///|
+/// Set layer-backed border color on `self` from an `NSColor?` safely
+/// (Perceus-safe even on temporary `NSColor` values) without modifying
+/// `borderWidth`.
+pub fn NSView::set_border_nscolor(self : NSView, color : NSColor?) -> Unit {
+  match self.ensure_layer() {
+    Some(layer) =>
+      match color {
+        Some(c) => c.with_cg_color(fn(cg) { layer.set_border_color(Some(cg)) })
+        None => layer.set_border_color(None)
+      }
+    None => ()
+  }
+}
+
+///|
 /// Set layer-backed border color `(r, g, b, a)` and `width` in points on `self`.
 /// When `width <= 0.0` or `a <= 0.0`, clears the border width and color.
 pub fn NSView::set_border_rgba(
@@ -241,5 +272,88 @@ pub fn NSClipView::flipped() -> NSClipView {
   match decl.instance() {
     Some(obj) => NSClipView::from_object(obj)
     None => NSClipView::alloc().init()
+  }
+}
+
+///|
+fn clamp_scroll_document_to_axes(
+  sv : NSScrollView,
+  doc : NSView,
+  raw_w : Double,
+  raw_h : Double,
+) -> Unit {
+  let w = if raw_w > 0.0 { raw_w } else { 0.0 }
+  let h = if raw_h > 0.0 { raw_h } else { 0.0 }
+  doc.set_frame(@CoreFoundation.CGRect::new(0.0, 0.0, w, h))
+  sv.tile()
+  let clip_sz = sv.content_view().as_nsview().frame().size
+  let eff_w = if !sv.has_horizontal_scroller() && clip_sz.width > 0.0 {
+    w.min(clip_sz.width)
+  } else {
+    w
+  }
+  let eff_h = if !sv.has_vertical_scroller() && clip_sz.height > 0.0 {
+    h.min(clip_sz.height)
+  } else {
+    h
+  }
+  if eff_w != w || eff_h != h {
+    doc.set_frame(@CoreFoundation.CGRect::new(0.0, 0.0, eff_w, eff_h))
+  }
+}
+
+///|
+/// Configure which scroll axes are enabled on `self`, setting
+/// `hasHorizontalScroller`/`hasVerticalScroller` and locking any disabled
+/// axis's `NSScrollElasticity` to `NSScrollElasticity::none()` so nested
+/// horizontal/vertical `NSScrollView`s never capture cross-axis wheel or
+/// trackpad scroll events.
+///
+/// When a `documentView` is attached, calls `self.tile()` and clamps any
+/// disabled axis of `documentView.frame.size` to `contentView.frame.size`.
+pub fn NSScrollView::set_scroll_axes(
+  self : NSScrollView,
+  horizontal~ : Bool = false,
+  vertical~ : Bool = true,
+) -> Unit {
+  self.set_has_horizontal_scroller(horizontal)
+  self.set_has_vertical_scroller(vertical)
+  self.set_horizontal_scroll_elasticity(
+    if horizontal {
+      NSScrollElasticity::automatic()
+    } else {
+      NSScrollElasticity::none()
+    },
+  )
+  self.set_vertical_scroll_elasticity(
+    if vertical {
+      NSScrollElasticity::automatic()
+    } else {
+      NSScrollElasticity::none()
+    },
+  )
+  match self.document_view() {
+    Some(doc) => {
+      let sz = doc.frame().size
+      clamp_scroll_document_to_axes(self, doc, sz.width, sz.height)
+    }
+    None => self.tile()
+  }
+}
+
+///|
+/// Resize `self.documentView` to `(width, height)`, call `self.tile()` so
+/// scroller layout updates `contentView.frame.size`, and clamp any disabled
+/// scroll axis (`!hasHorizontalScroller` / `!hasVerticalScroller`) to
+/// `contentView.frame.size` so nested scroll views never steal cross-axis
+/// trackpad/wheel events. No-op when `self.documentView` is `None`.
+pub fn NSScrollView::set_locked_content_size(
+  self : NSScrollView,
+  width : Double,
+  height : Double,
+) -> Unit {
+  match self.document_view() {
+    Some(doc) => clamp_scroll_document_to_axes(self, doc, width, height)
+    None => ()
   }
 }

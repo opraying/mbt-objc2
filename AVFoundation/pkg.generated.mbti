@@ -9252,6 +9252,7 @@ pub fn AVCaptureDevice::alloc() -> Self
 pub fn AVCaptureDevice::as_avcapturedevice(Self) -> Self
 pub fn AVCaptureDevice::as_nsobject(Self) -> @Foundation.NSObject
 pub fn AVCaptureDevice::as_object(Self) -> @Objc2Runtime.Object
+pub fn AVCaptureDevice::audio_authorization_status() -> AVAuthorizationStatus
 pub fn[S : @Foundation.ToNSString] AVCaptureDevice::authorization_status_for_media_type(S) -> AVAuthorizationStatus
 pub fn AVCaptureDevice::auto_exposure_lens_aperture_rate_limit(Self) -> Double raise @Objc2Runtime.CocoaError
 pub fn AVCaptureDevice::auto_exposure_lens_aperture_rate_limit_available() -> Bool
@@ -9460,6 +9461,8 @@ pub fn AVCaptureDevice::reaction_effects_in_progress(Self) -> @Foundation.NSArra
 pub fn[S : @Foundation.ToNSString] AVCaptureDevice::request_access_for_media_type(S, (Bool) -> Unit) -> Unit
 pub async fn[S : @Foundation.ToNSString] AVCaptureDevice::request_access_for_media_type_async(S) -> Bool raise @Objc2Runtime.CocoaError
 pub fn[S : @Foundation.ToNSString] AVCaptureDevice::request_access_for_media_type_raw(S, @Objc2Runtime.Block) -> Unit
+pub async fn AVCaptureDevice::request_audio_access_async() -> Bool raise @Objc2Runtime.CocoaError
+pub async fn AVCaptureDevice::request_video_access_async() -> Bool raise @Objc2Runtime.CocoaError
 pub fn AVCaptureDevice::resolve_class_method(@Objc2Runtime.Sel) -> Bool
 pub fn AVCaptureDevice::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
 pub fn AVCaptureDevice::set_active_color_space(Self, AVCaptureColorSpace) -> Unit
@@ -9570,6 +9573,7 @@ pub fn AVCaptureDevice::unlock_for_configuration(Self) -> Unit
 pub fn AVCaptureDevice::use_stored_accessor() -> Bool
 pub fn AVCaptureDevice::user_preferred_camera() -> Self?
 pub fn AVCaptureDevice::version() -> Int64
+pub fn AVCaptureDevice::video_authorization_status() -> AVAuthorizationStatus
 pub fn AVCaptureDevice::video_zoom_factor(Self) -> Double
 pub fn AVCaptureDevice::virtual_device_switch_over_video_zoom_factors(Self) -> @Foundation.NSArrayOf[@Foundation.NSNumber]
 pub fn AVCaptureDevice::white_balance_mode(Self) -> AVCaptureWhiteBalanceMode

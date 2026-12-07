@@ -1,4 +1,6 @@
 ///|
+/// - **Overlay**: raii-async
+///
 /// Idiomatic MoonBit `async` covers for `AVAsset` asynchronous key-value
 /// loading and `AVAssetImageGenerator` asynchronous `CGImage` extraction.
 /// Completion blocks execute in pure C on AVFoundation's background media
@@ -119,4 +121,48 @@ pub async fn AVAssetImageGenerator::generate_cg_image_async(
     @CoreGraphics.CGImage::from_cftype(cf),
   ).unwrap()
   (image, @CoreMedia.CMTime::new(value, timescale))
+}
+
+///|
+/// Query camera (`AVMediaTypeVideo`) authorization status via
+/// `+[AVCaptureDevice authorizationStatusForMediaType:]`. Returns
+/// `AVAuthorizationStatus::restricted()` when `AVCaptureDevice` is unavailable.
+pub fn AVCaptureDevice::video_authorization_status() -> AVAuthorizationStatus {
+  guard AVCaptureDevice::static_class() is Some(_) else {
+    return AVAuthorizationStatus::restricted()
+  }
+  let media = av_media_type_video().unwrap_or("vide")
+  AVCaptureDevice::authorization_status_for_media_type(media)
+}
+
+///|
+/// Query microphone (`AVMediaTypeAudio`) authorization status via
+/// `+[AVCaptureDevice authorizationStatusForMediaType:]`. Returns
+/// `AVAuthorizationStatus::restricted()` when `AVCaptureDevice` is unavailable.
+pub fn AVCaptureDevice::audio_authorization_status() -> AVAuthorizationStatus {
+  guard AVCaptureDevice::static_class() is Some(_) else {
+    return AVAuthorizationStatus::restricted()
+  }
+  let media = av_media_type_audio().unwrap_or("soun")
+  AVCaptureDevice::authorization_status_for_media_type(media)
+}
+
+///|
+/// Asynchronously request camera (`AVMediaTypeVideo`) capture permission via
+/// `+[AVCaptureDevice requestAccessForMediaType:completionHandler:]`.
+/// Returns `false` when `AVCaptureDevice` is unavailable.
+pub async fn AVCaptureDevice::request_video_access_async() -> Bool raise @Objc2Runtime.CocoaError {
+  guard AVCaptureDevice::static_class() is Some(_) else { return false }
+  let media = av_media_type_video().unwrap_or("vide")
+  AVCaptureDevice::request_access_for_media_type_async(media)
+}
+
+///|
+/// Asynchronously request microphone (`AVMediaTypeAudio`) capture permission
+/// via `+[AVCaptureDevice requestAccessForMediaType:completionHandler:]`.
+/// Returns `false` when `AVCaptureDevice` is unavailable.
+pub async fn AVCaptureDevice::request_audio_access_async() -> Bool raise @Objc2Runtime.CocoaError {
+  guard AVCaptureDevice::static_class() is Some(_) else { return false }
+  let media = av_media_type_audio().unwrap_or("soun")
+  AVCaptureDevice::request_access_for_media_type_async(media)
 }

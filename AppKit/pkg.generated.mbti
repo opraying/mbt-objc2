@@ -9882,6 +9882,7 @@ pub fn NSBezierPath::relative_move_to_point(Self, @CoreFoundation.CGPoint) -> Un
 pub fn NSBezierPath::remove_all_points(Self) -> Unit
 pub fn NSBezierPath::resolve_class_method(@Objc2Runtime.Sel) -> Bool
 pub fn NSBezierPath::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn NSBezierPath::retained_cg_path(Self) -> @Objc2Runtime.CFRetained[@CoreGraphics.CGPath]?
 pub fn NSBezierPath::set_associated_points(Self, @Objc2Runtime.Ptr, at_index~ : Int64) -> Unit
 pub fn NSBezierPath::set_caches_bezier_path(Self, Bool) -> Unit
 pub fn NSBezierPath::set_cg_path(Self, @CoreGraphics.CGPath) -> Unit
@@ -9913,6 +9914,7 @@ pub fn NSBezierPath::transform_using_affine_transform(Self, @Foundation.NSAffine
 pub fn NSBezierPath::use_stored_accessor() -> Bool
 pub fn NSBezierPath::version() -> Int64
 pub fn NSBezierPath::winding_rule(Self) -> NSWindingRule
+pub fn[T] NSBezierPath::with_cg_path(Self, (@CoreGraphics.CGPath) -> T raise?) -> T raise?
 pub impl Eq for NSBezierPath
 pub impl Hash for NSBezierPath
 pub impl Show for NSBezierPath
@@ -10128,6 +10130,7 @@ pub fn NSBitmapImageRep::representation_of_image_reps_in_array(@Foundation.NSArr
 pub fn NSBitmapImageRep::representation_using_type(Self, NSBitmapImageFileType, properties~ : @Foundation.NSDictionary) -> @Foundation.NSData?
 pub fn NSBitmapImageRep::resolve_class_method(@Objc2Runtime.Sel) -> Bool
 pub fn NSBitmapImageRep::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn NSBitmapImageRep::retained_cg_image(Self) -> @Objc2Runtime.CFRetained[@CoreGraphics.CGImage]?
 pub fn NSBitmapImageRep::samples_per_pixel(Self) -> Int64
 pub fn NSBitmapImageRep::set_color(Self, NSColor, at_x~ : Int64, y~ : Int64) -> Unit
 pub fn NSBitmapImageRep::set_compression(Self, NSTIFFCompression, factor~ : Double) -> Unit
@@ -10143,11 +10146,14 @@ pub fn NSBitmapImageRep::tiff_representation(Self) -> @Foundation.NSData?
 pub fn NSBitmapImageRep::tiff_representation_of_image_reps_in_array(@Foundation.NSArrayOf[NSImageRep]) -> @Foundation.NSData?
 pub fn NSBitmapImageRep::tiff_representation_of_image_reps_in_array_using_compression(@Foundation.NSArrayOf[NSImageRep], NSTIFFCompression, factor~ : Double) -> @Foundation.NSData?
 pub fn NSBitmapImageRep::tiff_representation_using_compression(Self, NSTIFFCompression, factor~ : Double) -> @Foundation.NSData?
+pub fn NSBitmapImageRep::to_rgba_bytes(Self, premultiplied? : Bool, srgb? : Bool) -> (Int32, Int32, Bytes)?
 pub fn NSBitmapImageRep::to_string(Self) -> String
 pub fn NSBitmapImageRep::unregister_image_rep_class(@Objc2Runtime.Class) -> Unit
 pub fn NSBitmapImageRep::use_stored_accessor() -> Bool
 pub fn[S : @Foundation.ToNSString] NSBitmapImageRep::value_for_property(Self, S) -> @Foundation.NSObject?
 pub fn NSBitmapImageRep::version() -> Int64
+pub fn[T] NSBitmapImageRep::with_bitmap_data_raw(Self, (@Objc2Runtime.Ptr, Int64) -> T raise?) -> T raise?
+pub fn[T] NSBitmapImageRep::with_cg_image(Self, (@CoreGraphics.CGImage?) -> T raise?) -> T raise?
 pub impl Eq for NSBitmapImageRep
 pub impl Hash for NSBitmapImageRep
 pub impl Show for NSBitmapImageRep
@@ -14242,6 +14248,7 @@ pub fn NSColor::red_color() -> Self
 pub fn NSColor::red_component(Self) -> Double
 pub fn NSColor::resolve_class_method(@Objc2Runtime.Sel) -> Bool
 pub fn NSColor::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn NSColor::retained_cg_color(Self) -> @Objc2Runtime.CFRetained[@CoreGraphics.CGColor]?
 pub fn NSColor::saturation_component(Self) -> Double
 pub fn NSColor::scroll_bar_color() -> Self
 pub fn NSColor::scrubber_textured_background_color() -> Self
@@ -14303,6 +14310,7 @@ pub fn NSColor::white_component(Self) -> Double
 pub fn NSColor::window_background_color() -> Self
 pub fn NSColor::window_frame_color() -> Self
 pub fn NSColor::window_frame_text_color() -> Self
+pub fn[T] NSColor::with_cg_color(Self, (@CoreGraphics.CGColor) -> T raise?) -> T raise?
 pub fn NSColor::write_to_pasteboard(Self, NSPasteboard) -> Unit
 pub fn NSColor::yellow_color() -> Self
 pub fn NSColor::yellow_component(Self) -> Double
@@ -14898,6 +14906,7 @@ pub fn NSColorSpace::number_of_color_components(Self) -> Int64
 pub fn NSColorSpace::output(Self, &Logger) -> Unit
 pub fn NSColorSpace::resolve_class_method(@Objc2Runtime.Sel) -> Bool
 pub fn NSColorSpace::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn NSColorSpace::retained_cg_color_space(Self) -> @Objc2Runtime.CFRetained[@CoreGraphics.CGColorSpace]?
 pub fn NSColorSpace::s_rgb_color_space() -> Self
 pub fn[S : @Foundation.ToNSString] NSColorSpace::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
 pub fn NSColorSpace::set_version(Int64) -> Unit
@@ -14908,6 +14917,7 @@ pub fn NSColorSpace::tap(Self, (Self) -> Unit) -> Self
 pub fn NSColorSpace::to_string(Self) -> String
 pub fn NSColorSpace::use_stored_accessor() -> Bool
 pub fn NSColorSpace::version() -> Int64
+pub fn[T] NSColorSpace::with_cg_color_space(Self, (@CoreGraphics.CGColorSpace?) -> T raise?) -> T raise?
 pub impl Eq for NSColorSpace
 pub impl Hash for NSColorSpace
 pub impl Show for NSColorSpace
@@ -20334,6 +20344,7 @@ pub fn NSGraphicsContext::resolve_class_method(@Objc2Runtime.Sel) -> Bool
 pub fn NSGraphicsContext::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
 pub fn NSGraphicsContext::restore_graphics_state(Self) -> Unit
 pub fn NSGraphicsContext::restore_graphics_state_cls() -> Unit
+pub fn NSGraphicsContext::retained_cg_context(Self) -> @Objc2Runtime.CFRetained[@CoreGraphics.CGContext]?
 pub fn NSGraphicsContext::save_graphics_state(Self) -> Unit
 pub fn NSGraphicsContext::save_graphics_state_cls() -> Unit
 pub fn NSGraphicsContext::set_color_rendering_intent(Self, NSColorRenderingIntent) -> Unit
@@ -21107,6 +21118,7 @@ pub fn NSImage::representations(Self) -> @Foundation.NSArrayOf[NSImageRep]
 pub fn NSImage::resizing_mode(Self) -> Int64
 pub fn NSImage::resolve_class_method(@Objc2Runtime.Sel) -> Bool
 pub fn NSImage::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn NSImage::retained_cg_image(Self, reference_context? : NSGraphicsContext, hints? : @Foundation.NSDictionary) -> @Objc2Runtime.CFRetained[@CoreGraphics.CGImage]?
 pub fn NSImage::scales_when_resized(Self) -> Bool
 pub fn NSImage::set_accessibility_description(Self, @Foundation.NSString?) -> Unit
 pub fn NSImage::set_alignment_rect(Self, @CoreFoundation.CGRect) -> Unit
@@ -21138,11 +21150,13 @@ pub fn[S : @Foundation.ToNSString] NSImage::system_symbol(S, description? : Stri
 pub fn NSImage::tap(Self, (Self) -> Unit) -> Self
 pub fn NSImage::tiff_representation(Self) -> @Foundation.NSData?
 pub fn NSImage::tiff_representation_using_compression(Self, NSTIFFCompression, factor~ : Double) -> @Foundation.NSData?
+pub fn NSImage::to_rgba_bytes(Self, premultiplied? : Bool, srgb? : Bool) -> (Int32, Int32, Bytes)?
 pub fn NSImage::to_string(Self) -> String
 pub fn NSImage::unlock_focus(Self) -> Unit
 pub fn NSImage::use_stored_accessor() -> Bool
 pub fn NSImage::uses_eps_on_resolution_mismatch(Self) -> Bool
 pub fn NSImage::version() -> Int64
+pub fn[T] NSImage::with_cg_image(Self, reference_context? : NSGraphicsContext, hints? : @Foundation.NSDictionary, (@CoreGraphics.CGImage?) -> T raise?) -> T raise?
 pub fn NSImage::writable_type_identifiers_for_item_provider() -> @Foundation.NSArrayOf[@Foundation.NSString]
 pub impl Eq for NSImage
 pub impl Hash for NSImage
@@ -30311,6 +30325,7 @@ pub fn NSScrollView::set_horizontal_scroll_elasticity(Self, NSScrollElasticity) 
 pub fn NSScrollView::set_horizontal_scroller(Self, NSScroller?) -> Unit
 pub fn[S : @Foundation.ToNSString] NSScrollView::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
 pub fn NSScrollView::set_line_scroll(Self, Double) -> Unit
+pub fn NSScrollView::set_locked_content_size(Self, Double, Double) -> Unit
 pub fn NSScrollView::set_magnification(Self, Double) -> Unit
 pub fn NSScrollView::set_magnification_centered_at_point(Self, Double, @CoreFoundation.CGPoint) -> Unit
 pub fn NSScrollView::set_max_magnification(Self, Double) -> Unit
@@ -30324,6 +30339,7 @@ pub fn NSScrollView::set_refresh_controller(Self, NSRefreshController?) -> Unit 
 pub fn NSScrollView::set_refresh_controller_available() -> Bool
 pub fn NSScrollView::set_ruler_view_class(@Objc2Runtime.Class) -> Unit
 pub fn NSScrollView::set_rulers_visible(Self, Bool) -> Unit
+pub fn NSScrollView::set_scroll_axes(Self, horizontal? : Bool, vertical? : Bool) -> Unit
 pub fn NSScrollView::set_scroller_insets(Self, @Foundation.NSEdgeInsets) -> Unit
 pub fn NSScrollView::set_scroller_knob_style(Self, NSScrollerKnobStyle) -> Unit
 pub fn NSScrollView::set_scroller_style(Self, NSScrollerStyle) -> Unit
@@ -34081,6 +34097,7 @@ pub fn NSSplitViewController::tap(Self, (Self) -> Unit) -> Self
 pub fn NSSplitViewController::to_string(Self) -> String
 pub fn NSSplitViewController::toggle_inspector(Self, sender? : @Foundation.NSObject) -> Unit
 pub fn NSSplitViewController::toggle_sidebar(Self, sender? : @Foundation.NSObject) -> Unit
+pub fn NSSplitViewController::two_column(NSSplitViewItem, NSSplitViewItem) -> Self
 pub fn NSSplitViewController::use_stored_accessor() -> Bool
 pub fn NSSplitViewController::validate_user_interface_item(Self, NSValidatedUserInterfaceItem) -> Bool
 pub fn NSSplitViewController::version() -> Int64
@@ -34194,6 +34211,7 @@ pub fn NSSplitViewItem::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
 pub fn NSSplitViewItem::collapse_behavior(Self) -> NSSplitViewItemCollapseBehavior
 pub fn NSSplitViewItem::conforms_to_protocol(@Foundation.NSObject) -> Bool
 pub fn NSSplitViewItem::content_list_with_view_controller(NSViewController) -> Self
+pub fn NSSplitViewItem::content_pane(NSView, min_width? : Double) -> Self
 pub fn NSSplitViewItem::debug_description() -> String?
 pub fn[S : @Foundation.ToNSString] NSSplitViewItem::default_animation_for_key(S) -> @Foundation.NSObject?
 pub fn NSSplitViewItem::description() -> String?
@@ -34220,6 +34238,7 @@ pub fn NSSplitViewItem::maximum_thickness(Self) -> Double
 pub fn NSSplitViewItem::minimum_thickness(Self) -> Double
 pub fn NSSplitViewItem::new() -> Self
 pub fn NSSplitViewItem::not_equal(Self, Self) -> Bool
+pub fn NSSplitViewItem::on_collapsed_change(Self, (Bool) -> Unit) -> @Objc2Runtime.Subscription
 pub fn NSSplitViewItem::output(Self, &Logger) -> Unit
 pub fn NSSplitViewItem::preferred_thickness_fraction(Self) -> Double
 pub fn NSSplitViewItem::remove_bottom_aligned_accessory_view_controller_at_index(Self, Int64) -> Unit raise @Objc2Runtime.CocoaError
@@ -34249,6 +34268,7 @@ pub fn NSSplitViewItem::set_top_aligned_accessory_view_controllers(Self, @Founda
 pub fn NSSplitViewItem::set_top_aligned_accessory_view_controllers_available() -> Bool
 pub fn NSSplitViewItem::set_version(Int64) -> Unit
 pub fn NSSplitViewItem::set_view_controller(Self, NSViewController) -> Unit
+pub fn NSSplitViewItem::sidebar(NSView, min_width? : Double, max_width? : Double, can_collapse? : Bool, full_height? : Bool) -> Self
 pub fn NSSplitViewItem::sidebar_with_view_controller(NSViewController) -> Self
 pub fn NSSplitViewItem::split_view_item_with_view_controller(NSViewController) -> Self
 pub fn NSSplitViewItem::static_class() -> @Objc2Runtime.Class?
@@ -38663,6 +38683,7 @@ pub fn NSTextField::draws_background(Self) -> Bool
 pub fn NSTextField::equal(Self, Self) -> Bool
 pub fn NSTextField::focus_view() -> NSView?
 pub fn NSTextField::from_object(@Objc2Runtime.Object) -> Self
+pub fn NSTextField::has_marked_text(Self) -> Bool
 pub fn NSTextField::hash() -> UInt64
 pub fn NSTextField::hash_combine(Self, Hasher) -> Unit
 pub fn NSTextField::imports_graphics(Self) -> Bool
@@ -38686,6 +38707,8 @@ pub fn NSTextField::label_with_attributed_string(@Foundation.NSAttributedString)
 pub fn[S : @Foundation.ToNSString] NSTextField::label_with_string(S) -> Self
 pub fn NSTextField::line_break_strategy(Self) -> @Objc2Runtime.Bitflags[NSLineBreakStrategy]
 pub fn NSTextField::load() -> Unit
+pub fn NSTextField::marked_range(Self) -> (Int32, Int32)?
+pub fn NSTextField::marked_text(Self) -> String?
 pub fn NSTextField::maximum_number_of_lines(Self) -> Int64
 pub fn NSTextField::mtm(Self) -> @Objc2Runtime.MainThreadMarker
 pub fn NSTextField::new() -> Self
@@ -38703,6 +38726,7 @@ pub fn NSTextField::on_background_color(@Objc2Runtime.ClassDecl, (Self) -> NSCol
 pub fn NSTextField::on_bezel_style(@Objc2Runtime.ClassDecl, (Self) -> NSTextFieldBezelStyle) -> @Objc2Runtime.ClassDecl
 pub fn NSTextField::on_border_shape(@Objc2Runtime.ClassDecl, (Self) -> NSControlBorderShape) -> @Objc2Runtime.ClassDecl
 pub fn NSTextField::on_change(Self, (Self, String) -> Unit) -> @Objc2Runtime.Subscription
+pub fn NSTextField::on_committed_change(Self, (Self, String) -> Unit) -> @Objc2Runtime.Subscription
 pub fn NSTextField::on_delegate(@Objc2Runtime.ClassDecl, (Self) -> NSTextFieldDelegate?) -> @Objc2Runtime.ClassDecl
 pub fn NSTextField::on_draws_background(@Objc2Runtime.ClassDecl, (Self) -> Bool) -> @Objc2Runtime.ClassDecl
 pub fn NSTextField::on_imports_graphics(@Objc2Runtime.ClassDecl, (Self) -> Bool) -> @Objc2Runtime.ClassDecl
@@ -38804,6 +38828,7 @@ pub fn NSTextField::set_selectable(Self, Bool) -> Unit
 pub fn NSTextField::set_selection_range(Self, Int32, Int32) -> Unit
 pub fn NSTextField::set_text(Self, String) -> Unit
 pub fn NSTextField::set_text_color(Self, NSColor?) -> Unit
+pub fn NSTextField::set_text_unless_composing(Self, String) -> Bool
 pub fn[S : @Foundation.ToNSString] NSTextField::set_title_with_mnemonic(Self, S) -> Unit
 pub fn NSTextField::set_version(Int64) -> Unit
 pub fn NSTextField::static_class() -> @Objc2Runtime.Class?
@@ -41335,6 +41360,7 @@ pub fn NSTextView::field_editor() -> Self
 pub fn NSTextView::focus_view() -> NSView?
 pub fn NSTextView::from_object(@Objc2Runtime.Object) -> Self
 pub fn NSTextView::handle_text_checking_results(Self, @Foundation.NSArrayOf[@Foundation.NSTextCheckingResult], for_range~ : @Foundation.NSRange, types~ : UInt64, options~ : @Foundation.NSDictionary, orthography~ : @Foundation.NSOrthography, word_count~ : Int64) -> Unit
+pub fn NSTextView::has_marked_text(Self) -> Bool
 pub fn NSTextView::hash() -> UInt64
 pub fn NSTextView::hash_combine(Self, Hasher) -> Unit
 pub fn NSTextView::highlight(Self, sender? : @Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
@@ -41379,6 +41405,8 @@ pub fn NSTextView::link_text_attributes(Self) -> @Foundation.NSDictionaryOf[@Fou
 pub fn NSTextView::load() -> Unit
 pub fn NSTextView::loosen_kerning(Self, sender? : @Foundation.NSObject) -> Unit
 pub fn NSTextView::lower_baseline(Self, sender? : @Foundation.NSObject) -> Unit
+pub fn NSTextView::marked_range(Self) -> (Int32, Int32)?
+pub fn NSTextView::marked_text(Self) -> String?
 pub fn NSTextView::marked_text_attributes(Self) -> @Foundation.NSDictionaryOf[@Foundation.NSString, @Foundation.NSObject]?
 pub fn NSTextView::math_expression_completion_type(Self) -> NSTextInputTraitType raise @Objc2Runtime.CocoaError
 pub fn NSTextView::math_expression_completion_type_available() -> Bool
@@ -41412,6 +41440,7 @@ pub fn NSTextView::on_check_text_in_range(@Objc2Runtime.ClassDecl, (Self, @Found
 pub fn NSTextView::on_check_text_in_selection(@Objc2Runtime.ClassDecl, (Self, @Foundation.NSObject?) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn NSTextView::on_clean_up_after_drag_operation(@Objc2Runtime.ClassDecl, (Self) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn NSTextView::on_clicked_on_link(@Objc2Runtime.ClassDecl, (Self, @Foundation.NSObject, UInt64) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn NSTextView::on_committed_text_changed(Self, (Self, String) -> Unit) -> @Objc2Runtime.Subscription
 pub fn NSTextView::on_complete(@Objc2Runtime.ClassDecl, (Self, @Foundation.NSObject?) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn NSTextView::on_completions_for_partial_word_range(@Objc2Runtime.ClassDecl, (Self, @Foundation.NSRange, @Objc2Runtime.Ptr) -> @Foundation.NSArray?) -> @Objc2Runtime.ClassDecl
 pub fn NSTextView::on_configure_rendering_surface_for_text_layout_fragment(@Objc2Runtime.ClassDecl, (Self, NSTextViewportLayoutController, NSTextLayoutFragment) -> Unit) -> @Objc2Runtime.ClassDecl
@@ -41724,6 +41753,7 @@ pub fn NSTextView::set_text_container(Self, NSTextContainer?) -> Unit
 pub fn NSTextView::set_text_container_inset(Self, @CoreFoundation.CGSize) -> Unit
 pub fn NSTextView::set_text_highlight_attributes(Self, @Foundation.NSDictionary) -> Unit raise @Objc2Runtime.CocoaError
 pub fn NSTextView::set_text_highlight_attributes_available() -> Bool
+pub fn NSTextView::set_text_unless_composing(Self, String) -> Bool
 pub fn NSTextView::set_typing_attributes(Self, @Foundation.NSDictionary) -> Unit
 pub fn NSTextView::set_uses_adaptive_color_mapping_for_dark_appearance(Self, Bool) -> Unit
 pub fn NSTextView::set_uses_find_bar(Self, Bool) -> Unit
@@ -44772,6 +44802,8 @@ pub fn NSView::set_autoresizes_subviews(Self, Bool) -> Unit
 pub fn NSView::set_autoresizing_mask(Self, @Objc2Runtime.Bitflags[NSAutoresizingMaskOptions]) -> Unit
 pub fn NSView::set_background_filters(Self, @Foundation.NSArrayOf[@CoreImage.CIFilter]) -> Unit
 pub fn NSView::set_background_rgba(Self, Double, Double, Double, Double) -> Unit
+pub fn NSView::set_border_color_rgba(Self, Double, Double, Double, Double) -> Unit
+pub fn NSView::set_border_nscolor(Self, NSColor?) -> Unit
 pub fn NSView::set_border_rgba(Self, Double, Double, Double, Double, width? : Double) -> Unit
 pub fn NSView::set_bounds(Self, @CoreFoundation.CGRect) -> Unit
 pub fn NSView::set_bounds_origin(Self, @CoreFoundation.CGPoint) -> Unit
@@ -46200,6 +46232,7 @@ pub fn NSWindow::on_displays_when_screen_profile_changes(@Objc2Runtime.ClassDecl
 pub fn NSWindow::on_dock_tile(@Objc2Runtime.ClassDecl, (Self) -> NSDockTile?) -> @Objc2Runtime.ClassDecl
 pub fn NSWindow::on_drag_image(@Objc2Runtime.ClassDecl, (Self, NSImage, @CoreFoundation.CGPoint, @CoreFoundation.CGSize, NSEvent, NSPasteboard, @Foundation.NSObject, Bool) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn NSWindow::on_drawers(@Objc2Runtime.ClassDecl, (Self) -> @Foundation.NSArray?) -> @Objc2Runtime.ClassDecl
+pub fn NSWindow::on_effective_appearance_change(Self, (Self, Bool) -> Unit) -> @Objc2Runtime.Subscription
 pub fn NSWindow::on_enable_cursor_rects(@Objc2Runtime.ClassDecl, (Self) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn NSWindow::on_enable_flush_window(@Objc2Runtime.ClassDecl, (Self) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn NSWindow::on_enable_key_equivalent_for_default_button_cell(@Objc2Runtime.ClassDecl, (Self) -> Unit) -> @Objc2Runtime.ClassDecl

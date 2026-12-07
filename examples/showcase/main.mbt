@@ -225,8 +225,9 @@ fn make_gpu() -> Gpu {
   layer.set_display_sync_enabled(true)
   layer.set_allows_next_drawable_timeout(true)
   layer.set_maximum_drawable_count(3UL)
-  let color = @AppKit.NSColor::black_color()
-  layer.as_calayer().set_background_color(Some(color.cg_color()))
+  @AppKit.NSColor::black_color().with_cg_color(fn(cg) {
+    layer.as_calayer().set_background_color(Some(cg))
+  })
   { device_name, queue, pipelines, layer, }
 }
 
@@ -781,9 +782,9 @@ fn open_window(gpu : Gpu, budget : Int32) -> Chrome {
   rule.set_wants_layer(true)
   match rule.layer() {
     Some(layer) =>
-      layer.set_background_color(
-        Some(@AppKit.NSColor::separator_color().cg_color()),
-      )
+      @AppKit.NSColor::separator_color().with_cg_color(fn(cg) {
+        layer.set_background_color(Some(cg))
+      })
     None => ()
   }
   content.add_subview(sidebar)

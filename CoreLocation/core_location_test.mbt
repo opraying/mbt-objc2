@@ -142,3 +142,9 @@ test "CLCircularRegion center, radius, and contains_coordinate" {
   assert_true(region.contains_coordinate(coord(37.3356, -122.0090)))
   assert_false(region.contains_coordinate(coord(37.7749, -122.4194)))
 }
+
+///|
+test "CLLocationManager::current_authorization_status returns valid CLAuthorizationStatus" {
+  let raw = @CoreLocation.CLLocationManager::current_authorization_status().to_raw()
+  assert_true(raw >= 0L && raw <= 4L)
+}

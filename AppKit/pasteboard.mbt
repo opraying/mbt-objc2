@@ -135,13 +135,10 @@ pub fn NSPasteboard::get_rgba(self : NSPasteboard) -> (Int32, Int32, Bytes)? {
       }
   }
   match rep_opt {
-    Some(rep) => rep.cg_image().to_rgba_bytes()
+    Some(rep) => rep.to_rgba_bytes()
     None =>
       match NSImage::new_with_pasteboard(self) {
-        Some(img) => {
-          let (cg, _) = img.cg_image_for_proposed_rect_context_hints()
-          cg.to_rgba_bytes()
-        }
+        Some(img) => img.to_rgba_bytes()
         None => None
       }
   }

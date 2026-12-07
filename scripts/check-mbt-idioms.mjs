@@ -84,6 +84,18 @@ const RAW_HANDLE_RE = {
 const RAW_DISPATCH_RE =
   /@(?:Objc2Runtime\.msg_send|JniRuntime\.call_|LinuxRuntime\.g_signal_connect_raw)/
 
+// Perceus interior-pointer UAF hazards in `mbt-objc2`:
+// 1. Calling an unretained interior-pointer getter on an unanchored temporary
+//    call expression (`foo(...).cg_color()`, `NSColor::red().cg_color()`, etc.).
+// 2. Chaining a method directly on an unretained CF/CG interior pointer return
+//    (`img.cg_image().to_rgba_bytes()`) where Perceus can drop the owner before
+//    the chained call runs. Pure pointer identity casts (`as_ptr`/`as_cftype`)
+//    are excluded.
+const DANGLING_INTERIOR_PTR_TEMP_RE =
+  /\)\s*\.\s*(?:cg_color|cg_image|cg_path|cg_color_space|cg_image_for_proposed_rect_context_hints|__bytes|__mutableBytes|bitmap_data)\s*\(/
+const DANGLING_INTERIOR_PTR_CHAIN_RE =
+  /\.\s*(?:cg_color|cg_image|cg_path|cg_color_space)\s*\(\s*\)\s*\.(?!as_ptr\b|as_cftype\b)[A-Za-z_]/
+
 // Internal/generator support packages & workspace-tested packages exempt from local *_test.mbt requirement.
 const GENERATOR_SUPPORT_PKGS = new Set(["JniGen", "JniHarness", "JniHostGen"])
 const WORKSPACE_TESTED_OVERLAY_PKGS = {
@@ -447,6 +459,7 @@ function analyzeRepo(repoDir) {
     generated_symbol_collisions: 0,
     broken_deprecated_targets: 0,
     mbti_deprecated_derive_show: 0,
+    dangling_interior_ptr_chains: 0,
     // Ratcheted overlay hygiene
     undocumented_hand_pub_fns: 0,
     hand_legacy_result_fns: 0,
@@ -472,6 +485,21 @@ function analyzeRepo(repoDir) {
     raw_runtime_dispatch_files: [],
     untested_overlay_pkgs: [],
     mbti_deprecated_derive_show: [],
+    dangling_interior_ptr_chains: [],
+  }
+
+  function scanInteriorPtrHazards(relFile, cleanLines) {
+    if (repoName !== "mbt-objc2") return
+    for (let idx = 0; idx < cleanLines.length; idx++) {
+      const line = cleanLines[idx]
+      if (!line || line.trimStart().startsWith("///")) continue
+      if (DANGLING_INTERIOR_PTR_TEMP_RE.test(line) || DANGLING_INTERIOR_PTR_CHAIN_RE.test(line)) {
+        metrics.dangling_interior_ptr_chains++
+        findings.dangling_interior_ptr_chains.push(
+          `${relFile}:${idx + 1}: dangling interior-pointer call on temporary/chain (use with_cg_*/retained_cg_*/to_rgba_bytes/with_bytes_raw)`
+        )
+      }
+    }
   }
 
   const roleCounts = Object.fromEntries(OVERLAY_ROLES.map((r) => [r, 0]))
@@ -563,6 +591,8 @@ function analyzeRepo(repoDir) {
         metrics.raw_runtime_dispatch_files++
         findings.raw_runtime_dispatch_files.push(relFile)
       }
+
+      scanInteriorPtrHazards(relFile, cleanLines)
 
       const seenCfgWindowsFns = new Set()
 
@@ -672,6 +702,22 @@ function analyzeRepo(repoDir) {
     })
   }
 
+  if (repoName === "mbt-objc2") {
+    const examplesDir = join(repoDir, "examples")
+    if (existsSync(examplesDir)) {
+      for (const exEnt of readdirSync(examplesDir, { withFileTypes: true })) {
+        if (!exEnt.isDirectory()) continue
+        const exPath = join(examplesDir, exEnt.name)
+        for (const f of readdirSync(exPath).filter(
+          (name) => name.endsWith(".mbt") && !name.endsWith(".generated.mbt") && !name.endsWith("_test.mbt") && !name.endsWith("_wbtest.mbt")
+        )) {
+          const src = readFileSync(join(exPath, f), "utf8")
+          scanInteriorPtrHazards(`examples/${exEnt.name}/${f}`, stripNonDocCommentsAndStrings(src))
+        }
+      }
+    }
+  }
+
   return {
     repo: repoName,
     metrics,
@@ -688,6 +734,7 @@ const HARD_ZERO_KEYS = [
   "generated_symbol_collisions",
   "broken_deprecated_targets",
   "mbti_deprecated_derive_show",
+  "dangling_interior_ptr_chains",
 ]
 
 const RATCHET_KEYS = [

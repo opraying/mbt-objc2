@@ -1,4 +1,6 @@
 ///|
+/// - **Overlay**: builder-values
+///
 /// Handwritten CoreLocation covers and `_LocationEssentials` bindings
 /// (mirroring objc2 `CoreLocation/src/location.rs`, which inlines
 /// `CLLocationEssentials.h`).
@@ -914,4 +916,16 @@ pub fn CLCircularRegion::from_center(
     radius~,
     identifier=@Foundation.NSString::of(identifier),
   )
+}
+
+///|
+/// Query the current CoreLocation authorization status using the non-deprecated
+/// `-[CLLocationManager authorizationStatus]` instance property (macOS 11+ /
+/// iOS 14+). Returns `CLAuthorizationStatus::restricted()` when
+/// `CLLocationManager` is unavailable.
+pub fn CLLocationManager::current_authorization_status() -> CLAuthorizationStatus {
+  guard CLLocationManager::static_class() is Some(_) else {
+    return CLAuthorizationStatus::restricted()
+  }
+  CLLocationManager::new().authorization_status()
 }

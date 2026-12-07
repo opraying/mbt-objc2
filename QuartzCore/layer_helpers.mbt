@@ -141,6 +141,22 @@ pub fn CALayer::set_background_rgba(
 }
 
 ///|
+/// Set `borderColor` from sRGB `(r, g, b, a)` components in `[0.0, 1.0]`
+/// without modifying `borderWidth`.
+pub fn CALayer::set_border_color_rgba(
+  self : CALayer,
+  r : Double,
+  g : Double,
+  b : Double,
+  a : Double,
+) -> Unit {
+  match @CoreGraphics.cg_color_srgb(r, g, b, a) {
+    Some(c) => c.with_raw(fn(raw) { self.set_border_color(Some(raw)) })
+    None => ()
+  }
+}
+
+///|
 /// Set `borderColor` from sRGB `(r, g, b, a)` and `borderWidth` in points.
 pub fn CALayer::set_border_rgba(
   self : CALayer,
@@ -150,11 +166,169 @@ pub fn CALayer::set_border_rgba(
   a : Double,
   width~ : Double = 1.0,
 ) -> Unit {
-  match @CoreGraphics.cg_color_srgb(r, g, b, a) {
-    Some(c) => c.with_raw(fn(raw) { self.set_border_color(Some(raw)) })
-    None => ()
-  }
+  self.set_border_color_rgba(r, g, b, a)
   self.set_border_width(width)
+}
+
+///|
+/// Borrow `self.background_color()` (`+0` `CGColor?`) safely across `f`,
+/// keeping `self` alive via `defer @Objc2Runtime.keep_alive(self)`.
+pub fn[R] CALayer::with_background_color(
+  self : CALayer,
+  f : (@CoreGraphics.CGColor?) -> R raise?,
+) -> R raise? {
+  let raw = @CoreGraphics.adopt_cgcolor(self.background_color())
+  defer @Objc2Runtime.keep_alive(self)
+  f(raw)
+}
+
+///|
+/// Return an owned `+1` `CFRetained[CGColor]` retained from
+/// `self.background_color()`, keeping `self` alive across `CFRetain`.
+pub fn CALayer::retained_background_color(
+  self : CALayer,
+) -> @Objc2Runtime.CFRetained[@CoreGraphics.CGColor]? {
+  let raw = self.background_color()
+  defer @Objc2Runtime.keep_alive(self)
+  @CoreGraphics.retain_cgcolor(raw)
+}
+
+///|
+/// Borrow `self.border_color()` (`+0` `CGColor?`) safely across `f`,
+/// keeping `self` alive via `defer @Objc2Runtime.keep_alive(self)`.
+pub fn[R] CALayer::with_border_color(
+  self : CALayer,
+  f : (@CoreGraphics.CGColor?) -> R raise?,
+) -> R raise? {
+  let raw = @CoreGraphics.adopt_cgcolor(self.border_color())
+  defer @Objc2Runtime.keep_alive(self)
+  f(raw)
+}
+
+///|
+/// Return an owned `+1` `CFRetained[CGColor]` retained from
+/// `self.border_color()`, keeping `self` alive across `CFRetain`.
+pub fn CALayer::retained_border_color(
+  self : CALayer,
+) -> @Objc2Runtime.CFRetained[@CoreGraphics.CGColor]? {
+  let raw = self.border_color()
+  defer @Objc2Runtime.keep_alive(self)
+  @CoreGraphics.retain_cgcolor(raw)
+}
+
+///|
+/// Borrow `self.shadow_color()` (`+0` `CGColor?`) safely across `f`,
+/// keeping `self` alive via `defer @Objc2Runtime.keep_alive(self)`.
+pub fn[R] CALayer::with_shadow_color(
+  self : CALayer,
+  f : (@CoreGraphics.CGColor?) -> R raise?,
+) -> R raise? {
+  let raw = @CoreGraphics.adopt_cgcolor(self.shadow_color())
+  defer @Objc2Runtime.keep_alive(self)
+  f(raw)
+}
+
+///|
+/// Return an owned `+1` `CFRetained[CGColor]` retained from
+/// `self.shadow_color()`, keeping `self` alive across `CFRetain`.
+pub fn CALayer::retained_shadow_color(
+  self : CALayer,
+) -> @Objc2Runtime.CFRetained[@CoreGraphics.CGColor]? {
+  let raw = self.shadow_color()
+  defer @Objc2Runtime.keep_alive(self)
+  @CoreGraphics.retain_cgcolor(raw)
+}
+
+///|
+/// Borrow `self.shadow_path()` (`+0` `CGPath?`) safely across `f`,
+/// keeping `self` alive via `defer @Objc2Runtime.keep_alive(self)`.
+pub fn[R] CALayer::with_shadow_path(
+  self : CALayer,
+  f : (@CoreGraphics.CGPath?) -> R raise?,
+) -> R raise? {
+  let raw = @CoreGraphics.adopt_cgpath(self.shadow_path())
+  defer @Objc2Runtime.keep_alive(self)
+  f(raw)
+}
+
+///|
+/// Return an owned `+1` `CFRetained[CGPath]` retained from
+/// `self.shadow_path()`, keeping `self` alive across `CFRetain`.
+pub fn CALayer::retained_shadow_path(
+  self : CALayer,
+) -> @Objc2Runtime.CFRetained[@CoreGraphics.CGPath]? {
+  let raw = self.shadow_path()
+  defer @Objc2Runtime.keep_alive(self)
+  @CoreGraphics.retain_cgpath(raw)
+}
+
+///|
+/// Borrow `self.path()` (`+0` `CGPath?`) safely across `f`,
+/// keeping `self` alive via `defer @Objc2Runtime.keep_alive(self)`.
+pub fn[R] CAShapeLayer::with_path(
+  self : CAShapeLayer,
+  f : (@CoreGraphics.CGPath?) -> R raise?,
+) -> R raise? {
+  let raw = @CoreGraphics.adopt_cgpath(self.path())
+  defer @Objc2Runtime.keep_alive(self)
+  f(raw)
+}
+
+///|
+/// Return an owned `+1` `CFRetained[CGPath]` retained from
+/// `self.path()`, keeping `self` alive across `CFRetain`.
+pub fn CAShapeLayer::retained_path(
+  self : CAShapeLayer,
+) -> @Objc2Runtime.CFRetained[@CoreGraphics.CGPath]? {
+  let raw = self.path()
+  defer @Objc2Runtime.keep_alive(self)
+  @CoreGraphics.retain_cgpath(raw)
+}
+
+///|
+/// Borrow `self.fill_color()` (`+0` `CGColor?`) safely across `f`,
+/// keeping `self` alive via `defer @Objc2Runtime.keep_alive(self)`.
+pub fn[R] CAShapeLayer::with_fill_color(
+  self : CAShapeLayer,
+  f : (@CoreGraphics.CGColor?) -> R raise?,
+) -> R raise? {
+  let raw = @CoreGraphics.adopt_cgcolor(self.fill_color())
+  defer @Objc2Runtime.keep_alive(self)
+  f(raw)
+}
+
+///|
+/// Return an owned `+1` `CFRetained[CGColor]` retained from
+/// `self.fill_color()`, keeping `self` alive across `CFRetain`.
+pub fn CAShapeLayer::retained_fill_color(
+  self : CAShapeLayer,
+) -> @Objc2Runtime.CFRetained[@CoreGraphics.CGColor]? {
+  let raw = self.fill_color()
+  defer @Objc2Runtime.keep_alive(self)
+  @CoreGraphics.retain_cgcolor(raw)
+}
+
+///|
+/// Borrow `self.stroke_color()` (`+0` `CGColor?`) safely across `f`,
+/// keeping `self` alive via `defer @Objc2Runtime.keep_alive(self)`.
+pub fn[R] CAShapeLayer::with_stroke_color(
+  self : CAShapeLayer,
+  f : (@CoreGraphics.CGColor?) -> R raise?,
+) -> R raise? {
+  let raw = @CoreGraphics.adopt_cgcolor(self.stroke_color())
+  defer @Objc2Runtime.keep_alive(self)
+  f(raw)
+}
+
+///|
+/// Return an owned `+1` `CFRetained[CGColor]` retained from
+/// `self.stroke_color()`, keeping `self` alive across `CFRetain`.
+pub fn CAShapeLayer::retained_stroke_color(
+  self : CAShapeLayer,
+) -> @Objc2Runtime.CFRetained[@CoreGraphics.CGColor]? {
+  let raw = self.stroke_color()
+  defer @Objc2Runtime.keep_alive(self)
+  @CoreGraphics.retain_cgcolor(raw)
 }
 
 ///|

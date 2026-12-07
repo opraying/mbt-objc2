@@ -392,6 +392,33 @@ pub fn NSView::is_dark_mode(self : NSView) -> Bool {
 ///|
 /// Observe `"effectiveAppearance"` changes on `self` via safe KVO
 /// (`@Foundation.NSObject::observe_key_path` with `WeakRef` + `on_dealloc`
+/// auto-cleanup), invoking `handler(window, is_dark)` whenever `self`'s
+/// effective appearance changes until `Subscription::cancel()` is called,
+/// `self` deallocates, or the `Subscription` is dropped.
+pub fn NSWindow::on_effective_appearance_change(
+  self : NSWindow,
+  handler : (NSWindow, Bool) -> Unit,
+) -> @Objc2Runtime.Subscription {
+  let weak_win = @Objc2Runtime.WeakRef::new(self)
+  self
+  .as_nsobject()
+  .observe_key_path("effectiveAppearance", fn(new_val) {
+    guard weak_win.get() is Some(win) else { return }
+    let is_dark = match new_val {
+      Some(obj) =>
+        match NSAppearance::cast(obj) {
+          Some(ap) => ap.name().contains("Dark")
+          None => win.is_dark_mode()
+        }
+      None => win.is_dark_mode()
+    }
+    handler(win, is_dark)
+  })
+}
+
+///|
+/// Observe `"effectiveAppearance"` changes on `self` via safe KVO
+/// (`@Foundation.NSObject::observe_key_path` with `WeakRef` + `on_dealloc`
 /// auto-cleanup), invoking `handler(view, is_dark)` whenever `self`'s effective
 /// appearance changes until `Subscription::cancel()` is called, `self`
 /// deallocates, or the `Subscription` is dropped.

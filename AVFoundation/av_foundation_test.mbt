@@ -180,3 +180,17 @@ test "AV-2: AVFrameSlot push_pixel_buffer, zero-copy IOSurface extraction, MainL
   assert_true(slot.make_sample_buffer_delegate() is None)
   ignore(del)
 }
+
+///|
+test "AVCaptureDevice typed video/audio authorization_status helpers" {
+  let _req_v : async () -> Bool raise @Objc2Runtime.CocoaError = () => {
+    @AVFoundation.AVCaptureDevice::request_video_access_async()
+  }
+  let _req_a : async () -> Bool raise @Objc2Runtime.CocoaError = () => {
+    @AVFoundation.AVCaptureDevice::request_audio_access_async()
+  }
+  let vs = @AVFoundation.AVCaptureDevice::video_authorization_status().to_raw()
+  let as_ = @AVFoundation.AVCaptureDevice::audio_authorization_status().to_raw()
+  assert_true(vs >= 0L && vs <= 3L)
+  assert_true(as_ >= 0L && as_ <= 3L)
+}

@@ -90,6 +90,7 @@ test "QLThumbnailGenerator renders and saves a thumbnail for a PNG" {
       @QuickLookThumbnailing.QLThumbnailRepresentationTypeThumbnail,
     )
     ignore(rep.content_rect())
+    defer @Objc2Runtime.keep_alive(rep)
     assert_true(@CoreGraphics.adopt_cgimage(rep.cg_image()) is Some(_))
     let png_type = need(
       @UniformTypeIdentifiers.UTType::type_with_identifier("public.png"),

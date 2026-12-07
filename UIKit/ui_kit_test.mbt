@@ -715,3 +715,635 @@ test "OBJC2-API-2: UIFont::resolve_styled supports system italic, mono, custom f
     )
   }
 }
+
+///|
+test "Perceus-safe interior-pointer overlays: UIColor, UIImage, UIBezierPath, UIView border, haptics, and document picker" {
+  // Typecheck reference for UIApplication::open_settings / open_settings_async without launching Settings.
+  let _open_settings_fn : (@UIKit.UIApplication) -> Bool = app => {
+    app.open_settings()
+  }
+  let _open_settings_async_fn : async (@UIKit.UIApplication) -> Bool raise @Objc2Runtime.CocoaError = app => {
+    app.open_settings_async()
+  }
+  if @UIKit.is_uikit_available() {
+    // Stress temporary UIColor::rgba().with_cg_color -> CALayer::set_border_color (exact HoltUiPlayground crash vector)
+    let layer = @QuartzCore.CALayer::new()
+    for i in 0..<64 {
+      let a = (i % 10).to_double() / 10.0
+      @Objc2Runtime.autoreleasepool(fn() {
+        @UIKit.UIColor::rgba(0.9, 0.3, 0.1, a)
+        .unwrap()
+        .with_cg_color(fn(cg) { layer.set_border_color(Some(cg)) })
+      })
+      @Objc2Runtime.drain_deferred_releases()
+    }
+
+    // retained_cg_color outlives temporary UIColor after deferred release drain
+    let kept_color : Ref[@Objc2Runtime.CFRetained[@CoreGraphics.CGColor]?] = {
+      val: None,
+    }
+    @Objc2Runtime.autoreleasepool(fn() {
+      kept_color.val = @UIKit.UIColor::rgba(0.2, 0.4, 0.8, 0.6)
+        .unwrap()
+        .retained_cg_color()
+    })
+    @Objc2Runtime.drain_deferred_releases()
+    let kc = kept_color.val.unwrap()
+    let alpha = kc.with_raw(fn(cg) {
+      layer.set_background_color(Some(cg))
+      @CoreGraphics.cg_color_get_alpha(Some(cg))
+    })
+    assert_true((alpha - 0.6).abs() < 1.0e-3)
+
+    // Temporary UIImage::from_png_bytes -> to_rgba_bytes / with_cg_image / retained_cg_image
+    let (pw, ph, pbytes) = @UIKit.UIImage::from_png_bytes(png_1x1)
+      .unwrap()
+      .to_rgba_bytes()
+      .unwrap()
+    assert_eq((pw, ph), (1, 1))
+    assert_eq(pbytes.length(), 4)
+
+    let rgba2 = b"\xFF\x00\x80\xFF\x00\xFF\x00\xFF\x00\x00\xFF\xFF\xFF\xFF\xFF\xFF"
+    let cg_src = @CoreGraphics.CGImage::create_rgba8(
+      2,
+      2,
+      rgba2,
+      premultiplied=false,
+    ).unwrap()
+    let (w2, h2, bytes2) = cg_src
+      .with_raw(fn(raw) {
+        @UIKit.UIImage::image_with_cg_image(raw).to_rgba_bytes()
+      })
+      .unwrap()
+    assert_eq((w2, h2), (2, 2))
+    assert_eq(bytes2.length(), 16)
+    assert_eq(bytes2[0], b'\xFF')
+    assert_eq(bytes2[3], b'\xFF')
+
+    let kept_img : Ref[@Objc2Runtime.CFRetained[@CoreGraphics.CGImage]?] = {
+      val: None,
+    }
+    @Objc2Runtime.autoreleasepool(fn() {
+      kept_img.val = @UIKit.UIImage::from_png_bytes(png_1x1)
+        .unwrap()
+        .retained_cg_image()
+    })
+    @Objc2Runtime.drain_deferred_releases()
+    let ki = kept_img.val.unwrap()
+    assert_eq(
+      ki.with_raw(fn(cg) { @CoreGraphics.cg_image_get_width(Some(cg)) }),
+      1UL,
+    )
+
+    // Temporary UIBezierPath -> with_cg_path & retained_cg_path
+    let path_non_empty = @UIKit.UIBezierPath::bezier_path_with_rect(
+      @CoreFoundation.CGRect::new(0.0, 0.0, 20.0, 10.0),
+    ).with_cg_path(fn(p) { !@CoreGraphics.cg_path_is_empty(Some(p)) })
+    assert_true(path_non_empty)
+    let kept_path : Ref[@Objc2Runtime.CFRetained[@CoreGraphics.CGPath]?] = {
+      val: None,
+    }
+    @Objc2Runtime.autoreleasepool(fn() {
+      kept_path.val = @UIKit.UIBezierPath::bezier_path_with_rect(
+        @CoreFoundation.CGRect::new(0.0, 0.0, 12.0, 12.0),
+      ).retained_cg_path()
+    })
+    @Objc2Runtime.drain_deferred_releases()
+    let kp = kept_path.val.unwrap()
+    assert_false(kp.with_raw(fn(p) { @CoreGraphics.cg_path_is_empty(Some(p)) }))
+
+    // UIView::set_border_color_rgba preserves borderWidth & set_border_uicolor is Perceus-safe
+    let v = @UIKit.UIView::with_frame(0.0, 0.0, 60.0, 30.0).unwrap()
+    v.layer().set_border_width(2.5)
+    v.set_border_color_rgba(0.2, 0.5, 0.8, 1.0)
+    assert_eq(v.layer().border_width(), 2.5)
+    v.set_border_uicolor(@UIKit.UIColor::rgba(0.7, 0.1, 0.3, 0.9))
+    assert_eq(v.layer().border_width(), 2.5)
+    v.set_border_uicolor(None)
+
+    // Haptics typed prepare & trigger helpers
+    if @UIKit.UIImpactFeedbackGenerator::static_class() is Some(_) {
+      let gen = @UIKit.UIImpactFeedbackGenerator::new_with_style(
+        @UIKit.UIImpactFeedbackStyle::light(),
+      )
+      gen.prepare()
+      assert_true(
+        @UIKit.UIImpactFeedbackGenerator::trigger(
+          @UIKit.UIImpactFeedbackStyle::medium(),
+        ),
+      )
+      assert_true(@UIKit.UISelectionFeedbackGenerator::trigger())
+      assert_true(
+        @UIKit.UINotificationFeedbackGenerator::trigger(
+          @UIKit.UINotificationFeedbackType::success(),
+        ),
+      )
+      assert_true(@UIKit.perform_haptic("light"))
+      assert_true(@UIKit.perform_haptic("selection"))
+      assert_true(@UIKit.perform_haptic("error"))
+      assert_false(@UIKit.perform_haptic("unknown_pattern"))
+    }
+
+    // UIDocumentPickerViewController typed constructors
+    if @UIKit.UIDocumentPickerViewController::static_class() is Some(_) {
+      let open_picker = @UIKit.UIDocumentPickerViewController::new_for_opening(
+        allows_multiple_selection=true,
+      ).unwrap()
+      assert_true(open_picker.allows_multiple_selection())
+      assert_true(
+        @UIKit.UIDocumentPickerViewController::new_for_exporting([][:]) is None,
+      )
+    }
+  } else {
+    // Plain macOS stub checks (nil-safe, zero ObjC exceptions)
+    let color_stub = @UIKit.UIColor::from_object(
+      @Foundation.NSObject::new().as_object(),
+    )
+    assert_true(
+      color_stub.with_cg_color(fn(cg) {
+        @CoreGraphics.adopt_cgcolor(cg) is None
+      }),
+    )
+    assert_true(color_stub.retained_cg_color() is None)
+
+    let img_stub = @UIKit.UIImage::from_object(
+      @Foundation.NSObject::new().as_object(),
+    )
+    assert_true(img_stub.with_cg_image(fn(cg_opt) { cg_opt is None }))
+    assert_true(img_stub.retained_cg_image() is None)
+    assert_true(img_stub.to_rgba_bytes() is None)
+
+    let path_stub = @UIKit.UIBezierPath::from_object(
+      @Foundation.NSObject::new().as_object(),
+    )
+    assert_true(
+      path_stub.with_cg_path(fn(p) { @CoreGraphics.adopt_cgpath(p) is None }),
+    )
+    assert_true(path_stub.retained_cg_path() is None)
+
+    let view_stub = @UIKit.UIView::from_object(
+      @Foundation.NSObject::new().as_object(),
+    )
+    view_stub.set_border_color_rgba(1.0, 0.0, 0.0, 1.0)
+    view_stub.set_border_uicolor(Some(color_stub))
+
+    assert_false(
+      @UIKit.UIImpactFeedbackGenerator::trigger(
+        @UIKit.UIImpactFeedbackStyle::light(),
+      ),
+    )
+    assert_false(@UIKit.UISelectionFeedbackGenerator::trigger())
+    assert_false(
+      @UIKit.UINotificationFeedbackGenerator::trigger(
+        @UIKit.UINotificationFeedbackType::success(),
+      ),
+    )
+    assert_false(@UIKit.perform_haptic("light"))
+    assert_true(
+      @UIKit.UIDocumentPickerViewController::new_for_opening() is None,
+    )
+    assert_true(
+      @UIKit.UIDocumentPickerViewController::new_for_exporting([][:]) is None,
+    )
+  }
+}
+
+///|
+fn attach_scroll_on_ephemeral_sv(
+  sentinel_weak : Ref[@Objc2Runtime.WeakRef[@Foundation.NSObject]?],
+) -> @Objc2Runtime.Subscription {
+  let sentinel = @Foundation.NSObject::new()
+  sentinel_weak.val = Some(@Objc2Runtime.WeakRef::new(sentinel))
+  let sv = @UIKit.UIScrollView::new_with_frame(
+    @CoreFoundation.CGRect::new(0.0, 0.0, 200.0, 200.0),
+  )
+  sv.on_did_scroll(fn(_s) { @Objc2Runtime.keep_alive(sentinel) })
+}
+
+///|
+fn attach_safe_area_on_ephemeral_view() -> @Objc2Runtime.Subscription {
+  let v = @UIKit.UIView::new_with_frame(
+    @CoreFoundation.CGRect::new(0.0, 0.0, 200.0, 200.0),
+  )
+  v.on_safe_area_change(fn(_ins) { () })
+}
+
+///|
+test "SafeArea instance observers, UIScrollView::on_did_scroll lifecycle/replacement safety, and UISplitViewController helpers" {
+  if @UIKit.is_uikit_available() {
+    // 1. UIView::on_safe_area_change & UIViewController::on_safe_area_change
+    let frame = @CoreFoundation.CGRect::new(0.0, 0.0, 390.0, 844.0)
+    let win = @UIKit.UIWindow::new_with_frame(frame)
+    let vc = @UIKit.UIViewController::new()
+    let root = @UIKit.UIView::new_with_frame(frame)
+    vc.set_view(Some(root))
+    win.set_root_view_controller(Some(vc))
+    win.make_key_and_visible()
+    win.as_uiview().layout_if_needed()
+
+    let observed : Array[@UIKit.UIEdgeInsets] = []
+    let sa_sub = vc.on_safe_area_change(fn(ins) { observed.push(ins) })
+    assert_true(sa_sub.is_active())
+    vc.set_additional_safe_area_insets(
+      @UIKit.UIEdgeInsets::new(47.0, 0.0, 34.0, 0.0),
+    )
+    win.as_uiview().layout_if_needed()
+    assert_true(observed.length() >= 1)
+    let last_sa = observed[observed.length() - 1]
+    assert_true(last_sa.top >= 47.0)
+    assert_true(last_sa.bottom >= 34.0)
+    sa_sub.cancel()
+    sa_sub.cancel()
+    assert_false(sa_sub.is_active())
+
+    // Dealloc auto-cleanup on UIView::on_safe_area_change
+    let ephem_sa = @Objc2Runtime.autoreleasepool(fn() {
+      attach_safe_area_on_ephemeral_view()
+    })
+    @Objc2Runtime.drain_deferred_releases()
+    assert_false(ephem_sa.is_active())
+
+    // 2. UIScrollView::on_did_scroll: fires on scroll, zero retain cycle on dealloc,
+    //    and cancelling a superseded subscription never clobbers a newer delegate.
+    let sv = @UIKit.UIScrollView::new_with_frame(
+      @CoreFoundation.CGRect::new(0.0, 0.0, 300.0, 200.0),
+    )
+    sv.set_content_size(@CoreFoundation.CGSize::new(300.0, 800.0))
+    let first_ys : Array[Double] = []
+    let second_ys : Array[Double] = []
+    let sub1 = sv.on_did_scroll(fn(s) { first_ys.push(s.content_offset().y) })
+    assert_true(sub1.is_active())
+    sv.set_content_offset(@CoreFoundation.CGPoint::new(0.0, 25.0))
+    assert_true(first_ys.length() >= 1)
+
+    // Replace with second subscription: sub1 becomes inactive and its cancel() must NOT clobber sub2
+    let sub2 = sv.on_did_scroll(fn(s) { second_ys.push(s.content_offset().y) })
+    assert_false(sub1.is_active())
+    assert_true(sub2.is_active())
+    sub1.cancel()
+    assert_true(sub2.is_active())
+    sv.set_content_offset(@CoreFoundation.CGPoint::new(0.0, 80.0))
+    assert_true(second_ys.length() >= 1)
+    assert_true((second_ys[second_ys.length() - 1] - 80.0).abs() < 1.0)
+    sub2.cancel()
+    assert_false(sub2.is_active())
+    assert_true(sv.delegate() is None)
+
+    // Ephemeral UIScrollView dealloc releases handler closure & sentinel deterministically
+    let sentinel_weak : Ref[@Objc2Runtime.WeakRef[@Foundation.NSObject]?] = {
+      val: None,
+    }
+    let ephem_sv_sub = @Objc2Runtime.autoreleasepool(fn() {
+      attach_scroll_on_ephemeral_sv(sentinel_weak)
+    })
+    @Objc2Runtime.drain_deferred_releases()
+    assert_false(ephem_sv_sub.is_active())
+    assert_true(sentinel_weak.val.unwrap().get() is None)
+
+    // 3. UISplitViewController::double_column & on_column_visibility_change
+    if @UIKit.UISplitViewController::static_class() is Some(_) {
+      let primary = @UIKit.UIViewController::new()
+      let secondary = @UIKit.UIViewController::new()
+      let svc = @UIKit.UISplitViewController::double_column(
+        primary,
+        secondary,
+        preferred_split_behavior=@UIKit.UISplitViewControllerSplitBehavior::tile(),
+        preferred_display_mode=@UIKit.UISplitViewControllerDisplayMode::one_beside_secondary(),
+        min_primary_width=200.0,
+        max_primary_width=360.0,
+        preferred_primary_width=260.0,
+      ).unwrap()
+      assert_eq(svc.style(), @UIKit.UISplitViewControllerStyle::double_column())
+      assert_eq(svc.minimum_primary_column_width(), 200.0)
+      assert_eq(svc.maximum_primary_column_width(), 360.0)
+      assert_eq(svc.preferred_primary_column_width(), 260.0)
+      assert_true(
+        svc.view_controller_for_column(
+          @UIKit.UISplitViewControllerColumn::primary(),
+        )
+        is Some(_),
+      )
+      assert_true(
+        svc.view_controller_for_column(
+          @UIKit.UISplitViewControllerColumn::secondary(),
+        )
+        is Some(_),
+      )
+      let shown_cols : Array[@UIKit.UISplitViewControllerColumn] = []
+      let split_sub = svc.on_column_visibility_change(
+        on_show=fn(c) { shown_cols.push(c) },
+        collapse_top_column=fn(proposed) { proposed },
+      )
+      assert_true(split_sub.is_active())
+      assert_true(svc.delegate() is Some(_))
+      split_sub.cancel()
+      assert_false(split_sub.is_active())
+      assert_true(svc.delegate() is None)
+    }
+  } else {
+    let stub_view = @UIKit.UIView::from_object(
+      @Foundation.NSObject::new().as_object(),
+    )
+    let sa_sub = stub_view.on_safe_area_change(fn(_ins) { () })
+    assert_false(sa_sub.is_active())
+    let stub_vc = @UIKit.UIViewController::from_object(
+      @Foundation.NSObject::new().as_object(),
+    )
+    let vc_sa_sub = stub_vc.on_safe_area_change(fn(_ins) { () })
+    assert_false(vc_sa_sub.is_active())
+    let stub_sv = @UIKit.UIScrollView::from_object(
+      @Foundation.NSObject::new().as_object(),
+    )
+    let sv_sub = stub_sv.on_did_scroll(fn(_s) { () })
+    assert_false(sv_sub.is_active())
+    assert_true(
+      @UIKit.UISplitViewController::double_column(stub_vc, stub_vc) is None,
+    )
+    let stub_svc = @UIKit.UISplitViewController::from_object(
+      @Foundation.NSObject::new().as_object(),
+    )
+    let split_sub = stub_svc.on_column_visibility_change()
+    assert_false(split_sub.is_active())
+  }
+}
+
+///|
+fn attach_multi_trait_on_ephemeral_view() -> @Objc2Runtime.Subscription {
+  let v = @UIKit.UIView::new()
+  v.on_trait_changes(fn(_v, _snap) { () })
+}
+
+///|
+test "UIKit keyboard hide/offscreen/non-local, IME markedTextRange, and multi-trait registerForTraitChanges" {
+  if @UIKit.is_uikit_available() {
+    // 1. KeyboardFrameEvent: begin_frame, offscreen dismiss, UIKeyboardWillHide, dedup, is_local=false
+    let win = @UIKit.UIWindow::new_with_frame(
+      @CoreFoundation.CGRect::new(0.0, 0.0, 390.0, 844.0),
+    )
+    let v = @UIKit.UIView::new_with_frame(
+      @CoreFoundation.CGRect::new(0.0, 0.0, 390.0, 844.0),
+    )
+    win.as_uiview().add_subview(v)
+    defer @Objc2Runtime.keep_alive(win)
+    defer @Objc2Runtime.keep_alive(v)
+
+    let view_events : Array[@UIKit.KeyboardFrameEvent] = []
+    let global_events : Array[@UIKit.KeyboardFrameEvent] = []
+    let vsub = v.on_keyboard_frame_change(fn(ev) { view_events.push(ev) })
+    let gsub = @UIKit.on_keyboard_frame_change(fn(ev) { global_events.push(ev) })
+    let change_name = @UIKit.ui_keyboard_will_change_frame_notification().unwrap_or(
+      "UIKeyboardWillChangeFrameNotification",
+    )
+    let hide_name = @UIKit.ui_keyboard_will_hide_notification().unwrap_or(
+      "UIKeyboardWillHideNotification",
+    )
+    let begin_key = @UIKit.ui_keyboard_frame_begin_user_info_key().unwrap_or(
+      "UIKeyboardFrameBeginUserInfoKey",
+    )
+    let end_key = @UIKit.ui_keyboard_frame_end_user_info_key().unwrap_or(
+      "UIKeyboardFrameEndUserInfoKey",
+    )
+    let local_key = @UIKit.ui_keyboard_is_local_user_info_key().unwrap_or(
+      "UIKeyboardIsLocalUserInfoKey",
+    )
+    let center = @Foundation.NSNotificationCenter::default_center()
+    let post_kb = fn(
+      notif : String,
+      begin_rect : @CoreFoundation.CGRect,
+      end_rect : @CoreFoundation.CGRect,
+      local_flag : Bool,
+    ) {
+      let info = @Foundation.NSMutableDictionary::new()
+      info.set_object_for_key(
+        @UIKit.ns_value_value_with_cg_rect(begin_rect).as_nsobject(),
+        @Foundation.NSString::of(begin_key).as_nsobject(),
+      )
+      info.set_object_for_key(
+        @UIKit.ns_value_value_with_cg_rect(end_rect).as_nsobject(),
+        @Foundation.NSString::of(end_key).as_nsobject(),
+      )
+      info.set_object_for_key(
+        @Foundation.NSNumber::number_with_bool(local_flag).as_nsobject(),
+        @Foundation.NSString::of(local_key).as_nsobject(),
+      )
+      center.post_notification_name(
+        @Foundation.NSString::of(notif),
+        user_info=info.as_nsdictionary(),
+      )
+    }
+
+    // Show keyboard at bottom
+    let sb = @UIKit.UIScreen::main_screen().bounds()
+    let screen_h = if sb.size.height > 0.0 { sb.size.height } else { 844.0 }
+    let offscreen_rect = @CoreFoundation.CGRect::new(
+      0.0, screen_h, 390.0, 300.0,
+    )
+    let shown_rect = @CoreFoundation.CGRect::new(0.0, 544.0, 390.0, 300.0)
+    post_kb(change_name, offscreen_rect, shown_rect, true)
+    assert_eq(view_events.length(), 1)
+    assert_true(view_events[0].is_visible())
+    assert_eq(view_events[0].begin_frame, offscreen_rect)
+    assert_eq(view_events[0].height, 300.0)
+    assert_true(view_events[0].is_local)
+    assert_eq(global_events.length(), 1)
+    assert_true(global_events[0].is_visible())
+
+    // Off-screen dismiss via WillChangeFrame, followed by duplicate WillHide (must dedup!)
+    post_kb(change_name, shown_rect, offscreen_rect, true)
+    post_kb(hide_name, shown_rect, offscreen_rect, true)
+    assert_eq(view_events.length(), 2)
+    assert_false(view_events[1].is_visible())
+    assert_eq(view_events[1].height, 0.0)
+    assert_eq(global_events.length(), 2)
+    assert_false(global_events[1].is_visible())
+    assert_eq(global_events[1].height, 0.0)
+
+    // Floating iPad keyboard dismiss: WillHide fires even when end_frame.origin.y < screen_h
+    let float_rect = @CoreFoundation.CGRect::new(20.0, 400.0, 350.0, 260.0)
+    post_kb(change_name, offscreen_rect, float_rect, true)
+    assert_true(view_events[2].is_visible())
+    post_kb(hide_name, float_rect, float_rect, true)
+    assert_eq(view_events.length(), 4)
+    assert_false(view_events[3].is_visible())
+    assert_eq(view_events[3].height, 0.0)
+
+    // Non-local Split View keyboard (is_local = false) yields height = 0.0
+    post_kb(change_name, offscreen_rect, shown_rect, false)
+    assert_eq(view_events.length(), 5)
+    assert_false(view_events[4].is_local)
+    assert_eq(view_events[4].height, 0.0)
+
+    ignore(v.dismiss_keyboard())
+    vsub.cancel()
+    gsub.cancel()
+
+    // 2. IME markedTextRange on UITextView and UITextField
+    let tv = @UIKit.UITextView::new()
+    tv.as_uiview().set_frame(@CoreFoundation.CGRect::new(0.0, 0.0, 240.0, 80.0))
+    v.add_subview(tv.as_uiview())
+    assert_false(tv.has_marked_text())
+    assert_eq(tv.marked_range(), None)
+    assert_eq(tv.marked_text(), None)
+    assert_true(tv.set_text_unless_composing("abc"))
+    assert_false(tv.set_text_unless_composing("abc"))
+
+    let tv_committed : Array[String] = []
+    let tv_sub = tv.on_committed_text_changed(fn(_view, txt) {
+      tv_committed.push(txt)
+    })
+    let tv_ti = tv.as_uitextinput()
+    tv_ti.set_marked_text(
+      Some(@Foundation.NSString::of("ni")),
+      selected_range=@Foundation.NSRange::new(0UL, 2UL),
+    )
+    assert_true(tv.has_marked_text())
+    assert_eq(tv.marked_text(), Some("ni"))
+    match tv.marked_range() {
+      Some((_, len)) => assert_eq(len, 2)
+      None => fail("expected UITextView marked_range")
+    }
+    assert_false(tv.set_text_unless_composing("blocked"))
+    let tv_notif = @UIKit.ui_text_view_text_did_change_notification().unwrap_or(
+      "UITextViewTextDidChangeNotification",
+    )
+    center.post_notification_name(
+      @Foundation.NSString::of(tv_notif),
+      object=tv.as_nsobject(),
+    )
+    assert_eq(tv_committed.length(), 0)
+    tv_ti.unmark_text()
+    assert_false(tv.has_marked_text())
+    assert_eq(tv.marked_text(), None)
+    let before_tv_post = tv_committed.length()
+    center.post_notification_name(
+      @Foundation.NSString::of(tv_notif),
+      object=tv.as_nsobject(),
+    )
+    assert_eq(tv_committed.length(), before_tv_post + 1)
+    assert_true(tv.set_text_unless_composing("final"))
+    tv_sub.cancel()
+
+    let tf = @UIKit.UITextField::new_with_frame(
+      @CoreFoundation.CGRect::new(0.0, 90.0, 240.0, 36.0),
+    )
+    v.add_subview(tf.as_uiview())
+    assert_false(tf.has_marked_text())
+    assert_eq(tf.marked_range(), None)
+    assert_eq(tf.marked_text(), None)
+    assert_true(tf.set_text_unless_composing("hello"))
+    assert_false(tf.set_text_unless_composing("hello"))
+    let tf_sub = tf.on_committed_text_changed(fn(_f, _s) { () })
+    assert_true(tf_sub.is_active())
+    tf_sub.cancel()
+
+    // 3. Multi-trait UITraitSnapshot + registerForTraitChanges (dark, size class, Dynamic Type)
+    let snap0 = v.trait_snapshot()
+    assert_true(snap0.dynamic_type_scale > 0.0)
+    assert_true(snap0.display_scale >= 1.0)
+
+    let all_snaps : Array[@UIKit.UITraitSnapshot] = []
+    let size_changes : Array[
+      (@UIKit.UIUserInterfaceSizeClass, @UIKit.UIUserInterfaceSizeClass),
+    ] = []
+    let type_changes : Array[(String, Double)] = []
+    let sub_all = v.on_trait_changes(fn(_view, snap) { all_snaps.push(snap) })
+    let sub_size = v.on_size_class_change(fn(_view, h, vert) {
+      size_changes.push((h, vert))
+    })
+    let sub_type = v.on_content_size_category_change(fn(_view, cat, scale) {
+      type_changes.push((cat, scale))
+    })
+    assert_true(sub_all.is_active())
+    assert_true(sub_size.is_active())
+    assert_true(sub_type.is_active())
+
+    let ov = v.trait_overrides().as_uimutabletraits()
+    ov.set_user_interface_style(@UIKit.UIUserInterfaceStyle::dark())
+    ov.set_horizontal_size_class(@UIKit.UIUserInterfaceSizeClass::compact())
+    ov.set_preferred_content_size_category(
+      "UICTContentSizeCategoryAccessibilityXL",
+    )
+    v.layout_if_needed()
+    ov.set_horizontal_size_class(@UIKit.UIUserInterfaceSizeClass::regular())
+    v.layout_if_needed()
+
+    let snap_after = v.trait_snapshot()
+    assert_true(snap_after.is_dark)
+    assert_eq(
+      snap_after.horizontal_size_class,
+      @UIKit.UIUserInterfaceSizeClass::regular(),
+    )
+    assert_eq(
+      snap_after.preferred_content_size_category,
+      "UICTContentSizeCategoryAccessibilityXL",
+    )
+    assert_true(snap_after.dynamic_type_scale > 1.2)
+    assert_true(all_snaps.length() >= 1)
+    assert_true(size_changes.length() >= 1)
+    assert_true(type_changes.length() >= 1)
+
+    sub_all.cancel()
+    sub_size.cancel()
+    sub_type.cancel()
+    assert_false(sub_all.is_active())
+
+    let vc = @UIKit.UIViewController::new()
+    let vc_snap = vc.trait_snapshot()
+    assert_true(vc_snap.dynamic_type_scale > 0.0)
+    let vc_sub1 = vc.on_trait_changes(fn(_c, _s) { () })
+    let vc_sub2 = vc.on_user_interface_style_change(fn(_c) { () })
+    assert_true(vc_sub1.is_active())
+    assert_true(vc_sub2.is_active())
+    vc_sub1.cancel()
+    vc_sub2.cancel()
+
+    let ephem_t = @Objc2Runtime.autoreleasepool(fn() {
+      attach_multi_trait_on_ephemeral_view()
+    })
+    @Objc2Runtime.drain_deferred_releases()
+    assert_false(ephem_t.is_active())
+  } else {
+    let stub_view = @UIKit.UIView::from_object(
+      @Foundation.NSObject::new().as_object(),
+    )
+    let stub_tf = @UIKit.UITextField::from_object(
+      @Foundation.NSObject::new().as_object(),
+    )
+    let stub_tv = @UIKit.UITextView::from_object(
+      @Foundation.NSObject::new().as_object(),
+    )
+    let stub_vc = @UIKit.UIViewController::from_object(
+      @Foundation.NSObject::new().as_object(),
+    )
+    assert_false(stub_view.dismiss_keyboard())
+    assert_false(stub_tf.has_marked_text())
+    assert_eq(stub_tf.marked_range(), None)
+    assert_eq(stub_tf.marked_text(), None)
+    assert_false(stub_tf.set_text_unless_composing("x"))
+    assert_false(
+      stub_tf.on_committed_text_changed(fn(_f, _s) { () }).is_active(),
+    )
+    assert_false(stub_tv.has_marked_text())
+    assert_eq(stub_tv.marked_range(), None)
+    assert_eq(stub_tv.marked_text(), None)
+    assert_false(stub_tv.set_text_unless_composing("x"))
+    assert_false(
+      stub_tv.on_committed_text_changed(fn(_v, _s) { () }).is_active(),
+    )
+    assert_eq(stub_view.trait_snapshot().dynamic_type_scale, 1.0)
+    assert_eq(stub_vc.trait_snapshot().dynamic_type_scale, 1.0)
+    assert_false(stub_view.on_trait_changes(fn(_v, _s) { () }).is_active())
+    assert_false(
+      stub_view.on_size_class_change(fn(_v, _h, _vt) { () }).is_active(),
+    )
+    assert_false(
+      stub_view
+      .on_content_size_category_change(fn(_v, _c, _sc) { () })
+      .is_active(),
+    )
+    assert_false(stub_vc.on_trait_changes(fn(_c, _s) { () }).is_active())
+    assert_false(
+      stub_vc.on_user_interface_style_change(fn(_c) { () }).is_active(),
+    )
+  }
+}

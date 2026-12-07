@@ -2222,3 +2222,427 @@ test "dropped NSApplication::on_appearance_change and anonymous targets do not U
   s1.cancel()
   s2.cancel()
 }
+
+///|
+test "Perceus-safe interior-pointer overlays: NSColor, NSImage, NSBitmapImageRep, NSBezierPath, NSColorSpace, NSView border" {
+  // Stress temporary chained calls + deferred release draining to catch any UAF under ASan.
+  let layer = @QuartzCore.CALayer::new()
+  for i in 0..<64 {
+    let a = (i % 10).to_double() / 10.0
+    @Objc2Runtime.autoreleasepool(fn() {
+      @AppKit.NSColor::color_with_srgb_red(0.8, green=0.2, blue=0.4, alpha=a).with_cg_color(fn(
+          cg,
+        ) {
+          layer.set_border_color(Some(cg))
+        },
+      )
+    })
+    @Objc2Runtime.drain_deferred_releases()
+  }
+
+  // retained_cg_color outlives temporary NSColor after pool + deferred release drain.
+  let kept_color : Ref[@Objc2Runtime.CFRetained[@CoreGraphics.CGColor]?] = {
+    val: None,
+  }
+  @Objc2Runtime.autoreleasepool(fn() {
+    kept_color.val = @AppKit.NSColor::color_with_srgb_red(
+      0.1,
+      green=0.5,
+      blue=0.9,
+      alpha=0.75,
+    ).retained_cg_color()
+  })
+  @Objc2Runtime.drain_deferred_releases()
+  let kc = need(kept_color.val, "retained NSColor CGColor")
+  let kc_alpha = kc.with_raw(fn(cg) {
+    layer.set_background_color(Some(cg))
+    @CoreGraphics.cg_color_get_alpha(Some(cg))
+  })
+  assert_true((kc_alpha - 0.75).abs() < 1.0e-3)
+
+  // Temporary NSBitmapImageRep -> to_rgba_bytes / with_cg_image / retained_cg_image / with_bitmap_data_raw
+  let rgba = b"\xFF\x00\x80\xFF\x00\xFF\x00\xFF\x00\x00\xFF\xFF\xFF\xFF\xFF\xFF"
+  let cg_src = need(
+    @CoreGraphics.CGImage::create_rgba8(2, 2, rgba, premultiplied=false),
+    "create_rgba8",
+  )
+  let rep_rgba = cg_src.with_raw(fn(raw) {
+    @AppKit.NSBitmapImageRep::alloc().init_with_cg_image(raw).to_rgba_bytes()
+  })
+  let (rw, rh, rbytes) = need(rep_rgba, "NSBitmapImageRep::to_rgba_bytes")
+  assert_eq((rw, rh), (2, 2))
+  assert_eq(rbytes.length(), 16)
+  assert_eq(rbytes[0], b'\xFF')
+  assert_eq(rbytes[3], b'\xFF')
+
+  let kept_rep_img : Ref[@Objc2Runtime.CFRetained[@CoreGraphics.CGImage]?] = {
+    val: None,
+  }
+  let mut bitmap_bytes_len = 0L
+  @Objc2Runtime.autoreleasepool(() => {
+    let rep = cg_src.with_raw(fn(raw) {
+      @AppKit.NSBitmapImageRep::alloc().init_with_cg_image(raw)
+    })
+    kept_rep_img.val = rep.retained_cg_image()
+    bitmap_bytes_len = rep.with_bitmap_data_raw((ptr, len) => {
+      assert_false(ptr.is_null())
+      len
+    })
+  })
+  @Objc2Runtime.drain_deferred_releases()
+  assert_true(bitmap_bytes_len >= 16L)
+  let kri = need(kept_rep_img.val, "retained NSBitmapImageRep CGImage")
+  assert_eq(
+    kri.with_raw(fn(cg) { @CoreGraphics.cg_image_get_width(Some(cg)) }),
+    2UL,
+  )
+
+  // Temporary NSImage from PNG bytes -> to_rgba_bytes / retained_cg_image
+  let png_1x1 : Bytes = b"\x89PNG\r\n\x1a\n\x00\x00\x00\rIHDR\x00\x00\x00\x01\x00\x00\x00\x01\x08\x06\x00\x00\x00\x1f\x15\xc4\x89\x00\x00\x00\nIDATx\x9cc\x00\x01\x00\x00\x05\x00\x01\r\n-\xb4\x00\x00\x00\x00IEND\xaeB`\x82"
+  let img_res = need(
+    @AppKit.NSImage::from_bytes(png_1x1).unwrap().to_rgba_bytes(),
+    "NSImage::to_rgba_bytes",
+  )
+  assert_eq((img_res.0, img_res.1), (1, 1))
+  assert_eq(img_res.2.length(), 4)
+  let kept_nsimg : Ref[@Objc2Runtime.CFRetained[@CoreGraphics.CGImage]?] = {
+    val: None,
+  }
+  @Objc2Runtime.autoreleasepool(fn() {
+    kept_nsimg.val = @AppKit.NSImage::from_bytes(png_1x1)
+      .unwrap()
+      .retained_cg_image()
+  })
+  @Objc2Runtime.drain_deferred_releases()
+  let kni = need(kept_nsimg.val, "retained NSImage CGImage")
+  assert_eq(
+    kni.with_raw(fn(cg) { @CoreGraphics.cg_image_get_width(Some(cg)) }),
+    1UL,
+  )
+
+  // Temporary NSBezierPath -> with_cg_path & retained_cg_path
+  let path_non_empty = @AppKit.NSBezierPath::bezier_path_with_rect(
+    @CoreFoundation.CGRect::new(0.0, 0.0, 24.0, 12.0),
+  ).with_cg_path(fn(p) { !@CoreGraphics.cg_path_is_empty(Some(p)) })
+  assert_true(path_non_empty)
+  let kept_path : Ref[@Objc2Runtime.CFRetained[@CoreGraphics.CGPath]?] = {
+    val: None,
+  }
+  @Objc2Runtime.autoreleasepool(fn() {
+    kept_path.val = @AppKit.NSBezierPath::bezier_path_with_rect(
+      @CoreFoundation.CGRect::new(0.0, 0.0, 16.0, 16.0),
+    ).retained_cg_path()
+  })
+  @Objc2Runtime.drain_deferred_releases()
+  let kp = need(kept_path.val, "retained NSBezierPath CGPath")
+  assert_false(kp.with_raw(fn(p) { @CoreGraphics.cg_path_is_empty(Some(p)) }))
+
+  // NSColorSpace -> with_cg_color_space & retained_cg_color_space
+  let comps = @AppKit.NSColorSpace::s_rgb_color_space().with_cg_color_space(fn(
+    cs_opt,
+  ) {
+    match cs_opt {
+      Some(cs) =>
+        @CoreGraphics.cg_color_space_get_number_of_components(Some(cs))
+      None => 0UL
+    }
+  })
+  assert_eq(comps, 3UL)
+  let kept_cs = need(
+    @AppKit.NSColorSpace::s_rgb_color_space().retained_cg_color_space(),
+    "retained NSColorSpace CGColorSpace",
+  )
+  assert_eq(
+    kept_cs.with_raw(fn(cs) {
+      @CoreGraphics.cg_color_space_get_number_of_components(Some(cs))
+    }),
+    3UL,
+  )
+
+  // NSView::set_border_color_rgba preserves borderWidth & set_border_nscolor is safe on temporary NSColor
+  let view = @AppKit.NSView::with_frame(
+    @CoreFoundation.CGRect::new(0.0, 0.0, 40.0, 40.0),
+  )
+  let vlayer = need(view.ensure_layer(), "NSView layer")
+  vlayer.set_border_width(2.5)
+  view.set_border_color_rgba(0.3, 0.6, 0.9, 1.0)
+  assert_eq(vlayer.border_width(), 2.5)
+  view.set_border_nscolor(
+    Some(
+      @AppKit.NSColor::color_with_srgb_red(0.5, green=0.2, blue=0.7, alpha=0.8),
+    ),
+  )
+  assert_eq(vlayer.border_width(), 2.5)
+  view.set_border_nscolor(None)
+
+  // NSPasteboard set_rgba / get_rgba round-trip (uses Perceus-safe to_rgba_bytes)
+  let pb = @AppKit.NSPasteboard::pasteboard_with_unique_name()
+  assert_true(pb.set_rgba(2, 2, rgba))
+  let (pw, ph, pbytes) = need(pb.get_rgba(), "NSPasteboard::get_rgba")
+  assert_eq((pw, ph), (2, 2))
+  assert_eq(pbytes.length(), 16)
+}
+
+///|
+fn attach_split_item_kvo_on_ephemeral() -> @Objc2Runtime.Subscription {
+  let v = @AppKit.NSView::with_frame(
+    @CoreFoundation.CGRect::new(0.0, 0.0, 200.0, 400.0),
+  )
+  let item = @AppKit.NSSplitViewItem::sidebar(v)
+  item.on_collapsed_change(fn(_) { () })
+}
+
+///|
+test "AppKit NSSplitViewController::two_column, NSSplitViewItem::{sidebar, content_pane, on_collapsed_change}" {
+  ignore(@AppKit.ns_app())
+  let sidebar_view = @AppKit.NSView::with_frame(
+    @CoreFoundation.CGRect::new(0.0, 0.0, 220.0, 480.0),
+  )
+  let detail_view = @AppKit.NSView::with_frame(
+    @CoreFoundation.CGRect::new(0.0, 0.0, 600.0, 480.0),
+  )
+  let sidebar = @AppKit.NSSplitViewItem::sidebar(
+    sidebar_view,
+    min_width=180.0,
+    max_width=320.0,
+    can_collapse=true,
+    full_height=true,
+  )
+  let detail = @AppKit.NSSplitViewItem::content_pane(
+    detail_view,
+    min_width=260.0,
+  )
+  assert_eq(sidebar.minimum_thickness(), 180.0)
+  assert_eq(sidebar.maximum_thickness(), 320.0)
+  assert_true(sidebar.can_collapse())
+  assert_true(sidebar.allows_full_height_layout())
+  assert_eq(detail.minimum_thickness(), 260.0)
+
+  let svc = @AppKit.NSSplitViewController::two_column(sidebar, detail)
+  assert_eq(svc.split_view_items().count(), 2UL)
+
+  let transitions : Array[Bool] = []
+  let sub = sidebar.on_collapsed_change(fn(collapsed) {
+    transitions.push(collapsed)
+  })
+  assert_true(sub.is_active())
+  sidebar.set_collapsed(true)
+  assert_true(sidebar.is_collapsed())
+  sidebar.set_collapsed(false)
+  assert_false(sidebar.is_collapsed())
+  assert_eq(transitions, [true, false])
+  sub.cancel()
+  assert_false(sub.is_active())
+
+  // KVO subscription auto-cleans up when NSSplitViewItem deallocates
+  let ephem_sub = @Objc2Runtime.autoreleasepool(fn() {
+    attach_split_item_kvo_on_ephemeral()
+  })
+  @Objc2Runtime.drain_deferred_releases()
+  assert_false(ephem_sub.is_active())
+}
+
+///|
+fn attach_win_appearance_kvo_on_ephemeral() -> @Objc2Runtime.Subscription {
+  let win = @AppKit.NSWindow::alloc().init_with_content_rect(
+    @CoreFoundation.CGRect::new(0.0, 0.0, 200.0, 120.0),
+    style_mask=@AppKit.NSWindowStyleMask::titled(),
+    backing=@AppKit.NSBackingStoreType::buffered(),
+    defer_=false,
+  )
+  win.set_released_when_closed(false)
+  win.on_effective_appearance_change(fn(_w, _dark) { () })
+}
+
+///|
+test "AppKit NSScrollView::set_scroll_axes & set_locked_content_size prevent cross-axis wheel capture" {
+  ignore(@AppKit.ns_app())
+  let sv = @AppKit.NSScrollView::alloc().init_with_frame(
+    @CoreFoundation.CGRect::new(0.0, 0.0, 300.0, 120.0),
+  )
+  let clip = @AppKit.NSClipView::flipped()
+  sv.set_content_view(clip)
+  let doc = @AppKit.NSView::flipped_with_frame(
+    @CoreFoundation.CGRect::new(0.0, 0.0, 300.0, 120.0),
+  )
+  sv.set_document_view(Some(doc))
+
+  // 1. Horizontal-only scroll view locks vertical elasticity + clamps doc height <= clip height
+  sv.set_scroll_axes(horizontal=true, vertical=false)
+  assert_true(sv.has_horizontal_scroller())
+  assert_false(sv.has_vertical_scroller())
+  assert_eq(
+    sv.horizontal_scroll_elasticity(),
+    @AppKit.NSScrollElasticity::automatic(),
+  )
+  assert_eq(sv.vertical_scroll_elasticity(), @AppKit.NSScrollElasticity::none())
+  sv.set_locked_content_size(820.0, 260.0)
+  let clip_h = sv.content_view().as_nsview().frame().size.height
+  let doc_h_sz = doc.frame().size
+  assert_eq(doc_h_sz.width, 820.0)
+  assert_true(clip_h > 0.0)
+  assert_true(doc_h_sz.height <= clip_h)
+
+  // 2. Vertical-only scroll view locks horizontal elasticity + clamps doc width <= clip width
+  sv.set_scroll_axes(horizontal=false, vertical=true)
+  assert_false(sv.has_horizontal_scroller())
+  assert_true(sv.has_vertical_scroller())
+  assert_eq(
+    sv.horizontal_scroll_elasticity(),
+    @AppKit.NSScrollElasticity::none(),
+  )
+  assert_eq(
+    sv.vertical_scroll_elasticity(),
+    @AppKit.NSScrollElasticity::automatic(),
+  )
+  sv.set_locked_content_size(640.0, 900.0)
+  let clip_w = sv.content_view().as_nsview().frame().size.width
+  let doc_v_sz = doc.frame().size
+  assert_true(clip_w > 0.0)
+  assert_true(doc_v_sz.width <= clip_w)
+  assert_eq(doc_v_sz.height, 900.0)
+
+  // 3. Bidirectional scroll view preserves both axes unclamped
+  sv.set_scroll_axes(horizontal=true, vertical=true)
+  assert_eq(
+    sv.horizontal_scroll_elasticity(),
+    @AppKit.NSScrollElasticity::automatic(),
+  )
+  assert_eq(
+    sv.vertical_scroll_elasticity(),
+    @AppKit.NSScrollElasticity::automatic(),
+  )
+  sv.set_locked_content_size(640.0, 900.0)
+  let doc_both = doc.frame().size
+  assert_eq(doc_both.width, 640.0)
+  assert_eq(doc_both.height, 900.0)
+}
+
+///|
+test "AppKit IME markedText helpers (NSTextView / NSTextField) and NSWindow::on_effective_appearance_change" {
+  ignore(@AppKit.ns_app())
+  // 1. NSTextView IME composition lifecycle
+  let tv = @AppKit.NSTextView::alloc().init_with_frame(
+    @CoreFoundation.CGRect::new(0.0, 0.0, 240.0, 80.0),
+  )
+  assert_false(tv.has_marked_text())
+  assert_eq(tv.marked_range(), None)
+  assert_eq(tv.marked_text(), None)
+  assert_true(tv.set_text_unless_composing("hi"))
+  assert_false(tv.set_text_unless_composing("hi"))
+
+  let committed_tv : Array[String] = []
+  let tv_sub = tv.on_committed_text_changed(fn(_v, s) { committed_tv.push(s) })
+  let client = tv.as_nstextinputclient()
+  client.set_marked_text(
+    @Foundation.NSString::of("nihao").as_nsobject(),
+    selected_range=@Foundation.NSRange::new(0UL, 5UL),
+    replacement_range=@Foundation.NSRange::new(0x7fffffffffffffffUL, 0UL),
+  )
+  assert_true(tv.has_marked_text())
+  assert_eq(tv.marked_text(), Some("nihao"))
+  match tv.marked_range() {
+    Some((_, len)) => assert_eq(len, 5)
+    None => fail("expected marked_range during composition")
+  }
+  // Programmatic controlled sync is skipped while IME is composing
+  assert_false(tv.set_text_unless_composing("overwrite"))
+  let center = @Foundation.NSNotificationCenter::default_center()
+  let text_change_name = @AppKit.ns_text_did_change_notification().unwrap_or(
+    "NSTextDidChangeNotification",
+  )
+  center.post_notification_name(
+    @Foundation.NSString::of(text_change_name),
+    object=tv.as_nsobject(),
+  )
+  assert_eq(committed_tv.length(), 0)
+
+  // Unmarking commits and re-enables committed callbacks + controlled sync
+  client.unmark_text()
+  assert_false(tv.has_marked_text())
+  assert_eq(tv.marked_range(), None)
+  assert_eq(tv.marked_text(), None)
+  let before_post = committed_tv.length()
+  center.post_notification_name(
+    @Foundation.NSString::of(text_change_name),
+    object=tv.as_nsobject(),
+  )
+  assert_eq(committed_tv.length(), before_post + 1)
+  assert_true(tv.set_text_unless_composing("done"))
+  assert_eq(tv.as_nstext().string(), "done")
+  tv_sub.cancel()
+
+  // 2. NSTextField without active field editor + with active field editor in a window
+  let tf = @AppKit.NSTextField::new_with_frame(
+    @CoreFoundation.CGRect::new(0.0, 0.0, 200.0, 24.0),
+  )
+  assert_false(tf.has_marked_text())
+  assert_eq(tf.marked_range(), None)
+  assert_eq(tf.marked_text(), None)
+  assert_true(tf.set_text_unless_composing("hello"))
+  assert_false(tf.set_text_unless_composing("hello"))
+  let win = @AppKit.NSWindow::alloc().init_with_content_rect(
+    @CoreFoundation.CGRect::new(0.0, 0.0, 320.0, 200.0),
+    style_mask=@AppKit.NSWindowStyleMask::titled(),
+    backing=@AppKit.NSBackingStoreType::buffered(),
+    defer_=false,
+  )
+  win.set_released_when_closed(false)
+  match win.content_view() {
+    Some(cv) => cv.add_subview(tf.as_nsview())
+    None => ()
+  }
+  ignore(win.make_first_responder(Some(tf.as_nsresponder())))
+  let committed_tf : Array[String] = []
+  let tf_sub = tf.on_committed_change(fn(_f, s) { committed_tf.push(s) })
+  match tf.as_nscontrol().current_editor() {
+    Some(ed) =>
+      match @AppKit.NSTextView::cast(ed) {
+        Some(ed_tv) => {
+          ed_tv
+          .as_nstextinputclient()
+          .set_marked_text(
+            @Foundation.NSString::of("zhong").as_nsobject(),
+            selected_range=@Foundation.NSRange::new(0UL, 5UL),
+            replacement_range=@Foundation.NSRange::new(
+              0x7fffffffffffffffUL, 0UL,
+            ),
+          )
+          assert_true(tf.has_marked_text())
+          assert_eq(tf.marked_text(), Some("zhong"))
+          assert_false(tf.set_text_unless_composing("blocked"))
+          ed_tv.as_nstextinputclient().unmark_text()
+          assert_false(tf.has_marked_text())
+        }
+        None => ()
+      }
+    None => ()
+  }
+  tf_sub.cancel()
+
+  // 3. NSWindow::on_effective_appearance_change KVO + dealloc cleanup
+  let win_modes : Array[Bool] = []
+  let win_sub = win.on_effective_appearance_change(fn(_w, is_dark) {
+    win_modes.push(is_dark)
+  })
+  assert_true(win_sub.is_active())
+  let aqua = @AppKit.NSAppearance::appearance_named("NSAppearanceNameAqua")
+  let dark_aqua = @AppKit.NSAppearance::appearance_named(
+    "NSAppearanceNameDarkAqua",
+  )
+  win.as_nsappearancecustomization().set_appearance(aqua)
+  win.as_nsappearancecustomization().set_appearance(dark_aqua)
+  win.as_nsappearancecustomization().set_appearance(aqua)
+  assert_true(win_modes.length() >= 2)
+  assert_true(win_modes.contains(true))
+  assert_true(win_modes.contains(false))
+  win_sub.cancel()
+  assert_false(win_sub.is_active())
+  win.close()
+
+  let ephem_win_sub = @Objc2Runtime.autoreleasepool(fn() {
+    attach_win_appearance_kvo_on_ephemeral()
+  })
+  @Objc2Runtime.drain_deferred_releases()
+  assert_false(ephem_win_sub.is_active())
+}

@@ -115,6 +115,32 @@ pub fn UIView::set_background_rgba(
 }
 
 ///|
+/// Set `self.layer` border color from sRGB `(r, g, b, a)` without modifying
+/// `borderWidth`.
+pub fn UIView::set_border_color_rgba(
+  self : UIView,
+  r : Double,
+  g : Double,
+  b : Double,
+  a : Double,
+) -> Unit {
+  guard is_uikit_available() else { return () }
+  self.layer().set_border_color_rgba(r, g, b, a)
+}
+
+///|
+/// Set `self.layer` border color from a `UIColor?` safely (Perceus-safe even on
+/// temporary `UIColor` values) without modifying `borderWidth`.
+pub fn UIView::set_border_uicolor(self : UIView, color : UIColor?) -> Unit {
+  guard is_uikit_available() else { return () }
+  let layer = self.layer()
+  match color {
+    Some(c) => c.with_cg_color(fn(cg) { layer.set_border_color(Some(cg)) })
+    None => layer.set_border_color(None)
+  }
+}
+
+///|
 /// Set `self.layer` border color `(r, g, b, a)` and `width` in points.
 pub fn UIView::set_border_rgba(
   self : UIView,
@@ -126,10 +152,7 @@ pub fn UIView::set_border_rgba(
 ) -> Unit {
   guard is_uikit_available() else { return () }
   let layer = self.layer()
-  match @CoreGraphics.cg_color_srgb(r, g, b, a) {
-    Some(c) => c.with_raw(fn(raw) { layer.set_border_color(Some(raw)) })
-    None => ()
-  }
+  layer.set_border_color_rgba(r, g, b, a)
   layer.set_border_width(width)
 }
 

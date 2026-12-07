@@ -1015,6 +1015,172 @@ pub fn UITextView::set_selection_range(
 }
 
 ///|
+fn ui_text_input_marked_range(ti : UITextInput) -> (Int32, Int32)? {
+  match ti.marked_text_range() {
+    Some(range) => {
+      let doc_start = ti.beginning_of_document()
+      let start = ti
+        .offset_from_position(doc_start, to_position=range.start())
+        .to_int()
+      let len = ti
+        .offset_from_position(range.start(), to_position=range.end())
+        .to_int()
+      if len > 0 {
+        Some((start, len))
+      } else {
+        None
+      }
+    }
+    None => None
+  }
+}
+
+///|
+fn ui_text_input_marked_text(ti : UITextInput) -> String? {
+  match ti.marked_text_range() {
+    Some(range) => ti.text_in_range(range)
+    None => None
+  }
+}
+
+///|
+/// Return `true` when `self` currently has uncommitted IME marked/preedit text
+/// (`-[UITextInput markedTextRange] != nil`). Returns `false` on macOS without UIKit.
+pub fn UITextField::has_marked_text(self : UITextField) -> Bool {
+  guard is_uikit_available() else { return false }
+  self.as_uitextinput().marked_text_range() is Some(_)
+}
+
+///|
+/// Return the active IME marked/preedit range `(start, length)` in UTF-16 code
+/// units on `self`, or `None` when not composing or when UIKit is unavailable.
+pub fn UITextField::marked_range(self : UITextField) -> (Int32, Int32)? {
+  guard is_uikit_available() else { return None }
+  ui_text_input_marked_range(self.as_uitextinput())
+}
+
+///|
+/// Return the active IME marked/preedit substring on `self`, or `None` when
+/// not composing or when UIKit is unavailable.
+pub fn UITextField::marked_text(self : UITextField) -> String? {
+  guard is_uikit_available() else { return None }
+  ui_text_input_marked_text(self.as_uitextinput())
+}
+
+///|
+/// Update `self.text` to `text` only when no IME composition is active
+/// (`!self.has_marked_text()`) and the current value differs. Returns `true`
+/// when `self` was updated, `false` when skipped or UIKit is unavailable.
+pub fn UITextField::set_text_unless_composing(
+  self : UITextField,
+  text : String,
+) -> Bool {
+  guard is_uikit_available() else { return false }
+  if self.has_marked_text() || self.text().unwrap_or("") == text {
+    return false
+  }
+  self.set_text(Some(@Foundation.NSString::of(text)))
+  true
+}
+
+///|
+/// Register an `editingChanged` handler on `self` that suppresses intermediate
+/// IME composition events (`field.has_marked_text() == true`), invoking
+/// `handler(field, text)` only on committed text changes.
+/// On macOS without UIKit, returns `Subscription::empty()`.
+pub fn UITextField::on_committed_text_changed(
+  self : UITextField,
+  handler : (UITextField, String) -> Unit,
+) -> @Objc2Runtime.Subscription {
+  self.on_text_changed(fn(tf, txt) {
+    if !tf.has_marked_text() {
+      handler(tf, txt)
+    }
+  })
+}
+
+///|
+/// Return `true` when `self` currently has uncommitted IME marked/preedit text
+/// (`-[UITextInput markedTextRange] != nil`). Returns `false` on macOS without UIKit.
+pub fn UITextView::has_marked_text(self : UITextView) -> Bool {
+  guard is_uikit_available() else { return false }
+  self.as_uitextinput().marked_text_range() is Some(_)
+}
+
+///|
+/// Return the active IME marked/preedit range `(start, length)` in UTF-16 code
+/// units on `self`, or `None` when not composing or when UIKit is unavailable.
+pub fn UITextView::marked_range(self : UITextView) -> (Int32, Int32)? {
+  guard is_uikit_available() else { return None }
+  ui_text_input_marked_range(self.as_uitextinput())
+}
+
+///|
+/// Return the active IME marked/preedit substring on `self`, or `None` when
+/// not composing or when UIKit is unavailable.
+pub fn UITextView::marked_text(self : UITextView) -> String? {
+  guard is_uikit_available() else { return None }
+  ui_text_input_marked_text(self.as_uitextinput())
+}
+
+///|
+/// Update `self.text` to `text` only when no IME composition is active
+/// (`!self.has_marked_text()`) and the current value differs. Returns `true`
+/// when `self` was updated, `false` when skipped or UIKit is unavailable.
+pub fn UITextView::set_text_unless_composing(
+  self : UITextView,
+  text : String,
+) -> Bool {
+  guard is_uikit_available() else { return false }
+  if self.has_marked_text() || self.text().unwrap_or("") == text {
+    return false
+  }
+  self.set_text(text)
+  true
+}
+
+///|
+/// Subscribe to `UITextViewTextDidChangeNotification` for `self`, suppressing
+/// intermediate IME composition callbacks (`view.has_marked_text() == true`)
+/// and invoking `handler(view, text)` only on committed text changes.
+/// On macOS without UIKit, returns `Subscription::empty()`.
+pub fn UITextView::on_committed_text_changed(
+  self : UITextView,
+  handler : (UITextView, String) -> Unit,
+) -> @Objc2Runtime.Subscription {
+  guard is_uikit_available() else { return @Objc2Runtime.Subscription::empty() }
+  let weak_self = @Objc2Runtime.WeakRef::new(self)
+  let name = ui_text_view_text_did_change_notification().unwrap_or(
+    "UITextViewTextDidChangeNotification",
+  )
+  @Foundation.NSNotificationCenter::default_center().on_notification(
+    name,
+    object=self.as_nsobject(),
+    fn(note) {
+      let tv_opt = match note.object() {
+        Some(obj) => Some(UITextView::from_object(obj.as_object()))
+        None => weak_self.get()
+      }
+      match tv_opt {
+        Some(tv) =>
+          if !tv.has_marked_text() {
+            handler(tv, tv.text().unwrap_or(""))
+          }
+        None => ()
+      }
+    },
+  )
+}
+
+///|
+/// Dismiss the active software keyboard inside `self`'s view hierarchy
+/// (`-[UIView endEditing:force]`). Returns `false` on macOS without UIKit.
+pub fn UIView::dismiss_keyboard(self : UIView, force~ : Bool = true) -> Bool {
+  guard is_uikit_available() else { return false }
+  self.end_editing(force)
+}
+
+///|
 /// `true` when the system "Reduce Motion" accessibility setting is enabled
 /// (`UIAccessibilityIsReduceMotionEnabled()`). Returns `false` on macOS without UIKit.
 pub fn is_reduce_motion_enabled() -> Bool {
@@ -1112,18 +1278,30 @@ pub fn UIView::on_display_frame(
 }
 
 ///|
-/// Payload decoded from `UIKeyboardWillChangeFrameNotification`.
+/// Payload decoded from `UIKeyboardWillChangeFrameNotification` and
+/// `UIKeyboardWillHideNotification`.
 #derive(Eq, Debug)
 pub(all) struct KeyboardFrameEvent {
+  /// Starting keyboard frame in screen coordinates (`UIKeyboardFrameBeginUserInfoKey`).
+  begin_frame : @CoreFoundation.CGRect
   /// Target keyboard frame in screen coordinates (`UIKeyboardFrameEndUserInfoKey`).
   end_frame : @CoreFoundation.CGRect
   /// Animation duration in seconds (`UIKeyboardAnimationDurationUserInfoKey`).
   duration : Double
   /// UIKit animation curve raw value (`UIKeyboardAnimationCurveUserInfoKey`).
   animation_curve : Int64
-  /// Effective keyboard height in points (`end_frame.size.height` for global
-  /// observers, or view-overlap height when observed on a `UIView`).
+  /// Whether the keyboard belongs to the current app (`UIKeyboardIsLocalUserInfoKey`,
+  /// `true` when omitted; `false` for another Split View / Slide Over app on iPad).
+  is_local : Bool
+  /// Effective keyboard overlap height in points (`0.0` when dismissed, hidden,
+  /// off-screen, or non-local).
   height : Double
+}
+
+///|
+/// Return `true` when the keyboard is actively overlapping (`self.height > 0.0`).
+pub fn KeyboardFrameEvent::is_visible(self : KeyboardFrameEvent) -> Bool {
+  self.height > 0.0
 }
 
 ///|
@@ -1135,7 +1313,7 @@ pub extend KeyboardFrameEvent with @debug.Debug::{to_repr}
 ///|
 pub impl Show for KeyboardFrameEvent with fn output(self, logger) {
   logger.write_string(
-    "KeyboardFrameEvent(height=\{self.height}, duration=\{self.duration}, curve=\{self.animation_curve})",
+    "KeyboardFrameEvent(height=\{self.height}, duration=\{self.duration}, curve=\{self.animation_curve}, local=\{self.is_local})",
   )
 }
 
@@ -1146,12 +1324,27 @@ pub extend KeyboardFrameEvent with Show::{output, to_string}
 fn decode_keyboard_frame_event(
   note : @Foundation.NSNotification,
   view_opt : UIView?,
+  is_hide~ : Bool = false,
 ) -> KeyboardFrameEvent {
+  let mut begin_frame = @CoreFoundation.CGRect::new(0.0, 0.0, 0.0, 0.0)
   let mut end_frame = @CoreFoundation.CGRect::new(0.0, 0.0, 0.0, 0.0)
   let mut duration = 0.0
   let mut animation_curve = 0L
+  let mut is_local = true
   match note.user_info() {
     Some(info) => {
+      let begin_key = ui_keyboard_frame_begin_user_info_key().unwrap_or(
+        "UIKeyboardFrameBeginUserInfoKey",
+      )
+      match
+        info.object_for_key(@Foundation.NSString::of(begin_key).as_nsobject()) {
+        Some(obj) =>
+          match @Foundation.NSValue::cast(obj) {
+            Some(v) => begin_frame = ns_value_cg_rect_value(v)
+            None => ()
+          }
+        None => ()
+      }
       let end_key = ui_keyboard_frame_end_user_info_key().unwrap_or(
         "UIKeyboardFrameEndUserInfoKey",
       )
@@ -1188,80 +1381,140 @@ fn decode_keyboard_frame_event(
           }
         None => ()
       }
+      let local_key = ui_keyboard_is_local_user_info_key().unwrap_or(
+        "UIKeyboardIsLocalUserInfoKey",
+      )
+      match
+        info.object_for_key(@Foundation.NSString::of(local_key).as_nsobject()) {
+        Some(obj) =>
+          match @Foundation.NSNumber::cast(obj) {
+            Some(n) => is_local = n.bool_value()
+            None => ()
+          }
+        None => ()
+      }
     }
     None => ()
   }
-  let raw_height = if end_frame.size.height > 0.0 {
-    end_frame.size.height
-  } else {
+  let height = if is_hide || !is_local || end_frame.size.height <= 0.0 {
     0.0
-  }
-  let height = match view_opt {
-    Some(view) =>
-      match view.window() {
-        Some(win) => {
-          let win_rect = win.convert_rect_from_window(end_frame)
-          let local_rect = view.convert_rect_from_view(win_rect)
-          let bounds = view.bounds()
-          let bottom = bounds.origin.y + bounds.size.height
-          let overlap = bottom - local_rect.origin.y
-          if overlap <= 0.0 || local_rect.size.height <= 0.0 {
-            0.0
-          } else if overlap > bounds.size.height {
-            bounds.size.height
-          } else {
-            overlap
-          }
+  } else {
+    let raw_height = end_frame.size.height
+    let screen_overlap = fn() -> Double {
+      let sb = UIScreen::main_screen().bounds()
+      if sb.size.height > 0.0 {
+        let bottom = sb.origin.y + sb.size.height
+        let overlap = bottom - end_frame.origin.y
+        if overlap <= 0.0 {
+          0.0
+        } else if overlap > raw_height {
+          raw_height
+        } else {
+          overlap
         }
-        None => raw_height
+      } else {
+        raw_height
       }
-    None => raw_height
+    }
+    match view_opt {
+      Some(view) =>
+        match view.window() {
+          Some(win) => {
+            let win_rect = win.convert_rect_from_window(end_frame)
+            let local_rect = view.convert_rect_from_view(win_rect)
+            let bounds = view.bounds()
+            let bottom = bounds.origin.y + bounds.size.height
+            let overlap = bottom - local_rect.origin.y
+            if overlap <= 0.0 || local_rect.size.height <= 0.0 {
+              0.0
+            } else if overlap > bounds.size.height {
+              bounds.size.height
+            } else {
+              overlap
+            }
+          }
+          None => screen_overlap()
+        }
+      None => screen_overlap()
+    }
   }
-  { end_frame, duration, animation_curve, height, }
+  { begin_frame, end_frame, duration, animation_curve, is_local, height, }
 }
 
 ///|
-/// Observe `UIKeyboardWillChangeFrameNotification` globally on
-/// `NSNotificationCenter.defaultCenter`.
+/// Observe `UIKeyboardWillChangeFrameNotification` and
+/// `UIKeyboardWillHideNotification` globally on
+/// `NSNotificationCenter.defaultCenter`, intersecting `end_frame` against
+/// screen bounds and deduplicating consecutive identical emissions so both
+/// docked iPhone dismiss and floating/undocked iPad dismiss report `height = 0.0`.
 /// On macOS without UIKit, returns `Subscription::empty()`.
 pub fn on_keyboard_frame_change(
   handler : (KeyboardFrameEvent) -> Unit,
 ) -> @Objc2Runtime.Subscription {
   guard is_uikit_available() else { return @Objc2Runtime.Subscription::empty() }
-  let name = ui_keyboard_will_change_frame_notification().unwrap_or(
+  let change_name = ui_keyboard_will_change_frame_notification().unwrap_or(
     "UIKeyboardWillChangeFrameNotification",
   )
-  @Foundation.NSNotificationCenter::default_center().on_notification(name, fn(
-    note,
-  ) {
-    handler(decode_keyboard_frame_event(note, None))
+  let hide_name = ui_keyboard_will_hide_notification().unwrap_or(
+    "UIKeyboardWillHideNotification",
+  )
+  let last_sig : Ref[(Double, @CoreFoundation.CGRect, Bool)?] = { val: None, }
+  let emit = fn(ev : KeyboardFrameEvent) {
+    let sig = (ev.height, ev.end_frame, ev.is_local)
+    if last_sig.val == Some(sig) {
+      return
+    }
+    last_sig.val = Some(sig)
+    handler(ev)
+  }
+  let center = @Foundation.NSNotificationCenter::default_center()
+  let s1 = center.on_notification(change_name, fn(note) {
+    emit(decode_keyboard_frame_event(note, None, is_hide=false))
   })
+  let s2 = center.on_notification(hide_name, fn(note) {
+    emit(decode_keyboard_frame_event(note, None, is_hide=true))
+  })
+  @Objc2Runtime.Subscription::combine([s1, s2])
 }
 
 ///|
-/// Observe `UIKeyboardWillChangeFrameNotification` for `self`, computing the
-/// keyboard overlap `height` in `self`'s coordinate space (converting through
-/// `self.window()` when attached). Automatically unsubscribes when `self` is
-/// deallocated via `on_dealloc`.
+/// Observe `UIKeyboardWillChangeFrameNotification` and
+/// `UIKeyboardWillHideNotification` for `self`, computing the keyboard overlap
+/// `height` in `self`'s coordinate space (converting through `self.window()`
+/// when attached, and deduplicating consecutive identical emissions).
+/// Automatically unsubscribes when `self` is deallocated via `on_dealloc`.
 /// On macOS without UIKit, returns `Subscription::empty()`.
 pub fn UIView::on_keyboard_frame_change(
   self : UIView,
   handler : (KeyboardFrameEvent) -> Unit,
 ) -> @Objc2Runtime.Subscription {
   guard is_uikit_available() else { return @Objc2Runtime.Subscription::empty() }
-  let name = ui_keyboard_will_change_frame_notification().unwrap_or(
+  let change_name = ui_keyboard_will_change_frame_notification().unwrap_or(
     "UIKeyboardWillChangeFrameNotification",
   )
-  let view_ref = @Objc2Runtime.WeakRef::new(self)
-  let notif_sub = @Foundation.NSNotificationCenter::default_center().on_notification(
-    name,
-    fn(note) {
-      match view_ref.get() {
-        Some(v) => handler(decode_keyboard_frame_event(note, Some(v)))
-        None => ()
-      }
-    },
+  let hide_name = ui_keyboard_will_hide_notification().unwrap_or(
+    "UIKeyboardWillHideNotification",
   )
+  let view_ref = @Objc2Runtime.WeakRef::new(self)
+  let last_sig : Ref[(Double, @CoreFoundation.CGRect, Bool)?] = { val: None, }
+  let emit = fn(note : @Foundation.NSNotification, is_hide : Bool) {
+    match view_ref.get() {
+      Some(v) => {
+        let ev = decode_keyboard_frame_event(note, Some(v), is_hide~)
+        let sig = (ev.height, ev.end_frame, ev.is_local)
+        if last_sig.val == Some(sig) {
+          return
+        }
+        last_sig.val = Some(sig)
+        handler(ev)
+      }
+      None => ()
+    }
+  }
+  let center = @Foundation.NSNotificationCenter::default_center()
+  let s1 = center.on_notification(change_name, fn(note) { emit(note, false) })
+  let s2 = center.on_notification(hide_name, fn(note) { emit(note, true) })
+  let notif_sub = @Objc2Runtime.Subscription::combine([s1, s2])
   let notif_slot : Ref[@Objc2Runtime.Subscription?] = { val: Some(notif_sub), }
   let dealloc_slot : Ref[@Objc2Runtime.Subscription?] = { val: None, }
   let teardown = fn() {
@@ -1470,22 +1723,79 @@ pub fn UIPinchGestureRecognizer::on_pinch(
 ///|
 /// Subscribe to `scrollViewDidScroll:` on `self` via a single shared
 /// `UIScrollViewDelegate` class (zero per-scroll-view class registration).
-/// `Subscription::cancel()` clears `delegate` and releases the closure.
+///
+/// The delegate is retained on `self` via an associated object and cleaned up
+/// automatically when `self` or the delegate deallocates, when a newer
+/// `on_did_scroll` replaces it, or when `Subscription::cancel()` is called.
+/// Calling `cancel()` on a superseded subscription never clears a newer
+/// delegate, and releasing `self` deterministically clears the closure slot
+/// with zero retain cycles.
 pub fn UIScrollView::on_did_scroll(
   self : UIScrollView,
   handler : (UIScrollView) -> Unit,
 ) -> @Objc2Runtime.Subscription {
   guard is_uikit_available() else { return @Objc2Runtime.Subscription::empty() }
   let weak_self = @Objc2Runtime.WeakRef::new(self)
+  let handler_slot : Ref[((UIScrollView) -> Unit)?] = { val: Some(handler), }
   let del_opt = @Objc2Runtime.ClassDecl::anonymous()
     |> UIScrollViewDelegate::on_scroll_view_did_scroll(fn(_me, sv) {
-      handler(sv)
+      match handler_slot.val {
+        Some(h) => h(sv)
+        None => ()
+      }
     })
     |> @Objc2Runtime.ClassDecl::instance()
   match del_opt {
     None => @Objc2Runtime.Subscription::empty()
     Some(del_obj) => {
       let key = uikit_scroll_delegate_assoc_key()
+      let weak_del = @Objc2Runtime.WeakRef::new(del_obj)
+      let sv_dealloc_slot : Ref[@Objc2Runtime.Subscription?] = { val: None, }
+      let del_dealloc_slot : Ref[@Objc2Runtime.Subscription?] = { val: None, }
+      let teardown = fn() {
+        handler_slot.val = None
+        match sv_dealloc_slot.val {
+          Some(d) => {
+            sv_dealloc_slot.val = None
+            d.cancel()
+          }
+          None => ()
+        }
+        match del_dealloc_slot.val {
+          Some(d) => {
+            del_dealloc_slot.val = None
+            d.cancel()
+          }
+          None => ()
+        }
+        match (weak_self.get(), weak_del.get()) {
+          (Some(sv), Some(d)) => {
+            let d_ptr = d.raw_ptr()
+            match sv.delegate() {
+              Some(cur) if cur.as_object().raw_ptr() == d_ptr =>
+                sv.set_delegate(None)
+              _ => ()
+            }
+            match @Objc2Runtime.get_associated_object(sv, key) {
+              Some(cur) if cur.raw_ptr() == d_ptr =>
+                @Objc2Runtime.set_associated_object(
+                  sv,
+                  key,
+                  None,
+                  @Objc2Runtime.RetainNonatomic,
+                )
+              _ => ()
+            }
+          }
+          _ => ()
+        }
+      }
+      sv_dealloc_slot.val = Some(
+        @Objc2Runtime.on_dealloc(self.as_object(), fn() { teardown() }),
+      )
+      del_dealloc_slot.val = Some(
+        @Objc2Runtime.on_dealloc(del_obj, fn() { teardown() }),
+      )
       @Objc2Runtime.set_associated_object(
         self,
         key,
@@ -1493,19 +1803,8 @@ pub fn UIScrollView::on_did_scroll(
         @Objc2Runtime.RetainNonatomic,
       )
       self.set_delegate(Some(UIScrollViewDelegate::from_object(del_obj)))
-      @Objc2Runtime.Subscription::new(fn() {
-        match weak_self.get() {
-          Some(sv) => {
-            sv.set_delegate(None)
-            @Objc2Runtime.set_associated_object(
-              sv,
-              key,
-              None,
-              @Objc2Runtime.RetainNonatomic,
-            )
-          }
-          None => ()
-        }
+      @Objc2Runtime.Subscription::with_active(teardown, fn() {
+        !(handler_slot.val is None)
       })
     }
   }

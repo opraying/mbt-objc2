@@ -298,6 +298,169 @@ pub fn NSTextView::set_selection_range(
 }
 
 ///|
+fn text_input_client_marked_range(
+  client : NSTextInputClient,
+) -> (Int32, Int32)? {
+  if !client.has_marked_text() {
+    return None
+  }
+  match ns_range_to_pair(client.marked_range()) {
+    Some((start, len)) if len > 0 => Some((start, len))
+    _ => None
+  }
+}
+
+///|
+fn text_input_client_marked_text(client : NSTextInputClient) -> String? {
+  if !client.has_marked_text() {
+    return None
+  }
+  let range = client.marked_range()
+  if range.location >= 0x7fffffffffffffffUL || range.length == 0UL {
+    return None
+  }
+  let (attr, _) = client.attributed_substring_for_proposed_range_actual_range(
+    range,
+  )
+  attr.map(fn(s) { s.string() })
+}
+
+///|
+/// Return `true` when `self`'s active field editor currently has uncommitted
+/// IME marked/preedit text (`-[NSTextInputClient hasMarkedText]`).
+pub fn NSTextField::has_marked_text(self : NSTextField) -> Bool {
+  match self.as_nscontrol().current_editor() {
+    Some(ed) =>
+      match NSTextView::cast(ed) {
+        Some(tv) => tv.as_nstextinputclient().has_marked_text()
+        None => false
+      }
+    None => false
+  }
+}
+
+///|
+/// Return the active IME marked/preedit range `(start, length)` in UTF-16 code
+/// units from `self`'s field editor, or `None` when not composing.
+pub fn NSTextField::marked_range(self : NSTextField) -> (Int32, Int32)? {
+  match self.as_nscontrol().current_editor() {
+    Some(ed) =>
+      match NSTextView::cast(ed) {
+        Some(tv) => text_input_client_marked_range(tv.as_nstextinputclient())
+        None => None
+      }
+    None => None
+  }
+}
+
+///|
+/// Return the active IME marked/preedit substring from `self`'s field editor,
+/// or `None` when not composing.
+pub fn NSTextField::marked_text(self : NSTextField) -> String? {
+  match self.as_nscontrol().current_editor() {
+    Some(ed) =>
+      match NSTextView::cast(ed) {
+        Some(tv) => text_input_client_marked_text(tv.as_nstextinputclient())
+        None => None
+      }
+    None => None
+  }
+}
+
+///|
+/// Update `self`'s text to `text` only when no IME composition is active
+/// (`!self.has_marked_text()`) and the current value differs. Returns `true`
+/// when `self` was updated, `false` when skipped.
+pub fn NSTextField::set_text_unless_composing(
+  self : NSTextField,
+  text : String,
+) -> Bool {
+  if self.has_marked_text() || self.text() == text {
+    return false
+  }
+  self.set_text(text)
+  true
+}
+
+///|
+/// Subscribe to `NSControlTextDidChangeNotification` for `self`, suppressing
+/// intermediate IME composition callbacks (`field.has_marked_text() == true`)
+/// and invoking `handler(field, text)` only on committed text changes.
+pub fn NSTextField::on_committed_change(
+  self : NSTextField,
+  handler : (NSTextField, String) -> Unit,
+) -> @Objc2Runtime.Subscription {
+  self.on_change(fn(tf, txt) { if !tf.has_marked_text() { handler(tf, txt) } })
+}
+
+///|
+/// Return `true` when `self` currently has uncommitted IME marked/preedit text
+/// (`-[NSTextInputClient hasMarkedText]`).
+pub fn NSTextView::has_marked_text(self : NSTextView) -> Bool {
+  self.as_nstextinputclient().has_marked_text()
+}
+
+///|
+/// Return the active IME marked/preedit range `(start, length)` in UTF-16 code
+/// units on `self`, or `None` when not composing.
+pub fn NSTextView::marked_range(self : NSTextView) -> (Int32, Int32)? {
+  text_input_client_marked_range(self.as_nstextinputclient())
+}
+
+///|
+/// Return the active IME marked/preedit substring on `self`, or `None` when
+/// not composing.
+pub fn NSTextView::marked_text(self : NSTextView) -> String? {
+  text_input_client_marked_text(self.as_nstextinputclient())
+}
+
+///|
+/// Update `self`'s text to `text` only when no IME composition is active
+/// (`!self.has_marked_text()`) and the current string differs. Returns `true`
+/// when `self` was updated, `false` when skipped.
+pub fn NSTextView::set_text_unless_composing(
+  self : NSTextView,
+  text : String,
+) -> Bool {
+  if self.has_marked_text() || self.as_nstext().string() == text {
+    return false
+  }
+  self.as_nstext().set_string(text)
+  true
+}
+
+///|
+/// Subscribe to `NSTextDidChangeNotification` for `self`, suppressing
+/// intermediate IME composition callbacks (`view.has_marked_text() == true`)
+/// and invoking `handler(view, text)` only on committed text changes.
+pub fn NSTextView::on_committed_text_changed(
+  self : NSTextView,
+  handler : (NSTextView, String) -> Unit,
+) -> @Objc2Runtime.Subscription {
+  let weak_self = @Objc2Runtime.WeakRef::new(self)
+  let name = ns_text_did_change_notification().unwrap_or(
+    "NSTextDidChangeNotification",
+  )
+  @Foundation.NSNotificationCenter::default_center().on_notification(
+    name,
+    object=self.as_nsobject(),
+    fn(note) {
+      let tv_opt = match note.object() {
+        Some(obj) => Some(NSTextView::from_object(obj.as_object()))
+        None => weak_self.get()
+      }
+      match tv_opt {
+        Some(tv) =>
+          if !tv.has_marked_text() {
+            handler(tv, tv.as_nstext().string())
+          }
+        None => ()
+      }
+    },
+  )
+}
+
+///|
 /// Register a closure action on `self` using the shared `Obc2AppKitActionTarget`
 /// class (zero per-recognizer `objc_registerClassPair` growth).
 /// `Subscription::cancel()` clears `target`/`action` and detaches the closure.

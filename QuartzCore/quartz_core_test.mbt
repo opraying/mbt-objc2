@@ -744,3 +744,106 @@ test "RENDER-3: CAMetalLayer update_drawable_size_if_changed, with_live_resize_t
     assert_false(sub.is_active())
   }
 }
+
+///|
+test "CALayer::set_border_color_rgba preserves border_width and scoped/retained CF getters" {
+  let layer = @QuartzCore.CALayer::new()
+  layer.set_border_width(3.5)
+  layer.set_border_color_rgba(0.2, 0.4, 0.8, 0.75)
+  assert_eq(layer.border_width(), 3.5)
+
+  let got_alpha = layer.with_border_color(fn(cg_opt) {
+    match cg_opt {
+      Some(cg) => @CoreGraphics.cg_color_get_alpha(Some(cg))
+      None => -1.0
+    }
+  })
+  assert_true((got_alpha - 0.75).abs() < 1.0e-3)
+
+  // Retained CGColor/CGPath must remain valid after ephemeral layers drop.
+  let retained_bg : Ref[@Objc2Runtime.CFRetained[@CoreGraphics.CGColor]?] = {
+    val: None,
+  }
+  let retained_border : Ref[@Objc2Runtime.CFRetained[@CoreGraphics.CGColor]?] = {
+    val: None,
+  }
+  let retained_shadow : Ref[@Objc2Runtime.CFRetained[@CoreGraphics.CGColor]?] = {
+    val: None,
+  }
+  let retained_shadow_path : Ref[
+    @Objc2Runtime.CFRetained[@CoreGraphics.CGPath]?,
+  ] = { val: None, }
+  let retained_shape_path : Ref[@Objc2Runtime.CFRetained[@CoreGraphics.CGPath]?] = {
+    val: None,
+  }
+  let retained_fill : Ref[@Objc2Runtime.CFRetained[@CoreGraphics.CGColor]?] = {
+    val: None,
+  }
+  let retained_stroke : Ref[@Objc2Runtime.CFRetained[@CoreGraphics.CGColor]?] = {
+    val: None,
+  }
+  @Objc2Runtime.autoreleasepool(() => {
+    let tmp = @QuartzCore.CALayer::new()
+    tmp.set_background_rgba(0.1, 0.2, 0.3, 0.5)
+    tmp.set_border_color_rgba(0.4, 0.5, 0.6, 0.75)
+    tmp.set_shadow(r=0.9, g=0.1, b=0.2, a=0.6)
+    let p = need(
+      @CoreGraphics.cg_path_with_rect(
+        @CoreFoundation.CGRect::new(0.0, 0.0, 10.0, 20.0),
+      ),
+      "cg_path_with_rect",
+    )
+    p.with_raw(fn(raw_p) { tmp.set_shadow_path(Some(raw_p)) })
+    retained_bg.val = tmp.retained_background_color()
+    retained_border.val = tmp.retained_border_color()
+    retained_shadow.val = tmp.retained_shadow_color()
+    retained_shadow_path.val = tmp.retained_shadow_path()
+    assert_true(tmp.with_background_color(fn(c) { c is Some(_) }))
+    assert_true(tmp.with_shadow_color(fn(c) { c is Some(_) }))
+    assert_true(tmp.with_shadow_path(fn(sp) { sp is Some(_) }))
+
+    let shape = @QuartzCore.CAShapeLayer::new()
+    p.with_raw(fn(raw_p) { shape.set_path(Some(raw_p)) })
+    let fc = need(@CoreGraphics.cg_color_srgb(0.2, 0.8, 0.2, 0.4), "fill")
+    let sc = need(@CoreGraphics.cg_color_srgb(0.8, 0.2, 0.2, 0.9), "stroke")
+    fc.with_raw(fn(raw_c) { shape.set_fill_color(Some(raw_c)) })
+    sc.with_raw(fn(raw_c) { shape.set_stroke_color(Some(raw_c)) })
+    retained_shape_path.val = shape.retained_path()
+    retained_fill.val = shape.retained_fill_color()
+    retained_stroke.val = shape.retained_stroke_color()
+    assert_true(shape.with_path(fn(sp) { sp is Some(_) }))
+    assert_true(shape.with_fill_color(fn(c) { c is Some(_) }))
+    assert_true(shape.with_stroke_color(fn(c) { c is Some(_) }))
+  })
+  @Objc2Runtime.drain_deferred_releases()
+
+  let bg = need(retained_bg.val, "retained bg")
+  assert_true(
+    (bg.with_raw(fn(c) { @CoreGraphics.cg_color_get_alpha(Some(c)) }) - 0.5).abs() <
+    1.0e-3,
+  )
+  let bd = need(retained_border.val, "retained border")
+  assert_true(
+    (bd.with_raw(fn(c) { @CoreGraphics.cg_color_get_alpha(Some(c)) }) - 0.75).abs() <
+    1.0e-3,
+  )
+  let sh = need(retained_shadow.val, "retained shadow")
+  assert_true(
+    (sh.with_raw(fn(c) { @CoreGraphics.cg_color_get_alpha(Some(c)) }) - 0.6).abs() <
+    1.0e-3,
+  )
+  let sp = need(retained_shadow_path.val, "retained shadow path")
+  assert_false(sp.with_raw(fn(p) { @CoreGraphics.cg_path_is_empty(Some(p)) }))
+  let shp = need(retained_shape_path.val, "retained shape path")
+  assert_false(shp.with_raw(fn(p) { @CoreGraphics.cg_path_is_empty(Some(p)) }))
+  let fl = need(retained_fill.val, "retained fill")
+  assert_true(
+    (fl.with_raw(fn(c) { @CoreGraphics.cg_color_get_alpha(Some(c)) }) - 0.4).abs() <
+    1.0e-3,
+  )
+  let st = need(retained_stroke.val, "retained stroke")
+  assert_true(
+    (st.with_raw(fn(c) { @CoreGraphics.cg_color_get_alpha(Some(c)) }) - 0.9).abs() <
+    1.0e-3,
+  )
+}

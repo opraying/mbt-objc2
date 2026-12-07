@@ -3060,6 +3060,22 @@ pub const UI_RECT_EDGE_RIGHT : UInt64 = 8
 
 pub const UI_RECT_EDGE_TOP : UInt64 = 1
 
+pub const UI_TRAIT_ACCESSIBILITY_CONTRAST : UInt32 = 32
+
+pub const UI_TRAIT_DISPLAY_SCALE : UInt32 = 64
+
+pub const UI_TRAIT_ENVIRONMENT_ALL : UInt32 = 127
+
+pub const UI_TRAIT_HORIZONTAL_SIZE_CLASS : UInt32 = 2
+
+pub const UI_TRAIT_LAYOUT_DIRECTION : UInt32 = 16
+
+pub const UI_TRAIT_PREFERRED_CONTENT_SIZE_CATEGORY : UInt32 = 8
+
+pub const UI_TRAIT_USER_INTERFACE_STYLE : UInt32 = 1
+
+pub const UI_TRAIT_VERTICAL_SIZE_CLASS : UInt32 = 4
+
 pub fn[S : @Foundation.ToNSString] cg_affine_transform_from_string(S) -> @CoreFoundation.CGAffineTransform raise @Objc2Runtime.CocoaError
 
 pub fn cg_affine_transform_from_string_available() -> Bool
@@ -3889,6 +3905,8 @@ pub fn nsrtf_text_document_type() -> String?
 pub fn nsrtfd_text_document_type() -> String?
 
 pub fn on_keyboard_frame_change((KeyboardFrameEvent) -> Unit) -> @Objc2Runtime.Subscription
+
+pub fn perform_haptic(String) -> Bool
 
 pub fn run_app(args? : Array[String], principal_class? : String?, delegate_class? : String?) -> Int32 raise @Objc2Runtime.CocoaError
 
@@ -5231,12 +5249,15 @@ pub fn un_notification_response_target_scene(@UserNotifications.UNNotificationRe
 // Types and methods
 #derive(Eq, @debug.Debug)
 pub(all) struct KeyboardFrameEvent {
+  begin_frame : @CoreFoundation.CGRect
   end_frame : @CoreFoundation.CGRect
   duration : Double
   animation_curve : Int64
+  is_local : Bool
   height : Double
 }
 pub fn KeyboardFrameEvent::equal(Self, Self) -> Bool
+pub fn KeyboardFrameEvent::is_visible(Self) -> Bool
 pub fn KeyboardFrameEvent::not_equal(Self, Self) -> Bool
 pub fn KeyboardFrameEvent::output(Self, &Logger) -> Unit
 pub fn KeyboardFrameEvent::to_repr(Self) -> @debug.Repr
@@ -11917,6 +11938,8 @@ pub fn UIApplication::new() -> Self
 pub fn UIApplication::new_on_main(@Objc2Runtime.MainThreadMarker) -> Self
 pub fn UIApplication::not_equal(Self, Self) -> Bool
 pub fn UIApplication::open_sessions(Self) -> @Foundation.NSSetOf[UISceneSession]
+pub fn UIApplication::open_settings(Self, completion? : (Bool) -> Unit) -> Bool
+pub async fn UIApplication::open_settings_async(Self) -> Bool raise @Objc2Runtime.CocoaError
 pub fn UIApplication::open_url(Self, @Foundation.NSURL) -> Bool
 pub fn UIApplication::open_url_options(Self, @Foundation.NSURL, @Foundation.NSDictionary, (Bool) -> Unit) -> Unit
 pub async fn UIApplication::open_url_options_async(Self, @Foundation.NSURL, @Foundation.NSDictionary) -> Bool raise @Objc2Runtime.CocoaError
@@ -14260,6 +14283,7 @@ pub fn UIBezierPath::output(Self, &Logger) -> Unit
 pub fn UIBezierPath::remove_all_points(Self) -> Unit
 pub fn UIBezierPath::resolve_class_method(@Objc2Runtime.Sel) -> Bool
 pub fn UIBezierPath::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn UIBezierPath::retained_cg_path(Self) -> @Objc2Runtime.CFRetained[@CoreGraphics.CGPath]?
 pub fn UIBezierPath::set_cg_path(Self, @CoreGraphics.CGPath) -> Unit
 pub fn UIBezierPath::set_flatness(Self, Double) -> Unit
 pub fn UIBezierPath::set_line_cap_style(Self, @CoreGraphics.CGLineCap) -> Unit
@@ -14279,6 +14303,7 @@ pub fn UIBezierPath::to_string(Self) -> String
 pub fn UIBezierPath::use_stored_accessor() -> Bool
 pub fn UIBezierPath::uses_even_odd_fill_rule(Self) -> Bool
 pub fn UIBezierPath::version() -> Int64
+pub fn[T] UIBezierPath::with_cg_path(Self, (@CoreGraphics.CGPath) -> T raise?) -> T raise?
 pub impl Eq for UIBezierPath
 pub impl Hash for UIBezierPath
 pub impl Show for UIBezierPath
@@ -19430,6 +19455,7 @@ pub fn UIColor::red_color() -> Self
 pub fn UIColor::resolve_class_method(@Objc2Runtime.Sel) -> Bool
 pub fn UIColor::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
 pub fn UIColor::resolved_color_with_trait_collection(Self, UITraitCollection) -> Self
+pub fn UIColor::retained_cg_color(Self) -> @Objc2Runtime.CFRetained[@CoreGraphics.CGColor]?
 pub fn UIColor::rgba(Double, Double, Double, Double) -> Self?
 pub fn UIColor::scroll_view_textured_background_color() -> Self
 pub fn UIColor::secondary_label_color() -> Self
@@ -19481,6 +19507,7 @@ pub fn UIColor::view_flipside_background_color() -> Self
 pub fn UIColor::white() -> Self?
 pub fn UIColor::white_color() -> Self
 pub fn UIColor::with_alpha(Self, Double) -> Self?
+pub fn[T] UIColor::with_cg_color(Self, (@CoreGraphics.CGColor) -> T raise?) -> T raise?
 pub fn UIColor::writable_type_identifiers_for_item_provider() -> @Foundation.NSArrayOf[@Foundation.NSString]
 pub fn UIColor::yellow_color() -> Self
 pub impl Eq for UIColor
@@ -23289,8 +23316,10 @@ pub fn[S : @Foundation.ToNSString] UIDocumentPickerViewController::key_paths_for
 pub fn UIDocumentPickerViewController::load() -> Unit
 pub fn UIDocumentPickerViewController::mtm(Self) -> @Objc2Runtime.MainThreadMarker
 pub fn UIDocumentPickerViewController::new() -> Self
+pub fn UIDocumentPickerViewController::new_for_exporting(ArrayView[@Foundation.NSURL], as_copy? : Bool, directory_url? : @Foundation.NSURL) -> Self?
 pub fn UIDocumentPickerViewController::new_for_exporting_urls(@Foundation.NSArrayOf[@Foundation.NSURL]) -> Self
 pub fn UIDocumentPickerViewController::new_for_exporting_urls_as_copy(@Foundation.NSArrayOf[@Foundation.NSURL], Bool) -> Self
+pub fn UIDocumentPickerViewController::new_for_opening(content_types? : ArrayView[@UniformTypeIdentifiers.UTType], allows_multiple_selection? : Bool, as_copy? : Bool, directory_url? : @Foundation.NSURL) -> Self?
 pub fn UIDocumentPickerViewController::new_for_opening_content_types(@Foundation.NSArrayOf[@UniformTypeIdentifiers.UTType]) -> Self
 pub fn UIDocumentPickerViewController::new_for_opening_content_types_as_copy(@Foundation.NSArrayOf[@UniformTypeIdentifiers.UTType], Bool) -> Self
 pub fn UIDocumentPickerViewController::new_on_main(@Objc2Runtime.MainThreadMarker) -> Self
@@ -23301,6 +23330,8 @@ pub fn UIDocumentPickerViewController::new_with_url(@Foundation.NSURL, in_mode~ 
 pub fn UIDocumentPickerViewController::new_with_urls(@Foundation.NSArrayOf[@Foundation.NSURL], in_mode~ : UIDocumentPickerMode) -> Self
 pub fn UIDocumentPickerViewController::not_equal(Self, Self) -> Bool
 pub fn UIDocumentPickerViewController::output(Self, &Logger) -> Unit
+pub async fn UIDocumentPickerViewController::pick_urls_async(Self, UIViewController, animated? : Bool) -> Array[@Foundation.NSURL]
+pub fn UIDocumentPickerViewController::present(Self, UIViewController, animated? : Bool, (Array[@Foundation.NSURL]) -> Unit) -> Unit
 pub fn UIDocumentPickerViewController::resolve_class_method(@Objc2Runtime.Sel) -> Bool
 pub fn UIDocumentPickerViewController::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
 pub fn UIDocumentPickerViewController::set_allows_multiple_selection(Self, Bool) -> Unit
@@ -27332,6 +27363,7 @@ pub fn UIGraphicsRendererContext::tap(Self, (Self) -> Unit) -> Self
 pub fn UIGraphicsRendererContext::to_string(Self) -> String
 pub fn UIGraphicsRendererContext::use_stored_accessor() -> Bool
 pub fn UIGraphicsRendererContext::version() -> Int64
+pub fn[T] UIGraphicsRendererContext::with_cg_context(Self, (@CoreGraphics.CGContext) -> T raise?) -> T raise?
 pub impl Eq for UIGraphicsRendererContext
 pub impl Hash for UIGraphicsRendererContext
 pub impl Show for UIGraphicsRendererContext
@@ -28232,6 +28264,7 @@ pub fn UIImage::resizable_image_with_cap_insets_resizing_mode(Self, UIEdgeInsets
 pub fn UIImage::resizing_mode(Self) -> Int64
 pub fn UIImage::resolve_class_method(@Objc2Runtime.Sel) -> Bool
 pub fn UIImage::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn UIImage::retained_cg_image(Self) -> @Objc2Runtime.CFRetained[@CoreGraphics.CGImage]?
 pub fn UIImage::scale(Self) -> Double
 pub fn UIImage::set_version(Int64) -> Unit
 pub fn UIImage::size(Self) -> @CoreFoundation.CGSize
@@ -28247,11 +28280,13 @@ pub fn[S : @Foundation.ToNSString] UIImage::system_image_named_variable_value(S,
 pub fn[S : @Foundation.ToNSString] UIImage::system_image_named_with_configuration(S, configuration? : UIImageConfiguration) -> Self?
 pub fn[S : @Foundation.ToNSString] UIImage::system_symbol(S, point_size? : Double, always_template? : Bool) -> Self?
 pub fn UIImage::tap(Self, (Self) -> Unit) -> Self
+pub fn UIImage::to_rgba_bytes(Self, premultiplied? : Bool, srgb? : Bool) -> (Int32, Int32, Bytes)?
 pub fn UIImage::to_string(Self) -> String
 pub fn UIImage::top_cap_height(Self) -> Int64
 pub fn UIImage::trait_collection(Self) -> UITraitCollection
 pub fn UIImage::use_stored_accessor() -> Bool
 pub fn UIImage::version() -> Int64
+pub fn[T] UIImage::with_cg_image(Self, (@CoreGraphics.CGImage?) -> T raise?) -> T raise?
 pub fn UIImage::writable_type_identifiers_for_item_provider() -> @Foundation.NSArrayOf[@Foundation.NSString]
 pub impl Eq for UIImage
 pub impl Hash for UIImage
@@ -29234,6 +29269,7 @@ pub fn UIImpactFeedbackGenerator::new() -> Self
 pub fn UIImpactFeedbackGenerator::new_with_style(UIImpactFeedbackStyle) -> Self
 pub fn UIImpactFeedbackGenerator::not_equal(Self, Self) -> Bool
 pub fn UIImpactFeedbackGenerator::output(Self, &Logger) -> Unit
+pub fn UIImpactFeedbackGenerator::prepare(Self) -> Unit
 pub fn UIImpactFeedbackGenerator::resolve_class_method(@Objc2Runtime.Sel) -> Bool
 pub fn UIImpactFeedbackGenerator::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
 pub fn UIImpactFeedbackGenerator::set_version(Int64) -> Unit
@@ -29241,6 +29277,7 @@ pub fn UIImpactFeedbackGenerator::static_class() -> @Objc2Runtime.Class?
 pub fn UIImpactFeedbackGenerator::superclass() -> @Objc2Runtime.Class
 pub fn UIImpactFeedbackGenerator::tap(Self, (Self) -> Unit) -> Self
 pub fn UIImpactFeedbackGenerator::to_string(Self) -> String
+pub fn UIImpactFeedbackGenerator::trigger(UIImpactFeedbackStyle, intensity? : Double) -> Bool
 pub fn UIImpactFeedbackGenerator::use_stored_accessor() -> Bool
 pub fn UIImpactFeedbackGenerator::version() -> Int64
 pub impl Eq for UIImpactFeedbackGenerator
@@ -34790,6 +34827,7 @@ pub fn UINotificationFeedbackGenerator::notification_occurred(Self, UINotificati
 pub fn UINotificationFeedbackGenerator::notification_occurred_at_location(Self, UINotificationFeedbackType, @CoreFoundation.CGPoint) -> Unit raise @Objc2Runtime.CocoaError
 pub fn UINotificationFeedbackGenerator::notification_occurred_at_location_available() -> Bool
 pub fn UINotificationFeedbackGenerator::output(Self, &Logger) -> Unit
+pub fn UINotificationFeedbackGenerator::prepare(Self) -> Unit
 pub fn UINotificationFeedbackGenerator::resolve_class_method(@Objc2Runtime.Sel) -> Bool
 pub fn UINotificationFeedbackGenerator::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
 pub fn UINotificationFeedbackGenerator::set_version(Int64) -> Unit
@@ -34797,6 +34835,7 @@ pub fn UINotificationFeedbackGenerator::static_class() -> @Objc2Runtime.Class?
 pub fn UINotificationFeedbackGenerator::superclass() -> @Objc2Runtime.Class
 pub fn UINotificationFeedbackGenerator::tap(Self, (Self) -> Unit) -> Self
 pub fn UINotificationFeedbackGenerator::to_string(Self) -> String
+pub fn UINotificationFeedbackGenerator::trigger(UINotificationFeedbackType) -> Bool
 pub fn UINotificationFeedbackGenerator::use_stored_accessor() -> Bool
 pub fn UINotificationFeedbackGenerator::version() -> Int64
 pub impl Eq for UINotificationFeedbackGenerator
@@ -44165,6 +44204,7 @@ pub fn UISelectionFeedbackGenerator::load() -> Unit
 pub fn UISelectionFeedbackGenerator::new() -> Self
 pub fn UISelectionFeedbackGenerator::not_equal(Self, Self) -> Bool
 pub fn UISelectionFeedbackGenerator::output(Self, &Logger) -> Unit
+pub fn UISelectionFeedbackGenerator::prepare(Self) -> Unit
 pub fn UISelectionFeedbackGenerator::resolve_class_method(@Objc2Runtime.Sel) -> Bool
 pub fn UISelectionFeedbackGenerator::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
 pub fn UISelectionFeedbackGenerator::selection_changed(Self) -> Unit
@@ -44175,6 +44215,7 @@ pub fn UISelectionFeedbackGenerator::static_class() -> @Objc2Runtime.Class?
 pub fn UISelectionFeedbackGenerator::superclass() -> @Objc2Runtime.Class
 pub fn UISelectionFeedbackGenerator::tap(Self, (Self) -> Unit) -> Self
 pub fn UISelectionFeedbackGenerator::to_string(Self) -> String
+pub fn UISelectionFeedbackGenerator::trigger() -> Bool
 pub fn UISelectionFeedbackGenerator::use_stored_accessor() -> Bool
 pub fn UISelectionFeedbackGenerator::version() -> Int64
 pub impl Eq for UISelectionFeedbackGenerator
@@ -45587,6 +45628,7 @@ pub fn UISplitViewController::description() -> String?
 pub fn UISplitViewController::display_mode(Self) -> UISplitViewControllerDisplayMode
 pub fn UISplitViewController::display_mode_button_item(Self) -> UIBarButtonItem
 pub fn UISplitViewController::display_mode_button_visibility(Self) -> UISplitViewControllerDisplayModeButtonVisibility
+pub fn UISplitViewController::double_column(UIViewController, UIViewController, preferred_split_behavior? : UISplitViewControllerSplitBehavior, preferred_display_mode? : UISplitViewControllerDisplayMode, min_primary_width? : Double, max_primary_width? : Double, preferred_primary_width? : Double) -> Self?
 pub fn UISplitViewController::equal(Self, Self) -> Bool
 pub fn UISplitViewController::from_object(@Objc2Runtime.Object) -> Self
 pub fn UISplitViewController::hash() -> UInt64
@@ -45622,6 +45664,7 @@ pub fn UISplitViewController::new_with_coder(@Foundation.NSCoder) -> Self?
 pub fn UISplitViewController::new_with_nib_name(nib_name_or_nil? : @Foundation.NSString, bundle? : @Foundation.NSBundle) -> Self
 pub fn UISplitViewController::new_with_style(UISplitViewControllerStyle) -> Self
 pub fn UISplitViewController::not_equal(Self, Self) -> Bool
+pub fn UISplitViewController::on_column_visibility_change(Self, on_show? : (UISplitViewControllerColumn) -> Unit, on_hide? : (UISplitViewControllerColumn) -> Unit, on_collapse_change? : (Bool) -> Unit, collapse_top_column? : (UISplitViewControllerColumn) -> UISplitViewControllerColumn) -> @Objc2Runtime.Subscription
 pub fn UISplitViewController::output(Self, &Logger) -> Unit
 pub fn UISplitViewController::preferred_display_mode(Self) -> UISplitViewControllerDisplayMode
 pub fn UISplitViewController::preferred_inspector_column_width(Self) -> Double raise @Objc2Runtime.CocoaError
@@ -52018,6 +52061,7 @@ pub fn UITextField::editing_rect_for_bounds(Self, @CoreFoundation.CGRect) -> @Co
 pub fn UITextField::equal(Self, Self) -> Bool
 pub fn UITextField::font(Self) -> UIFont?
 pub fn UITextField::from_object(@Objc2Runtime.Object) -> Self
+pub fn UITextField::has_marked_text(Self) -> Bool
 pub fn UITextField::hash() -> UInt64
 pub fn UITextField::hash_combine(Self, Hasher) -> Unit
 pub fn UITextField::inherited_animation_duration() -> Double
@@ -52040,6 +52084,8 @@ pub fn UITextField::left_view(Self) -> UIView?
 pub fn UITextField::left_view_mode(Self) -> UITextFieldViewMode
 pub fn UITextField::left_view_rect_for_bounds(Self, @CoreFoundation.CGRect) -> @CoreFoundation.CGRect
 pub fn UITextField::load() -> Unit
+pub fn UITextField::marked_range(Self) -> (Int32, Int32)?
+pub fn UITextField::marked_text(Self) -> String?
 pub fn UITextField::minimum_font_size(Self) -> Double
 pub fn UITextField::modify_animations_with_repeat_count(Double, autoreverses~ : Bool, animations~ : () -> Unit) -> Unit
 pub fn UITextField::modify_animations_with_repeat_count_raw(Double, autoreverses~ : Bool, animations~ : @Objc2Runtime.Block) -> Unit
@@ -52061,6 +52107,7 @@ pub fn UITextField::on_clear_button_mode(@Objc2Runtime.ClassDecl, (Self) -> UITe
 pub fn UITextField::on_clear_button_rect_for_bounds(@Objc2Runtime.ClassDecl, (Self, @CoreFoundation.CGRect) -> @CoreFoundation.CGRect) -> @Objc2Runtime.ClassDecl
 pub fn UITextField::on_clears_on_begin_editing(@Objc2Runtime.ClassDecl, (Self) -> Bool) -> @Objc2Runtime.ClassDecl
 pub fn UITextField::on_clears_on_insertion(@Objc2Runtime.ClassDecl, (Self) -> Bool) -> @Objc2Runtime.ClassDecl
+pub fn UITextField::on_committed_text_changed(Self, (Self, String) -> Unit) -> @Objc2Runtime.Subscription
 pub fn UITextField::on_default_text_attributes(@Objc2Runtime.ClassDecl, (Self) -> @Foundation.NSDictionary?) -> @Objc2Runtime.ClassDecl
 pub fn UITextField::on_delegate(@Objc2Runtime.ClassDecl, (Self) -> UITextFieldDelegate?) -> @Objc2Runtime.ClassDecl
 pub fn UITextField::on_disabled_background(@Objc2Runtime.ClassDecl, (Self) -> UIImage?) -> @Objc2Runtime.ClassDecl
@@ -52168,6 +52215,7 @@ pub fn UITextField::set_selection_range(Self, Int32, Int32) -> Unit
 pub fn UITextField::set_text(Self, @Foundation.NSString?) -> Unit
 pub fn UITextField::set_text_alignment(Self, NSTextAlignment) -> Unit
 pub fn UITextField::set_text_color(Self, UIColor?) -> Unit
+pub fn UITextField::set_text_unless_composing(Self, String) -> Bool
 pub fn UITextField::set_typing_attributes(Self, @Foundation.NSDictionary?) -> Unit
 pub fn UITextField::set_version(Int64) -> Unit
 pub fn UITextField::static_class() -> @Objc2Runtime.Class?
@@ -55007,6 +55055,7 @@ pub fn UITextView::equal(Self, Self) -> Bool
 pub fn UITextView::find_interaction(Self) -> UIFindInteraction?
 pub fn UITextView::font(Self) -> UIFont?
 pub fn UITextView::from_object(@Objc2Runtime.Object) -> Self
+pub fn UITextView::has_marked_text(Self) -> Bool
 pub fn UITextView::hash() -> UInt64
 pub fn UITextView::hash_combine(Self, Hasher) -> Unit
 pub fn UITextView::inherited_animation_duration() -> Double
@@ -55032,6 +55081,8 @@ pub fn UITextView::layer_class() -> @Objc2Runtime.Class
 pub fn UITextView::layout_manager(Self) -> NSLayoutManager
 pub fn UITextView::link_text_attributes(Self) -> @Foundation.NSDictionaryOf[@Foundation.NSString, @Foundation.NSObject]?
 pub fn UITextView::load() -> Unit
+pub fn UITextView::marked_range(Self) -> (Int32, Int32)?
+pub fn UITextView::marked_text(Self) -> String?
 pub fn UITextView::modify_animations_with_repeat_count(Double, autoreverses~ : Bool, animations~ : () -> Unit) -> Unit
 pub fn UITextView::modify_animations_with_repeat_count_raw(Double, autoreverses~ : Bool, animations~ : @Objc2Runtime.Block) -> Unit
 pub fn UITextView::mtm(Self) -> @Objc2Runtime.MainThreadMarker
@@ -55046,6 +55097,7 @@ pub fn UITextView::on_allows_editing_text_attributes(@Objc2Runtime.ClassDecl, (S
 pub fn UITextView::on_attributed_text(@Objc2Runtime.ClassDecl, (Self) -> @Foundation.NSAttributedString?) -> @Objc2Runtime.ClassDecl
 pub fn UITextView::on_border_style(@Objc2Runtime.ClassDecl, (Self) -> UITextViewBorderStyle) -> @Objc2Runtime.ClassDecl
 pub fn UITextView::on_clears_on_insertion(@Objc2Runtime.ClassDecl, (Self) -> Bool) -> @Objc2Runtime.ClassDecl
+pub fn UITextView::on_committed_text_changed(Self, (Self, String) -> Unit) -> @Objc2Runtime.Subscription
 pub fn UITextView::on_configure_rendering_surface_for_text_layout_fragment(@Objc2Runtime.ClassDecl, (Self, NSTextViewportLayoutController, NSTextLayoutFragment) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn UITextView::on_data_detector_types(@Objc2Runtime.ClassDecl, (Self) -> @Objc2Runtime.Bitflags[UIDataDetectorTypes]) -> @Objc2Runtime.ClassDecl
 pub fn UITextView::on_delegate(@Objc2Runtime.ClassDecl, (Self) -> UITextViewDelegate?) -> @Objc2Runtime.ClassDecl
@@ -55163,6 +55215,7 @@ pub fn UITextView::set_text_formatting_configuration(Self, UITextFormattingViewC
 pub fn UITextView::set_text_formatting_configuration_available() -> Bool
 pub fn UITextView::set_text_highlight_attributes(Self, @Foundation.NSDictionary) -> Unit raise @Objc2Runtime.CocoaError
 pub fn UITextView::set_text_highlight_attributes_available() -> Bool
+pub fn UITextView::set_text_unless_composing(Self, String) -> Bool
 pub fn UITextView::set_typing_attributes(Self, @Foundation.NSDictionary) -> Unit
 pub fn UITextView::set_uses_standard_text_scaling(Self, Bool) -> Unit
 pub fn UITextView::set_version(Int64) -> Unit
@@ -56123,6 +56176,7 @@ pub fn UITraitCollection::resolves_natural_alignment_with_base_writing_direction
 pub fn UITraitCollection::scene_capture_state(Self) -> UISceneCaptureState
 pub fn UITraitCollection::set_current_trait_collection(Self) -> Unit
 pub fn UITraitCollection::set_version(Int64) -> Unit
+pub fn UITraitCollection::snapshot(Self) -> UITraitSnapshot
 pub fn UITraitCollection::split_view_controller_layout_environment(Self) -> UISplitViewControllerLayoutEnvironment raise @Objc2Runtime.CocoaError
 pub fn UITraitCollection::split_view_controller_layout_environment_available() -> Bool
 pub fn UITraitCollection::static_class() -> @Objc2Runtime.Class?
@@ -57131,6 +57185,26 @@ pub impl @Foundation.IsNSObject for UITraitSceneCaptureState
 pub impl @Objc2Runtime.MainThreadOnly for UITraitSceneCaptureState
 pub impl @Objc2Runtime.ObjCObject for UITraitSceneCaptureState
 pub impl IsUITraitSceneCaptureState for UITraitSceneCaptureState
+
+#derive(Eq, @debug.Debug)
+pub(all) struct UITraitSnapshot {
+  is_dark : Bool
+  user_interface_style : UIUserInterfaceStyle
+  horizontal_size_class : UIUserInterfaceSizeClass
+  vertical_size_class : UIUserInterfaceSizeClass
+  preferred_content_size_category : String
+  dynamic_type_scale : Double
+  is_rtl : Bool
+  high_contrast : Bool
+  display_scale : Double
+}
+pub fn UITraitSnapshot::default() -> Self
+pub fn UITraitSnapshot::equal(Self, Self) -> Bool
+pub fn UITraitSnapshot::not_equal(Self, Self) -> Bool
+pub fn UITraitSnapshot::output(Self, &Logger) -> Unit
+pub fn UITraitSnapshot::to_repr(Self) -> @debug.Repr
+pub fn UITraitSnapshot::to_string(Self) -> String
+pub impl Show for UITraitSnapshot
 
 pub struct UITraitSplitViewControllerLayoutEnvironment(@Objc2Runtime.Object)
 pub fn UITraitSplitViewControllerLayoutEnvironment::access_instance_variables_directly() -> Bool raise @Objc2Runtime.CocoaError
@@ -58778,6 +58852,7 @@ pub fn UIView::did_move_to_window(Self) -> Unit
 pub fn UIView::directional_edge_insets_for_layout_region(Self, UIViewLayoutRegion) -> NSDirectionalEdgeInsets raise @Objc2Runtime.CocoaError
 pub fn UIView::directional_edge_insets_for_layout_region_available() -> Bool
 pub fn UIView::directional_layout_margins(Self) -> NSDirectionalEdgeInsets
+pub fn UIView::dismiss_keyboard(Self, force? : Bool) -> Bool
 pub fn UIView::draw_rect(Self, @CoreFoundation.CGRect) -> Unit
 pub fn UIView::draw_rect_for_view_print_formatter(Self, @CoreFoundation.CGRect, UIViewPrintFormatter) -> Unit
 pub fn UIView::draw_view_hierarchy_in_rect(Self, @CoreFoundation.CGRect, after_screen_updates~ : Bool) -> Bool
@@ -58893,6 +58968,7 @@ pub fn UIView::on_content_compression_resistance_priority_for_axis(@Objc2Runtime
 pub fn UIView::on_content_hugging_priority_for_axis(@Objc2Runtime.ClassDecl, (Self, UILayoutConstraintAxis) -> Float) -> @Objc2Runtime.ClassDecl
 pub fn UIView::on_content_mode(@Objc2Runtime.ClassDecl, (Self) -> UIViewContentMode) -> @Objc2Runtime.ClassDecl
 pub fn UIView::on_content_scale_factor(@Objc2Runtime.ClassDecl, (Self) -> Double) -> @Objc2Runtime.ClassDecl
+pub fn UIView::on_content_size_category_change(Self, (Self, String, Double) -> Unit) -> @Objc2Runtime.Subscription
 pub fn UIView::on_content_stretch(@Objc2Runtime.ClassDecl, (Self) -> @CoreFoundation.CGRect) -> @Objc2Runtime.ClassDecl
 pub fn UIView::on_convert_point_from_view(@Objc2Runtime.ClassDecl, (Self, @CoreFoundation.CGPoint, Self?) -> @CoreFoundation.CGPoint) -> @Objc2Runtime.ClassDecl
 pub fn UIView::on_convert_point_to_view(@Objc2Runtime.ClassDecl, (Self, @CoreFoundation.CGPoint, Self?) -> @CoreFoundation.CGPoint) -> @Objc2Runtime.ClassDecl
@@ -58973,6 +59049,7 @@ pub fn UIView::on_reserved_regions_of_kind(@Objc2Runtime.ClassDecl, (Self, UIVie
 pub fn UIView::on_reserved_regions_of_kind_options(@Objc2Runtime.ClassDecl, (Self, UIViewReservedRegionKind, @Objc2Runtime.Bitflags[UIViewReservedRegionQueryOptions]) -> @Foundation.NSArray?) -> @Objc2Runtime.ClassDecl
 pub fn UIView::on_restoration_identifier(@Objc2Runtime.ClassDecl, (Self) -> @Foundation.NSString?) -> @Objc2Runtime.ClassDecl
 pub fn UIView::on_right_anchor(@Objc2Runtime.ClassDecl, (Self) -> NSLayoutXAxisAnchor?) -> @Objc2Runtime.ClassDecl
+pub fn UIView::on_safe_area_change(Self, (UIEdgeInsets) -> Unit) -> @Objc2Runtime.Subscription
 pub fn UIView::on_safe_area_insets_did_change(@Objc2Runtime.ClassDecl, (Self) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn UIView::on_safe_area_layout_guide(@Objc2Runtime.ClassDecl, (Self) -> UILayoutGuide?) -> @Objc2Runtime.ClassDecl
 pub fn UIView::on_scales_large_content_image(@Objc2Runtime.ClassDecl, (Self) -> Bool) -> @Objc2Runtime.ClassDecl
@@ -59029,6 +59106,7 @@ pub fn UIView::on_set_tint_color(@Objc2Runtime.ClassDecl, (Self, UIColor) -> Uni
 pub fn UIView::on_set_translates_autoresizing_mask_into_constraints(@Objc2Runtime.ClassDecl, (Self, Bool) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn UIView::on_set_user_interaction_enabled(@Objc2Runtime.ClassDecl, (Self, Bool) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn UIView::on_shows_large_content_viewer(@Objc2Runtime.ClassDecl, (Self) -> Bool) -> @Objc2Runtime.ClassDecl
+pub fn UIView::on_size_class_change(Self, (Self, UIUserInterfaceSizeClass, UIUserInterfaceSizeClass) -> Unit) -> @Objc2Runtime.Subscription
 pub fn UIView::on_size_that_fits(@Objc2Runtime.ClassDecl, (Self, @CoreFoundation.CGSize) -> @CoreFoundation.CGSize) -> @Objc2Runtime.ClassDecl
 pub fn UIView::on_size_to_fit(@Objc2Runtime.ClassDecl, (Self) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn UIView::on_snapshot_view_after_screen_updates(@Objc2Runtime.ClassDecl, (Self, Bool) -> Self?) -> @Objc2Runtime.ClassDecl
@@ -59042,6 +59120,7 @@ pub fn UIView::on_tint_color(@Objc2Runtime.ClassDecl, (Self) -> UIColor?) -> @Ob
 pub fn UIView::on_tint_color_did_change(@Objc2Runtime.ClassDecl, (Self) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn UIView::on_top_anchor(@Objc2Runtime.ClassDecl, (Self) -> NSLayoutYAxisAnchor?) -> @Objc2Runtime.ClassDecl
 pub fn UIView::on_trailing_anchor(@Objc2Runtime.ClassDecl, (Self) -> NSLayoutXAxisAnchor?) -> @Objc2Runtime.ClassDecl
+pub fn UIView::on_trait_changes(Self, (Self, UITraitSnapshot) -> Unit, traits? : UInt32) -> @Objc2Runtime.Subscription
 pub fn UIView::on_trait_overrides(@Objc2Runtime.ClassDecl, (Self) -> UITraitOverrides?) -> @Objc2Runtime.ClassDecl
 pub fn UIView::on_translates_autoresizing_mask_into_constraints(@Objc2Runtime.ClassDecl, (Self) -> Bool) -> @Objc2Runtime.ClassDecl
 pub fn UIView::on_update_constraints(@Objc2Runtime.ClassDecl, (Self) -> Unit) -> @Objc2Runtime.ClassDecl
@@ -59118,7 +59197,9 @@ pub fn UIView::set_autoresizes_subviews(Self, Bool) -> Unit
 pub fn UIView::set_autoresizing_mask(Self, @Objc2Runtime.Bitflags[UIViewAutoresizing]) -> Unit
 pub fn UIView::set_background_color(Self, UIColor?) -> Unit
 pub fn UIView::set_background_rgba(Self, Double, Double, Double, Double) -> Unit
+pub fn UIView::set_border_color_rgba(Self, Double, Double, Double, Double) -> Unit
 pub fn UIView::set_border_rgba(Self, Double, Double, Double, Double, width? : Double) -> Unit
+pub fn UIView::set_border_uicolor(Self, UIColor?) -> Unit
 pub fn UIView::set_bounds(Self, @CoreFoundation.CGRect) -> Unit
 pub fn UIView::set_bounds_rect(Self, Double, Double, Double, Double) -> Unit
 pub fn UIView::set_center(Self, @CoreFoundation.CGPoint) -> Unit
@@ -59204,6 +59285,7 @@ pub fn UIView::to_string(Self) -> String
 pub fn UIView::top_anchor(Self) -> NSLayoutYAxisAnchor
 pub fn UIView::trailing_anchor(Self) -> NSLayoutXAxisAnchor
 pub fn UIView::trait_overrides(Self) -> UITraitOverrides
+pub fn UIView::trait_snapshot(Self) -> UITraitSnapshot
 pub fn UIView::transform(Self) -> @CoreFoundation.CGAffineTransform
 pub fn UIView::transform3_d(Self) -> @QuartzCore.CATransform3D
 pub fn UIView::transition_from_view(Self, to_view~ : Self, duration~ : Double, options~ : @Objc2Runtime.Bitflags[UIViewAnimationOptions], completion~ : (Bool) -> Unit) -> Unit
@@ -59734,6 +59816,7 @@ pub fn UIViewController::on_restoration_identifier(@Objc2Runtime.ClassDecl, (Sel
 pub fn UIViewController::on_restores_focus_after_transition(@Objc2Runtime.ClassDecl, (Self) -> Bool) -> @Objc2Runtime.ClassDecl
 pub fn UIViewController::on_rotating_footer_view(@Objc2Runtime.ClassDecl, (Self) -> UIView?) -> @Objc2Runtime.ClassDecl
 pub fn UIViewController::on_rotating_header_view(@Objc2Runtime.ClassDecl, (Self) -> UIView?) -> @Objc2Runtime.ClassDecl
+pub fn UIViewController::on_safe_area_change(Self, (UIEdgeInsets) -> Unit) -> @Objc2Runtime.Subscription
 pub fn UIViewController::on_search_display_controller(@Objc2Runtime.ClassDecl, (Self) -> UISearchDisplayController?) -> @Objc2Runtime.ClassDecl
 pub fn UIViewController::on_segue_for_unwinding_to_view_controller(@Objc2Runtime.ClassDecl, (Self, Self, Self, @Foundation.NSString?) -> UIStoryboardSegue?) -> @Objc2Runtime.ClassDecl
 pub fn UIViewController::on_separate_secondary_view_controller_for_split_view_controller(@Objc2Runtime.ClassDecl, (Self, UISplitViewController) -> Self?) -> @Objc2Runtime.ClassDecl
@@ -59800,6 +59883,7 @@ pub fn UIViewController::on_target_view_controller_for_action(@Objc2Runtime.Clas
 pub fn UIViewController::on_title(@Objc2Runtime.ClassDecl, (Self) -> @Foundation.NSString?) -> @Objc2Runtime.ClassDecl
 pub fn UIViewController::on_toolbar_items(@Objc2Runtime.ClassDecl, (Self) -> @Foundation.NSArray?) -> @Objc2Runtime.ClassDecl
 pub fn UIViewController::on_top_layout_guide(@Objc2Runtime.ClassDecl, (Self) -> UILayoutSupport?) -> @Objc2Runtime.ClassDecl
+pub fn UIViewController::on_trait_changes(Self, (Self, UITraitSnapshot) -> Unit, traits? : UInt32) -> @Objc2Runtime.Subscription
 pub fn UIViewController::on_trait_overrides(@Objc2Runtime.ClassDecl, (Self) -> UITraitOverrides?) -> @Objc2Runtime.ClassDecl
 pub fn UIViewController::on_transition_coordinator(@Objc2Runtime.ClassDecl, (Self) -> UIViewControllerTransitionCoordinator?) -> @Objc2Runtime.ClassDecl
 pub fn UIViewController::on_transition_from_view_controller(@Objc2Runtime.ClassDecl, (Self, Self, Self, Double, @Objc2Runtime.Bitflags[UIViewAnimationOptions], () -> Unit, (Bool) -> Unit) -> Unit) -> @Objc2Runtime.ClassDecl
@@ -59812,6 +59896,7 @@ pub fn UIViewController::on_update_properties(@Objc2Runtime.ClassDecl, (Self) ->
 pub fn UIViewController::on_update_properties_if_needed(@Objc2Runtime.ClassDecl, (Self) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn UIViewController::on_update_traits_if_needed(@Objc2Runtime.ClassDecl, (Self) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn UIViewController::on_update_view_constraints(@Objc2Runtime.ClassDecl, (Self) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn UIViewController::on_user_interface_style_change(Self, (Self) -> Unit) -> @Objc2Runtime.Subscription
 pub fn UIViewController::on_view(@Objc2Runtime.ClassDecl, (Self) -> UIView?) -> @Objc2Runtime.ClassDecl
 pub fn UIViewController::on_view_controller_for_unwind_segue_action(@Objc2Runtime.ClassDecl, (Self, @Objc2Runtime.Sel, Self, @Foundation.NSObject?) -> Self?) -> @Objc2Runtime.ClassDecl
 pub fn UIViewController::on_view_did_appear(@Objc2Runtime.ClassDecl, (Self, Bool) -> Unit) -> @Objc2Runtime.ClassDecl
@@ -59961,6 +60046,7 @@ pub fn UIViewController::to_string(Self) -> String
 pub fn UIViewController::toolbar_items(Self) -> @Foundation.NSArrayOf[UIBarButtonItem]?
 pub fn UIViewController::top_layout_guide(Self) -> UILayoutSupport
 pub fn UIViewController::trait_overrides(Self) -> UITraitOverrides
+pub fn UIViewController::trait_snapshot(Self) -> UITraitSnapshot
 pub fn UIViewController::transition_coordinator(Self) -> UIViewControllerTransitionCoordinator?
 pub fn UIViewController::transition_from_view_controller(Self, Self, to_view_controller~ : Self, duration~ : Double, options~ : @Objc2Runtime.Bitflags[UIViewAnimationOptions], animations~ : () -> Unit, completion~ : (Bool) -> Unit) -> Unit
 pub async fn UIViewController::transition_from_view_controller_async(Self, Self, to_view_controller~ : Self, duration~ : Double, options~ : @Objc2Runtime.Bitflags[UIViewAnimationOptions], animations~ : () -> Unit) -> Bool raise @Objc2Runtime.CocoaError
