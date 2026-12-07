@@ -10,12 +10,14 @@
 
 #if defined(__APPLE__)
 #include <TargetConditionals.h>
+#include <dlfcn.h>
 #include <errno.h>
 #include <fcntl.h>
 #include <mach-o/dyld.h>
 #include <mach/mach.h>
 #include <mach/mach_host.h>
 #include <mach/task_info.h>
+#include <pthread.h>
 #include <stdio.h>
 #include <sys/sysctl.h>
 #include <sys/time.h>
@@ -381,6 +383,55 @@ int32_t objc2_darwin_task_memory_bytes(uint64_t *out2) {
     out2[0] = (uint64_t)basic_info.resident_size;
     out2[1] = (uint64_t)basic_info.virtual_size;
     return 1;
+  }
+#endif
+  return 0;
+}
+
+#if defined(__APPLE__)
+typedef int (*objc2_thread_selfcounts_fn)(int type, void *buf, size_t nbytes);
+static pthread_once_t g_thread_selfcounts_once = PTHREAD_ONCE_INIT;
+static objc2_thread_selfcounts_fn g_thread_selfcounts_fn = NULL;
+
+static void objc2_darwin_init_thread_selfcounts(void) {
+  void *sym = dlsym(RTLD_DEFAULT, "thread_selfcounts");
+  if (sym != NULL) {
+    memcpy(&g_thread_selfcounts_fn, &sym, sizeof(g_thread_selfcounts_fn));
+  }
+}
+#endif
+
+MOONBIT_FFI_EXPORT
+int32_t objc2_darwin_thread_self_instructions(uint64_t *out2) {
+  if (out2 == NULL || Moonbit_array_length(out2) < 2) {
+    return 0;
+  }
+  out2[0] = 0;
+  out2[1] = 0;
+#if defined(__APPLE__)
+  pthread_once(&g_thread_selfcounts_once, objc2_darwin_init_thread_selfcounts);
+  if (g_thread_selfcounts_fn == NULL) {
+    return 0;
+  }
+  uint64_t counts[2] = {0, 0};
+  /* THSC_CPI == 1: {instructions, cycles} for the calling thread. */
+  if (g_thread_selfcounts_fn(1, counts, sizeof(counts)) == 0) {
+    out2[0] = counts[0];
+    out2[1] = counts[1];
+    return 1;
+  }
+#endif
+  return 0;
+}
+
+MOONBIT_FFI_EXPORT
+uint64_t objc2_darwin_task_phys_footprint_bytes(void) {
+#if defined(__APPLE__)
+  task_vm_info_data_t vm_info;
+  mach_msg_type_number_t vm_count = TASK_VM_INFO_COUNT;
+  if (task_info(mach_task_self(), TASK_VM_INFO, (task_info_t)&vm_info,
+                &vm_count) == KERN_SUCCESS) {
+    return (uint64_t)vm_info.phys_footprint;
   }
 #endif
   return 0;

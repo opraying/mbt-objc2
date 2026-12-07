@@ -56,6 +56,15 @@ extern "C" fn objc2_darwin_task_memory_bytes_ffi(
 ) -> Int32 = "objc2_darwin_task_memory_bytes"
 
 ///|
+#borrow(out2)
+extern "C" fn objc2_darwin_thread_self_instructions_ffi(
+  out2 : FixedArray[UInt64],
+) -> Int32 = "objc2_darwin_thread_self_instructions"
+
+///|
+extern "C" fn objc2_darwin_task_phys_footprint_bytes_ffi() -> UInt64 = "objc2_darwin_task_phys_footprint_bytes"
+
+///|
 #borrow(from, to)
 extern "C" fn objc2_darwin_rename_swap_ffi(from : Bytes, to : Bytes) -> Int32 = "objc2_darwin_rename_swap"
 
@@ -177,6 +186,27 @@ pub fn task_memory_bytes() -> (UInt64, UInt64)? {
   } else {
     None
   }
+}
+
+///|
+/// Return the calling thread's hardware retired `(instructions, cycles)` counters
+/// via Darwin `thread_selfcounts(THSC_CPI = 1)` (`dlsym(RTLD_DEFAULT, ...)`).
+/// Returns `(0UL, 0UL)` when unavailable.
+pub fn thread_self_instructions() -> (UInt64, UInt64) {
+  let out : FixedArray[UInt64] = FixedArray::make(2, 0UL)
+  if objc2_darwin_thread_self_instructions_ffi(out) != 0 {
+    (out[0], out[1])
+  } else {
+    (0UL, 0UL)
+  }
+}
+
+///|
+/// Return the current process's real physical dirty memory footprint in bytes
+/// via Mach `task_info(mach_task_self(), TASK_VM_INFO, ...).phys_footprint`,
+/// or `0UL` on failure.
+pub fn task_phys_footprint_bytes() -> UInt64 {
+  objc2_darwin_task_phys_footprint_bytes_ffi()
 }
 
 ///|

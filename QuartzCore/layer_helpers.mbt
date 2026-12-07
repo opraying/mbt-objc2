@@ -29,6 +29,15 @@ pub fn[T] CATransaction::with_duration(
 }
 
 ///|
+/// Set the current transaction's completion block
+/// (`[CATransaction setCompletionBlock:]`): `block` runs on the main thread
+/// once every animation added inside this transaction has finished or been
+/// removed. Readable alias of the generated `CATransaction::set`.
+pub fn CATransaction::set_completion_block(block : () -> Unit) -> Unit {
+  CATransaction::set(block)
+}
+
+///|
 /// Return `self.frame()` as `(x, y, width, height)`.
 pub fn CALayer::frame_rect(self : CALayer) -> (Double, Double, Double, Double) {
   let f = self.frame()

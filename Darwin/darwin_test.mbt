@@ -66,6 +66,24 @@ test "Darwin cpu_load_ticks and task_memory_bytes" {
 }
 
 ///|
+test "Darwin thread_self_instructions and task_phys_footprint_bytes" {
+  let (i0, c0) = @Darwin.thread_self_instructions()
+  let mut acc = 0UL
+  for k in 0UL..<1000UL {
+    acc = acc + (k ^ 0x55UL)
+  }
+  assert_true(acc > 0UL)
+  let (i1, c1) = @Darwin.thread_self_instructions()
+  assert_true(i0 > 0UL)
+  assert_true(c0 > 0UL)
+  assert_true(i1 > i0)
+  assert_true(c1 >= c0)
+
+  let fp = @Darwin.task_phys_footprint_bytes()
+  assert_true(fp > 0UL)
+}
+
+///|
 test "Darwin rename_swap and rename_excl round-trip and POSIX error paths" {
   let tmp_dir = @Foundation.ns_temporary_directory()
   let sep = if tmp_dir.has_suffix("/") { "" } else { "/" }

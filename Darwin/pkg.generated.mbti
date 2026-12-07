@@ -26,6 +26,10 @@ pub fn sysctl_string(StringView) -> String?
 
 pub fn task_memory_bytes() -> (UInt64, UInt64)?
 
+pub fn task_phys_footprint_bytes() -> UInt64
+
+pub fn thread_self_instructions() -> (UInt64, UInt64)
+
 pub fn uptime_ns() -> UInt64
 
 // Errors
