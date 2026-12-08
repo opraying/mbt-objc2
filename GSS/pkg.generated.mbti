@@ -194,9 +194,9 @@ pub fn gss_credential_get_lifetime(GssCredId) -> UInt32
 
 pub fn gss_decapsulate_token(@Objc2Runtime.Ptr, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> UInt32
 
-pub fn gss_delete_sec_context(@ref.Ref[UInt32], @Objc2Runtime.Ptr) -> GssCtxId
+pub fn gss_delete_sec_context(@ref.Ref[UInt32], GssCtxId, @Objc2Runtime.Ptr) -> UInt32
 
-pub fn gss_destroy_cred(@ref.Ref[UInt32]) -> GssCredId
+pub fn gss_destroy_cred(@ref.Ref[UInt32], GssCredId) -> UInt32
 
 pub fn gss_display_mech_attr(@ref.Ref[UInt32], @Objc2Runtime.Ptr, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> UInt32
 
@@ -282,16 +282,16 @@ pub fn gss_pseudo_random(@ref.Ref[UInt32], GssCtxId, Int32, @Objc2Runtime.Ptr, I
 
 pub fn gss_release_buffer(@ref.Ref[UInt32], @Objc2Runtime.Ptr) -> UInt32
 
-pub fn gss_release_buffer_set(@ref.Ref[UInt32]) -> @Objc2Runtime.GssBufferSet
+pub fn gss_release_buffer_set(@ref.Ref[UInt32], @Objc2Runtime.GssBufferSet) -> UInt32
 
-pub fn gss_release_cred(@ref.Ref[UInt32]) -> GssCredId
+pub fn gss_release_cred(@ref.Ref[UInt32], GssCredId) -> UInt32
 
-pub fn gss_release_name(@ref.Ref[UInt32]) -> GssName
+pub fn gss_release_name(@ref.Ref[UInt32], GssName) -> UInt32
 
 #deprecated
-pub fn gss_release_oid(@ref.Ref[UInt32]) -> @Objc2Runtime.GssOID
+pub fn gss_release_oid(@ref.Ref[UInt32], @Objc2Runtime.GssOID) -> UInt32
 
-pub fn gss_release_oid_set(@ref.Ref[UInt32]) -> @Objc2Runtime.GssOIDSet
+pub fn gss_release_oid_set(@ref.Ref[UInt32], @Objc2Runtime.GssOIDSet) -> UInt32
 
 #deprecated
 pub fn gss_seal(@ref.Ref[UInt32], GssCtxId, Int32, Int32, @Objc2Runtime.Ptr, @ref.Ref[Int32], @Objc2Runtime.Ptr) -> UInt32

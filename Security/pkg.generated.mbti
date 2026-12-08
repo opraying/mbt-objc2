@@ -4767,7 +4767,7 @@ pub fn cssm_cl_crl_verify_with_key_available() -> Bool
 pub fn cssm_cl_free_field_value(Int64, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> Int32
 
 #deprecated
-pub fn cssm_cl_free_fields(Int64, UInt32) -> @Objc2Runtime.CSSMFIELDPTR raise @Objc2Runtime.CocoaError
+pub fn cssm_cl_free_fields(Int64, UInt32, @Objc2Runtime.CSSMFIELDPTR) -> Int32 raise @Objc2Runtime.CocoaError
 
 pub fn cssm_cl_free_fields_available() -> Bool
 

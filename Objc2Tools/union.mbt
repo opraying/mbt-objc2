@@ -5,7 +5,7 @@
 /// platform. Generated `.m` stubs include no SDK headers, Objective-C
 /// classes and selectors are looked up at run time, and platform-only C
 /// symbols are dropped by MoonBit DCE (`.mbt` externs) and `-dead_strip`
-/// (`.m` stubs, see `scripts/prebuild.py`). Calling an API that the target
+/// (`.m` stubs, see `scripts/prebuild.mjs`). Calling an API that the target
 /// platform lacks is a link error naming that symbol (C functions) or an
 /// Objective-C exception / `None` at run time (methods, classes).
 pub struct SliceIr {

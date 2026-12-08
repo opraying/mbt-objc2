@@ -196,13 +196,11 @@ pub fn ats_font_family_iterator_next_status(ATSFontFamilyIterator, @ref.Ref[UInt
 
 pub fn ats_font_family_iterator_next_status_available() -> Bool
 
-pub fn ats_font_family_iterator_release() -> ATSFontFamilyIterator raise
+pub fn ats_font_family_iterator_release(ATSFontFamilyIterator) -> Unit raise
 
 pub fn ats_font_family_iterator_release_available() -> Bool
 
-pub fn ats_font_family_iterator_release_status() -> (Int32, ATSFontFamilyIterator) raise @Objc2Runtime.CocoaError
-
-pub fn ats_font_family_iterator_release_status_available() -> Bool
+pub fn ats_font_family_iterator_release_status(ATSFontFamilyIterator) -> Int32
 
 pub fn ats_font_family_iterator_reset(ATSFontContext, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr, ATSOptionFlags) -> ATSFontFamilyIterator raise
 
@@ -324,13 +322,11 @@ pub fn ats_font_iterator_next_status(ATSFontIterator, @ref.Ref[UInt32]) -> Int32
 
 pub fn ats_font_iterator_next_status_available() -> Bool
 
-pub fn ats_font_iterator_release() -> ATSFontIterator raise
+pub fn ats_font_iterator_release(ATSFontIterator) -> Unit raise
 
 pub fn ats_font_iterator_release_available() -> Bool
 
-pub fn ats_font_iterator_release_status() -> (Int32, ATSFontIterator) raise @Objc2Runtime.CocoaError
-
-pub fn ats_font_iterator_release_status_available() -> Bool
+pub fn ats_font_iterator_release_status(ATSFontIterator) -> Int32
 
 pub fn ats_font_iterator_reset(ATSFontContext, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr, ATSOptionFlags) -> ATSFontIterator raise
 

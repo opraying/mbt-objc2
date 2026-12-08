@@ -9,7 +9,7 @@
 #
 # Generation is platform-neutral (union of SDK slices), so switching targets
 # never rewrites moon.pkg or generated/. The target only selects:
-#   OBJC2_TARGET  -> scripts/prebuild.py link flags (frameworks in that SDK)
+#   OBJC2_TARGET  -> scripts/prebuild.mjs link flags (frameworks in that SDK)
 #   MOON_CC       -> scripts/apple-cc/cc cross compiler (non-macOS targets)
 #   --target-dir  -> _build/<target> so slices never share objects
 #   ./scripts/objc2-build.sh check [--target <target>] [Pkg ...]

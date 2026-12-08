@@ -241,7 +241,7 @@ test "scan_mbt_pkg_refs and platform-aware moon.pkg rewriting" {
     ),
     content="true",
   )
-  // Link flags are per-platform and come from scripts/prebuild.py
+  // Link flags are per-platform and come from scripts/prebuild.mjs
   // (link_configs), so the rendered moon.pkg is identical on every target.
   inspect(rendered_nw.contains("cc-link-flags"), content="false")
   inspect(

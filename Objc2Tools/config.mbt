@@ -460,6 +460,14 @@ fn TranslationConfig::mark_input_ptr_arrays(
       return a
     }
     let pinned = self.fn_arg_in.get("\{f.name}\t\{i}") is Some(true)
+    match release_slot_pointee(f.name, a) {
+      Some(ty) => {
+        changed = true
+        active_handle_slots.val.add("\{f.name}\t\{i}")
+        return { ..a, ty, }
+      }
+      None => ()
+    }
     if pinned || is_input_ptr_array_name(a) {
       changed = true
       { ..a, ty: { ..a.ty, spelling: "const \{a.ty.spelling}", }, }
@@ -472,6 +480,49 @@ fn TranslationConfig::mark_input_ptr_arrays(
   } else {
     f
   }
+}
+
+///|
+/// `(fn, arg index)` of handle slots rewritten by `release_slot_pointee`:
+/// the C wrapper takes the handle and passes `&handle`.
+let active_handle_slots : Ref[Set[String]] = { val: Set([]), }
+
+///|
+/// Release-style C functions take the handle *slot* so they can clear it
+/// (`gss_release_oid_set(OM_uint32 *, gss_OID_set *)`,
+/// `UCDisposeCollator(CollatorRef *)`, `ATSFontIteratorRelease(ATSFontIterator *)`).
+/// That is not an out-param: MoonBit passes the handle itself. Returns the
+/// handle type (one `*` less) when `a` is such a slot of an opaque handle.
+fn release_slot_pointee(fn_name : String, a : ArgIr) -> TypeIr? {
+  let lower = fn_name.to_lower()
+  let releases = lower.contains("release") ||
+    lower.contains("dispose") ||
+    lower.contains("destroy") ||
+    lower.contains("delete") ||
+    lower.contains("free")
+  if !releases || !is_out_param(a.ty) || is_stripped_out(a) {
+    return None
+  }
+  let k = a.ty.encode
+  if !k.has_prefix("^^") {
+    return None
+  }
+  let mut s = a.ty.spelling
+  for
+    q in [
+      "_Nonnull", "_Nullable", "_Null_unspecified", "__nonnull", "__nullable",
+    ] {
+    s = s.replace_all(old=q, new="")
+  }
+  let s = s.trim().to_owned()
+  if !s.has_suffix("*") {
+    return None
+  }
+  let pointee = s[:s.length() - 1].trim().to_owned()
+  if pointee.is_empty() || pointee.contains("*") {
+    return None
+  }
+  Some({ spelling: pointee, encode: k[1:].to_owned(), nullability: None, })
 }
 
 ///|

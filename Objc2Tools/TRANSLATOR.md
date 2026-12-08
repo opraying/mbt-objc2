@@ -24,7 +24,7 @@ Source of truth for the tables below is the code, not this file:
 | class types, super chain, method names | `emit_class.mbt` |
 | `{CGSize=dd}`-style structs | `emit_struct.mbt` |
 | skiplist / rename / nullability / platforms | `config.mbt` + each `*/translation-config.toml` |
-| multi-platform union generation + `moon.pkg` imports | `union.mbt`, `units.mbt`, `main.mbt`, `clang_ir.c`; link flags: `scripts/prebuild.py` |
+| multi-platform union generation + `moon.pkg` imports | `union.mbt`, `units.mbt`, `main.mbt`, `clang_ir.c`; link flags: `scripts/prebuild.mjs` |
 | shared C ABIs | `Objc2Runtime/runtime.m`, `Objc2Runtime/send.m` |
 
 ## Pipeline
@@ -977,6 +977,14 @@ libSystem and C frameworks (`Network`, `EndpointSecurity`, `Hypervisor`,
   `translation-config.toml` (`BNNSClipByGlobalNorm` `dest`,
   `vDSP_biquadm` `__Y`). They stay `Ptr` parameters.
   (`TranslationConfig::mark_input_ptr_arrays`.)
+- **Release slots take the handle.** `gss_release_oid_set(OM_uint32 *,
+  gss_OID_set *)`, `UCDisposeCollator(CollatorRef *)`,
+  `ATSFontIteratorRelease(ATSFontIterator *)`: a release / dispose / destroy /
+  delete / free function's `Handle *` is the slot it clears, not a result.
+  MoonBit passes the handle (`gss_release_oid_set(minor, set)`); the C
+  wrapper passes `&handle` (`release_slot_pointee`, `active_handle_slots`).
+  Error outs (`CFErrorRef *`) and `T **` handles (`IOCFPlugInInterface **`)
+  are left alone.
 
 ### Struct shapes (recent)
 
@@ -1524,8 +1532,8 @@ Why this is safe at run time and link time:
 
 | Piece | Role |
 | --- | --- |
-| `moon.mod` `"--moonbit-unstable-prebuild": "scripts/prebuild.py"` | runs before every `moon check/build/test/run` |
-| `scripts/prebuild.py` | reads `OBJC2_TARGET` (default `macos`), emits `link_configs`: per package `-framework <Fw>` when `<Fw>.framework` is linkable in that SDK (`iOSSupport` for Catalyst, developer dir for `XCTest`), `-framework Foundation -lobjc -Wl,-dead_strip` on `Objc2Runtime`. moon propagates these to every executable / test that imports the package. |
+| `moon.mod` `"--moonbit-unstable-prebuild": "scripts/prebuild.mjs"` | runs before every `moon check/build/test/run` |
+| `scripts/prebuild.mjs` | reads `OBJC2_TARGET` (default `macos`), emits `link_configs`: per package `-framework <Fw>` when `<Fw>.framework` is linkable in that SDK (`iOSSupport` for Catalyst, developer dir for `XCTest`), `-framework Foundation -lobjc -Wl,-dead_strip` on `Objc2Runtime`. moon propagates these to every executable / test that imports the package. |
 | `scripts/apple-cc/cc` (`MOON_CC`) | cross compiler for non-macOS targets: `xcrun --sdk … clang -target … -isysroot …` + `scripts/ios-shims`; same `OBJC2_TARGET` |
 | `--target-dir _build/<target>` | keeps each platform's objects apart |
 | `scripts/objc2-build.sh` | sets all three: `check / test / build / run / env --target <t>` |

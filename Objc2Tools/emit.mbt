@@ -3139,6 +3139,11 @@ fn uses_data_out_slot(f : FnIr, outs : Array[ArgIr]) -> Bool {
 
 ///|
 fn fn_binds_directly(f : FnIr, config : TranslationConfig) -> Bool {
+  for i in 0..<f.args.length() {
+    if active_handle_slots.val.contains("\{f.name}\t\{i}") {
+      return false
+    }
+  }
   if fn_has_out_param(f) ||
     fn_releases_gil(f.name) ||
     config.weak_fns.contains(f.name) {
@@ -3535,6 +3540,10 @@ fn apple_call_args_keeping_outs(
             names.push("objc2_bytes_or_null(\{name})")
           } else if is_id_like_encode(a.ty.encode) {
             names.push("objc2_unwrap(\{name})")
+          } else if active_handle_slots.val.contains("\{f.name}\t\{i}") {
+            // Release-style slot (`release_slot_pointee`): the callee clears
+            // its copy of the handle.
+            names.push("(void *)&\{name}")
           } else {
             names.push(name)
           }

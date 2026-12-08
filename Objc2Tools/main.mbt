@@ -690,7 +690,7 @@ pub fn default_union_targets() -> Array[PlatformTarget] {
 /// `--slices macos,ios-sim` → union over those; `--target X` (or
 /// `--target=X`, `-t X`) → that single slice (old per-platform output);
 /// neither → `default_union_targets()`. `OBJC2_TARGET` is a *build*
-/// setting (scripts/prebuild.py) and does not affect generation.
+/// setting (scripts/prebuild.mjs) and does not affect generation.
 pub fn parse_cli_slices(
   args : Array[String],
 ) -> Result[Array[PlatformTarget], String] {

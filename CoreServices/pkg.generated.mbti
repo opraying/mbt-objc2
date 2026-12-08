@@ -2920,13 +2920,11 @@ pub fn dispose_selector_function_upp(@Objc2Runtime.Ptr) -> Unit
 #deprecated
 pub fn dispose_sleep_qupp(@Objc2Runtime.Ptr) -> Unit
 
-pub fn dispose_text_to_unicode_info() -> TextToUnicodeInfo raise
+pub fn dispose_text_to_unicode_info(TextToUnicodeInfo) -> Unit raise
 
 pub fn dispose_text_to_unicode_info_available() -> Bool
 
-pub fn dispose_text_to_unicode_info_status() -> (Int32, TextToUnicodeInfo) raise @Objc2Runtime.CocoaError
-
-pub fn dispose_text_to_unicode_info_status_available() -> Bool
+pub fn dispose_text_to_unicode_info_status(TextToUnicodeInfo) -> Int32
 
 #deprecated
 pub fn dispose_thread(UInt64, Bytes, Bool) -> Unit raise
@@ -2955,21 +2953,17 @@ pub fn dispose_timer_upp(@Objc2Runtime.Ptr) -> Unit
 
 pub fn dispose_unicode_to_text_fallback_upp(@Objc2Runtime.Ptr) -> Unit
 
-pub fn dispose_unicode_to_text_info() -> UnicodeToTextInfo raise
+pub fn dispose_unicode_to_text_info(UnicodeToTextInfo) -> Unit raise
 
 pub fn dispose_unicode_to_text_info_available() -> Bool
 
-pub fn dispose_unicode_to_text_info_status() -> (Int32, UnicodeToTextInfo) raise @Objc2Runtime.CocoaError
+pub fn dispose_unicode_to_text_info_status(UnicodeToTextInfo) -> Int32
 
-pub fn dispose_unicode_to_text_info_status_available() -> Bool
-
-pub fn dispose_unicode_to_text_run_info() -> UnicodeToTextRunInfo raise
+pub fn dispose_unicode_to_text_run_info(UnicodeToTextRunInfo) -> Unit raise
 
 pub fn dispose_unicode_to_text_run_info_available() -> Bool
 
-pub fn dispose_unicode_to_text_run_info_status() -> (Int32, UnicodeToTextRunInfo) raise @Objc2Runtime.CocoaError
-
-pub fn dispose_unicode_to_text_run_info_status_available() -> Bool
+pub fn dispose_unicode_to_text_run_info_status(UnicodeToTextRunInfo) -> Int32
 
 pub let dmy : UInt32
 
@@ -15892,32 +15886,26 @@ pub fn kc_new_item_status(UInt32, UInt32, UInt32, Bytes) -> (Int32, KCItem) rais
 
 pub fn kc_new_item_status_available() -> Bool
 
-#deprecated
-pub fn kc_release_item() -> KCItem raise
+pub fn kc_release_item(KCItem) -> Unit raise
 
 pub fn kc_release_item_available() -> Bool
 
-pub fn kc_release_item_status() -> (Int32, KCItem) raise @Objc2Runtime.CocoaError
-
-pub fn kc_release_item_status_available() -> Bool
-
 #deprecated
-pub fn kc_release_keychain() -> KCRef raise
+pub fn kc_release_item_status(KCItem) -> Int32
+
+pub fn kc_release_keychain(KCRef) -> Unit raise
 
 pub fn kc_release_keychain_available() -> Bool
 
-pub fn kc_release_keychain_status() -> (Int32, KCRef) raise @Objc2Runtime.CocoaError
-
-pub fn kc_release_keychain_status_available() -> Bool
-
 #deprecated
-pub fn kc_release_search() -> KCSearch raise
+pub fn kc_release_keychain_status(KCRef) -> Int32
+
+pub fn kc_release_search(KCSearch) -> Unit raise
 
 pub fn kc_release_search_available() -> Bool
 
-pub fn kc_release_search_status() -> (Int32, KCSearch) raise @Objc2Runtime.CocoaError
-
-pub fn kc_release_search_status_available() -> Bool
+#deprecated
+pub fn kc_release_search_status(KCSearch) -> Int32
 
 pub fn kc_remove_callback(@Objc2Runtime.Ptr) -> Unit raise
 
@@ -22686,22 +22674,18 @@ pub fn uc_create_text_break_locator_status(Locale, UInt32, UInt32) -> (Int32, Te
 
 pub fn uc_create_text_break_locator_status_available() -> Bool
 
-pub fn uc_dispose_collator() -> Collator raise
+pub fn uc_dispose_collator(Collator) -> Unit raise
 
 pub fn uc_dispose_collator_available() -> Bool
 
-pub fn uc_dispose_collator_status() -> (Int32, Collator) raise @Objc2Runtime.CocoaError
+pub fn uc_dispose_collator_status(Collator) -> Int32
 
-pub fn uc_dispose_collator_status_available() -> Bool
-
-#deprecated
-pub fn uc_dispose_text_break_locator() -> TextBreakLocator raise
+pub fn uc_dispose_text_break_locator(TextBreakLocator) -> Unit raise
 
 pub fn uc_dispose_text_break_locator_available() -> Bool
 
-pub fn uc_dispose_text_break_locator_status() -> (Int32, TextBreakLocator) raise @Objc2Runtime.CocoaError
-
-pub fn uc_dispose_text_break_locator_status_available() -> Bool
+#deprecated
+pub fn uc_dispose_text_break_locator_status(TextBreakLocator) -> Int32
 
 #deprecated
 pub fn uc_find_text_break(TextBreakLocator, UInt32, UInt32, Bytes, UInt64, UInt64, @ref.Ref[UInt64]) -> Unit raise
@@ -22775,13 +22759,11 @@ pub fn uc_type_select_flush_selector_data_available() -> Bool
 
 pub fn uc_type_select_flush_selector_data_status(UCTypeSelect) -> Int32
 
-pub fn uc_type_select_release_selector() -> UCTypeSelect raise
+pub fn uc_type_select_release_selector(UCTypeSelect) -> Unit raise
 
 pub fn uc_type_select_release_selector_available() -> Bool
 
-pub fn uc_type_select_release_selector_status() -> (Int32, UCTypeSelect) raise @Objc2Runtime.CocoaError
-
-pub fn uc_type_select_release_selector_status_available() -> Bool
+pub fn uc_type_select_release_selector_status(UCTypeSelect) -> Int32
 
 pub fn[S : @CoreFoundation.AsCFString] uc_type_select_walk_list(UCTypeSelect, S, UInt16, UInt32, Bytes, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr, @ref.Ref[UInt32]) -> Unit raise
 
@@ -24771,6 +24753,7 @@ pub fn UCTypeSelect::find_item(Self, UInt32, Bytes, @Objc2Runtime.Ptr, @Objc2Run
 pub fn UCTypeSelect::flush_selector_data(Self) -> Unit raise
 pub fn UCTypeSelect::from_ptr(@Objc2Runtime.Ptr) -> Self
 pub fn UCTypeSelect::not_equal(Self, Self) -> Bool
+pub fn UCTypeSelect::release_selector(Self) -> Unit raise
 pub fn[S : @CoreFoundation.AsCFString] UCTypeSelect::walk_list(Self, S, UInt16, UInt32, Bytes, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr, @ref.Ref[UInt32]) -> Unit raise
 pub fn[S : @CoreFoundation.AsCFString] UCTypeSelect::would_reset_buffer(Self, S, Double) -> Bool
 pub impl Eq for UCTypeSelect

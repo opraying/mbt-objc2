@@ -70,6 +70,6 @@ allowed for this application`); the app reports "permission denied" and
 carries on. `OBJC2_MENUBAR_FORCE_UN=1` calls the raw `current_notification_center()` (crashes when
 unbundled, by design of the finding).
 
-Link flags come from `scripts/prebuild.py` (imports: Objc2Runtime,
+Link flags come from `scripts/prebuild.mjs` (imports: Objc2Runtime,
 Foundation, CoreFoundation, AppKit, Dispatch, IOKit, UserNotifications);
 `moon.pkg` carries none.

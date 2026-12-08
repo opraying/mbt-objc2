@@ -5,7 +5,7 @@ One objc2 module, several packages (`Foundation`, `CoreFoundation`, `Objc2Runtim
 ## Linking
 
 objc2 is a **single MoonBit module**. You depend on it once. `moon.pkg` lists
-packages; `scripts/prebuild.py` adds `-framework` flags only for the import
+packages; `scripts/prebuild.mjs` adds `-framework` flags only for the import
 closure. Generated stubs live once under `generated/` (symlinked into packages).
 
 ## Run in this repo

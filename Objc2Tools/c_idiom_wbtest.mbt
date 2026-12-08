@@ -37,6 +37,48 @@ test "pointer to an incomplete snake struct is a named opaque" {
 }
 
 ///|
+test "release-style handle slots take the handle, not an out-param" {
+  let slot : ArgIr = {
+    name: "set",
+    ty: {
+      spelling: "gss_OID_set *",
+      encode: "^^{gss_OID_set_desc_struct}",
+      nullability: None,
+    },
+  }
+  match release_slot_pointee("gss_release_oid_set", slot) {
+    Some(ty) => {
+      assert_eq(ty.spelling, "gss_OID_set")
+      assert_eq(ty.encode, "^{gss_OID_set_desc_struct}")
+    }
+    None => fail("expected a handle slot")
+  }
+  // Not a release function: a real out-param.
+  assert_true(release_slot_pointee("gss_create_empty_oid_set", slot) is None)
+  // The CFError out of a delete call stays an (error) out-param.
+  let err : ArgIr = {
+    name: "error",
+    ty: {
+      spelling: "CFErrorRef *",
+      encode: "^^{__CFError}",
+      nullability: None,
+    },
+  }
+  assert_true(release_slot_pointee("ODRecordDelete", err) is None)
+  // A pointer-to-interface-pointer handle (IOCFPlugInInterface **) is not
+  // narrowed to its pointee.
+  let plugin : ArgIr = {
+    name: "interface",
+    ty: {
+      spelling: "IOCFPlugInInterface **",
+      encode: "^^{IOCFPlugInInterfaceStruct}",
+      nullability: None,
+    },
+  }
+  assert_true(release_slot_pointee("IODestroyPlugInInterface", plugin) is None)
+}
+
+///|
 fn pp_ty(s : String) -> TypeIr {
   { spelling: s, encode: "^^{X}", nullability: None, }
 }

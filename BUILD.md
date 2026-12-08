@@ -13,7 +13,7 @@ Translator internals: `Objc2Tools/TRANSLATOR.md`.
 `moon test -p opraying/objc2/Foundation` does **not** compile AppKit/UIKit.  
 A bare `moon run Objc2Tools` **does** walk every framework (use `-j` or `--only`).
 
-Link flags: `scripts/prebuild.py` + `OBJC2_TARGET` (default `macos`). Switching platforms does **not** require regenerating.
+Link flags: `scripts/prebuild.mjs` + `OBJC2_TARGET` (default `macos`). Switching platforms does **not** require regenerating.
 
 
 ### Apple documentation links (optional)
@@ -160,7 +160,7 @@ moon run examples/sdk-consumer --target native
 
 See `examples/sdk-consumer/`. It is a package in this module. `./scripts/test-sdk-consumer.sh` unpacks the tarball into a temporary `moon.work` and builds a separate consumer there.
 
-Linking is **not** a per-framework download. `scripts/prebuild.py` adds `-framework` flags only for the import closure of the executable. Verified: a binary that imports Foundation + CoreFoundation links those two frameworks and `libobjc`, not AppKit/UIKit.
+Linking is **not** a per-framework download. `scripts/prebuild.mjs` adds `-framework` flags only for the import closure of the executable. Verified: a binary that imports Foundation + CoreFoundation links those two frameworks and `libobjc`, not AppKit/UIKit.
 
 Packed artifact (`objc2-0.1.0.tar.gz`): **~17MB compressed / ~240MB unpacked**. `generated/` is stored once; package `*.generated.*` are symlinks. You do not duplicate stubs per consumer.
 

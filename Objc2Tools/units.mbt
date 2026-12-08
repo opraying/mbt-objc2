@@ -467,7 +467,7 @@ pub fn compute_pkg_imports(
 ///|
 /// Render `<pkg>/moon.pkg`, preserving leading `//` comments and handwritten
 /// `"native-stub"` entries while updating `import`. No link flags: the module
-/// prebuild (`scripts/prebuild.py`) emits per-platform `-framework` flags as
+/// prebuild (`scripts/prebuild.mjs`) emits per-platform `-framework` flags as
 /// `link_configs`, which moon propagates to every executable and test.
 pub fn render_target_moon_pkg(
   pkg : String,
