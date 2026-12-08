@@ -110,6 +110,28 @@ floor. Plain `moon test` without `objc2-build.sh env` builds at the host
 OS version (ld then warns "built for newer macOS"). `./scripts/check-min-os.sh`
 is the floor check (part of `ci.sh --apple`).
 
+## Swift-only frameworks (Swift bridge)
+
+Frameworks with no Objective-C or C API (`CryptoKit` so far) get a
+hand-written Swift bridge: `<Pkg>/*.swift` with `@_cdecl("objc2_…")`
+functions that take and return C types (byte buffers in, caller-owned
+buffers out, negative return codes for errors), plus a MoonBit overlay that
+binds them with `extern "C"`.
+
+- `scripts/prebuild.mjs` compiles every package's `*.swift` with
+  `xcrun swiftc -emit-library -static` for the selected `OBJC2_TARGET` at
+  the deployment floor (`scripts/min-os.env`) into
+  `_cache/swift/<target>/lib<Pkg>Swift.a`, rebuilding when a source is
+  newer. Registry consumers build it on first use (needs Xcode's Swift
+  toolchain).
+- Link flags: the archive, `-L<sdk>/usr/lib/swift`, the toolchain's
+  compatibility-library directory and `-Wl,-rpath,/usr/lib/swift`. The
+  object files carry their own `-lswiftCore` / `-framework` autolink
+  entries; the Swift runtime is the OS copy (macOS 10.14.4+, iOS 12.2+).
+- `scripts/check-c-extern-abi.mjs` accepts an `extern "C"` whose symbol
+  is a `@_cdecl` in a co-located `.swift` file.
+- Not generated yet: the bridge and its bindings are written by hand.
+
 ## Shipping (user-installable SDK)
 
 ### How an app uses it

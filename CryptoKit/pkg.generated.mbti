@@ -1,0 +1,51 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/objc2/CryptoKit"
+
+// Values
+pub fn aes_gcm_open(key~ : Bytes, Bytes, aad? : Bytes) -> Bytes raise CryptoKitError
+
+pub fn aes_gcm_seal(key~ : Bytes, Bytes, aad? : Bytes) -> Bytes raise CryptoKitError
+
+pub fn chacha_poly_open(key~ : Bytes, Bytes, aad? : Bytes) -> Bytes raise CryptoKitError
+
+pub fn chacha_poly_seal(key~ : Bytes, Bytes, aad? : Bytes) -> Bytes raise CryptoKitError
+
+pub fn ed25519_verify(public_key~ : Bytes, Bytes, Bytes) -> Bool
+
+pub fn hkdf_sha256(Bytes, salt? : Bytes, info? : Bytes, length~ : Int32) -> Bytes raise CryptoKitError
+
+pub fn hmac_sha256(key~ : Bytes, Bytes) -> Bytes
+
+pub fn sha256(Bytes) -> Bytes
+
+pub fn sha384(Bytes) -> Bytes
+
+pub fn sha512(Bytes) -> Bytes
+
+// Errors
+pub(all) suberror CryptoKitError {
+  InvalidInput(String)
+  CryptoFailure(String)
+}
+pub impl Show for CryptoKitError
+
+// Types and methods
+pub struct Ed25519KeyPair {
+  private_key : Bytes
+  public_key : Bytes
+}
+pub fn Ed25519KeyPair::from_private_key(Bytes) -> Self raise CryptoKitError
+pub fn Ed25519KeyPair::generate() -> Self
+pub fn Ed25519KeyPair::sign(Self, Bytes) -> Bytes raise CryptoKitError
+
+pub struct X25519KeyPair {
+  private_key : Bytes
+  public_key : Bytes
+}
+pub fn X25519KeyPair::from_private_key(Bytes) -> Self raise CryptoKitError
+pub fn X25519KeyPair::generate() -> Self
+pub fn X25519KeyPair::shared_secret(Self, Bytes) -> Bytes raise CryptoKitError
+
+// Type aliases
+
+// Traits

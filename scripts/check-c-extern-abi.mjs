@@ -829,6 +829,24 @@ function isGcManagedParamType(typeStr, meta) {
   return meta.rcHandleTypes.has(t) || meta.rcHandleTypes.has(qualified) || meta.rcHandleTypes.has(head)
 }
 
+const swiftCdeclCache = new Map()
+
+function swiftCdecls(repoRoot, pkgDir) {
+  const key = join(repoRoot, pkgDir)
+  if (swiftCdeclCache.has(key)) return swiftCdeclCache.get(key)
+  const syms = new Set()
+  try {
+    for (const f of readdirSync(key)) {
+      if (!f.endsWith(".swift")) continue
+      for (const m of readFileSync(join(key, f), "utf8").matchAll(/@_cdecl\("([A-Za-z_][A-Za-z0-9_]*)"\)/g)) {
+        syms.add(m[1])
+      }
+    }
+  } catch (_) {}
+  swiftCdeclCache.set(key, syms)
+  return syms
+}
+
 function hasMoonPkgStub(repoRoot, pkgDir, cache) {
   if (cache.has(pkgDir)) return cache.get(pkgDir)
   let ok = false
@@ -861,6 +879,11 @@ function classifyPlacement(rel, decl, { cDirs, funcBodies, repoRoot, moonPkgStub
   const pkgDir = rel.includes("/") ? rel.slice(0, rel.lastIndexOf("/")) : ""
   // Allow valid co-located C-stub packages (package has `.c`/`.m`/`.mm` stub + `moon.pkg` stub config).
   if (pkgDir && cDirs.has(pkgDir) && hasMoonPkgStub(repoRoot, pkgDir, moonPkgStubCache)) {
+    return null
+  }
+  // Allow Swift bridges: the symbol is a `@_cdecl("…")` function in a
+  // co-located `.swift` file (compiled by scripts/prebuild.mjs).
+  if (pkgDir && decl.cSym && swiftCdecls(repoRoot, pkgDir).has(decl.cSym)) {
     return null
   }
   // Allow hand-written wrappers binding directly to a C symbol defined in the repo's `*Runtime/` C sources.

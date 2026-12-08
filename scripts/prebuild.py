@@ -114,6 +114,9 @@ STATIC = {
     # usr/include packages (framework = "usr:<name>"): libSystem except
     # libcompression.
     "Compression": ["-lcompression"],
+    # Swift bridge; swiftc build + Swift runtime flags live in prebuild.mjs
+    # only (moon.mod runs the .mjs).
+    "CryptoKit": ["-framework", "CryptoKit"],
     "OS": [],
     "DarwinNotify": [],
     "XPC": [],

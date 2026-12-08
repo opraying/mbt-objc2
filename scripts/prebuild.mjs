@@ -9,7 +9,7 @@
  */
 
 import { execFileSync } from "node:child_process"
-import { existsSync, readdirSync, readFileSync, statSync } from "node:fs"
+import { existsSync, mkdirSync, readdirSync, readFileSync, statSync } from "node:fs"
 import { dirname, join, normalize, resolve } from "node:path"
 import { fileURLToPath } from "node:url"
 
@@ -98,6 +98,8 @@ const STATIC = {
   // usr/include packages (framework = "usr:<name>"): libSystem except
   // libcompression.
   Compression: ["-lcompression"],
+  // Swift-only framework through a Swift bridge (swiftFlags below).
+  CryptoKit: ["-framework", "CryptoKit"],
   OS: [],
   DarwinNotify: [],
   XPC: [],
@@ -167,6 +169,90 @@ function fwLinkable(fwDir, name) {
     if (isFile(join(fwDir, rel))) return true
   }
   return false
+}
+
+// Swift bridges (Swift-only frameworks such as CryptoKit): every *.swift in a
+// package directory is compiled with swiftc into
+// _cache/swift/<target>/lib<Pkg>Swift.a (rebuilt when a source is newer) and
+// linked into executables that import the package, with the OS Swift
+// runtime (/usr/lib/swift). The @_cdecl functions are the package's C ABI.
+const SWIFT_TRIPLES = {
+  macos: (a, m) => `${a}-apple-macos${m.MACOS}`,
+  ios: (_a, m) => `arm64-apple-ios${m.IOS}`,
+  "ios-sim": (a, m) => `${a}-apple-ios${m.IOS}-simulator`,
+  visionos: (_a, m) => `arm64-apple-xros${m.VISIONOS}`,
+  "visionos-sim": (a, m) => `${a}-apple-xros${m.VISIONOS}-simulator`,
+  tvos: (_a, m) => `arm64-apple-tvos${m.TVOS}`,
+  "tvos-sim": (a, m) => `${a}-apple-tvos${m.TVOS}-simulator`,
+  watchos: (_a, m) => `arm64_32-apple-watchos${m.WATCHOS}`,
+  "watchos-sim": (a, m) => `${a}-apple-watchos${m.WATCHOS}-simulator`,
+  maccatalyst: (a, m) => `${a}-apple-ios${m.MACCATALYST}-macabi`,
+}
+
+function minOs(root) {
+  const m = { MACOS: "14.0", IOS: "17.0", TVOS: "17.0", WATCHOS: "10.0", VISIONOS: "1.0", MACCATALYST: "17.0" }
+  try {
+    for (const line of readFileSync(join(root, "scripts/min-os.env"), "utf8").split(/\r?\n/)) {
+      const r = line.match(/^OBJC2_MIN_([A-Z]+)=\$\{OBJC2_MIN_[A-Z]+:-([0-9.]+)\}/)
+      if (r) m[r[1]] = process.env[`OBJC2_MIN_${r[1]}`] || r[2]
+    }
+  } catch {
+    // Defaults above.
+  }
+  return m
+}
+
+function mtime(p) {
+  try {
+    return statSync(p).mtimeMs
+  } catch {
+    return 0
+  }
+}
+
+function swiftFlags(root, pkgDir, entry, target, sdk) {
+  const srcs = readdirSync(pkgDir)
+    .filter((f) => f.endsWith(".swift"))
+    .sort()
+    .map((f) => join(pkgDir, f))
+  if (srcs.length === 0) return []
+  const arch = process.arch === "x64" ? "x86_64" : "arm64"
+  const triple = SWIFT_TRIPLES[target](arch, minOs(root))
+  const outDir = join(root, "_cache/swift", target)
+  const lib = join(outDir, `lib${entry}Swift.a`)
+  const newest = Math.max(...srcs.map(mtime), mtime(fileURLToPath(import.meta.url)))
+  if (mtime(lib) < newest) {
+    mkdirSync(outDir, { recursive: true })
+    try {
+      execFileSync(
+        "xcrun",
+        ["swiftc", "-parse-as-library", "-emit-library", "-static", "-O",
+          "-module-name", `Objc2${entry}Bridge`, "-target", triple, "-sdk", sdk,
+          "-o", lib, ...srcs],
+        { stdio: ["ignore", "ignore", "inherit"] },
+      )
+    } catch {
+      log(`swiftc failed for ${entry} (${triple}); ${entry} will not link`)
+      return []
+    }
+  }
+  let toolLib = ""
+  try {
+    const swiftc = execFileSync("xcrun", ["--find", "swiftc"], {
+      encoding: "utf8",
+      stdio: ["ignore", "pipe", "ignore"],
+    }).trim()
+    const plat = (sdk.match(/([A-Za-z]+)[0-9.]*\.sdk\/?$/)?.[1] ?? "MacOSX").toLowerCase()
+    toolLib = join(dirname(dirname(swiftc)), "lib/swift", plat)
+  } catch {
+    // Compatibility libraries are only needed below the floors used here.
+  }
+  return [
+    lib,
+    `-L${join(sdk, "usr/lib/swift")}`,
+    ...(toolLib ? [`-L${toolLib}`] : []),
+    "-Wl,-rpath,/usr/lib/swift",
+  ]
 }
 
 function main() {
@@ -248,7 +334,7 @@ function main() {
     }
     let flags
     if (Object.prototype.hasOwnProperty.call(STATIC, entry)) {
-      flags = [...STATIC[entry]]
+      flags = [...STATIC[entry], ...swiftFlags(root, pkgDir, entry, target, sdk)]
     } else {
       const cfg = join(pkgDir, "translation-config.toml")
       if (!isFile(cfg)) continue
