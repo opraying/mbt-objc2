@@ -306,7 +306,7 @@ pub fn au_listener_remove_parameter(AUParameterListener, @Objc2Runtime.Ptr, @Obj
 
 pub fn au_listener_remove_parameter_status(AUParameterListener, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> Int32
 
-pub fn au_parameter_format_value(Double, @Objc2Runtime.Ptr, Bytes, UInt32) -> Bytes
+pub fn au_parameter_format_value(Double, @Objc2Runtime.Ptr, Bytes, UInt32) -> String
 
 pub fn au_parameter_listener_notify(AUParameterListener?, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> Unit raise @Objc2Runtime.StatusError
 

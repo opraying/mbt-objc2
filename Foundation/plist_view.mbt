@@ -96,7 +96,7 @@ pub fn NSObject::to_value_view(self : NSObject) -> ObjCValueView {
   }
   if NSNumber::cast(self) is Some(num) {
     let enc = NSValue::from_object(num.as_object()).obj_c_type()
-    if enc.length() > 0 && (enc[0] == b'f' || enc[0] == b'd') {
+    if enc.has_prefix("f") || enc.has_prefix("d") {
       return Float(num.as_f64())
     }
     return Int(num.as_i64())

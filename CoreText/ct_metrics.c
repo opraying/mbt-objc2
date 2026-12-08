@@ -735,3 +735,181 @@ int32_t objc2_ct_register_fonts_in_dir(moonbit_string_t dir_path,
   free(dir_buf);
   return registered;
 }
+
+/* --- P3a Pure-C Async Mixed CoreText Batch Measurement ------------------- */
+/* Measures a mixed batch of single-line (CTLine) and wrapped/multi-line
+ * (CTFramesetter) items on `QOS_CLASS_USER_INITIATED` with ZERO MoonBit heap
+ * access and ZERO `objc2_gil`, then delivers `(w, h)` doubles back on the main
+ * GCD queue (`dispatch_get_main_queue()`). */
+
+typedef void (*objc2_ct_mixed_done_fn)(int32_t job_id, double *results);
+
+typedef struct {
+  int32_t job_id;
+  int32_t count;
+  CTFontRef *fonts;
+  UniChar **texts;
+  int32_t *lens;
+  double *max_widths;
+  int32_t *single_line;
+  double *results;
+  objc2_ct_mixed_done_fn on_main_done;
+} objc2_ct_mixed_job_t;
+
+static void objc2_ct_mixed_free_job(objc2_ct_mixed_job_t *job) {
+  if (job == NULL) return;
+  if (job->fonts != NULL) {
+    for (int32_t i = 0; i < job->count; i++) {
+      if (job->fonts[i] != NULL) CFRelease(job->fonts[i]);
+    }
+    free(job->fonts);
+  }
+  if (job->texts != NULL) {
+    for (int32_t i = 0; i < job->count; i++) {
+      if (job->texts[i] != NULL) free(job->texts[i]);
+    }
+    free(job->texts);
+  }
+  free(job->lens);
+  free(job->max_widths);
+  free(job->single_line);
+  free(job->results);
+  free(job);
+}
+
+static void objc2_ct_mixed_finish_on_main(void *ctx) {
+  objc2_ct_mixed_job_t *job = (objc2_ct_mixed_job_t *)ctx;
+  if (job == NULL) return;
+  objc2_ct_mixed_done_fn cb = job->on_main_done;
+  int32_t job_id = job->job_id;
+  int32_t count = job->count;
+  double *raw_res = job->results;
+  if (cb != NULL && raw_res != NULL && count > 0) {
+    OBJC2_GIL_HOLD_SCOPE;
+    double *mbt_arr = moonbit_make_double_array(count * 2, 0.0);
+    memcpy(mbt_arr, raw_res, (size_t)count * 2u * sizeof(double));
+    cb(job_id, mbt_arr);
+  }
+  objc2_ct_mixed_free_job(job);
+}
+
+static void objc2_ct_mixed_worker(void *ctx) {
+  objc2_ct_mixed_job_t *job = (objc2_ct_mixed_job_t *)ctx;
+  if (job == NULL) return;
+  CTFontRef cached_font = NULL;
+  CFDictionaryRef cached_attrs = NULL;
+  for (int32_t i = 0; i < job->count; i++) {
+    CTFontRef font = job->fonts[i];
+    int32_t len = job->lens[i];
+    double *dst = job->results + (size_t)i * 2u;
+    dst[0] = 0.0;
+    dst[1] = 0.0;
+    if (font == NULL || len <= 0 || job->texts[i] == NULL) {
+      continue;
+    }
+    if (font != cached_font || cached_attrs == NULL) {
+      if (cached_attrs != NULL) CFRelease(cached_attrs);
+      cached_font = font;
+      cached_attrs = objc2_ct_make_font_attrs(font);
+    }
+    if (cached_attrs == NULL) continue;
+    CFStringRef cfstr = CFStringCreateWithCharactersNoCopy(
+        kCFAllocatorDefault, job->texts[i], (CFIndex)len, kCFAllocatorNull);
+    if (cfstr == NULL) continue;
+    CFAttributedStringRef attr =
+        CFAttributedStringCreate(kCFAllocatorDefault, cfstr, cached_attrs);
+    CFRelease(cfstr);
+    if (attr == NULL) continue;
+    if (job->single_line[i] != 0) {
+      CTLineRef line = CTLineCreateWithAttributedString(attr);
+      CFRelease(attr);
+      if (line != NULL) {
+        CGFloat ascent = 0.0, descent = 0.0, leading = 0.0;
+        double w = CTLineGetTypographicBounds(line, &ascent, &descent, &leading);
+        CFRelease(line);
+        dst[0] = w;
+        dst[1] = (double)(ascent + descent + leading);
+      }
+    } else {
+      CTFramesetterRef fs = CTFramesetterCreateWithAttributedString(attr);
+      CFRelease(attr);
+      if (fs != NULL) {
+        double mw = job->max_widths[i];
+        CGFloat cw = (isfinite(mw) && mw > 0.0) ? (CGFloat)mw : (CGFloat)1.0e7;
+        CFRange fit = CFRangeMake(0, 0);
+        CGSize sz = CTFramesetterSuggestFrameSizeWithConstraints(
+            fs, CFRangeMake(0, 0), NULL, CGSizeMake(cw, (CGFloat)1.0e7), &fit);
+        CFRelease(fs);
+        dst[0] = (double)sz.width;
+        dst[1] = (double)sz.height;
+      }
+    }
+  }
+  if (cached_attrs != NULL) CFRelease(cached_attrs);
+  dispatch_async_f(
+      dispatch_get_main_queue(), job, objc2_ct_mixed_finish_on_main);
+}
+
+MOONBIT_FFI_EXPORT
+int32_t objc2_ct_measure_mixed_async(
+    int32_t job_id, const uint64_t *fonts_u64, moonbit_string_t *texts,
+    const double *max_widths, const int32_t *single_line, int32_t count,
+    objc2_ct_mixed_done_fn on_main_done) {
+  if (fonts_u64 == NULL || texts == NULL || max_widths == NULL ||
+      single_line == NULL || on_main_done == NULL || count <= 0) {
+    return 0;
+  }
+#ifndef NDEBUG
+  if (pthread_main_np() == 0) {
+    abort();
+  }
+#endif
+  if (Moonbit_array_length(fonts_u64) < count ||
+      Moonbit_array_length(texts) < count ||
+      Moonbit_array_length(max_widths) < count ||
+      Moonbit_array_length(single_line) < count) {
+    return 0;
+  }
+  objc2_ct_mixed_job_t *job =
+      (objc2_ct_mixed_job_t *)calloc(1, sizeof(*job));
+  if (job == NULL) return 0;
+  job->job_id = job_id;
+  job->count = count;
+  job->on_main_done = on_main_done;
+  job->fonts = (CTFontRef *)calloc((size_t)count, sizeof(CTFontRef));
+  job->texts = (UniChar **)calloc((size_t)count, sizeof(UniChar *));
+  job->lens = (int32_t *)calloc((size_t)count, sizeof(int32_t));
+  job->max_widths = (double *)malloc((size_t)count * sizeof(double));
+  job->single_line = (int32_t *)malloc((size_t)count * sizeof(int32_t));
+  job->results = (double *)calloc((size_t)count * 2u, sizeof(double));
+  if (!job->fonts || !job->texts || !job->lens || !job->max_widths ||
+      !job->single_line || !job->results) {
+    objc2_ct_mixed_free_job(job);
+    return 0;
+  }
+  memcpy(job->max_widths, max_widths, (size_t)count * sizeof(double));
+  memcpy(job->single_line, single_line, (size_t)count * sizeof(int32_t));
+  for (int32_t i = 0; i < count; i++) {
+    CTFontRef f = (CTFontRef)(uintptr_t)fonts_u64[i];
+    if (f != NULL) {
+      job->fonts[i] = (CTFontRef)CFRetain(f);
+    }
+    moonbit_string_t s = texts[i];
+    int32_t len = (s != NULL) ? Moonbit_array_length(s) : 0;
+    job->lens[i] = len;
+    if (len > 0) {
+      UniChar *copy = (UniChar *)malloc((size_t)len * sizeof(UniChar));
+      if (copy == NULL) {
+        objc2_ct_mixed_free_job(job);
+        return 0;
+      }
+      memcpy(copy, s, (size_t)len * sizeof(UniChar));
+      job->texts[i] = copy;
+    }
+  }
+  dispatch_async_f(
+      dispatch_get_global_queue(QOS_CLASS_USER_INITIATED, 0),
+      job,
+      objc2_ct_mixed_worker);
+  return 1;
+}

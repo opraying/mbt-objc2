@@ -1213,7 +1213,7 @@ pub fn bnns_get_pointer_f8(@Objc2Runtime.Ptr, BNNSPointerSpecifier) -> UInt64
 
 pub fn bnns_get_pointer_f9(@Objc2Runtime.Ptr, BNNSPointerSpecifier) -> UInt64
 
-pub fn bnns_graph_compile_from_file(String, Bytes, (@Objc2Runtime.Ptr, UInt64)) -> (@Objc2Runtime.Ptr, UInt64) raise @Objc2Runtime.CocoaError
+pub fn bnns_graph_compile_from_file(String, String?, (@Objc2Runtime.Ptr, UInt64)) -> (@Objc2Runtime.Ptr, UInt64) raise @Objc2Runtime.CocoaError
 
 pub fn bnns_graph_compile_from_file_available() -> Bool
 
@@ -1233,7 +1233,7 @@ pub fn bnns_graph_compile_options_get_output_fd((@Objc2Runtime.Ptr, UInt64)) -> 
 
 pub fn bnns_graph_compile_options_get_output_fd_available() -> Bool
 
-pub fn bnns_graph_compile_options_get_output_path((@Objc2Runtime.Ptr, UInt64)) -> Bytes raise @Objc2Runtime.CocoaError
+pub fn bnns_graph_compile_options_get_output_path((@Objc2Runtime.Ptr, UInt64)) -> String raise @Objc2Runtime.CocoaError
 
 pub fn bnns_graph_compile_options_get_output_path_available() -> Bool
 
@@ -1265,7 +1265,7 @@ pub fn bnns_graph_compile_options_set_output_fd((@Objc2Runtime.Ptr, UInt64), Int
 
 pub fn bnns_graph_compile_options_set_output_fd_available() -> Bool
 
-pub fn bnns_graph_compile_options_set_output_path((@Objc2Runtime.Ptr, UInt64), Bytes) -> Unit raise @Objc2Runtime.CocoaError
+pub fn bnns_graph_compile_options_set_output_path((@Objc2Runtime.Ptr, UInt64), String?) -> Unit raise @Objc2Runtime.CocoaError
 
 pub fn bnns_graph_compile_options_set_output_path_available() -> Bool
 
@@ -1285,11 +1285,11 @@ pub fn bnns_graph_context_execute((@Objc2Runtime.Ptr, UInt64), Bytes, UInt64, @O
 
 pub fn bnns_graph_context_execute_available() -> Bool
 
-pub fn bnns_graph_context_get_tensor((@Objc2Runtime.Ptr, UInt64), Bytes, String, Bool, @Objc2Runtime.Ptr) -> Int32 raise @Objc2Runtime.CocoaError
+pub fn bnns_graph_context_get_tensor((@Objc2Runtime.Ptr, UInt64), String?, String, Bool, @Objc2Runtime.Ptr) -> Int32 raise @Objc2Runtime.CocoaError
 
 pub fn bnns_graph_context_get_tensor_available() -> Bool
 
-pub fn bnns_graph_context_get_workspace_size((@Objc2Runtime.Ptr, UInt64), Bytes) -> UInt64 raise @Objc2Runtime.CocoaError
+pub fn bnns_graph_context_get_workspace_size((@Objc2Runtime.Ptr, UInt64), String?) -> UInt64 raise @Objc2Runtime.CocoaError
 
 pub fn bnns_graph_context_get_workspace_size_available() -> Bool
 
@@ -1333,7 +1333,7 @@ pub fn bnns_graph_context_set_workspace_allocation_callback((@Objc2Runtime.Ptr, 
 
 pub fn bnns_graph_context_set_workspace_allocation_callback_available() -> Bool
 
-pub fn bnns_graph_get_argument_count((@Objc2Runtime.Ptr, UInt64), Bytes) -> UInt64 raise @Objc2Runtime.CocoaError
+pub fn bnns_graph_get_argument_count((@Objc2Runtime.Ptr, UInt64), String?) -> UInt64 raise @Objc2Runtime.CocoaError
 
 pub fn bnns_graph_get_argument_count_available() -> Bool
 
@@ -1349,7 +1349,7 @@ pub fn bnns_graph_get_argument_names((@Objc2Runtime.Ptr, UInt64), Bytes, UInt64,
 
 pub fn bnns_graph_get_argument_names_available() -> Bool
 
-pub fn bnns_graph_get_argument_position((@Objc2Runtime.Ptr, UInt64), Bytes, String) -> UInt64 raise @Objc2Runtime.CocoaError
+pub fn bnns_graph_get_argument_position((@Objc2Runtime.Ptr, UInt64), String?, String) -> UInt64 raise @Objc2Runtime.CocoaError
 
 pub fn bnns_graph_get_argument_position_available() -> Bool
 
@@ -1361,7 +1361,7 @@ pub fn bnns_graph_get_function_names((@Objc2Runtime.Ptr, UInt64), UInt64, @Objc2
 
 pub fn bnns_graph_get_function_names_available() -> Bool
 
-pub fn bnns_graph_get_input_count((@Objc2Runtime.Ptr, UInt64), Bytes) -> UInt64 raise @Objc2Runtime.CocoaError
+pub fn bnns_graph_get_input_count((@Objc2Runtime.Ptr, UInt64), String?) -> UInt64 raise @Objc2Runtime.CocoaError
 
 pub fn bnns_graph_get_input_count_available() -> Bool
 
@@ -1369,7 +1369,7 @@ pub fn bnns_graph_get_input_names((@Objc2Runtime.Ptr, UInt64), Bytes, UInt64, @O
 
 pub fn bnns_graph_get_input_names_available() -> Bool
 
-pub fn bnns_graph_get_output_count((@Objc2Runtime.Ptr, UInt64), Bytes) -> UInt64 raise @Objc2Runtime.CocoaError
+pub fn bnns_graph_get_output_count((@Objc2Runtime.Ptr, UInt64), String?) -> UInt64 raise @Objc2Runtime.CocoaError
 
 pub fn bnns_graph_get_output_count_available() -> Bool
 
@@ -1377,7 +1377,7 @@ pub fn bnns_graph_get_output_names((@Objc2Runtime.Ptr, UInt64), Bytes, UInt64, @
 
 pub fn bnns_graph_get_output_names_available() -> Bool
 
-pub fn bnns_graph_tensor_fill_strides((@Objc2Runtime.Ptr, UInt64), Bytes, String, @Objc2Runtime.Ptr) -> Int32 raise @Objc2Runtime.CocoaError
+pub fn bnns_graph_tensor_fill_strides((@Objc2Runtime.Ptr, UInt64), String?, String, @Objc2Runtime.Ptr) -> Int32 raise @Objc2Runtime.CocoaError
 
 pub fn bnns_graph_tensor_fill_strides_available() -> Bool
 

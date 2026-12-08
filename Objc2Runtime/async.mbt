@@ -1602,6 +1602,16 @@ extern "C" fn objc2_main_loop_waker_new(
 extern "C" fn objc2_main_loop_waker_raw_handle(w : MainLoopWaker) -> Ptr = "objc2_main_loop_waker_raw_handle"
 
 ///|
+extern "C" fn objc2_main_loop_waker_wake_raw_addr() -> UInt64 = "objc2_main_loop_waker_wake_raw_addr"
+
+///|
+#borrow(w)
+extern "C" fn objc2_main_loop_waker_retain_u64(w : MainLoopWaker) -> UInt64 = "objc2_main_loop_waker_retain_u64"
+
+///|
+extern "C" fn objc2_main_loop_waker_release_u64(raw : UInt64) -> Unit = "objc2_main_loop_waker_release_u64"
+
+///|
 #borrow(w)
 extern "C" fn objc2_main_loop_waker_wake(w : MainLoopWaker) -> Unit = "objc2_main_loop_waker_wake"
 
@@ -1627,6 +1637,29 @@ pub fn MainLoopWaker::new(on_wake : () -> Unit) -> MainLoopWaker {
 /// `objc2_main_loop_waker_release`.
 pub fn MainLoopWaker::raw_handle(self : MainLoopWaker) -> Ptr {
   objc2_main_loop_waker_raw_handle(self)
+}
+
+///|
+/// Return the C function pointer address of `objc2_main_loop_waker_wake_raw`
+/// (`void (*)(void *)`), suitable for zero-GIL C wakeup hooks such as
+/// `HermesRuntime.Runtime::set_wakeup_raw`.
+pub fn MainLoopWaker::wake_raw_fn_addr() -> UInt64 {
+  objc2_main_loop_waker_wake_raw_addr()
+}
+
+///|
+/// Retain the underlying C waker state for an external C caller (returning a
+/// non-zero opaque `UInt64` token, or `0UL` if closed). Must be paired with
+/// `MainLoopWaker::release_raw` AFTER the external caller has stopped invoking
+/// `wake_raw_fn_addr()` (e.g. after `Runtime::close()` returns).
+pub fn MainLoopWaker::retain_raw(self : MainLoopWaker) -> UInt64 {
+  objc2_main_loop_waker_retain_u64(self)
+}
+
+///|
+/// Release a raw waker token previously returned by `MainLoopWaker::retain_raw`.
+pub fn MainLoopWaker::release_raw(raw : UInt64) -> Unit {
+  objc2_main_loop_waker_release_u64(raw)
 }
 
 ///|

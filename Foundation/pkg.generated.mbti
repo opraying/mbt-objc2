@@ -1991,7 +1991,7 @@ pub fn ns_full_user_name() -> String
 
 pub fn ns_generic_exception() -> String?
 
-pub fn ns_get_size_and_alignment(Bytes, @ref.Ref[UInt64]?, @ref.Ref[UInt64]?) -> Bytes
+pub fn ns_get_size_and_alignment(Bytes, @ref.Ref[UInt64]?, @ref.Ref[UInt64]?) -> String
 
 pub fn ns_get_uncaught_exception_handler() -> @Objc2Runtime.Ptr
 
@@ -7818,7 +7818,7 @@ pub fn NSDecimalNumber::number_with_unsigned_integer(UInt64) -> NSNumber
 pub fn NSDecimalNumber::number_with_unsigned_long(UInt64) -> NSNumber
 pub fn NSDecimalNumber::number_with_unsigned_long_long(UInt64) -> NSNumber
 pub fn NSDecimalNumber::number_with_unsigned_short(UInt16) -> NSNumber
-pub fn NSDecimalNumber::obj_c_type(Self) -> Bytes
+pub fn NSDecimalNumber::obj_c_type(Self) -> String
 pub fn NSDecimalNumber::one() -> Self
 pub fn NSDecimalNumber::output(Self, &Logger) -> Unit
 pub fn NSDecimalNumber::resolve_class_method(@Objc2Runtime.Sel) -> Bool
@@ -9499,7 +9499,7 @@ pub fn[S : ToNSString] NSFileManager::file_exists_at_path(Self, S) -> Bool
 pub fn[S : ToNSString] NSFileManager::file_exists_at_path_is_directory(Self, S) -> (Bool, Bool)
 #deprecated
 pub fn[S : ToNSString] NSFileManager::file_system_attributes_at_path(Self, S) -> NSDictionary?
-pub fn[S : ToNSString] NSFileManager::file_system_representation_with_path(Self, S) -> Bytes
+pub fn[S : ToNSString] NSFileManager::file_system_representation_with_path(Self, S) -> String
 pub fn NSFileManager::from_object(@Objc2Runtime.Object) -> Self
 pub fn NSFileManager::get_file_provider_services_for_item_at_url(Self, NSURL, (NSDictionary?, @Objc2Runtime.CocoaError?) -> Unit) -> Unit
 pub async fn NSFileManager::get_file_provider_services_for_item_at_url_async(Self, NSURL) -> NSDictionary? raise @Objc2Runtime.CocoaError
@@ -13701,7 +13701,7 @@ pub fn NSMethodSignature::description() -> String?
 pub fn NSMethodSignature::equal(Self, Self) -> Bool
 pub fn NSMethodSignature::frame_length(Self) -> UInt64
 pub fn NSMethodSignature::from_object(@Objc2Runtime.Object) -> Self
-pub fn NSMethodSignature::get_argument_type_at_index(Self, UInt64) -> Bytes
+pub fn NSMethodSignature::get_argument_type_at_index(Self, UInt64) -> String
 pub fn NSMethodSignature::hash() -> UInt64
 pub fn NSMethodSignature::hash_combine(Self, Hasher) -> Unit
 pub fn NSMethodSignature::init(Self) -> Self
@@ -13713,7 +13713,7 @@ pub fn NSMethodSignature::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
 pub fn[S : ToNSString] NSMethodSignature::key_paths_for_values_affecting_value_for_key(S) -> NSSetOf[NSString]
 pub fn NSMethodSignature::load() -> Unit
 pub fn NSMethodSignature::method_return_length(Self) -> UInt64
-pub fn NSMethodSignature::method_return_type(Self) -> Bytes
+pub fn NSMethodSignature::method_return_type(Self) -> String
 pub fn NSMethodSignature::new() -> Self
 pub fn NSMethodSignature::not_equal(Self, Self) -> Bool
 pub fn NSMethodSignature::number_of_arguments(Self) -> UInt64
@@ -20805,7 +20805,7 @@ pub fn[S : ToNSString] NSString::automatically_notifies_observers_for_key(S) -> 
 pub fn NSString::available_string_encodings() -> @Objc2Runtime.Ptr
 pub fn NSString::bool_value(Self) -> Bool
 #deprecated
-pub fn NSString::c_string(Self) -> Bytes
+pub fn NSString::c_string(Self) -> String
 #deprecated
 pub fn NSString::c_string_length(Self) -> UInt64
 pub fn NSString::c_string_using_encoding(Self, NSStringEncoding) -> Bytes
@@ -20847,7 +20847,7 @@ pub fn NSString::enumerate_substrings_in_range(Self, NSRange, options~ : @Objc2R
 pub fn NSString::enumerate_substrings_in_range_raw(Self, NSRange, options~ : @Objc2Runtime.Bitflags[NSStringEnumerationOptions], using_block~ : @Objc2Runtime.Block) -> Unit
 pub fn NSString::equal(Self, Self) -> Bool
 pub fn NSString::fastest_encoding(Self) -> NSStringEncoding
-pub fn NSString::file_system_representation(Self) -> Bytes
+pub fn NSString::file_system_representation(Self) -> String
 pub fn NSString::float_value(Self) -> Double
 pub fn NSString::from_cf(@CoreFoundation.CFString) -> Self?
 pub fn NSString::from_object(@Objc2Runtime.Object) -> Self
@@ -20933,7 +20933,7 @@ pub fn[S : ToNSString] NSString::localized_standard_range_of_string(Self, S) -> 
 pub fn NSString::localized_uppercase_string(Self) -> String
 pub fn NSString::long_long_value(Self) -> Int64
 #deprecated
-pub fn NSString::lossy_c_string(Self) -> Bytes
+pub fn NSString::lossy_c_string(Self) -> String
 pub fn NSString::lowercase(Self) -> Self
 pub fn NSString::lowercase_string(Self) -> String
 pub fn NSString::lowercase_string_with_locale(Self, NSLocale?) -> String
@@ -21049,7 +21049,7 @@ pub fn NSString::to_string(Self) -> String
 pub fn NSString::uppercase_string(Self) -> String
 pub fn NSString::uppercase_string_with_locale(Self, NSLocale?) -> String
 pub fn NSString::use_stored_accessor() -> Bool
-pub fn NSString::utf8_string(Self) -> Bytes
+pub fn NSString::utf8_string(Self) -> String
 pub fn NSString::variant_fitting_presentation_width(Self, Int64) -> String
 pub fn NSString::version() -> Int64
 pub fn NSString::writable_type_identifiers_for_item_provider() -> NSArrayOf[Self]
@@ -21733,7 +21733,7 @@ pub fn NSURL::file_path(String) -> Self
 pub fn NSURL::file_path_url(Self) -> Self?
 pub fn NSURL::file_reference_url(Self) -> Self?
 pub fn NSURL::file_size(Self) -> Int64?
-pub fn NSURL::file_system_representation(Self) -> Bytes
+pub fn NSURL::file_system_representation(Self) -> String
 pub fn NSURL::file_url_with_file_system_representation(String, is_directory~ : Bool, relative_to_url? : Self) -> Self
 pub fn[S : ToNSString] NSURL::file_url_with_path(S) -> Self
 pub fn NSURL::file_url_with_path_components(NSArrayOf[NSString]) -> Self?
@@ -27359,7 +27359,7 @@ pub fn NSValue::new_with_bytes(Bytes, obj_c_type~ : String) -> Self
 pub fn NSValue::new_with_coder(NSCoder) -> Self?
 pub fn NSValue::nonretained_object_value(Self) -> NSObject?
 pub fn NSValue::not_equal(Self, Self) -> Bool
-pub fn NSValue::obj_c_type(Self) -> Bytes
+pub fn NSValue::obj_c_type(Self) -> String
 pub fn NSValue::output(Self, &Logger) -> Unit
 pub fn NSValue::point(Self) -> @CoreFoundation.CGPoint
 pub fn NSValue::point_value(Self) -> @CoreFoundation.CGPoint

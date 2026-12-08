@@ -415,3 +415,103 @@ pub fn ct_measure_frames_parallel(
   }
   res
 }
+
+///|
+#borrow(fonts_u64, texts, max_widths, single_line)
+extern "C" fn objc2_ct_measure_mixed_async(
+  job_id : Int32,
+  fonts_u64 : FixedArray[UInt64],
+  texts : FixedArray[String],
+  max_widths : FixedArray[Double],
+  single_line : FixedArray[Int32],
+  count : Int32,
+  on_main_done : FuncRef[(Int32, FixedArray[Double]) -> Unit],
+) -> Int32 = "objc2_ct_measure_mixed_async"
+
+///|
+let ct_mixed_async_jobs : Map[Int32, (FixedArray[Double]) -> Unit] = Map([])
+
+///|
+let ct_mixed_async_next_id : Ref[Int32] = { val: 1, }
+
+///|
+fn ct_mixed_async_complete(
+  job_id : Int32,
+  results : FixedArray[Double],
+) -> Unit {
+  match ct_mixed_async_jobs.get(job_id) {
+    Some(cb) => {
+      ignore(ct_mixed_async_jobs.remove(job_id))
+      cb(results)
+    }
+    None => ()
+  }
+}
+
+///|
+/// Cancel a pending `ct_measure_mixed_async` job so its completion callback
+/// will be discarded when the background GCD worker returns to the main queue.
+pub fn ct_measure_mixed_cancel(job_id : Int32) -> Unit {
+  if job_id > 0 {
+    ignore(ct_mixed_async_jobs.remove(job_id))
+  }
+}
+
+///|
+/// Cancel all pending `ct_measure_mixed_async` callbacks (e.g. during driver/session teardown).
+pub fn ct_measure_mixed_cancel_all() -> Unit {
+  ct_mixed_async_jobs.clear()
+}
+
+///|
+/// Measure a mixed batch of single-line (`single_line[i] != 0`) and wrapped
+/// (`single_line[i] == 0`) CoreText items asynchronously on
+/// `QOS_CLASS_USER_INITIATED` in pure C/ObjC (ZERO MoonBit heap access, ZERO
+/// `objc2_gil` contention), delivering `2 * count` doubles (`width, height`)
+/// back to `on_done` on the main GCD queue.
+///
+/// MUST be called on the main thread (asserted in debug builds). Returns a
+/// positive `job_id` on success (pass to `ct_measure_mixed_cancel` on teardown),
+/// or `0` on failure.
+pub fn ct_measure_mixed_async(
+  fonts_u64 : FixedArray[UInt64],
+  texts : FixedArray[String],
+  max_widths : FixedArray[Double],
+  single_line : FixedArray[Int32],
+  on_done : (FixedArray[Double]) -> Unit,
+) -> Int32 {
+  let mut n = fonts_u64.length()
+  if texts.length() < n {
+    n = texts.length()
+  }
+  if max_widths.length() < n {
+    n = max_widths.length()
+  }
+  if single_line.length() < n {
+    n = single_line.length()
+  }
+  if n <= 0 {
+    return 0
+  }
+  let mut job_id = ct_mixed_async_next_id.val
+  if job_id <= 0 {
+    job_id = 1
+  }
+  ct_mixed_async_next_id.val = job_id + 1
+  ct_mixed_async_jobs.set(job_id, on_done)
+  let ok = objc2_ct_measure_mixed_async(
+    job_id,
+    fonts_u64,
+    texts,
+    max_widths,
+    single_line,
+    n,
+    fn(id, res) { ct_mixed_async_complete(id, res) },
+  )
+  if ok == 0 {
+    ignore(ct_mixed_async_jobs.remove(job_id))
+    0
+  } else {
+    job_id
+  }
+}

@@ -41,7 +41,7 @@ pub fn NSValue::point(self : NSValue) -> CGPoint {
 /// Returns `None` if `self` does not hold a `CGPoint`/`NSPoint`.
 pub fn NSValue::get_point(self : NSValue) -> CGPoint? {
   let enc = self.obj_c_type()
-  if enc == b"{CGPoint=dd}" || enc == b"{_NSPoint=dd}" {
+  if enc == "{CGPoint=dd}" || enc == "{_NSPoint=dd}" {
     Some(self.point())
   } else {
     None
@@ -65,7 +65,7 @@ pub fn NSValue::size(self : NSValue) -> CGSize {
 /// Returns `None` if `self` does not hold a `CGSize`/`NSSize`.
 pub fn NSValue::get_size(self : NSValue) -> CGSize? {
   let enc = self.obj_c_type()
-  if enc == b"{CGSize=dd}" || enc == b"{_NSSize=dd}" {
+  if enc == "{CGSize=dd}" || enc == "{_NSSize=dd}" {
     Some(self.size())
   } else {
     None
@@ -89,8 +89,8 @@ pub fn NSValue::rect(self : NSValue) -> CGRect {
 /// Returns `None` if `self` does not hold a `CGRect`/`NSRect`.
 pub fn NSValue::get_rect(self : NSValue) -> CGRect? {
   let enc = self.obj_c_type()
-  if enc == b"{CGRect={CGPoint=dd}{CGSize=dd}}" ||
-    enc == b"{_NSRect={_NSPoint=dd}{_NSSize=dd}}" {
+  if enc == "{CGRect={CGPoint=dd}{CGSize=dd}}" ||
+    enc == "{_NSRect={_NSPoint=dd}{_NSSize=dd}}" {
     Some(self.rect())
   } else {
     None

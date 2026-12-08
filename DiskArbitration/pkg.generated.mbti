@@ -58,7 +58,9 @@ pub fn da_disk_eject(DADisk, UInt32, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> Un
 
 pub fn da_disk_eject_available() -> Bool
 
-pub fn da_disk_get_bsd_name(DADisk) -> Bytes
+pub fn da_disk_get_bsd_name(DADisk) -> String raise @Objc2Runtime.CocoaError
+
+pub fn da_disk_get_bsd_name_available() -> Bool
 
 pub fn da_disk_get_options(DADisk) -> UInt32 raise @Objc2Runtime.CocoaError
 
@@ -302,7 +304,7 @@ pub impl @Objc2Runtime.IsCFType for DAApprovalSession
 pub type DADisk
 pub fn DADisk::as_cftype(Self) -> @Objc2Runtime.CFType
 pub fn DADisk::as_ptr(Self) -> @Objc2Runtime.Ptr
-pub fn DADisk::bsd_name(Self) -> Bytes
+pub fn DADisk::bsd_name(Self) -> String raise @Objc2Runtime.CocoaError
 pub fn DADisk::claim(Self, UInt32, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> Unit raise @Objc2Runtime.CocoaError
 pub fn DADisk::copy_description(Self) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFDictionary]? raise @Objc2Runtime.CocoaError
 pub fn DADisk::copy_whole_disk(Self) -> @Objc2Runtime.CFRetained[Self]? raise @Objc2Runtime.CocoaError

@@ -9,7 +9,7 @@ test "url: roundtrip" {
     assert_eq(url.path_str(), Some(p))
   }
   let url = @Foundation.NSURL::file_path("/abc/def")
-  assert_eq(url.file_system_representation(), b"/abc/def")
+  assert_eq(url.file_system_representation(), "/abc/def")
 }
 
 ///|

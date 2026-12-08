@@ -254,6 +254,97 @@ void objc2_gil_restore_ptr(int32_t *token) {
   }
 }
 
+static _Atomic int64_t g_objc2_foreign_entries = 0;
+
+int64_t objc2_foreign_entry_count(void) {
+  return atomic_load_explicit(&g_objc2_foreign_entries, memory_order_relaxed);
+}
+
+void objc2_foreign_entry_reset(void) {
+  atomic_store_explicit(&g_objc2_foreign_entries, 0, memory_order_relaxed);
+}
+
+typedef struct {
+  void **ptrs;
+  int32_t count;
+  int32_t is_objc;
+} objc2_async_release_batch_t;
+
+static void objc2_async_release_batch_work(void *ctx) {
+  objc2_async_release_batch_t *b = (objc2_async_release_batch_t *)ctx;
+  if (b == NULL) return;
+  for (int32_t i = 0; i < b->count; i++) {
+    void *p = b->ptrs[i];
+    if (p == NULL) continue;
+    if (b->is_objc) {
+      [(id)p release];
+    } else {
+      CFRelease((CFTypeRef)p);
+    }
+  }
+  free(b->ptrs);
+  free(b);
+}
+
+static uint64_t objc2_release_batch_prepare_impl(const uint64_t *ptrs,
+                                                 int32_t count,
+                                                 int32_t is_objc) {
+  if (ptrs == NULL || count <= 0) return 0;
+  int32_t len = Moonbit_array_length(ptrs);
+  if (count > len) count = len;
+  if (count <= 0) return 0;
+  void **arr = (void **)malloc((size_t)count * sizeof(void *));
+  if (arr == NULL) return 0;
+  int32_t n = 0;
+  for (int32_t i = 0; i < count; i++) {
+    void *p = (void *)(uintptr_t)ptrs[i];
+    if (p == NULL) continue;
+    if (is_objc) {
+      [(id)p retain];
+    } else {
+      CFRetain((CFTypeRef)p);
+    }
+    arr[n++] = p;
+  }
+  if (n == 0) {
+    free(arr);
+    return 0;
+  }
+  objc2_async_release_batch_t *b =
+      (objc2_async_release_batch_t *)malloc(sizeof(*b));
+  if (b == NULL) {
+    for (int32_t i = 0; i < n; i++) {
+      if (is_objc) [(id)arr[i] release];
+      else CFRelease((CFTypeRef)arr[i]);
+    }
+    free(arr);
+    return 0;
+  }
+  b->ptrs = arr;
+  b->count = n;
+  b->is_objc = is_objc;
+  return (uint64_t)(uintptr_t)b;
+}
+
+uint64_t objc2_release_cf_batch_prepare(const uint64_t *ptrs, int32_t count) {
+  return objc2_release_batch_prepare_impl(ptrs, count, 0);
+}
+
+uint64_t objc2_release_objc_batch_prepare(const uint64_t *ptrs, int32_t count) {
+  return objc2_release_batch_prepare_impl(ptrs, count, 1);
+}
+
+void objc2_release_batch_submit(uint64_t batch_handle) {
+  if (batch_handle == 0) return;
+  objc2_async_release_batch_t *b =
+      (objc2_async_release_batch_t *)(uintptr_t)batch_handle;
+  /* Use QOS_CLASS_UTILITY so background deallocs never preempt render frames. */
+  dispatch_async_f(
+      dispatch_get_global_queue(QOS_CLASS_UTILITY, 0),
+      b,
+      objc2_async_release_batch_work);
+}
+
 int32_t objc2_gil_enter(void) {
   objc2_gil_tls_t *t = &objc2_gil_tls;
   if (OBJC2_GIL_HELD_TLS(t)) {
@@ -275,6 +366,7 @@ int32_t objc2_gil_enter(void) {
   t->depth = 1;
   if (!objc2_is_main_thread_fast(t)) {
     t->foreign += 1;
+    atomic_fetch_add_explicit(&g_objc2_foreign_entries, 1, memory_order_relaxed);
   }
   return 1;
 }
@@ -9401,6 +9493,22 @@ void objc2_main_loop_waker_wake_raw(void *raw_waker) {
       }
     }
   }
+}
+
+uint64_t objc2_main_loop_waker_wake_raw_addr(void) {
+  return (uint64_t)(uintptr_t)&objc2_main_loop_waker_wake_raw;
+}
+
+uint64_t objc2_main_loop_waker_retain_u64(void *wrap_ptr) {
+  void *raw = objc2_main_loop_waker_raw_handle(wrap_ptr);
+  if (raw == NULL) return 0;
+  void *retained = objc2_main_loop_waker_retain(raw);
+  return (uint64_t)(uintptr_t)retained;
+}
+
+void objc2_main_loop_waker_release_u64(uint64_t raw_waker_u64) {
+  if (raw_waker_u64 == 0) return;
+  objc2_main_loop_waker_release((void *)(uintptr_t)raw_waker_u64);
 }
 
 void objc2_main_loop_waker_wake(void *wrap_ptr) {

@@ -20,7 +20,7 @@ pub fn NSValue::range(self : NSValue) -> NSRange {
 /// Returns `None` if `self` does not hold an `NSRange`.
 pub fn NSValue::get_range(self : NSValue) -> NSRange? {
   let enc = self.obj_c_type()
-  if enc == b"{_NSRange=QQ}" || enc == b"{_NSRange=II}" {
+  if enc == "{_NSRange=QQ}" || enc == "{_NSRange=II}" {
     Some(self.range())
   } else {
     None

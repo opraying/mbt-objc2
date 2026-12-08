@@ -371,9 +371,9 @@ pub impl Show for NWAsyncError
 // Types and methods
 pub struct NWAdvertiseDescriptor(@Objc2Runtime.Object)
 pub fn NWAdvertiseDescriptor::application_service(String) -> Self
-pub fn NWAdvertiseDescriptor::application_service_name(Self) -> Bytes
+pub fn NWAdvertiseDescriptor::application_service_name(Self) -> String
 pub fn NWAdvertiseDescriptor::as_object(Self) -> @Objc2Runtime.Object
-pub fn NWAdvertiseDescriptor::bonjour_service(Bytes, String, Bytes) -> Self?
+pub fn NWAdvertiseDescriptor::bonjour_service(String?, String, domain? : String) -> Self?
 pub fn NWAdvertiseDescriptor::from_object(@Objc2Runtime.Object) -> Self
 pub fn NWAdvertiseDescriptor::no_auto_rename(Self) -> Bool
 pub fn NWAdvertiseDescriptor::set_no_auto_rename(Self, Bool) -> Unit
@@ -412,11 +412,11 @@ pub fn NWAsyncListener::udp_loopback(port? : Int32) -> Self?
 
 pub struct NWBrowseDescriptor(@Objc2Runtime.Object)
 pub fn NWBrowseDescriptor::application_service(String) -> Self
-pub fn NWBrowseDescriptor::application_service_name(Self) -> Bytes
+pub fn NWBrowseDescriptor::application_service_name(Self) -> String
 pub fn NWBrowseDescriptor::as_object(Self) -> @Objc2Runtime.Object
-pub fn NWBrowseDescriptor::bonjour_service(String, Bytes) -> Self
-pub fn NWBrowseDescriptor::bonjour_service_domain(Self) -> Bytes
-pub fn NWBrowseDescriptor::bonjour_service_type(Self) -> Bytes
+pub fn NWBrowseDescriptor::bonjour_service(String, domain? : String) -> Self
+pub fn NWBrowseDescriptor::bonjour_service_domain(Self) -> String
+pub fn NWBrowseDescriptor::bonjour_service_type(Self) -> String
 pub fn NWBrowseDescriptor::from_object(@Objc2Runtime.Object) -> Self
 pub fn NWBrowseDescriptor::include_txt_record(Self) -> Bool
 pub fn NWBrowseDescriptor::set_include_txt_record(Self, Bool) -> Unit
@@ -450,7 +450,7 @@ pub fn NWConnection::cancel(Self) -> Unit
 pub fn NWConnection::cancel_current_endpoint(Self) -> Unit
 pub fn NWConnection::create_new_data_transfer_report(Self) -> NWDataTransferReport
 pub fn NWConnection::current_path(Self) -> NWPath?
-pub fn NWConnection::description(Self) -> Bytes
+pub fn NWConnection::description(Self) -> String
 pub fn NWConnection::endpoint(Self) -> NWEndpoint
 pub fn NWConnection::force_cancel(Self) -> Unit
 pub fn NWConnection::from_object(@Objc2Runtime.Object) -> Self
@@ -523,7 +523,7 @@ pub fn NWContentContext::expiration_milliseconds(Self) -> UInt64
 pub fn NWContentContext::final_message() -> Self
 pub fn NWContentContext::foreach_protocol_metadata(Self, (NWProtocolDefinition, NWProtocolMetadata) -> Unit) -> Unit
 pub fn NWContentContext::from_object(@Objc2Runtime.Object) -> Self
-pub fn NWContentContext::identifier(Self) -> Bytes
+pub fn NWContentContext::identifier(Self) -> String
 pub fn NWContentContext::is_final(Self) -> Bool
 pub fn NWContentContext::new(String) -> Self
 pub fn NWContentContext::protocol_metadata(Self, NWProtocolDefinition) -> NWProtocolMetadata?
@@ -564,15 +564,9 @@ pub fn NWEndpoint::bonjour_service(String, String, String) -> Self
 pub fn NWEndpoint::bonjour_service_domain(Self) -> String
 pub fn NWEndpoint::bonjour_service_name(Self) -> String
 pub fn NWEndpoint::bonjour_service_type(Self) -> String
-pub fn NWEndpoint::copy_address_string(Self) -> Bytes
-pub fn NWEndpoint::copy_port_string(Self) -> Bytes
 pub fn NWEndpoint::from_object(@Objc2Runtime.Object) -> Self
 pub fn NWEndpoint::get_address(Self) -> @Objc2Runtime.Ptr
-pub fn NWEndpoint::get_bonjour_service_domain(Self) -> Bytes
-pub fn NWEndpoint::get_bonjour_service_name(Self) -> Bytes
-pub fn NWEndpoint::get_bonjour_service_type(Self) -> Bytes
-pub fn NWEndpoint::get_hostname(Self) -> Bytes
-pub fn NWEndpoint::get_url(Self) -> Bytes
+pub fn NWEndpoint::get_url(Self) -> String
 pub fn NWEndpoint::host(String, String) -> Self
 pub fn NWEndpoint::hostname(Self) -> String
 pub fn NWEndpoint::port(Self) -> UInt16
@@ -670,7 +664,7 @@ pub struct NWInterface(@Objc2Runtime.Object)
 pub fn NWInterface::as_object(Self) -> @Objc2Runtime.Object
 pub fn NWInterface::from_object(@Objc2Runtime.Object) -> Self
 pub fn NWInterface::index(Self) -> UInt32
-pub fn NWInterface::name(Self) -> Bytes
+pub fn NWInterface::name(Self) -> String
 pub fn NWInterface::type_(Self) -> NwInterfaceType
 
 pub struct NWListener(@Objc2Runtime.Object)
@@ -809,7 +803,7 @@ pub fn NWProtocolMetadata::is_tls(Self) -> Bool
 pub fn NWProtocolMetadata::is_udp(Self) -> Bool
 pub fn NWProtocolMetadata::is_ws(Self) -> Bool
 pub fn NWProtocolMetadata::quic_get_application_error(Self) -> UInt64
-pub fn NWProtocolMetadata::quic_get_application_error_reason(Self) -> Bytes
+pub fn NWProtocolMetadata::quic_get_application_error_reason(Self) -> String
 pub fn NWProtocolMetadata::quic_get_keepalive_interval(Self) -> UInt16
 pub fn NWProtocolMetadata::quic_get_local_max_streams_bidirectional(Self) -> UInt64
 pub fn NWProtocolMetadata::quic_get_local_max_streams_unidirectional(Self) -> UInt64
@@ -820,7 +814,7 @@ pub fn NWProtocolMetadata::quic_get_stream_application_error(Self) -> UInt64
 pub fn NWProtocolMetadata::quic_get_stream_id(Self) -> UInt64
 pub fn NWProtocolMetadata::quic_get_stream_type(Self) -> Int32
 pub fn NWProtocolMetadata::quic_get_stream_usable_datagram_frame_size(Self) -> UInt16
-pub fn NWProtocolMetadata::quic_set_application_error(Self, UInt64, Bytes) -> Unit
+pub fn NWProtocolMetadata::quic_set_application_error(Self, UInt64, reason? : String) -> Unit
 pub fn NWProtocolMetadata::quic_set_keepalive_interval(Self, UInt16) -> Unit
 pub fn NWProtocolMetadata::quic_set_local_max_streams_bidirectional(Self, UInt64) -> Unit
 pub fn NWProtocolMetadata::quic_set_local_max_streams_unidirectional(Self, UInt64) -> Unit
@@ -917,7 +911,7 @@ pub fn NWProxyConfig::http_connect(NWEndpoint, proxy_tls_options? : NWProtocolOp
 pub fn NWProxyConfig::oblivious_http(NWRelayHop, String, Bytes, UInt64) -> Self
 pub fn NWProxyConfig::relay(NWRelayHop, second_hop? : NWRelayHop) -> Self
 pub fn NWProxyConfig::set_failover_allowed(Self, Bool) -> Unit
-pub fn NWProxyConfig::set_username_and_password(Self, String, Bytes) -> Unit
+pub fn NWProxyConfig::set_username_and_password(Self, String, password? : String) -> Unit
 pub fn NWProxyConfig::socksv5(NWEndpoint) -> Self
 
 pub struct NWRelayHop(@Objc2Runtime.Object)
@@ -970,8 +964,8 @@ pub fn NWWsResponse::add_additional_header(Self, String, String) -> Unit
 pub fn NWWsResponse::as_object(Self) -> @Objc2Runtime.Object
 pub fn NWWsResponse::enumerate_additional_headers(Self, (Bytes, Bytes) -> Bool) -> Bool
 pub fn NWWsResponse::from_object(@Objc2Runtime.Object) -> Self
-pub fn NWWsResponse::new(NwWsResponseStatus, Bytes) -> Self
-pub fn NWWsResponse::selected_subprotocol(Self) -> Bytes
+pub fn NWWsResponse::new(NwWsResponseStatus, selected_subprotocol? : String) -> Self
+pub fn NWWsResponse::selected_subprotocol(Self) -> String
 pub fn NWWsResponse::status(response? : Self) -> NwWsResponseStatus
 
 #derive(Compare, Eq, Hash, @debug.Debug)

@@ -122,7 +122,7 @@ pub fn xpc_array_get_double(@Objc2Runtime.Object, UInt64) -> Double
 
 pub fn xpc_array_get_int64(@Objc2Runtime.Object, UInt64) -> Int64
 
-pub fn xpc_array_get_string(@Objc2Runtime.Object, UInt64) -> Bytes
+pub fn xpc_array_get_string(@Objc2Runtime.Object, UInt64) -> String
 
 pub fn xpc_array_get_uint64(@Objc2Runtime.Object, UInt64) -> UInt64
 
@@ -160,9 +160,9 @@ pub fn xpc_connection_activate(@Objc2Runtime.Object) -> Unit
 
 pub fn xpc_connection_cancel(@Objc2Runtime.Object) -> Unit
 
-pub fn xpc_connection_copy_invalidation_reason(@Objc2Runtime.Object) -> Bytes
+pub fn xpc_connection_copy_invalidation_reason(@Objc2Runtime.Object) -> String
 
-pub fn xpc_connection_create(Bytes, @Dispatch.DispatchQueue?) -> @Foundation.NSObject
+pub fn xpc_connection_create(String?, @Dispatch.DispatchQueue?) -> @Foundation.NSObject
 
 pub fn xpc_connection_create_from_endpoint(@Objc2Runtime.Object) -> @Foundation.NSObject
 
@@ -178,7 +178,7 @@ pub fn xpc_connection_get_egid(@Objc2Runtime.Object) -> UInt32
 
 pub fn xpc_connection_get_euid(@Objc2Runtime.Object) -> UInt32
 
-pub fn xpc_connection_get_name(@Objc2Runtime.Object) -> Bytes
+pub fn xpc_connection_get_name(@Objc2Runtime.Object) -> String
 
 pub fn xpc_connection_get_pid(@Objc2Runtime.Object) -> Int32
 
@@ -220,7 +220,7 @@ pub fn xpc_connection_set_peer_lightweight_code_requirement(@Objc2Runtime.Object
 
 pub fn xpc_connection_set_peer_lightweight_code_requirement_available() -> Bool
 
-pub fn xpc_connection_set_peer_platform_identity_requirement(@Objc2Runtime.Object, Bytes) -> Int32 raise @Objc2Runtime.CocoaError
+pub fn xpc_connection_set_peer_platform_identity_requirement(@Objc2Runtime.Object, String?) -> Int32 raise @Objc2Runtime.CocoaError
 
 pub fn xpc_connection_set_peer_platform_identity_requirement_available() -> Bool
 
@@ -228,7 +228,7 @@ pub fn xpc_connection_set_peer_requirement(@Objc2Runtime.Object, @Objc2Runtime.O
 
 pub fn xpc_connection_set_peer_requirement_available() -> Bool
 
-pub fn xpc_connection_set_peer_team_identity_requirement(@Objc2Runtime.Object, Bytes) -> Int32 raise @Objc2Runtime.CocoaError
+pub fn xpc_connection_set_peer_team_identity_requirement(@Objc2Runtime.Object, String?) -> Int32 raise @Objc2Runtime.CocoaError
 
 pub fn xpc_connection_set_peer_team_identity_requirement_available() -> Bool
 
@@ -238,7 +238,7 @@ pub fn xpc_connection_suspend(@Objc2Runtime.Object) -> Unit
 
 pub fn xpc_copy(@Objc2Runtime.Object) -> @Foundation.NSObject?
 
-pub fn xpc_copy_description(@Objc2Runtime.Object) -> Bytes
+pub fn xpc_copy_description(@Objc2Runtime.Object) -> String
 
 pub fn xpc_data_create(Bytes, UInt64) -> @Foundation.NSObject
 
@@ -256,7 +256,7 @@ pub fn xpc_date_create_from_current() -> @Foundation.NSObject
 
 pub fn xpc_date_get_value(@Objc2Runtime.Object) -> Int64
 
-pub fn xpc_debugger_api_misuse_info() -> Bytes
+pub fn xpc_debugger_api_misuse_info() -> String
 
 pub fn xpc_dictionary_apply(@Objc2Runtime.Object, (Bytes, @Objc2Runtime.Object) -> Bool) -> Bool
 
@@ -292,7 +292,7 @@ pub fn xpc_dictionary_get_int64(@Objc2Runtime.Object, String) -> Int64
 
 pub fn xpc_dictionary_get_remote_connection(@Objc2Runtime.Object) -> @Foundation.NSObject?
 
-pub fn xpc_dictionary_get_string(@Objc2Runtime.Object, String) -> Bytes
+pub fn xpc_dictionary_get_string(@Objc2Runtime.Object, String) -> String
 
 pub fn xpc_dictionary_get_uint64(@Objc2Runtime.Object, String) -> UInt64
 
@@ -370,13 +370,13 @@ pub fn xpc_string_create_with_format_and_arguments(String, Bytes) -> @Foundation
 
 pub fn xpc_string_get_length(@Objc2Runtime.Object) -> UInt64
 
-pub fn xpc_string_get_string_ptr(@Objc2Runtime.Object) -> Bytes
+pub fn xpc_string_get_string_ptr(@Objc2Runtime.Object) -> String
 
 pub fn xpc_transaction_begin() -> Unit
 
 pub fn xpc_transaction_end() -> Unit
 
-pub fn xpc_type_get_name(XpcType) -> Bytes
+pub fn xpc_type_get_name(XpcType) -> String
 
 pub fn xpc_uint64_create(UInt64) -> @Foundation.NSObject
 
@@ -404,7 +404,7 @@ pub struct XPCListener(@Objc2Runtime.Object)
 pub fn XPCListener::activate(Self, @Objc2Runtime.Ptr) -> Bool
 pub fn XPCListener::as_object(Self) -> @Objc2Runtime.Object
 pub fn XPCListener::cancel(Self) -> Unit
-pub fn XPCListener::description(Self) -> Bytes
+pub fn XPCListener::description(Self) -> String raise @Objc2Runtime.CocoaError
 pub fn XPCListener::from_object(@Objc2Runtime.Object) -> Self
 pub fn XPCListener::new(String, @Dispatch.DispatchQueue?, XpcListenerCreateFlags, (XPCSession) -> Unit, @Objc2Runtime.Ptr) -> Self? raise @Objc2Runtime.CocoaError
 pub fn XPCListener::reject_peer(XPCSession, String) -> Unit raise @Objc2Runtime.CocoaError
@@ -418,20 +418,20 @@ pub fn XPCPeerRequirement::entitlement_matches_value(String, @Objc2Runtime.Objec
 pub fn XPCPeerRequirement::from_object(@Objc2Runtime.Object) -> Self
 pub fn XPCPeerRequirement::lwcr(@Objc2Runtime.Object, @Objc2Runtime.Ptr) -> Self? raise @Objc2Runtime.CocoaError
 pub fn XPCPeerRequirement::match_received_message(Self, @Objc2Runtime.Object, @Objc2Runtime.Ptr) -> Bool raise @Objc2Runtime.CocoaError
-pub fn XPCPeerRequirement::platform_identity(Bytes, @Objc2Runtime.Ptr) -> Self? raise @Objc2Runtime.CocoaError
-pub fn XPCPeerRequirement::team_identity(Bytes, @Objc2Runtime.Ptr) -> Self? raise @Objc2Runtime.CocoaError
+pub fn XPCPeerRequirement::platform_identity(String?, @Objc2Runtime.Ptr) -> Self? raise @Objc2Runtime.CocoaError
+pub fn XPCPeerRequirement::team_identity(String?, @Objc2Runtime.Ptr) -> Self? raise @Objc2Runtime.CocoaError
 
 pub struct XPCRichError(@Objc2Runtime.Object)
 pub fn XPCRichError::as_object(Self) -> @Objc2Runtime.Object
 pub fn XPCRichError::can_retry(@Objc2Runtime.Object) -> Bool
-pub fn XPCRichError::copy_description(@Objc2Runtime.Object) -> Bytes
+pub fn XPCRichError::copy_description(@Objc2Runtime.Object) -> String
 pub fn XPCRichError::from_object(@Objc2Runtime.Object) -> Self
 
 pub struct XPCSession(@Objc2Runtime.Object)
 pub fn XPCSession::activate(Self, @Objc2Runtime.Ptr) -> Bool
 pub fn XPCSession::as_object(Self) -> @Objc2Runtime.Object
 pub fn XPCSession::cancel(Self) -> Unit
-pub fn XPCSession::description(Self) -> Bytes
+pub fn XPCSession::description(Self) -> String
 pub fn XPCSession::from_object(@Objc2Runtime.Object) -> Self
 pub fn XPCSession::mach_service(String, @Dispatch.DispatchQueue?, XpcSessionCreateFlags, @Objc2Runtime.Ptr) -> Self? raise @Objc2Runtime.CocoaError
 pub fn XPCSession::send_message(Self, @Objc2Runtime.Object) -> @Foundation.NSObject?
@@ -494,7 +494,7 @@ pub type XpcType
 pub fn XpcType::as_ptr(Self) -> @Objc2Runtime.Ptr
 pub fn XpcType::equal(Self, Self) -> Bool
 pub fn XpcType::from_ptr(@Objc2Runtime.Ptr) -> Self
-pub fn XpcType::name(Self) -> Bytes
+pub fn XpcType::name(Self) -> String
 pub fn XpcType::not_equal(Self, Self) -> Bool
 pub impl Eq for XpcType
 

@@ -45,15 +45,6 @@ test "DASession and DADissenter" {
 }
 
 ///|
-fn bytes_str(b : Bytes) -> String {
-  let sb = StringBuilder()
-  for x in b {
-    sb.write_char(x.to_int().unsafe_to_char())
-  }
-  sb.to_string()
-}
-
-///|
 test "DAApprovalSession type id" {
   let s = need(
     @DiskArbitration.da_approval_session_create(),
@@ -86,7 +77,7 @@ test "DADisk for root volume: BSD name, whole disk, description" {
     @CoreFoundation.cf_get_type_id(disk.as_cftype()),
     @DiskArbitration.da_disk_get_type_id(),
   )
-  let bsd = bytes_str(@DiskArbitration.da_disk_get_bsd_name(disk.raw()))
+  let bsd = @DiskArbitration.da_disk_get_bsd_name(disk.raw())
   assert_true(bsd.has_prefix("disk"))
 
   // Same BSD name through DADiskCreateFromBSDName.
@@ -94,13 +85,13 @@ test "DADisk for root volume: BSD name, whole disk, description" {
     @DiskArbitration.da_disk_create_from_bsd_name(session.raw(), bsd),
     "DADiskCreateFromBSDName",
   )
-  assert_eq(bytes_str(@DiskArbitration.da_disk_get_bsd_name(again.raw())), bsd)
+  assert_eq(@DiskArbitration.da_disk_get_bsd_name(again.raw()), bsd)
 
   let whole = need(
     @DiskArbitration.da_disk_copy_whole_disk(disk.raw()),
     "DADiskCopyWholeDisk",
   )
-  let whole_bsd = bytes_str(@DiskArbitration.da_disk_get_bsd_name(whole.raw()))
+  let whole_bsd = @DiskArbitration.da_disk_get_bsd_name(whole.raw())
   assert_true(whole_bsd.has_prefix("disk"))
   assert_true(bsd.has_prefix(whole_bsd))
 

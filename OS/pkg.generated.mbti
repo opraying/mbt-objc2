@@ -189,11 +189,11 @@ pub fn os_workgroup_copy_port(OS_os_workgroup, @ref.Ref[UInt32]) -> Int32 raise 
 
 pub fn os_workgroup_copy_port_available() -> Bool
 
-pub fn os_workgroup_create_with_port(Bytes, UInt32) -> OS_os_workgroup? raise @Objc2Runtime.CocoaError
+pub fn os_workgroup_create_with_port(String?, UInt32) -> OS_os_workgroup? raise @Objc2Runtime.CocoaError
 
 pub fn os_workgroup_create_with_port_available() -> Bool
 
-pub fn os_workgroup_create_with_workgroup(Bytes, OS_os_workgroup) -> OS_os_workgroup?
+pub fn os_workgroup_create_with_workgroup(String?, OS_os_workgroup) -> OS_os_workgroup?
 
 pub fn os_workgroup_get_working_arena(OS_os_workgroup, @ref.Ref[UInt32]?) -> @Objc2Runtime.Ptr
 
@@ -209,7 +209,7 @@ pub fn os_workgroup_leave(OS_os_workgroup, @Objc2Runtime.Ptr) -> Unit
 
 pub fn os_workgroup_max_parallel_threads(OS_os_workgroup, OsWorkgroupMptAttr?) -> Int32
 
-pub fn os_workgroup_parallel_create(Bytes, @Objc2Runtime.Ptr) -> OS_os_workgroup?
+pub fn os_workgroup_parallel_create(String?, @Objc2Runtime.Ptr) -> OS_os_workgroup?
 
 pub fn os_workgroup_set_working_arena(OS_os_workgroup, @Objc2Runtime.Ptr, UInt32, @Objc2Runtime.Ptr) -> Int32
 

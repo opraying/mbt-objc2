@@ -9412,11 +9412,11 @@ pub fn sec_keychain_add_generic_password_status(SecKeychain?, UInt32, Bytes, UIn
 pub fn sec_keychain_add_generic_password_status_available() -> Bool
 
 #deprecated
-pub fn sec_keychain_add_internet_password(SecKeychain?, UInt32, Bytes, UInt32, Bytes, UInt32, Bytes, UInt32, Bytes, UInt16, SecProtocolType, SecAuthenticationType, UInt32, Bytes) -> SecKeychainItem raise
+pub fn sec_keychain_add_internet_password(SecKeychain?, UInt32, Bytes, UInt32, Bytes, UInt32, Bytes, UInt32, String?, UInt16, SecProtocolType, SecAuthenticationType, UInt32, Bytes) -> SecKeychainItem raise
 
 pub fn sec_keychain_add_internet_password_available() -> Bool
 
-pub fn sec_keychain_add_internet_password_status(SecKeychain?, UInt32, Bytes, UInt32, Bytes, UInt32, Bytes, UInt32, Bytes, UInt16, SecProtocolType, SecAuthenticationType, UInt32, Bytes) -> (Int32, SecKeychainItem) raise @Objc2Runtime.CocoaError
+pub fn sec_keychain_add_internet_password_status(SecKeychain?, UInt32, Bytes, UInt32, Bytes, UInt32, Bytes, UInt32, String?, UInt16, SecProtocolType, SecAuthenticationType, UInt32, Bytes) -> (Int32, SecKeychainItem) raise @Objc2Runtime.CocoaError
 
 pub fn sec_keychain_add_internet_password_status_available() -> Bool
 
@@ -9509,7 +9509,7 @@ pub fn sec_keychain_find_generic_password(@Objc2Runtime.CFType?, UInt32, Bytes, 
 pub fn sec_keychain_find_generic_password_available() -> Bool
 
 #deprecated
-pub fn sec_keychain_find_internet_password(@Objc2Runtime.CFType?, UInt32, Bytes, UInt32, Bytes, UInt32, Bytes, UInt32, Bytes, UInt16, SecProtocolType, SecAuthenticationType, @ref.Ref[UInt32]?) -> (@Objc2Runtime.Ptr, SecKeychainItem) raise @Objc2Runtime.CocoaError
+pub fn sec_keychain_find_internet_password(@Objc2Runtime.CFType?, UInt32, Bytes, UInt32, Bytes, UInt32, Bytes, UInt32, String?, UInt16, SecProtocolType, SecAuthenticationType, @ref.Ref[UInt32]?) -> (@Objc2Runtime.Ptr, SecKeychainItem) raise @Objc2Runtime.CocoaError
 
 pub fn sec_keychain_find_internet_password_available() -> Bool
 
@@ -10420,11 +10420,11 @@ pub fn sec_trusted_application_copy_data_status(SecTrustedApplication) -> (Int32
 pub fn sec_trusted_application_copy_data_status_available() -> Bool
 
 #deprecated
-pub fn sec_trusted_application_create_from_path(Bytes) -> @Objc2Runtime.CFRetained[SecTrustedApplication]? raise
+pub fn sec_trusted_application_create_from_path(String?) -> @Objc2Runtime.CFRetained[SecTrustedApplication]? raise
 
 pub fn sec_trusted_application_create_from_path_available() -> Bool
 
-pub fn sec_trusted_application_create_from_path_status(Bytes) -> (Int32, @Objc2Runtime.CFRetained[SecTrustedApplication]?) raise @Objc2Runtime.CocoaError
+pub fn sec_trusted_application_create_from_path_status(String?) -> (Int32, @Objc2Runtime.CFRetained[SecTrustedApplication]?) raise @Objc2Runtime.CocoaError
 
 pub fn sec_trusted_application_create_from_path_status_available() -> Bool
 
@@ -12442,7 +12442,7 @@ pub type SecKeychain
 #deprecated
 pub fn SecKeychain::add_generic_password(Self, UInt32, Bytes, UInt32, Bytes, UInt32, Bytes) -> SecKeychainItem raise
 #deprecated
-pub fn SecKeychain::add_internet_password(Self, UInt32, Bytes, UInt32, Bytes, UInt32, Bytes, UInt32, Bytes, UInt16, SecProtocolType, SecAuthenticationType, UInt32, Bytes) -> SecKeychainItem raise
+pub fn SecKeychain::add_internet_password(Self, UInt32, Bytes, UInt32, Bytes, UInt32, Bytes, UInt32, String?, UInt16, SecProtocolType, SecAuthenticationType, UInt32, Bytes) -> SecKeychainItem raise
 pub fn SecKeychain::as_cftype(Self) -> @Objc2Runtime.CFType
 pub fn SecKeychain::as_ptr(Self) -> @Objc2Runtime.Ptr
 #deprecated
@@ -12652,17 +12652,17 @@ pub fn SecProtocolMetadata::access_peer_certificate_chain(Self, (SecCertificateO
 pub fn SecProtocolMetadata::access_supported_signature_algorithms(Self, (UInt16) -> Unit) -> Bool
 pub fn SecProtocolMetadata::as_object(Self) -> @Objc2Runtime.Object
 pub fn SecProtocolMetadata::challenge_parameters_are_equal(Self, Self) -> Bool
-pub fn SecProtocolMetadata::copy_negotiated_protocol(Self) -> Bytes raise @Objc2Runtime.CocoaError
-pub fn SecProtocolMetadata::copy_server_name(Self) -> Bytes raise @Objc2Runtime.CocoaError
+pub fn SecProtocolMetadata::copy_negotiated_protocol(Self) -> String raise @Objc2Runtime.CocoaError
+pub fn SecProtocolMetadata::copy_server_name(Self) -> String raise @Objc2Runtime.CocoaError
 pub fn SecProtocolMetadata::early_data_accepted(Self) -> Bool
 pub fn SecProtocolMetadata::from_object(@Objc2Runtime.Object) -> Self
 pub fn SecProtocolMetadata::negotiated_ciphersuite(Self) -> UInt16
-pub fn SecProtocolMetadata::negotiated_protocol(Self) -> Bytes
+pub fn SecProtocolMetadata::negotiated_protocol(Self) -> String
 pub fn SecProtocolMetadata::negotiated_protocol_version(Self) -> SSLProtocol
 pub fn SecProtocolMetadata::negotiated_tls_ciphersuite(Self) -> TlsCiphersuite
 pub fn SecProtocolMetadata::negotiated_tls_protocol_version(Self) -> TlsProtocolVersion
 pub fn SecProtocolMetadata::peers_are_equal(Self, Self) -> Bool
-pub fn SecProtocolMetadata::server_name(Self) -> Bytes
+pub fn SecProtocolMetadata::server_name(Self) -> String
 
 pub struct SecProtocolOptions(@Objc2Runtime.Object)
 pub fn SecProtocolOptions::add_tls_application_protocol(Self, String) -> Unit

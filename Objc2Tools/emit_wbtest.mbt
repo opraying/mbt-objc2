@@ -4162,9 +4162,14 @@ test "snake_case OS_OBJECT retain family and C-string vs raw UInt8* free-fn retu
     ),
     content="true",
   )
+  // C-string results are `String`.
+  inspect(
+    out.mbt.contains("pub fn sc_error_string(status : Int32) -> String {"),
+    content="true",
+  )
   inspect(
     out.mbt.contains(
-      "pub extern \"C\" fn sc_error_string(status : Int32) -> Bytes = \"objc2_SCErrorString\"",
+      "@Objc2Runtime.utf8_to_string(objc2_ffi_sc_error_string(status))",
     ),
     content="true",
   )

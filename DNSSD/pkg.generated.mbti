@@ -49,7 +49,7 @@ pub fn dns_service_process_result(DNSService) -> Int32
 
 pub fn dns_service_query_record(DNSServiceFlags, UInt32, String, UInt16, UInt16, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> DNSService
 
-pub fn[S : @Objc2Runtime.IsCFType] dns_service_query_record_with_attribute(DNSServiceFlags, UInt32, Bytes, UInt16, UInt16, S, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> DNSService
+pub fn[S : @Objc2Runtime.IsCFType] dns_service_query_record_with_attribute(DNSServiceFlags, UInt32, String?, UInt16, UInt16, S, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> DNSService
 
 pub fn dns_service_reconfirm_record(DNSServiceFlags, UInt32, String, UInt16, UInt16, UInt16, Bytes) -> Int32
 
@@ -61,9 +61,9 @@ pub fn dns_service_register(DNSServiceFlags, UInt32, String, String, String, Str
 
 pub fn dns_service_register_record(DNSService, DNSServiceFlags, UInt32, String, UInt16, UInt16, UInt16, Bytes, UInt32, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> DNSRecord
 
-pub fn dns_service_register_record_with_attribute(DNSService?, DNSServiceFlags, UInt32, Bytes, UInt16, UInt16, UInt16, Bytes, UInt32, DNSServiceAttribute?, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> DNSRecord
+pub fn dns_service_register_record_with_attribute(DNSService?, DNSServiceFlags, UInt32, String?, UInt16, UInt16, UInt16, Bytes, UInt32, DNSServiceAttribute?, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> DNSRecord
 
-pub fn dns_service_register_with_attribute(DNSServiceFlags, UInt32, Bytes, Bytes, Bytes, Bytes, UInt16, UInt16, @Objc2Runtime.Ptr, DNSServiceAttribute?, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> DNSService
+pub fn dns_service_register_with_attribute(DNSServiceFlags, UInt32, String?, String?, String?, String?, UInt16, UInt16, @Objc2Runtime.Ptr, DNSServiceAttribute?, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> DNSService
 
 pub fn dns_service_remove_record(DNSService, DNSRecord, DNSServiceFlags) -> Int32
 
@@ -443,7 +443,7 @@ pub fn DNSService::process_result(Self) -> Int32
 pub fn DNSService::ref_deallocate(Self) -> Unit
 pub fn DNSService::ref_sock_fd(Self) -> Int32
 pub fn DNSService::register_record(Self, DNSServiceFlags, UInt32, String, UInt16, UInt16, UInt16, Bytes, UInt32, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> DNSRecord
-pub fn DNSService::register_record_with_attribute(Self, DNSServiceFlags, UInt32, Bytes, UInt16, UInt16, UInt16, Bytes, UInt32, DNSServiceAttribute?, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> DNSRecord
+pub fn DNSService::register_record_with_attribute(Self, DNSServiceFlags, UInt32, String?, UInt16, UInt16, UInt16, Bytes, UInt32, DNSServiceAttribute?, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> DNSRecord
 pub fn DNSService::remove_record(Self, DNSRecord, DNSServiceFlags) -> Int32
 pub fn DNSService::send_queued_requests(Self) -> Int32
 pub fn DNSService::set_dispatch_queue(Self, @Dispatch.DispatchQueue) -> Int32

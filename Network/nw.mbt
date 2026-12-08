@@ -48,56 +48,9 @@ fn nw_string_to_utf8(s : String) -> Bytes {
 }
 
 ///|
-fn nw_utf8_to_string(bytes : Bytes) -> String {
-  if bytes.length() == 0 {
-    ""
-  } else {
-    @Objc2Runtime.nsstring_to_string(@Objc2Runtime.nsstring_from_utf8(bytes))
-  }
-}
-
-///|
-/// The endpoint's hostname (`nw_endpoint_get_hostname`); `""` for
-/// non-host endpoints.
-pub fn NWEndpoint::hostname(self : NWEndpoint) -> String {
-  nw_utf8_to_string(nw_endpoint_get_hostname(self.0))
-}
-
-///|
-/// The endpoint's port as a string (`nw_endpoint_copy_port_string`).
-pub fn NWEndpoint::port_string(self : NWEndpoint) -> String {
-  nw_utf8_to_string(nw_endpoint_copy_port_string(self.0))
-}
-
-///|
-/// The endpoint's formatted IP address (`nw_endpoint_copy_address_string`);
-/// `""` for non-address endpoints.
-pub fn NWEndpoint::address_string(self : NWEndpoint) -> String {
-  nw_utf8_to_string(nw_endpoint_copy_address_string(self.0))
-}
-
-///|
 /// The endpoint's URL (`nw_endpoint_get_url`); `""` for non-URL endpoints.
 pub fn NWEndpoint::url_string(self : NWEndpoint) -> String {
-  nw_utf8_to_string(nw_endpoint_get_url(self.0))
-}
-
-///|
-/// A Bonjour endpoint's service name (`nw_endpoint_get_bonjour_service_name`).
-pub fn NWEndpoint::bonjour_service_name(self : NWEndpoint) -> String {
-  nw_utf8_to_string(nw_endpoint_get_bonjour_service_name(self.0))
-}
-
-///|
-/// A Bonjour endpoint's service type (`nw_endpoint_get_bonjour_service_type`).
-pub fn NWEndpoint::bonjour_service_type(self : NWEndpoint) -> String {
-  nw_utf8_to_string(nw_endpoint_get_bonjour_service_type(self.0))
-}
-
-///|
-/// A Bonjour endpoint's domain (`nw_endpoint_get_bonjour_service_domain`).
-pub fn NWEndpoint::bonjour_service_domain(self : NWEndpoint) -> String {
-  nw_utf8_to_string(nw_endpoint_get_bonjour_service_domain(self.0))
+  nw_endpoint_get_url(self.0)
 }
 
 ///|

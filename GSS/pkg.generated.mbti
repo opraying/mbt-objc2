@@ -259,7 +259,7 @@ pub fn gss_iter_creds_f(@ref.Ref[UInt32], UInt32, @Objc2Runtime.Ptr, @Objc2Runti
 
 pub fn gss_iter_creds_raw(@ref.Ref[UInt32], UInt32, @Objc2Runtime.Ptr, @Objc2Runtime.Block) -> UInt32
 
-pub fn gss_krb5_ccache_name(@ref.Ref[UInt32], Bytes, @Objc2Runtime.Ptr) -> UInt32
+pub fn gss_krb5_ccache_name(@ref.Ref[UInt32], String?, @Objc2Runtime.Ptr) -> UInt32
 
 #deprecated
 pub fn[S : @Objc2Runtime.IsCFType] gss_krb5_copy_ccache(@ref.Ref[UInt32], GssCredId, S) -> UInt32

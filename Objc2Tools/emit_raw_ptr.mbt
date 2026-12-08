@@ -82,7 +82,8 @@ fn raw_ptr_c_send_ty(encode : String) -> String? {
 fn raw_ptr_c_send_expr(a : ArgIr, name : String) -> String? {
   if is_fn_ptr_encode(a.ty.encode) {
     Some(name)
-  } else if is_ptr_slot_arg(a.ty) {
+  } else if is_ptr_slot_arg(a.ty) ||
+    (is_true_cstring_type(a.ty) && a.ty.nullability == Some("nullable")) {
     Some("objc2_bytes_or_null(\{name})")
   } else if is_handle_typedef(a.ty) {
     Some(name)

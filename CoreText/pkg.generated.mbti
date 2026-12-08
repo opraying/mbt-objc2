@@ -475,6 +475,12 @@ pub fn ct_measure_lines_parallel(CTFont, Array[String], max_threads? : Int32) ->
 
 pub fn ct_measure_lines_parallel_into(CTFont, FixedArray[String], FixedArray[Double], max_threads? : Int32) -> Int32
 
+pub fn ct_measure_mixed_async(FixedArray[UInt64], FixedArray[String], FixedArray[Double], FixedArray[Int32], (FixedArray[Double]) -> Unit) -> Int32
+
+pub fn ct_measure_mixed_cancel(Int32) -> Unit
+
+pub fn ct_measure_mixed_cancel_all() -> Unit
+
 pub fn ct_paragraph_style_create(@Objc2Runtime.Ptr, UInt64) -> @Objc2Runtime.CFRetained[CTParagraphStyle]?
 
 pub fn ct_paragraph_style_create_copy(CTParagraphStyle) -> @Objc2Runtime.CFRetained[CTParagraphStyle]?

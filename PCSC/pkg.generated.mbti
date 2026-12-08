@@ -747,7 +747,7 @@ pub fn msc_end_transaction(@Objc2Runtime.Ptr, UInt32) -> UInt32 raise @Objc2Runt
 
 pub fn msc_end_transaction_available() -> Bool
 
-pub fn msc_error(UInt64) -> Bytes raise @Objc2Runtime.CocoaError
+pub fn msc_error(UInt64) -> String raise @Objc2Runtime.CocoaError
 
 pub fn msc_error_available() -> Bool
 
@@ -855,7 +855,9 @@ pub fn msc_write_object(@Objc2Runtime.Ptr, Bytes, UInt32, Bytes, UInt32, @Objc2R
 
 pub fn msc_write_object_available() -> Bool
 
-pub fn pcsc_stringify_error(Int32) -> Bytes
+pub fn pcsc_stringify_error(Int32) -> String raise @Objc2Runtime.CocoaError
+
+pub fn pcsc_stringify_error_available() -> Bool
 
 pub fn s_card_begin_transaction(Int32) -> Int32
 

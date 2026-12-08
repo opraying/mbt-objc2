@@ -21,11 +21,15 @@ test "C functions: ObjC object args are typed, nullable ones are T?" {
     out.mbt.contains("pub fn obj_fn_takes_anything(x : Object?) -> Unit"),
     content="true",
   )
-  // `const char *`: String (UTF-8 + NUL); nullable stays Bytes.
+  // `const char *`: String (UTF-8 + NUL); nullable ones String? (None → NULL).
   inspect(
     out.mbt.contains(
-      "pub fn obj_fn_takes_name(name : String, maybe : Bytes) -> Unit",
+      "pub fn obj_fn_takes_name(name : String, maybe : String?) -> Unit",
     ),
+    content="true",
+  )
+  inspect(
+    out.mbt.contains("@Objc2Runtime.cstring_or_null(maybe)"),
     content="true",
   )
   inspect(out.mbt.contains("@Objc2Runtime.cstring(name)"), content="true")

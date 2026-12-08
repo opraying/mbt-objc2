@@ -949,7 +949,7 @@ pub fn cg_data_provider_create_with_cf_data(@CoreFoundation.CFData?) -> @Objc2Ru
 
 pub fn cg_data_provider_create_with_data(@Objc2Runtime.Ptr, Bytes, UInt64, @Objc2Runtime.Ptr) -> @Objc2Runtime.CFRetained[CGDataProvider]?
 
-pub fn cg_data_provider_create_with_filename(Bytes) -> @Objc2Runtime.CFRetained[CGDataProvider]?
+pub fn cg_data_provider_create_with_filename(String?) -> @Objc2Runtime.CFRetained[CGDataProvider]?
 
 pub fn cg_data_provider_create_with_url(@CoreFoundation.CFURL?) -> @Objc2Runtime.CFRetained[CGDataProvider]?
 
@@ -2447,7 +2447,7 @@ pub fn cgpdf_operator_table_release(CGPDFOperatorTable?) -> Unit
 
 pub fn cgpdf_operator_table_retain(CGPDFOperatorTable?) -> CGPDFOperatorTable
 
-pub fn cgpdf_operator_table_set_callback(CGPDFOperatorTable?, Bytes, @Objc2Runtime.Ptr) -> Unit
+pub fn cgpdf_operator_table_set_callback(CGPDFOperatorTable?, String?, @Objc2Runtime.Ptr) -> Unit
 
 pub fn cgpdf_page_get_box_rect(CGPDFPage?, CGPDFBox) -> @CoreFoundation.CGRect
 
@@ -2557,7 +2557,7 @@ pub fn[S : @CoreFoundation.AsCFString] cgpdf_structure_element_set_title(CGPDFSt
 
 pub fn cgpdf_structure_element_set_title_available() -> Bool
 
-pub fn cgpdf_tag_type_get_name(CGPDFTagType) -> Bytes
+pub fn cgpdf_tag_type_get_name(CGPDFTagType) -> String
 
 pub fn cgps_converter_abort(CGPSConverter) -> Bool
 
@@ -5168,7 +5168,7 @@ pub fn CGPDFOperatorTable::as_ptr(Self) -> @Objc2Runtime.Ptr
 pub fn CGPDFOperatorTable::equal(Self, Self) -> Bool
 pub fn CGPDFOperatorTable::from_ptr(@Objc2Runtime.Ptr) -> Self
 pub fn CGPDFOperatorTable::not_equal(Self, Self) -> Bool
-pub fn CGPDFOperatorTable::set_callback(Self, Bytes, @Objc2Runtime.Ptr) -> Unit
+pub fn CGPDFOperatorTable::set_callback(Self, String?, @Objc2Runtime.Ptr) -> Unit
 pub impl Eq for CGPDFOperatorTable
 
 #external

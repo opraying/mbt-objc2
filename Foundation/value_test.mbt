@@ -4,7 +4,7 @@
 ///|
 test "value: basic" {
   let val = port_value(b"\x0d\x00\x00\x00", "I")
-  assert_eq(val.obj_c_type(), b"I")
+  assert_eq(val.obj_c_type(), "I")
   let out = Bytes::make(4, b'\xff')
   val.get_value(out)
   assert_eq(out, b"\x0d\x00\x00\x00")
@@ -31,7 +31,7 @@ test "value: test_equality_across_types" {
 test "value: store_str and store_cstr" {
   let s = b"abc"
   let val = @Foundation.NSValue::value_with_pointer(s)
-  assert_eq(val.obj_c_type(), b"^v")
+  assert_eq(val.obj_c_type(), "^v")
   assert_eq(@Objc2Runtime.ptr_read_bytes(val.pointer_value(), 3), s)
   let c = b"test123\x00"
   let cval = @Foundation.NSValue::value_with_pointer(c)

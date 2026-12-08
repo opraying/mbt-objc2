@@ -3540,7 +3540,8 @@ fn apple_call_args_keeping_outs(
           let name = arg_ident(a, i)
           if encode_key(a.ty.encode) == "f" {
             names.push("(float)\{name}")
-          } else if is_typed_scalar_ptr_arg(a.ty) {
+          } else if is_typed_scalar_ptr_arg(a.ty) ||
+            (is_true_cstring_type(a.ty) && a.ty.nullability == Some("nullable")) {
             // Empty `Bytes` → NULL.
             names.push("objc2_bytes_or_null(\{name})")
           } else if is_id_like_encode(a.ty.encode) {
@@ -4309,7 +4310,19 @@ fn enum_to_ffi(name : String, ffi_ty : String) -> String {
 ///|
 /// Public return type of a scalar result: an enum newtype, else the
 /// unsigned form (`unsigned_pub_ty`).
-fn scalar_pub_ret(ty : TypeIr, ffi_ty : String) -> String? {
+fn scalar_pub_ret(
+  ty : TypeIr,
+  ffi_ty : String,
+  args~ : Array[ArgIr] = [],
+) -> String? {
+  // `const char *` results: `String` (NULL → `""`), unless an explicit
+  // encoding argument says they need not be UTF-8
+  // (`CFStringGetCStringPtr`, `cStringUsingEncoding:`).
+  if ffi_ty == "Bytes" &&
+    is_true_cstring_type(ty) &&
+    !args.iter().any(is_encoding_arg) {
+    return Some("String")
+  }
   match enum_type_name(ty, ffi_ty) {
     Some((t, _)) => Some(t)
     None => unsigned_pub_ty(ty, ffi_ty)
@@ -4324,6 +4337,9 @@ fn scalar_from_ffi(
   ffi_ty : String,
   pub_ty : String,
 ) -> String {
+  if pub_ty == "String" && ffi_ty == "Bytes" {
+    return "@Objc2Runtime.utf8_to_string(\{expr})"
+  }
   match enum_type_name(ty, ffi_ty) {
     Some((t, ffi)) => {
       let f = if ffi == "Int64" { "enum_from_i64" } else { "enum_from_i32" }
@@ -4442,15 +4458,27 @@ fn const_mbt_decl(c : ConstIr) -> String {
 /// `@Objc2Runtime.cstring`). Not when the call also takes an encoding
 /// (`CFStringCreateWithCString`, `-initWithCString:encoding:`).
 fn is_string_cstring_arg(a : ArgIr, all : Array[ArgIr]) -> Bool {
+  a.ty.nullability != Some("nullable") && is_any_string_cstring_arg(a, all)
+}
+
+///|
+/// A nullable NUL-terminated UTF-8 `const char *` argument: `String?`
+/// publicly, `None` passed as `NULL`.
+fn is_nullable_string_cstring_arg(a : ArgIr, all : Array[ArgIr]) -> Bool {
+  a.ty.nullability == Some("nullable") && is_any_string_cstring_arg(a, all)
+}
+
+///|
+fn is_encoding_arg(x : ArgIr) -> Bool {
+  x.name.to_lower().contains("encoding") ||
+  x.ty.spelling.contains("StringEncoding")
+}
+
+///|
+fn is_any_string_cstring_arg(a : ArgIr, all : Array[ArgIr]) -> Bool {
   is_true_cstring_type(a.ty) &&
   (a.ty.encode.has_prefix("r") || is_const_spelling(a.ty.spelling)) &&
-  a.ty.nullability != Some("nullable") &&
-  !all
-  .iter()
-  .any(fn(x) {
-    x.name.to_lower().contains("encoding") ||
-    x.ty.spelling.contains("StringEncoding")
-  }) &&
+  !all.iter().any(is_encoding_arg) &&
   // `nameWithBytes:length:`: an explicit length means not NUL-terminated.
   !(match all.search_by(fn(x) { x.name == a.name }) {
     Some(k) =>
@@ -4753,6 +4781,13 @@ fn fn_mbt_plan(
           i = i + 1
           continue
         }
+        if ty == "Bytes" && is_nullable_string_cstring_arg(a, ins) {
+          pub_params.push("\{name} : String?")
+          call_args.push("@Objc2Runtime.cstring_or_null(\{name})")
+          wrap = true
+          i = i + 1
+          continue
+        }
         if ty == "Bytes" {
           match inout_ref_param(ins, i, name, true) {
             Some((p, c, s)) => {
@@ -5041,7 +5076,7 @@ fn emit_mbt_free_fn(
   let uret = if uses_data_out_slot(f, outs) {
     None
   } else {
-    scalar_pub_ret(f.return_ty, mbt_ret)
+    scalar_pub_ret(f.return_ty, mbt_ret, args=f.args)
   }
   // Create / Copy rule: a CF object returned at +1 (direct return or single
   // `T **` out-param) is owned by the caller. Publish `CFType` and every known
@@ -5667,7 +5702,7 @@ fn emit_mbt_fn(
     Some(c) => Some(config.qualify(c))
   }
   let opt_ret = options_type_name(meth.return_ty)
-  let uret = scalar_pub_ret(meth.return_ty, ffi_ret)
+  let uret = scalar_pub_ret(meth.return_ty, ffi_ret, args=meth.args)
   let inner_ret = if is_block_encode(meth.return_ty.encode) {
     "@Objc2Runtime.Block?"
   } else {
@@ -5946,6 +5981,10 @@ fn emit_mbt_fn(
                   if ffi_ty == "Bytes" && is_string_cstring_arg(a, meth.args) {
                     meth_params.push("\{name} : String")
                     call_args.push("@Objc2Runtime.cstring(\{name})")
+                  } else if ffi_ty == "Bytes" &&
+                    is_nullable_string_cstring_arg(a, meth.args) {
+                    meth_params.push("\{name} : String?")
+                    call_args.push("@Objc2Runtime.cstring_or_null(\{name})")
                   } else if ffi_ty == "Bytes" &&
                     ptr_slot_ref_param(a, name) is Some((p, c, s)) {
                     meth_params.push(p)

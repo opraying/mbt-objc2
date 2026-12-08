@@ -455,7 +455,7 @@ fn emit_mbt_send(
     None => None
     Some(c) => Some(config.qualify(c))
   }
-  let uret = scalar_pub_ret(meth.return_ty, ffi_ret)
+  let uret = scalar_pub_ret(meth.return_ty, ffi_ret, args=meth.args)
   let oret = options_type_name(meth.return_ty)
   let inner_ret = if is_block_encode(meth.return_ty.encode) {
     "@Objc2Runtime.Block?"

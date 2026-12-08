@@ -4842,7 +4842,7 @@ pub fn Accessory::inherent_chirality(Self) -> ArAccessoryChirality raise @Objc2R
 pub fn Accessory::is_equal_to_accessory(accessory? : Self, other_accessory? : Self) -> Bool raise @Objc2Runtime.CocoaError
 pub fn Accessory::load_from_device(@GameController.GCDevice, (@GameController.GCDevice, Bool, ARKitError?, Self?) -> Unit) -> Unit raise @Objc2Runtime.CocoaError
 pub fn Accessory::location_names(Self) -> Strings raise @Objc2Runtime.CocoaError
-pub fn Accessory::name(Self) -> Bytes raise @Objc2Runtime.CocoaError
+pub fn Accessory::name(Self) -> String raise @Objc2Runtime.CocoaError
 pub fn Accessory::source_device(Self) -> @GameController.GCDevice? raise @Objc2Runtime.CocoaError
 pub fn Accessory::source_type(Self) -> ArAccessorySourceType raise @Objc2Runtime.CocoaError
 pub fn Accessory::usdz_file_path(Self) -> @CoreFoundation.CFURL? raise @Objc2Runtime.CocoaError
@@ -5656,7 +5656,7 @@ pub fn BarcodeAnchor::identifier(Self, Bytes) -> Unit raise @Objc2Runtime.CocoaE
 pub fn BarcodeAnchor::origin_from_anchor_transform(Self) -> (Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double) raise @Objc2Runtime.CocoaError
 pub fn BarcodeAnchor::origin_from_anchor_transform_with_correction(Self, ArTransformCorrection) -> (Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double) raise @Objc2Runtime.CocoaError
 pub fn BarcodeAnchor::payload_data(Self) -> ARKitData raise @Objc2Runtime.CocoaError
-pub fn BarcodeAnchor::payload_string_value(Self) -> Bytes raise @Objc2Runtime.CocoaError
+pub fn BarcodeAnchor::payload_string_value(Self) -> String raise @Objc2Runtime.CocoaError
 pub fn BarcodeAnchor::symbology(Self) -> ArBarcodeDetectionSymbology raise @Objc2Runtime.CocoaError
 pub fn BarcodeAnchor::timestamp(Self) -> Double raise @Objc2Runtime.CocoaError
 
@@ -6105,11 +6105,11 @@ pub fn ReferenceImage::from_cgimage(@CoreGraphics.CGImage, @ImageIO.CGImagePrope
 pub fn ReferenceImage::from_object(@Objc2Runtime.Object) -> Self
 pub fn ReferenceImage::from_pixel_buffer(@CoreVideo.CVPixelBuffer, @ImageIO.CGImagePropertyOrientation, Double) -> Self raise @Objc2Runtime.CocoaError
 pub fn ReferenceImage::is_equal_to_reference_image(reference_image? : Self, other_reference_image? : Self) -> Bool raise @Objc2Runtime.CocoaError
-pub fn ReferenceImage::name(Self) -> Bytes
+pub fn ReferenceImage::name(Self) -> String raise @Objc2Runtime.CocoaError
 pub fn ReferenceImage::physical_height(Self) -> Double
 pub fn ReferenceImage::physical_width(Self) -> Double
-pub fn ReferenceImage::resource_group_name(Self) -> Bytes raise @Objc2Runtime.CocoaError
-pub fn ReferenceImage::set_name(Self, Bytes) -> Unit
+pub fn ReferenceImage::resource_group_name(Self) -> String raise @Objc2Runtime.CocoaError
+pub fn ReferenceImage::set_name(Self, String?) -> Unit raise @Objc2Runtime.CocoaError
 
 pub struct ReferenceImages(@Objc2Runtime.Object)
 pub fn ReferenceImages::add_image(Self, ReferenceImage) -> Unit
@@ -6131,7 +6131,7 @@ pub fn ReferenceObject::load_from_url(@CoreFoundation.CFURL, (@CoreFoundation.CF
 pub fn ReferenceObject::load_from_url_with_configuration(@CoreFoundation.CFURL, ReferenceObjectConfiguration, (@CoreFoundation.CFURL, Bool, ARKitError?, Self?) -> Unit) -> Unit raise @Objc2Runtime.CocoaError
 pub fn ReferenceObject::load_with_name(String, @CoreFoundation.CFBundle?, (Bytes, @CoreFoundation.CFBundle, Bool, ARKitError?, Self?) -> Unit) -> Unit raise @Objc2Runtime.CocoaError
 pub fn ReferenceObject::load_with_name_and_configuration(String, @CoreFoundation.CFBundle?, ReferenceObjectConfiguration, (Bytes, @CoreFoundation.CFBundle, Bool, ARKitError?, Self?) -> Unit) -> Unit raise @Objc2Runtime.CocoaError
-pub fn ReferenceObject::name(Self) -> Bytes raise @Objc2Runtime.CocoaError
+pub fn ReferenceObject::name(Self) -> String raise @Objc2Runtime.CocoaError
 pub fn ReferenceObject::usdz_file_path(Self) -> @CoreFoundation.CFURL? raise @Objc2Runtime.CocoaError
 
 pub struct ReferenceObjectConfiguration(@Objc2Runtime.Object)

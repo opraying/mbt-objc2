@@ -4634,6 +4634,29 @@ pub impl[T] Sub for Bitflags[T] with fn sub(
 pub extend Bitflags with Sub::{sub}
 
 ///|
+/// A C string's UTF-8 bytes (no NUL) as a `String`, invalid sequences
+/// replaced (generated wrappers of `const char *` results).
+pub fn utf8_to_string(bytes : Bytes) -> String {
+  runtime_utf8_to_string(bytes)
+}
+
+///|
+/// The UTF-8 bytes of `s` (no NUL).
+pub fn utf8_bytes(s : String) -> Bytes {
+  @utf8.encode(s[:])
+}
+
+///|
+/// `cstring(s)` for `Some(s)`, empty `Bytes` (passed as `NULL`) for `None`:
+/// nullable `const char *` arguments.
+pub fn cstring_or_null(s : String?) -> Bytes {
+  match s {
+    Some(s) => cstring(s)
+    None => b""
+  }
+}
+
+///|
 /// UTF-8 bytes of `s` plus a terminating NUL, for `const char *` C
 /// arguments (generated C-function wrappers take `String`).
 pub fn cstring(s : String) -> Bytes {
