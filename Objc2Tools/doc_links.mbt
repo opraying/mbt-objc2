@@ -1,6 +1,6 @@
 ///|
 /// developer.apple.com page per Objective-C symbol, from the gitignored
-/// `Objc2Tools/doc-links.tsv` (`scripts/fetch-doc-links.py`: Apple's public
+/// `Objc2Tools/doc-links.tsv` (`scripts/fetch-doc-links.mjs`: Apple's public
 /// navigator index, symbol names and paths only). Every emitted item whose
 /// doc key is in the table gets an "Apple documentation" link after its
 /// header comment. Without the file nothing changes.
