@@ -311,14 +311,11 @@ pub fn BAAssetPackManager::equal(Self, Self) -> Bool
 pub fn[S : @Foundation.ToNSString, S2 : @Foundation.ToNSString] BAAssetPackManager::file_descriptor_for_path(Self, S, as_localized_for_language~ : S2) -> Int32 raise @Objc2Runtime.CocoaError
 pub fn BAAssetPackManager::file_descriptor_for_path_available() -> Bool
 pub fn BAAssetPackManager::from_object(@Objc2Runtime.Object) -> Self
-#deprecated
 pub fn BAAssetPackManager::get_all_asset_packs(Self, (@Foundation.NSSet?, @Objc2Runtime.CocoaError?) -> Unit) -> Unit raise @Objc2Runtime.CocoaError
-#deprecated
 pub async fn BAAssetPackManager::get_all_asset_packs_async(Self) -> @Foundation.NSSet? raise @Objc2Runtime.CocoaError
 pub fn BAAssetPackManager::get_all_asset_packs_async_available() -> Bool
 pub fn BAAssetPackManager::get_all_asset_packs_raw(Self, @Objc2Runtime.Block) -> Unit raise @Objc2Runtime.CocoaError
 pub fn BAAssetPackManager::get_all_asset_packs_raw_available() -> Bool
-#deprecated
 pub fn[S : @Foundation.ToNSString] BAAssetPackManager::get_asset_pack_with_identifier(Self, S, (BAAssetPack?, @Objc2Runtime.CocoaError?) -> Unit) -> Unit raise @Objc2Runtime.CocoaError
 pub async fn[S : @Foundation.ToNSString] BAAssetPackManager::get_asset_pack_with_identifier_async(Self, S) -> BAAssetPack? raise @Objc2Runtime.CocoaError
 pub fn BAAssetPackManager::get_asset_pack_with_identifier_async_available() -> Bool
@@ -339,7 +336,6 @@ pub async fn BAAssetPackManager::get_manifest_async(Self) -> BAAssetPackManifest
 pub fn BAAssetPackManager::get_manifest_async_available() -> Bool
 pub fn BAAssetPackManager::get_manifest_raw(Self, @Objc2Runtime.Block) -> Unit raise @Objc2Runtime.CocoaError
 pub fn BAAssetPackManager::get_manifest_raw_available() -> Bool
-#deprecated
 pub fn[S : @Foundation.ToNSString] BAAssetPackManager::get_status_of_asset_pack_with_identifier(Self, S, (@Objc2Runtime.Bitflags[BAAssetPackStatus], @Objc2Runtime.CocoaError?) -> Unit) -> Unit raise @Objc2Runtime.CocoaError
 pub async fn[S : @Foundation.ToNSString] BAAssetPackManager::get_status_of_asset_pack_with_identifier_async(Self, S) -> UInt64 raise @Objc2Runtime.CocoaError
 pub fn BAAssetPackManager::get_status_of_asset_pack_with_identifier_async_available() -> Bool

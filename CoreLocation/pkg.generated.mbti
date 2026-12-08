@@ -902,34 +902,22 @@ pub impl Show for CLFloor
 pub impl @Objc2Runtime.ObjCObject for CLFloor
 
 pub struct CLGeocoder(@Objc2Runtime.Object)
-#deprecated
 pub fn CLGeocoder::access_instance_variables_directly() -> Bool
 pub fn CLGeocoder::adopt(@Objc2Runtime.NullableObject) -> Self?
-#deprecated
 pub fn CLGeocoder::alloc() -> Self
 pub fn CLGeocoder::as_clgeocoder(Self) -> Self
 pub fn CLGeocoder::as_nsobject(Self) -> @Foundation.NSObject
 pub fn CLGeocoder::as_object(Self) -> @Objc2Runtime.Object
-#deprecated
 pub fn[S : @Foundation.ToNSString] CLGeocoder::automatically_notifies_observers_for_key(S) -> Bool
-#deprecated
 pub fn CLGeocoder::cancel_geocode(Self) -> Unit
-#deprecated
 pub fn CLGeocoder::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
-#deprecated
 pub fn CLGeocoder::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
 pub fn[S : @Objc2Runtime.ObjCObject] CLGeocoder::cast(S) -> Self?
-#deprecated
 pub fn CLGeocoder::class() -> @Objc2Runtime.Class
-#deprecated
 pub fn CLGeocoder::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
-#deprecated
 pub fn CLGeocoder::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
-#deprecated
 pub fn CLGeocoder::conforms_to_protocol(@Foundation.NSObject) -> Bool
-#deprecated
 pub fn CLGeocoder::debug_description() -> String?
-#deprecated
 pub fn CLGeocoder::description() -> String?
 pub fn CLGeocoder::equal(Self, Self) -> Bool
 pub fn CLGeocoder::from_object(@Objc2Runtime.Object) -> Self
@@ -938,81 +926,52 @@ pub fn CLGeocoder::geocode_address_dictionary(Self, @Foundation.NSDictionary, (@
 #deprecated
 pub async fn CLGeocoder::geocode_address_dictionary_async(Self, @Foundation.NSDictionary) -> @Foundation.NSArray? raise @Objc2Runtime.CocoaError
 pub fn CLGeocoder::geocode_address_dictionary_raw(Self, @Foundation.NSDictionary, @Objc2Runtime.Block) -> Unit
-#deprecated
 pub fn[S : @Foundation.ToNSString] CLGeocoder::geocode_address_string(Self, S, (@Foundation.NSArray?, @Objc2Runtime.CocoaError?) -> Unit) -> Unit
 pub async fn[S : @Foundation.ToNSString] CLGeocoder::geocode_address_string_async(Self, S) -> @Foundation.NSArray? raise @Objc2Runtime.CocoaError
-#deprecated
 pub fn[S : @Foundation.ToNSString] CLGeocoder::geocode_address_string_in_region(Self, S, CLRegion?, (@Foundation.NSArray?, @Objc2Runtime.CocoaError?) -> Unit) -> Unit
 pub async fn[S : @Foundation.ToNSString] CLGeocoder::geocode_address_string_in_region_async(Self, S, region? : CLRegion) -> @Foundation.NSArray? raise @Objc2Runtime.CocoaError
-#deprecated
 pub fn[S : @Foundation.ToNSString] CLGeocoder::geocode_address_string_in_region_centered_at(Self, S, CLLocationCoordinate2D, in_region_radius~ : Double, preferred_locale~ : @Foundation.NSLocale?, completion_handler~ : (@Foundation.NSArray?, @Objc2Runtime.CocoaError?) -> Unit) -> Unit
 pub async fn[S : @Foundation.ToNSString] CLGeocoder::geocode_address_string_in_region_centered_at_async(Self, S, CLLocationCoordinate2D, in_region_radius~ : Double, preferred_locale? : @Foundation.NSLocale) -> @Foundation.NSArray? raise @Objc2Runtime.CocoaError
 pub fn[S : @Foundation.ToNSString] CLGeocoder::geocode_address_string_in_region_centered_at_raw(Self, S, CLLocationCoordinate2D, in_region_radius~ : Double, preferred_locale~ : @Foundation.NSLocale?, completion_handler~ : @Objc2Runtime.Block) -> Unit
-#deprecated
 pub fn[S : @Foundation.ToNSString] CLGeocoder::geocode_address_string_in_region_preferred_locale(Self, S, CLRegion?, @Foundation.NSLocale?, (@Foundation.NSArray?, @Objc2Runtime.CocoaError?) -> Unit) -> Unit
 pub async fn[S : @Foundation.ToNSString] CLGeocoder::geocode_address_string_in_region_preferred_locale_async(Self, S, region? : CLRegion, locale? : @Foundation.NSLocale) -> @Foundation.NSArray? raise @Objc2Runtime.CocoaError
 pub fn[S : @Foundation.ToNSString] CLGeocoder::geocode_address_string_in_region_preferred_locale_raw(Self, S, CLRegion?, @Foundation.NSLocale?, @Objc2Runtime.Block) -> Unit
 pub fn[S : @Foundation.ToNSString] CLGeocoder::geocode_address_string_in_region_raw(Self, S, CLRegion?, @Objc2Runtime.Block) -> Unit
 pub fn[S : @Foundation.ToNSString] CLGeocoder::geocode_address_string_raw(Self, S, @Objc2Runtime.Block) -> Unit
-#deprecated
 pub fn CLGeocoder::geocode_postal_address(Self, @Contacts.CNPostalAddress, (@Foundation.NSArray?, @Objc2Runtime.CocoaError?) -> Unit) -> Unit
-#deprecated
 pub async fn CLGeocoder::geocode_postal_address_async(Self, @Contacts.CNPostalAddress) -> @Foundation.NSArray? raise @Objc2Runtime.CocoaError
-#deprecated
 pub fn CLGeocoder::geocode_postal_address_preferred_locale(Self, @Contacts.CNPostalAddress, @Foundation.NSLocale?, (@Foundation.NSArray?, @Objc2Runtime.CocoaError?) -> Unit) -> Unit
-#deprecated
 pub async fn CLGeocoder::geocode_postal_address_preferred_locale_async(Self, @Contacts.CNPostalAddress, locale? : @Foundation.NSLocale) -> @Foundation.NSArray? raise @Objc2Runtime.CocoaError
 pub fn CLGeocoder::geocode_postal_address_preferred_locale_raw(Self, @Contacts.CNPostalAddress, @Foundation.NSLocale?, @Objc2Runtime.Block) -> Unit
 pub fn CLGeocoder::geocode_postal_address_raw(Self, @Contacts.CNPostalAddress, @Objc2Runtime.Block) -> Unit
-#deprecated
 pub fn CLGeocoder::hash() -> UInt64
 pub fn CLGeocoder::hash_combine(Self, Hasher) -> Unit
-#deprecated
 pub fn CLGeocoder::init(Self) -> Self
-#deprecated
 pub fn CLGeocoder::initialize() -> Unit
-#deprecated
 pub fn CLGeocoder::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
-#deprecated
 pub fn CLGeocoder::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
-#deprecated
 pub fn CLGeocoder::is_geocoding(Self) -> Bool
-#deprecated
 pub fn CLGeocoder::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
-#deprecated
 pub fn[S : @Foundation.ToNSString] CLGeocoder::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
-#deprecated
 pub fn CLGeocoder::load() -> Unit
-#deprecated
 pub fn CLGeocoder::new() -> Self
 pub fn CLGeocoder::not_equal(Self, Self) -> Bool
 pub fn CLGeocoder::output(Self, &Logger) -> Unit
-#deprecated
 pub fn CLGeocoder::resolve_class_method(@Objc2Runtime.Sel) -> Bool
-#deprecated
 pub fn CLGeocoder::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
-#deprecated
 pub fn CLGeocoder::reverse_geocode_location(Self, @Foundation.NSObject, (@Foundation.NSArray?, @Objc2Runtime.CocoaError?) -> Unit) -> Unit
-#deprecated
 pub async fn CLGeocoder::reverse_geocode_location_async(Self, @Foundation.NSObject) -> @Foundation.NSArray? raise @Objc2Runtime.CocoaError
-#deprecated
 pub fn CLGeocoder::reverse_geocode_location_preferred_locale(Self, @Foundation.NSObject, @Foundation.NSLocale?, (@Foundation.NSArray?, @Objc2Runtime.CocoaError?) -> Unit) -> Unit
-#deprecated
 pub async fn CLGeocoder::reverse_geocode_location_preferred_locale_async(Self, @Foundation.NSObject, locale? : @Foundation.NSLocale) -> @Foundation.NSArray? raise @Objc2Runtime.CocoaError
 pub fn CLGeocoder::reverse_geocode_location_preferred_locale_raw(Self, @Foundation.NSObject, @Foundation.NSLocale?, @Objc2Runtime.Block) -> Unit
 pub fn CLGeocoder::reverse_geocode_location_raw(Self, @Foundation.NSObject, @Objc2Runtime.Block) -> Unit
-#deprecated
 pub fn[S : @Foundation.ToNSString] CLGeocoder::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
-#deprecated
 pub fn CLGeocoder::set_version(Int64) -> Unit
 pub fn CLGeocoder::static_class() -> @Objc2Runtime.Class?
-#deprecated
 pub fn CLGeocoder::superclass() -> @Objc2Runtime.Class
 pub fn CLGeocoder::tap(Self, (Self) -> Unit) -> Self
 pub fn CLGeocoder::to_string(Self) -> String
-#deprecated
 pub fn CLGeocoder::use_stored_accessor() -> Bool
-#deprecated
 pub fn CLGeocoder::version() -> Int64
 pub impl Eq for CLGeocoder
 pub impl Hash for CLGeocoder
@@ -1205,7 +1164,6 @@ pub fn CLLocationManager::heading_available_cls() -> Bool
 pub fn CLLocationManager::heading_body(Self) -> @Foundation.NSObject? raise @Objc2Runtime.CocoaError
 pub fn CLLocationManager::heading_body_available() -> Bool
 pub fn CLLocationManager::heading_filter(Self) -> Double
-#deprecated
 pub fn CLLocationManager::heading_orientation(Self) -> CLDeviceOrientation
 pub fn CLLocationManager::init(Self) -> Self
 pub fn CLLocationManager::initialize() -> Unit
@@ -1257,7 +1215,6 @@ pub fn CLLocationManager::set_distance_filter(Self, Double) -> Unit
 pub fn CLLocationManager::set_heading_body(Self, @Foundation.NSObject?) -> Unit raise @Objc2Runtime.CocoaError
 pub fn CLLocationManager::set_heading_body_available() -> Bool
 pub fn CLLocationManager::set_heading_filter(Self, Double) -> Unit
-#deprecated
 pub fn CLLocationManager::set_heading_orientation(Self, CLDeviceOrientation) -> Unit
 pub fn[S : @Foundation.ToNSString] CLLocationManager::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
 pub fn CLLocationManager::set_pauses_location_updates_automatically(Self, Bool) -> Unit

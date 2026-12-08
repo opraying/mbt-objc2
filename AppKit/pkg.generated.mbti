@@ -26950,7 +26950,6 @@ pub fn NSPanGestureRecognizer::new() -> Self
 pub fn NSPanGestureRecognizer::new_with_coder(@Foundation.NSCoder) -> Self?
 pub fn NSPanGestureRecognizer::new_with_target(target? : @Foundation.NSObject, action? : @Objc2Runtime.Sel) -> Self
 pub fn NSPanGestureRecognizer::not_equal(Self, Self) -> Bool
-#deprecated
 pub fn NSPanGestureRecognizer::number_of_touches_required(Self) -> Int64
 pub fn NSPanGestureRecognizer::on_pan(Self, (Self) -> Unit) -> @Objc2Runtime.Subscription
 pub fn NSPanGestureRecognizer::output(Self, &Logger) -> Unit
@@ -26962,7 +26961,6 @@ pub fn NSPanGestureRecognizer::set_maximum_number_of_touches(Self, Int64) -> Uni
 pub fn NSPanGestureRecognizer::set_maximum_number_of_touches_available() -> Bool
 pub fn NSPanGestureRecognizer::set_minimum_number_of_touches(Self, Int64) -> Unit raise @Objc2Runtime.CocoaError
 pub fn NSPanGestureRecognizer::set_minimum_number_of_touches_available() -> Bool
-#deprecated
 pub fn NSPanGestureRecognizer::set_number_of_touches_required(Self, Int64) -> Unit
 pub fn NSPanGestureRecognizer::set_translation(Self, @CoreFoundation.CGPoint, in_view? : NSView) -> Unit
 pub fn NSPanGestureRecognizer::set_version(Int64) -> Unit
@@ -43730,7 +43728,6 @@ pub fn NSToolbar::centered_item_identifiers(Self) -> @Foundation.NSSetOf[@Founda
 pub fn NSToolbar::class() -> @Objc2Runtime.Class
 pub fn NSToolbar::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
 pub fn NSToolbar::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
-#deprecated
 pub fn NSToolbar::configuration_dictionary(Self) -> @Foundation.NSDictionaryOf[@Foundation.NSString, @Foundation.NSObject]
 pub fn NSToolbar::conforms_to_protocol(@Foundation.NSObject) -> Bool
 pub fn NSToolbar::customization_palette_is_running(Self) -> Bool
@@ -43782,7 +43779,6 @@ pub fn NSToolbar::set_allows_user_customization(Self, Bool) -> Unit
 pub fn NSToolbar::set_autosaves_configuration(Self, Bool) -> Unit
 pub fn NSToolbar::set_centered_item_identifier(Self, @Foundation.NSString?) -> Unit
 pub fn NSToolbar::set_centered_item_identifiers(Self, @Foundation.NSSetOf[@Foundation.NSString]) -> Unit
-#deprecated
 pub fn NSToolbar::set_configuration_from_dictionary(Self, @Foundation.NSDictionary) -> Unit
 pub fn NSToolbar::set_delegate(Self, NSToolbarDelegate?) -> Unit
 pub fn NSToolbar::set_display_mode(Self, NSToolbarDisplayMode) -> Unit
@@ -43796,12 +43792,10 @@ pub fn NSToolbar::set_item_identifiers(Self, @Foundation.NSArrayOf[@Foundation.N
 pub fn NSToolbar::set_item_identifiers_available() -> Bool
 pub fn[S : @Foundation.ToNSString] NSToolbar::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
 pub fn NSToolbar::set_selected_item_identifier(Self, @Foundation.NSString?) -> Unit
-#deprecated
 pub fn NSToolbar::set_shows_baseline_separator(Self, Bool) -> Unit
 pub fn NSToolbar::set_size_mode(Self, NSToolbarSizeMode) -> Unit
 pub fn NSToolbar::set_version(Int64) -> Unit
 pub fn NSToolbar::set_visible(Self, Bool) -> Unit
-#deprecated
 pub fn NSToolbar::shows_baseline_separator(Self) -> Bool
 pub fn NSToolbar::size_mode(Self) -> NSToolbarSizeMode
 pub fn NSToolbar::static_class() -> @Objc2Runtime.Class?
@@ -43886,7 +43880,6 @@ pub fn NSToolbarItem::action(Self) -> @Objc2Runtime.Sel
 pub fn NSToolbarItem::adopt(@Objc2Runtime.NullableObject) -> Self?
 pub fn NSToolbarItem::alloc() -> Self
 pub fn NSToolbarItem::alloc_on_main(@Objc2Runtime.MainThreadMarker) -> Self
-#deprecated
 pub fn NSToolbarItem::allows_duplicates_in_toolbar(Self) -> Bool
 pub fn NSToolbarItem::as_nsmenuitemvalidation(Self) -> NSMenuItemValidation
 pub fn NSToolbarItem::as_nsobject(Self) -> @Foundation.NSObject
@@ -47221,7 +47214,6 @@ pub fn NSWindow::disable_cursor_rects(Self) -> Unit
 #deprecated
 pub fn NSWindow::disable_flush_window(Self) -> Unit
 pub fn NSWindow::disable_key_equivalent_for_default_button_cell(Self) -> Unit
-#deprecated
 pub fn NSWindow::disable_screen_updates_until_flush(Self) -> Unit
 pub fn NSWindow::disable_snapshot_restoration(Self) -> Unit
 #deprecated
@@ -47278,7 +47270,6 @@ pub fn NSWindow::in_live_resize(Self) -> Bool
 pub fn NSWindow::init(Self) -> Self
 pub fn NSWindow::init_with_content_rect(Self, @CoreFoundation.CGRect, style_mask~ : @Objc2Runtime.Bitflags[NSWindowStyleMask], backing~ : NSBackingStoreType, defer_~ : Bool, screen? : NSScreen) -> Self
 pub fn NSWindow::init_with_content_rect_style_mask_backing_defer(Self, @CoreFoundation.CGRect, @Objc2Runtime.Bitflags[NSWindowStyleMask], NSBackingStoreType, Bool) -> Self
-#deprecated
 pub fn NSWindow::init_with_window_ref(Self, Bytes) -> Self?
 pub fn NSWindow::initial_first_responder(Self) -> NSView?
 pub fn NSWindow::initialize() -> Unit
@@ -47342,7 +47333,6 @@ pub fn NSWindow::new() -> Self
 pub fn NSWindow::new_on_main(@Objc2Runtime.MainThreadMarker) -> Self
 pub fn NSWindow::new_with_content_rect(@CoreFoundation.CGRect, style_mask~ : @Objc2Runtime.Bitflags[NSWindowStyleMask], backing~ : NSBackingStoreType, defer_~ : Bool, screen? : NSScreen) -> Self
 pub fn NSWindow::new_with_content_rect_style_mask_backing_defer(@CoreFoundation.CGRect, @Objc2Runtime.Bitflags[NSWindowStyleMask], NSBackingStoreType, Bool) -> Self
-#deprecated
 pub fn NSWindow::new_with_window_ref(Bytes) -> Self?
 pub fn NSWindow::next_event_matching_mask(Self, @Objc2Runtime.Bitflags[NSEventMask]) -> NSEvent?
 pub fn[S : @Foundation.ToNSString] NSWindow::next_event_matching_mask_until_date(Self, @Objc2Runtime.Bitflags[NSEventMask], @Foundation.NSDate?, in_mode~ : S, dequeue~ : Bool) -> NSEvent?
@@ -47812,7 +47802,6 @@ pub fn NSWindow::set_resize_increments(Self, @CoreFoundation.CGSize) -> Unit
 pub fn NSWindow::set_restorable(Self, Bool) -> Unit
 pub fn NSWindow::set_restoration_class(Self, @Objc2Runtime.Class) -> Unit
 pub fn NSWindow::set_sharing_type(Self, NSWindowSharingType) -> Unit
-#deprecated
 pub fn NSWindow::set_shows_resize_indicator(Self, Bool) -> Unit
 pub fn NSWindow::set_shows_toolbar_button(Self, Bool) -> Unit
 pub fn NSWindow::set_style_mask(Self, @Objc2Runtime.Bitflags[NSWindowStyleMask]) -> Unit
@@ -47836,7 +47825,6 @@ pub fn NSWindow::sharing_type(Self) -> NSWindowSharingType
 pub fn NSWindow::sheet_parent(Self) -> Self?
 pub fn NSWindow::sheets(Self) -> @Foundation.NSArrayOf[Self]
 pub fn NSWindow::show_window(Self, make_key? : Bool) -> Unit
-#deprecated
 pub fn NSWindow::shows_resize_indicator(Self) -> Bool
 pub fn NSWindow::shows_toolbar_button(Self) -> Bool
 pub fn NSWindow::standard_window_button(Self, NSWindowButton) -> NSButton?
@@ -47889,7 +47877,6 @@ pub fn NSWindow::window_controller(Self) -> NSWindowController?
 pub fn NSWindow::window_number(Self) -> Int64
 pub fn NSWindow::window_number_at_point(@CoreFoundation.CGPoint, below_window_with_window_number~ : Int64) -> Int64
 pub fn NSWindow::window_numbers_with_options(@Objc2Runtime.Bitflags[NSWindowNumberListOptions]) -> @Foundation.NSArrayOf[@Foundation.NSNumber]?
-#deprecated
 pub fn NSWindow::window_ref(Self) -> @Objc2Runtime.Ptr
 pub fn NSWindow::window_titlebar_layout_direction(Self) -> NSUserInterfaceLayoutDirection
 pub fn NSWindow::window_with_content_view_controller(NSViewController) -> Self
@@ -49385,7 +49372,6 @@ pub fn NSWritingToolsCoordinatorDelegate::writing_tools_coordinator_requests_pre
 pub fn NSWritingToolsCoordinatorDelegate::writing_tools_coordinator_requests_preview_for_text_animation_of_range_raw_available() -> Bool
 pub fn NSWritingToolsCoordinatorDelegate::writing_tools_coordinator_requests_preview_for_text_animation_raw(Self, NSWritingToolsCoordinator, NSWritingToolsCoordinatorTextAnimation, of_range~ : @Foundation.NSRange, in_context~ : NSWritingToolsCoordinatorContext, completion~ : @Objc2Runtime.Block) -> Unit raise @Objc2Runtime.CocoaError
 pub fn NSWritingToolsCoordinatorDelegate::writing_tools_coordinator_requests_preview_for_text_animation_raw_available() -> Bool
-#deprecated
 pub fn NSWritingToolsCoordinatorDelegate::writing_tools_coordinator_requests_range_in_context_with_identifier_for_point(Self, NSWritingToolsCoordinator, @CoreFoundation.CGPoint, (@Foundation.NSRange, @Foundation.NSUUID) -> Unit) -> Unit raise @Objc2Runtime.CocoaError
 pub fn NSWritingToolsCoordinatorDelegate::writing_tools_coordinator_requests_range_in_context_with_identifier_for_point_raw(Self, NSWritingToolsCoordinator, @CoreFoundation.CGPoint, @Objc2Runtime.Block) -> Unit raise @Objc2Runtime.CocoaError
 pub fn NSWritingToolsCoordinatorDelegate::writing_tools_coordinator_requests_range_in_context_with_identifier_for_point_raw_available() -> Bool

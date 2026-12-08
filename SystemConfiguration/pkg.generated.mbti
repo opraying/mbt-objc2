@@ -1123,31 +1123,22 @@ pub fn sc_network_protocol_set_configuration_available() -> Bool
 
 pub fn sc_network_protocol_set_enabled(SCNetworkProtocol, Bool) -> Bool
 
-#deprecated
 pub fn sc_network_reachability_create_with_address(allocator? : @CoreFoundation.CFAllocator, (Byte, Byte, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Int32)) -> @Objc2Runtime.CFRetained[SCNetworkReachability]?
 
-#deprecated
 pub fn sc_network_reachability_create_with_address_pair(allocator? : @CoreFoundation.CFAllocator, (Byte, Byte, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Int32)?, (Byte, Byte, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Int32)?) -> @Objc2Runtime.CFRetained[SCNetworkReachability]?
 
-#deprecated
 pub fn sc_network_reachability_create_with_name(allocator? : @CoreFoundation.CFAllocator, String) -> @Objc2Runtime.CFRetained[SCNetworkReachability]?
 
-#deprecated
 pub fn sc_network_reachability_get_flags(SCNetworkReachability, Bytes) -> Bool
 
-#deprecated
 pub fn sc_network_reachability_get_type_id() -> UInt64
 
-#deprecated
 pub fn[S : @CoreFoundation.AsCFString] sc_network_reachability_schedule_with_run_loop(SCNetworkReachability, @CoreFoundation.CFRunLoop, S) -> Bool
 
-#deprecated
 pub fn sc_network_reachability_set_callback(SCNetworkReachability, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> Bool
 
-#deprecated
 pub fn sc_network_reachability_set_dispatch_queue(SCNetworkReachability, @Dispatch.DispatchQueue?) -> Bool
 
-#deprecated
 pub fn[S : @CoreFoundation.AsCFString] sc_network_reachability_unschedule_from_run_loop(SCNetworkReachability, @CoreFoundation.CFRunLoop, S) -> Bool
 
 pub fn[S : @CoreFoundation.AsCFString] sc_network_service_add_protocol_type(SCNetworkService, S) -> Bool
@@ -1562,7 +1553,6 @@ pub fn SCNetworkReachability::from_ptr(@Objc2Runtime.Ptr) -> Self
 pub fn SCNetworkReachability::not_equal(Self, Self) -> Bool
 pub fn[S : @CoreFoundation.AsCFString] SCNetworkReachability::schedule_with_run_loop(Self, @CoreFoundation.CFRunLoop, S) -> Bool
 pub fn SCNetworkReachability::set_callback(Self, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> Bool
-#deprecated
 pub fn SCNetworkReachability::set_dispatch_queue(Self, @Dispatch.DispatchQueue?) -> Bool
 pub fn SCNetworkReachability::try_from_cftype(@Objc2Runtime.CFType) -> Self?
 pub fn[S : @CoreFoundation.AsCFString] SCNetworkReachability::unschedule_from_run_loop(Self, @CoreFoundation.CFRunLoop, S) -> Bool

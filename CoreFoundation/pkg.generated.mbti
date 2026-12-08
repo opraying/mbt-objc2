@@ -1131,19 +1131,14 @@ pub fn cf_plug_in_get_type_id() -> UInt64
 
 pub fn cf_plug_in_instance_create(allocator? : CFAllocator, CFUUID, CFUUID) -> @Objc2Runtime.Ptr
 
-#deprecated
 pub fn[S : AsCFString] cf_plug_in_instance_create_with_instance_data_size(allocator? : CFAllocator, Int64, @Objc2Runtime.Ptr, S, @Objc2Runtime.Ptr) -> @Objc2Runtime.CFRetained[CFPlugInInstance]?
 
-#deprecated
 pub fn cf_plug_in_instance_get_factory_name(CFPlugInInstance) -> @Objc2Runtime.CFRetained[CFString]?
 
-#deprecated
 pub fn cf_plug_in_instance_get_instance_data(CFPlugInInstance) -> @Objc2Runtime.Ptr
 
-#deprecated
 pub fn[S : AsCFString] cf_plug_in_instance_get_interface_function_table(CFPlugInInstance, S) -> @Objc2Runtime.Ptr
 
-#deprecated
 pub fn cf_plug_in_instance_get_type_id() -> UInt64
 
 pub fn cf_plug_in_is_load_on_demand(CFPlugIn) -> Bool
@@ -4676,7 +4671,6 @@ pub type CFPlugInInstance
 pub fn CFPlugInInstance::as_cftype(Self) -> @Objc2Runtime.CFType
 pub fn CFPlugInInstance::as_ptr(Self) -> @Objc2Runtime.Ptr
 pub fn CFPlugInInstance::equal(Self, Self) -> Bool
-#deprecated
 pub fn CFPlugInInstance::factory_name(Self) -> @Objc2Runtime.CFRetained[CFString]?
 pub fn CFPlugInInstance::from_cftype(@Objc2Runtime.CFType) -> Self
 pub fn CFPlugInInstance::from_ptr(@Objc2Runtime.Ptr) -> Self

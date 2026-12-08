@@ -352,6 +352,8 @@ struct SdkDep {
   full : Bool
   /// `macOS 10.14`, … (empty for a platform-less `deprecated`).
   platforms : Array[String]
+  /// Deprecated above the deployment floor (`macOS 27.0`): doc only.
+  later : Array[String]
   message : String?
 }
 
@@ -421,7 +423,11 @@ fn sdk_dep_of(
   present : Array[String]?,
 ) -> SdkDep? {
   let pkg = active_pkg_platforms.val
+  let floor = min_os()
   let plats : Array[String] = []
+  // Deprecated above the deployment floor: clang (and Xcode) stay quiet
+  // while the package still supports systems where it is current.
+  let later : Array[String] = []
   let mut dep_n = 0
   let mut live_n = 0
   for i, p in avail_platforms {
@@ -440,6 +446,10 @@ fn sdk_dep_of(
     }
     match own.get(p) {
       Some(e) if e.unavail => continue
+      Some(e) if e.dep > floor[i] && e.dep < AVAIL_TO_BE_DEPRECATED => {
+        later.push("\{avail_display[i]} \{version_text(e.dep)}")
+        live_n = live_n + 1
+      }
       Some(e) if e.dep > 0 && e.dep < AVAIL_TO_BE_DEPRECATED => {
         dep_n = dep_n + 1
         // Version 1: clang reports it deprecated, the attribute has no version.
@@ -454,7 +464,7 @@ fn sdk_dep_of(
       _ => if depall { dep_n = dep_n + 1 } else { live_n = live_n + 1 }
     }
   }
-  if dep_n == 0 {
+  if dep_n == 0 && later.is_empty() {
     return None
   }
   let message = match depmsg {
@@ -468,7 +478,7 @@ fn sdk_dep_of(
     }
     None => None
   }
-  Some({ full: live_n == 0, platforms: plats, message, })
+  Some({ full: dep_n > 0 && live_n == 0, platforms: plats, later, message, })
 }
 
 ///|
@@ -481,7 +491,14 @@ fn SdkDep::doc(self : SdkDep) -> String {
     None => ""
   }
   let plats = self.platforms.join(", ")
-  if self.full {
+  let later = if self.later.is_empty() {
+    ""
+  } else {
+    "Deprecated in \{self.later.join(", ")}, newer than the minimum OS (no warning while older systems are supported)."
+  }
+  if self.platforms.is_empty() && !self.full {
+    "\{later}\{msg}"
+  } else if self.full {
     if plats.is_empty() && msg.is_empty() {
       "\{SDK_DEPRECATED_DOC}."
     } else if plats.is_empty() {
@@ -490,7 +507,8 @@ fn SdkDep::doc(self : SdkDep) -> String {
       "\{SDK_DEPRECATED_DOC}: \{plats}.\{msg}"
     }
   } else {
-    "Deprecated on \{plats}; still current on the other platforms.\{msg}"
+    let later = if later.is_empty() { "" } else { " \{later}" }
+    "Deprecated on \{plats}; still current on the other platforms.\{later}\{msg}"
   }
 }
 

@@ -477,11 +477,9 @@ pub fn GKAccessPoint::set_focused(Self, Bool) -> Unit
 pub fn[S : @Foundation.ToNSString] GKAccessPoint::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
 pub fn GKAccessPoint::set_location(Self, GKAccessPointLocation) -> Unit
 pub fn GKAccessPoint::set_parent_window(Self, @Foundation.NSObject?) -> Unit
-#deprecated
 pub fn GKAccessPoint::set_show_highlights(Self, Bool) -> Unit
 pub fn GKAccessPoint::set_version(Int64) -> Unit
 pub fn GKAccessPoint::shared() -> Self
-#deprecated
 pub fn GKAccessPoint::show_highlights(Self) -> Bool
 pub fn GKAccessPoint::static_class() -> @Objc2Runtime.Class?
 pub fn GKAccessPoint::superclass() -> @Objc2Runtime.Class
@@ -618,9 +616,7 @@ pub fn GKAchievement::report_achievement_raw(Self, @Objc2Runtime.Block) -> Unit
 pub fn GKAchievement::report_achievements(@Foundation.NSArrayOf[Self], (@Objc2Runtime.CocoaError?) -> Unit) -> Unit
 pub async fn GKAchievement::report_achievements_async(@Foundation.NSArrayOf[Self]) -> Unit raise @Objc2Runtime.CocoaError
 pub fn GKAchievement::report_achievements_raw(@Foundation.NSArrayOf[Self], @Objc2Runtime.Block) -> Unit
-#deprecated
 pub fn GKAchievement::report_achievements_with_eligible_challenges(@Foundation.NSArrayOf[Self], @Foundation.NSArrayOf[GKChallenge], (@Objc2Runtime.CocoaError?) -> Unit) -> Unit
-#deprecated
 pub async fn GKAchievement::report_achievements_with_eligible_challenges_async(@Foundation.NSArrayOf[Self], @Foundation.NSArrayOf[GKChallenge]) -> Unit raise @Objc2Runtime.CocoaError
 pub fn GKAchievement::report_achievements_with_eligible_challenges_raw(@Foundation.NSArrayOf[Self], @Foundation.NSArrayOf[GKChallenge], @Objc2Runtime.Block) -> Unit
 pub fn GKAchievement::reset_achievements((@Objc2Runtime.CocoaError?) -> Unit) -> Unit
@@ -631,9 +627,7 @@ pub fn GKAchievement::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
 pub fn GKAchievement::select_challengeable_player_ids(Self, @Foundation.NSArrayOf[@Foundation.NSString]?, (@Foundation.NSArray?, @Objc2Runtime.CocoaError?) -> Unit) -> Unit
 pub async fn GKAchievement::select_challengeable_player_ids_async(Self, @Foundation.NSArrayOf[@Foundation.NSString]?) -> @Foundation.NSArray? raise @Objc2Runtime.CocoaError
 pub fn GKAchievement::select_challengeable_player_ids_raw(Self, @Foundation.NSArrayOf[@Foundation.NSString]?, @Objc2Runtime.Block) -> Unit
-#deprecated
 pub fn GKAchievement::select_challengeable_players(Self, @Foundation.NSArrayOf[GKPlayer], (@Foundation.NSArray?, @Objc2Runtime.CocoaError?) -> Unit) -> Unit
-#deprecated
 pub async fn GKAchievement::select_challengeable_players_async(Self, @Foundation.NSArrayOf[GKPlayer]) -> @Foundation.NSArray? raise @Objc2Runtime.CocoaError
 pub fn GKAchievement::select_challengeable_players_raw(Self, @Foundation.NSArrayOf[GKPlayer], @Objc2Runtime.Block) -> Unit
 pub fn GKAchievement::set_identifier(Self, @Foundation.NSString?) -> Unit
@@ -657,12 +651,9 @@ pub impl IsGKAchievement for GKAchievement
 pub impl @Objc2Runtime.ObjCObject for GKAchievement
 
 pub struct GKAchievementChallenge(@Objc2Runtime.Object)
-#deprecated
 pub fn GKAchievementChallenge::access_instance_variables_directly() -> Bool
-#deprecated
 pub fn GKAchievementChallenge::achievement(Self) -> GKAchievement?
 pub fn GKAchievementChallenge::adopt(@Objc2Runtime.NullableObject) -> Self?
-#deprecated
 pub fn GKAchievementChallenge::alloc() -> Self
 pub fn GKAchievementChallenge::as_gkachievementchallenge(Self) -> Self
 pub fn GKAchievementChallenge::as_gkchallenge(Self) -> GKChallenge
@@ -670,71 +661,43 @@ pub fn GKAchievementChallenge::as_nscoding(Self) -> @Foundation.NSCoding
 pub fn GKAchievementChallenge::as_nsobject(Self) -> @Foundation.NSObject
 pub fn GKAchievementChallenge::as_nssecurecoding(Self) -> @Foundation.NSSecureCoding
 pub fn GKAchievementChallenge::as_object(Self) -> @Objc2Runtime.Object
-#deprecated
 pub fn[S : @Foundation.ToNSString] GKAchievementChallenge::automatically_notifies_observers_for_key(S) -> Bool
-#deprecated
 pub fn GKAchievementChallenge::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
-#deprecated
 pub fn GKAchievementChallenge::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
 pub fn[S : @Objc2Runtime.ObjCObject] GKAchievementChallenge::cast(S) -> Self?
-#deprecated
 pub fn GKAchievementChallenge::class() -> @Objc2Runtime.Class
-#deprecated
 pub fn GKAchievementChallenge::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
-#deprecated
 pub fn GKAchievementChallenge::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
-#deprecated
 pub fn GKAchievementChallenge::conforms_to_protocol(@Foundation.NSObject) -> Bool
-#deprecated
 pub fn GKAchievementChallenge::debug_description() -> String?
-#deprecated
 pub fn GKAchievementChallenge::description() -> String?
 pub fn GKAchievementChallenge::equal(Self, Self) -> Bool
 pub fn GKAchievementChallenge::from_object(@Objc2Runtime.Object) -> Self
-#deprecated
 pub fn GKAchievementChallenge::hash() -> UInt64
 pub fn GKAchievementChallenge::hash_combine(Self, Hasher) -> Unit
-#deprecated
 pub fn GKAchievementChallenge::init(Self) -> Self
-#deprecated
 pub fn GKAchievementChallenge::initialize() -> Unit
-#deprecated
 pub fn GKAchievementChallenge::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
-#deprecated
 pub fn GKAchievementChallenge::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
-#deprecated
 pub fn GKAchievementChallenge::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
-#deprecated
 pub fn[S : @Foundation.ToNSString] GKAchievementChallenge::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
-#deprecated
 pub fn GKAchievementChallenge::load() -> Unit
-#deprecated
 pub fn GKAchievementChallenge::load_received_challenges((@Foundation.NSArray?, @Objc2Runtime.CocoaError?) -> Unit) -> Unit
-#deprecated
 pub async fn GKAchievementChallenge::load_received_challenges_async() -> @Foundation.NSArray? raise @Objc2Runtime.CocoaError
 pub fn GKAchievementChallenge::load_received_challenges_raw(@Objc2Runtime.Block) -> Unit
-#deprecated
 pub fn GKAchievementChallenge::new() -> Self
 pub fn GKAchievementChallenge::not_equal(Self, Self) -> Bool
 pub fn GKAchievementChallenge::output(Self, &Logger) -> Unit
-#deprecated
 pub fn GKAchievementChallenge::resolve_class_method(@Objc2Runtime.Sel) -> Bool
-#deprecated
 pub fn GKAchievementChallenge::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
-#deprecated
 pub fn[S : @Foundation.ToNSString] GKAchievementChallenge::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
-#deprecated
 pub fn GKAchievementChallenge::set_version(Int64) -> Unit
 pub fn GKAchievementChallenge::static_class() -> @Objc2Runtime.Class?
-#deprecated
 pub fn GKAchievementChallenge::superclass() -> @Objc2Runtime.Class
-#deprecated
 pub fn GKAchievementChallenge::supports_secure_coding() -> Bool
 pub fn GKAchievementChallenge::tap(Self, (Self) -> Unit) -> Self
 pub fn GKAchievementChallenge::to_string(Self) -> String
-#deprecated
 pub fn GKAchievementChallenge::use_stored_accessor() -> Bool
-#deprecated
 pub fn GKAchievementChallenge::version() -> Int64
 pub impl Eq for GKAchievementChallenge
 pub impl Hash for GKAchievementChallenge
@@ -1017,99 +980,60 @@ pub impl IsGKBasePlayer for GKBasePlayer
 pub impl @Objc2Runtime.ObjCObject for GKBasePlayer
 
 pub struct GKChallenge(@Objc2Runtime.Object)
-#deprecated
 pub fn GKChallenge::access_instance_variables_directly() -> Bool
 pub fn GKChallenge::adopt(@Objc2Runtime.NullableObject) -> Self?
-#deprecated
 pub fn GKChallenge::alloc() -> Self
 pub fn GKChallenge::as_gkchallenge(Self) -> Self
 pub fn GKChallenge::as_nscoding(Self) -> @Foundation.NSCoding
 pub fn GKChallenge::as_nsobject(Self) -> @Foundation.NSObject
 pub fn GKChallenge::as_nssecurecoding(Self) -> @Foundation.NSSecureCoding
 pub fn GKChallenge::as_object(Self) -> @Objc2Runtime.Object
-#deprecated
 pub fn[S : @Foundation.ToNSString] GKChallenge::automatically_notifies_observers_for_key(S) -> Bool
-#deprecated
 pub fn GKChallenge::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
-#deprecated
 pub fn GKChallenge::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
 pub fn[S : @Objc2Runtime.ObjCObject] GKChallenge::cast(S) -> Self?
-#deprecated
 pub fn GKChallenge::class() -> @Objc2Runtime.Class
-#deprecated
 pub fn GKChallenge::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
-#deprecated
 pub fn GKChallenge::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
-#deprecated
 pub fn GKChallenge::completion_date(Self) -> @Foundation.NSDate?
-#deprecated
 pub fn GKChallenge::conforms_to_protocol(@Foundation.NSObject) -> Bool
-#deprecated
 pub fn GKChallenge::debug_description() -> String?
-#deprecated
 pub fn GKChallenge::decline(Self) -> Unit
-#deprecated
 pub fn GKChallenge::description() -> String?
 pub fn GKChallenge::equal(Self, Self) -> Bool
 pub fn GKChallenge::from_object(@Objc2Runtime.Object) -> Self
-#deprecated
 pub fn GKChallenge::hash() -> UInt64
 pub fn GKChallenge::hash_combine(Self, Hasher) -> Unit
-#deprecated
 pub fn GKChallenge::init(Self) -> Self
-#deprecated
 pub fn GKChallenge::initialize() -> Unit
-#deprecated
 pub fn GKChallenge::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
-#deprecated
 pub fn GKChallenge::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
-#deprecated
 pub fn GKChallenge::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
-#deprecated
 pub fn GKChallenge::issue_date(Self) -> @Foundation.NSDate
-#deprecated
 pub fn GKChallenge::issuing_player(Self) -> GKPlayer?
-#deprecated
 pub fn GKChallenge::issuing_player_id(Self) -> String?
-#deprecated
 pub fn[S : @Foundation.ToNSString] GKChallenge::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
-#deprecated
 pub fn GKChallenge::load() -> Unit
-#deprecated
 pub fn GKChallenge::load_received_challenges((@Foundation.NSArray?, @Objc2Runtime.CocoaError?) -> Unit) -> Unit
-#deprecated
 pub async fn GKChallenge::load_received_challenges_async() -> @Foundation.NSArray? raise @Objc2Runtime.CocoaError
 pub fn GKChallenge::load_received_challenges_raw(@Objc2Runtime.Block) -> Unit
-#deprecated
 pub fn GKChallenge::message(Self) -> String?
-#deprecated
 pub fn GKChallenge::new() -> Self
 pub fn GKChallenge::not_equal(Self, Self) -> Bool
 pub fn GKChallenge::output(Self, &Logger) -> Unit
-#deprecated
 pub fn GKChallenge::receiving_player(Self) -> GKPlayer?
-#deprecated
 pub fn GKChallenge::receiving_player_id(Self) -> String?
-#deprecated
 pub fn GKChallenge::resolve_class_method(@Objc2Runtime.Sel) -> Bool
-#deprecated
 pub fn GKChallenge::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
-#deprecated
 pub fn[S : @Foundation.ToNSString] GKChallenge::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
-#deprecated
 pub fn GKChallenge::set_version(Int64) -> Unit
-#deprecated
 pub fn GKChallenge::state(Self) -> GKChallengeState
 pub fn GKChallenge::static_class() -> @Objc2Runtime.Class?
-#deprecated
 pub fn GKChallenge::superclass() -> @Objc2Runtime.Class
-#deprecated
 pub fn GKChallenge::supports_secure_coding() -> Bool
 pub fn GKChallenge::tap(Self, (Self) -> Unit) -> Self
 pub fn GKChallenge::to_string(Self) -> String
-#deprecated
 pub fn GKChallenge::use_stored_accessor() -> Bool
-#deprecated
 pub fn GKChallenge::version() -> Int64
 pub impl Eq for GKChallenge
 pub impl Hash for GKChallenge
@@ -1363,13 +1287,9 @@ pub fn GKChallengeListener::on_did_receive_challenge(@Objc2Runtime.ClassDecl, (S
 pub fn GKChallengeListener::on_issued_challenge_was_completed(@Objc2Runtime.ClassDecl, (Self, GKPlayer, GKChallenge, GKPlayer) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn GKChallengeListener::on_wants_to_play_challenge(@Objc2Runtime.ClassDecl, (Self, GKPlayer, GKChallenge) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn GKChallengeListener::output(Self, &Logger) -> Unit
-#deprecated
 pub fn GKChallengeListener::player_did_complete_challenge(Self, GKPlayer, GKChallenge, issued_by_friend~ : GKPlayer) -> Unit
-#deprecated
 pub fn GKChallengeListener::player_did_receive_challenge(Self, GKPlayer, GKChallenge) -> Unit
-#deprecated
 pub fn GKChallengeListener::player_issued_challenge_was_completed(Self, GKPlayer, GKChallenge, by_friend~ : GKPlayer) -> Unit
-#deprecated
 pub fn GKChallengeListener::player_wants_to_play_challenge(Self, GKPlayer, GKChallenge) -> Unit
 pub fn GKChallengeListener::static_class() -> @Objc2Runtime.Class?
 pub fn GKChallengeListener::tap(Self, (Self) -> Unit) -> Self
@@ -1506,7 +1426,6 @@ pub fn GKChallengesViewControllerDelegate::adopt(@Objc2Runtime.NullableObject) -
 pub fn GKChallengesViewControllerDelegate::as_gkchallengesviewcontrollerdelegate(Self) -> Self
 pub fn GKChallengesViewControllerDelegate::as_object(Self) -> @Objc2Runtime.Object
 pub fn[S : @Objc2Runtime.ObjCObject] GKChallengesViewControllerDelegate::cast(S) -> Self?
-#deprecated
 pub fn GKChallengesViewControllerDelegate::challenges_view_controller_did_finish(Self, GKChallengesViewController) -> Unit
 pub fn GKChallengesViewControllerDelegate::equal(Self, Self) -> Bool
 pub fn GKChallengesViewControllerDelegate::from_object(@Objc2Runtime.Object) -> Self
@@ -2263,7 +2182,6 @@ pub fn GKGameCenterControllerDelegate::as_object(Self) -> @Objc2Runtime.Object
 pub fn[S : @Objc2Runtime.ObjCObject] GKGameCenterControllerDelegate::cast(S) -> Self?
 pub fn GKGameCenterControllerDelegate::equal(Self, Self) -> Bool
 pub fn GKGameCenterControllerDelegate::from_object(@Objc2Runtime.Object) -> Self
-#deprecated
 pub fn GKGameCenterControllerDelegate::game_center_view_controller_did_finish(Self, GKGameCenterViewController) -> Unit
 pub fn GKGameCenterControllerDelegate::hash(Self) -> Int32
 pub fn GKGameCenterControllerDelegate::hash_combine(Self, Hasher) -> Unit
@@ -2281,13 +2199,10 @@ pub impl IsGKGameCenterControllerDelegate for GKGameCenterControllerDelegate
 pub impl @Objc2Runtime.ObjCObject for GKGameCenterControllerDelegate
 
 pub struct GKGameCenterViewController(@Objc2Runtime.Object)
-#deprecated
 pub fn GKGameCenterViewController::access_instance_variables_directly() -> Bool
 pub fn GKGameCenterViewController::adopt(@Objc2Runtime.NullableObject) -> Self?
-#deprecated
 pub fn GKGameCenterViewController::alloc() -> Self
 pub fn GKGameCenterViewController::alloc_on_main(@Objc2Runtime.MainThreadMarker) -> Self
-#deprecated
 pub fn[S : @Foundation.ToNSString] GKGameCenterViewController::allowed_classes_for_restorable_state_key_path(S) -> @Foundation.NSArray
 pub fn GKGameCenterViewController::as_gkgamecenterviewcontroller(Self) -> Self
 pub fn GKGameCenterViewController::as_nsobject(Self) -> @Foundation.NSObject
@@ -2297,121 +2212,72 @@ pub fn GKGameCenterViewController::as_object(Self) -> @Objc2Runtime.Object
 pub fn GKGameCenterViewController::as_uinavigationcontroller(Self) -> @UIKit.UINavigationController
 pub fn GKGameCenterViewController::as_uiresponder(Self) -> @UIKit.UIResponder
 pub fn GKGameCenterViewController::as_uiviewcontroller(Self) -> @UIKit.UIViewController
-#deprecated
 pub fn[S : @Foundation.ToNSString] GKGameCenterViewController::automatically_notifies_observers_for_key(S) -> Bool
-#deprecated
 pub fn GKGameCenterViewController::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
-#deprecated
 pub fn GKGameCenterViewController::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
 pub fn[S : @Objc2Runtime.ObjCObject] GKGameCenterViewController::cast(S) -> Self?
-#deprecated
 pub fn GKGameCenterViewController::class() -> @Objc2Runtime.Class
-#deprecated
 pub fn GKGameCenterViewController::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
-#deprecated
 pub fn GKGameCenterViewController::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
-#deprecated
 pub fn GKGameCenterViewController::conforms_to_protocol(@Foundation.NSObject) -> Bool
-#deprecated
 pub fn GKGameCenterViewController::debug_description() -> String?
-#deprecated
 pub fn GKGameCenterViewController::description() -> String?
 pub fn GKGameCenterViewController::equal(Self, Self) -> Bool
 pub fn GKGameCenterViewController::from_object(@Objc2Runtime.Object) -> Self
-#deprecated
 pub fn GKGameCenterViewController::game_center_delegate(Self) -> GKGameCenterControllerDelegate?
-#deprecated
 pub fn GKGameCenterViewController::hash() -> UInt64
 pub fn GKGameCenterViewController::hash_combine(Self, Hasher) -> Unit
-#deprecated
 pub fn GKGameCenterViewController::init(Self) -> Self
-#deprecated
 pub fn[S : @Foundation.ToNSString] GKGameCenterViewController::init_with_achievement_id(Self, S) -> Self
-#deprecated
 pub fn GKGameCenterViewController::init_with_coder(Self, @Foundation.NSCoder) -> Self?
-#deprecated
 pub fn GKGameCenterViewController::init_with_leaderboard(Self, GKLeaderboard, player_scope~ : GKLeaderboardPlayerScope) -> Self
-#deprecated
 pub fn[S : @Foundation.ToNSString] GKGameCenterViewController::init_with_leaderboard_id(Self, S, player_scope~ : GKLeaderboardPlayerScope, time_scope~ : GKLeaderboardTimeScope) -> Self
-#deprecated
 pub fn[S : @Foundation.ToNSString] GKGameCenterViewController::init_with_leaderboard_set_id(Self, S) -> Self raise @Objc2Runtime.CocoaError
 pub fn GKGameCenterViewController::init_with_leaderboard_set_id_available() -> Bool
-#deprecated
 pub fn GKGameCenterViewController::init_with_nib_name(Self, nib_name_or_nil? : @Foundation.NSString, bundle? : @Foundation.NSBundle) -> Self
-#deprecated
 pub fn GKGameCenterViewController::init_with_player(Self, GKPlayer) -> Self raise @Objc2Runtime.CocoaError
 pub fn GKGameCenterViewController::init_with_player_available() -> Bool
-#deprecated
 pub fn GKGameCenterViewController::init_with_state(Self, GKGameCenterViewControllerState) -> Self
-#deprecated
 pub fn GKGameCenterViewController::initialize() -> Unit
-#deprecated
 pub fn GKGameCenterViewController::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
-#deprecated
 pub fn GKGameCenterViewController::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
-#deprecated
 pub fn GKGameCenterViewController::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
-#deprecated
 pub fn[S : @Foundation.ToNSString] GKGameCenterViewController::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
-#deprecated
 pub fn GKGameCenterViewController::leaderboard_category(Self) -> String?
-#deprecated
 pub fn GKGameCenterViewController::leaderboard_identifier(Self) -> String?
-#deprecated
 pub fn GKGameCenterViewController::leaderboard_time_scope(Self) -> GKLeaderboardTimeScope
-#deprecated
 pub fn GKGameCenterViewController::load() -> Unit
 pub fn GKGameCenterViewController::mtm(Self) -> @Objc2Runtime.MainThreadMarker
-#deprecated
 pub fn GKGameCenterViewController::new() -> Self
 pub fn GKGameCenterViewController::new_on_main(@Objc2Runtime.MainThreadMarker) -> Self
-#deprecated
 pub fn[S : @Foundation.ToNSString] GKGameCenterViewController::new_with_achievement_id(S) -> Self
-#deprecated
 pub fn GKGameCenterViewController::new_with_coder(@Foundation.NSCoder) -> Self?
 pub fn GKGameCenterViewController::new_with_leaderboard(GKLeaderboard, player_scope~ : GKLeaderboardPlayerScope) -> Self
 pub fn[S : @Foundation.ToNSString] GKGameCenterViewController::new_with_leaderboard_id(S, player_scope~ : GKLeaderboardPlayerScope, time_scope~ : GKLeaderboardTimeScope) -> Self
-#deprecated
 pub fn[S : @Foundation.ToNSString] GKGameCenterViewController::new_with_leaderboard_set_id(S) -> Self raise @Objc2Runtime.CocoaError
 pub fn GKGameCenterViewController::new_with_leaderboard_set_id_available() -> Bool
 pub fn GKGameCenterViewController::new_with_nib_name(nib_name_or_nil? : @Foundation.NSString, bundle? : @Foundation.NSBundle) -> Self
-#deprecated
 pub fn GKGameCenterViewController::new_with_player(GKPlayer) -> Self raise @Objc2Runtime.CocoaError
 pub fn GKGameCenterViewController::new_with_player_available() -> Bool
-#deprecated
 pub fn GKGameCenterViewController::new_with_state(GKGameCenterViewControllerState) -> Self
 pub fn GKGameCenterViewController::not_equal(Self, Self) -> Bool
 pub fn GKGameCenterViewController::output(Self, &Logger) -> Unit
-#deprecated
 pub fn GKGameCenterViewController::resolve_class_method(@Objc2Runtime.Sel) -> Bool
-#deprecated
 pub fn GKGameCenterViewController::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
-#deprecated
 pub fn GKGameCenterViewController::restorable_state_key_paths() -> @Foundation.NSArrayOf[@Foundation.NSString]
-#deprecated
 pub fn GKGameCenterViewController::set_game_center_delegate(Self, GKGameCenterControllerDelegate?) -> Unit
-#deprecated
 pub fn[S : @Foundation.ToNSString] GKGameCenterViewController::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
-#deprecated
 pub fn GKGameCenterViewController::set_leaderboard_category(Self, @Foundation.NSString?) -> Unit
-#deprecated
 pub fn GKGameCenterViewController::set_leaderboard_identifier(Self, @Foundation.NSString?) -> Unit
-#deprecated
 pub fn GKGameCenterViewController::set_leaderboard_time_scope(Self, GKLeaderboardTimeScope) -> Unit
-#deprecated
 pub fn GKGameCenterViewController::set_version(Int64) -> Unit
-#deprecated
 pub fn GKGameCenterViewController::set_view_state(Self, GKGameCenterViewControllerState) -> Unit
 pub fn GKGameCenterViewController::static_class() -> @Objc2Runtime.Class?
-#deprecated
 pub fn GKGameCenterViewController::superclass() -> @Objc2Runtime.Class
 pub fn GKGameCenterViewController::tap(Self, (Self) -> Unit) -> Self
 pub fn GKGameCenterViewController::to_string(Self) -> String
-#deprecated
 pub fn GKGameCenterViewController::use_stored_accessor() -> Bool
-#deprecated
 pub fn GKGameCenterViewController::version() -> Int64
-#deprecated
 pub fn GKGameCenterViewController::view_state(Self) -> GKGameCenterViewControllerState
 pub impl Eq for GKGameCenterViewController
 pub impl Hash for GKGameCenterViewController
@@ -3036,7 +2902,6 @@ pub fn GKLeaderboardEntry::cancel_previous_perform_requests_with_target_selector
 pub fn[S : @Objc2Runtime.ObjCObject] GKLeaderboardEntry::cast(S) -> Self?
 #deprecated
 pub fn GKLeaderboardEntry::challenge_compose_controller_with_message_players(Self, @Foundation.NSString?, @Foundation.NSArrayOf[GKPlayer]?, (@AppKit.NSViewController, Bool, @Foundation.NSArray?) -> Unit) -> @Foundation.NSObject
-#deprecated
 pub fn GKLeaderboardEntry::challenge_compose_controller_with_message_players_completion(Self, @Foundation.NSString?, @Foundation.NSArrayOf[GKPlayer]?, (@AppKit.NSViewController, Bool, @Foundation.NSArray?) -> Unit) -> @Foundation.NSObject
 pub fn GKLeaderboardEntry::challenge_compose_controller_with_message_players_completion_raw(Self, @Foundation.NSString?, @Foundation.NSArrayOf[GKPlayer]?, @Objc2Runtime.Block) -> @Foundation.NSObject
 pub fn GKLeaderboardEntry::challenge_compose_controller_with_message_players_raw(Self, @Foundation.NSString?, @Foundation.NSArrayOf[GKPlayer]?, @Objc2Runtime.Block) -> @Foundation.NSObject
@@ -3482,9 +3347,7 @@ pub fn GKLocalPlayer::load_challengable_friends_raw(Self, @Objc2Runtime.Block) -
 pub fn GKLocalPlayer::load_default_leaderboard_category_id(Self, (@Foundation.NSString?, @Objc2Runtime.CocoaError?) -> Unit) -> Unit
 pub async fn GKLocalPlayer::load_default_leaderboard_category_id_async(Self) -> String? raise @Objc2Runtime.CocoaError
 pub fn GKLocalPlayer::load_default_leaderboard_category_id_raw(Self, @Objc2Runtime.Block) -> Unit
-#deprecated
 pub fn GKLocalPlayer::load_default_leaderboard_identifier(Self, (@Foundation.NSString?, @Objc2Runtime.CocoaError?) -> Unit) -> Unit
-#deprecated
 pub async fn GKLocalPlayer::load_default_leaderboard_identifier_async(Self) -> String? raise @Objc2Runtime.CocoaError
 pub fn GKLocalPlayer::load_default_leaderboard_identifier_raw(Self, @Objc2Runtime.Block) -> Unit
 #deprecated
@@ -3533,7 +3396,6 @@ pub fn GKLocalPlayer::set_authenticate_handler_raw(Self, @Objc2Runtime.Block) ->
 pub fn GKLocalPlayer::set_default_leaderboard_category_id(Self, @Foundation.NSString?, (@Objc2Runtime.CocoaError?) -> Unit) -> Unit
 pub async fn GKLocalPlayer::set_default_leaderboard_category_id_async(Self, @Foundation.NSString?) -> Unit raise @Objc2Runtime.CocoaError
 pub fn GKLocalPlayer::set_default_leaderboard_category_id_raw(Self, @Foundation.NSString?, @Objc2Runtime.Block) -> Unit
-#deprecated
 pub fn[S : @Foundation.ToNSString] GKLocalPlayer::set_default_leaderboard_identifier(Self, S, (@Objc2Runtime.CocoaError?) -> Unit) -> Unit
 pub async fn[S : @Foundation.ToNSString] GKLocalPlayer::set_default_leaderboard_identifier_async(Self, S) -> Unit raise @Objc2Runtime.CocoaError
 pub fn[S : @Foundation.ToNSString] GKLocalPlayer::set_default_leaderboard_identifier_raw(Self, S, @Objc2Runtime.Block) -> Unit
@@ -3623,7 +3485,6 @@ pub fn GKMatch::tap(Self, (Self) -> Unit) -> Self
 pub fn GKMatch::to_string(Self) -> String
 pub fn GKMatch::use_stored_accessor() -> Bool
 pub fn GKMatch::version() -> Int64
-#deprecated
 pub fn[S : @Foundation.ToNSString] GKMatch::voice_chat_with_name(Self, S) -> GKVoiceChat?
 pub impl Eq for GKMatch
 pub impl Hash for GKMatch
@@ -4603,7 +4464,6 @@ pub fn[S : @Objc2Runtime.ObjCObject] GKScore::cast(S) -> Self?
 pub fn GKScore::category(Self) -> String?
 #deprecated
 pub fn GKScore::challenge_compose_controller_with_message_players(Self, @Foundation.NSString?, @Foundation.NSArrayOf[GKPlayer]?, (@AppKit.NSViewController, Bool, @Foundation.NSArray?) -> Unit) -> @Foundation.NSObject
-#deprecated
 pub fn GKScore::challenge_compose_controller_with_message_players_completion(Self, @Foundation.NSString?, @Foundation.NSArrayOf[GKPlayer]?, (@AppKit.NSViewController, Bool, @Foundation.NSArray?) -> Unit) -> @Foundation.NSObject
 pub fn GKScore::challenge_compose_controller_with_message_players_completion_raw(Self, @Foundation.NSString?, @Foundation.NSArrayOf[GKPlayer]?, @Objc2Runtime.Block) -> @Foundation.NSObject
 pub fn GKScore::challenge_compose_controller_with_message_players_raw(Self, @Foundation.NSString?, @Foundation.NSArrayOf[GKPlayer]?, @Objc2Runtime.Block) -> @Foundation.NSObject
@@ -4677,9 +4537,7 @@ pub fn GKScore::player(Self) -> GKPlayer?
 pub fn GKScore::player_id(Self) -> String?
 #deprecated
 pub fn GKScore::rank(Self) -> Int64
-#deprecated
 pub fn GKScore::report_leaderboard_scores(@Foundation.NSArrayOf[GKLeaderboardScore], with_eligible_challenges~ : @Foundation.NSArrayOf[GKChallenge], with_completion_handler~ : (@Objc2Runtime.CocoaError?) -> Unit) -> Unit
-#deprecated
 pub async fn GKScore::report_leaderboard_scores_async(@Foundation.NSArrayOf[GKLeaderboardScore], with_eligible_challenges~ : @Foundation.NSArrayOf[GKChallenge]) -> Unit raise @Objc2Runtime.CocoaError
 pub fn GKScore::report_leaderboard_scores_raw(@Foundation.NSArrayOf[GKLeaderboardScore], with_eligible_challenges~ : @Foundation.NSArrayOf[GKChallenge], with_completion_handler~ : @Objc2Runtime.Block) -> Unit
 #deprecated
@@ -4738,10 +4596,8 @@ pub impl IsGKScore for GKScore
 pub impl @Objc2Runtime.ObjCObject for GKScore
 
 pub struct GKScoreChallenge(@Objc2Runtime.Object)
-#deprecated
 pub fn GKScoreChallenge::access_instance_variables_directly() -> Bool
 pub fn GKScoreChallenge::adopt(@Objc2Runtime.NullableObject) -> Self?
-#deprecated
 pub fn GKScoreChallenge::alloc() -> Self
 pub fn GKScoreChallenge::as_gkchallenge(Self) -> GKChallenge
 pub fn GKScoreChallenge::as_gkscorechallenge(Self) -> Self
@@ -4749,76 +4605,46 @@ pub fn GKScoreChallenge::as_nscoding(Self) -> @Foundation.NSCoding
 pub fn GKScoreChallenge::as_nsobject(Self) -> @Foundation.NSObject
 pub fn GKScoreChallenge::as_nssecurecoding(Self) -> @Foundation.NSSecureCoding
 pub fn GKScoreChallenge::as_object(Self) -> @Objc2Runtime.Object
-#deprecated
 pub fn[S : @Foundation.ToNSString] GKScoreChallenge::automatically_notifies_observers_for_key(S) -> Bool
-#deprecated
 pub fn GKScoreChallenge::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
-#deprecated
 pub fn GKScoreChallenge::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
 pub fn[S : @Objc2Runtime.ObjCObject] GKScoreChallenge::cast(S) -> Self?
-#deprecated
 pub fn GKScoreChallenge::class() -> @Objc2Runtime.Class
-#deprecated
 pub fn GKScoreChallenge::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
-#deprecated
 pub fn GKScoreChallenge::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
-#deprecated
 pub fn GKScoreChallenge::conforms_to_protocol(@Foundation.NSObject) -> Bool
-#deprecated
 pub fn GKScoreChallenge::debug_description() -> String?
-#deprecated
 pub fn GKScoreChallenge::description() -> String?
 pub fn GKScoreChallenge::equal(Self, Self) -> Bool
 pub fn GKScoreChallenge::from_object(@Objc2Runtime.Object) -> Self
-#deprecated
 pub fn GKScoreChallenge::hash() -> UInt64
 pub fn GKScoreChallenge::hash_combine(Self, Hasher) -> Unit
-#deprecated
 pub fn GKScoreChallenge::init(Self) -> Self
-#deprecated
 pub fn GKScoreChallenge::initialize() -> Unit
-#deprecated
 pub fn GKScoreChallenge::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
-#deprecated
 pub fn GKScoreChallenge::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
-#deprecated
 pub fn GKScoreChallenge::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
-#deprecated
 pub fn[S : @Foundation.ToNSString] GKScoreChallenge::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
-#deprecated
 pub fn GKScoreChallenge::leaderboard_entry(Self) -> GKLeaderboardEntry? raise @Objc2Runtime.CocoaError
 pub fn GKScoreChallenge::leaderboard_entry_available() -> Bool
-#deprecated
 pub fn GKScoreChallenge::load() -> Unit
-#deprecated
 pub fn GKScoreChallenge::load_received_challenges((@Foundation.NSArray?, @Objc2Runtime.CocoaError?) -> Unit) -> Unit
-#deprecated
 pub async fn GKScoreChallenge::load_received_challenges_async() -> @Foundation.NSArray? raise @Objc2Runtime.CocoaError
 pub fn GKScoreChallenge::load_received_challenges_raw(@Objc2Runtime.Block) -> Unit
-#deprecated
 pub fn GKScoreChallenge::new() -> Self
 pub fn GKScoreChallenge::not_equal(Self, Self) -> Bool
 pub fn GKScoreChallenge::output(Self, &Logger) -> Unit
-#deprecated
 pub fn GKScoreChallenge::resolve_class_method(@Objc2Runtime.Sel) -> Bool
-#deprecated
 pub fn GKScoreChallenge::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
-#deprecated
 pub fn GKScoreChallenge::score(Self) -> GKScore?
-#deprecated
 pub fn[S : @Foundation.ToNSString] GKScoreChallenge::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
-#deprecated
 pub fn GKScoreChallenge::set_version(Int64) -> Unit
 pub fn GKScoreChallenge::static_class() -> @Objc2Runtime.Class?
-#deprecated
 pub fn GKScoreChallenge::superclass() -> @Objc2Runtime.Class
-#deprecated
 pub fn GKScoreChallenge::supports_secure_coding() -> Bool
 pub fn GKScoreChallenge::tap(Self, (Self) -> Unit) -> Self
 pub fn GKScoreChallenge::to_string(Self) -> String
-#deprecated
 pub fn GKScoreChallenge::use_stored_accessor() -> Bool
-#deprecated
 pub fn GKScoreChallenge::version() -> Int64
 pub impl Eq for GKScoreChallenge
 pub impl Hash for GKScoreChallenge
@@ -5716,106 +5542,63 @@ pub impl Show for GKTurnBasedParticipantStatus
 pub impl @Objc2Runtime.CEnum for GKTurnBasedParticipantStatus
 
 pub struct GKVoiceChat(@Objc2Runtime.Object)
-#deprecated
 pub fn GKVoiceChat::access_instance_variables_directly() -> Bool
 pub fn GKVoiceChat::adopt(@Objc2Runtime.NullableObject) -> Self?
-#deprecated
 pub fn GKVoiceChat::alloc() -> Self
 pub fn GKVoiceChat::as_gkvoicechat(Self) -> Self
 pub fn GKVoiceChat::as_nsobject(Self) -> @Foundation.NSObject
 pub fn GKVoiceChat::as_object(Self) -> @Objc2Runtime.Object
-#deprecated
 pub fn[S : @Foundation.ToNSString] GKVoiceChat::automatically_notifies_observers_for_key(S) -> Bool
-#deprecated
 pub fn GKVoiceChat::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
-#deprecated
 pub fn GKVoiceChat::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
 pub fn[S : @Objc2Runtime.ObjCObject] GKVoiceChat::cast(S) -> Self?
-#deprecated
 pub fn GKVoiceChat::class() -> @Objc2Runtime.Class
-#deprecated
 pub fn GKVoiceChat::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
-#deprecated
 pub fn GKVoiceChat::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
-#deprecated
 pub fn GKVoiceChat::conforms_to_protocol(@Foundation.NSObject) -> Bool
-#deprecated
 pub fn GKVoiceChat::debug_description() -> String?
-#deprecated
 pub fn GKVoiceChat::description() -> String?
 pub fn GKVoiceChat::equal(Self, Self) -> Bool
 pub fn GKVoiceChat::from_object(@Objc2Runtime.Object) -> Self
-#deprecated
 pub fn GKVoiceChat::hash() -> UInt64
 pub fn GKVoiceChat::hash_combine(Self, Hasher) -> Unit
-#deprecated
 pub fn GKVoiceChat::init(Self) -> Self
-#deprecated
 pub fn GKVoiceChat::initialize() -> Unit
-#deprecated
 pub fn GKVoiceChat::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
-#deprecated
 pub fn GKVoiceChat::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
-#deprecated
 pub fn GKVoiceChat::is_active(Self) -> Bool
-#deprecated
 pub fn GKVoiceChat::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
-#deprecated
 pub fn GKVoiceChat::is_vo_ip_allowed() -> Bool
-#deprecated
 pub fn[S : @Foundation.ToNSString] GKVoiceChat::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
-#deprecated
 pub fn GKVoiceChat::load() -> Unit
-#deprecated
 pub fn GKVoiceChat::name(Self) -> String
-#deprecated
 pub fn GKVoiceChat::new() -> Self
 pub fn GKVoiceChat::not_equal(Self, Self) -> Bool
 pub fn GKVoiceChat::output(Self, &Logger) -> Unit
-#deprecated
 pub fn GKVoiceChat::player_ids(Self) -> @Foundation.NSArrayOf[@Foundation.NSString]?
-#deprecated
 pub fn GKVoiceChat::player_state_update_handler(Self) -> @Objc2Runtime.Block?
-#deprecated
 pub fn GKVoiceChat::player_voice_chat_state_did_change_handler(Self) -> @Objc2Runtime.Block?
-#deprecated
 pub fn GKVoiceChat::players(Self) -> @Foundation.NSArrayOf[GKPlayer]
-#deprecated
 pub fn GKVoiceChat::resolve_class_method(@Objc2Runtime.Sel) -> Bool
-#deprecated
 pub fn GKVoiceChat::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
-#deprecated
 pub fn GKVoiceChat::set_active(Self, Bool) -> Unit
-#deprecated
 pub fn[S : @Foundation.ToNSString] GKVoiceChat::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
-#deprecated
 pub fn[S : @Foundation.ToNSString] GKVoiceChat::set_mute(Self, Bool, for_player~ : S) -> Unit
-#deprecated
 pub fn GKVoiceChat::set_player(Self, GKPlayer, muted~ : Bool) -> Unit
-#deprecated
 pub fn GKVoiceChat::set_player_state_update_handler(Self, (@Foundation.NSString, GKVoiceChatPlayerState) -> Unit) -> Unit
 pub fn GKVoiceChat::set_player_state_update_handler_raw(Self, @Objc2Runtime.Block) -> Unit
-#deprecated
 pub fn GKVoiceChat::set_player_voice_chat_state_did_change_handler(Self, (GKPlayer, GKVoiceChatPlayerState) -> Unit) -> Unit
 pub fn GKVoiceChat::set_player_voice_chat_state_did_change_handler_raw(Self, @Objc2Runtime.Block) -> Unit
-#deprecated
 pub fn GKVoiceChat::set_version(Int64) -> Unit
-#deprecated
 pub fn GKVoiceChat::set_volume(Self, Double) -> Unit
-#deprecated
 pub fn GKVoiceChat::start(Self) -> Unit
 pub fn GKVoiceChat::static_class() -> @Objc2Runtime.Class?
-#deprecated
 pub fn GKVoiceChat::stop(Self) -> Unit
-#deprecated
 pub fn GKVoiceChat::superclass() -> @Objc2Runtime.Class
 pub fn GKVoiceChat::tap(Self, (Self) -> Unit) -> Self
 pub fn GKVoiceChat::to_string(Self) -> String
-#deprecated
 pub fn GKVoiceChat::use_stored_accessor() -> Bool
-#deprecated
 pub fn GKVoiceChat::version() -> Int64
-#deprecated
 pub fn GKVoiceChat::volume(Self) -> Double
 pub impl Eq for GKVoiceChat
 pub impl Hash for GKVoiceChat

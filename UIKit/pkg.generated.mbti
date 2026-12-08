@@ -3942,7 +3942,6 @@ pub fn ui_accessibility_assistive_touch_status_did_change_notification() -> Stri
 
 pub fn ui_accessibility_bold_text_status_did_change_notification() -> String?
 
-#deprecated
 pub fn ui_accessibility_button_shapes_enabled() -> Bool
 
 pub fn ui_accessibility_button_shapes_enabled_status_did_change_notification() -> String?
@@ -12177,7 +12176,6 @@ pub fn UIApplication::begin_background_task_with_name_raw(Self, @Foundation.NSSt
 #deprecated
 pub fn UIApplication::begin_ignoring_interaction_events(Self) -> Unit
 pub fn UIApplication::begin_receiving_remote_control_events(Self) -> Unit
-#deprecated
 pub fn UIApplication::can_open_url(Self, @Foundation.NSURL) -> Bool
 #deprecated
 pub fn UIApplication::cancel_all_local_notifications(Self) -> Unit
@@ -12310,7 +12308,6 @@ pub fn UIApplication::status_bar_frame(Self) -> @CoreFoundation.CGRect
 #deprecated
 pub fn UIApplication::status_bar_orientation_animation_duration(Self) -> Double
 pub fn UIApplication::superclass() -> @Objc2Runtime.Class
-#deprecated
 pub fn UIApplication::supported_interface_orientations_for_window(Self, UIWindow?) -> @Objc2Runtime.Bitflags[UIInterfaceOrientationMask]
 pub fn UIApplication::supports_alternate_icons(Self) -> Bool
 pub fn UIApplication::supports_multiple_scenes(Self) -> Bool
@@ -12398,10 +12395,8 @@ pub impl @Objc2Runtime.CEnum for UIApplicationCategoryDefaultStatus
 pub struct UIApplicationDelegate(@Objc2Runtime.Object)
 pub fn UIApplicationDelegate::adopt(@Objc2Runtime.NullableObject) -> Self?
 pub fn UIApplicationDelegate::application_configuration_for_connecting_scene_session(Self, UIApplication, UISceneSession, options~ : UISceneConnectionOptions) -> UISceneConfiguration
-#deprecated
 pub fn UIApplicationDelegate::application_continue_user_activity(Self, UIApplication, @Foundation.NSUserActivity, restoration_handler~ : (@Foundation.NSArray?) -> Unit) -> Bool
 pub fn UIApplicationDelegate::application_continue_user_activity_raw(Self, UIApplication, @Foundation.NSUserActivity, restoration_handler~ : @Objc2Runtime.Block) -> Bool
-#deprecated
 pub fn UIApplicationDelegate::application_did_become_active(Self, UIApplication) -> Unit
 #deprecated
 pub fn UIApplicationDelegate::application_did_change_status_bar_frame(Self, UIApplication, @CoreFoundation.CGRect) -> Unit
@@ -12410,7 +12405,6 @@ pub fn UIApplicationDelegate::application_did_change_status_bar_orientation(Self
 pub fn UIApplicationDelegate::application_did_decode_restorable_state_with_coder(Self, UIApplication, @Foundation.NSCoder) -> Unit
 pub fn UIApplicationDelegate::application_did_discard_scene_sessions(Self, UIApplication, @Foundation.NSSetOf[UISceneSession]) -> Unit
 pub fn UIApplicationDelegate::application_did_enter_background(Self, UIApplication) -> Unit
-#deprecated
 pub fn[S : @Foundation.ToNSString] UIApplicationDelegate::application_did_fail_to_continue_user_activity_with_type(Self, UIApplication, S, error~ : @Foundation.NSError) -> Unit
 pub fn UIApplicationDelegate::application_did_fail_to_register_for_remote_notifications_with_error(Self, UIApplication, @Foundation.NSError) -> Unit
 pub fn UIApplicationDelegate::application_did_finish_launching(Self, UIApplication) -> Unit
@@ -12426,7 +12420,6 @@ pub fn UIApplicationDelegate::application_did_receive_remote_notification_fetch_
 pub fn UIApplicationDelegate::application_did_register_for_remote_notifications_with_device_token(Self, UIApplication, @Foundation.NSData) -> Unit
 #deprecated
 pub fn UIApplicationDelegate::application_did_register_user_notification_settings(Self, UIApplication, UIUserNotificationSettings) -> Unit
-#deprecated
 pub fn UIApplicationDelegate::application_did_update_user_activity(Self, UIApplication, @Foundation.NSUserActivity) -> Unit
 #deprecated
 pub fn UIApplicationDelegate::application_handle_action_with_identifier_for_local_notification(Self, UIApplication, @Foundation.NSString?, UILocalNotification, () -> Unit) -> Unit
@@ -12456,13 +12449,10 @@ pub fn UIApplicationDelegate::application_handle_open_url(Self, UIApplication, @
 pub fn UIApplicationDelegate::application_handle_watch_kit_extension_request(Self, UIApplication, @Foundation.NSDictionary?, (@Foundation.NSDictionary?) -> Unit) -> Unit
 pub async fn UIApplicationDelegate::application_handle_watch_kit_extension_request_async(Self, UIApplication, user_info? : @Foundation.NSDictionary) -> @Foundation.NSDictionary? raise @Objc2Runtime.CocoaError
 pub fn UIApplicationDelegate::application_handle_watch_kit_extension_request_raw(Self, UIApplication, @Foundation.NSDictionary?, @Objc2Runtime.Block) -> Unit
-#deprecated
 pub fn UIApplicationDelegate::application_open_url(Self, UIApplication, @Foundation.NSURL, options~ : @Foundation.NSDictionary) -> Bool
 #deprecated
 pub fn UIApplicationDelegate::application_open_url_source_application(Self, UIApplication, @Foundation.NSURL, @Foundation.NSString?, annotation~ : @Foundation.NSObject) -> Bool
-#deprecated
 pub fn UIApplicationDelegate::application_perform_action_for_shortcut_item(Self, UIApplication, UIApplicationShortcutItem, (Bool) -> Unit) -> Unit
-#deprecated
 pub async fn UIApplicationDelegate::application_perform_action_for_shortcut_item_async(Self, UIApplication, UIApplicationShortcutItem) -> Bool raise @Objc2Runtime.CocoaError
 pub fn UIApplicationDelegate::application_perform_action_for_shortcut_item_raw(Self, UIApplication, UIApplicationShortcutItem, @Objc2Runtime.Block) -> Unit
 #deprecated
@@ -12482,22 +12472,17 @@ pub fn UIApplicationDelegate::application_should_restore_secure_application_stat
 pub fn UIApplicationDelegate::application_should_save_application_state(Self, UIApplication, @Foundation.NSCoder) -> Bool
 pub fn UIApplicationDelegate::application_should_save_secure_application_state(Self, UIApplication, @Foundation.NSCoder) -> Bool
 pub fn UIApplicationDelegate::application_significant_time_change(Self, UIApplication) -> Unit
-#deprecated
 pub fn UIApplicationDelegate::application_supported_interface_orientations_for_window(Self, UIApplication, window? : UIWindow) -> @Objc2Runtime.Bitflags[UIInterfaceOrientationMask]
-#deprecated
 pub fn UIApplicationDelegate::application_user_did_accept_cloud_kit_share_with_metadata(Self, UIApplication, @CloudKit.CKShareMetadata) -> Unit
 pub fn UIApplicationDelegate::application_view_controller_with_restoration_identifier_path(Self, UIApplication, @Foundation.NSArrayOf[@Foundation.NSString], coder~ : @Foundation.NSCoder) -> UIViewController?
 #deprecated
 pub fn UIApplicationDelegate::application_will_change_status_bar_frame(Self, UIApplication, @CoreFoundation.CGRect) -> Unit
 #deprecated
 pub fn UIApplicationDelegate::application_will_change_status_bar_orientation(Self, UIApplication, UIInterfaceOrientation, duration~ : Double) -> Unit
-#deprecated
 pub fn[S : @Foundation.ToNSString] UIApplicationDelegate::application_will_continue_user_activity_with_type(Self, UIApplication, S) -> Bool
 pub fn UIApplicationDelegate::application_will_encode_restorable_state_with_coder(Self, UIApplication, @Foundation.NSCoder) -> Unit
-#deprecated
 pub fn UIApplicationDelegate::application_will_enter_foreground(Self, UIApplication) -> Unit
 pub fn UIApplicationDelegate::application_will_finish_launching_with_options(Self, UIApplication, launch_options? : @Foundation.NSDictionary) -> Bool
-#deprecated
 pub fn UIApplicationDelegate::application_will_resign_active(Self, UIApplication) -> Unit
 pub fn UIApplicationDelegate::application_will_terminate(Self, UIApplication) -> Unit
 pub fn UIApplicationDelegate::as_object(Self) -> @Objc2Runtime.Object
@@ -13172,19 +13157,13 @@ pub fn UIBackgroundConfiguration::list_cell_configuration() -> Self raise @Objc2
 pub fn UIBackgroundConfiguration::list_cell_configuration_available() -> Bool
 pub fn UIBackgroundConfiguration::list_footer_configuration() -> Self raise @Objc2Runtime.CocoaError
 pub fn UIBackgroundConfiguration::list_footer_configuration_available() -> Bool
-#deprecated
 pub fn UIBackgroundConfiguration::list_grouped_cell_configuration() -> Self
-#deprecated
 pub fn UIBackgroundConfiguration::list_grouped_header_footer_configuration() -> Self
 pub fn UIBackgroundConfiguration::list_header_configuration() -> Self raise @Objc2Runtime.CocoaError
 pub fn UIBackgroundConfiguration::list_header_configuration_available() -> Bool
-#deprecated
 pub fn UIBackgroundConfiguration::list_plain_cell_configuration() -> Self
-#deprecated
 pub fn UIBackgroundConfiguration::list_plain_header_footer_configuration() -> Self
-#deprecated
 pub fn UIBackgroundConfiguration::list_sidebar_cell_configuration() -> Self
-#deprecated
 pub fn UIBackgroundConfiguration::list_sidebar_header_configuration() -> Self
 pub fn UIBackgroundConfiguration::load() -> Unit
 pub fn UIBackgroundConfiguration::not_equal(Self, Self) -> Bool
@@ -26900,9 +26879,7 @@ pub fn UIFontPickerViewControllerConfiguration::debug_description() -> String?
 pub fn UIFontPickerViewControllerConfiguration::description() -> String?
 pub fn UIFontPickerViewControllerConfiguration::display_using_system_font(Self) -> Bool
 pub fn UIFontPickerViewControllerConfiguration::equal(Self, Self) -> Bool
-#deprecated
 pub fn UIFontPickerViewControllerConfiguration::filter_predicate_for_filtered_languages(@Foundation.NSArrayOf[@Foundation.NSString]) -> @Foundation.NSPredicate?
-#deprecated
 pub fn UIFontPickerViewControllerConfiguration::filtered_languages_predicate(Self) -> @Foundation.NSPredicate?
 pub fn UIFontPickerViewControllerConfiguration::filtered_traits(Self) -> @Objc2Runtime.Bitflags[UIFontDescriptorSymbolicTraits]
 pub fn UIFontPickerViewControllerConfiguration::from_object(@Objc2Runtime.Object) -> Self
@@ -26922,7 +26899,6 @@ pub fn UIFontPickerViewControllerConfiguration::output(Self, &Logger) -> Unit
 pub fn UIFontPickerViewControllerConfiguration::resolve_class_method(@Objc2Runtime.Sel) -> Bool
 pub fn UIFontPickerViewControllerConfiguration::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
 pub fn UIFontPickerViewControllerConfiguration::set_display_using_system_font(Self, Bool) -> Unit
-#deprecated
 pub fn UIFontPickerViewControllerConfiguration::set_filtered_languages_predicate(Self, @Foundation.NSPredicate?) -> Unit
 pub fn UIFontPickerViewControllerConfiguration::set_filtered_traits(Self, @Objc2Runtime.Bitflags[UIFontDescriptorSymbolicTraits]) -> Unit
 pub fn UIFontPickerViewControllerConfiguration::set_include_faces(Self, Bool) -> Unit
@@ -31628,9 +31604,7 @@ pub fn UIListContentConfiguration::extra_prominent_inset_grouped_header_configur
 pub fn UIListContentConfiguration::footer_configuration() -> Self raise @Objc2Runtime.CocoaError
 pub fn UIListContentConfiguration::footer_configuration_available() -> Bool
 pub fn UIListContentConfiguration::from_object(@Objc2Runtime.Object) -> Self
-#deprecated
 pub fn UIListContentConfiguration::grouped_footer_configuration() -> Self
-#deprecated
 pub fn UIListContentConfiguration::grouped_header_configuration() -> Self
 pub fn UIListContentConfiguration::hash() -> UInt64
 pub fn UIListContentConfiguration::hash_combine(Self, Hasher) -> Unit
@@ -31647,9 +31621,7 @@ pub fn[S : @Foundation.ToNSString] UIListContentConfiguration::key_paths_for_val
 pub fn UIListContentConfiguration::load() -> Unit
 pub fn UIListContentConfiguration::not_equal(Self, Self) -> Bool
 pub fn UIListContentConfiguration::output(Self, &Logger) -> Unit
-#deprecated
 pub fn UIListContentConfiguration::plain_footer_configuration() -> Self
-#deprecated
 pub fn UIListContentConfiguration::plain_header_configuration() -> Self
 pub fn UIListContentConfiguration::prefers_side_by_side_text_and_secondary_text(Self) -> Bool
 pub fn UIListContentConfiguration::prominent_inset_grouped_header_configuration() -> Self
@@ -31672,11 +31644,8 @@ pub fn UIListContentConfiguration::set_text(Self, @Foundation.NSString?) -> Unit
 pub fn UIListContentConfiguration::set_text_to_secondary_text_horizontal_padding(Self, Double) -> Unit
 pub fn UIListContentConfiguration::set_text_to_secondary_text_vertical_padding(Self, Double) -> Unit
 pub fn UIListContentConfiguration::set_version(Int64) -> Unit
-#deprecated
 pub fn UIListContentConfiguration::sidebar_cell_configuration() -> Self
-#deprecated
 pub fn UIListContentConfiguration::sidebar_header_configuration() -> Self
-#deprecated
 pub fn UIListContentConfiguration::sidebar_subtitle_cell_configuration() -> Self
 pub fn UIListContentConfiguration::static_class() -> @Objc2Runtime.Class?
 pub fn UIListContentConfiguration::subtitle_cell_configuration() -> Self
@@ -34802,7 +34771,6 @@ pub fn UINavigationBarAppearance::class_for_keyed_unarchiver() -> @Objc2Runtime.
 pub fn UINavigationBarAppearance::conforms_to_protocol(@Foundation.NSObject) -> Bool
 pub fn UINavigationBarAppearance::debug_description() -> String?
 pub fn UINavigationBarAppearance::description() -> String?
-#deprecated
 pub fn UINavigationBarAppearance::done_button_appearance(Self) -> UIBarButtonItemAppearance
 pub fn UINavigationBarAppearance::equal(Self, Self) -> Bool
 pub fn UINavigationBarAppearance::from_object(@Objc2Runtime.Object) -> Self
@@ -34833,7 +34801,6 @@ pub fn UINavigationBarAppearance::resolve_instance_method(@Objc2Runtime.Sel) -> 
 pub fn UINavigationBarAppearance::set_back_button_appearance(Self, UIBarButtonItemAppearance) -> Unit
 pub fn UINavigationBarAppearance::set_back_indicator_image(Self, back_indicator_image? : UIImage, transition_mask_image? : UIImage) -> Unit
 pub fn UINavigationBarAppearance::set_button_appearance(Self, UIBarButtonItemAppearance) -> Unit
-#deprecated
 pub fn UINavigationBarAppearance::set_done_button_appearance(Self, UIBarButtonItemAppearance) -> Unit
 pub fn UINavigationBarAppearance::set_large_subtitle_text_attributes(Self, @Foundation.NSDictionary) -> Unit raise @Objc2Runtime.CocoaError
 pub fn UINavigationBarAppearance::set_large_subtitle_text_attributes_available() -> Bool
@@ -37145,7 +37112,6 @@ pub fn UIPencilInteractionDelegate::pencil_interaction_did_receive_squeeze(Self,
 pub fn UIPencilInteractionDelegate::pencil_interaction_did_receive_squeeze_available() -> Bool
 pub fn UIPencilInteractionDelegate::pencil_interaction_did_receive_tap(Self, UIPencilInteraction, UIPencilInteractionTap) -> Unit raise @Objc2Runtime.CocoaError
 pub fn UIPencilInteractionDelegate::pencil_interaction_did_receive_tap_available() -> Bool
-#deprecated
 pub fn UIPencilInteractionDelegate::pencil_interaction_did_tap(Self, UIPencilInteraction) -> Unit raise @Objc2Runtime.CocoaError
 pub fn UIPencilInteractionDelegate::pencil_interaction_did_tap_available() -> Bool
 pub fn UIPencilInteractionDelegate::static_class() -> @Objc2Runtime.Class?
@@ -42509,7 +42475,6 @@ pub fn UIScreen::current_edr_headroom(Self) -> Double
 pub fn UIScreen::current_mode(Self) -> UIScreenMode?
 pub fn UIScreen::debug_description() -> String?
 pub fn UIScreen::description() -> String?
-#deprecated
 pub fn UIScreen::display_link_with_target(Self, @Foundation.NSObject, selector~ : @Objc2Runtime.Sel) -> @QuartzCore.CADisplayLink?
 pub fn UIScreen::equal(Self, Self) -> Bool
 pub fn UIScreen::fixed_coordinate_space(Self) -> @Foundation.NSObject
@@ -42528,7 +42493,6 @@ pub fn UIScreen::is_captured(Self) -> Bool
 pub fn UIScreen::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
 pub fn[S : @Foundation.ToNSString] UIScreen::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
 pub fn UIScreen::load() -> Unit
-#deprecated
 pub fn UIScreen::main_screen() -> Self
 pub fn UIScreen::maximum_frames_per_second(Self) -> Int64
 pub fn UIScreen::mirrored_screen(Self) -> Self?
@@ -56718,7 +56682,6 @@ pub fn UIToolbarAppearance::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
 pub fn UIToolbarAppearance::conforms_to_protocol(@Foundation.NSObject) -> Bool
 pub fn UIToolbarAppearance::debug_description() -> String?
 pub fn UIToolbarAppearance::description() -> String?
-#deprecated
 pub fn UIToolbarAppearance::done_button_appearance(Self) -> UIBarButtonItemAppearance
 pub fn UIToolbarAppearance::equal(Self, Self) -> Bool
 pub fn UIToolbarAppearance::from_object(@Objc2Runtime.Object) -> Self
@@ -56745,7 +56708,6 @@ pub fn UIToolbarAppearance::prominent_button_appearance_available() -> Bool
 pub fn UIToolbarAppearance::resolve_class_method(@Objc2Runtime.Sel) -> Bool
 pub fn UIToolbarAppearance::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
 pub fn UIToolbarAppearance::set_button_appearance(Self, UIBarButtonItemAppearance) -> Unit
-#deprecated
 pub fn UIToolbarAppearance::set_done_button_appearance(Self, UIBarButtonItemAppearance) -> Unit
 pub fn UIToolbarAppearance::set_prominent_button_appearance(Self, UIBarButtonItemAppearance) -> Unit raise @Objc2Runtime.CocoaError
 pub fn UIToolbarAppearance::set_prominent_button_appearance_available() -> Bool
@@ -62778,10 +62740,8 @@ pub fn UIWindow::from_object(@Objc2Runtime.Object) -> Self
 pub fn UIWindow::hash() -> UInt64
 pub fn UIWindow::hash_combine(Self, Hasher) -> Unit
 pub fn UIWindow::inherited_animation_duration() -> Double
-#deprecated
 pub fn UIWindow::init(Self) -> Self
 pub fn UIWindow::init_with_coder(Self, @Foundation.NSCoder) -> Self?
-#deprecated
 pub fn UIWindow::init_with_frame(Self, @CoreFoundation.CGRect) -> Self
 pub fn UIWindow::init_with_window_scene(Self, UIWindowScene) -> Self
 pub fn UIWindow::initialize() -> Unit
@@ -62800,7 +62760,6 @@ pub fn UIWindow::mtm(Self) -> @Objc2Runtime.MainThreadMarker
 pub fn UIWindow::new() -> Self
 pub fn UIWindow::new_on_main(@Objc2Runtime.MainThreadMarker) -> Self
 pub fn UIWindow::new_with_coder(@Foundation.NSCoder) -> Self?
-#deprecated
 pub fn UIWindow::new_with_frame(@CoreFoundation.CGRect) -> Self
 pub fn UIWindow::new_with_window_scene(UIWindowScene) -> Self
 pub fn UIWindow::not_equal(Self, Self) -> Bool
@@ -62914,7 +62873,6 @@ pub fn[S : @Foundation.ToNSString] UIWindowScene::clear_text_input_context_ident
 pub fn UIWindowScene::closure_confirmation(Self) -> UISceneClosureConfirmation? raise @Objc2Runtime.CocoaError
 pub fn UIWindowScene::closure_confirmation_available() -> Bool
 pub fn UIWindowScene::conforms_to_protocol(@Foundation.NSObject) -> Bool
-#deprecated
 pub fn UIWindowScene::coordinate_space(Self) -> @Foundation.NSObject
 pub fn UIWindowScene::debug_description() -> String?
 pub fn UIWindowScene::description() -> String?
@@ -62931,7 +62889,6 @@ pub fn UIWindowScene::init_with_session(Self, UISceneSession, connection_options
 pub fn UIWindowScene::initialize() -> Unit
 pub fn UIWindowScene::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
 pub fn UIWindowScene::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
-#deprecated
 pub fn UIWindowScene::interface_orientation(Self) -> UIInterfaceOrientation
 pub fn UIWindowScene::is_full_screen(Self) -> Bool
 pub fn UIWindowScene::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
@@ -63229,7 +63186,6 @@ pub fn UIWindowSceneDelegate::supported_interface_orientations_for_window_scene_
 pub fn UIWindowSceneDelegate::tap(Self, (Self) -> Unit) -> Self
 pub fn UIWindowSceneDelegate::to_string(Self) -> String
 pub fn UIWindowSceneDelegate::window(Self) -> UIWindow?
-#deprecated
 pub fn UIWindowSceneDelegate::window_scene_did_update_coordinate_space(Self, UIWindowScene, @Foundation.NSObject, interface_orientation~ : UIInterfaceOrientation, trait_collection~ : UITraitCollection) -> Unit
 pub fn UIWindowSceneDelegate::window_scene_did_update_effective_geometry(Self, UIWindowScene, UIWindowSceneGeometry) -> Unit raise @Objc2Runtime.CocoaError
 pub fn UIWindowSceneDelegate::window_scene_did_update_effective_geometry_available() -> Bool
@@ -63825,99 +63781,72 @@ pub impl IsUIWindowScenePlacement for UIWindowScenePushPlacement
 pub impl IsUIWindowScenePushPlacement for UIWindowScenePushPlacement
 
 pub struct UIWindowSceneReplacePlacement(@Objc2Runtime.Object)
-#deprecated
 pub fn UIWindowSceneReplacePlacement::access_instance_variables_directly() -> Bool raise @Objc2Runtime.CocoaError
 pub fn UIWindowSceneReplacePlacement::access_instance_variables_directly_available() -> Bool
 pub fn UIWindowSceneReplacePlacement::adopt(@Objc2Runtime.NullableObject) -> Self?
-#deprecated
 pub fn UIWindowSceneReplacePlacement::alloc() -> Self raise @Objc2Runtime.CocoaError
 pub fn UIWindowSceneReplacePlacement::alloc_available() -> Bool
 pub fn UIWindowSceneReplacePlacement::as_nsobject(Self) -> @Foundation.NSObject
 pub fn UIWindowSceneReplacePlacement::as_object(Self) -> @Objc2Runtime.Object
 pub fn UIWindowSceneReplacePlacement::as_uiwindowsceneplacement(Self) -> UIWindowScenePlacement
 pub fn UIWindowSceneReplacePlacement::as_uiwindowscenereplaceplacement(Self) -> Self
-#deprecated
 pub fn[S : @Foundation.ToNSString] UIWindowSceneReplacePlacement::automatically_notifies_observers_for_key(S) -> Bool raise @Objc2Runtime.CocoaError
 pub fn UIWindowSceneReplacePlacement::automatically_notifies_observers_for_key_available() -> Bool
-#deprecated
 pub fn UIWindowSceneReplacePlacement::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
 pub fn UIWindowSceneReplacePlacement::cancel_previous_perform_requests_with_target_available() -> Bool
-#deprecated
 pub fn UIWindowSceneReplacePlacement::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
 pub fn UIWindowSceneReplacePlacement::cancel_previous_perform_requests_with_target_selector_available() -> Bool
 pub fn[S : @Objc2Runtime.ObjCObject] UIWindowSceneReplacePlacement::cast(S) -> Self?
-#deprecated
 pub fn UIWindowSceneReplacePlacement::class() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
 pub fn UIWindowSceneReplacePlacement::class_available() -> Bool
-#deprecated
 pub fn UIWindowSceneReplacePlacement::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
 pub fn UIWindowSceneReplacePlacement::class_fallbacks_for_keyed_archiver_available() -> Bool
-#deprecated
 pub fn UIWindowSceneReplacePlacement::class_for_keyed_unarchiver() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
 pub fn UIWindowSceneReplacePlacement::class_for_keyed_unarchiver_available() -> Bool
-#deprecated
 pub fn UIWindowSceneReplacePlacement::conforms_to_protocol(@Foundation.NSObject) -> Bool raise @Objc2Runtime.CocoaError
 pub fn UIWindowSceneReplacePlacement::conforms_to_protocol_available() -> Bool
-#deprecated
 pub fn UIWindowSceneReplacePlacement::debug_description() -> String? raise @Objc2Runtime.CocoaError
 pub fn UIWindowSceneReplacePlacement::debug_description_available() -> Bool
-#deprecated
 pub fn UIWindowSceneReplacePlacement::description() -> String? raise @Objc2Runtime.CocoaError
 pub fn UIWindowSceneReplacePlacement::description_available() -> Bool
 pub fn UIWindowSceneReplacePlacement::equal(Self, Self) -> Bool
 pub fn UIWindowSceneReplacePlacement::from_object(@Objc2Runtime.Object) -> Self
-#deprecated
 pub fn UIWindowSceneReplacePlacement::hash() -> UInt64 raise @Objc2Runtime.CocoaError
 pub fn UIWindowSceneReplacePlacement::hash_available() -> Bool
 pub fn UIWindowSceneReplacePlacement::hash_combine(Self, Hasher) -> Unit
-#deprecated
 pub fn UIWindowSceneReplacePlacement::init(Self) -> Self raise @Objc2Runtime.CocoaError
 pub fn UIWindowSceneReplacePlacement::init_available() -> Bool
-#deprecated
 pub fn UIWindowSceneReplacePlacement::initialize() -> Unit raise @Objc2Runtime.CocoaError
 pub fn UIWindowSceneReplacePlacement::initialize_available() -> Bool
-#deprecated
 pub fn UIWindowSceneReplacePlacement::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature? raise @Objc2Runtime.CocoaError
 pub fn UIWindowSceneReplacePlacement::instance_method_signature_for_selector_available() -> Bool
-#deprecated
 pub fn UIWindowSceneReplacePlacement::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
 pub fn UIWindowSceneReplacePlacement::instances_respond_to_selector_available() -> Bool
-#deprecated
 pub fn UIWindowSceneReplacePlacement::is_subclass_of_class(@Objc2Runtime.Class) -> Bool raise @Objc2Runtime.CocoaError
 pub fn UIWindowSceneReplacePlacement::is_subclass_of_class_available() -> Bool
-#deprecated
 pub fn[S : @Foundation.ToNSString] UIWindowSceneReplacePlacement::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
 pub fn UIWindowSceneReplacePlacement::key_paths_for_values_affecting_value_for_key_available() -> Bool
-#deprecated
 pub fn UIWindowSceneReplacePlacement::load() -> Unit raise @Objc2Runtime.CocoaError
 pub fn UIWindowSceneReplacePlacement::load_available() -> Bool
-#deprecated
 pub fn UIWindowSceneReplacePlacement::new() -> Self raise @Objc2Runtime.CocoaError
 pub fn UIWindowSceneReplacePlacement::new_available() -> Bool
 pub fn UIWindowSceneReplacePlacement::not_equal(Self, Self) -> Bool
 pub fn UIWindowSceneReplacePlacement::output(Self, &Logger) -> Unit
-#deprecated
 pub fn UIWindowSceneReplacePlacement::placement_to_replace_scene_session(UISceneSession) -> Self raise @Objc2Runtime.CocoaError
 pub fn UIWindowSceneReplacePlacement::placement_to_replace_scene_session_available() -> Bool
-#deprecated
 pub fn UIWindowSceneReplacePlacement::resolve_class_method(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
 pub fn UIWindowSceneReplacePlacement::resolve_class_method_available() -> Bool
-#deprecated
 pub fn UIWindowSceneReplacePlacement::resolve_instance_method(@Objc2Runtime.Sel) -> Bool raise @Objc2Runtime.CocoaError
 pub fn UIWindowSceneReplacePlacement::resolve_instance_method_available() -> Bool
-#deprecated
 pub fn UIWindowSceneReplacePlacement::set_version(Int64) -> Unit raise @Objc2Runtime.CocoaError
 pub fn UIWindowSceneReplacePlacement::set_version_available() -> Bool
 pub fn UIWindowSceneReplacePlacement::static_class() -> @Objc2Runtime.Class?
-#deprecated
 pub fn UIWindowSceneReplacePlacement::superclass() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
 pub fn UIWindowSceneReplacePlacement::superclass_available() -> Bool
 pub fn UIWindowSceneReplacePlacement::tap(Self, (Self) -> Unit) -> Self
 pub fn UIWindowSceneReplacePlacement::to_string(Self) -> String
-#deprecated
 pub fn UIWindowSceneReplacePlacement::use_stored_accessor() -> Bool raise @Objc2Runtime.CocoaError
 pub fn UIWindowSceneReplacePlacement::use_stored_accessor_available() -> Bool
-#deprecated
 pub fn UIWindowSceneReplacePlacement::version() -> Int64 raise @Objc2Runtime.CocoaError
 pub fn UIWindowSceneReplacePlacement::version_available() -> Bool
 pub impl Eq for UIWindowSceneReplacePlacement
@@ -64407,7 +64336,6 @@ pub fn UIWritingToolsCoordinatorDelegate::writing_tools_coordinator_requests_pre
 pub fn UIWritingToolsCoordinatorDelegate::writing_tools_coordinator_requests_preview_for_text_animation_of_range_raw_available() -> Bool
 pub fn UIWritingToolsCoordinatorDelegate::writing_tools_coordinator_requests_preview_for_text_animation_raw(Self, UIWritingToolsCoordinator, UIWritingToolsCoordinatorTextAnimation, of_range~ : @Foundation.NSRange, in_context~ : UIWritingToolsCoordinatorContext, completion~ : @Objc2Runtime.Block) -> Unit raise @Objc2Runtime.CocoaError
 pub fn UIWritingToolsCoordinatorDelegate::writing_tools_coordinator_requests_preview_for_text_animation_raw_available() -> Bool
-#deprecated
 pub fn UIWritingToolsCoordinatorDelegate::writing_tools_coordinator_requests_range_in_context_with_identifier_for_point(Self, UIWritingToolsCoordinator, @CoreFoundation.CGPoint, (@Foundation.NSRange, @Foundation.NSUUID) -> Unit) -> Unit raise @Objc2Runtime.CocoaError
 pub fn UIWritingToolsCoordinatorDelegate::writing_tools_coordinator_requests_range_in_context_with_identifier_for_point_raw(Self, UIWritingToolsCoordinator, @CoreFoundation.CGPoint, @Objc2Runtime.Block) -> Unit raise @Objc2Runtime.CocoaError
 pub fn UIWritingToolsCoordinatorDelegate::writing_tools_coordinator_requests_range_in_context_with_identifier_for_point_raw_available() -> Bool

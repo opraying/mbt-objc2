@@ -257,6 +257,7 @@ static void (*p_tokenize)(CXTranslationUnit, CXSourceRange, CXToken **,
                           unsigned *);
 static void (*p_disposeTokens)(CXTranslationUnit, CXToken *, unsigned);
 static CXString (*p_getTokenSpelling)(CXTranslationUnit, CXToken);
+static CXTranslationUnit (*p_cursorTU)(CXCursor);
 static unsigned (*p_isMacroFunctionLike)(CXCursor);
 static unsigned (*p_isFromMainFile)(CXSourceLocation);
 static CXType (*p_getCanonicalType)(CXType);
@@ -618,6 +619,8 @@ static int load_syms(char *err, size_t errlen) {
                          unsigned *))dlsym(g_lib, "clang_tokenize");
   p_disposeTokens = (void (*)(CXTranslationUnit, CXToken *, unsigned))dlsym(
       g_lib, "clang_disposeTokens");
+  p_cursorTU = (CXTranslationUnit(*)(CXCursor))dlsym(
+      g_lib, "clang_Cursor_getTranslationUnit");
   p_getTokenSpelling = (CXString(*)(CXTranslationUnit, CXToken))dlsym(
       g_lib, "clang_getTokenSpelling");
   p_isMacroFunctionLike =
@@ -1215,6 +1218,49 @@ static void av_note_msg(char *msg, size_t cap, const char *s) {
   snprintf(msg, cap, "%s", s);
 }
 
+/* `API_DEPRECATED_WITH_REPLACEMENT("newName", …)`: libclang drops the
+ * replacement, so read it from the declaration's tokens into `msg` as
+ * "Use newName instead." (only when no message was found). */
+static void av_replacement(CXCursor cursor, char *msg, size_t cap) {
+  CXTranslationUnit tu;
+  CXToken *tokens = NULL;
+  unsigned n = 0, i;
+  int state = 0;
+  if (msg == NULL || cap == 0 || msg[0] != '\0' || p_cursorTU == NULL ||
+      p_getCursorExtent == NULL || p_tokenize == NULL ||
+      p_disposeTokens == NULL || p_getTokenSpelling == NULL) {
+    return;
+  }
+  tu = p_cursorTU(cursor);
+  if (tu == NULL) {
+    return;
+  }
+  p_tokenize(tu, p_getCursorExtent(cursor), &tokens, &n);
+  for (i = 0; tokens != NULL && i < n && state < 3; i++) {
+    CXString s = p_getTokenSpelling(tu, tokens[i]);
+    const char *sp = p_getCString(s);
+    size_t sl = sp ? strlen(sp) : 0;
+    if (state == 0) {
+      if (sl >= 27 && strcmp(sp + sl - 27, "DEPRECATED_WITH_REPLACEMENT") == 0) {
+        state = 1;
+      }
+    } else if (state == 1) {
+      state = (strcmp(sp, "(") == 0) ? 2 : 0;
+    } else if (sl >= 2 && sp[0] == '"' && sp[sl - 1] == '"') {
+      if (sl > 2) {
+        snprintf(msg, cap, "Use %.*s instead.", (int)(sl - 2), sp + 1);
+      }
+      state = 3;
+    } else {
+      state = 0;
+    }
+    p_disposeString(s);
+  }
+  if (tokens != NULL) {
+    p_disposeTokens(tu, tokens, n);
+  }
+}
+
 /* Fills `out` from the declaration's own attributes; returns how many
  * platforms it names. `msg` (optional) receives the first deprecation
  * message; `*always_dep` is set by a platform-less `deprecated` attribute
@@ -1315,6 +1361,15 @@ static int emit_avail(buf_t *b, CXCursor cursor) {
           own[i].unavail |= parent[i].unavail;
         }
       }
+    }
+  }
+  if (msg[0] == '\0') {
+    int has_dep = always;
+    for (i = 0; i < AV_N; i++) {
+      has_dep |= own[i].set && own[i].dep > 0;
+    }
+    if (has_dep) {
+      av_replacement(cursor, msg, sizeof msg);
     }
   }
   for (i = 0; ok && i < AV_N; i++) {

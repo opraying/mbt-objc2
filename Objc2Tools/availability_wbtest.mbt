@@ -215,11 +215,15 @@ test "sdk_dep: full, partial, to-be-deprecated, platform-less, class member" {
   // A member inherits its class's deprecation and message.
   inspect(
     avail_req(docs, "method:Old -m", Some("class:Old")).unwrap().doc().unwrap(),
-    content="Deprecated (SDK): macOS 27.0, iOS 27.0. Use Network framework instead.",
+    content=(
+      #|Deprecated in macOS 27.0, iOS 27.0, newer than the minimum OS (no warning while older systems are supported). Use Network framework instead.
+    ),
   )
   inspect(
     class_avail_doc(docs, "Old").unwrap(),
-    content="Deprecated in the SDK: macOS 27.0, iOS 27.0. Use Network framework instead.",
+    content=(
+      #|Deprecated in macOS 27.0, iOS 27.0, newer than the minimum OS (no warning while older systems are supported). Use Network framework instead.
+    ),
   )
 }
 

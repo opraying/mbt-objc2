@@ -2634,90 +2634,58 @@ pub impl Show for INAddMediaMediaItemUnsupportedReason
 pub impl @Objc2Runtime.CEnum for INAddMediaMediaItemUnsupportedReason
 
 pub struct INAddTasksIntent(@Objc2Runtime.Object)
-#deprecated
 pub fn INAddTasksIntent::access_instance_variables_directly() -> Bool
 pub fn INAddTasksIntent::adopt(@Objc2Runtime.NullableObject) -> Self?
-#deprecated
 pub fn INAddTasksIntent::alloc() -> Self
 pub fn INAddTasksIntent::as_inaddtasksintent(Self) -> Self
 pub fn INAddTasksIntent::as_inintent(Self) -> INIntent
 pub fn INAddTasksIntent::as_nsobject(Self) -> @Foundation.NSObject
 pub fn INAddTasksIntent::as_nssecurecoding(Self) -> @Foundation.NSSecureCoding
 pub fn INAddTasksIntent::as_object(Self) -> @Objc2Runtime.Object
-#deprecated
 pub fn[S : @Foundation.ToNSString] INAddTasksIntent::automatically_notifies_observers_for_key(S) -> Bool
-#deprecated
 pub fn INAddTasksIntent::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
-#deprecated
 pub fn INAddTasksIntent::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
 pub fn[S : @Objc2Runtime.ObjCObject] INAddTasksIntent::cast(S) -> Self?
-#deprecated
 pub fn INAddTasksIntent::class() -> @Objc2Runtime.Class
-#deprecated
 pub fn INAddTasksIntent::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
-#deprecated
 pub fn INAddTasksIntent::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
-#deprecated
 pub fn INAddTasksIntent::conforms_to_protocol(@Foundation.NSObject) -> Bool
-#deprecated
 pub fn INAddTasksIntent::debug_description() -> String?
-#deprecated
 pub fn INAddTasksIntent::description() -> String?
 pub fn INAddTasksIntent::equal(Self, Self) -> Bool
 pub fn INAddTasksIntent::from_object(@Objc2Runtime.Object) -> Self
-#deprecated
 pub fn INAddTasksIntent::hash() -> UInt64
 pub fn INAddTasksIntent::hash_combine(Self, Hasher) -> Unit
-#deprecated
 pub fn INAddTasksIntent::init(Self) -> Self
 #deprecated
 pub fn INAddTasksIntent::init_with_target_task_list(Self, target_task_list? : INTaskList, task_titles? : @Foundation.NSArrayOf[INSpeakableString], spatial_event_trigger? : INSpatialEventTrigger, temporal_event_trigger? : INTemporalEventTrigger) -> Self
 pub fn INAddTasksIntent::init_with_target_task_list_task_titles(Self, INTaskList?, @Foundation.NSArrayOf[INSpeakableString]?, spatial_event_trigger~ : INSpatialEventTrigger?, temporal_event_trigger~ : INTemporalEventTrigger?, priority~ : INTaskPriority) -> Self
-#deprecated
 pub fn INAddTasksIntent::initialize() -> Unit
-#deprecated
 pub fn INAddTasksIntent::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
-#deprecated
 pub fn INAddTasksIntent::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
-#deprecated
 pub fn INAddTasksIntent::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
-#deprecated
 pub fn[S : @Foundation.ToNSString] INAddTasksIntent::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
-#deprecated
 pub fn INAddTasksIntent::load() -> Unit
-#deprecated
 pub fn INAddTasksIntent::new() -> Self
 pub fn INAddTasksIntent::new_with_target_task_list(target_task_list? : INTaskList, task_titles? : @Foundation.NSArrayOf[INSpeakableString], spatial_event_trigger? : INSpatialEventTrigger, temporal_event_trigger? : INTemporalEventTrigger) -> Self
 pub fn INAddTasksIntent::new_with_target_task_list_task_titles(INTaskList?, @Foundation.NSArrayOf[INSpeakableString]?, spatial_event_trigger~ : INSpatialEventTrigger?, temporal_event_trigger~ : INTemporalEventTrigger?, priority~ : INTaskPriority) -> Self
 pub fn INAddTasksIntent::not_equal(Self, Self) -> Bool
 pub fn INAddTasksIntent::output(Self, &Logger) -> Unit
 pub fn INAddTasksIntent::priority(Self) -> INTaskPriority
-#deprecated
 pub fn INAddTasksIntent::resolve_class_method(@Objc2Runtime.Sel) -> Bool
-#deprecated
 pub fn INAddTasksIntent::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
-#deprecated
 pub fn[S : @Foundation.ToNSString] INAddTasksIntent::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
-#deprecated
 pub fn INAddTasksIntent::set_version(Int64) -> Unit
-#deprecated
 pub fn INAddTasksIntent::spatial_event_trigger(Self) -> INSpatialEventTrigger?
 pub fn INAddTasksIntent::static_class() -> @Objc2Runtime.Class?
-#deprecated
 pub fn INAddTasksIntent::superclass() -> @Objc2Runtime.Class
-#deprecated
 pub fn INAddTasksIntent::supports_secure_coding() -> Bool
 pub fn INAddTasksIntent::tap(Self, (Self) -> Unit) -> Self
-#deprecated
 pub fn INAddTasksIntent::target_task_list(Self) -> INTaskList?
-#deprecated
 pub fn INAddTasksIntent::task_titles(Self) -> @Foundation.NSArrayOf[INSpeakableString]?
-#deprecated
 pub fn INAddTasksIntent::temporal_event_trigger(Self) -> INTemporalEventTrigger?
 pub fn INAddTasksIntent::to_string(Self) -> String
-#deprecated
 pub fn INAddTasksIntent::use_stored_accessor() -> Bool
-#deprecated
 pub fn INAddTasksIntent::version() -> Int64
 pub impl Eq for INAddTasksIntent
 pub impl Hash for INAddTasksIntent
@@ -2732,16 +2700,12 @@ pub fn INAddTasksIntentHandling::adopt(@Objc2Runtime.NullableObject) -> Self?
 pub fn INAddTasksIntentHandling::as_inaddtasksintenthandling(Self) -> Self
 pub fn INAddTasksIntentHandling::as_object(Self) -> @Objc2Runtime.Object
 pub fn[S : @Objc2Runtime.ObjCObject] INAddTasksIntentHandling::cast(S) -> Self?
-#deprecated
 pub fn INAddTasksIntentHandling::confirm_add_tasks(Self, INAddTasksIntent, (INAddTasksIntentResponse) -> Unit) -> Unit
-#deprecated
 pub async fn INAddTasksIntentHandling::confirm_add_tasks_async(Self, INAddTasksIntent) -> INAddTasksIntentResponse? raise @Objc2Runtime.CocoaError
 pub fn INAddTasksIntentHandling::confirm_add_tasks_raw(Self, INAddTasksIntent, @Objc2Runtime.Block) -> Unit
 pub fn INAddTasksIntentHandling::equal(Self, Self) -> Bool
 pub fn INAddTasksIntentHandling::from_object(@Objc2Runtime.Object) -> Self
-#deprecated
 pub fn INAddTasksIntentHandling::handle_add_tasks(Self, INAddTasksIntent, (INAddTasksIntentResponse) -> Unit) -> Unit
-#deprecated
 pub async fn INAddTasksIntentHandling::handle_add_tasks_async(Self, INAddTasksIntent) -> INAddTasksIntentResponse? raise @Objc2Runtime.CocoaError
 pub fn INAddTasksIntentHandling::handle_add_tasks_raw(Self, INAddTasksIntent, @Objc2Runtime.Block) -> Unit
 pub fn INAddTasksIntentHandling::hash(Self) -> Int32
@@ -2761,27 +2725,19 @@ pub fn INAddTasksIntentHandling::output(Self, &Logger) -> Unit
 pub fn INAddTasksIntentHandling::resolve_priority_for_add_tasks(Self, INAddTasksIntent, (INTaskPriorityResolutionResult) -> Unit) -> Unit
 pub async fn INAddTasksIntentHandling::resolve_priority_for_add_tasks_async(Self, INAddTasksIntent) -> INTaskPriorityResolutionResult? raise @Objc2Runtime.CocoaError
 pub fn INAddTasksIntentHandling::resolve_priority_for_add_tasks_raw(Self, INAddTasksIntent, @Objc2Runtime.Block) -> Unit
-#deprecated
 pub fn INAddTasksIntentHandling::resolve_spatial_event_trigger_for_add_tasks(Self, INAddTasksIntent, (INSpatialEventTriggerResolutionResult) -> Unit) -> Unit
-#deprecated
 pub async fn INAddTasksIntentHandling::resolve_spatial_event_trigger_for_add_tasks_async(Self, INAddTasksIntent) -> INSpatialEventTriggerResolutionResult? raise @Objc2Runtime.CocoaError
 pub fn INAddTasksIntentHandling::resolve_spatial_event_trigger_for_add_tasks_raw(Self, INAddTasksIntent, @Objc2Runtime.Block) -> Unit
-#deprecated
 pub fn INAddTasksIntentHandling::resolve_target_task_list_for_add_tasks(Self, INAddTasksIntent, (INTaskListResolutionResult) -> Unit) -> Unit
-#deprecated
 pub async fn INAddTasksIntentHandling::resolve_target_task_list_for_add_tasks_async(Self, INAddTasksIntent) -> INTaskListResolutionResult? raise @Objc2Runtime.CocoaError
 pub fn INAddTasksIntentHandling::resolve_target_task_list_for_add_tasks_completion(Self, INAddTasksIntent, (INAddTasksTargetTaskListResolutionResult) -> Unit) -> Unit
 pub async fn INAddTasksIntentHandling::resolve_target_task_list_for_add_tasks_completion_async(Self, INAddTasksIntent) -> INAddTasksTargetTaskListResolutionResult? raise @Objc2Runtime.CocoaError
 pub fn INAddTasksIntentHandling::resolve_target_task_list_for_add_tasks_completion_raw(Self, INAddTasksIntent, @Objc2Runtime.Block) -> Unit
 pub fn INAddTasksIntentHandling::resolve_target_task_list_for_add_tasks_raw(Self, INAddTasksIntent, @Objc2Runtime.Block) -> Unit
-#deprecated
 pub fn INAddTasksIntentHandling::resolve_task_titles_for_add_tasks(Self, INAddTasksIntent, (@Foundation.NSArray) -> Unit) -> Unit
-#deprecated
 pub async fn INAddTasksIntentHandling::resolve_task_titles_for_add_tasks_async(Self, INAddTasksIntent) -> @Foundation.NSArray? raise @Objc2Runtime.CocoaError
 pub fn INAddTasksIntentHandling::resolve_task_titles_for_add_tasks_raw(Self, INAddTasksIntent, @Objc2Runtime.Block) -> Unit
-#deprecated
 pub fn INAddTasksIntentHandling::resolve_temporal_event_trigger_for_add_tasks(Self, INAddTasksIntent, (INTemporalEventTriggerResolutionResult) -> Unit) -> Unit
-#deprecated
 pub async fn INAddTasksIntentHandling::resolve_temporal_event_trigger_for_add_tasks_async(Self, INAddTasksIntent) -> INTemporalEventTriggerResolutionResult? raise @Objc2Runtime.CocoaError
 pub fn INAddTasksIntentHandling::resolve_temporal_event_trigger_for_add_tasks_completion(Self, INAddTasksIntent, (INAddTasksTemporalEventTriggerResolutionResult) -> Unit) -> Unit
 pub async fn INAddTasksIntentHandling::resolve_temporal_event_trigger_for_add_tasks_completion_async(Self, INAddTasksIntent) -> INAddTasksTemporalEventTriggerResolutionResult? raise @Objc2Runtime.CocoaError
@@ -2797,87 +2753,54 @@ pub impl IsINAddTasksIntentHandling for INAddTasksIntentHandling
 pub impl @Objc2Runtime.ObjCObject for INAddTasksIntentHandling
 
 pub struct INAddTasksIntentResponse(@Objc2Runtime.Object)
-#deprecated
 pub fn INAddTasksIntentResponse::access_instance_variables_directly() -> Bool
-#deprecated
 pub fn INAddTasksIntentResponse::added_tasks(Self) -> @Foundation.NSArrayOf[INTask]?
 pub fn INAddTasksIntentResponse::adopt(@Objc2Runtime.NullableObject) -> Self?
-#deprecated
 pub fn INAddTasksIntentResponse::alloc() -> Self
 pub fn INAddTasksIntentResponse::as_inaddtasksintentresponse(Self) -> Self
 pub fn INAddTasksIntentResponse::as_inintentresponse(Self) -> INIntentResponse
 pub fn INAddTasksIntentResponse::as_nsobject(Self) -> @Foundation.NSObject
 pub fn INAddTasksIntentResponse::as_nssecurecoding(Self) -> @Foundation.NSSecureCoding
 pub fn INAddTasksIntentResponse::as_object(Self) -> @Objc2Runtime.Object
-#deprecated
 pub fn[S : @Foundation.ToNSString] INAddTasksIntentResponse::automatically_notifies_observers_for_key(S) -> Bool
-#deprecated
 pub fn INAddTasksIntentResponse::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
-#deprecated
 pub fn INAddTasksIntentResponse::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
 pub fn[S : @Objc2Runtime.ObjCObject] INAddTasksIntentResponse::cast(S) -> Self?
-#deprecated
 pub fn INAddTasksIntentResponse::class() -> @Objc2Runtime.Class
-#deprecated
 pub fn INAddTasksIntentResponse::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
-#deprecated
 pub fn INAddTasksIntentResponse::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
-#deprecated
 pub fn INAddTasksIntentResponse::code(Self) -> INAddTasksIntentResponseCode
-#deprecated
 pub fn INAddTasksIntentResponse::conforms_to_protocol(@Foundation.NSObject) -> Bool
-#deprecated
 pub fn INAddTasksIntentResponse::debug_description() -> String?
-#deprecated
 pub fn INAddTasksIntentResponse::description() -> String?
 pub fn INAddTasksIntentResponse::equal(Self, Self) -> Bool
 pub fn INAddTasksIntentResponse::from_object(@Objc2Runtime.Object) -> Self
-#deprecated
 pub fn INAddTasksIntentResponse::hash() -> UInt64
 pub fn INAddTasksIntentResponse::hash_combine(Self, Hasher) -> Unit
-#deprecated
 pub fn INAddTasksIntentResponse::init_with_code(Self, INAddTasksIntentResponseCode, user_activity? : @Foundation.NSUserActivity) -> Self
-#deprecated
 pub fn INAddTasksIntentResponse::initialize() -> Unit
-#deprecated
 pub fn INAddTasksIntentResponse::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
-#deprecated
 pub fn INAddTasksIntentResponse::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
-#deprecated
 pub fn INAddTasksIntentResponse::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
-#deprecated
 pub fn[S : @Foundation.ToNSString] INAddTasksIntentResponse::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
-#deprecated
 pub fn INAddTasksIntentResponse::load() -> Unit
-#deprecated
 pub fn INAddTasksIntentResponse::modified_task_list(Self) -> INTaskList?
-#deprecated
 pub fn INAddTasksIntentResponse::new() -> Self
 pub fn INAddTasksIntentResponse::new_with_code(INAddTasksIntentResponseCode, user_activity? : @Foundation.NSUserActivity) -> Self
 pub fn INAddTasksIntentResponse::not_equal(Self, Self) -> Bool
 pub fn INAddTasksIntentResponse::output(Self, &Logger) -> Unit
-#deprecated
 pub fn INAddTasksIntentResponse::resolve_class_method(@Objc2Runtime.Sel) -> Bool
-#deprecated
 pub fn INAddTasksIntentResponse::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
-#deprecated
 pub fn INAddTasksIntentResponse::set_added_tasks(Self, @Foundation.NSArrayOf[INTask]?) -> Unit
-#deprecated
 pub fn[S : @Foundation.ToNSString] INAddTasksIntentResponse::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
-#deprecated
 pub fn INAddTasksIntentResponse::set_modified_task_list(Self, INTaskList?) -> Unit
-#deprecated
 pub fn INAddTasksIntentResponse::set_version(Int64) -> Unit
 pub fn INAddTasksIntentResponse::static_class() -> @Objc2Runtime.Class?
-#deprecated
 pub fn INAddTasksIntentResponse::superclass() -> @Objc2Runtime.Class
-#deprecated
 pub fn INAddTasksIntentResponse::supports_secure_coding() -> Bool
 pub fn INAddTasksIntentResponse::tap(Self, (Self) -> Unit) -> Self
 pub fn INAddTasksIntentResponse::to_string(Self) -> String
-#deprecated
 pub fn INAddTasksIntentResponse::use_stored_accessor() -> Bool
-#deprecated
 pub fn INAddTasksIntentResponse::version() -> Int64
 pub impl Eq for INAddTasksIntentResponse
 pub impl Hash for INAddTasksIntentResponse
@@ -2933,96 +2856,58 @@ pub impl Show for INAddTasksTargetTaskListConfirmationReason
 pub impl @Objc2Runtime.CEnum for INAddTasksTargetTaskListConfirmationReason
 
 pub struct INAddTasksTargetTaskListResolutionResult(@Objc2Runtime.Object)
-#deprecated
 pub fn INAddTasksTargetTaskListResolutionResult::access_instance_variables_directly() -> Bool
 pub fn INAddTasksTargetTaskListResolutionResult::adopt(@Objc2Runtime.NullableObject) -> Self?
-#deprecated
 pub fn INAddTasksTargetTaskListResolutionResult::alloc() -> Self
 pub fn INAddTasksTargetTaskListResolutionResult::as_inaddtaskstargettasklistresolutionresult(Self) -> Self
 pub fn INAddTasksTargetTaskListResolutionResult::as_inintentresolutionresult(Self) -> INIntentResolutionResult
 pub fn INAddTasksTargetTaskListResolutionResult::as_intasklistresolutionresult(Self) -> INTaskListResolutionResult
 pub fn INAddTasksTargetTaskListResolutionResult::as_nsobject(Self) -> @Foundation.NSObject
 pub fn INAddTasksTargetTaskListResolutionResult::as_object(Self) -> @Objc2Runtime.Object
-#deprecated
 pub fn[S : @Foundation.ToNSString] INAddTasksTargetTaskListResolutionResult::automatically_notifies_observers_for_key(S) -> Bool
-#deprecated
 pub fn INAddTasksTargetTaskListResolutionResult::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
-#deprecated
 pub fn INAddTasksTargetTaskListResolutionResult::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
 pub fn[S : @Objc2Runtime.ObjCObject] INAddTasksTargetTaskListResolutionResult::cast(S) -> Self?
-#deprecated
 pub fn INAddTasksTargetTaskListResolutionResult::class() -> @Objc2Runtime.Class
-#deprecated
 pub fn INAddTasksTargetTaskListResolutionResult::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
-#deprecated
 pub fn INAddTasksTargetTaskListResolutionResult::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
-#deprecated
 pub fn INAddTasksTargetTaskListResolutionResult::confirmation_required_with_item_to_confirm(@Foundation.NSObject, for_reason~ : Int64) -> Self
-#deprecated
 pub fn INAddTasksTargetTaskListResolutionResult::confirmation_required_with_task_list_to_confirm(INTaskList?) -> Self
-#deprecated
 pub fn INAddTasksTargetTaskListResolutionResult::confirmation_required_with_task_list_to_confirm_for_reason(INTaskList?, INAddTasksTargetTaskListConfirmationReason) -> Self
-#deprecated
 pub fn INAddTasksTargetTaskListResolutionResult::conforms_to_protocol(@Foundation.NSObject) -> Bool
-#deprecated
 pub fn INAddTasksTargetTaskListResolutionResult::debug_description() -> String?
-#deprecated
 pub fn INAddTasksTargetTaskListResolutionResult::description() -> String?
-#deprecated
 pub fn INAddTasksTargetTaskListResolutionResult::disambiguation_with_task_lists_to_disambiguate(@Foundation.NSArrayOf[INTaskList]) -> Self
 pub fn INAddTasksTargetTaskListResolutionResult::equal(Self, Self) -> Bool
 pub fn INAddTasksTargetTaskListResolutionResult::from_object(@Objc2Runtime.Object) -> Self
-#deprecated
 pub fn INAddTasksTargetTaskListResolutionResult::hash() -> UInt64
 pub fn INAddTasksTargetTaskListResolutionResult::hash_combine(Self, Hasher) -> Unit
-#deprecated
 pub fn INAddTasksTargetTaskListResolutionResult::init(Self) -> Self
-#deprecated
 pub fn INAddTasksTargetTaskListResolutionResult::init_with_task_list_resolution_result(Self, INTaskListResolutionResult) -> Self
-#deprecated
 pub fn INAddTasksTargetTaskListResolutionResult::initialize() -> Unit
-#deprecated
 pub fn INAddTasksTargetTaskListResolutionResult::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
-#deprecated
 pub fn INAddTasksTargetTaskListResolutionResult::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
-#deprecated
 pub fn INAddTasksTargetTaskListResolutionResult::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
-#deprecated
 pub fn[S : @Foundation.ToNSString] INAddTasksTargetTaskListResolutionResult::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
-#deprecated
 pub fn INAddTasksTargetTaskListResolutionResult::load() -> Unit
-#deprecated
 pub fn INAddTasksTargetTaskListResolutionResult::needs_value() -> Self
-#deprecated
 pub fn INAddTasksTargetTaskListResolutionResult::new() -> Self
-#deprecated
 pub fn INAddTasksTargetTaskListResolutionResult::new_with_task_list_resolution_result(INTaskListResolutionResult) -> Self
 pub fn INAddTasksTargetTaskListResolutionResult::not_equal(Self, Self) -> Bool
-#deprecated
 pub fn INAddTasksTargetTaskListResolutionResult::not_required() -> Self
 pub fn INAddTasksTargetTaskListResolutionResult::output(Self, &Logger) -> Unit
-#deprecated
 pub fn INAddTasksTargetTaskListResolutionResult::resolve_class_method(@Objc2Runtime.Sel) -> Bool
-#deprecated
 pub fn INAddTasksTargetTaskListResolutionResult::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
-#deprecated
 pub fn[S : @Foundation.ToNSString] INAddTasksTargetTaskListResolutionResult::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
-#deprecated
 pub fn INAddTasksTargetTaskListResolutionResult::set_version(Int64) -> Unit
 pub fn INAddTasksTargetTaskListResolutionResult::static_class() -> @Objc2Runtime.Class?
-#deprecated
 pub fn INAddTasksTargetTaskListResolutionResult::success_with_resolved_task_list(INTaskList) -> Self
-#deprecated
 pub fn INAddTasksTargetTaskListResolutionResult::superclass() -> @Objc2Runtime.Class
 pub fn INAddTasksTargetTaskListResolutionResult::tap(Self, (Self) -> Unit) -> Self
 pub fn INAddTasksTargetTaskListResolutionResult::to_string(Self) -> String
-#deprecated
 pub fn INAddTasksTargetTaskListResolutionResult::unsupported() -> Self
-#deprecated
 pub fn INAddTasksTargetTaskListResolutionResult::unsupported_with_reason(Int64) -> Self
-#deprecated
 pub fn INAddTasksTargetTaskListResolutionResult::use_stored_accessor() -> Bool
-#deprecated
 pub fn INAddTasksTargetTaskListResolutionResult::version() -> Int64
 pub impl Eq for INAddTasksTargetTaskListResolutionResult
 pub impl Hash for INAddTasksTargetTaskListResolutionResult
@@ -3034,96 +2919,58 @@ pub impl IsINTaskListResolutionResult for INAddTasksTargetTaskListResolutionResu
 pub impl @Objc2Runtime.ObjCObject for INAddTasksTargetTaskListResolutionResult
 
 pub struct INAddTasksTemporalEventTriggerResolutionResult(@Objc2Runtime.Object)
-#deprecated
 pub fn INAddTasksTemporalEventTriggerResolutionResult::access_instance_variables_directly() -> Bool
 pub fn INAddTasksTemporalEventTriggerResolutionResult::adopt(@Objc2Runtime.NullableObject) -> Self?
-#deprecated
 pub fn INAddTasksTemporalEventTriggerResolutionResult::alloc() -> Self
 pub fn INAddTasksTemporalEventTriggerResolutionResult::as_inaddtaskstemporaleventtriggerresolutionresult(Self) -> Self
 pub fn INAddTasksTemporalEventTriggerResolutionResult::as_inintentresolutionresult(Self) -> INIntentResolutionResult
 pub fn INAddTasksTemporalEventTriggerResolutionResult::as_intemporaleventtriggerresolutionresult(Self) -> INTemporalEventTriggerResolutionResult
 pub fn INAddTasksTemporalEventTriggerResolutionResult::as_nsobject(Self) -> @Foundation.NSObject
 pub fn INAddTasksTemporalEventTriggerResolutionResult::as_object(Self) -> @Objc2Runtime.Object
-#deprecated
 pub fn[S : @Foundation.ToNSString] INAddTasksTemporalEventTriggerResolutionResult::automatically_notifies_observers_for_key(S) -> Bool
-#deprecated
 pub fn INAddTasksTemporalEventTriggerResolutionResult::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
-#deprecated
 pub fn INAddTasksTemporalEventTriggerResolutionResult::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
 pub fn[S : @Objc2Runtime.ObjCObject] INAddTasksTemporalEventTriggerResolutionResult::cast(S) -> Self?
-#deprecated
 pub fn INAddTasksTemporalEventTriggerResolutionResult::class() -> @Objc2Runtime.Class
-#deprecated
 pub fn INAddTasksTemporalEventTriggerResolutionResult::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
-#deprecated
 pub fn INAddTasksTemporalEventTriggerResolutionResult::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
-#deprecated
 pub fn INAddTasksTemporalEventTriggerResolutionResult::confirmation_required_with_item_to_confirm(@Foundation.NSObject, for_reason~ : Int64) -> Self
-#deprecated
 pub fn INAddTasksTemporalEventTriggerResolutionResult::confirmation_required_with_temporal_event_trigger_to_confirm(INTemporalEventTrigger?) -> Self
-#deprecated
 pub fn INAddTasksTemporalEventTriggerResolutionResult::conforms_to_protocol(@Foundation.NSObject) -> Bool
-#deprecated
 pub fn INAddTasksTemporalEventTriggerResolutionResult::debug_description() -> String?
-#deprecated
 pub fn INAddTasksTemporalEventTriggerResolutionResult::description() -> String?
-#deprecated
 pub fn INAddTasksTemporalEventTriggerResolutionResult::disambiguation_with_temporal_event_triggers_to_disambiguate(@Foundation.NSArrayOf[INTemporalEventTrigger]) -> Self
 pub fn INAddTasksTemporalEventTriggerResolutionResult::equal(Self, Self) -> Bool
 pub fn INAddTasksTemporalEventTriggerResolutionResult::from_object(@Objc2Runtime.Object) -> Self
-#deprecated
 pub fn INAddTasksTemporalEventTriggerResolutionResult::hash() -> UInt64
 pub fn INAddTasksTemporalEventTriggerResolutionResult::hash_combine(Self, Hasher) -> Unit
-#deprecated
 pub fn INAddTasksTemporalEventTriggerResolutionResult::init(Self) -> Self
-#deprecated
 pub fn INAddTasksTemporalEventTriggerResolutionResult::init_with_temporal_event_trigger_resolution_result(Self, INTemporalEventTriggerResolutionResult) -> Self
-#deprecated
 pub fn INAddTasksTemporalEventTriggerResolutionResult::initialize() -> Unit
-#deprecated
 pub fn INAddTasksTemporalEventTriggerResolutionResult::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
-#deprecated
 pub fn INAddTasksTemporalEventTriggerResolutionResult::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
-#deprecated
 pub fn INAddTasksTemporalEventTriggerResolutionResult::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
-#deprecated
 pub fn[S : @Foundation.ToNSString] INAddTasksTemporalEventTriggerResolutionResult::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
-#deprecated
 pub fn INAddTasksTemporalEventTriggerResolutionResult::load() -> Unit
-#deprecated
 pub fn INAddTasksTemporalEventTriggerResolutionResult::needs_value() -> Self
-#deprecated
 pub fn INAddTasksTemporalEventTriggerResolutionResult::new() -> Self
-#deprecated
 pub fn INAddTasksTemporalEventTriggerResolutionResult::new_with_temporal_event_trigger_resolution_result(INTemporalEventTriggerResolutionResult) -> Self
 pub fn INAddTasksTemporalEventTriggerResolutionResult::not_equal(Self, Self) -> Bool
-#deprecated
 pub fn INAddTasksTemporalEventTriggerResolutionResult::not_required() -> Self
 pub fn INAddTasksTemporalEventTriggerResolutionResult::output(Self, &Logger) -> Unit
-#deprecated
 pub fn INAddTasksTemporalEventTriggerResolutionResult::resolve_class_method(@Objc2Runtime.Sel) -> Bool
-#deprecated
 pub fn INAddTasksTemporalEventTriggerResolutionResult::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
-#deprecated
 pub fn[S : @Foundation.ToNSString] INAddTasksTemporalEventTriggerResolutionResult::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
-#deprecated
 pub fn INAddTasksTemporalEventTriggerResolutionResult::set_version(Int64) -> Unit
 pub fn INAddTasksTemporalEventTriggerResolutionResult::static_class() -> @Objc2Runtime.Class?
-#deprecated
 pub fn INAddTasksTemporalEventTriggerResolutionResult::success_with_resolved_temporal_event_trigger(INTemporalEventTrigger) -> Self
-#deprecated
 pub fn INAddTasksTemporalEventTriggerResolutionResult::superclass() -> @Objc2Runtime.Class
 pub fn INAddTasksTemporalEventTriggerResolutionResult::tap(Self, (Self) -> Unit) -> Self
 pub fn INAddTasksTemporalEventTriggerResolutionResult::to_string(Self) -> String
-#deprecated
 pub fn INAddTasksTemporalEventTriggerResolutionResult::unsupported() -> Self
-#deprecated
 pub fn INAddTasksTemporalEventTriggerResolutionResult::unsupported_for_reason(INAddTasksTemporalEventTriggerUnsupportedReason) -> Self
-#deprecated
 pub fn INAddTasksTemporalEventTriggerResolutionResult::unsupported_with_reason(Int64) -> Self
-#deprecated
 pub fn INAddTasksTemporalEventTriggerResolutionResult::use_stored_accessor() -> Bool
-#deprecated
 pub fn INAddTasksTemporalEventTriggerResolutionResult::version() -> Int64
 pub impl Eq for INAddTasksTemporalEventTriggerResolutionResult
 pub impl Hash for INAddTasksTemporalEventTriggerResolutionResult
@@ -6404,85 +6251,53 @@ pub impl Show for INConditionalOperator
 pub impl @Objc2Runtime.CEnum for INConditionalOperator
 
 pub struct INCreateNoteIntent(@Objc2Runtime.Object)
-#deprecated
 pub fn INCreateNoteIntent::access_instance_variables_directly() -> Bool
 pub fn INCreateNoteIntent::adopt(@Objc2Runtime.NullableObject) -> Self?
-#deprecated
 pub fn INCreateNoteIntent::alloc() -> Self
 pub fn INCreateNoteIntent::as_increatenoteintent(Self) -> Self
 pub fn INCreateNoteIntent::as_inintent(Self) -> INIntent
 pub fn INCreateNoteIntent::as_nsobject(Self) -> @Foundation.NSObject
 pub fn INCreateNoteIntent::as_nssecurecoding(Self) -> @Foundation.NSSecureCoding
 pub fn INCreateNoteIntent::as_object(Self) -> @Objc2Runtime.Object
-#deprecated
 pub fn[S : @Foundation.ToNSString] INCreateNoteIntent::automatically_notifies_observers_for_key(S) -> Bool
-#deprecated
 pub fn INCreateNoteIntent::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
-#deprecated
 pub fn INCreateNoteIntent::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
 pub fn[S : @Objc2Runtime.ObjCObject] INCreateNoteIntent::cast(S) -> Self?
-#deprecated
 pub fn INCreateNoteIntent::class() -> @Objc2Runtime.Class
-#deprecated
 pub fn INCreateNoteIntent::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
-#deprecated
 pub fn INCreateNoteIntent::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
-#deprecated
 pub fn INCreateNoteIntent::conforms_to_protocol(@Foundation.NSObject) -> Bool
-#deprecated
 pub fn INCreateNoteIntent::content(Self) -> INNoteContent?
-#deprecated
 pub fn INCreateNoteIntent::debug_description() -> String?
-#deprecated
 pub fn INCreateNoteIntent::description() -> String?
 pub fn INCreateNoteIntent::equal(Self, Self) -> Bool
 pub fn INCreateNoteIntent::from_object(@Objc2Runtime.Object) -> Self
-#deprecated
 pub fn INCreateNoteIntent::group_name(Self) -> INSpeakableString?
-#deprecated
 pub fn INCreateNoteIntent::hash() -> UInt64
 pub fn INCreateNoteIntent::hash_combine(Self, Hasher) -> Unit
-#deprecated
 pub fn INCreateNoteIntent::init(Self) -> Self
-#deprecated
 pub fn INCreateNoteIntent::init_with_title(Self, title? : INSpeakableString, content? : INNoteContent, group_name? : INSpeakableString) -> Self
-#deprecated
 pub fn INCreateNoteIntent::initialize() -> Unit
-#deprecated
 pub fn INCreateNoteIntent::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
-#deprecated
 pub fn INCreateNoteIntent::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
-#deprecated
 pub fn INCreateNoteIntent::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
-#deprecated
 pub fn[S : @Foundation.ToNSString] INCreateNoteIntent::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
-#deprecated
 pub fn INCreateNoteIntent::load() -> Unit
-#deprecated
 pub fn INCreateNoteIntent::new() -> Self
 pub fn INCreateNoteIntent::new_with_title(title? : INSpeakableString, content? : INNoteContent, group_name? : INSpeakableString) -> Self
 pub fn INCreateNoteIntent::not_equal(Self, Self) -> Bool
 pub fn INCreateNoteIntent::output(Self, &Logger) -> Unit
-#deprecated
 pub fn INCreateNoteIntent::resolve_class_method(@Objc2Runtime.Sel) -> Bool
-#deprecated
 pub fn INCreateNoteIntent::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
-#deprecated
 pub fn[S : @Foundation.ToNSString] INCreateNoteIntent::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
-#deprecated
 pub fn INCreateNoteIntent::set_version(Int64) -> Unit
 pub fn INCreateNoteIntent::static_class() -> @Objc2Runtime.Class?
-#deprecated
 pub fn INCreateNoteIntent::superclass() -> @Objc2Runtime.Class
-#deprecated
 pub fn INCreateNoteIntent::supports_secure_coding() -> Bool
 pub fn INCreateNoteIntent::tap(Self, (Self) -> Unit) -> Self
-#deprecated
 pub fn INCreateNoteIntent::title(Self) -> INSpeakableString?
 pub fn INCreateNoteIntent::to_string(Self) -> String
-#deprecated
 pub fn INCreateNoteIntent::use_stored_accessor() -> Bool
-#deprecated
 pub fn INCreateNoteIntent::version() -> Int64
 pub impl Eq for INCreateNoteIntent
 pub impl Hash for INCreateNoteIntent
@@ -6497,16 +6312,12 @@ pub fn INCreateNoteIntentHandling::adopt(@Objc2Runtime.NullableObject) -> Self?
 pub fn INCreateNoteIntentHandling::as_increatenoteintenthandling(Self) -> Self
 pub fn INCreateNoteIntentHandling::as_object(Self) -> @Objc2Runtime.Object
 pub fn[S : @Objc2Runtime.ObjCObject] INCreateNoteIntentHandling::cast(S) -> Self?
-#deprecated
 pub fn INCreateNoteIntentHandling::confirm_create_note(Self, INCreateNoteIntent, (INCreateNoteIntentResponse) -> Unit) -> Unit
-#deprecated
 pub async fn INCreateNoteIntentHandling::confirm_create_note_async(Self, INCreateNoteIntent) -> INCreateNoteIntentResponse? raise @Objc2Runtime.CocoaError
 pub fn INCreateNoteIntentHandling::confirm_create_note_raw(Self, INCreateNoteIntent, @Objc2Runtime.Block) -> Unit
 pub fn INCreateNoteIntentHandling::equal(Self, Self) -> Bool
 pub fn INCreateNoteIntentHandling::from_object(@Objc2Runtime.Object) -> Self
-#deprecated
 pub fn INCreateNoteIntentHandling::handle_create_note(Self, INCreateNoteIntent, (INCreateNoteIntentResponse) -> Unit) -> Unit
-#deprecated
 pub async fn INCreateNoteIntentHandling::handle_create_note_async(Self, INCreateNoteIntent) -> INCreateNoteIntentResponse? raise @Objc2Runtime.CocoaError
 pub fn INCreateNoteIntentHandling::handle_create_note_raw(Self, INCreateNoteIntent, @Objc2Runtime.Block) -> Unit
 pub fn INCreateNoteIntentHandling::hash(Self) -> Int32
@@ -6519,19 +6330,13 @@ pub fn INCreateNoteIntentHandling::on_resolve_content_for_create_note(@Objc2Runt
 pub fn INCreateNoteIntentHandling::on_resolve_group_name_for_create_note(@Objc2Runtime.ClassDecl, (Self, INCreateNoteIntent, (INSpeakableStringResolutionResult?) -> Unit) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn INCreateNoteIntentHandling::on_resolve_title_for_create_note(@Objc2Runtime.ClassDecl, (Self, INCreateNoteIntent, (INSpeakableStringResolutionResult?) -> Unit) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn INCreateNoteIntentHandling::output(Self, &Logger) -> Unit
-#deprecated
 pub fn INCreateNoteIntentHandling::resolve_content_for_create_note(Self, INCreateNoteIntent, (INNoteContentResolutionResult) -> Unit) -> Unit
-#deprecated
 pub async fn INCreateNoteIntentHandling::resolve_content_for_create_note_async(Self, INCreateNoteIntent) -> INNoteContentResolutionResult? raise @Objc2Runtime.CocoaError
 pub fn INCreateNoteIntentHandling::resolve_content_for_create_note_raw(Self, INCreateNoteIntent, @Objc2Runtime.Block) -> Unit
-#deprecated
 pub fn INCreateNoteIntentHandling::resolve_group_name_for_create_note(Self, INCreateNoteIntent, (INSpeakableStringResolutionResult) -> Unit) -> Unit
-#deprecated
 pub async fn INCreateNoteIntentHandling::resolve_group_name_for_create_note_async(Self, INCreateNoteIntent) -> INSpeakableStringResolutionResult? raise @Objc2Runtime.CocoaError
 pub fn INCreateNoteIntentHandling::resolve_group_name_for_create_note_raw(Self, INCreateNoteIntent, @Objc2Runtime.Block) -> Unit
-#deprecated
 pub fn INCreateNoteIntentHandling::resolve_title_for_create_note(Self, INCreateNoteIntent, (INSpeakableStringResolutionResult) -> Unit) -> Unit
-#deprecated
 pub async fn INCreateNoteIntentHandling::resolve_title_for_create_note_async(Self, INCreateNoteIntent) -> INSpeakableStringResolutionResult? raise @Objc2Runtime.CocoaError
 pub fn INCreateNoteIntentHandling::resolve_title_for_create_note_raw(Self, INCreateNoteIntent, @Objc2Runtime.Block) -> Unit
 pub fn INCreateNoteIntentHandling::static_class() -> @Objc2Runtime.Class?
@@ -6544,83 +6349,52 @@ pub impl IsINCreateNoteIntentHandling for INCreateNoteIntentHandling
 pub impl @Objc2Runtime.ObjCObject for INCreateNoteIntentHandling
 
 pub struct INCreateNoteIntentResponse(@Objc2Runtime.Object)
-#deprecated
 pub fn INCreateNoteIntentResponse::access_instance_variables_directly() -> Bool
 pub fn INCreateNoteIntentResponse::adopt(@Objc2Runtime.NullableObject) -> Self?
-#deprecated
 pub fn INCreateNoteIntentResponse::alloc() -> Self
 pub fn INCreateNoteIntentResponse::as_increatenoteintentresponse(Self) -> Self
 pub fn INCreateNoteIntentResponse::as_inintentresponse(Self) -> INIntentResponse
 pub fn INCreateNoteIntentResponse::as_nsobject(Self) -> @Foundation.NSObject
 pub fn INCreateNoteIntentResponse::as_nssecurecoding(Self) -> @Foundation.NSSecureCoding
 pub fn INCreateNoteIntentResponse::as_object(Self) -> @Objc2Runtime.Object
-#deprecated
 pub fn[S : @Foundation.ToNSString] INCreateNoteIntentResponse::automatically_notifies_observers_for_key(S) -> Bool
-#deprecated
 pub fn INCreateNoteIntentResponse::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
-#deprecated
 pub fn INCreateNoteIntentResponse::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
 pub fn[S : @Objc2Runtime.ObjCObject] INCreateNoteIntentResponse::cast(S) -> Self?
-#deprecated
 pub fn INCreateNoteIntentResponse::class() -> @Objc2Runtime.Class
-#deprecated
 pub fn INCreateNoteIntentResponse::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
-#deprecated
 pub fn INCreateNoteIntentResponse::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
-#deprecated
 pub fn INCreateNoteIntentResponse::code(Self) -> INCreateNoteIntentResponseCode
-#deprecated
 pub fn INCreateNoteIntentResponse::conforms_to_protocol(@Foundation.NSObject) -> Bool
-#deprecated
 pub fn INCreateNoteIntentResponse::created_note(Self) -> INNote?
-#deprecated
 pub fn INCreateNoteIntentResponse::debug_description() -> String?
-#deprecated
 pub fn INCreateNoteIntentResponse::description() -> String?
 pub fn INCreateNoteIntentResponse::equal(Self, Self) -> Bool
 pub fn INCreateNoteIntentResponse::from_object(@Objc2Runtime.Object) -> Self
-#deprecated
 pub fn INCreateNoteIntentResponse::hash() -> UInt64
 pub fn INCreateNoteIntentResponse::hash_combine(Self, Hasher) -> Unit
-#deprecated
 pub fn INCreateNoteIntentResponse::init_with_code(Self, INCreateNoteIntentResponseCode, user_activity? : @Foundation.NSUserActivity) -> Self
-#deprecated
 pub fn INCreateNoteIntentResponse::initialize() -> Unit
-#deprecated
 pub fn INCreateNoteIntentResponse::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
-#deprecated
 pub fn INCreateNoteIntentResponse::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
-#deprecated
 pub fn INCreateNoteIntentResponse::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
-#deprecated
 pub fn[S : @Foundation.ToNSString] INCreateNoteIntentResponse::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
-#deprecated
 pub fn INCreateNoteIntentResponse::load() -> Unit
-#deprecated
 pub fn INCreateNoteIntentResponse::new() -> Self
 pub fn INCreateNoteIntentResponse::new_with_code(INCreateNoteIntentResponseCode, user_activity? : @Foundation.NSUserActivity) -> Self
 pub fn INCreateNoteIntentResponse::not_equal(Self, Self) -> Bool
 pub fn INCreateNoteIntentResponse::output(Self, &Logger) -> Unit
-#deprecated
 pub fn INCreateNoteIntentResponse::resolve_class_method(@Objc2Runtime.Sel) -> Bool
-#deprecated
 pub fn INCreateNoteIntentResponse::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
-#deprecated
 pub fn INCreateNoteIntentResponse::set_created_note(Self, INNote?) -> Unit
-#deprecated
 pub fn[S : @Foundation.ToNSString] INCreateNoteIntentResponse::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
-#deprecated
 pub fn INCreateNoteIntentResponse::set_version(Int64) -> Unit
 pub fn INCreateNoteIntentResponse::static_class() -> @Objc2Runtime.Class?
-#deprecated
 pub fn INCreateNoteIntentResponse::superclass() -> @Objc2Runtime.Class
-#deprecated
 pub fn INCreateNoteIntentResponse::supports_secure_coding() -> Bool
 pub fn INCreateNoteIntentResponse::tap(Self, (Self) -> Unit) -> Self
 pub fn INCreateNoteIntentResponse::to_string(Self) -> String
-#deprecated
 pub fn INCreateNoteIntentResponse::use_stored_accessor() -> Bool
-#deprecated
 pub fn INCreateNoteIntentResponse::version() -> Int64
 pub impl Eq for INCreateNoteIntentResponse
 pub impl Hash for INCreateNoteIntentResponse
@@ -7354,87 +7128,53 @@ pub impl Show for INDateSearchType
 pub impl @Objc2Runtime.CEnum for INDateSearchType
 
 pub struct INDateSearchTypeResolutionResult(@Objc2Runtime.Object)
-#deprecated
 pub fn INDateSearchTypeResolutionResult::access_instance_variables_directly() -> Bool
 pub fn INDateSearchTypeResolutionResult::adopt(@Objc2Runtime.NullableObject) -> Self?
-#deprecated
 pub fn INDateSearchTypeResolutionResult::alloc() -> Self
 pub fn INDateSearchTypeResolutionResult::as_indatesearchtyperesolutionresult(Self) -> Self
 pub fn INDateSearchTypeResolutionResult::as_inintentresolutionresult(Self) -> INIntentResolutionResult
 pub fn INDateSearchTypeResolutionResult::as_nsobject(Self) -> @Foundation.NSObject
 pub fn INDateSearchTypeResolutionResult::as_object(Self) -> @Objc2Runtime.Object
-#deprecated
 pub fn[S : @Foundation.ToNSString] INDateSearchTypeResolutionResult::automatically_notifies_observers_for_key(S) -> Bool
-#deprecated
 pub fn INDateSearchTypeResolutionResult::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
-#deprecated
 pub fn INDateSearchTypeResolutionResult::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
 pub fn[S : @Objc2Runtime.ObjCObject] INDateSearchTypeResolutionResult::cast(S) -> Self?
-#deprecated
 pub fn INDateSearchTypeResolutionResult::class() -> @Objc2Runtime.Class
-#deprecated
 pub fn INDateSearchTypeResolutionResult::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
-#deprecated
 pub fn INDateSearchTypeResolutionResult::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
-#deprecated
 pub fn INDateSearchTypeResolutionResult::confirmation_required_with_date_search_type_to_confirm(INDateSearchType) -> Self
-#deprecated
 pub fn INDateSearchTypeResolutionResult::confirmation_required_with_item_to_confirm(@Foundation.NSObject, for_reason~ : Int64) -> Self
-#deprecated
 pub fn INDateSearchTypeResolutionResult::conforms_to_protocol(@Foundation.NSObject) -> Bool
-#deprecated
 pub fn INDateSearchTypeResolutionResult::debug_description() -> String?
-#deprecated
 pub fn INDateSearchTypeResolutionResult::description() -> String?
 pub fn INDateSearchTypeResolutionResult::equal(Self, Self) -> Bool
 pub fn INDateSearchTypeResolutionResult::from_object(@Objc2Runtime.Object) -> Self
-#deprecated
 pub fn INDateSearchTypeResolutionResult::hash() -> UInt64
 pub fn INDateSearchTypeResolutionResult::hash_combine(Self, Hasher) -> Unit
-#deprecated
 pub fn INDateSearchTypeResolutionResult::init(Self) -> Self
-#deprecated
 pub fn INDateSearchTypeResolutionResult::initialize() -> Unit
-#deprecated
 pub fn INDateSearchTypeResolutionResult::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
-#deprecated
 pub fn INDateSearchTypeResolutionResult::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
-#deprecated
 pub fn INDateSearchTypeResolutionResult::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
-#deprecated
 pub fn[S : @Foundation.ToNSString] INDateSearchTypeResolutionResult::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
-#deprecated
 pub fn INDateSearchTypeResolutionResult::load() -> Unit
-#deprecated
 pub fn INDateSearchTypeResolutionResult::needs_value() -> Self
-#deprecated
 pub fn INDateSearchTypeResolutionResult::new() -> Self
 pub fn INDateSearchTypeResolutionResult::not_equal(Self, Self) -> Bool
-#deprecated
 pub fn INDateSearchTypeResolutionResult::not_required() -> Self
 pub fn INDateSearchTypeResolutionResult::output(Self, &Logger) -> Unit
-#deprecated
 pub fn INDateSearchTypeResolutionResult::resolve_class_method(@Objc2Runtime.Sel) -> Bool
-#deprecated
 pub fn INDateSearchTypeResolutionResult::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
-#deprecated
 pub fn[S : @Foundation.ToNSString] INDateSearchTypeResolutionResult::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
-#deprecated
 pub fn INDateSearchTypeResolutionResult::set_version(Int64) -> Unit
 pub fn INDateSearchTypeResolutionResult::static_class() -> @Objc2Runtime.Class?
-#deprecated
 pub fn INDateSearchTypeResolutionResult::success_with_resolved_date_search_type(INDateSearchType) -> Self
-#deprecated
 pub fn INDateSearchTypeResolutionResult::superclass() -> @Objc2Runtime.Class
 pub fn INDateSearchTypeResolutionResult::tap(Self, (Self) -> Unit) -> Self
 pub fn INDateSearchTypeResolutionResult::to_string(Self) -> String
-#deprecated
 pub fn INDateSearchTypeResolutionResult::unsupported() -> Self
-#deprecated
 pub fn INDateSearchTypeResolutionResult::unsupported_with_reason(Int64) -> Self
-#deprecated
 pub fn INDateSearchTypeResolutionResult::use_stored_accessor() -> Bool
-#deprecated
 pub fn INDateSearchTypeResolutionResult::version() -> Int64
 pub impl Eq for INDateSearchTypeResolutionResult
 pub impl Hash for INDateSearchTypeResolutionResult
@@ -10813,82 +10553,51 @@ pub impl IsINImage for INImage
 pub impl @Objc2Runtime.ObjCObject for INImage
 
 pub struct INImageNoteContent(@Objc2Runtime.Object)
-#deprecated
 pub fn INImageNoteContent::access_instance_variables_directly() -> Bool
 pub fn INImageNoteContent::adopt(@Objc2Runtime.NullableObject) -> Self?
-#deprecated
 pub fn INImageNoteContent::alloc() -> Self
 pub fn INImageNoteContent::as_inimagenotecontent(Self) -> Self
 pub fn INImageNoteContent::as_innotecontent(Self) -> INNoteContent
 pub fn INImageNoteContent::as_nsobject(Self) -> @Foundation.NSObject
 pub fn INImageNoteContent::as_nssecurecoding(Self) -> @Foundation.NSSecureCoding
 pub fn INImageNoteContent::as_object(Self) -> @Objc2Runtime.Object
-#deprecated
 pub fn[S : @Foundation.ToNSString] INImageNoteContent::automatically_notifies_observers_for_key(S) -> Bool
-#deprecated
 pub fn INImageNoteContent::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
-#deprecated
 pub fn INImageNoteContent::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
 pub fn[S : @Objc2Runtime.ObjCObject] INImageNoteContent::cast(S) -> Self?
-#deprecated
 pub fn INImageNoteContent::class() -> @Objc2Runtime.Class
-#deprecated
 pub fn INImageNoteContent::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
-#deprecated
 pub fn INImageNoteContent::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
-#deprecated
 pub fn INImageNoteContent::conforms_to_protocol(@Foundation.NSObject) -> Bool
-#deprecated
 pub fn INImageNoteContent::debug_description() -> String?
-#deprecated
 pub fn INImageNoteContent::description() -> String?
 pub fn INImageNoteContent::equal(Self, Self) -> Bool
 pub fn INImageNoteContent::from_object(@Objc2Runtime.Object) -> Self
-#deprecated
 pub fn INImageNoteContent::hash() -> UInt64
 pub fn INImageNoteContent::hash_combine(Self, Hasher) -> Unit
-#deprecated
 pub fn INImageNoteContent::image(Self) -> INImage?
-#deprecated
 pub fn INImageNoteContent::init(Self) -> Self
-#deprecated
 pub fn INImageNoteContent::init_with_image(Self, INImage) -> Self
-#deprecated
 pub fn INImageNoteContent::initialize() -> Unit
-#deprecated
 pub fn INImageNoteContent::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
-#deprecated
 pub fn INImageNoteContent::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
-#deprecated
 pub fn INImageNoteContent::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
-#deprecated
 pub fn[S : @Foundation.ToNSString] INImageNoteContent::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
-#deprecated
 pub fn INImageNoteContent::load() -> Unit
-#deprecated
 pub fn INImageNoteContent::new() -> Self
-#deprecated
 pub fn INImageNoteContent::new_with_image(INImage) -> Self
 pub fn INImageNoteContent::not_equal(Self, Self) -> Bool
 pub fn INImageNoteContent::output(Self, &Logger) -> Unit
-#deprecated
 pub fn INImageNoteContent::resolve_class_method(@Objc2Runtime.Sel) -> Bool
-#deprecated
 pub fn INImageNoteContent::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
-#deprecated
 pub fn[S : @Foundation.ToNSString] INImageNoteContent::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
-#deprecated
 pub fn INImageNoteContent::set_version(Int64) -> Unit
 pub fn INImageNoteContent::static_class() -> @Objc2Runtime.Class?
-#deprecated
 pub fn INImageNoteContent::superclass() -> @Objc2Runtime.Class
-#deprecated
 pub fn INImageNoteContent::supports_secure_coding() -> Bool
 pub fn INImageNoteContent::tap(Self, (Self) -> Unit) -> Self
 pub fn INImageNoteContent::to_string(Self) -> String
-#deprecated
 pub fn INImageNoteContent::use_stored_accessor() -> Bool
-#deprecated
 pub fn INImageNoteContent::version() -> Int64
 pub impl Eq for INImageNoteContent
 pub impl Hash for INImageNoteContent
@@ -11848,87 +11557,53 @@ pub impl Show for INLocationSearchType
 pub impl @Objc2Runtime.CEnum for INLocationSearchType
 
 pub struct INLocationSearchTypeResolutionResult(@Objc2Runtime.Object)
-#deprecated
 pub fn INLocationSearchTypeResolutionResult::access_instance_variables_directly() -> Bool
 pub fn INLocationSearchTypeResolutionResult::adopt(@Objc2Runtime.NullableObject) -> Self?
-#deprecated
 pub fn INLocationSearchTypeResolutionResult::alloc() -> Self
 pub fn INLocationSearchTypeResolutionResult::as_inintentresolutionresult(Self) -> INIntentResolutionResult
 pub fn INLocationSearchTypeResolutionResult::as_inlocationsearchtyperesolutionresult(Self) -> Self
 pub fn INLocationSearchTypeResolutionResult::as_nsobject(Self) -> @Foundation.NSObject
 pub fn INLocationSearchTypeResolutionResult::as_object(Self) -> @Objc2Runtime.Object
-#deprecated
 pub fn[S : @Foundation.ToNSString] INLocationSearchTypeResolutionResult::automatically_notifies_observers_for_key(S) -> Bool
-#deprecated
 pub fn INLocationSearchTypeResolutionResult::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
-#deprecated
 pub fn INLocationSearchTypeResolutionResult::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
 pub fn[S : @Objc2Runtime.ObjCObject] INLocationSearchTypeResolutionResult::cast(S) -> Self?
-#deprecated
 pub fn INLocationSearchTypeResolutionResult::class() -> @Objc2Runtime.Class
-#deprecated
 pub fn INLocationSearchTypeResolutionResult::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
-#deprecated
 pub fn INLocationSearchTypeResolutionResult::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
-#deprecated
 pub fn INLocationSearchTypeResolutionResult::confirmation_required_with_item_to_confirm(@Foundation.NSObject, for_reason~ : Int64) -> Self
-#deprecated
 pub fn INLocationSearchTypeResolutionResult::confirmation_required_with_location_search_type_to_confirm(INLocationSearchType) -> Self
-#deprecated
 pub fn INLocationSearchTypeResolutionResult::conforms_to_protocol(@Foundation.NSObject) -> Bool
-#deprecated
 pub fn INLocationSearchTypeResolutionResult::debug_description() -> String?
-#deprecated
 pub fn INLocationSearchTypeResolutionResult::description() -> String?
 pub fn INLocationSearchTypeResolutionResult::equal(Self, Self) -> Bool
 pub fn INLocationSearchTypeResolutionResult::from_object(@Objc2Runtime.Object) -> Self
-#deprecated
 pub fn INLocationSearchTypeResolutionResult::hash() -> UInt64
 pub fn INLocationSearchTypeResolutionResult::hash_combine(Self, Hasher) -> Unit
-#deprecated
 pub fn INLocationSearchTypeResolutionResult::init(Self) -> Self
-#deprecated
 pub fn INLocationSearchTypeResolutionResult::initialize() -> Unit
-#deprecated
 pub fn INLocationSearchTypeResolutionResult::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
-#deprecated
 pub fn INLocationSearchTypeResolutionResult::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
-#deprecated
 pub fn INLocationSearchTypeResolutionResult::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
-#deprecated
 pub fn[S : @Foundation.ToNSString] INLocationSearchTypeResolutionResult::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
-#deprecated
 pub fn INLocationSearchTypeResolutionResult::load() -> Unit
-#deprecated
 pub fn INLocationSearchTypeResolutionResult::needs_value() -> Self
-#deprecated
 pub fn INLocationSearchTypeResolutionResult::new() -> Self
 pub fn INLocationSearchTypeResolutionResult::not_equal(Self, Self) -> Bool
-#deprecated
 pub fn INLocationSearchTypeResolutionResult::not_required() -> Self
 pub fn INLocationSearchTypeResolutionResult::output(Self, &Logger) -> Unit
-#deprecated
 pub fn INLocationSearchTypeResolutionResult::resolve_class_method(@Objc2Runtime.Sel) -> Bool
-#deprecated
 pub fn INLocationSearchTypeResolutionResult::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
-#deprecated
 pub fn[S : @Foundation.ToNSString] INLocationSearchTypeResolutionResult::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
-#deprecated
 pub fn INLocationSearchTypeResolutionResult::set_version(Int64) -> Unit
 pub fn INLocationSearchTypeResolutionResult::static_class() -> @Objc2Runtime.Class?
-#deprecated
 pub fn INLocationSearchTypeResolutionResult::success_with_resolved_location_search_type(INLocationSearchType) -> Self
-#deprecated
 pub fn INLocationSearchTypeResolutionResult::superclass() -> @Objc2Runtime.Class
 pub fn INLocationSearchTypeResolutionResult::tap(Self, (Self) -> Unit) -> Self
 pub fn INLocationSearchTypeResolutionResult::to_string(Self) -> String
-#deprecated
 pub fn INLocationSearchTypeResolutionResult::unsupported() -> Self
-#deprecated
 pub fn INLocationSearchTypeResolutionResult::unsupported_with_reason(Int64) -> Self
-#deprecated
 pub fn INLocationSearchTypeResolutionResult::use_stored_accessor() -> Bool
-#deprecated
 pub fn INLocationSearchTypeResolutionResult::version() -> Int64
 pub impl Eq for INLocationSearchTypeResolutionResult
 pub impl Hash for INLocationSearchTypeResolutionResult
@@ -13085,90 +12760,55 @@ pub impl Show for INMessageType
 pub impl @Objc2Runtime.CEnum for INMessageType
 
 pub struct INNote(@Objc2Runtime.Object)
-#deprecated
 pub fn INNote::access_instance_variables_directly() -> Bool
 pub fn INNote::adopt(@Objc2Runtime.NullableObject) -> Self?
-#deprecated
 pub fn INNote::alloc() -> Self
 pub fn INNote::as_innote(Self) -> Self
 pub fn INNote::as_nsobject(Self) -> @Foundation.NSObject
 pub fn INNote::as_nssecurecoding(Self) -> @Foundation.NSSecureCoding
 pub fn INNote::as_object(Self) -> @Objc2Runtime.Object
-#deprecated
 pub fn[S : @Foundation.ToNSString] INNote::automatically_notifies_observers_for_key(S) -> Bool
-#deprecated
 pub fn INNote::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
-#deprecated
 pub fn INNote::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
 pub fn[S : @Objc2Runtime.ObjCObject] INNote::cast(S) -> Self?
-#deprecated
 pub fn INNote::class() -> @Objc2Runtime.Class
-#deprecated
 pub fn INNote::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
-#deprecated
 pub fn INNote::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
-#deprecated
 pub fn INNote::conforms_to_protocol(@Foundation.NSObject) -> Bool
-#deprecated
 pub fn INNote::contents(Self) -> @Foundation.NSArrayOf[INNoteContent]
-#deprecated
 pub fn INNote::created_date_components(Self) -> @Foundation.NSDateComponents?
-#deprecated
 pub fn INNote::debug_description() -> String?
-#deprecated
 pub fn INNote::description() -> String?
 pub fn INNote::equal(Self, Self) -> Bool
 pub fn INNote::from_object(@Objc2Runtime.Object) -> Self
-#deprecated
 pub fn INNote::group_name(Self) -> INSpeakableString?
-#deprecated
 pub fn INNote::hash() -> UInt64
 pub fn INNote::hash_combine(Self, Hasher) -> Unit
-#deprecated
 pub fn INNote::identifier(Self) -> String?
-#deprecated
 pub fn INNote::init(Self) -> Self
-#deprecated
 pub fn INNote::init_with_title(Self, INSpeakableString, contents~ : @Foundation.NSArrayOf[INNoteContent], group_name? : INSpeakableString, created_date_components? : @Foundation.NSDateComponents, modified_date_components? : @Foundation.NSDateComponents, identifier? : @Foundation.NSString) -> Self
-#deprecated
 pub fn INNote::initialize() -> Unit
-#deprecated
 pub fn INNote::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
-#deprecated
 pub fn INNote::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
-#deprecated
 pub fn INNote::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
-#deprecated
 pub fn[S : @Foundation.ToNSString] INNote::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
-#deprecated
 pub fn INNote::load() -> Unit
-#deprecated
 pub fn INNote::modified_date_components(Self) -> @Foundation.NSDateComponents?
-#deprecated
 pub fn INNote::new() -> Self
 pub fn INNote::new_with_title(INSpeakableString, contents~ : @Foundation.NSArrayOf[INNoteContent], group_name? : INSpeakableString, created_date_components? : @Foundation.NSDateComponents, modified_date_components? : @Foundation.NSDateComponents, identifier? : @Foundation.NSString) -> Self
 pub fn INNote::not_equal(Self, Self) -> Bool
 pub fn INNote::output(Self, &Logger) -> Unit
-#deprecated
 pub fn INNote::resolve_class_method(@Objc2Runtime.Sel) -> Bool
-#deprecated
 pub fn INNote::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
-#deprecated
 pub fn[S : @Foundation.ToNSString] INNote::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
-#deprecated
 pub fn INNote::set_version(Int64) -> Unit
 pub fn INNote::static_class() -> @Objc2Runtime.Class?
-#deprecated
 pub fn INNote::superclass() -> @Objc2Runtime.Class
-#deprecated
 pub fn INNote::supports_secure_coding() -> Bool
 pub fn INNote::tap(Self, (Self) -> Unit) -> Self
-#deprecated
 pub fn INNote::title(Self) -> INSpeakableString
 pub fn INNote::to_string(Self) -> String
-#deprecated
 pub fn INNote::use_stored_accessor() -> Bool
-#deprecated
 pub fn INNote::version() -> Int64
 pub impl Eq for INNote
 pub impl Hash for INNote
@@ -13178,75 +12818,47 @@ pub impl IsINNote for INNote
 pub impl @Objc2Runtime.ObjCObject for INNote
 
 pub struct INNoteContent(@Objc2Runtime.Object)
-#deprecated
 pub fn INNoteContent::access_instance_variables_directly() -> Bool
 pub fn INNoteContent::adopt(@Objc2Runtime.NullableObject) -> Self?
-#deprecated
 pub fn INNoteContent::alloc() -> Self
 pub fn INNoteContent::as_innotecontent(Self) -> Self
 pub fn INNoteContent::as_nsobject(Self) -> @Foundation.NSObject
 pub fn INNoteContent::as_nssecurecoding(Self) -> @Foundation.NSSecureCoding
 pub fn INNoteContent::as_object(Self) -> @Objc2Runtime.Object
-#deprecated
 pub fn[S : @Foundation.ToNSString] INNoteContent::automatically_notifies_observers_for_key(S) -> Bool
-#deprecated
 pub fn INNoteContent::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
-#deprecated
 pub fn INNoteContent::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
 pub fn[S : @Objc2Runtime.ObjCObject] INNoteContent::cast(S) -> Self?
-#deprecated
 pub fn INNoteContent::class() -> @Objc2Runtime.Class
-#deprecated
 pub fn INNoteContent::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
-#deprecated
 pub fn INNoteContent::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
-#deprecated
 pub fn INNoteContent::conforms_to_protocol(@Foundation.NSObject) -> Bool
-#deprecated
 pub fn INNoteContent::debug_description() -> String?
-#deprecated
 pub fn INNoteContent::description() -> String?
 pub fn INNoteContent::equal(Self, Self) -> Bool
 pub fn INNoteContent::from_object(@Objc2Runtime.Object) -> Self
-#deprecated
 pub fn INNoteContent::hash() -> UInt64
 pub fn INNoteContent::hash_combine(Self, Hasher) -> Unit
-#deprecated
 pub fn INNoteContent::init(Self) -> Self
-#deprecated
 pub fn INNoteContent::initialize() -> Unit
-#deprecated
 pub fn INNoteContent::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
-#deprecated
 pub fn INNoteContent::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
-#deprecated
 pub fn INNoteContent::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
-#deprecated
 pub fn[S : @Foundation.ToNSString] INNoteContent::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
-#deprecated
 pub fn INNoteContent::load() -> Unit
-#deprecated
 pub fn INNoteContent::new() -> Self
 pub fn INNoteContent::not_equal(Self, Self) -> Bool
 pub fn INNoteContent::output(Self, &Logger) -> Unit
-#deprecated
 pub fn INNoteContent::resolve_class_method(@Objc2Runtime.Sel) -> Bool
-#deprecated
 pub fn INNoteContent::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
-#deprecated
 pub fn[S : @Foundation.ToNSString] INNoteContent::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
-#deprecated
 pub fn INNoteContent::set_version(Int64) -> Unit
 pub fn INNoteContent::static_class() -> @Objc2Runtime.Class?
-#deprecated
 pub fn INNoteContent::superclass() -> @Objc2Runtime.Class
-#deprecated
 pub fn INNoteContent::supports_secure_coding() -> Bool
 pub fn INNoteContent::tap(Self, (Self) -> Unit) -> Self
 pub fn INNoteContent::to_string(Self) -> String
-#deprecated
 pub fn INNoteContent::use_stored_accessor() -> Bool
-#deprecated
 pub fn INNoteContent::version() -> Int64
 pub impl Eq for INNoteContent
 pub impl Hash for INNoteContent
@@ -13256,89 +12868,54 @@ pub impl IsINNoteContent for INNoteContent
 pub impl @Objc2Runtime.ObjCObject for INNoteContent
 
 pub struct INNoteContentResolutionResult(@Objc2Runtime.Object)
-#deprecated
 pub fn INNoteContentResolutionResult::access_instance_variables_directly() -> Bool
 pub fn INNoteContentResolutionResult::adopt(@Objc2Runtime.NullableObject) -> Self?
-#deprecated
 pub fn INNoteContentResolutionResult::alloc() -> Self
 pub fn INNoteContentResolutionResult::as_inintentresolutionresult(Self) -> INIntentResolutionResult
 pub fn INNoteContentResolutionResult::as_innotecontentresolutionresult(Self) -> Self
 pub fn INNoteContentResolutionResult::as_nsobject(Self) -> @Foundation.NSObject
 pub fn INNoteContentResolutionResult::as_object(Self) -> @Objc2Runtime.Object
-#deprecated
 pub fn[S : @Foundation.ToNSString] INNoteContentResolutionResult::automatically_notifies_observers_for_key(S) -> Bool
-#deprecated
 pub fn INNoteContentResolutionResult::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
-#deprecated
 pub fn INNoteContentResolutionResult::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
 pub fn[S : @Objc2Runtime.ObjCObject] INNoteContentResolutionResult::cast(S) -> Self?
-#deprecated
 pub fn INNoteContentResolutionResult::class() -> @Objc2Runtime.Class
-#deprecated
 pub fn INNoteContentResolutionResult::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
-#deprecated
 pub fn INNoteContentResolutionResult::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
-#deprecated
 pub fn INNoteContentResolutionResult::confirmation_required_with_item_to_confirm(@Foundation.NSObject, for_reason~ : Int64) -> Self
-#deprecated
 pub fn INNoteContentResolutionResult::confirmation_required_with_note_content_to_confirm(INNoteContent?) -> Self
-#deprecated
 pub fn INNoteContentResolutionResult::conforms_to_protocol(@Foundation.NSObject) -> Bool
-#deprecated
 pub fn INNoteContentResolutionResult::debug_description() -> String?
-#deprecated
 pub fn INNoteContentResolutionResult::description() -> String?
-#deprecated
 pub fn INNoteContentResolutionResult::disambiguation_with_note_contents_to_disambiguate(@Foundation.NSArrayOf[INNoteContent]) -> Self
 pub fn INNoteContentResolutionResult::equal(Self, Self) -> Bool
 pub fn INNoteContentResolutionResult::from_object(@Objc2Runtime.Object) -> Self
-#deprecated
 pub fn INNoteContentResolutionResult::hash() -> UInt64
 pub fn INNoteContentResolutionResult::hash_combine(Self, Hasher) -> Unit
-#deprecated
 pub fn INNoteContentResolutionResult::init(Self) -> Self
-#deprecated
 pub fn INNoteContentResolutionResult::initialize() -> Unit
-#deprecated
 pub fn INNoteContentResolutionResult::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
-#deprecated
 pub fn INNoteContentResolutionResult::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
-#deprecated
 pub fn INNoteContentResolutionResult::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
-#deprecated
 pub fn[S : @Foundation.ToNSString] INNoteContentResolutionResult::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
-#deprecated
 pub fn INNoteContentResolutionResult::load() -> Unit
-#deprecated
 pub fn INNoteContentResolutionResult::needs_value() -> Self
-#deprecated
 pub fn INNoteContentResolutionResult::new() -> Self
 pub fn INNoteContentResolutionResult::not_equal(Self, Self) -> Bool
-#deprecated
 pub fn INNoteContentResolutionResult::not_required() -> Self
 pub fn INNoteContentResolutionResult::output(Self, &Logger) -> Unit
-#deprecated
 pub fn INNoteContentResolutionResult::resolve_class_method(@Objc2Runtime.Sel) -> Bool
-#deprecated
 pub fn INNoteContentResolutionResult::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
-#deprecated
 pub fn[S : @Foundation.ToNSString] INNoteContentResolutionResult::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
-#deprecated
 pub fn INNoteContentResolutionResult::set_version(Int64) -> Unit
 pub fn INNoteContentResolutionResult::static_class() -> @Objc2Runtime.Class?
-#deprecated
 pub fn INNoteContentResolutionResult::success_with_resolved_note_content(INNoteContent) -> Self
-#deprecated
 pub fn INNoteContentResolutionResult::superclass() -> @Objc2Runtime.Class
 pub fn INNoteContentResolutionResult::tap(Self, (Self) -> Unit) -> Self
 pub fn INNoteContentResolutionResult::to_string(Self) -> String
-#deprecated
 pub fn INNoteContentResolutionResult::unsupported() -> Self
-#deprecated
 pub fn INNoteContentResolutionResult::unsupported_with_reason(Int64) -> Self
-#deprecated
 pub fn INNoteContentResolutionResult::use_stored_accessor() -> Bool
-#deprecated
 pub fn INNoteContentResolutionResult::version() -> Int64
 pub impl Eq for INNoteContentResolutionResult
 pub impl Hash for INNoteContentResolutionResult
@@ -13462,89 +13039,54 @@ pub impl IsINNoteContentTypeResolutionResult for INNoteContentTypeResolutionResu
 pub impl @Objc2Runtime.ObjCObject for INNoteContentTypeResolutionResult
 
 pub struct INNoteResolutionResult(@Objc2Runtime.Object)
-#deprecated
 pub fn INNoteResolutionResult::access_instance_variables_directly() -> Bool
 pub fn INNoteResolutionResult::adopt(@Objc2Runtime.NullableObject) -> Self?
-#deprecated
 pub fn INNoteResolutionResult::alloc() -> Self
 pub fn INNoteResolutionResult::as_inintentresolutionresult(Self) -> INIntentResolutionResult
 pub fn INNoteResolutionResult::as_innoteresolutionresult(Self) -> Self
 pub fn INNoteResolutionResult::as_nsobject(Self) -> @Foundation.NSObject
 pub fn INNoteResolutionResult::as_object(Self) -> @Objc2Runtime.Object
-#deprecated
 pub fn[S : @Foundation.ToNSString] INNoteResolutionResult::automatically_notifies_observers_for_key(S) -> Bool
-#deprecated
 pub fn INNoteResolutionResult::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
-#deprecated
 pub fn INNoteResolutionResult::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
 pub fn[S : @Objc2Runtime.ObjCObject] INNoteResolutionResult::cast(S) -> Self?
-#deprecated
 pub fn INNoteResolutionResult::class() -> @Objc2Runtime.Class
-#deprecated
 pub fn INNoteResolutionResult::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
-#deprecated
 pub fn INNoteResolutionResult::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
-#deprecated
 pub fn INNoteResolutionResult::confirmation_required_with_item_to_confirm(@Foundation.NSObject, for_reason~ : Int64) -> Self
-#deprecated
 pub fn INNoteResolutionResult::confirmation_required_with_note_to_confirm(INNote?) -> Self
-#deprecated
 pub fn INNoteResolutionResult::conforms_to_protocol(@Foundation.NSObject) -> Bool
-#deprecated
 pub fn INNoteResolutionResult::debug_description() -> String?
-#deprecated
 pub fn INNoteResolutionResult::description() -> String?
-#deprecated
 pub fn INNoteResolutionResult::disambiguation_with_notes_to_disambiguate(@Foundation.NSArrayOf[INNote]) -> Self
 pub fn INNoteResolutionResult::equal(Self, Self) -> Bool
 pub fn INNoteResolutionResult::from_object(@Objc2Runtime.Object) -> Self
-#deprecated
 pub fn INNoteResolutionResult::hash() -> UInt64
 pub fn INNoteResolutionResult::hash_combine(Self, Hasher) -> Unit
-#deprecated
 pub fn INNoteResolutionResult::init(Self) -> Self
-#deprecated
 pub fn INNoteResolutionResult::initialize() -> Unit
-#deprecated
 pub fn INNoteResolutionResult::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
-#deprecated
 pub fn INNoteResolutionResult::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
-#deprecated
 pub fn INNoteResolutionResult::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
-#deprecated
 pub fn[S : @Foundation.ToNSString] INNoteResolutionResult::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
-#deprecated
 pub fn INNoteResolutionResult::load() -> Unit
-#deprecated
 pub fn INNoteResolutionResult::needs_value() -> Self
-#deprecated
 pub fn INNoteResolutionResult::new() -> Self
 pub fn INNoteResolutionResult::not_equal(Self, Self) -> Bool
-#deprecated
 pub fn INNoteResolutionResult::not_required() -> Self
 pub fn INNoteResolutionResult::output(Self, &Logger) -> Unit
-#deprecated
 pub fn INNoteResolutionResult::resolve_class_method(@Objc2Runtime.Sel) -> Bool
-#deprecated
 pub fn INNoteResolutionResult::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
-#deprecated
 pub fn[S : @Foundation.ToNSString] INNoteResolutionResult::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
-#deprecated
 pub fn INNoteResolutionResult::set_version(Int64) -> Unit
 pub fn INNoteResolutionResult::static_class() -> @Objc2Runtime.Class?
-#deprecated
 pub fn INNoteResolutionResult::success_with_resolved_note(INNote) -> Self
-#deprecated
 pub fn INNoteResolutionResult::superclass() -> @Objc2Runtime.Class
 pub fn INNoteResolutionResult::tap(Self, (Self) -> Unit) -> Self
 pub fn INNoteResolutionResult::to_string(Self) -> String
-#deprecated
 pub fn INNoteResolutionResult::unsupported() -> Self
-#deprecated
 pub fn INNoteResolutionResult::unsupported_with_reason(Int64) -> Self
-#deprecated
 pub fn INNoteResolutionResult::use_stored_accessor() -> Bool
-#deprecated
 pub fn INNoteResolutionResult::version() -> Int64
 pub impl Eq for INNoteResolutionResult
 pub impl Hash for INNoteResolutionResult
@@ -13578,89 +13120,54 @@ pub impl Show for INNotebookItemType
 pub impl @Objc2Runtime.CEnum for INNotebookItemType
 
 pub struct INNotebookItemTypeResolutionResult(@Objc2Runtime.Object)
-#deprecated
 pub fn INNotebookItemTypeResolutionResult::access_instance_variables_directly() -> Bool
 pub fn INNotebookItemTypeResolutionResult::adopt(@Objc2Runtime.NullableObject) -> Self?
-#deprecated
 pub fn INNotebookItemTypeResolutionResult::alloc() -> Self
 pub fn INNotebookItemTypeResolutionResult::as_inintentresolutionresult(Self) -> INIntentResolutionResult
 pub fn INNotebookItemTypeResolutionResult::as_innotebookitemtyperesolutionresult(Self) -> Self
 pub fn INNotebookItemTypeResolutionResult::as_nsobject(Self) -> @Foundation.NSObject
 pub fn INNotebookItemTypeResolutionResult::as_object(Self) -> @Objc2Runtime.Object
-#deprecated
 pub fn[S : @Foundation.ToNSString] INNotebookItemTypeResolutionResult::automatically_notifies_observers_for_key(S) -> Bool
-#deprecated
 pub fn INNotebookItemTypeResolutionResult::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
-#deprecated
 pub fn INNotebookItemTypeResolutionResult::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
 pub fn[S : @Objc2Runtime.ObjCObject] INNotebookItemTypeResolutionResult::cast(S) -> Self?
-#deprecated
 pub fn INNotebookItemTypeResolutionResult::class() -> @Objc2Runtime.Class
-#deprecated
 pub fn INNotebookItemTypeResolutionResult::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
-#deprecated
 pub fn INNotebookItemTypeResolutionResult::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
-#deprecated
 pub fn INNotebookItemTypeResolutionResult::confirmation_required_with_item_to_confirm(@Foundation.NSObject, for_reason~ : Int64) -> Self
-#deprecated
 pub fn INNotebookItemTypeResolutionResult::confirmation_required_with_notebook_item_type_to_confirm(INNotebookItemType) -> Self
-#deprecated
 pub fn INNotebookItemTypeResolutionResult::conforms_to_protocol(@Foundation.NSObject) -> Bool
-#deprecated
 pub fn INNotebookItemTypeResolutionResult::debug_description() -> String?
-#deprecated
 pub fn INNotebookItemTypeResolutionResult::description() -> String?
-#deprecated
 pub fn INNotebookItemTypeResolutionResult::disambiguation_with_notebook_item_types_to_disambiguate(@Foundation.NSArrayOf[@Foundation.NSNumber]) -> Self
 pub fn INNotebookItemTypeResolutionResult::equal(Self, Self) -> Bool
 pub fn INNotebookItemTypeResolutionResult::from_object(@Objc2Runtime.Object) -> Self
-#deprecated
 pub fn INNotebookItemTypeResolutionResult::hash() -> UInt64
 pub fn INNotebookItemTypeResolutionResult::hash_combine(Self, Hasher) -> Unit
-#deprecated
 pub fn INNotebookItemTypeResolutionResult::init(Self) -> Self
-#deprecated
 pub fn INNotebookItemTypeResolutionResult::initialize() -> Unit
-#deprecated
 pub fn INNotebookItemTypeResolutionResult::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
-#deprecated
 pub fn INNotebookItemTypeResolutionResult::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
-#deprecated
 pub fn INNotebookItemTypeResolutionResult::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
-#deprecated
 pub fn[S : @Foundation.ToNSString] INNotebookItemTypeResolutionResult::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
-#deprecated
 pub fn INNotebookItemTypeResolutionResult::load() -> Unit
-#deprecated
 pub fn INNotebookItemTypeResolutionResult::needs_value() -> Self
-#deprecated
 pub fn INNotebookItemTypeResolutionResult::new() -> Self
 pub fn INNotebookItemTypeResolutionResult::not_equal(Self, Self) -> Bool
-#deprecated
 pub fn INNotebookItemTypeResolutionResult::not_required() -> Self
 pub fn INNotebookItemTypeResolutionResult::output(Self, &Logger) -> Unit
-#deprecated
 pub fn INNotebookItemTypeResolutionResult::resolve_class_method(@Objc2Runtime.Sel) -> Bool
-#deprecated
 pub fn INNotebookItemTypeResolutionResult::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
-#deprecated
 pub fn[S : @Foundation.ToNSString] INNotebookItemTypeResolutionResult::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
-#deprecated
 pub fn INNotebookItemTypeResolutionResult::set_version(Int64) -> Unit
 pub fn INNotebookItemTypeResolutionResult::static_class() -> @Objc2Runtime.Class?
-#deprecated
 pub fn INNotebookItemTypeResolutionResult::success_with_resolved_notebook_item_type(INNotebookItemType) -> Self
-#deprecated
 pub fn INNotebookItemTypeResolutionResult::superclass() -> @Objc2Runtime.Class
 pub fn INNotebookItemTypeResolutionResult::tap(Self, (Self) -> Unit) -> Self
 pub fn INNotebookItemTypeResolutionResult::to_string(Self) -> String
-#deprecated
 pub fn INNotebookItemTypeResolutionResult::unsupported() -> Self
-#deprecated
 pub fn INNotebookItemTypeResolutionResult::unsupported_with_reason(Int64) -> Self
-#deprecated
 pub fn INNotebookItemTypeResolutionResult::use_stored_accessor() -> Bool
-#deprecated
 pub fn INNotebookItemTypeResolutionResult::version() -> Int64
 pub impl Eq for INNotebookItemTypeResolutionResult
 pub impl Hash for INNotebookItemTypeResolutionResult
@@ -20195,72 +19702,46 @@ pub impl Show for INSearchForMessagesIntentResponseCode
 pub impl @Objc2Runtime.CEnum for INSearchForMessagesIntentResponseCode
 
 pub struct INSearchForNotebookItemsIntent(@Objc2Runtime.Object)
-#deprecated
 pub fn INSearchForNotebookItemsIntent::access_instance_variables_directly() -> Bool
 pub fn INSearchForNotebookItemsIntent::adopt(@Objc2Runtime.NullableObject) -> Self?
-#deprecated
 pub fn INSearchForNotebookItemsIntent::alloc() -> Self
 pub fn INSearchForNotebookItemsIntent::as_inintent(Self) -> INIntent
 pub fn INSearchForNotebookItemsIntent::as_insearchfornotebookitemsintent(Self) -> Self
 pub fn INSearchForNotebookItemsIntent::as_nsobject(Self) -> @Foundation.NSObject
 pub fn INSearchForNotebookItemsIntent::as_nssecurecoding(Self) -> @Foundation.NSSecureCoding
 pub fn INSearchForNotebookItemsIntent::as_object(Self) -> @Objc2Runtime.Object
-#deprecated
 pub fn[S : @Foundation.ToNSString] INSearchForNotebookItemsIntent::automatically_notifies_observers_for_key(S) -> Bool
-#deprecated
 pub fn INSearchForNotebookItemsIntent::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
-#deprecated
 pub fn INSearchForNotebookItemsIntent::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
 pub fn[S : @Objc2Runtime.ObjCObject] INSearchForNotebookItemsIntent::cast(S) -> Self?
-#deprecated
 pub fn INSearchForNotebookItemsIntent::class() -> @Objc2Runtime.Class
-#deprecated
 pub fn INSearchForNotebookItemsIntent::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
-#deprecated
 pub fn INSearchForNotebookItemsIntent::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
-#deprecated
 pub fn INSearchForNotebookItemsIntent::conforms_to_protocol(@Foundation.NSObject) -> Bool
-#deprecated
 pub fn INSearchForNotebookItemsIntent::content(Self) -> String?
-#deprecated
 pub fn INSearchForNotebookItemsIntent::date_search_type(Self) -> INDateSearchType
-#deprecated
 pub fn INSearchForNotebookItemsIntent::date_time(Self) -> INDateComponentsRange?
-#deprecated
 pub fn INSearchForNotebookItemsIntent::debug_description() -> String?
-#deprecated
 pub fn INSearchForNotebookItemsIntent::description() -> String?
 pub fn INSearchForNotebookItemsIntent::equal(Self, Self) -> Bool
 pub fn INSearchForNotebookItemsIntent::from_object(@Objc2Runtime.Object) -> Self
-#deprecated
 pub fn INSearchForNotebookItemsIntent::hash() -> UInt64
 pub fn INSearchForNotebookItemsIntent::hash_combine(Self, Hasher) -> Unit
-#deprecated
 pub fn INSearchForNotebookItemsIntent::init(Self) -> Self
 #deprecated
 pub fn INSearchForNotebookItemsIntent::init_with_title(Self, INSpeakableString?, content~ : @Foundation.NSString?, item_type~ : INNotebookItemType, status~ : INTaskStatus, location~ : @CoreLocation.CLPlacemark?, location_search_type~ : INLocationSearchType, date_time~ : INDateComponentsRange?, date_search_type~ : INDateSearchType) -> Self
 #deprecated
 pub fn INSearchForNotebookItemsIntent::init_with_title_content(Self, INSpeakableString?, @Foundation.NSString?, item_type~ : INNotebookItemType, status~ : INTaskStatus, location~ : @CoreLocation.CLPlacemark?, location_search_type~ : INLocationSearchType, date_time~ : INDateComponentsRange?, date_search_type~ : INDateSearchType, notebook_item_identifier? : @Foundation.NSString) -> Self
 pub fn INSearchForNotebookItemsIntent::init_with_title_content_item_type(Self, INSpeakableString?, @Foundation.NSString?, INNotebookItemType, status~ : INTaskStatus, location~ : @CoreLocation.CLPlacemark?, location_search_type~ : INLocationSearchType, date_time~ : INDateComponentsRange?, date_search_type~ : INDateSearchType, temporal_event_trigger_types~ : @Objc2Runtime.Bitflags[INTemporalEventTriggerTypeOptions], task_priority~ : INTaskPriority, notebook_item_identifier? : @Foundation.NSString) -> Self
-#deprecated
 pub fn INSearchForNotebookItemsIntent::initialize() -> Unit
-#deprecated
 pub fn INSearchForNotebookItemsIntent::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
-#deprecated
 pub fn INSearchForNotebookItemsIntent::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
-#deprecated
 pub fn INSearchForNotebookItemsIntent::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
-#deprecated
 pub fn INSearchForNotebookItemsIntent::item_type(Self) -> INNotebookItemType
-#deprecated
 pub fn[S : @Foundation.ToNSString] INSearchForNotebookItemsIntent::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
-#deprecated
 pub fn INSearchForNotebookItemsIntent::load() -> Unit
-#deprecated
 pub fn INSearchForNotebookItemsIntent::location(Self) -> @CoreLocation.CLPlacemark?
-#deprecated
 pub fn INSearchForNotebookItemsIntent::location_search_type(Self) -> INLocationSearchType
-#deprecated
 pub fn INSearchForNotebookItemsIntent::new() -> Self
 pub fn INSearchForNotebookItemsIntent::new_with_title(INSpeakableString?, content~ : @Foundation.NSString?, item_type~ : INNotebookItemType, status~ : INTaskStatus, location~ : @CoreLocation.CLPlacemark?, location_search_type~ : INLocationSearchType, date_time~ : INDateComponentsRange?, date_search_type~ : INDateSearchType) -> Self
 pub fn INSearchForNotebookItemsIntent::new_with_title_content(INSpeakableString?, @Foundation.NSString?, item_type~ : INNotebookItemType, status~ : INTaskStatus, location~ : @CoreLocation.CLPlacemark?, location_search_type~ : INLocationSearchType, date_time~ : INDateComponentsRange?, date_search_type~ : INDateSearchType, notebook_item_identifier? : @Foundation.NSString) -> Self
@@ -20268,30 +19749,20 @@ pub fn INSearchForNotebookItemsIntent::new_with_title_content_item_type(INSpeaka
 pub fn INSearchForNotebookItemsIntent::not_equal(Self, Self) -> Bool
 pub fn INSearchForNotebookItemsIntent::notebook_item_identifier(Self) -> String?
 pub fn INSearchForNotebookItemsIntent::output(Self, &Logger) -> Unit
-#deprecated
 pub fn INSearchForNotebookItemsIntent::resolve_class_method(@Objc2Runtime.Sel) -> Bool
-#deprecated
 pub fn INSearchForNotebookItemsIntent::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
-#deprecated
 pub fn[S : @Foundation.ToNSString] INSearchForNotebookItemsIntent::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
-#deprecated
 pub fn INSearchForNotebookItemsIntent::set_version(Int64) -> Unit
 pub fn INSearchForNotebookItemsIntent::static_class() -> @Objc2Runtime.Class?
-#deprecated
 pub fn INSearchForNotebookItemsIntent::status(Self) -> INTaskStatus
-#deprecated
 pub fn INSearchForNotebookItemsIntent::superclass() -> @Objc2Runtime.Class
-#deprecated
 pub fn INSearchForNotebookItemsIntent::supports_secure_coding() -> Bool
 pub fn INSearchForNotebookItemsIntent::tap(Self, (Self) -> Unit) -> Self
 pub fn INSearchForNotebookItemsIntent::task_priority(Self) -> INTaskPriority
 pub fn INSearchForNotebookItemsIntent::temporal_event_trigger_types(Self) -> @Objc2Runtime.Bitflags[INTemporalEventTriggerTypeOptions]
-#deprecated
 pub fn INSearchForNotebookItemsIntent::title(Self) -> INSpeakableString?
 pub fn INSearchForNotebookItemsIntent::to_string(Self) -> String
-#deprecated
 pub fn INSearchForNotebookItemsIntent::use_stored_accessor() -> Bool
-#deprecated
 pub fn INSearchForNotebookItemsIntent::version() -> Int64
 pub impl Eq for INSearchForNotebookItemsIntent
 pub impl Hash for INSearchForNotebookItemsIntent
@@ -20306,16 +19777,12 @@ pub fn INSearchForNotebookItemsIntentHandling::adopt(@Objc2Runtime.NullableObjec
 pub fn INSearchForNotebookItemsIntentHandling::as_insearchfornotebookitemsintenthandling(Self) -> Self
 pub fn INSearchForNotebookItemsIntentHandling::as_object(Self) -> @Objc2Runtime.Object
 pub fn[S : @Objc2Runtime.ObjCObject] INSearchForNotebookItemsIntentHandling::cast(S) -> Self?
-#deprecated
 pub fn INSearchForNotebookItemsIntentHandling::confirm_search_for_notebook_items(Self, INSearchForNotebookItemsIntent, (INSearchForNotebookItemsIntentResponse) -> Unit) -> Unit
-#deprecated
 pub async fn INSearchForNotebookItemsIntentHandling::confirm_search_for_notebook_items_async(Self, INSearchForNotebookItemsIntent) -> INSearchForNotebookItemsIntentResponse? raise @Objc2Runtime.CocoaError
 pub fn INSearchForNotebookItemsIntentHandling::confirm_search_for_notebook_items_raw(Self, INSearchForNotebookItemsIntent, @Objc2Runtime.Block) -> Unit
 pub fn INSearchForNotebookItemsIntentHandling::equal(Self, Self) -> Bool
 pub fn INSearchForNotebookItemsIntentHandling::from_object(@Objc2Runtime.Object) -> Self
-#deprecated
 pub fn INSearchForNotebookItemsIntentHandling::handle_search_for_notebook_items(Self, INSearchForNotebookItemsIntent, (INSearchForNotebookItemsIntentResponse) -> Unit) -> Unit
-#deprecated
 pub async fn INSearchForNotebookItemsIntentHandling::handle_search_for_notebook_items_async(Self, INSearchForNotebookItemsIntent) -> INSearchForNotebookItemsIntentResponse? raise @Objc2Runtime.CocoaError
 pub fn INSearchForNotebookItemsIntentHandling::handle_search_for_notebook_items_raw(Self, INSearchForNotebookItemsIntent, @Objc2Runtime.Block) -> Unit
 pub fn INSearchForNotebookItemsIntentHandling::hash(Self) -> Int32
@@ -20335,39 +19802,25 @@ pub fn INSearchForNotebookItemsIntentHandling::on_resolve_task_priority_for_sear
 pub fn INSearchForNotebookItemsIntentHandling::on_resolve_temporal_event_trigger_types_for_search_for_notebook_items(@Objc2Runtime.ClassDecl, (Self, INSearchForNotebookItemsIntent, (INTemporalEventTriggerTypeOptionsResolutionResult?) -> Unit) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn INSearchForNotebookItemsIntentHandling::on_resolve_title_for_search_for_notebook_items(@Objc2Runtime.ClassDecl, (Self, INSearchForNotebookItemsIntent, (INSpeakableStringResolutionResult?) -> Unit) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn INSearchForNotebookItemsIntentHandling::output(Self, &Logger) -> Unit
-#deprecated
 pub fn INSearchForNotebookItemsIntentHandling::resolve_content_for_search_for_notebook_items(Self, INSearchForNotebookItemsIntent, (INStringResolutionResult) -> Unit) -> Unit
-#deprecated
 pub async fn INSearchForNotebookItemsIntentHandling::resolve_content_for_search_for_notebook_items_async(Self, INSearchForNotebookItemsIntent) -> INStringResolutionResult? raise @Objc2Runtime.CocoaError
 pub fn INSearchForNotebookItemsIntentHandling::resolve_content_for_search_for_notebook_items_raw(Self, INSearchForNotebookItemsIntent, @Objc2Runtime.Block) -> Unit
-#deprecated
 pub fn INSearchForNotebookItemsIntentHandling::resolve_date_search_type_for_search_for_notebook_items(Self, INSearchForNotebookItemsIntent, (INDateSearchTypeResolutionResult) -> Unit) -> Unit
-#deprecated
 pub async fn INSearchForNotebookItemsIntentHandling::resolve_date_search_type_for_search_for_notebook_items_async(Self, INSearchForNotebookItemsIntent) -> INDateSearchTypeResolutionResult? raise @Objc2Runtime.CocoaError
 pub fn INSearchForNotebookItemsIntentHandling::resolve_date_search_type_for_search_for_notebook_items_raw(Self, INSearchForNotebookItemsIntent, @Objc2Runtime.Block) -> Unit
-#deprecated
 pub fn INSearchForNotebookItemsIntentHandling::resolve_date_time_for_search_for_notebook_items(Self, INSearchForNotebookItemsIntent, (INDateComponentsRangeResolutionResult) -> Unit) -> Unit
-#deprecated
 pub async fn INSearchForNotebookItemsIntentHandling::resolve_date_time_for_search_for_notebook_items_async(Self, INSearchForNotebookItemsIntent) -> INDateComponentsRangeResolutionResult? raise @Objc2Runtime.CocoaError
 pub fn INSearchForNotebookItemsIntentHandling::resolve_date_time_for_search_for_notebook_items_raw(Self, INSearchForNotebookItemsIntent, @Objc2Runtime.Block) -> Unit
-#deprecated
 pub fn INSearchForNotebookItemsIntentHandling::resolve_item_type_for_search_for_notebook_items(Self, INSearchForNotebookItemsIntent, (INNotebookItemTypeResolutionResult) -> Unit) -> Unit
-#deprecated
 pub async fn INSearchForNotebookItemsIntentHandling::resolve_item_type_for_search_for_notebook_items_async(Self, INSearchForNotebookItemsIntent) -> INNotebookItemTypeResolutionResult? raise @Objc2Runtime.CocoaError
 pub fn INSearchForNotebookItemsIntentHandling::resolve_item_type_for_search_for_notebook_items_raw(Self, INSearchForNotebookItemsIntent, @Objc2Runtime.Block) -> Unit
-#deprecated
 pub fn INSearchForNotebookItemsIntentHandling::resolve_location_for_search_for_notebook_items(Self, INSearchForNotebookItemsIntent, (INPlacemarkResolutionResult) -> Unit) -> Unit
-#deprecated
 pub async fn INSearchForNotebookItemsIntentHandling::resolve_location_for_search_for_notebook_items_async(Self, INSearchForNotebookItemsIntent) -> INPlacemarkResolutionResult? raise @Objc2Runtime.CocoaError
 pub fn INSearchForNotebookItemsIntentHandling::resolve_location_for_search_for_notebook_items_raw(Self, INSearchForNotebookItemsIntent, @Objc2Runtime.Block) -> Unit
-#deprecated
 pub fn INSearchForNotebookItemsIntentHandling::resolve_location_search_type_for_search_for_notebook_items(Self, INSearchForNotebookItemsIntent, (INLocationSearchTypeResolutionResult) -> Unit) -> Unit
-#deprecated
 pub async fn INSearchForNotebookItemsIntentHandling::resolve_location_search_type_for_search_for_notebook_items_async(Self, INSearchForNotebookItemsIntent) -> INLocationSearchTypeResolutionResult? raise @Objc2Runtime.CocoaError
 pub fn INSearchForNotebookItemsIntentHandling::resolve_location_search_type_for_search_for_notebook_items_raw(Self, INSearchForNotebookItemsIntent, @Objc2Runtime.Block) -> Unit
-#deprecated
 pub fn INSearchForNotebookItemsIntentHandling::resolve_status_for_search_for_notebook_items(Self, INSearchForNotebookItemsIntent, (INTaskStatusResolutionResult) -> Unit) -> Unit
-#deprecated
 pub async fn INSearchForNotebookItemsIntentHandling::resolve_status_for_search_for_notebook_items_async(Self, INSearchForNotebookItemsIntent) -> INTaskStatusResolutionResult? raise @Objc2Runtime.CocoaError
 pub fn INSearchForNotebookItemsIntentHandling::resolve_status_for_search_for_notebook_items_raw(Self, INSearchForNotebookItemsIntent, @Objc2Runtime.Block) -> Unit
 pub fn INSearchForNotebookItemsIntentHandling::resolve_task_priority_for_search_for_notebook_items(Self, INSearchForNotebookItemsIntent, (INTaskPriorityResolutionResult) -> Unit) -> Unit
@@ -20376,9 +19829,7 @@ pub fn INSearchForNotebookItemsIntentHandling::resolve_task_priority_for_search_
 pub fn INSearchForNotebookItemsIntentHandling::resolve_temporal_event_trigger_types_for_search_for_notebook_items(Self, INSearchForNotebookItemsIntent, (INTemporalEventTriggerTypeOptionsResolutionResult) -> Unit) -> Unit
 pub async fn INSearchForNotebookItemsIntentHandling::resolve_temporal_event_trigger_types_for_search_for_notebook_items_async(Self, INSearchForNotebookItemsIntent) -> INTemporalEventTriggerTypeOptionsResolutionResult? raise @Objc2Runtime.CocoaError
 pub fn INSearchForNotebookItemsIntentHandling::resolve_temporal_event_trigger_types_for_search_for_notebook_items_raw(Self, INSearchForNotebookItemsIntent, @Objc2Runtime.Block) -> Unit
-#deprecated
 pub fn INSearchForNotebookItemsIntentHandling::resolve_title_for_search_for_notebook_items(Self, INSearchForNotebookItemsIntent, (INSpeakableStringResolutionResult) -> Unit) -> Unit
-#deprecated
 pub async fn INSearchForNotebookItemsIntentHandling::resolve_title_for_search_for_notebook_items_async(Self, INSearchForNotebookItemsIntent) -> INSpeakableStringResolutionResult? raise @Objc2Runtime.CocoaError
 pub fn INSearchForNotebookItemsIntentHandling::resolve_title_for_search_for_notebook_items_raw(Self, INSearchForNotebookItemsIntent, @Objc2Runtime.Block) -> Unit
 pub fn INSearchForNotebookItemsIntentHandling::static_class() -> @Objc2Runtime.Class?
@@ -20391,95 +19842,58 @@ pub impl IsINSearchForNotebookItemsIntentHandling for INSearchForNotebookItemsIn
 pub impl @Objc2Runtime.ObjCObject for INSearchForNotebookItemsIntentHandling
 
 pub struct INSearchForNotebookItemsIntentResponse(@Objc2Runtime.Object)
-#deprecated
 pub fn INSearchForNotebookItemsIntentResponse::access_instance_variables_directly() -> Bool
 pub fn INSearchForNotebookItemsIntentResponse::adopt(@Objc2Runtime.NullableObject) -> Self?
-#deprecated
 pub fn INSearchForNotebookItemsIntentResponse::alloc() -> Self
 pub fn INSearchForNotebookItemsIntentResponse::as_inintentresponse(Self) -> INIntentResponse
 pub fn INSearchForNotebookItemsIntentResponse::as_insearchfornotebookitemsintentresponse(Self) -> Self
 pub fn INSearchForNotebookItemsIntentResponse::as_nsobject(Self) -> @Foundation.NSObject
 pub fn INSearchForNotebookItemsIntentResponse::as_nssecurecoding(Self) -> @Foundation.NSSecureCoding
 pub fn INSearchForNotebookItemsIntentResponse::as_object(Self) -> @Objc2Runtime.Object
-#deprecated
 pub fn[S : @Foundation.ToNSString] INSearchForNotebookItemsIntentResponse::automatically_notifies_observers_for_key(S) -> Bool
-#deprecated
 pub fn INSearchForNotebookItemsIntentResponse::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
-#deprecated
 pub fn INSearchForNotebookItemsIntentResponse::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
 pub fn[S : @Objc2Runtime.ObjCObject] INSearchForNotebookItemsIntentResponse::cast(S) -> Self?
-#deprecated
 pub fn INSearchForNotebookItemsIntentResponse::class() -> @Objc2Runtime.Class
-#deprecated
 pub fn INSearchForNotebookItemsIntentResponse::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
-#deprecated
 pub fn INSearchForNotebookItemsIntentResponse::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
-#deprecated
 pub fn INSearchForNotebookItemsIntentResponse::code(Self) -> INSearchForNotebookItemsIntentResponseCode
-#deprecated
 pub fn INSearchForNotebookItemsIntentResponse::conforms_to_protocol(@Foundation.NSObject) -> Bool
-#deprecated
 pub fn INSearchForNotebookItemsIntentResponse::debug_description() -> String?
-#deprecated
 pub fn INSearchForNotebookItemsIntentResponse::description() -> String?
 pub fn INSearchForNotebookItemsIntentResponse::equal(Self, Self) -> Bool
 pub fn INSearchForNotebookItemsIntentResponse::from_object(@Objc2Runtime.Object) -> Self
-#deprecated
 pub fn INSearchForNotebookItemsIntentResponse::hash() -> UInt64
 pub fn INSearchForNotebookItemsIntentResponse::hash_combine(Self, Hasher) -> Unit
-#deprecated
 pub fn INSearchForNotebookItemsIntentResponse::init_with_code(Self, INSearchForNotebookItemsIntentResponseCode, user_activity? : @Foundation.NSUserActivity) -> Self
-#deprecated
 pub fn INSearchForNotebookItemsIntentResponse::initialize() -> Unit
-#deprecated
 pub fn INSearchForNotebookItemsIntentResponse::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
-#deprecated
 pub fn INSearchForNotebookItemsIntentResponse::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
-#deprecated
 pub fn INSearchForNotebookItemsIntentResponse::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
-#deprecated
 pub fn[S : @Foundation.ToNSString] INSearchForNotebookItemsIntentResponse::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
-#deprecated
 pub fn INSearchForNotebookItemsIntentResponse::load() -> Unit
-#deprecated
 pub fn INSearchForNotebookItemsIntentResponse::new() -> Self
 pub fn INSearchForNotebookItemsIntentResponse::new_with_code(INSearchForNotebookItemsIntentResponseCode, user_activity? : @Foundation.NSUserActivity) -> Self
 pub fn INSearchForNotebookItemsIntentResponse::not_equal(Self, Self) -> Bool
-#deprecated
 pub fn INSearchForNotebookItemsIntentResponse::notes(Self) -> @Foundation.NSArrayOf[INNote]?
 pub fn INSearchForNotebookItemsIntentResponse::output(Self, &Logger) -> Unit
-#deprecated
 pub fn INSearchForNotebookItemsIntentResponse::resolve_class_method(@Objc2Runtime.Sel) -> Bool
-#deprecated
 pub fn INSearchForNotebookItemsIntentResponse::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
-#deprecated
 pub fn[S : @Foundation.ToNSString] INSearchForNotebookItemsIntentResponse::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
-#deprecated
 pub fn INSearchForNotebookItemsIntentResponse::set_notes(Self, @Foundation.NSArrayOf[INNote]?) -> Unit
-#deprecated
 pub fn INSearchForNotebookItemsIntentResponse::set_sort_type(Self, INSortType) -> Unit
-#deprecated
 pub fn INSearchForNotebookItemsIntentResponse::set_task_lists(Self, @Foundation.NSArrayOf[INTaskList]?) -> Unit
-#deprecated
 pub fn INSearchForNotebookItemsIntentResponse::set_tasks(Self, @Foundation.NSArrayOf[INTask]?) -> Unit
-#deprecated
 pub fn INSearchForNotebookItemsIntentResponse::set_version(Int64) -> Unit
-#deprecated
 pub fn INSearchForNotebookItemsIntentResponse::sort_type(Self) -> INSortType
 pub fn INSearchForNotebookItemsIntentResponse::static_class() -> @Objc2Runtime.Class?
-#deprecated
 pub fn INSearchForNotebookItemsIntentResponse::superclass() -> @Objc2Runtime.Class
-#deprecated
 pub fn INSearchForNotebookItemsIntentResponse::supports_secure_coding() -> Bool
 pub fn INSearchForNotebookItemsIntentResponse::tap(Self, (Self) -> Unit) -> Self
-#deprecated
 pub fn INSearchForNotebookItemsIntentResponse::task_lists(Self) -> @Foundation.NSArrayOf[INTaskList]?
-#deprecated
 pub fn INSearchForNotebookItemsIntentResponse::tasks(Self) -> @Foundation.NSArrayOf[INTask]?
 pub fn INSearchForNotebookItemsIntentResponse::to_string(Self) -> String
-#deprecated
 pub fn INSearchForNotebookItemsIntentResponse::use_stored_accessor() -> Bool
-#deprecated
 pub fn INSearchForNotebookItemsIntentResponse::version() -> Int64
 pub impl Eq for INSearchForNotebookItemsIntentResponse
 pub impl Hash for INSearchForNotebookItemsIntentResponse
@@ -23746,91 +23160,59 @@ pub impl Show for INSetSeatSettingsInCarIntentResponseCode
 pub impl @Objc2Runtime.CEnum for INSetSeatSettingsInCarIntentResponseCode
 
 pub struct INSetTaskAttributeIntent(@Objc2Runtime.Object)
-#deprecated
 pub fn INSetTaskAttributeIntent::access_instance_variables_directly() -> Bool
 pub fn INSetTaskAttributeIntent::adopt(@Objc2Runtime.NullableObject) -> Self?
-#deprecated
 pub fn INSetTaskAttributeIntent::alloc() -> Self
 pub fn INSetTaskAttributeIntent::as_inintent(Self) -> INIntent
 pub fn INSetTaskAttributeIntent::as_insettaskattributeintent(Self) -> Self
 pub fn INSetTaskAttributeIntent::as_nsobject(Self) -> @Foundation.NSObject
 pub fn INSetTaskAttributeIntent::as_nssecurecoding(Self) -> @Foundation.NSSecureCoding
 pub fn INSetTaskAttributeIntent::as_object(Self) -> @Objc2Runtime.Object
-#deprecated
 pub fn[S : @Foundation.ToNSString] INSetTaskAttributeIntent::automatically_notifies_observers_for_key(S) -> Bool
-#deprecated
 pub fn INSetTaskAttributeIntent::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
-#deprecated
 pub fn INSetTaskAttributeIntent::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
 pub fn[S : @Objc2Runtime.ObjCObject] INSetTaskAttributeIntent::cast(S) -> Self?
-#deprecated
 pub fn INSetTaskAttributeIntent::class() -> @Objc2Runtime.Class
-#deprecated
 pub fn INSetTaskAttributeIntent::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
-#deprecated
 pub fn INSetTaskAttributeIntent::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
-#deprecated
 pub fn INSetTaskAttributeIntent::conforms_to_protocol(@Foundation.NSObject) -> Bool
-#deprecated
 pub fn INSetTaskAttributeIntent::debug_description() -> String?
-#deprecated
 pub fn INSetTaskAttributeIntent::description() -> String?
 pub fn INSetTaskAttributeIntent::equal(Self, Self) -> Bool
 pub fn INSetTaskAttributeIntent::from_object(@Objc2Runtime.Object) -> Self
-#deprecated
 pub fn INSetTaskAttributeIntent::hash() -> UInt64
 pub fn INSetTaskAttributeIntent::hash_combine(Self, Hasher) -> Unit
-#deprecated
 pub fn INSetTaskAttributeIntent::init(Self) -> Self
 #deprecated
 pub fn INSetTaskAttributeIntent::init_with_target_task(Self, INTask?, status~ : INTaskStatus, spatial_event_trigger? : INSpatialEventTrigger, temporal_event_trigger? : INTemporalEventTrigger) -> Self
 pub fn INSetTaskAttributeIntent::init_with_target_task_task_title(Self, INTask?, INSpeakableString?, status~ : INTaskStatus, priority~ : INTaskPriority, spatial_event_trigger? : INSpatialEventTrigger, temporal_event_trigger? : INTemporalEventTrigger) -> Self
-#deprecated
 pub fn INSetTaskAttributeIntent::initialize() -> Unit
-#deprecated
 pub fn INSetTaskAttributeIntent::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
-#deprecated
 pub fn INSetTaskAttributeIntent::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
-#deprecated
 pub fn INSetTaskAttributeIntent::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
-#deprecated
 pub fn[S : @Foundation.ToNSString] INSetTaskAttributeIntent::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
-#deprecated
 pub fn INSetTaskAttributeIntent::load() -> Unit
-#deprecated
 pub fn INSetTaskAttributeIntent::new() -> Self
 pub fn INSetTaskAttributeIntent::new_with_target_task(INTask?, status~ : INTaskStatus, spatial_event_trigger? : INSpatialEventTrigger, temporal_event_trigger? : INTemporalEventTrigger) -> Self
 pub fn INSetTaskAttributeIntent::new_with_target_task_task_title(INTask?, INSpeakableString?, status~ : INTaskStatus, priority~ : INTaskPriority, spatial_event_trigger? : INSpatialEventTrigger, temporal_event_trigger? : INTemporalEventTrigger) -> Self
 pub fn INSetTaskAttributeIntent::not_equal(Self, Self) -> Bool
 pub fn INSetTaskAttributeIntent::output(Self, &Logger) -> Unit
 pub fn INSetTaskAttributeIntent::priority(Self) -> INTaskPriority
-#deprecated
 pub fn INSetTaskAttributeIntent::resolve_class_method(@Objc2Runtime.Sel) -> Bool
-#deprecated
 pub fn INSetTaskAttributeIntent::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
-#deprecated
 pub fn[S : @Foundation.ToNSString] INSetTaskAttributeIntent::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
-#deprecated
 pub fn INSetTaskAttributeIntent::set_version(Int64) -> Unit
-#deprecated
 pub fn INSetTaskAttributeIntent::spatial_event_trigger(Self) -> INSpatialEventTrigger?
 pub fn INSetTaskAttributeIntent::static_class() -> @Objc2Runtime.Class?
-#deprecated
 pub fn INSetTaskAttributeIntent::status(Self) -> INTaskStatus
-#deprecated
 pub fn INSetTaskAttributeIntent::superclass() -> @Objc2Runtime.Class
-#deprecated
 pub fn INSetTaskAttributeIntent::supports_secure_coding() -> Bool
 pub fn INSetTaskAttributeIntent::tap(Self, (Self) -> Unit) -> Self
-#deprecated
 pub fn INSetTaskAttributeIntent::target_task(Self) -> INTask?
 pub fn INSetTaskAttributeIntent::task_title(Self) -> INSpeakableString?
-#deprecated
 pub fn INSetTaskAttributeIntent::temporal_event_trigger(Self) -> INTemporalEventTrigger?
 pub fn INSetTaskAttributeIntent::to_string(Self) -> String
-#deprecated
 pub fn INSetTaskAttributeIntent::use_stored_accessor() -> Bool
-#deprecated
 pub fn INSetTaskAttributeIntent::version() -> Int64
 pub impl Eq for INSetTaskAttributeIntent
 pub impl Hash for INSetTaskAttributeIntent
@@ -23845,16 +23227,12 @@ pub fn INSetTaskAttributeIntentHandling::adopt(@Objc2Runtime.NullableObject) -> 
 pub fn INSetTaskAttributeIntentHandling::as_insettaskattributeintenthandling(Self) -> Self
 pub fn INSetTaskAttributeIntentHandling::as_object(Self) -> @Objc2Runtime.Object
 pub fn[S : @Objc2Runtime.ObjCObject] INSetTaskAttributeIntentHandling::cast(S) -> Self?
-#deprecated
 pub fn INSetTaskAttributeIntentHandling::confirm_set_task_attribute(Self, INSetTaskAttributeIntent, (INSetTaskAttributeIntentResponse) -> Unit) -> Unit
-#deprecated
 pub async fn INSetTaskAttributeIntentHandling::confirm_set_task_attribute_async(Self, INSetTaskAttributeIntent) -> INSetTaskAttributeIntentResponse? raise @Objc2Runtime.CocoaError
 pub fn INSetTaskAttributeIntentHandling::confirm_set_task_attribute_raw(Self, INSetTaskAttributeIntent, @Objc2Runtime.Block) -> Unit
 pub fn INSetTaskAttributeIntentHandling::equal(Self, Self) -> Bool
 pub fn INSetTaskAttributeIntentHandling::from_object(@Objc2Runtime.Object) -> Self
-#deprecated
 pub fn INSetTaskAttributeIntentHandling::handle_set_task_attribute(Self, INSetTaskAttributeIntent, (INSetTaskAttributeIntentResponse) -> Unit) -> Unit
-#deprecated
 pub async fn INSetTaskAttributeIntentHandling::handle_set_task_attribute_async(Self, INSetTaskAttributeIntent) -> INSetTaskAttributeIntentResponse? raise @Objc2Runtime.CocoaError
 pub fn INSetTaskAttributeIntentHandling::handle_set_task_attribute_raw(Self, INSetTaskAttributeIntent, @Objc2Runtime.Block) -> Unit
 pub fn INSetTaskAttributeIntentHandling::hash(Self) -> Int32
@@ -23874,27 +23252,19 @@ pub fn INSetTaskAttributeIntentHandling::output(Self, &Logger) -> Unit
 pub fn INSetTaskAttributeIntentHandling::resolve_priority_for_set_task_attribute(Self, INSetTaskAttributeIntent, (INTaskPriorityResolutionResult) -> Unit) -> Unit
 pub async fn INSetTaskAttributeIntentHandling::resolve_priority_for_set_task_attribute_async(Self, INSetTaskAttributeIntent) -> INTaskPriorityResolutionResult? raise @Objc2Runtime.CocoaError
 pub fn INSetTaskAttributeIntentHandling::resolve_priority_for_set_task_attribute_raw(Self, INSetTaskAttributeIntent, @Objc2Runtime.Block) -> Unit
-#deprecated
 pub fn INSetTaskAttributeIntentHandling::resolve_spatial_event_trigger_for_set_task_attribute(Self, INSetTaskAttributeIntent, (INSpatialEventTriggerResolutionResult) -> Unit) -> Unit
-#deprecated
 pub async fn INSetTaskAttributeIntentHandling::resolve_spatial_event_trigger_for_set_task_attribute_async(Self, INSetTaskAttributeIntent) -> INSpatialEventTriggerResolutionResult? raise @Objc2Runtime.CocoaError
 pub fn INSetTaskAttributeIntentHandling::resolve_spatial_event_trigger_for_set_task_attribute_raw(Self, INSetTaskAttributeIntent, @Objc2Runtime.Block) -> Unit
-#deprecated
 pub fn INSetTaskAttributeIntentHandling::resolve_status_for_set_task_attribute(Self, INSetTaskAttributeIntent, (INTaskStatusResolutionResult) -> Unit) -> Unit
-#deprecated
 pub async fn INSetTaskAttributeIntentHandling::resolve_status_for_set_task_attribute_async(Self, INSetTaskAttributeIntent) -> INTaskStatusResolutionResult? raise @Objc2Runtime.CocoaError
 pub fn INSetTaskAttributeIntentHandling::resolve_status_for_set_task_attribute_raw(Self, INSetTaskAttributeIntent, @Objc2Runtime.Block) -> Unit
-#deprecated
 pub fn INSetTaskAttributeIntentHandling::resolve_target_task_for_set_task_attribute(Self, INSetTaskAttributeIntent, (INTaskResolutionResult) -> Unit) -> Unit
-#deprecated
 pub async fn INSetTaskAttributeIntentHandling::resolve_target_task_for_set_task_attribute_async(Self, INSetTaskAttributeIntent) -> INTaskResolutionResult? raise @Objc2Runtime.CocoaError
 pub fn INSetTaskAttributeIntentHandling::resolve_target_task_for_set_task_attribute_raw(Self, INSetTaskAttributeIntent, @Objc2Runtime.Block) -> Unit
 pub fn INSetTaskAttributeIntentHandling::resolve_task_title_for_set_task_attribute(Self, INSetTaskAttributeIntent, (INSpeakableStringResolutionResult) -> Unit) -> Unit
 pub async fn INSetTaskAttributeIntentHandling::resolve_task_title_for_set_task_attribute_async(Self, INSetTaskAttributeIntent) -> INSpeakableStringResolutionResult? raise @Objc2Runtime.CocoaError
 pub fn INSetTaskAttributeIntentHandling::resolve_task_title_for_set_task_attribute_raw(Self, INSetTaskAttributeIntent, @Objc2Runtime.Block) -> Unit
-#deprecated
 pub fn INSetTaskAttributeIntentHandling::resolve_temporal_event_trigger_for_set_task_attribute(Self, INSetTaskAttributeIntent, (INTemporalEventTriggerResolutionResult) -> Unit) -> Unit
-#deprecated
 pub async fn INSetTaskAttributeIntentHandling::resolve_temporal_event_trigger_for_set_task_attribute_async(Self, INSetTaskAttributeIntent) -> INTemporalEventTriggerResolutionResult? raise @Objc2Runtime.CocoaError
 pub fn INSetTaskAttributeIntentHandling::resolve_temporal_event_trigger_for_set_task_attribute_completion(Self, INSetTaskAttributeIntent, (INSetTaskAttributeTemporalEventTriggerResolutionResult) -> Unit) -> Unit
 pub async fn INSetTaskAttributeIntentHandling::resolve_temporal_event_trigger_for_set_task_attribute_completion_async(Self, INSetTaskAttributeIntent) -> INSetTaskAttributeTemporalEventTriggerResolutionResult? raise @Objc2Runtime.CocoaError
@@ -23910,83 +23280,52 @@ pub impl IsINSetTaskAttributeIntentHandling for INSetTaskAttributeIntentHandling
 pub impl @Objc2Runtime.ObjCObject for INSetTaskAttributeIntentHandling
 
 pub struct INSetTaskAttributeIntentResponse(@Objc2Runtime.Object)
-#deprecated
 pub fn INSetTaskAttributeIntentResponse::access_instance_variables_directly() -> Bool
 pub fn INSetTaskAttributeIntentResponse::adopt(@Objc2Runtime.NullableObject) -> Self?
-#deprecated
 pub fn INSetTaskAttributeIntentResponse::alloc() -> Self
 pub fn INSetTaskAttributeIntentResponse::as_inintentresponse(Self) -> INIntentResponse
 pub fn INSetTaskAttributeIntentResponse::as_insettaskattributeintentresponse(Self) -> Self
 pub fn INSetTaskAttributeIntentResponse::as_nsobject(Self) -> @Foundation.NSObject
 pub fn INSetTaskAttributeIntentResponse::as_nssecurecoding(Self) -> @Foundation.NSSecureCoding
 pub fn INSetTaskAttributeIntentResponse::as_object(Self) -> @Objc2Runtime.Object
-#deprecated
 pub fn[S : @Foundation.ToNSString] INSetTaskAttributeIntentResponse::automatically_notifies_observers_for_key(S) -> Bool
-#deprecated
 pub fn INSetTaskAttributeIntentResponse::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
-#deprecated
 pub fn INSetTaskAttributeIntentResponse::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
 pub fn[S : @Objc2Runtime.ObjCObject] INSetTaskAttributeIntentResponse::cast(S) -> Self?
-#deprecated
 pub fn INSetTaskAttributeIntentResponse::class() -> @Objc2Runtime.Class
-#deprecated
 pub fn INSetTaskAttributeIntentResponse::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
-#deprecated
 pub fn INSetTaskAttributeIntentResponse::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
-#deprecated
 pub fn INSetTaskAttributeIntentResponse::code(Self) -> INSetTaskAttributeIntentResponseCode
-#deprecated
 pub fn INSetTaskAttributeIntentResponse::conforms_to_protocol(@Foundation.NSObject) -> Bool
-#deprecated
 pub fn INSetTaskAttributeIntentResponse::debug_description() -> String?
-#deprecated
 pub fn INSetTaskAttributeIntentResponse::description() -> String?
 pub fn INSetTaskAttributeIntentResponse::equal(Self, Self) -> Bool
 pub fn INSetTaskAttributeIntentResponse::from_object(@Objc2Runtime.Object) -> Self
-#deprecated
 pub fn INSetTaskAttributeIntentResponse::hash() -> UInt64
 pub fn INSetTaskAttributeIntentResponse::hash_combine(Self, Hasher) -> Unit
-#deprecated
 pub fn INSetTaskAttributeIntentResponse::init_with_code(Self, INSetTaskAttributeIntentResponseCode, user_activity? : @Foundation.NSUserActivity) -> Self
-#deprecated
 pub fn INSetTaskAttributeIntentResponse::initialize() -> Unit
-#deprecated
 pub fn INSetTaskAttributeIntentResponse::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
-#deprecated
 pub fn INSetTaskAttributeIntentResponse::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
-#deprecated
 pub fn INSetTaskAttributeIntentResponse::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
-#deprecated
 pub fn[S : @Foundation.ToNSString] INSetTaskAttributeIntentResponse::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
-#deprecated
 pub fn INSetTaskAttributeIntentResponse::load() -> Unit
-#deprecated
 pub fn INSetTaskAttributeIntentResponse::modified_task(Self) -> INTask?
-#deprecated
 pub fn INSetTaskAttributeIntentResponse::new() -> Self
 pub fn INSetTaskAttributeIntentResponse::new_with_code(INSetTaskAttributeIntentResponseCode, user_activity? : @Foundation.NSUserActivity) -> Self
 pub fn INSetTaskAttributeIntentResponse::not_equal(Self, Self) -> Bool
 pub fn INSetTaskAttributeIntentResponse::output(Self, &Logger) -> Unit
-#deprecated
 pub fn INSetTaskAttributeIntentResponse::resolve_class_method(@Objc2Runtime.Sel) -> Bool
-#deprecated
 pub fn INSetTaskAttributeIntentResponse::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
-#deprecated
 pub fn[S : @Foundation.ToNSString] INSetTaskAttributeIntentResponse::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
-#deprecated
 pub fn INSetTaskAttributeIntentResponse::set_modified_task(Self, INTask?) -> Unit
-#deprecated
 pub fn INSetTaskAttributeIntentResponse::set_version(Int64) -> Unit
 pub fn INSetTaskAttributeIntentResponse::static_class() -> @Objc2Runtime.Class?
-#deprecated
 pub fn INSetTaskAttributeIntentResponse::superclass() -> @Objc2Runtime.Class
-#deprecated
 pub fn INSetTaskAttributeIntentResponse::supports_secure_coding() -> Bool
 pub fn INSetTaskAttributeIntentResponse::tap(Self, (Self) -> Unit) -> Self
 pub fn INSetTaskAttributeIntentResponse::to_string(Self) -> String
-#deprecated
 pub fn INSetTaskAttributeIntentResponse::use_stored_accessor() -> Bool
-#deprecated
 pub fn INSetTaskAttributeIntentResponse::version() -> Int64
 pub impl Eq for INSetTaskAttributeIntentResponse
 pub impl Hash for INSetTaskAttributeIntentResponse
@@ -24022,96 +23361,58 @@ pub impl Show for INSetTaskAttributeIntentResponseCode
 pub impl @Objc2Runtime.CEnum for INSetTaskAttributeIntentResponseCode
 
 pub struct INSetTaskAttributeTemporalEventTriggerResolutionResult(@Objc2Runtime.Object)
-#deprecated
 pub fn INSetTaskAttributeTemporalEventTriggerResolutionResult::access_instance_variables_directly() -> Bool
 pub fn INSetTaskAttributeTemporalEventTriggerResolutionResult::adopt(@Objc2Runtime.NullableObject) -> Self?
-#deprecated
 pub fn INSetTaskAttributeTemporalEventTriggerResolutionResult::alloc() -> Self
 pub fn INSetTaskAttributeTemporalEventTriggerResolutionResult::as_inintentresolutionresult(Self) -> INIntentResolutionResult
 pub fn INSetTaskAttributeTemporalEventTriggerResolutionResult::as_insettaskattributetemporaleventtriggerresolutionresult(Self) -> Self
 pub fn INSetTaskAttributeTemporalEventTriggerResolutionResult::as_intemporaleventtriggerresolutionresult(Self) -> INTemporalEventTriggerResolutionResult
 pub fn INSetTaskAttributeTemporalEventTriggerResolutionResult::as_nsobject(Self) -> @Foundation.NSObject
 pub fn INSetTaskAttributeTemporalEventTriggerResolutionResult::as_object(Self) -> @Objc2Runtime.Object
-#deprecated
 pub fn[S : @Foundation.ToNSString] INSetTaskAttributeTemporalEventTriggerResolutionResult::automatically_notifies_observers_for_key(S) -> Bool
-#deprecated
 pub fn INSetTaskAttributeTemporalEventTriggerResolutionResult::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
-#deprecated
 pub fn INSetTaskAttributeTemporalEventTriggerResolutionResult::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
 pub fn[S : @Objc2Runtime.ObjCObject] INSetTaskAttributeTemporalEventTriggerResolutionResult::cast(S) -> Self?
-#deprecated
 pub fn INSetTaskAttributeTemporalEventTriggerResolutionResult::class() -> @Objc2Runtime.Class
-#deprecated
 pub fn INSetTaskAttributeTemporalEventTriggerResolutionResult::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
-#deprecated
 pub fn INSetTaskAttributeTemporalEventTriggerResolutionResult::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
-#deprecated
 pub fn INSetTaskAttributeTemporalEventTriggerResolutionResult::confirmation_required_with_item_to_confirm(@Foundation.NSObject, for_reason~ : Int64) -> Self
-#deprecated
 pub fn INSetTaskAttributeTemporalEventTriggerResolutionResult::confirmation_required_with_temporal_event_trigger_to_confirm(INTemporalEventTrigger?) -> Self
-#deprecated
 pub fn INSetTaskAttributeTemporalEventTriggerResolutionResult::conforms_to_protocol(@Foundation.NSObject) -> Bool
-#deprecated
 pub fn INSetTaskAttributeTemporalEventTriggerResolutionResult::debug_description() -> String?
-#deprecated
 pub fn INSetTaskAttributeTemporalEventTriggerResolutionResult::description() -> String?
-#deprecated
 pub fn INSetTaskAttributeTemporalEventTriggerResolutionResult::disambiguation_with_temporal_event_triggers_to_disambiguate(@Foundation.NSArrayOf[INTemporalEventTrigger]) -> Self
 pub fn INSetTaskAttributeTemporalEventTriggerResolutionResult::equal(Self, Self) -> Bool
 pub fn INSetTaskAttributeTemporalEventTriggerResolutionResult::from_object(@Objc2Runtime.Object) -> Self
-#deprecated
 pub fn INSetTaskAttributeTemporalEventTriggerResolutionResult::hash() -> UInt64
 pub fn INSetTaskAttributeTemporalEventTriggerResolutionResult::hash_combine(Self, Hasher) -> Unit
-#deprecated
 pub fn INSetTaskAttributeTemporalEventTriggerResolutionResult::init(Self) -> Self
-#deprecated
 pub fn INSetTaskAttributeTemporalEventTriggerResolutionResult::init_with_temporal_event_trigger_resolution_result(Self, INTemporalEventTriggerResolutionResult) -> Self
-#deprecated
 pub fn INSetTaskAttributeTemporalEventTriggerResolutionResult::initialize() -> Unit
-#deprecated
 pub fn INSetTaskAttributeTemporalEventTriggerResolutionResult::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
-#deprecated
 pub fn INSetTaskAttributeTemporalEventTriggerResolutionResult::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
-#deprecated
 pub fn INSetTaskAttributeTemporalEventTriggerResolutionResult::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
-#deprecated
 pub fn[S : @Foundation.ToNSString] INSetTaskAttributeTemporalEventTriggerResolutionResult::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
-#deprecated
 pub fn INSetTaskAttributeTemporalEventTriggerResolutionResult::load() -> Unit
-#deprecated
 pub fn INSetTaskAttributeTemporalEventTriggerResolutionResult::needs_value() -> Self
-#deprecated
 pub fn INSetTaskAttributeTemporalEventTriggerResolutionResult::new() -> Self
-#deprecated
 pub fn INSetTaskAttributeTemporalEventTriggerResolutionResult::new_with_temporal_event_trigger_resolution_result(INTemporalEventTriggerResolutionResult) -> Self
 pub fn INSetTaskAttributeTemporalEventTriggerResolutionResult::not_equal(Self, Self) -> Bool
-#deprecated
 pub fn INSetTaskAttributeTemporalEventTriggerResolutionResult::not_required() -> Self
 pub fn INSetTaskAttributeTemporalEventTriggerResolutionResult::output(Self, &Logger) -> Unit
-#deprecated
 pub fn INSetTaskAttributeTemporalEventTriggerResolutionResult::resolve_class_method(@Objc2Runtime.Sel) -> Bool
-#deprecated
 pub fn INSetTaskAttributeTemporalEventTriggerResolutionResult::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
-#deprecated
 pub fn[S : @Foundation.ToNSString] INSetTaskAttributeTemporalEventTriggerResolutionResult::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
-#deprecated
 pub fn INSetTaskAttributeTemporalEventTriggerResolutionResult::set_version(Int64) -> Unit
 pub fn INSetTaskAttributeTemporalEventTriggerResolutionResult::static_class() -> @Objc2Runtime.Class?
-#deprecated
 pub fn INSetTaskAttributeTemporalEventTriggerResolutionResult::success_with_resolved_temporal_event_trigger(INTemporalEventTrigger) -> Self
-#deprecated
 pub fn INSetTaskAttributeTemporalEventTriggerResolutionResult::superclass() -> @Objc2Runtime.Class
 pub fn INSetTaskAttributeTemporalEventTriggerResolutionResult::tap(Self, (Self) -> Unit) -> Self
 pub fn INSetTaskAttributeTemporalEventTriggerResolutionResult::to_string(Self) -> String
-#deprecated
 pub fn INSetTaskAttributeTemporalEventTriggerResolutionResult::unsupported() -> Self
-#deprecated
 pub fn INSetTaskAttributeTemporalEventTriggerResolutionResult::unsupported_for_reason(INSetTaskAttributeTemporalEventTriggerUnsupportedReason) -> Self
-#deprecated
 pub fn INSetTaskAttributeTemporalEventTriggerResolutionResult::unsupported_with_reason(Int64) -> Self
-#deprecated
 pub fn INSetTaskAttributeTemporalEventTriggerResolutionResult::use_stored_accessor() -> Bool
-#deprecated
 pub fn INSetTaskAttributeTemporalEventTriggerResolutionResult::version() -> Int64
 pub impl Eq for INSetTaskAttributeTemporalEventTriggerResolutionResult
 pub impl Hash for INSetTaskAttributeTemporalEventTriggerResolutionResult
@@ -24394,85 +23695,53 @@ pub impl Show for INSiriAuthorizationStatus
 pub impl @Objc2Runtime.CEnum for INSiriAuthorizationStatus
 
 pub struct INSnoozeTasksIntent(@Objc2Runtime.Object)
-#deprecated
 pub fn INSnoozeTasksIntent::access_instance_variables_directly() -> Bool
 pub fn INSnoozeTasksIntent::adopt(@Objc2Runtime.NullableObject) -> Self?
-#deprecated
 pub fn INSnoozeTasksIntent::all(Self) -> @Foundation.NSNumber?
-#deprecated
 pub fn INSnoozeTasksIntent::alloc() -> Self
 pub fn INSnoozeTasksIntent::as_inintent(Self) -> INIntent
 pub fn INSnoozeTasksIntent::as_insnoozetasksintent(Self) -> Self
 pub fn INSnoozeTasksIntent::as_nsobject(Self) -> @Foundation.NSObject
 pub fn INSnoozeTasksIntent::as_nssecurecoding(Self) -> @Foundation.NSSecureCoding
 pub fn INSnoozeTasksIntent::as_object(Self) -> @Objc2Runtime.Object
-#deprecated
 pub fn[S : @Foundation.ToNSString] INSnoozeTasksIntent::automatically_notifies_observers_for_key(S) -> Bool
-#deprecated
 pub fn INSnoozeTasksIntent::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
-#deprecated
 pub fn INSnoozeTasksIntent::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
 pub fn[S : @Objc2Runtime.ObjCObject] INSnoozeTasksIntent::cast(S) -> Self?
-#deprecated
 pub fn INSnoozeTasksIntent::class() -> @Objc2Runtime.Class
-#deprecated
 pub fn INSnoozeTasksIntent::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
-#deprecated
 pub fn INSnoozeTasksIntent::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
-#deprecated
 pub fn INSnoozeTasksIntent::conforms_to_protocol(@Foundation.NSObject) -> Bool
-#deprecated
 pub fn INSnoozeTasksIntent::debug_description() -> String?
-#deprecated
 pub fn INSnoozeTasksIntent::description() -> String?
 pub fn INSnoozeTasksIntent::equal(Self, Self) -> Bool
 pub fn INSnoozeTasksIntent::from_object(@Objc2Runtime.Object) -> Self
-#deprecated
 pub fn INSnoozeTasksIntent::hash() -> UInt64
 pub fn INSnoozeTasksIntent::hash_combine(Self, Hasher) -> Unit
-#deprecated
 pub fn INSnoozeTasksIntent::init(Self) -> Self
-#deprecated
 pub fn INSnoozeTasksIntent::init_with_tasks(Self, tasks? : @Foundation.NSArrayOf[INTask], next_trigger_time? : INDateComponentsRange, all? : @Foundation.NSNumber) -> Self
-#deprecated
 pub fn INSnoozeTasksIntent::initialize() -> Unit
-#deprecated
 pub fn INSnoozeTasksIntent::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
-#deprecated
 pub fn INSnoozeTasksIntent::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
-#deprecated
 pub fn INSnoozeTasksIntent::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
-#deprecated
 pub fn[S : @Foundation.ToNSString] INSnoozeTasksIntent::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
-#deprecated
 pub fn INSnoozeTasksIntent::load() -> Unit
-#deprecated
 pub fn INSnoozeTasksIntent::new() -> Self
 pub fn INSnoozeTasksIntent::new_with_tasks(tasks? : @Foundation.NSArrayOf[INTask], next_trigger_time? : INDateComponentsRange, all? : @Foundation.NSNumber) -> Self
-#deprecated
 pub fn INSnoozeTasksIntent::next_trigger_time(Self) -> INDateComponentsRange?
 pub fn INSnoozeTasksIntent::not_equal(Self, Self) -> Bool
 pub fn INSnoozeTasksIntent::output(Self, &Logger) -> Unit
-#deprecated
 pub fn INSnoozeTasksIntent::resolve_class_method(@Objc2Runtime.Sel) -> Bool
-#deprecated
 pub fn INSnoozeTasksIntent::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
-#deprecated
 pub fn[S : @Foundation.ToNSString] INSnoozeTasksIntent::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
-#deprecated
 pub fn INSnoozeTasksIntent::set_version(Int64) -> Unit
 pub fn INSnoozeTasksIntent::static_class() -> @Objc2Runtime.Class?
-#deprecated
 pub fn INSnoozeTasksIntent::superclass() -> @Objc2Runtime.Class
-#deprecated
 pub fn INSnoozeTasksIntent::supports_secure_coding() -> Bool
 pub fn INSnoozeTasksIntent::tap(Self, (Self) -> Unit) -> Self
-#deprecated
 pub fn INSnoozeTasksIntent::tasks(Self) -> @Foundation.NSArrayOf[INTask]?
 pub fn INSnoozeTasksIntent::to_string(Self) -> String
-#deprecated
 pub fn INSnoozeTasksIntent::use_stored_accessor() -> Bool
-#deprecated
 pub fn INSnoozeTasksIntent::version() -> Int64
 pub impl Eq for INSnoozeTasksIntent
 pub impl Hash for INSnoozeTasksIntent
@@ -24487,16 +23756,12 @@ pub fn INSnoozeTasksIntentHandling::adopt(@Objc2Runtime.NullableObject) -> Self?
 pub fn INSnoozeTasksIntentHandling::as_insnoozetasksintenthandling(Self) -> Self
 pub fn INSnoozeTasksIntentHandling::as_object(Self) -> @Objc2Runtime.Object
 pub fn[S : @Objc2Runtime.ObjCObject] INSnoozeTasksIntentHandling::cast(S) -> Self?
-#deprecated
 pub fn INSnoozeTasksIntentHandling::confirm_snooze_tasks(Self, INSnoozeTasksIntent, (INSnoozeTasksIntentResponse) -> Unit) -> Unit
-#deprecated
 pub async fn INSnoozeTasksIntentHandling::confirm_snooze_tasks_async(Self, INSnoozeTasksIntent) -> INSnoozeTasksIntentResponse? raise @Objc2Runtime.CocoaError
 pub fn INSnoozeTasksIntentHandling::confirm_snooze_tasks_raw(Self, INSnoozeTasksIntent, @Objc2Runtime.Block) -> Unit
 pub fn INSnoozeTasksIntentHandling::equal(Self, Self) -> Bool
 pub fn INSnoozeTasksIntentHandling::from_object(@Objc2Runtime.Object) -> Self
-#deprecated
 pub fn INSnoozeTasksIntentHandling::handle_snooze_tasks(Self, INSnoozeTasksIntent, (INSnoozeTasksIntentResponse) -> Unit) -> Unit
-#deprecated
 pub async fn INSnoozeTasksIntentHandling::handle_snooze_tasks_async(Self, INSnoozeTasksIntent) -> INSnoozeTasksIntentResponse? raise @Objc2Runtime.CocoaError
 pub fn INSnoozeTasksIntentHandling::handle_snooze_tasks_raw(Self, INSnoozeTasksIntent, @Objc2Runtime.Block) -> Unit
 pub fn INSnoozeTasksIntentHandling::hash(Self) -> Int32
@@ -24508,14 +23773,10 @@ pub fn INSnoozeTasksIntentHandling::on_handle_snooze_tasks(@Objc2Runtime.ClassDe
 pub fn INSnoozeTasksIntentHandling::on_resolve_next_trigger_time_for_snooze_tasks(@Objc2Runtime.ClassDecl, (Self, INSnoozeTasksIntent, (INDateComponentsRangeResolutionResult?) -> Unit) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn INSnoozeTasksIntentHandling::on_resolve_tasks_for_snooze_tasks(@Objc2Runtime.ClassDecl, (Self, INSnoozeTasksIntent, (@Foundation.NSArray?) -> Unit) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn INSnoozeTasksIntentHandling::output(Self, &Logger) -> Unit
-#deprecated
 pub fn INSnoozeTasksIntentHandling::resolve_next_trigger_time_for_snooze_tasks(Self, INSnoozeTasksIntent, (INDateComponentsRangeResolutionResult) -> Unit) -> Unit
-#deprecated
 pub async fn INSnoozeTasksIntentHandling::resolve_next_trigger_time_for_snooze_tasks_async(Self, INSnoozeTasksIntent) -> INDateComponentsRangeResolutionResult? raise @Objc2Runtime.CocoaError
 pub fn INSnoozeTasksIntentHandling::resolve_next_trigger_time_for_snooze_tasks_raw(Self, INSnoozeTasksIntent, @Objc2Runtime.Block) -> Unit
-#deprecated
 pub fn INSnoozeTasksIntentHandling::resolve_tasks_for_snooze_tasks(Self, INSnoozeTasksIntent, (@Foundation.NSArray) -> Unit) -> Unit
-#deprecated
 pub async fn INSnoozeTasksIntentHandling::resolve_tasks_for_snooze_tasks_async(Self, INSnoozeTasksIntent) -> @Foundation.NSArray? raise @Objc2Runtime.CocoaError
 pub fn INSnoozeTasksIntentHandling::resolve_tasks_for_snooze_tasks_raw(Self, INSnoozeTasksIntent, @Objc2Runtime.Block) -> Unit
 pub fn INSnoozeTasksIntentHandling::static_class() -> @Objc2Runtime.Class?
@@ -24528,83 +23789,52 @@ pub impl IsINSnoozeTasksIntentHandling for INSnoozeTasksIntentHandling
 pub impl @Objc2Runtime.ObjCObject for INSnoozeTasksIntentHandling
 
 pub struct INSnoozeTasksIntentResponse(@Objc2Runtime.Object)
-#deprecated
 pub fn INSnoozeTasksIntentResponse::access_instance_variables_directly() -> Bool
 pub fn INSnoozeTasksIntentResponse::adopt(@Objc2Runtime.NullableObject) -> Self?
-#deprecated
 pub fn INSnoozeTasksIntentResponse::alloc() -> Self
 pub fn INSnoozeTasksIntentResponse::as_inintentresponse(Self) -> INIntentResponse
 pub fn INSnoozeTasksIntentResponse::as_insnoozetasksintentresponse(Self) -> Self
 pub fn INSnoozeTasksIntentResponse::as_nsobject(Self) -> @Foundation.NSObject
 pub fn INSnoozeTasksIntentResponse::as_nssecurecoding(Self) -> @Foundation.NSSecureCoding
 pub fn INSnoozeTasksIntentResponse::as_object(Self) -> @Objc2Runtime.Object
-#deprecated
 pub fn[S : @Foundation.ToNSString] INSnoozeTasksIntentResponse::automatically_notifies_observers_for_key(S) -> Bool
-#deprecated
 pub fn INSnoozeTasksIntentResponse::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
-#deprecated
 pub fn INSnoozeTasksIntentResponse::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
 pub fn[S : @Objc2Runtime.ObjCObject] INSnoozeTasksIntentResponse::cast(S) -> Self?
-#deprecated
 pub fn INSnoozeTasksIntentResponse::class() -> @Objc2Runtime.Class
-#deprecated
 pub fn INSnoozeTasksIntentResponse::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
-#deprecated
 pub fn INSnoozeTasksIntentResponse::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
-#deprecated
 pub fn INSnoozeTasksIntentResponse::code(Self) -> INSnoozeTasksIntentResponseCode
-#deprecated
 pub fn INSnoozeTasksIntentResponse::conforms_to_protocol(@Foundation.NSObject) -> Bool
-#deprecated
 pub fn INSnoozeTasksIntentResponse::debug_description() -> String?
-#deprecated
 pub fn INSnoozeTasksIntentResponse::description() -> String?
 pub fn INSnoozeTasksIntentResponse::equal(Self, Self) -> Bool
 pub fn INSnoozeTasksIntentResponse::from_object(@Objc2Runtime.Object) -> Self
-#deprecated
 pub fn INSnoozeTasksIntentResponse::hash() -> UInt64
 pub fn INSnoozeTasksIntentResponse::hash_combine(Self, Hasher) -> Unit
-#deprecated
 pub fn INSnoozeTasksIntentResponse::init_with_code(Self, INSnoozeTasksIntentResponseCode, user_activity? : @Foundation.NSUserActivity) -> Self
-#deprecated
 pub fn INSnoozeTasksIntentResponse::initialize() -> Unit
-#deprecated
 pub fn INSnoozeTasksIntentResponse::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
-#deprecated
 pub fn INSnoozeTasksIntentResponse::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
-#deprecated
 pub fn INSnoozeTasksIntentResponse::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
-#deprecated
 pub fn[S : @Foundation.ToNSString] INSnoozeTasksIntentResponse::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
-#deprecated
 pub fn INSnoozeTasksIntentResponse::load() -> Unit
-#deprecated
 pub fn INSnoozeTasksIntentResponse::new() -> Self
 pub fn INSnoozeTasksIntentResponse::new_with_code(INSnoozeTasksIntentResponseCode, user_activity? : @Foundation.NSUserActivity) -> Self
 pub fn INSnoozeTasksIntentResponse::not_equal(Self, Self) -> Bool
 pub fn INSnoozeTasksIntentResponse::output(Self, &Logger) -> Unit
-#deprecated
 pub fn INSnoozeTasksIntentResponse::resolve_class_method(@Objc2Runtime.Sel) -> Bool
-#deprecated
 pub fn INSnoozeTasksIntentResponse::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
-#deprecated
 pub fn[S : @Foundation.ToNSString] INSnoozeTasksIntentResponse::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
-#deprecated
 pub fn INSnoozeTasksIntentResponse::set_snoozed_tasks(Self, @Foundation.NSArrayOf[INTask]?) -> Unit
-#deprecated
 pub fn INSnoozeTasksIntentResponse::set_version(Int64) -> Unit
-#deprecated
 pub fn INSnoozeTasksIntentResponse::snoozed_tasks(Self) -> @Foundation.NSArrayOf[INTask]?
 pub fn INSnoozeTasksIntentResponse::static_class() -> @Objc2Runtime.Class?
-#deprecated
 pub fn INSnoozeTasksIntentResponse::superclass() -> @Objc2Runtime.Class
-#deprecated
 pub fn INSnoozeTasksIntentResponse::supports_secure_coding() -> Bool
 pub fn INSnoozeTasksIntentResponse::tap(Self, (Self) -> Unit) -> Self
 pub fn INSnoozeTasksIntentResponse::to_string(Self) -> String
-#deprecated
 pub fn INSnoozeTasksIntentResponse::use_stored_accessor() -> Bool
-#deprecated
 pub fn INSnoozeTasksIntentResponse::version() -> Int64
 pub impl Eq for INSnoozeTasksIntentResponse
 pub impl Hash for INSnoozeTasksIntentResponse
@@ -24640,96 +23870,58 @@ pub impl Show for INSnoozeTasksIntentResponseCode
 pub impl @Objc2Runtime.CEnum for INSnoozeTasksIntentResponseCode
 
 pub struct INSnoozeTasksTaskResolutionResult(@Objc2Runtime.Object)
-#deprecated
 pub fn INSnoozeTasksTaskResolutionResult::access_instance_variables_directly() -> Bool
 pub fn INSnoozeTasksTaskResolutionResult::adopt(@Objc2Runtime.NullableObject) -> Self?
-#deprecated
 pub fn INSnoozeTasksTaskResolutionResult::alloc() -> Self
 pub fn INSnoozeTasksTaskResolutionResult::as_inintentresolutionresult(Self) -> INIntentResolutionResult
 pub fn INSnoozeTasksTaskResolutionResult::as_insnoozetaskstaskresolutionresult(Self) -> Self
 pub fn INSnoozeTasksTaskResolutionResult::as_intaskresolutionresult(Self) -> INTaskResolutionResult
 pub fn INSnoozeTasksTaskResolutionResult::as_nsobject(Self) -> @Foundation.NSObject
 pub fn INSnoozeTasksTaskResolutionResult::as_object(Self) -> @Objc2Runtime.Object
-#deprecated
 pub fn[S : @Foundation.ToNSString] INSnoozeTasksTaskResolutionResult::automatically_notifies_observers_for_key(S) -> Bool
-#deprecated
 pub fn INSnoozeTasksTaskResolutionResult::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
-#deprecated
 pub fn INSnoozeTasksTaskResolutionResult::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
 pub fn[S : @Objc2Runtime.ObjCObject] INSnoozeTasksTaskResolutionResult::cast(S) -> Self?
-#deprecated
 pub fn INSnoozeTasksTaskResolutionResult::class() -> @Objc2Runtime.Class
-#deprecated
 pub fn INSnoozeTasksTaskResolutionResult::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
-#deprecated
 pub fn INSnoozeTasksTaskResolutionResult::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
-#deprecated
 pub fn INSnoozeTasksTaskResolutionResult::confirmation_required_with_item_to_confirm(@Foundation.NSObject, for_reason~ : Int64) -> Self
-#deprecated
 pub fn INSnoozeTasksTaskResolutionResult::confirmation_required_with_task_to_confirm(INTask?) -> Self
-#deprecated
 pub fn INSnoozeTasksTaskResolutionResult::conforms_to_protocol(@Foundation.NSObject) -> Bool
-#deprecated
 pub fn INSnoozeTasksTaskResolutionResult::debug_description() -> String?
-#deprecated
 pub fn INSnoozeTasksTaskResolutionResult::description() -> String?
-#deprecated
 pub fn INSnoozeTasksTaskResolutionResult::disambiguation_with_tasks_to_disambiguate(@Foundation.NSArrayOf[INTask]) -> Self
 pub fn INSnoozeTasksTaskResolutionResult::equal(Self, Self) -> Bool
 pub fn INSnoozeTasksTaskResolutionResult::from_object(@Objc2Runtime.Object) -> Self
-#deprecated
 pub fn INSnoozeTasksTaskResolutionResult::hash() -> UInt64
 pub fn INSnoozeTasksTaskResolutionResult::hash_combine(Self, Hasher) -> Unit
-#deprecated
 pub fn INSnoozeTasksTaskResolutionResult::init(Self) -> Self
-#deprecated
 pub fn INSnoozeTasksTaskResolutionResult::init_with_task_resolution_result(Self, INTaskResolutionResult) -> Self
-#deprecated
 pub fn INSnoozeTasksTaskResolutionResult::initialize() -> Unit
-#deprecated
 pub fn INSnoozeTasksTaskResolutionResult::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
-#deprecated
 pub fn INSnoozeTasksTaskResolutionResult::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
-#deprecated
 pub fn INSnoozeTasksTaskResolutionResult::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
-#deprecated
 pub fn[S : @Foundation.ToNSString] INSnoozeTasksTaskResolutionResult::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
-#deprecated
 pub fn INSnoozeTasksTaskResolutionResult::load() -> Unit
-#deprecated
 pub fn INSnoozeTasksTaskResolutionResult::needs_value() -> Self
-#deprecated
 pub fn INSnoozeTasksTaskResolutionResult::new() -> Self
-#deprecated
 pub fn INSnoozeTasksTaskResolutionResult::new_with_task_resolution_result(INTaskResolutionResult) -> Self
 pub fn INSnoozeTasksTaskResolutionResult::not_equal(Self, Self) -> Bool
-#deprecated
 pub fn INSnoozeTasksTaskResolutionResult::not_required() -> Self
 pub fn INSnoozeTasksTaskResolutionResult::output(Self, &Logger) -> Unit
-#deprecated
 pub fn INSnoozeTasksTaskResolutionResult::resolve_class_method(@Objc2Runtime.Sel) -> Bool
-#deprecated
 pub fn INSnoozeTasksTaskResolutionResult::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
-#deprecated
 pub fn[S : @Foundation.ToNSString] INSnoozeTasksTaskResolutionResult::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
-#deprecated
 pub fn INSnoozeTasksTaskResolutionResult::set_version(Int64) -> Unit
 pub fn INSnoozeTasksTaskResolutionResult::static_class() -> @Objc2Runtime.Class?
-#deprecated
 pub fn INSnoozeTasksTaskResolutionResult::success_with_resolved_task(INTask) -> Self
-#deprecated
 pub fn INSnoozeTasksTaskResolutionResult::superclass() -> @Objc2Runtime.Class
 pub fn INSnoozeTasksTaskResolutionResult::tap(Self, (Self) -> Unit) -> Self
 pub fn INSnoozeTasksTaskResolutionResult::to_string(Self) -> String
-#deprecated
 pub fn INSnoozeTasksTaskResolutionResult::unsupported() -> Self
-#deprecated
 pub fn INSnoozeTasksTaskResolutionResult::unsupported_for_reason(INSnoozeTasksTaskUnsupportedReason) -> Self
-#deprecated
 pub fn INSnoozeTasksTaskResolutionResult::unsupported_with_reason(Int64) -> Self
-#deprecated
 pub fn INSnoozeTasksTaskResolutionResult::use_stored_accessor() -> Bool
-#deprecated
 pub fn INSnoozeTasksTaskResolutionResult::version() -> Int64
 pub impl Eq for INSnoozeTasksTaskResolutionResult
 pub impl Hash for INSnoozeTasksTaskResolutionResult
@@ -26678,97 +25870,60 @@ pub impl IsINStringResolutionResult for INStringResolutionResult
 pub impl @Objc2Runtime.ObjCObject for INStringResolutionResult
 
 pub struct INTask(@Objc2Runtime.Object)
-#deprecated
 pub fn INTask::access_instance_variables_directly() -> Bool
 pub fn INTask::adopt(@Objc2Runtime.NullableObject) -> Self?
-#deprecated
 pub fn INTask::alloc() -> Self
 pub fn INTask::as_intask(Self) -> Self
 pub fn INTask::as_nsobject(Self) -> @Foundation.NSObject
 pub fn INTask::as_nssecurecoding(Self) -> @Foundation.NSSecureCoding
 pub fn INTask::as_object(Self) -> @Objc2Runtime.Object
-#deprecated
 pub fn[S : @Foundation.ToNSString] INTask::automatically_notifies_observers_for_key(S) -> Bool
-#deprecated
 pub fn INTask::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
-#deprecated
 pub fn INTask::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
 pub fn[S : @Objc2Runtime.ObjCObject] INTask::cast(S) -> Self?
-#deprecated
 pub fn INTask::class() -> @Objc2Runtime.Class
-#deprecated
 pub fn INTask::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
-#deprecated
 pub fn INTask::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
-#deprecated
 pub fn INTask::conforms_to_protocol(@Foundation.NSObject) -> Bool
-#deprecated
 pub fn INTask::created_date_components(Self) -> @Foundation.NSDateComponents?
-#deprecated
 pub fn INTask::debug_description() -> String?
-#deprecated
 pub fn INTask::description() -> String?
 pub fn INTask::equal(Self, Self) -> Bool
 pub fn INTask::from_object(@Objc2Runtime.Object) -> Self
-#deprecated
 pub fn INTask::hash() -> UInt64
 pub fn INTask::hash_combine(Self, Hasher) -> Unit
-#deprecated
 pub fn INTask::identifier(Self) -> String?
-#deprecated
 pub fn INTask::init(Self) -> Self
-#deprecated
 pub fn INTask::init_with_title(Self, INSpeakableString, status~ : INTaskStatus, task_type~ : INTaskType, spatial_event_trigger? : INSpatialEventTrigger, temporal_event_trigger? : INTemporalEventTrigger, created_date_components? : @Foundation.NSDateComponents, modified_date_components? : @Foundation.NSDateComponents, identifier? : @Foundation.NSString) -> Self
 pub fn INTask::init_with_title_status(Self, INSpeakableString, INTaskStatus, task_type~ : INTaskType, spatial_event_trigger~ : INSpatialEventTrigger?, temporal_event_trigger~ : INTemporalEventTrigger?, created_date_components~ : @Foundation.NSDateComponents?, modified_date_components~ : @Foundation.NSDateComponents?, identifier~ : @Foundation.NSString?, priority~ : INTaskPriority) -> Self
-#deprecated
 pub fn INTask::initialize() -> Unit
-#deprecated
 pub fn INTask::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
-#deprecated
 pub fn INTask::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
-#deprecated
 pub fn INTask::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
-#deprecated
 pub fn[S : @Foundation.ToNSString] INTask::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
-#deprecated
 pub fn INTask::load() -> Unit
-#deprecated
 pub fn INTask::modified_date_components(Self) -> @Foundation.NSDateComponents?
-#deprecated
 pub fn INTask::new() -> Self
 pub fn INTask::new_with_title(INSpeakableString, status~ : INTaskStatus, task_type~ : INTaskType, spatial_event_trigger? : INSpatialEventTrigger, temporal_event_trigger? : INTemporalEventTrigger, created_date_components? : @Foundation.NSDateComponents, modified_date_components? : @Foundation.NSDateComponents, identifier? : @Foundation.NSString) -> Self
 pub fn INTask::new_with_title_status(INSpeakableString, INTaskStatus, task_type~ : INTaskType, spatial_event_trigger~ : INSpatialEventTrigger?, temporal_event_trigger~ : INTemporalEventTrigger?, created_date_components~ : @Foundation.NSDateComponents?, modified_date_components~ : @Foundation.NSDateComponents?, identifier~ : @Foundation.NSString?, priority~ : INTaskPriority) -> Self
 pub fn INTask::not_equal(Self, Self) -> Bool
 pub fn INTask::output(Self, &Logger) -> Unit
 pub fn INTask::priority(Self) -> INTaskPriority
-#deprecated
 pub fn INTask::resolve_class_method(@Objc2Runtime.Sel) -> Bool
-#deprecated
 pub fn INTask::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
-#deprecated
 pub fn[S : @Foundation.ToNSString] INTask::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
-#deprecated
 pub fn INTask::set_version(Int64) -> Unit
-#deprecated
 pub fn INTask::spatial_event_trigger(Self) -> INSpatialEventTrigger?
 pub fn INTask::static_class() -> @Objc2Runtime.Class?
-#deprecated
 pub fn INTask::status(Self) -> INTaskStatus
-#deprecated
 pub fn INTask::superclass() -> @Objc2Runtime.Class
-#deprecated
 pub fn INTask::supports_secure_coding() -> Bool
 pub fn INTask::tap(Self, (Self) -> Unit) -> Self
-#deprecated
 pub fn INTask::task_type(Self) -> INTaskType
-#deprecated
 pub fn INTask::temporal_event_trigger(Self) -> INTemporalEventTrigger?
-#deprecated
 pub fn INTask::title(Self) -> INSpeakableString
 pub fn INTask::to_string(Self) -> String
-#deprecated
 pub fn INTask::use_stored_accessor() -> Bool
-#deprecated
 pub fn INTask::version() -> Int64
 pub impl Eq for INTask
 pub impl Hash for INTask
@@ -26778,90 +25933,55 @@ pub impl IsINTask for INTask
 pub impl @Objc2Runtime.ObjCObject for INTask
 
 pub struct INTaskList(@Objc2Runtime.Object)
-#deprecated
 pub fn INTaskList::access_instance_variables_directly() -> Bool
 pub fn INTaskList::adopt(@Objc2Runtime.NullableObject) -> Self?
-#deprecated
 pub fn INTaskList::alloc() -> Self
 pub fn INTaskList::as_intasklist(Self) -> Self
 pub fn INTaskList::as_nsobject(Self) -> @Foundation.NSObject
 pub fn INTaskList::as_nssecurecoding(Self) -> @Foundation.NSSecureCoding
 pub fn INTaskList::as_object(Self) -> @Objc2Runtime.Object
-#deprecated
 pub fn[S : @Foundation.ToNSString] INTaskList::automatically_notifies_observers_for_key(S) -> Bool
-#deprecated
 pub fn INTaskList::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
-#deprecated
 pub fn INTaskList::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
 pub fn[S : @Objc2Runtime.ObjCObject] INTaskList::cast(S) -> Self?
-#deprecated
 pub fn INTaskList::class() -> @Objc2Runtime.Class
-#deprecated
 pub fn INTaskList::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
-#deprecated
 pub fn INTaskList::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
-#deprecated
 pub fn INTaskList::conforms_to_protocol(@Foundation.NSObject) -> Bool
-#deprecated
 pub fn INTaskList::created_date_components(Self) -> @Foundation.NSDateComponents?
-#deprecated
 pub fn INTaskList::debug_description() -> String?
-#deprecated
 pub fn INTaskList::description() -> String?
 pub fn INTaskList::equal(Self, Self) -> Bool
 pub fn INTaskList::from_object(@Objc2Runtime.Object) -> Self
-#deprecated
 pub fn INTaskList::group_name(Self) -> INSpeakableString?
-#deprecated
 pub fn INTaskList::hash() -> UInt64
 pub fn INTaskList::hash_combine(Self, Hasher) -> Unit
-#deprecated
 pub fn INTaskList::identifier(Self) -> String?
-#deprecated
 pub fn INTaskList::init(Self) -> Self
-#deprecated
 pub fn INTaskList::init_with_title(Self, INSpeakableString, tasks~ : @Foundation.NSArrayOf[INTask], group_name? : INSpeakableString, created_date_components? : @Foundation.NSDateComponents, modified_date_components? : @Foundation.NSDateComponents, identifier? : @Foundation.NSString) -> Self
-#deprecated
 pub fn INTaskList::initialize() -> Unit
-#deprecated
 pub fn INTaskList::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
-#deprecated
 pub fn INTaskList::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
-#deprecated
 pub fn INTaskList::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
-#deprecated
 pub fn[S : @Foundation.ToNSString] INTaskList::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
-#deprecated
 pub fn INTaskList::load() -> Unit
-#deprecated
 pub fn INTaskList::modified_date_components(Self) -> @Foundation.NSDateComponents?
-#deprecated
 pub fn INTaskList::new() -> Self
 pub fn INTaskList::new_with_title(INSpeakableString, tasks~ : @Foundation.NSArrayOf[INTask], group_name? : INSpeakableString, created_date_components? : @Foundation.NSDateComponents, modified_date_components? : @Foundation.NSDateComponents, identifier? : @Foundation.NSString) -> Self
 pub fn INTaskList::not_equal(Self, Self) -> Bool
 pub fn INTaskList::output(Self, &Logger) -> Unit
-#deprecated
 pub fn INTaskList::resolve_class_method(@Objc2Runtime.Sel) -> Bool
-#deprecated
 pub fn INTaskList::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
-#deprecated
 pub fn[S : @Foundation.ToNSString] INTaskList::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
-#deprecated
 pub fn INTaskList::set_version(Int64) -> Unit
 pub fn INTaskList::static_class() -> @Objc2Runtime.Class?
-#deprecated
 pub fn INTaskList::superclass() -> @Objc2Runtime.Class
-#deprecated
 pub fn INTaskList::supports_secure_coding() -> Bool
 pub fn INTaskList::tap(Self, (Self) -> Unit) -> Self
-#deprecated
 pub fn INTaskList::tasks(Self) -> @Foundation.NSArrayOf[INTask]
-#deprecated
 pub fn INTaskList::title(Self) -> INSpeakableString
 pub fn INTaskList::to_string(Self) -> String
-#deprecated
 pub fn INTaskList::use_stored_accessor() -> Bool
-#deprecated
 pub fn INTaskList::version() -> Int64
 pub impl Eq for INTaskList
 pub impl Hash for INTaskList
@@ -26871,89 +25991,54 @@ pub impl IsINTaskList for INTaskList
 pub impl @Objc2Runtime.ObjCObject for INTaskList
 
 pub struct INTaskListResolutionResult(@Objc2Runtime.Object)
-#deprecated
 pub fn INTaskListResolutionResult::access_instance_variables_directly() -> Bool
 pub fn INTaskListResolutionResult::adopt(@Objc2Runtime.NullableObject) -> Self?
-#deprecated
 pub fn INTaskListResolutionResult::alloc() -> Self
 pub fn INTaskListResolutionResult::as_inintentresolutionresult(Self) -> INIntentResolutionResult
 pub fn INTaskListResolutionResult::as_intasklistresolutionresult(Self) -> Self
 pub fn INTaskListResolutionResult::as_nsobject(Self) -> @Foundation.NSObject
 pub fn INTaskListResolutionResult::as_object(Self) -> @Objc2Runtime.Object
-#deprecated
 pub fn[S : @Foundation.ToNSString] INTaskListResolutionResult::automatically_notifies_observers_for_key(S) -> Bool
-#deprecated
 pub fn INTaskListResolutionResult::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
-#deprecated
 pub fn INTaskListResolutionResult::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
 pub fn[S : @Objc2Runtime.ObjCObject] INTaskListResolutionResult::cast(S) -> Self?
-#deprecated
 pub fn INTaskListResolutionResult::class() -> @Objc2Runtime.Class
-#deprecated
 pub fn INTaskListResolutionResult::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
-#deprecated
 pub fn INTaskListResolutionResult::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
-#deprecated
 pub fn INTaskListResolutionResult::confirmation_required_with_item_to_confirm(@Foundation.NSObject, for_reason~ : Int64) -> Self
-#deprecated
 pub fn INTaskListResolutionResult::confirmation_required_with_task_list_to_confirm(INTaskList?) -> Self
-#deprecated
 pub fn INTaskListResolutionResult::conforms_to_protocol(@Foundation.NSObject) -> Bool
-#deprecated
 pub fn INTaskListResolutionResult::debug_description() -> String?
-#deprecated
 pub fn INTaskListResolutionResult::description() -> String?
-#deprecated
 pub fn INTaskListResolutionResult::disambiguation_with_task_lists_to_disambiguate(@Foundation.NSArrayOf[INTaskList]) -> Self
 pub fn INTaskListResolutionResult::equal(Self, Self) -> Bool
 pub fn INTaskListResolutionResult::from_object(@Objc2Runtime.Object) -> Self
-#deprecated
 pub fn INTaskListResolutionResult::hash() -> UInt64
 pub fn INTaskListResolutionResult::hash_combine(Self, Hasher) -> Unit
-#deprecated
 pub fn INTaskListResolutionResult::init(Self) -> Self
-#deprecated
 pub fn INTaskListResolutionResult::initialize() -> Unit
-#deprecated
 pub fn INTaskListResolutionResult::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
-#deprecated
 pub fn INTaskListResolutionResult::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
-#deprecated
 pub fn INTaskListResolutionResult::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
-#deprecated
 pub fn[S : @Foundation.ToNSString] INTaskListResolutionResult::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
-#deprecated
 pub fn INTaskListResolutionResult::load() -> Unit
-#deprecated
 pub fn INTaskListResolutionResult::needs_value() -> Self
-#deprecated
 pub fn INTaskListResolutionResult::new() -> Self
 pub fn INTaskListResolutionResult::not_equal(Self, Self) -> Bool
-#deprecated
 pub fn INTaskListResolutionResult::not_required() -> Self
 pub fn INTaskListResolutionResult::output(Self, &Logger) -> Unit
-#deprecated
 pub fn INTaskListResolutionResult::resolve_class_method(@Objc2Runtime.Sel) -> Bool
-#deprecated
 pub fn INTaskListResolutionResult::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
-#deprecated
 pub fn[S : @Foundation.ToNSString] INTaskListResolutionResult::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
-#deprecated
 pub fn INTaskListResolutionResult::set_version(Int64) -> Unit
 pub fn INTaskListResolutionResult::static_class() -> @Objc2Runtime.Class?
-#deprecated
 pub fn INTaskListResolutionResult::success_with_resolved_task_list(INTaskList) -> Self
-#deprecated
 pub fn INTaskListResolutionResult::superclass() -> @Objc2Runtime.Class
 pub fn INTaskListResolutionResult::tap(Self, (Self) -> Unit) -> Self
 pub fn INTaskListResolutionResult::to_string(Self) -> String
-#deprecated
 pub fn INTaskListResolutionResult::unsupported() -> Self
-#deprecated
 pub fn INTaskListResolutionResult::unsupported_with_reason(Int64) -> Self
-#deprecated
 pub fn INTaskListResolutionResult::use_stored_accessor() -> Bool
-#deprecated
 pub fn INTaskListResolutionResult::version() -> Int64
 pub impl Eq for INTaskListResolutionResult
 pub impl Hash for INTaskListResolutionResult
@@ -26986,87 +26071,53 @@ pub impl Show for INTaskPriority
 pub impl @Objc2Runtime.CEnum for INTaskPriority
 
 pub struct INTaskPriorityResolutionResult(@Objc2Runtime.Object)
-#deprecated
 pub fn INTaskPriorityResolutionResult::access_instance_variables_directly() -> Bool
 pub fn INTaskPriorityResolutionResult::adopt(@Objc2Runtime.NullableObject) -> Self?
-#deprecated
 pub fn INTaskPriorityResolutionResult::alloc() -> Self
 pub fn INTaskPriorityResolutionResult::as_inintentresolutionresult(Self) -> INIntentResolutionResult
 pub fn INTaskPriorityResolutionResult::as_intaskpriorityresolutionresult(Self) -> Self
 pub fn INTaskPriorityResolutionResult::as_nsobject(Self) -> @Foundation.NSObject
 pub fn INTaskPriorityResolutionResult::as_object(Self) -> @Objc2Runtime.Object
-#deprecated
 pub fn[S : @Foundation.ToNSString] INTaskPriorityResolutionResult::automatically_notifies_observers_for_key(S) -> Bool
-#deprecated
 pub fn INTaskPriorityResolutionResult::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
-#deprecated
 pub fn INTaskPriorityResolutionResult::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
 pub fn[S : @Objc2Runtime.ObjCObject] INTaskPriorityResolutionResult::cast(S) -> Self?
-#deprecated
 pub fn INTaskPriorityResolutionResult::class() -> @Objc2Runtime.Class
-#deprecated
 pub fn INTaskPriorityResolutionResult::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
-#deprecated
 pub fn INTaskPriorityResolutionResult::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
-#deprecated
 pub fn INTaskPriorityResolutionResult::confirmation_required_with_item_to_confirm(@Foundation.NSObject, for_reason~ : Int64) -> Self
-#deprecated
 pub fn INTaskPriorityResolutionResult::confirmation_required_with_task_priority_to_confirm(INTaskPriority) -> Self
-#deprecated
 pub fn INTaskPriorityResolutionResult::conforms_to_protocol(@Foundation.NSObject) -> Bool
-#deprecated
 pub fn INTaskPriorityResolutionResult::debug_description() -> String?
-#deprecated
 pub fn INTaskPriorityResolutionResult::description() -> String?
 pub fn INTaskPriorityResolutionResult::equal(Self, Self) -> Bool
 pub fn INTaskPriorityResolutionResult::from_object(@Objc2Runtime.Object) -> Self
-#deprecated
 pub fn INTaskPriorityResolutionResult::hash() -> UInt64
 pub fn INTaskPriorityResolutionResult::hash_combine(Self, Hasher) -> Unit
-#deprecated
 pub fn INTaskPriorityResolutionResult::init(Self) -> Self
-#deprecated
 pub fn INTaskPriorityResolutionResult::initialize() -> Unit
-#deprecated
 pub fn INTaskPriorityResolutionResult::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
-#deprecated
 pub fn INTaskPriorityResolutionResult::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
-#deprecated
 pub fn INTaskPriorityResolutionResult::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
-#deprecated
 pub fn[S : @Foundation.ToNSString] INTaskPriorityResolutionResult::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
-#deprecated
 pub fn INTaskPriorityResolutionResult::load() -> Unit
-#deprecated
 pub fn INTaskPriorityResolutionResult::needs_value() -> Self
-#deprecated
 pub fn INTaskPriorityResolutionResult::new() -> Self
 pub fn INTaskPriorityResolutionResult::not_equal(Self, Self) -> Bool
-#deprecated
 pub fn INTaskPriorityResolutionResult::not_required() -> Self
 pub fn INTaskPriorityResolutionResult::output(Self, &Logger) -> Unit
-#deprecated
 pub fn INTaskPriorityResolutionResult::resolve_class_method(@Objc2Runtime.Sel) -> Bool
-#deprecated
 pub fn INTaskPriorityResolutionResult::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
-#deprecated
 pub fn[S : @Foundation.ToNSString] INTaskPriorityResolutionResult::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
-#deprecated
 pub fn INTaskPriorityResolutionResult::set_version(Int64) -> Unit
 pub fn INTaskPriorityResolutionResult::static_class() -> @Objc2Runtime.Class?
-#deprecated
 pub fn INTaskPriorityResolutionResult::success_with_resolved_task_priority(INTaskPriority) -> Self
-#deprecated
 pub fn INTaskPriorityResolutionResult::superclass() -> @Objc2Runtime.Class
 pub fn INTaskPriorityResolutionResult::tap(Self, (Self) -> Unit) -> Self
 pub fn INTaskPriorityResolutionResult::to_string(Self) -> String
-#deprecated
 pub fn INTaskPriorityResolutionResult::unsupported() -> Self
-#deprecated
 pub fn INTaskPriorityResolutionResult::unsupported_with_reason(Int64) -> Self
-#deprecated
 pub fn INTaskPriorityResolutionResult::use_stored_accessor() -> Bool
-#deprecated
 pub fn INTaskPriorityResolutionResult::version() -> Int64
 pub impl Eq for INTaskPriorityResolutionResult
 pub impl Hash for INTaskPriorityResolutionResult
@@ -27077,89 +26128,54 @@ pub impl IsINTaskPriorityResolutionResult for INTaskPriorityResolutionResult
 pub impl @Objc2Runtime.ObjCObject for INTaskPriorityResolutionResult
 
 pub struct INTaskResolutionResult(@Objc2Runtime.Object)
-#deprecated
 pub fn INTaskResolutionResult::access_instance_variables_directly() -> Bool
 pub fn INTaskResolutionResult::adopt(@Objc2Runtime.NullableObject) -> Self?
-#deprecated
 pub fn INTaskResolutionResult::alloc() -> Self
 pub fn INTaskResolutionResult::as_inintentresolutionresult(Self) -> INIntentResolutionResult
 pub fn INTaskResolutionResult::as_intaskresolutionresult(Self) -> Self
 pub fn INTaskResolutionResult::as_nsobject(Self) -> @Foundation.NSObject
 pub fn INTaskResolutionResult::as_object(Self) -> @Objc2Runtime.Object
-#deprecated
 pub fn[S : @Foundation.ToNSString] INTaskResolutionResult::automatically_notifies_observers_for_key(S) -> Bool
-#deprecated
 pub fn INTaskResolutionResult::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
-#deprecated
 pub fn INTaskResolutionResult::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
 pub fn[S : @Objc2Runtime.ObjCObject] INTaskResolutionResult::cast(S) -> Self?
-#deprecated
 pub fn INTaskResolutionResult::class() -> @Objc2Runtime.Class
-#deprecated
 pub fn INTaskResolutionResult::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
-#deprecated
 pub fn INTaskResolutionResult::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
-#deprecated
 pub fn INTaskResolutionResult::confirmation_required_with_item_to_confirm(@Foundation.NSObject, for_reason~ : Int64) -> Self
-#deprecated
 pub fn INTaskResolutionResult::confirmation_required_with_task_to_confirm(INTask?) -> Self
-#deprecated
 pub fn INTaskResolutionResult::conforms_to_protocol(@Foundation.NSObject) -> Bool
-#deprecated
 pub fn INTaskResolutionResult::debug_description() -> String?
-#deprecated
 pub fn INTaskResolutionResult::description() -> String?
-#deprecated
 pub fn INTaskResolutionResult::disambiguation_with_tasks_to_disambiguate(@Foundation.NSArrayOf[INTask]) -> Self
 pub fn INTaskResolutionResult::equal(Self, Self) -> Bool
 pub fn INTaskResolutionResult::from_object(@Objc2Runtime.Object) -> Self
-#deprecated
 pub fn INTaskResolutionResult::hash() -> UInt64
 pub fn INTaskResolutionResult::hash_combine(Self, Hasher) -> Unit
-#deprecated
 pub fn INTaskResolutionResult::init(Self) -> Self
-#deprecated
 pub fn INTaskResolutionResult::initialize() -> Unit
-#deprecated
 pub fn INTaskResolutionResult::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
-#deprecated
 pub fn INTaskResolutionResult::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
-#deprecated
 pub fn INTaskResolutionResult::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
-#deprecated
 pub fn[S : @Foundation.ToNSString] INTaskResolutionResult::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
-#deprecated
 pub fn INTaskResolutionResult::load() -> Unit
-#deprecated
 pub fn INTaskResolutionResult::needs_value() -> Self
-#deprecated
 pub fn INTaskResolutionResult::new() -> Self
 pub fn INTaskResolutionResult::not_equal(Self, Self) -> Bool
-#deprecated
 pub fn INTaskResolutionResult::not_required() -> Self
 pub fn INTaskResolutionResult::output(Self, &Logger) -> Unit
-#deprecated
 pub fn INTaskResolutionResult::resolve_class_method(@Objc2Runtime.Sel) -> Bool
-#deprecated
 pub fn INTaskResolutionResult::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
-#deprecated
 pub fn[S : @Foundation.ToNSString] INTaskResolutionResult::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
-#deprecated
 pub fn INTaskResolutionResult::set_version(Int64) -> Unit
 pub fn INTaskResolutionResult::static_class() -> @Objc2Runtime.Class?
-#deprecated
 pub fn INTaskResolutionResult::success_with_resolved_task(INTask) -> Self
-#deprecated
 pub fn INTaskResolutionResult::superclass() -> @Objc2Runtime.Class
 pub fn INTaskResolutionResult::tap(Self, (Self) -> Unit) -> Self
 pub fn INTaskResolutionResult::to_string(Self) -> String
-#deprecated
 pub fn INTaskResolutionResult::unsupported() -> Self
-#deprecated
 pub fn INTaskResolutionResult::unsupported_with_reason(Int64) -> Self
-#deprecated
 pub fn INTaskResolutionResult::use_stored_accessor() -> Bool
-#deprecated
 pub fn INTaskResolutionResult::version() -> Int64
 pub impl Eq for INTaskResolutionResult
 pub impl Hash for INTaskResolutionResult
@@ -27192,87 +26208,53 @@ pub impl Show for INTaskStatus
 pub impl @Objc2Runtime.CEnum for INTaskStatus
 
 pub struct INTaskStatusResolutionResult(@Objc2Runtime.Object)
-#deprecated
 pub fn INTaskStatusResolutionResult::access_instance_variables_directly() -> Bool
 pub fn INTaskStatusResolutionResult::adopt(@Objc2Runtime.NullableObject) -> Self?
-#deprecated
 pub fn INTaskStatusResolutionResult::alloc() -> Self
 pub fn INTaskStatusResolutionResult::as_inintentresolutionresult(Self) -> INIntentResolutionResult
 pub fn INTaskStatusResolutionResult::as_intaskstatusresolutionresult(Self) -> Self
 pub fn INTaskStatusResolutionResult::as_nsobject(Self) -> @Foundation.NSObject
 pub fn INTaskStatusResolutionResult::as_object(Self) -> @Objc2Runtime.Object
-#deprecated
 pub fn[S : @Foundation.ToNSString] INTaskStatusResolutionResult::automatically_notifies_observers_for_key(S) -> Bool
-#deprecated
 pub fn INTaskStatusResolutionResult::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
-#deprecated
 pub fn INTaskStatusResolutionResult::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
 pub fn[S : @Objc2Runtime.ObjCObject] INTaskStatusResolutionResult::cast(S) -> Self?
-#deprecated
 pub fn INTaskStatusResolutionResult::class() -> @Objc2Runtime.Class
-#deprecated
 pub fn INTaskStatusResolutionResult::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
-#deprecated
 pub fn INTaskStatusResolutionResult::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
-#deprecated
 pub fn INTaskStatusResolutionResult::confirmation_required_with_item_to_confirm(@Foundation.NSObject, for_reason~ : Int64) -> Self
-#deprecated
 pub fn INTaskStatusResolutionResult::confirmation_required_with_task_status_to_confirm(INTaskStatus) -> Self
-#deprecated
 pub fn INTaskStatusResolutionResult::conforms_to_protocol(@Foundation.NSObject) -> Bool
-#deprecated
 pub fn INTaskStatusResolutionResult::debug_description() -> String?
-#deprecated
 pub fn INTaskStatusResolutionResult::description() -> String?
 pub fn INTaskStatusResolutionResult::equal(Self, Self) -> Bool
 pub fn INTaskStatusResolutionResult::from_object(@Objc2Runtime.Object) -> Self
-#deprecated
 pub fn INTaskStatusResolutionResult::hash() -> UInt64
 pub fn INTaskStatusResolutionResult::hash_combine(Self, Hasher) -> Unit
-#deprecated
 pub fn INTaskStatusResolutionResult::init(Self) -> Self
-#deprecated
 pub fn INTaskStatusResolutionResult::initialize() -> Unit
-#deprecated
 pub fn INTaskStatusResolutionResult::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
-#deprecated
 pub fn INTaskStatusResolutionResult::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
-#deprecated
 pub fn INTaskStatusResolutionResult::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
-#deprecated
 pub fn[S : @Foundation.ToNSString] INTaskStatusResolutionResult::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
-#deprecated
 pub fn INTaskStatusResolutionResult::load() -> Unit
-#deprecated
 pub fn INTaskStatusResolutionResult::needs_value() -> Self
-#deprecated
 pub fn INTaskStatusResolutionResult::new() -> Self
 pub fn INTaskStatusResolutionResult::not_equal(Self, Self) -> Bool
-#deprecated
 pub fn INTaskStatusResolutionResult::not_required() -> Self
 pub fn INTaskStatusResolutionResult::output(Self, &Logger) -> Unit
-#deprecated
 pub fn INTaskStatusResolutionResult::resolve_class_method(@Objc2Runtime.Sel) -> Bool
-#deprecated
 pub fn INTaskStatusResolutionResult::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
-#deprecated
 pub fn[S : @Foundation.ToNSString] INTaskStatusResolutionResult::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
-#deprecated
 pub fn INTaskStatusResolutionResult::set_version(Int64) -> Unit
 pub fn INTaskStatusResolutionResult::static_class() -> @Objc2Runtime.Class?
-#deprecated
 pub fn INTaskStatusResolutionResult::success_with_resolved_task_status(INTaskStatus) -> Self
-#deprecated
 pub fn INTaskStatusResolutionResult::superclass() -> @Objc2Runtime.Class
 pub fn INTaskStatusResolutionResult::tap(Self, (Self) -> Unit) -> Self
 pub fn INTaskStatusResolutionResult::to_string(Self) -> String
-#deprecated
 pub fn INTaskStatusResolutionResult::unsupported() -> Self
-#deprecated
 pub fn INTaskStatusResolutionResult::unsupported_with_reason(Int64) -> Self
-#deprecated
 pub fn INTaskStatusResolutionResult::use_stored_accessor() -> Bool
-#deprecated
 pub fn INTaskStatusResolutionResult::version() -> Int64
 pub impl Eq for INTaskStatusResolutionResult
 pub impl Hash for INTaskStatusResolutionResult
@@ -27480,87 +26462,53 @@ pub fn INTemporalEventTriggerTypeOptions::scheduled_non_recurring() -> @Objc2Run
 pub fn INTemporalEventTriggerTypeOptions::scheduled_recurring() -> @Objc2Runtime.Bitflags[Self]
 
 pub struct INTemporalEventTriggerTypeOptionsResolutionResult(@Objc2Runtime.Object)
-#deprecated
 pub fn INTemporalEventTriggerTypeOptionsResolutionResult::access_instance_variables_directly() -> Bool
 pub fn INTemporalEventTriggerTypeOptionsResolutionResult::adopt(@Objc2Runtime.NullableObject) -> Self?
-#deprecated
 pub fn INTemporalEventTriggerTypeOptionsResolutionResult::alloc() -> Self
 pub fn INTemporalEventTriggerTypeOptionsResolutionResult::as_inintentresolutionresult(Self) -> INIntentResolutionResult
 pub fn INTemporalEventTriggerTypeOptionsResolutionResult::as_intemporaleventtriggertypeoptionsresolutionresult(Self) -> Self
 pub fn INTemporalEventTriggerTypeOptionsResolutionResult::as_nsobject(Self) -> @Foundation.NSObject
 pub fn INTemporalEventTriggerTypeOptionsResolutionResult::as_object(Self) -> @Objc2Runtime.Object
-#deprecated
 pub fn[S : @Foundation.ToNSString] INTemporalEventTriggerTypeOptionsResolutionResult::automatically_notifies_observers_for_key(S) -> Bool
-#deprecated
 pub fn INTemporalEventTriggerTypeOptionsResolutionResult::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
-#deprecated
 pub fn INTemporalEventTriggerTypeOptionsResolutionResult::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
 pub fn[S : @Objc2Runtime.ObjCObject] INTemporalEventTriggerTypeOptionsResolutionResult::cast(S) -> Self?
-#deprecated
 pub fn INTemporalEventTriggerTypeOptionsResolutionResult::class() -> @Objc2Runtime.Class
-#deprecated
 pub fn INTemporalEventTriggerTypeOptionsResolutionResult::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
-#deprecated
 pub fn INTemporalEventTriggerTypeOptionsResolutionResult::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
-#deprecated
 pub fn INTemporalEventTriggerTypeOptionsResolutionResult::confirmation_required_with_item_to_confirm(@Foundation.NSObject, for_reason~ : Int64) -> Self
-#deprecated
 pub fn INTemporalEventTriggerTypeOptionsResolutionResult::confirmation_required_with_temporal_event_trigger_type_options_to_confirm(@Objc2Runtime.Bitflags[INTemporalEventTriggerTypeOptions]) -> Self
-#deprecated
 pub fn INTemporalEventTriggerTypeOptionsResolutionResult::conforms_to_protocol(@Foundation.NSObject) -> Bool
-#deprecated
 pub fn INTemporalEventTriggerTypeOptionsResolutionResult::debug_description() -> String?
-#deprecated
 pub fn INTemporalEventTriggerTypeOptionsResolutionResult::description() -> String?
 pub fn INTemporalEventTriggerTypeOptionsResolutionResult::equal(Self, Self) -> Bool
 pub fn INTemporalEventTriggerTypeOptionsResolutionResult::from_object(@Objc2Runtime.Object) -> Self
-#deprecated
 pub fn INTemporalEventTriggerTypeOptionsResolutionResult::hash() -> UInt64
 pub fn INTemporalEventTriggerTypeOptionsResolutionResult::hash_combine(Self, Hasher) -> Unit
-#deprecated
 pub fn INTemporalEventTriggerTypeOptionsResolutionResult::init(Self) -> Self
-#deprecated
 pub fn INTemporalEventTriggerTypeOptionsResolutionResult::initialize() -> Unit
-#deprecated
 pub fn INTemporalEventTriggerTypeOptionsResolutionResult::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
-#deprecated
 pub fn INTemporalEventTriggerTypeOptionsResolutionResult::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
-#deprecated
 pub fn INTemporalEventTriggerTypeOptionsResolutionResult::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
-#deprecated
 pub fn[S : @Foundation.ToNSString] INTemporalEventTriggerTypeOptionsResolutionResult::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
-#deprecated
 pub fn INTemporalEventTriggerTypeOptionsResolutionResult::load() -> Unit
-#deprecated
 pub fn INTemporalEventTriggerTypeOptionsResolutionResult::needs_value() -> Self
-#deprecated
 pub fn INTemporalEventTriggerTypeOptionsResolutionResult::new() -> Self
 pub fn INTemporalEventTriggerTypeOptionsResolutionResult::not_equal(Self, Self) -> Bool
-#deprecated
 pub fn INTemporalEventTriggerTypeOptionsResolutionResult::not_required() -> Self
 pub fn INTemporalEventTriggerTypeOptionsResolutionResult::output(Self, &Logger) -> Unit
-#deprecated
 pub fn INTemporalEventTriggerTypeOptionsResolutionResult::resolve_class_method(@Objc2Runtime.Sel) -> Bool
-#deprecated
 pub fn INTemporalEventTriggerTypeOptionsResolutionResult::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
-#deprecated
 pub fn[S : @Foundation.ToNSString] INTemporalEventTriggerTypeOptionsResolutionResult::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
-#deprecated
 pub fn INTemporalEventTriggerTypeOptionsResolutionResult::set_version(Int64) -> Unit
 pub fn INTemporalEventTriggerTypeOptionsResolutionResult::static_class() -> @Objc2Runtime.Class?
-#deprecated
 pub fn INTemporalEventTriggerTypeOptionsResolutionResult::success_with_resolved_temporal_event_trigger_type_options(@Objc2Runtime.Bitflags[INTemporalEventTriggerTypeOptions]) -> Self
-#deprecated
 pub fn INTemporalEventTriggerTypeOptionsResolutionResult::superclass() -> @Objc2Runtime.Class
 pub fn INTemporalEventTriggerTypeOptionsResolutionResult::tap(Self, (Self) -> Unit) -> Self
 pub fn INTemporalEventTriggerTypeOptionsResolutionResult::to_string(Self) -> String
-#deprecated
 pub fn INTemporalEventTriggerTypeOptionsResolutionResult::unsupported() -> Self
-#deprecated
 pub fn INTemporalEventTriggerTypeOptionsResolutionResult::unsupported_with_reason(Int64) -> Self
-#deprecated
 pub fn INTemporalEventTriggerTypeOptionsResolutionResult::use_stored_accessor() -> Bool
-#deprecated
 pub fn INTemporalEventTriggerTypeOptionsResolutionResult::version() -> Int64
 pub impl Eq for INTemporalEventTriggerTypeOptionsResolutionResult
 pub impl Hash for INTemporalEventTriggerTypeOptionsResolutionResult
@@ -27626,82 +26574,51 @@ pub impl IsINTermsAndConditions for INTermsAndConditions
 pub impl @Objc2Runtime.ObjCObject for INTermsAndConditions
 
 pub struct INTextNoteContent(@Objc2Runtime.Object)
-#deprecated
 pub fn INTextNoteContent::access_instance_variables_directly() -> Bool
 pub fn INTextNoteContent::adopt(@Objc2Runtime.NullableObject) -> Self?
-#deprecated
 pub fn INTextNoteContent::alloc() -> Self
 pub fn INTextNoteContent::as_innotecontent(Self) -> INNoteContent
 pub fn INTextNoteContent::as_intextnotecontent(Self) -> Self
 pub fn INTextNoteContent::as_nsobject(Self) -> @Foundation.NSObject
 pub fn INTextNoteContent::as_nssecurecoding(Self) -> @Foundation.NSSecureCoding
 pub fn INTextNoteContent::as_object(Self) -> @Objc2Runtime.Object
-#deprecated
 pub fn[S : @Foundation.ToNSString] INTextNoteContent::automatically_notifies_observers_for_key(S) -> Bool
-#deprecated
 pub fn INTextNoteContent::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
-#deprecated
 pub fn INTextNoteContent::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
 pub fn[S : @Objc2Runtime.ObjCObject] INTextNoteContent::cast(S) -> Self?
-#deprecated
 pub fn INTextNoteContent::class() -> @Objc2Runtime.Class
-#deprecated
 pub fn INTextNoteContent::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
-#deprecated
 pub fn INTextNoteContent::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
-#deprecated
 pub fn INTextNoteContent::conforms_to_protocol(@Foundation.NSObject) -> Bool
-#deprecated
 pub fn INTextNoteContent::debug_description() -> String?
-#deprecated
 pub fn INTextNoteContent::description() -> String?
 pub fn INTextNoteContent::equal(Self, Self) -> Bool
 pub fn INTextNoteContent::from_object(@Objc2Runtime.Object) -> Self
-#deprecated
 pub fn INTextNoteContent::hash() -> UInt64
 pub fn INTextNoteContent::hash_combine(Self, Hasher) -> Unit
-#deprecated
 pub fn INTextNoteContent::init(Self) -> Self
-#deprecated
 pub fn[S : @Foundation.ToNSString] INTextNoteContent::init_with_text(Self, S) -> Self
-#deprecated
 pub fn INTextNoteContent::initialize() -> Unit
-#deprecated
 pub fn INTextNoteContent::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
-#deprecated
 pub fn INTextNoteContent::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
-#deprecated
 pub fn INTextNoteContent::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
-#deprecated
 pub fn[S : @Foundation.ToNSString] INTextNoteContent::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
-#deprecated
 pub fn INTextNoteContent::load() -> Unit
-#deprecated
 pub fn INTextNoteContent::new() -> Self
-#deprecated
 pub fn[S : @Foundation.ToNSString] INTextNoteContent::new_with_text(S) -> Self
 pub fn INTextNoteContent::not_equal(Self, Self) -> Bool
 pub fn INTextNoteContent::output(Self, &Logger) -> Unit
-#deprecated
 pub fn INTextNoteContent::resolve_class_method(@Objc2Runtime.Sel) -> Bool
-#deprecated
 pub fn INTextNoteContent::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
-#deprecated
 pub fn[S : @Foundation.ToNSString] INTextNoteContent::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
-#deprecated
 pub fn INTextNoteContent::set_version(Int64) -> Unit
 pub fn INTextNoteContent::static_class() -> @Objc2Runtime.Class?
-#deprecated
 pub fn INTextNoteContent::superclass() -> @Objc2Runtime.Class
-#deprecated
 pub fn INTextNoteContent::supports_secure_coding() -> Bool
 pub fn INTextNoteContent::tap(Self, (Self) -> Unit) -> Self
-#deprecated
 pub fn INTextNoteContent::text(Self) -> String?
 pub fn INTextNoteContent::to_string(Self) -> String
-#deprecated
 pub fn INTextNoteContent::use_stored_accessor() -> Bool
-#deprecated
 pub fn INTextNoteContent::version() -> Int64
 pub impl Eq for INTextNoteContent
 pub impl Hash for INTextNoteContent

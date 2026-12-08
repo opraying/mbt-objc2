@@ -38,7 +38,8 @@ case "$cmd" in
       old="$dir/$p.mbti"; new="$p/pkg.generated.mbti"
       if [[ ! -f "$new" ]]; then echo "REMOVED package $p"; touch "$broke_file"; continue; fi
       if [[ ! -f "$old" ]]; then echo "added package $p"; continue; fi
-      rm_lines="$(comm -23 <(sort -u "$old") <(sort -u "$new") | grep -v '^\s*$' || true)"
+      # `#deprecated` attribute lines come and go with the SDK: not an API break.
+      rm_lines="$(comm -23 <(sort -u "$old") <(sort -u "$new") | grep -v '^\s*$' | grep -v '^#deprecated' || true)"
       add_n="$(comm -13 <(sort -u "$old") <(sort -u "$new") | grep -vc '^\s*$' || true)"
       rm_n="$(printf '%s' "$rm_lines" | grep -c . || true)"
       if [[ "$rm_n" != 0 ]]; then

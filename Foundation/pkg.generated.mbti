@@ -4852,7 +4852,6 @@ pub fn NSBundle::preferred_localizations(Self) -> NSArrayOf[NSString]
 pub fn NSBundle::preferred_localizations_from_array(NSArrayOf[NSString]) -> NSArrayOf[NSString]
 pub fn NSBundle::preferred_localizations_from_array_for_preferences(NSArrayOf[NSString], preferences_array? : NSArrayOf[NSString]) -> NSArrayOf[NSString]
 pub fn NSBundle::preflight(Self) -> Unit raise @Objc2Runtime.CocoaError
-#deprecated
 pub fn[S : ToNSString] NSBundle::preservation_priority_for_tag(Self, S) -> Double
 pub fn NSBundle::principal_class(Self) -> @Objc2Runtime.Class
 pub fn NSBundle::private_frameworks_path(Self) -> String?
@@ -4862,7 +4861,6 @@ pub fn NSBundle::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
 pub fn NSBundle::resource_path(Self) -> String?
 pub fn NSBundle::resource_url(Self) -> NSURL?
 pub fn[S : ToNSString] NSBundle::set_keys(NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
-#deprecated
 pub fn NSBundle::set_preservation_priority(Self, Double, for_tags~ : NSSetOf[NSString]) -> Unit
 pub fn NSBundle::set_version(Int64) -> Unit
 pub fn NSBundle::shared_frameworks_path(Self) -> String?
@@ -4893,101 +4891,61 @@ pub impl IsNSObject for NSBundle
 pub impl @Objc2Runtime.ObjCObject for NSBundle
 
 pub struct NSBundleResourceRequest(@Objc2Runtime.Object)
-#deprecated
 pub fn NSBundleResourceRequest::access_instance_variables_directly() -> Bool
 pub fn NSBundleResourceRequest::adopt(@Objc2Runtime.NullableObject) -> Self?
-#deprecated
 pub fn NSBundleResourceRequest::alloc() -> Self
 pub fn NSBundleResourceRequest::as_nsbundleresourcerequest(Self) -> Self
 pub fn NSBundleResourceRequest::as_nsobject(Self) -> NSObject
 pub fn NSBundleResourceRequest::as_nsprogressreporting(Self) -> NSProgressReporting
 pub fn NSBundleResourceRequest::as_object(Self) -> @Objc2Runtime.Object
-#deprecated
 pub fn[S : ToNSString] NSBundleResourceRequest::automatically_notifies_observers_for_key(S) -> Bool
-#deprecated
 pub fn NSBundleResourceRequest::begin_accessing_resources(Self, (@Objc2Runtime.CocoaError?) -> Unit) -> Unit
-#deprecated
 pub async fn NSBundleResourceRequest::begin_accessing_resources_async(Self) -> Unit raise @Objc2Runtime.CocoaError
 pub fn NSBundleResourceRequest::begin_accessing_resources_raw(Self, @Objc2Runtime.Block) -> Unit
-#deprecated
 pub fn NSBundleResourceRequest::bundle(Self) -> NSBundle
-#deprecated
 pub fn NSBundleResourceRequest::cancel_previous_perform_requests_with_target(NSObject) -> Unit
-#deprecated
 pub fn NSBundleResourceRequest::cancel_previous_perform_requests_with_target_selector(NSObject, @Objc2Runtime.Sel, object? : NSObject) -> Unit
 pub fn[S : @Objc2Runtime.ObjCObject] NSBundleResourceRequest::cast(S) -> Self?
-#deprecated
 pub fn NSBundleResourceRequest::class() -> @Objc2Runtime.Class
-#deprecated
 pub fn NSBundleResourceRequest::class_fallbacks_for_keyed_archiver() -> NSArrayOf[NSString]
-#deprecated
 pub fn NSBundleResourceRequest::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
-#deprecated
 pub fn NSBundleResourceRequest::conditionally_begin_accessing_resources(Self, (Bool) -> Unit) -> Unit
-#deprecated
 pub async fn NSBundleResourceRequest::conditionally_begin_accessing_resources_async(Self) -> Bool raise @Objc2Runtime.CocoaError
 pub fn NSBundleResourceRequest::conditionally_begin_accessing_resources_raw(Self, @Objc2Runtime.Block) -> Unit
-#deprecated
 pub fn NSBundleResourceRequest::conforms_to_protocol(NSObject) -> Bool
-#deprecated
 pub fn NSBundleResourceRequest::debug_description() -> String?
-#deprecated
 pub fn NSBundleResourceRequest::description() -> String?
-#deprecated
 pub fn NSBundleResourceRequest::end_accessing_resources(Self) -> Unit
 pub fn NSBundleResourceRequest::equal(Self, Self) -> Bool
 pub fn NSBundleResourceRequest::from_object(@Objc2Runtime.Object) -> Self
-#deprecated
 pub fn NSBundleResourceRequest::hash() -> UInt64
 pub fn NSBundleResourceRequest::hash_combine(Self, Hasher) -> Unit
-#deprecated
 pub fn NSBundleResourceRequest::init_with_tags(Self, NSSetOf[NSString]) -> Self
-#deprecated
 pub fn NSBundleResourceRequest::init_with_tags_bundle(Self, NSSetOf[NSString], NSBundle) -> Self
-#deprecated
 pub fn NSBundleResourceRequest::initialize() -> Unit
-#deprecated
 pub fn NSBundleResourceRequest::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> NSMethodSignature?
-#deprecated
 pub fn NSBundleResourceRequest::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
-#deprecated
 pub fn NSBundleResourceRequest::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
-#deprecated
 pub fn[S : ToNSString] NSBundleResourceRequest::key_paths_for_values_affecting_value_for_key(S) -> NSSetOf[NSString]
-#deprecated
 pub fn NSBundleResourceRequest::load() -> Unit
-#deprecated
 pub fn NSBundleResourceRequest::loading_priority(Self) -> Double
-#deprecated
 pub fn NSBundleResourceRequest::new() -> Self
-#deprecated
 pub fn NSBundleResourceRequest::new_with_tags(NSSetOf[NSString]) -> Self
-#deprecated
 pub fn NSBundleResourceRequest::new_with_tags_bundle(NSSetOf[NSString], NSBundle) -> Self
 pub fn NSBundleResourceRequest::not_equal(Self, Self) -> Bool
 pub fn NSBundleResourceRequest::output(Self, &Logger) -> Unit
-#deprecated
 pub fn NSBundleResourceRequest::progress(Self) -> NSProgress
-#deprecated
 pub fn NSBundleResourceRequest::resolve_class_method(@Objc2Runtime.Sel) -> Bool
-#deprecated
 pub fn NSBundleResourceRequest::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
-#deprecated
 pub fn[S : ToNSString] NSBundleResourceRequest::set_keys(NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
-#deprecated
 pub fn NSBundleResourceRequest::set_loading_priority(Self, Double) -> Unit
-#deprecated
 pub fn NSBundleResourceRequest::set_version(Int64) -> Unit
 pub fn NSBundleResourceRequest::static_class() -> @Objc2Runtime.Class?
-#deprecated
 pub fn NSBundleResourceRequest::superclass() -> @Objc2Runtime.Class
-#deprecated
 pub fn NSBundleResourceRequest::tags(Self) -> NSSetOf[NSString]
 pub fn NSBundleResourceRequest::tap(Self, (Self) -> Unit) -> Self
 pub fn NSBundleResourceRequest::to_string(Self) -> String
-#deprecated
 pub fn NSBundleResourceRequest::use_stored_accessor() -> Bool
-#deprecated
 pub fn NSBundleResourceRequest::version() -> Int64
 pub impl Eq for NSBundleResourceRequest
 pub impl Hash for NSBundleResourceRequest
@@ -8805,7 +8763,6 @@ pub fn NSError::from_runtime(@Objc2Runtime.NSError) -> Self
 pub fn NSError::hash() -> UInt64
 pub fn NSError::hash_combine(Self, Hasher) -> Unit
 pub fn NSError::help_anchor(Self) -> String?
-#deprecated
 pub fn NSError::init(Self) -> Self
 pub fn[S : ToNSString] NSError::init_with_domain(Self, S, code~ : Int64, user_info? : NSDictionary) -> Self
 pub fn NSError::initialize() -> Unit
@@ -11580,7 +11537,6 @@ pub fn NSItemProvider::hash() -> UInt64
 pub fn NSItemProvider::hash_combine(Self, Hasher) -> Unit
 pub fn NSItemProvider::init(Self) -> Self
 pub fn NSItemProvider::init_with_contents_of_url(Self, NSURL) -> Self?
-#deprecated
 pub fn NSItemProvider::init_with_item(Self, item? : NSObject, type_identifier? : NSString) -> Self
 pub fn NSItemProvider::init_with_object(Self, NSItemProviderWriting) -> Self
 pub fn NSItemProvider::initialize() -> Unit
@@ -11597,7 +11553,6 @@ pub async fn[S : ToNSString] NSItemProvider::load_file_representation_for_type_i
 pub fn[S : ToNSString] NSItemProvider::load_file_representation_for_type_identifier_raw(Self, S, @Objc2Runtime.Block) -> NSProgress
 pub fn[S : ToNSString] NSItemProvider::load_in_place_file_representation_for_type_identifier(Self, S, (NSURL?, Bool, @Objc2Runtime.CocoaError?) -> Unit) -> NSProgress
 pub fn[S : ToNSString] NSItemProvider::load_in_place_file_representation_for_type_identifier_raw(Self, S, @Objc2Runtime.Block) -> NSProgress
-#deprecated
 pub fn[S : ToNSString] NSItemProvider::load_item_for_type_identifier(Self, S, options~ : NSDictionary?, completion_handler~ : (@Objc2Runtime.Object?, @Objc2Runtime.CocoaError?) -> Unit) -> Unit
 pub async fn[S : ToNSString] NSItemProvider::load_item_for_type_identifier_async(Self, S, options? : NSDictionary) -> NSObject? raise @Objc2Runtime.CocoaError
 pub fn[S : ToNSString] NSItemProvider::load_item_for_type_identifier_raw(Self, S, options~ : NSDictionary?, completion_handler~ : @Objc2Runtime.Block) -> Unit
@@ -11616,7 +11571,6 @@ pub fn NSItemProvider::output(Self, &Logger) -> Unit
 pub fn NSItemProvider::preview_image_handler(Self) -> @Objc2Runtime.Block?
 pub fn[S : ToNSString] NSItemProvider::register_data_representation_for_type_identifier(Self, S, visibility~ : NSItemProviderRepresentationVisibility, load_handler~ : @Objc2Runtime.Block) -> Unit
 pub fn[S : ToNSString] NSItemProvider::register_file_representation_for_type_identifier(Self, S, file_options~ : @Objc2Runtime.Bitflags[NSItemProviderFileOptions], visibility~ : NSItemProviderRepresentationVisibility, load_handler~ : @Objc2Runtime.Block) -> Unit
-#deprecated
 pub fn[S : ToNSString] NSItemProvider::register_item_for_type_identifier(Self, S, load_handler~ : @Objc2Runtime.Block) -> Unit
 pub fn NSItemProvider::register_object(Self, NSItemProviderWriting, visibility~ : NSItemProviderRepresentationVisibility) -> Unit
 pub fn NSItemProvider::register_object_of_class(Self, @Objc2Runtime.Class, visibility~ : NSItemProviderRepresentationVisibility, load_handler~ : @Objc2Runtime.Block) -> Unit
@@ -15164,7 +15118,6 @@ pub fn NSMutableURLRequest::http_body(Self) -> NSData?
 pub fn NSMutableURLRequest::http_body_stream(Self) -> NSInputStream?
 pub fn NSMutableURLRequest::http_method(Self) -> String
 pub fn NSMutableURLRequest::http_should_handle_cookies(Self) -> Bool
-#deprecated
 pub fn NSMutableURLRequest::http_should_use_pipelining(Self) -> Bool
 pub fn NSMutableURLRequest::init(Self) -> Self
 pub fn NSMutableURLRequest::init_with_url(Self, NSURL) -> Self
@@ -15204,7 +15157,6 @@ pub fn NSMutableURLRequest::set_http_body(Self, NSData?) -> Unit
 pub fn NSMutableURLRequest::set_http_body_stream(Self, NSInputStream?) -> Unit
 pub fn[S : ToNSString] NSMutableURLRequest::set_http_method(Self, S) -> Unit
 pub fn NSMutableURLRequest::set_http_should_handle_cookies(Self, Bool) -> Unit
-#deprecated
 pub fn NSMutableURLRequest::set_http_should_use_pipelining(Self, Bool) -> Unit
 pub fn[S : ToNSString] NSMutableURLRequest::set_keys(NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
 pub fn NSMutableURLRequest::set_main_document_url(Self, NSURL?) -> Unit
@@ -23108,7 +23060,6 @@ pub fn NSURLRequest::http_body(Self) -> NSData?
 pub fn NSURLRequest::http_body_stream(Self) -> NSInputStream?
 pub fn NSURLRequest::http_method(Self) -> String?
 pub fn NSURLRequest::http_should_handle_cookies(Self) -> Bool
-#deprecated
 pub fn NSURLRequest::http_should_use_pipelining(Self) -> Bool
 pub fn NSURLRequest::init(Self) -> Self
 pub fn NSURLRequest::init_with_url(Self, NSURL) -> Self
@@ -23455,7 +23406,6 @@ pub fn NSURLSessionConfiguration::http_cookie_accept_policy(Self) -> NSHTTPCooki
 pub fn NSURLSessionConfiguration::http_cookie_storage(Self) -> NSHTTPCookieStorage?
 pub fn NSURLSessionConfiguration::http_maximum_connections_per_host(Self) -> Int64
 pub fn NSURLSessionConfiguration::http_should_set_cookies(Self) -> Bool
-#deprecated
 pub fn NSURLSessionConfiguration::http_should_use_pipelining(Self) -> Bool
 pub fn NSURLSessionConfiguration::identifier(Self) -> String?
 #deprecated
@@ -23493,7 +23443,6 @@ pub fn NSURLSessionConfiguration::set_http_cookie_accept_policy(Self, NSHTTPCook
 pub fn NSURLSessionConfiguration::set_http_cookie_storage(Self, NSHTTPCookieStorage?) -> Unit
 pub fn NSURLSessionConfiguration::set_http_maximum_connections_per_host(Self, Int64) -> Unit
 pub fn NSURLSessionConfiguration::set_http_should_set_cookies(Self, Bool) -> Unit
-#deprecated
 pub fn NSURLSessionConfiguration::set_http_should_use_pipelining(Self, Bool) -> Unit
 pub fn[S : ToNSString] NSURLSessionConfiguration::set_keys(NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
 pub fn NSURLSessionConfiguration::set_multipath_service_type(Self, NSURLSessionMultipathServiceType) -> Unit
@@ -23503,7 +23452,6 @@ pub fn NSURLSessionConfiguration::set_request_cache_policy(Self, NSURLRequestCac
 pub fn NSURLSessionConfiguration::set_requires_dnssec_validation(Self, Bool) -> Unit
 pub fn NSURLSessionConfiguration::set_session_sends_launch_events(Self, Bool) -> Unit
 pub fn NSURLSessionConfiguration::set_shared_container_identifier(Self, NSString?) -> Unit
-#deprecated
 pub fn NSURLSessionConfiguration::set_should_use_extended_background_idle_mode(Self, Bool) -> Unit
 pub fn NSURLSessionConfiguration::set_timeout_interval_for_request(Self, Double) -> Unit
 pub fn NSURLSessionConfiguration::set_timeout_interval_for_resource(Self, Double) -> Unit
@@ -23514,7 +23462,6 @@ pub fn NSURLSessionConfiguration::set_uses_classic_loading_mode_available() -> B
 pub fn NSURLSessionConfiguration::set_version(Int64) -> Unit
 pub fn NSURLSessionConfiguration::set_waits_for_connectivity(Self, Bool) -> Unit
 pub fn NSURLSessionConfiguration::shared_container_identifier(Self) -> String?
-#deprecated
 pub fn NSURLSessionConfiguration::should_use_extended_background_idle_mode(Self) -> Bool
 pub fn NSURLSessionConfiguration::static_class() -> @Objc2Runtime.Class?
 pub fn NSURLSessionConfiguration::superclass() -> @Objc2Runtime.Class

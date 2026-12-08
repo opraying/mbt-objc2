@@ -134,30 +134,24 @@ pub fn ql_preview_request_set_document_object(QLPreviewRequest, @Objc2Runtime.Pt
 #deprecated
 pub fn[S : @CoreFoundation.AsCFString, S2 : @CoreFoundation.AsCFDictionary] ql_preview_request_set_url_representation(QLPreviewRequest, @CoreFoundation.CFURL, S, S2) -> Unit
 
-#deprecated
 pub fn ql_thumbnail_cancel(QLThumbnail) -> Unit
 
-#deprecated
 pub fn ql_thumbnail_copy_document_url(QLThumbnail) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFURL]? raise @Objc2Runtime.CocoaError
 
 pub fn ql_thumbnail_copy_document_url_available() -> Bool
 
-#deprecated
 pub fn ql_thumbnail_copy_image(QLThumbnail) -> @Objc2Runtime.CFRetained[@CoreGraphics.CGImage]? raise @Objc2Runtime.CocoaError
 
 pub fn ql_thumbnail_copy_image_available() -> Bool
 
-#deprecated
 pub fn ql_thumbnail_copy_options(QLThumbnail) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFDictionary]? raise @Objc2Runtime.CocoaError
 
 pub fn ql_thumbnail_copy_options_available() -> Bool
 
-#deprecated
 pub fn[S : @CoreFoundation.AsCFDictionary] ql_thumbnail_create(allocator? : @CoreFoundation.CFAllocator, @CoreFoundation.CFURL, @CoreFoundation.CGSize, S) -> @Objc2Runtime.CFRetained[QLThumbnail]? raise @Objc2Runtime.CocoaError
 
 pub fn ql_thumbnail_create_available() -> Bool
 
-#deprecated
 pub fn ql_thumbnail_dispatch_async(QLThumbnail, @Dispatch.DispatchQueue, () -> Unit) -> Unit raise @Objc2Runtime.CocoaError
 
 pub fn ql_thumbnail_dispatch_async_available() -> Bool
@@ -166,27 +160,22 @@ pub fn ql_thumbnail_dispatch_async_raw(QLThumbnail, @Dispatch.DispatchQueue, @Ob
 
 pub fn ql_thumbnail_dispatch_async_raw_available() -> Bool
 
-#deprecated
 pub fn ql_thumbnail_get_content_rect(QLThumbnail) -> @CoreFoundation.CGRect raise @Objc2Runtime.CocoaError
 
 pub fn ql_thumbnail_get_content_rect_available() -> Bool
 
-#deprecated
 pub fn ql_thumbnail_get_maximum_size(QLThumbnail) -> @CoreFoundation.CGSize raise @Objc2Runtime.CocoaError
 
 pub fn ql_thumbnail_get_maximum_size_available() -> Bool
 
-#deprecated
 pub fn ql_thumbnail_get_type_id() -> UInt64 raise @Objc2Runtime.CocoaError
 
 pub fn ql_thumbnail_get_type_id_available() -> Bool
 
-#deprecated
 pub fn[S : @CoreFoundation.AsCFDictionary] ql_thumbnail_image_create(allocator? : @CoreFoundation.CFAllocator, @CoreFoundation.CFURL, @CoreFoundation.CGSize, S) -> @Objc2Runtime.CFRetained[@CoreGraphics.CGImage]? raise @Objc2Runtime.CocoaError
 
 pub fn ql_thumbnail_image_create_available() -> Bool
 
-#deprecated
 pub fn ql_thumbnail_is_cancelled(QLThumbnail) -> Bool
 
 #deprecated
@@ -905,22 +894,16 @@ pub type QLThumbnail
 pub fn QLThumbnail::as_cftype(Self) -> @Objc2Runtime.CFType
 pub fn QLThumbnail::as_ptr(Self) -> @Objc2Runtime.Ptr
 pub fn QLThumbnail::cancel(Self) -> Unit
-#deprecated
 pub fn QLThumbnail::content_rect(Self) -> @CoreFoundation.CGRect raise @Objc2Runtime.CocoaError
-#deprecated
 pub fn QLThumbnail::copy_document_url(Self) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFURL]? raise @Objc2Runtime.CocoaError
-#deprecated
 pub fn QLThumbnail::copy_image(Self) -> @Objc2Runtime.CFRetained[@CoreGraphics.CGImage]? raise @Objc2Runtime.CocoaError
-#deprecated
 pub fn QLThumbnail::copy_options(Self) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFDictionary]? raise @Objc2Runtime.CocoaError
-#deprecated
 pub fn QLThumbnail::dispatch_async(Self, @Dispatch.DispatchQueue, () -> Unit) -> Unit raise @Objc2Runtime.CocoaError
 pub fn QLThumbnail::dispatch_async_raw(Self, @Dispatch.DispatchQueue, @Objc2Runtime.Block) -> Unit raise @Objc2Runtime.CocoaError
 pub fn QLThumbnail::equal(Self, Self) -> Bool
 pub fn QLThumbnail::from_cftype(@Objc2Runtime.CFType) -> Self
 pub fn QLThumbnail::from_ptr(@Objc2Runtime.Ptr) -> Self
 pub fn QLThumbnail::is_cancelled(Self) -> Bool
-#deprecated
 pub fn QLThumbnail::maximum_size(Self) -> @CoreFoundation.CGSize raise @Objc2Runtime.CocoaError
 pub fn QLThumbnail::not_equal(Self, Self) -> Bool
 pub fn QLThumbnail::try_from_cftype(@Objc2Runtime.CFType) -> Self?

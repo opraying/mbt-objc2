@@ -8775,7 +8775,6 @@ pub fn sec_acl_update_authorizations_available() -> Bool
 #deprecated
 pub fn[S : @CoreFoundation.AsCFArray] sec_acl_update_authorizations_status(SecACL, S) -> Int32
 
-#deprecated
 pub fn[S : @CoreFoundation.AsCFString, S2 : @CoreFoundation.AsCFString] sec_add_shared_web_credential(S, S2, @CoreFoundation.CFString?, (@CoreFoundation.CFError) -> Unit) -> Unit raise @Objc2Runtime.CocoaError
 
 pub fn sec_add_shared_web_credential_available() -> Bool
@@ -10016,7 +10015,6 @@ pub fn sec_protocol_metadata_get_early_data_accepted(@Objc2Runtime.Object) -> Bo
 #deprecated
 pub fn sec_protocol_metadata_get_negotiated_ciphersuite(@Objc2Runtime.Object) -> UInt16
 
-#deprecated
 pub fn sec_protocol_metadata_get_negotiated_protocol(@Objc2Runtime.Object) -> Bytes
 
 #deprecated
@@ -10026,7 +10024,6 @@ pub fn sec_protocol_metadata_get_negotiated_tls_ciphersuite(@Objc2Runtime.Object
 
 pub fn sec_protocol_metadata_get_negotiated_tls_protocol_version(@Objc2Runtime.Object) -> UInt16
 
-#deprecated
 pub fn sec_protocol_metadata_get_server_name(@Objc2Runtime.Object) -> Bytes
 
 pub fn sec_protocol_metadata_peers_are_equal(@Objc2Runtime.Object, @Objc2Runtime.Object) -> Bool

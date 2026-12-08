@@ -217,11 +217,9 @@ pub fn SFSpeechLanguageModel::not_equal(Self, Self) -> Bool
 pub fn SFSpeechLanguageModel::output(Self, &Logger) -> Unit
 pub fn SFSpeechLanguageModel::prepare_custom_language_model_for_url(@Foundation.NSURL, configuration~ : SFSpeechLanguageModelConfiguration, completion~ : (@Objc2Runtime.CocoaError?) -> Unit) -> Unit
 pub async fn SFSpeechLanguageModel::prepare_custom_language_model_for_url_async(@Foundation.NSURL, configuration~ : SFSpeechLanguageModelConfiguration) -> Unit raise @Objc2Runtime.CocoaError
-#deprecated
 pub fn[S : @Foundation.ToNSString] SFSpeechLanguageModel::prepare_custom_language_model_for_url_client_identifier(@Foundation.NSURL, S, configuration~ : SFSpeechLanguageModelConfiguration, completion~ : (@Objc2Runtime.CocoaError?) -> Unit) -> Unit raise @Objc2Runtime.CocoaError
 pub async fn[S : @Foundation.ToNSString] SFSpeechLanguageModel::prepare_custom_language_model_for_url_client_identifier_async(@Foundation.NSURL, S, configuration~ : SFSpeechLanguageModelConfiguration) -> Unit raise @Objc2Runtime.CocoaError
 pub fn SFSpeechLanguageModel::prepare_custom_language_model_for_url_client_identifier_async_available() -> Bool
-#deprecated
 pub fn[S : @Foundation.ToNSString] SFSpeechLanguageModel::prepare_custom_language_model_for_url_client_identifier_configuration_ignores_cache(@Foundation.NSURL, S, SFSpeechLanguageModelConfiguration, Bool, (@Objc2Runtime.CocoaError?) -> Unit) -> Unit raise @Objc2Runtime.CocoaError
 pub async fn[S : @Foundation.ToNSString] SFSpeechLanguageModel::prepare_custom_language_model_for_url_client_identifier_configuration_ignores_cache_async(@Foundation.NSURL, S, SFSpeechLanguageModelConfiguration, Bool) -> Unit raise @Objc2Runtime.CocoaError
 pub fn SFSpeechLanguageModel::prepare_custom_language_model_for_url_client_identifier_configuration_ignores_cache_async_available() -> Bool

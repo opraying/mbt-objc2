@@ -1679,15 +1679,12 @@ pub fn AVAudioEngine::connect_midi_to_nodes_format_block_raw(Self, AVAudioNode, 
 pub fn AVAudioEngine::connect_midi_to_nodes_format_event_list_provider(Self, AVAudioNode, @Foundation.NSArrayOf[AVAudioNode], AVAudioFormat?, (Int64, Byte, @Objc2Runtime.Ptr) -> Int32) -> Unit raise @Objc2Runtime.CocoaError
 pub fn AVAudioEngine::connect_midi_to_nodes_format_event_list_provider_raw(Self, AVAudioNode, @Foundation.NSArrayOf[AVAudioNode], AVAudioFormat?, @Objc2Runtime.Block) -> Unit raise @Objc2Runtime.CocoaError
 pub fn AVAudioEngine::connect_midi_to_nodes_format_event_list_provider_raw_available() -> Bool
-#deprecated
 pub fn AVAudioEngine::connect_to_connection_points(Self, AVAudioNode, @Foundation.NSArrayOf[AVAudioConnectionPoint], from_bus~ : UInt64, format? : AVAudioFormat) -> Unit
 pub fn AVAudioEngine::connect_to_connection_points_from_bus_format_error(Self, AVAudioNode, @Foundation.NSArrayOf[AVAudioConnectionPoint], UInt64, format? : AVAudioFormat) -> Unit raise @Objc2Runtime.CocoaError
 pub fn AVAudioEngine::connect_to_connection_points_from_bus_format_error_available() -> Bool
-#deprecated
 pub fn AVAudioEngine::connect_to_format(Self, AVAudioNode, AVAudioNode, format? : AVAudioFormat) -> Unit
 pub fn AVAudioEngine::connect_to_format_error(Self, AVAudioNode, AVAudioNode, format? : AVAudioFormat) -> Unit raise @Objc2Runtime.CocoaError
 pub fn AVAudioEngine::connect_to_format_error_available() -> Bool
-#deprecated
 pub fn AVAudioEngine::connect_to_from_bus(Self, AVAudioNode, AVAudioNode, UInt64, to_bus~ : UInt64, format? : AVAudioFormat) -> Unit
 pub fn AVAudioEngine::connect_to_from_bus_to_bus_format_error(Self, AVAudioNode, AVAudioNode, UInt64, UInt64, format? : AVAudioFormat) -> Unit raise @Objc2Runtime.CocoaError
 pub fn AVAudioEngine::connect_to_from_bus_to_bus_format_error_available() -> Bool
@@ -2069,7 +2066,6 @@ pub fn AVAudioFile::frame_position(Self) -> Int64
 pub fn AVAudioFile::from_object(@Objc2Runtime.Object) -> Self
 pub fn AVAudioFile::hash() -> UInt64
 pub fn AVAudioFile::hash_combine(Self, Hasher) -> Unit
-#deprecated
 pub fn AVAudioFile::init(Self) -> Self
 pub fn AVAudioFile::init_for_reading(Self, @Foundation.NSURL) -> Self raise @Objc2Runtime.CocoaError
 pub fn AVAudioFile::init_for_reading_common_format(Self, @Foundation.NSURL, AVAudioCommonFormat, interleaved~ : Bool) -> Self raise @Objc2Runtime.CocoaError
@@ -2143,7 +2139,6 @@ pub fn AVAudioFormat::hash_combine(Self, Hasher) -> Unit
 pub fn AVAudioFormat::init(Self) -> Self
 pub fn AVAudioFormat::init_standard_format_with_sample_rate_channel_layout(Self, Double, AVAudioChannelLayout) -> Self
 pub fn AVAudioFormat::init_standard_format_with_sample_rate_channels(Self, Double, UInt32) -> Self?
-#deprecated
 pub fn AVAudioFormat::init_with_cm_audio_format_description(Self, @CoreMedia.CMAudioFormatDescription) -> Self
 pub fn AVAudioFormat::init_with_common_format_sample_rate_channels(Self, AVAudioCommonFormat, Double, UInt32, interleaved~ : Bool) -> Self?
 pub fn AVAudioFormat::init_with_common_format_sample_rate_interleaved(Self, AVAudioCommonFormat, Double, Bool, channel_layout~ : AVAudioChannelLayout) -> Self
@@ -2165,7 +2160,6 @@ pub fn AVAudioFormat::magic_cookie(Self) -> @Foundation.NSData?
 pub fn AVAudioFormat::new() -> Self
 pub fn AVAudioFormat::new_standard_format_with_sample_rate_channel_layout(Double, AVAudioChannelLayout) -> Self
 pub fn AVAudioFormat::new_standard_format_with_sample_rate_channels(Double, UInt32) -> Self?
-#deprecated
 pub fn AVAudioFormat::new_with_cm_audio_format_description(@CoreMedia.CMAudioFormatDescription) -> Self
 pub fn AVAudioFormat::new_with_common_format_sample_rate_channels(AVAudioCommonFormat, Double, UInt32, interleaved~ : Bool) -> Self?
 pub fn AVAudioFormat::new_with_common_format_sample_rate_interleaved(AVAudioCommonFormat, Double, Bool, channel_layout~ : AVAudioChannelLayout) -> Self
@@ -2480,7 +2474,6 @@ pub fn AVAudioNode::hash_combine(Self, Hasher) -> Unit
 pub fn AVAudioNode::init(Self) -> Self
 pub fn AVAudioNode::initialize() -> Unit
 pub fn AVAudioNode::input_format_for_bus(Self, UInt64) -> AVAudioFormat
-#deprecated
 pub fn AVAudioNode::install_tap_on_bus(Self, UInt64, buffer_size~ : UInt32, format~ : AVAudioFormat?, block~ : (AVAudioPCMBuffer, AVAudioTime) -> Unit) -> Unit
 pub fn AVAudioNode::install_tap_on_bus_buffer_size_format_error_block(Self, UInt64, UInt32, AVAudioFormat?, (AVAudioPCMBuffer, AVAudioTime) -> Unit) -> Unit raise @Objc2Runtime.CocoaError
 pub fn AVAudioNode::install_tap_on_bus_buffer_size_format_error_block_raw(Self, UInt64, UInt32, AVAudioFormat?, @Objc2Runtime.Block) -> Unit raise @Objc2Runtime.CocoaError
@@ -2798,11 +2791,9 @@ pub fn AVAudioPlayerNode::node_time_for_player_time(Self, AVAudioTime) -> AVAudi
 pub fn AVAudioPlayerNode::not_equal(Self, Self) -> Bool
 pub fn AVAudioPlayerNode::output(Self, &Logger) -> Unit
 pub fn AVAudioPlayerNode::pause(Self) -> Unit
-#deprecated
 pub fn AVAudioPlayerNode::play(Self) -> Unit
 pub fn AVAudioPlayerNode::play_and_return_error(Self) -> Unit raise @Objc2Runtime.CocoaError
 pub fn AVAudioPlayerNode::play_and_return_error_available() -> Bool
-#deprecated
 pub fn AVAudioPlayerNode::play_at_time(Self, when? : AVAudioTime) -> Unit
 pub fn AVAudioPlayerNode::play_at_time_error(Self, when? : AVAudioTime) -> Unit raise @Objc2Runtime.CocoaError
 pub fn AVAudioPlayerNode::play_at_time_error_available() -> Bool

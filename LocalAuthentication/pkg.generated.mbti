@@ -386,7 +386,6 @@ pub fn[S : @Foundation.ToNSString] LAContext::evaluate_policy(Self, LAPolicy, lo
 pub async fn LAContext::evaluate_policy_async(Self, Int64, String) -> Bool
 pub async fn[S : @Foundation.ToNSString] LAContext::evaluate_policy_localized_reason_async(Self, LAPolicy, S) -> Bool raise @Objc2Runtime.CocoaError
 pub fn[S : @Foundation.ToNSString] LAContext::evaluate_policy_raw(Self, LAPolicy, localized_reason~ : S, reply~ : @Objc2Runtime.Block) -> Unit
-#deprecated
 pub fn LAContext::evaluated_policy_domain_state(Self) -> @Foundation.NSData?
 pub fn LAContext::from_object(@Objc2Runtime.Object) -> Self
 pub fn LAContext::hash() -> UInt64

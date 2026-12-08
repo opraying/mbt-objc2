@@ -1516,7 +1516,6 @@ pub fn FSEntityIdentifier::init(Self) -> Self raise @Objc2Runtime.CocoaError
 pub fn FSEntityIdentifier::init_available() -> Bool
 pub fn FSEntityIdentifier::init_with_uuid(Self, @Foundation.NSUUID) -> Self raise @Objc2Runtime.CocoaError
 pub fn FSEntityIdentifier::init_with_uuid_available() -> Bool
-#deprecated
 pub fn FSEntityIdentifier::init_with_uuid_data(Self, @Foundation.NSUUID, @Foundation.NSData) -> Self raise @Objc2Runtime.CocoaError
 pub fn FSEntityIdentifier::init_with_uuid_data_available() -> Bool
 pub fn FSEntityIdentifier::init_with_uuid_qualifier(Self, @Foundation.NSUUID, UInt64) -> Self raise @Objc2Runtime.CocoaError
@@ -5011,9 +5010,7 @@ pub fn FSVolumeAccessCheckOperations::adopt(@Objc2Runtime.NullableObject) -> Sel
 pub fn FSVolumeAccessCheckOperations::as_fsvolumeaccesscheckoperations(Self) -> Self
 pub fn FSVolumeAccessCheckOperations::as_object(Self) -> @Objc2Runtime.Object
 pub fn[S : @Objc2Runtime.ObjCObject] FSVolumeAccessCheckOperations::cast(S) -> Self?
-#deprecated
 pub fn FSVolumeAccessCheckOperations::check_access_to_item(Self, FSItem, requested_access~ : @Objc2Runtime.Bitflags[FSAccessMask], reply_handler~ : (Bool, @Objc2Runtime.CocoaError?) -> Unit) -> Unit raise @Objc2Runtime.CocoaError
-#deprecated
 pub async fn FSVolumeAccessCheckOperations::check_access_to_item_async(Self, FSItem, requested_access? : @Objc2Runtime.Bitflags[FSAccessMask]) -> Bool raise @Objc2Runtime.CocoaError
 pub fn FSVolumeAccessCheckOperations::check_access_to_item_async_available() -> Bool
 pub fn FSVolumeAccessCheckOperations::check_access_to_item_raw(Self, FSItem, requested_access~ : @Objc2Runtime.Bitflags[FSAccessMask], reply_handler~ : @Objc2Runtime.Block) -> Unit raise @Objc2Runtime.CocoaError
@@ -5023,7 +5020,6 @@ pub fn FSVolumeAccessCheckOperations::from_object(@Objc2Runtime.Object) -> Self
 pub fn FSVolumeAccessCheckOperations::hash(Self) -> Int32
 pub fn FSVolumeAccessCheckOperations::hash_combine(Self, Hasher) -> Unit
 pub fn FSVolumeAccessCheckOperations::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
-#deprecated
 pub fn FSVolumeAccessCheckOperations::is_access_check_inhibited(Self) -> Bool raise @Objc2Runtime.CocoaError
 pub fn FSVolumeAccessCheckOperations::is_access_check_inhibited_available() -> Bool
 pub fn FSVolumeAccessCheckOperations::not_equal(Self, Self) -> Bool
@@ -5031,7 +5027,6 @@ pub fn FSVolumeAccessCheckOperations::on_check_access_to_item(@Objc2Runtime.Clas
 pub fn FSVolumeAccessCheckOperations::on_is_access_check_inhibited(@Objc2Runtime.ClassDecl, (Self) -> Bool) -> @Objc2Runtime.ClassDecl
 pub fn FSVolumeAccessCheckOperations::on_set_access_check_inhibited(@Objc2Runtime.ClassDecl, (Self, Bool) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn FSVolumeAccessCheckOperations::output(Self, &Logger) -> Unit
-#deprecated
 pub fn FSVolumeAccessCheckOperations::set_access_check_inhibited(Self, Bool) -> Unit raise @Objc2Runtime.CocoaError
 pub fn FSVolumeAccessCheckOperations::set_access_check_inhibited_available() -> Bool
 pub fn FSVolumeAccessCheckOperations::static_class() -> @Objc2Runtime.Class?
@@ -5459,9 +5454,7 @@ pub fn FSVolumeItemDeactivation::adopt(@Objc2Runtime.NullableObject) -> Self?
 pub fn FSVolumeItemDeactivation::as_fsvolumeitemdeactivation(Self) -> Self
 pub fn FSVolumeItemDeactivation::as_object(Self) -> @Objc2Runtime.Object
 pub fn[S : @Objc2Runtime.ObjCObject] FSVolumeItemDeactivation::cast(S) -> Self?
-#deprecated
 pub fn FSVolumeItemDeactivation::deactivate_item(Self, FSItem, (@Objc2Runtime.CocoaError?) -> Unit) -> Unit raise @Objc2Runtime.CocoaError
-#deprecated
 pub async fn FSVolumeItemDeactivation::deactivate_item_async(Self, FSItem) -> Unit raise @Objc2Runtime.CocoaError
 pub fn FSVolumeItemDeactivation::deactivate_item_async_available() -> Bool
 pub fn FSVolumeItemDeactivation::deactivate_item_raw(Self, FSItem, @Objc2Runtime.Block) -> Unit raise @Objc2Runtime.CocoaError
@@ -5471,7 +5464,6 @@ pub fn FSVolumeItemDeactivation::from_object(@Objc2Runtime.Object) -> Self
 pub fn FSVolumeItemDeactivation::hash(Self) -> Int32
 pub fn FSVolumeItemDeactivation::hash_combine(Self, Hasher) -> Unit
 pub fn FSVolumeItemDeactivation::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
-#deprecated
 pub fn FSVolumeItemDeactivation::item_deactivation_policy(Self) -> @Objc2Runtime.Bitflags[FSItemDeactivationOptions] raise @Objc2Runtime.CocoaError
 pub fn FSVolumeItemDeactivation::item_deactivation_policy_available() -> Bool
 pub fn FSVolumeItemDeactivation::not_equal(Self, Self) -> Bool
@@ -5572,24 +5564,18 @@ pub struct FSVolumeKernelOffloadedIOOperations(@Objc2Runtime.Object)
 pub fn FSVolumeKernelOffloadedIOOperations::adopt(@Objc2Runtime.NullableObject) -> Self?
 pub fn FSVolumeKernelOffloadedIOOperations::as_fsvolumekerneloffloadediooperations(Self) -> Self
 pub fn FSVolumeKernelOffloadedIOOperations::as_object(Self) -> @Objc2Runtime.Object
-#deprecated
 pub fn FSVolumeKernelOffloadedIOOperations::blockmap_file(Self, FSItem, offset~ : Int64, length~ : UInt64, flags~ : @Objc2Runtime.Bitflags[FSBlockmapFlags], operation_id~ : UInt64, packer~ : FSExtentPacker, reply_handler~ : (@Objc2Runtime.CocoaError?) -> Unit) -> Unit raise @Objc2Runtime.CocoaError
-#deprecated
 pub async fn FSVolumeKernelOffloadedIOOperations::blockmap_file_async(Self, FSItem, offset~ : Int64, length~ : UInt64, flags~ : @Objc2Runtime.Bitflags[FSBlockmapFlags], operation_id~ : UInt64, packer~ : FSExtentPacker) -> Unit raise @Objc2Runtime.CocoaError
 pub fn FSVolumeKernelOffloadedIOOperations::blockmap_file_async_available() -> Bool
 pub fn FSVolumeKernelOffloadedIOOperations::blockmap_file_raw(Self, FSItem, offset~ : Int64, length~ : UInt64, flags~ : @Objc2Runtime.Bitflags[FSBlockmapFlags], operation_id~ : UInt64, packer~ : FSExtentPacker, reply_handler~ : @Objc2Runtime.Block) -> Unit raise @Objc2Runtime.CocoaError
 pub fn FSVolumeKernelOffloadedIOOperations::blockmap_file_raw_available() -> Bool
 pub fn[S : @Objc2Runtime.ObjCObject] FSVolumeKernelOffloadedIOOperations::cast(S) -> Self?
-#deprecated
 pub fn FSVolumeKernelOffloadedIOOperations::complete_io_for_file(Self, FSItem, offset~ : Int64, length~ : UInt64, status~ : @Foundation.NSError, flags~ : @Objc2Runtime.Bitflags[FSCompleteIOFlags], operation_id~ : UInt64, reply_handler~ : (@Objc2Runtime.CocoaError?) -> Unit) -> Unit raise @Objc2Runtime.CocoaError
-#deprecated
 pub async fn FSVolumeKernelOffloadedIOOperations::complete_io_for_file_async(Self, FSItem, offset~ : Int64, length~ : UInt64, status~ : @Foundation.NSError, flags~ : @Objc2Runtime.Bitflags[FSCompleteIOFlags], operation_id~ : UInt64) -> Unit raise @Objc2Runtime.CocoaError
 pub fn FSVolumeKernelOffloadedIOOperations::complete_io_for_file_async_available() -> Bool
 pub fn FSVolumeKernelOffloadedIOOperations::complete_io_for_file_raw(Self, FSItem, offset~ : Int64, length~ : UInt64, status~ : @Foundation.NSError, flags~ : @Objc2Runtime.Bitflags[FSCompleteIOFlags], operation_id~ : UInt64, reply_handler~ : @Objc2Runtime.Block) -> Unit raise @Objc2Runtime.CocoaError
 pub fn FSVolumeKernelOffloadedIOOperations::complete_io_for_file_raw_available() -> Bool
-#deprecated
 pub fn FSVolumeKernelOffloadedIOOperations::create_file_named(Self, FSFileName, in_directory~ : FSItem, attributes~ : FSItemSetAttributesRequest, packer~ : FSExtentPacker, reply_handler~ : (FSItem?, FSFileName?, @Objc2Runtime.CocoaError?) -> Unit) -> Unit raise @Objc2Runtime.CocoaError
-#deprecated
 pub async fn FSVolumeKernelOffloadedIOOperations::create_file_named_async(Self, FSFileName, in_directory~ : FSItem, attributes~ : FSItemSetAttributesRequest, packer~ : FSExtentPacker) -> (FSItem?, FSFileName?) raise @Objc2Runtime.CocoaError
 pub fn FSVolumeKernelOffloadedIOOperations::create_file_named_async_available() -> Bool
 pub fn FSVolumeKernelOffloadedIOOperations::create_file_named_raw(Self, FSFileName, in_directory~ : FSItem, attributes~ : FSItemSetAttributesRequest, packer~ : FSExtentPacker, reply_handler~ : @Objc2Runtime.Block) -> Unit raise @Objc2Runtime.CocoaError
@@ -5599,9 +5585,7 @@ pub fn FSVolumeKernelOffloadedIOOperations::from_object(@Objc2Runtime.Object) ->
 pub fn FSVolumeKernelOffloadedIOOperations::hash(Self) -> Int32
 pub fn FSVolumeKernelOffloadedIOOperations::hash_combine(Self, Hasher) -> Unit
 pub fn FSVolumeKernelOffloadedIOOperations::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
-#deprecated
 pub fn FSVolumeKernelOffloadedIOOperations::lookup_item_named(Self, FSFileName, in_directory~ : FSItem, packer~ : FSExtentPacker, reply_handler~ : (FSItem?, FSFileName?, @Objc2Runtime.CocoaError?) -> Unit) -> Unit raise @Objc2Runtime.CocoaError
-#deprecated
 pub async fn FSVolumeKernelOffloadedIOOperations::lookup_item_named_async(Self, FSFileName, in_directory~ : FSItem, packer~ : FSExtentPacker) -> (FSItem?, FSFileName?) raise @Objc2Runtime.CocoaError
 pub fn FSVolumeKernelOffloadedIOOperations::lookup_item_named_async_available() -> Bool
 pub fn FSVolumeKernelOffloadedIOOperations::lookup_item_named_raw(Self, FSFileName, in_directory~ : FSItem, packer~ : FSExtentPacker, reply_handler~ : @Objc2Runtime.Block) -> Unit raise @Objc2Runtime.CocoaError
@@ -5613,9 +5597,7 @@ pub fn FSVolumeKernelOffloadedIOOperations::on_create_file_named(@Objc2Runtime.C
 pub fn FSVolumeKernelOffloadedIOOperations::on_lookup_item_named(@Objc2Runtime.ClassDecl, (Self, FSFileName, FSItem, FSExtentPacker, (FSItem?, FSFileName?, @Foundation.NSError?) -> Unit) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn FSVolumeKernelOffloadedIOOperations::on_preallocate_space_for_file(@Objc2Runtime.ClassDecl, (Self, FSItem, Int64, UInt64, @Objc2Runtime.Bitflags[FSPreallocateFlags], FSExtentPacker, (UInt64, @Foundation.NSError?) -> Unit) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn FSVolumeKernelOffloadedIOOperations::output(Self, &Logger) -> Unit
-#deprecated
 pub fn FSVolumeKernelOffloadedIOOperations::preallocate_space_for_file(Self, FSItem, at_offset~ : Int64, length~ : UInt64, flags~ : @Objc2Runtime.Bitflags[FSPreallocateFlags], packer~ : FSExtentPacker, reply_handler~ : (UInt64, @Objc2Runtime.CocoaError?) -> Unit) -> Unit raise @Objc2Runtime.CocoaError
-#deprecated
 pub async fn FSVolumeKernelOffloadedIOOperations::preallocate_space_for_file_async(Self, FSItem, at_offset~ : Int64, length~ : UInt64, flags~ : @Objc2Runtime.Bitflags[FSPreallocateFlags], packer~ : FSExtentPacker) -> UInt64 raise @Objc2Runtime.CocoaError
 pub fn FSVolumeKernelOffloadedIOOperations::preallocate_space_for_file_async_available() -> Bool
 pub fn FSVolumeKernelOffloadedIOOperations::preallocate_space_for_file_raw(Self, FSItem, at_offset~ : Int64, length~ : UInt64, flags~ : @Objc2Runtime.Bitflags[FSPreallocateFlags], packer~ : FSExtentPacker, reply_handler~ : @Objc2Runtime.Block) -> Unit raise @Objc2Runtime.CocoaError
@@ -5670,9 +5652,7 @@ pub fn FSVolumeOpenCloseOperations::adopt(@Objc2Runtime.NullableObject) -> Self?
 pub fn FSVolumeOpenCloseOperations::as_fsvolumeopencloseoperations(Self) -> Self
 pub fn FSVolumeOpenCloseOperations::as_object(Self) -> @Objc2Runtime.Object
 pub fn[S : @Objc2Runtime.ObjCObject] FSVolumeOpenCloseOperations::cast(S) -> Self?
-#deprecated
 pub fn FSVolumeOpenCloseOperations::close_item(Self, FSItem, keeping_modes~ : @Objc2Runtime.Bitflags[FSVolumeOpenModes], reply_handler~ : (@Objc2Runtime.CocoaError?) -> Unit) -> Unit raise @Objc2Runtime.CocoaError
-#deprecated
 pub async fn FSVolumeOpenCloseOperations::close_item_async(Self, FSItem, keeping_modes? : @Objc2Runtime.Bitflags[FSVolumeOpenModes]) -> Unit raise @Objc2Runtime.CocoaError
 pub fn FSVolumeOpenCloseOperations::close_item_async_available() -> Bool
 pub fn FSVolumeOpenCloseOperations::close_item_raw(Self, FSItem, keeping_modes~ : @Objc2Runtime.Bitflags[FSVolumeOpenModes], reply_handler~ : @Objc2Runtime.Block) -> Unit raise @Objc2Runtime.CocoaError
@@ -5682,7 +5662,6 @@ pub fn FSVolumeOpenCloseOperations::from_object(@Objc2Runtime.Object) -> Self
 pub fn FSVolumeOpenCloseOperations::hash(Self) -> Int32
 pub fn FSVolumeOpenCloseOperations::hash_combine(Self, Hasher) -> Unit
 pub fn FSVolumeOpenCloseOperations::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
-#deprecated
 pub fn FSVolumeOpenCloseOperations::is_open_close_inhibited(Self) -> Bool raise @Objc2Runtime.CocoaError
 pub fn FSVolumeOpenCloseOperations::is_open_close_inhibited_available() -> Bool
 pub fn FSVolumeOpenCloseOperations::not_equal(Self, Self) -> Bool
@@ -5690,15 +5669,12 @@ pub fn FSVolumeOpenCloseOperations::on_close_item(@Objc2Runtime.ClassDecl, (Self
 pub fn FSVolumeOpenCloseOperations::on_is_open_close_inhibited(@Objc2Runtime.ClassDecl, (Self) -> Bool) -> @Objc2Runtime.ClassDecl
 pub fn FSVolumeOpenCloseOperations::on_open_item(@Objc2Runtime.ClassDecl, (Self, FSItem, @Objc2Runtime.Bitflags[FSVolumeOpenModes], (@Foundation.NSError?) -> Unit) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn FSVolumeOpenCloseOperations::on_set_open_close_inhibited(@Objc2Runtime.ClassDecl, (Self, Bool) -> Unit) -> @Objc2Runtime.ClassDecl
-#deprecated
 pub fn FSVolumeOpenCloseOperations::open_item(Self, FSItem, with_modes~ : @Objc2Runtime.Bitflags[FSVolumeOpenModes], reply_handler~ : (@Objc2Runtime.CocoaError?) -> Unit) -> Unit raise @Objc2Runtime.CocoaError
-#deprecated
 pub async fn FSVolumeOpenCloseOperations::open_item_async(Self, FSItem, with_modes? : @Objc2Runtime.Bitflags[FSVolumeOpenModes]) -> Unit raise @Objc2Runtime.CocoaError
 pub fn FSVolumeOpenCloseOperations::open_item_async_available() -> Bool
 pub fn FSVolumeOpenCloseOperations::open_item_raw(Self, FSItem, with_modes~ : @Objc2Runtime.Bitflags[FSVolumeOpenModes], reply_handler~ : @Objc2Runtime.Block) -> Unit raise @Objc2Runtime.CocoaError
 pub fn FSVolumeOpenCloseOperations::open_item_raw_available() -> Bool
 pub fn FSVolumeOpenCloseOperations::output(Self, &Logger) -> Unit
-#deprecated
 pub fn FSVolumeOpenCloseOperations::set_open_close_inhibited(Self, Bool) -> Unit raise @Objc2Runtime.CocoaError
 pub fn FSVolumeOpenCloseOperations::set_open_close_inhibited_available() -> Bool
 pub fn FSVolumeOpenCloseOperations::static_class() -> @Objc2Runtime.Class?
@@ -5716,9 +5692,7 @@ pub fn FSVolumeOpenModes::read() -> @Objc2Runtime.Bitflags[Self]
 pub fn FSVolumeOpenModes::write() -> @Objc2Runtime.Bitflags[Self]
 
 pub struct FSVolumeOperations(@Objc2Runtime.Object)
-#deprecated
 pub fn FSVolumeOperations::activate_with_options(Self, FSTaskOptions, (FSItem?, @Objc2Runtime.CocoaError?) -> Unit) -> Unit raise @Objc2Runtime.CocoaError
-#deprecated
 pub async fn FSVolumeOperations::activate_with_options_async(Self, FSTaskOptions) -> FSItem? raise @Objc2Runtime.CocoaError
 pub fn FSVolumeOperations::activate_with_options_async_available() -> Bool
 pub fn FSVolumeOperations::activate_with_options_raw(Self, FSTaskOptions, @Objc2Runtime.Block) -> Unit raise @Objc2Runtime.CocoaError
@@ -5729,46 +5703,34 @@ pub fn FSVolumeOperations::as_fsvolumeoperations(Self) -> Self
 pub fn FSVolumeOperations::as_fsvolumepathconfoperations(Self) -> FSVolumePathConfOperations
 pub fn FSVolumeOperations::as_object(Self) -> @Objc2Runtime.Object
 pub fn[S : @Objc2Runtime.ObjCObject] FSVolumeOperations::cast(S) -> Self?
-#deprecated
 pub fn FSVolumeOperations::create_item_named(Self, FSFileName, type_~ : FSItemType, in_directory~ : FSItem, attributes~ : FSItemSetAttributesRequest, reply_handler~ : (FSItem?, FSFileName?, @Objc2Runtime.CocoaError?) -> Unit) -> Unit raise @Objc2Runtime.CocoaError
-#deprecated
 pub async fn FSVolumeOperations::create_item_named_async(Self, FSFileName, type_~ : FSItemType, in_directory~ : FSItem, attributes~ : FSItemSetAttributesRequest) -> (FSItem?, FSFileName?) raise @Objc2Runtime.CocoaError
 pub fn FSVolumeOperations::create_item_named_async_available() -> Bool
 pub fn FSVolumeOperations::create_item_named_raw(Self, FSFileName, type_~ : FSItemType, in_directory~ : FSItem, attributes~ : FSItemSetAttributesRequest, reply_handler~ : @Objc2Runtime.Block) -> Unit raise @Objc2Runtime.CocoaError
 pub fn FSVolumeOperations::create_item_named_raw_available() -> Bool
-#deprecated
 pub fn FSVolumeOperations::create_link_to_item(Self, FSItem, named~ : FSFileName, in_directory~ : FSItem, reply_handler~ : (FSFileName?, @Objc2Runtime.CocoaError?) -> Unit) -> Unit raise @Objc2Runtime.CocoaError
-#deprecated
 pub async fn FSVolumeOperations::create_link_to_item_async(Self, FSItem, named~ : FSFileName, in_directory~ : FSItem) -> FSFileName? raise @Objc2Runtime.CocoaError
 pub fn FSVolumeOperations::create_link_to_item_async_available() -> Bool
 pub fn FSVolumeOperations::create_link_to_item_raw(Self, FSItem, named~ : FSFileName, in_directory~ : FSItem, reply_handler~ : @Objc2Runtime.Block) -> Unit raise @Objc2Runtime.CocoaError
 pub fn FSVolumeOperations::create_link_to_item_raw_available() -> Bool
-#deprecated
 pub fn FSVolumeOperations::create_symbolic_link_named(Self, FSFileName, in_directory~ : FSItem, attributes~ : FSItemSetAttributesRequest, link_contents~ : FSFileName, reply_handler~ : (FSItem?, FSFileName?, @Objc2Runtime.CocoaError?) -> Unit) -> Unit raise @Objc2Runtime.CocoaError
-#deprecated
 pub async fn FSVolumeOperations::create_symbolic_link_named_async(Self, FSFileName, in_directory~ : FSItem, attributes~ : FSItemSetAttributesRequest, link_contents~ : FSFileName) -> (FSItem?, FSFileName?) raise @Objc2Runtime.CocoaError
 pub fn FSVolumeOperations::create_symbolic_link_named_async_available() -> Bool
 pub fn FSVolumeOperations::create_symbolic_link_named_raw(Self, FSFileName, in_directory~ : FSItem, attributes~ : FSItemSetAttributesRequest, link_contents~ : FSFileName, reply_handler~ : @Objc2Runtime.Block) -> Unit raise @Objc2Runtime.CocoaError
 pub fn FSVolumeOperations::create_symbolic_link_named_raw_available() -> Bool
-#deprecated
 pub fn FSVolumeOperations::deactivate_with_options(Self, @Objc2Runtime.Bitflags[FSDeactivateOptions], (@Objc2Runtime.CocoaError?) -> Unit) -> Unit raise @Objc2Runtime.CocoaError
-#deprecated
 pub async fn FSVolumeOperations::deactivate_with_options_async(Self, @Objc2Runtime.Bitflags[FSDeactivateOptions]) -> Unit raise @Objc2Runtime.CocoaError
 pub fn FSVolumeOperations::deactivate_with_options_async_available() -> Bool
 pub fn FSVolumeOperations::deactivate_with_options_raw(Self, @Objc2Runtime.Bitflags[FSDeactivateOptions], @Objc2Runtime.Block) -> Unit raise @Objc2Runtime.CocoaError
 pub fn FSVolumeOperations::deactivate_with_options_raw_available() -> Bool
-#deprecated
 pub fn FSVolumeOperations::enumerate_directory(Self, FSItem, starting_at_cookie~ : UInt64, verifier~ : UInt64, providing_attributes~ : FSItemGetAttributesRequest?, using_packer~ : FSDirectoryEntryPacker, reply_handler~ : (UInt64, @Objc2Runtime.CocoaError?) -> Unit) -> Unit raise @Objc2Runtime.CocoaError
-#deprecated
 pub async fn FSVolumeOperations::enumerate_directory_async(Self, FSItem, starting_at_cookie~ : UInt64, verifier~ : UInt64, providing_attributes~ : FSItemGetAttributesRequest?, using_packer~ : FSDirectoryEntryPacker) -> UInt64 raise @Objc2Runtime.CocoaError
 pub fn FSVolumeOperations::enumerate_directory_async_available() -> Bool
 pub fn FSVolumeOperations::enumerate_directory_raw(Self, FSItem, starting_at_cookie~ : UInt64, verifier~ : UInt64, providing_attributes~ : FSItemGetAttributesRequest?, using_packer~ : FSDirectoryEntryPacker, reply_handler~ : @Objc2Runtime.Block) -> Unit raise @Objc2Runtime.CocoaError
 pub fn FSVolumeOperations::enumerate_directory_raw_available() -> Bool
 pub fn FSVolumeOperations::equal(Self, Self) -> Bool
 pub fn FSVolumeOperations::from_object(@Objc2Runtime.Object) -> Self
-#deprecated
 pub fn FSVolumeOperations::get_attributes(Self, FSItemGetAttributesRequest, of_item~ : FSItem, reply_handler~ : (FSItemAttributes?, @Objc2Runtime.CocoaError?) -> Unit) -> Unit raise @Objc2Runtime.CocoaError
-#deprecated
 pub async fn FSVolumeOperations::get_attributes_async(Self, FSItemGetAttributesRequest, of_item~ : FSItem) -> FSItemAttributes? raise @Objc2Runtime.CocoaError
 pub fn FSVolumeOperations::get_attributes_async_available() -> Bool
 pub fn FSVolumeOperations::get_attributes_raw(Self, FSItemGetAttributesRequest, of_item~ : FSItem, reply_handler~ : @Objc2Runtime.Block) -> Unit raise @Objc2Runtime.CocoaError
@@ -5776,9 +5738,7 @@ pub fn FSVolumeOperations::get_attributes_raw_available() -> Bool
 pub fn FSVolumeOperations::hash(Self) -> Int32
 pub fn FSVolumeOperations::hash_combine(Self, Hasher) -> Unit
 pub fn FSVolumeOperations::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
-#deprecated
 pub fn FSVolumeOperations::lookup_item_named(Self, FSFileName, in_directory~ : FSItem, reply_handler~ : (FSItem?, FSFileName?, @Objc2Runtime.CocoaError?) -> Unit) -> Unit raise @Objc2Runtime.CocoaError
-#deprecated
 pub async fn FSVolumeOperations::lookup_item_named_async(Self, FSFileName, in_directory~ : FSItem) -> (FSItem?, FSFileName?) raise @Objc2Runtime.CocoaError
 pub fn FSVolumeOperations::lookup_item_named_async_available() -> Bool
 pub fn FSVolumeOperations::lookup_item_named_raw(Self, FSFileName, in_directory~ : FSItem, reply_handler~ : @Objc2Runtime.Block) -> Unit raise @Objc2Runtime.CocoaError
@@ -5797,30 +5757,22 @@ pub fn FSVolumeOperations::on_remove_item(@Objc2Runtime.ClassDecl, (Self, FSItem
 pub fn FSVolumeOperations::on_rename_item(@Objc2Runtime.ClassDecl, (Self, FSItem, FSItem, FSFileName, FSFileName, FSItem, FSItem?, (FSFileName?, @Foundation.NSError?) -> Unit) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn FSVolumeOperations::on_set_attributes(@Objc2Runtime.ClassDecl, (Self, FSItemSetAttributesRequest, FSItem, (FSItemAttributes?, @Foundation.NSError?) -> Unit) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn FSVolumeOperations::output(Self, &Logger) -> Unit
-#deprecated
 pub fn FSVolumeOperations::read_symbolic_link(Self, FSItem, (FSFileName?, @Objc2Runtime.CocoaError?) -> Unit) -> Unit raise @Objc2Runtime.CocoaError
-#deprecated
 pub async fn FSVolumeOperations::read_symbolic_link_async(Self, FSItem) -> FSFileName? raise @Objc2Runtime.CocoaError
 pub fn FSVolumeOperations::read_symbolic_link_async_available() -> Bool
 pub fn FSVolumeOperations::read_symbolic_link_raw(Self, FSItem, @Objc2Runtime.Block) -> Unit raise @Objc2Runtime.CocoaError
 pub fn FSVolumeOperations::read_symbolic_link_raw_available() -> Bool
-#deprecated
 pub fn FSVolumeOperations::remove_item(Self, FSItem, named~ : FSFileName, from_directory~ : FSItem, reply_handler~ : (@Objc2Runtime.CocoaError?) -> Unit) -> Unit raise @Objc2Runtime.CocoaError
-#deprecated
 pub async fn FSVolumeOperations::remove_item_async(Self, FSItem, named~ : FSFileName, from_directory~ : FSItem) -> Unit raise @Objc2Runtime.CocoaError
 pub fn FSVolumeOperations::remove_item_async_available() -> Bool
 pub fn FSVolumeOperations::remove_item_raw(Self, FSItem, named~ : FSFileName, from_directory~ : FSItem, reply_handler~ : @Objc2Runtime.Block) -> Unit raise @Objc2Runtime.CocoaError
 pub fn FSVolumeOperations::remove_item_raw_available() -> Bool
-#deprecated
 pub fn FSVolumeOperations::rename_item_in_directory(Self, FSItem, FSItem, named~ : FSFileName, to_new_name~ : FSFileName, in_directory~ : FSItem, over_item~ : FSItem?, reply_handler~ : (FSFileName?, @Objc2Runtime.CocoaError?) -> Unit) -> Unit raise @Objc2Runtime.CocoaError
-#deprecated
 pub async fn FSVolumeOperations::rename_item_in_directory_async(Self, FSItem, FSItem, named~ : FSFileName, to_new_name~ : FSFileName, in_directory~ : FSItem, over_item? : FSItem) -> FSFileName? raise @Objc2Runtime.CocoaError
 pub fn FSVolumeOperations::rename_item_in_directory_async_available() -> Bool
 pub fn FSVolumeOperations::rename_item_in_directory_raw(Self, FSItem, FSItem, named~ : FSFileName, to_new_name~ : FSFileName, in_directory~ : FSItem, over_item~ : FSItem?, reply_handler~ : @Objc2Runtime.Block) -> Unit raise @Objc2Runtime.CocoaError
 pub fn FSVolumeOperations::rename_item_in_directory_raw_available() -> Bool
-#deprecated
 pub fn FSVolumeOperations::set_attributes(Self, FSItemSetAttributesRequest, on_item~ : FSItem, reply_handler~ : (FSItemAttributes?, @Objc2Runtime.CocoaError?) -> Unit) -> Unit raise @Objc2Runtime.CocoaError
-#deprecated
 pub async fn FSVolumeOperations::set_attributes_async(Self, FSItemSetAttributesRequest, on_item~ : FSItem) -> FSItemAttributes? raise @Objc2Runtime.CocoaError
 pub fn FSVolumeOperations::set_attributes_async_available() -> Bool
 pub fn FSVolumeOperations::set_attributes_raw(Self, FSItemSetAttributesRequest, on_item~ : FSItem, reply_handler~ : @Objc2Runtime.Block) -> Unit raise @Objc2Runtime.CocoaError
@@ -5919,7 +5871,6 @@ pub fn FSVolumePreallocateOperations::from_object(@Objc2Runtime.Object) -> Self
 pub fn FSVolumePreallocateOperations::hash(Self) -> Int32
 pub fn FSVolumePreallocateOperations::hash_combine(Self, Hasher) -> Unit
 pub fn FSVolumePreallocateOperations::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
-#deprecated
 pub fn FSVolumePreallocateOperations::is_preallocate_inhibited(Self) -> Bool raise @Objc2Runtime.CocoaError
 pub fn FSVolumePreallocateOperations::is_preallocate_inhibited_available() -> Bool
 pub fn FSVolumePreallocateOperations::not_equal(Self, Self) -> Bool
@@ -5927,14 +5878,11 @@ pub fn FSVolumePreallocateOperations::on_is_preallocate_inhibited(@Objc2Runtime.
 pub fn FSVolumePreallocateOperations::on_preallocate_space_for_item(@Objc2Runtime.ClassDecl, (Self, FSItem, Int64, UInt64, @Objc2Runtime.Bitflags[FSPreallocateFlags], (UInt64, @Foundation.NSError?) -> Unit) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn FSVolumePreallocateOperations::on_set_preallocate_inhibited(@Objc2Runtime.ClassDecl, (Self, Bool) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn FSVolumePreallocateOperations::output(Self, &Logger) -> Unit
-#deprecated
 pub fn FSVolumePreallocateOperations::preallocate_space_for_item(Self, FSItem, at_offset~ : Int64, length~ : UInt64, flags~ : @Objc2Runtime.Bitflags[FSPreallocateFlags], reply_handler~ : (UInt64, @Objc2Runtime.CocoaError?) -> Unit) -> Unit raise @Objc2Runtime.CocoaError
-#deprecated
 pub async fn FSVolumePreallocateOperations::preallocate_space_for_item_async(Self, FSItem, at_offset~ : Int64, length~ : UInt64, flags? : @Objc2Runtime.Bitflags[FSPreallocateFlags]) -> UInt64 raise @Objc2Runtime.CocoaError
 pub fn FSVolumePreallocateOperations::preallocate_space_for_item_async_available() -> Bool
 pub fn FSVolumePreallocateOperations::preallocate_space_for_item_raw(Self, FSItem, at_offset~ : Int64, length~ : UInt64, flags~ : @Objc2Runtime.Bitflags[FSPreallocateFlags], reply_handler~ : @Objc2Runtime.Block) -> Unit raise @Objc2Runtime.CocoaError
 pub fn FSVolumePreallocateOperations::preallocate_space_for_item_raw_available() -> Bool
-#deprecated
 pub fn FSVolumePreallocateOperations::set_preallocate_inhibited(Self, Bool) -> Unit raise @Objc2Runtime.CocoaError
 pub fn FSVolumePreallocateOperations::set_preallocate_inhibited_available() -> Bool
 pub fn FSVolumePreallocateOperations::static_class() -> @Objc2Runtime.Class?
@@ -5993,9 +5941,7 @@ pub fn FSVolumeReadWriteOperations::not_equal(Self, Self) -> Bool
 pub fn FSVolumeReadWriteOperations::on_read_from_file(@Objc2Runtime.ClassDecl, (Self, FSItem, Int64, UInt64, FSMutableFileDataBuffer, (UInt64, @Foundation.NSError?) -> Unit) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn FSVolumeReadWriteOperations::on_write_contents(@Objc2Runtime.ClassDecl, (Self, @Foundation.NSData, FSItem, Int64, (UInt64, @Foundation.NSError?) -> Unit) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn FSVolumeReadWriteOperations::output(Self, &Logger) -> Unit
-#deprecated
 pub fn FSVolumeReadWriteOperations::read_from_file(Self, FSItem, offset~ : Int64, length~ : UInt64, into_buffer~ : FSMutableFileDataBuffer, reply_handler~ : (UInt64, @Objc2Runtime.CocoaError?) -> Unit) -> Unit raise @Objc2Runtime.CocoaError
-#deprecated
 pub async fn FSVolumeReadWriteOperations::read_from_file_async(Self, FSItem, offset~ : Int64, length~ : UInt64, into_buffer~ : FSMutableFileDataBuffer) -> UInt64 raise @Objc2Runtime.CocoaError
 pub fn FSVolumeReadWriteOperations::read_from_file_async_available() -> Bool
 pub fn FSVolumeReadWriteOperations::read_from_file_raw(Self, FSItem, offset~ : Int64, length~ : UInt64, into_buffer~ : FSMutableFileDataBuffer, reply_handler~ : @Objc2Runtime.Block) -> Unit raise @Objc2Runtime.CocoaError
@@ -6003,9 +5949,7 @@ pub fn FSVolumeReadWriteOperations::read_from_file_raw_available() -> Bool
 pub fn FSVolumeReadWriteOperations::static_class() -> @Objc2Runtime.Class?
 pub fn FSVolumeReadWriteOperations::tap(Self, (Self) -> Unit) -> Self
 pub fn FSVolumeReadWriteOperations::to_string(Self) -> String
-#deprecated
 pub fn FSVolumeReadWriteOperations::write_contents(Self, @Foundation.NSData, to_file~ : FSItem, at_offset~ : Int64, reply_handler~ : (UInt64, @Objc2Runtime.CocoaError?) -> Unit) -> Unit raise @Objc2Runtime.CocoaError
-#deprecated
 pub async fn FSVolumeReadWriteOperations::write_contents_async(Self, @Foundation.NSData, to_file~ : FSItem, at_offset~ : Int64) -> UInt64 raise @Objc2Runtime.CocoaError
 pub fn FSVolumeReadWriteOperations::write_contents_async_available() -> Bool
 pub fn FSVolumeReadWriteOperations::write_contents_raw(Self, @Foundation.NSData, to_file~ : FSItem, at_offset~ : Int64, reply_handler~ : @Objc2Runtime.Block) -> Unit raise @Objc2Runtime.CocoaError
@@ -6056,7 +6000,6 @@ pub fn FSVolumeRenameOperations::from_object(@Objc2Runtime.Object) -> Self
 pub fn FSVolumeRenameOperations::hash(Self) -> Int32
 pub fn FSVolumeRenameOperations::hash_combine(Self, Hasher) -> Unit
 pub fn FSVolumeRenameOperations::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
-#deprecated
 pub fn FSVolumeRenameOperations::is_volume_rename_inhibited(Self) -> Bool raise @Objc2Runtime.CocoaError
 pub fn FSVolumeRenameOperations::is_volume_rename_inhibited_available() -> Bool
 pub fn FSVolumeRenameOperations::not_equal(Self, Self) -> Bool
@@ -6064,14 +6007,11 @@ pub fn FSVolumeRenameOperations::on_is_volume_rename_inhibited(@Objc2Runtime.Cla
 pub fn FSVolumeRenameOperations::on_set_volume_name(@Objc2Runtime.ClassDecl, (Self, FSFileName, (FSFileName?, @Foundation.NSError?) -> Unit) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn FSVolumeRenameOperations::on_set_volume_rename_inhibited(@Objc2Runtime.ClassDecl, (Self, Bool) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn FSVolumeRenameOperations::output(Self, &Logger) -> Unit
-#deprecated
 pub fn FSVolumeRenameOperations::set_volume_name(Self, FSFileName, (FSFileName?, @Objc2Runtime.CocoaError?) -> Unit) -> Unit raise @Objc2Runtime.CocoaError
-#deprecated
 pub async fn FSVolumeRenameOperations::set_volume_name_async(Self, FSFileName) -> FSFileName? raise @Objc2Runtime.CocoaError
 pub fn FSVolumeRenameOperations::set_volume_name_async_available() -> Bool
 pub fn FSVolumeRenameOperations::set_volume_name_raw(Self, FSFileName, @Objc2Runtime.Block) -> Unit raise @Objc2Runtime.CocoaError
 pub fn FSVolumeRenameOperations::set_volume_name_raw_available() -> Bool
-#deprecated
 pub fn FSVolumeRenameOperations::set_volume_rename_inhibited(Self, Bool) -> Unit raise @Objc2Runtime.CocoaError
 pub fn FSVolumeRenameOperations::set_volume_rename_inhibited_available() -> Bool
 pub fn FSVolumeRenameOperations::static_class() -> @Objc2Runtime.Class?
@@ -6402,9 +6342,7 @@ pub fn FSVolumeXattrOperations::as_object(Self) -> @Objc2Runtime.Object
 pub fn[S : @Objc2Runtime.ObjCObject] FSVolumeXattrOperations::cast(S) -> Self?
 pub fn FSVolumeXattrOperations::equal(Self, Self) -> Bool
 pub fn FSVolumeXattrOperations::from_object(@Objc2Runtime.Object) -> Self
-#deprecated
 pub fn FSVolumeXattrOperations::get_xattr_named(Self, FSFileName, of_item~ : FSItem, reply_handler~ : (@Foundation.NSData?, @Objc2Runtime.CocoaError?) -> Unit) -> Unit raise @Objc2Runtime.CocoaError
-#deprecated
 pub async fn FSVolumeXattrOperations::get_xattr_named_async(Self, FSFileName, of_item~ : FSItem) -> @Foundation.NSData? raise @Objc2Runtime.CocoaError
 pub fn FSVolumeXattrOperations::get_xattr_named_async_available() -> Bool
 pub fn FSVolumeXattrOperations::get_xattr_named_raw(Self, FSFileName, of_item~ : FSItem, reply_handler~ : @Objc2Runtime.Block) -> Unit raise @Objc2Runtime.CocoaError
@@ -6412,9 +6350,7 @@ pub fn FSVolumeXattrOperations::get_xattr_named_raw_available() -> Bool
 pub fn FSVolumeXattrOperations::hash(Self) -> Int32
 pub fn FSVolumeXattrOperations::hash_combine(Self, Hasher) -> Unit
 pub fn FSVolumeXattrOperations::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
-#deprecated
 pub fn FSVolumeXattrOperations::list_xattrs_of_item(Self, FSItem, (@Foundation.NSArray?, @Objc2Runtime.CocoaError?) -> Unit) -> Unit raise @Objc2Runtime.CocoaError
-#deprecated
 pub async fn FSVolumeXattrOperations::list_xattrs_of_item_async(Self, FSItem) -> @Foundation.NSArray? raise @Objc2Runtime.CocoaError
 pub fn FSVolumeXattrOperations::list_xattrs_of_item_async_available() -> Bool
 pub fn FSVolumeXattrOperations::list_xattrs_of_item_raw(Self, FSItem, @Objc2Runtime.Block) -> Unit raise @Objc2Runtime.CocoaError
@@ -6427,23 +6363,18 @@ pub fn FSVolumeXattrOperations::on_set_xattr_operations_inhibited(@Objc2Runtime.
 pub fn FSVolumeXattrOperations::on_supported_xattr_names_for_item(@Objc2Runtime.ClassDecl, (Self, FSItem) -> @Foundation.NSArray?) -> @Objc2Runtime.ClassDecl
 pub fn FSVolumeXattrOperations::on_xattr_operations_inhibited(@Objc2Runtime.ClassDecl, (Self) -> Bool) -> @Objc2Runtime.ClassDecl
 pub fn FSVolumeXattrOperations::output(Self, &Logger) -> Unit
-#deprecated
 pub fn FSVolumeXattrOperations::set_xattr_named(Self, FSFileName, to_data~ : @Foundation.NSData?, on_item~ : FSItem, policy~ : FSSetXattrPolicy, reply_handler~ : (@Objc2Runtime.CocoaError?) -> Unit) -> Unit raise @Objc2Runtime.CocoaError
-#deprecated
 pub async fn FSVolumeXattrOperations::set_xattr_named_async(Self, FSFileName, to_data~ : @Foundation.NSData?, on_item~ : FSItem, policy~ : FSSetXattrPolicy) -> Unit raise @Objc2Runtime.CocoaError
 pub fn FSVolumeXattrOperations::set_xattr_named_async_available() -> Bool
 pub fn FSVolumeXattrOperations::set_xattr_named_raw(Self, FSFileName, to_data~ : @Foundation.NSData?, on_item~ : FSItem, policy~ : FSSetXattrPolicy, reply_handler~ : @Objc2Runtime.Block) -> Unit raise @Objc2Runtime.CocoaError
 pub fn FSVolumeXattrOperations::set_xattr_named_raw_available() -> Bool
-#deprecated
 pub fn FSVolumeXattrOperations::set_xattr_operations_inhibited(Self, Bool) -> Unit raise @Objc2Runtime.CocoaError
 pub fn FSVolumeXattrOperations::set_xattr_operations_inhibited_available() -> Bool
 pub fn FSVolumeXattrOperations::static_class() -> @Objc2Runtime.Class?
-#deprecated
 pub fn FSVolumeXattrOperations::supported_xattr_names_for_item(Self, FSItem) -> @Foundation.NSArrayOf[FSFileName] raise @Objc2Runtime.CocoaError
 pub fn FSVolumeXattrOperations::supported_xattr_names_for_item_available() -> Bool
 pub fn FSVolumeXattrOperations::tap(Self, (Self) -> Unit) -> Self
 pub fn FSVolumeXattrOperations::to_string(Self) -> String
-#deprecated
 pub fn FSVolumeXattrOperations::xattr_operations_inhibited(Self) -> Bool raise @Objc2Runtime.CocoaError
 pub fn FSVolumeXattrOperations::xattr_operations_inhibited_available() -> Bool
 pub impl Eq for FSVolumeXattrOperations
