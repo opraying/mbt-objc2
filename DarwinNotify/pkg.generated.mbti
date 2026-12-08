@@ -1,0 +1,82 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/objc2/DarwinNotify"
+
+import {
+  "moonbitlang/core/ref",
+  "opraying/objc2/Dispatch",
+  "opraying/objc2/Objc2Runtime",
+}
+
+// Values
+pub const NOTIFY_REUSE : Int64 = 1
+
+pub const NOTIFY_STATUS_FAILED : Int64 = 1000000
+
+pub const NOTIFY_STATUS_INVALID_FILE : Int64 = 4
+
+pub const NOTIFY_STATUS_INVALID_NAME : Int64 = 1
+
+pub const NOTIFY_STATUS_INVALID_PORT : Int64 = 3
+
+pub const NOTIFY_STATUS_INVALID_REQUEST : Int64 = 6
+
+pub const NOTIFY_STATUS_INVALID_SIGNAL : Int64 = 5
+
+pub const NOTIFY_STATUS_INVALID_TOKEN : Int64 = 2
+
+pub const NOTIFY_STATUS_NOT_AUTHORIZED : Int64 = 7
+
+pub const NOTIFY_STATUS_NULL_INPUT : Int64 = 10
+
+pub const NOTIFY_STATUS_OK : Int64 = 0
+
+pub const NOTIFY_STATUS_OPT_DISABLE : Int64 = 8
+
+pub const NOTIFY_STATUS_SERVER_NOT_FOUND : Int64 = 9
+
+pub const NOTIFY_TOKEN_INVALID : Int64 = -1
+
+pub fn notify_cancel(Int32) -> UInt32
+
+pub fn notify_check(Int32, @ref.Ref[Int32]) -> UInt32
+
+pub fn notify_get_state(Int32, @ref.Ref[UInt64]) -> UInt32
+
+pub fn notify_is_valid_token(Int32) -> Bool
+
+pub fn notify_post(String) -> UInt32
+
+pub fn notify_register_check(String, @ref.Ref[Int32]) -> UInt32
+
+pub fn notify_register_dispatch(String, @ref.Ref[Int32], @Dispatch.DispatchQueue, (Int32) -> Unit) -> UInt32
+
+pub fn notify_register_dispatch_raw(String, @ref.Ref[Int32], @Dispatch.DispatchQueue, @Objc2Runtime.Block) -> UInt32
+
+pub fn notify_register_file_descriptor(String, @ref.Ref[Int32], Int32, @ref.Ref[Int32]) -> UInt32
+
+pub fn notify_register_mach_port(String, @ref.Ref[UInt32], Int32, @ref.Ref[Int32]) -> UInt32
+
+pub fn notify_register_signal(String, Int32, @ref.Ref[Int32]) -> UInt32
+
+pub fn notify_resume(Int32) -> UInt32
+
+pub fn notify_set_state(Int32, UInt64) -> UInt32
+
+pub fn notify_suspend(Int32) -> UInt32
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+pub using @Objc2Runtime {type CFType}
+
+pub using @Objc2Runtime {type Class}
+
+pub using @Objc2Runtime {type NullableObject}
+
+pub using @Objc2Runtime {type Object}
+
+pub using @Objc2Runtime {type Sel}
+
+// Traits

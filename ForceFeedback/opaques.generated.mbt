@@ -1,0 +1,1 @@
+../generated/ForceFeedback/opaques.generated.mbt

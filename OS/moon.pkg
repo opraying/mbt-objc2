@@ -1,0 +1,15 @@
+// OS. Failures on unported crates are expected.
+
+import {
+  "opraying/objc2/Objc2Runtime",
+  "opraying/objc2/CoreFoundation",
+  "opraying/objc2/Foundation",
+}
+
+supported_targets = "native"
+
+warnings = "-deprecated"
+
+options(
+  "native-stub": [ "os.generated.m", "os_helpers.c" ],
+)

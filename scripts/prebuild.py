@@ -111,6 +111,15 @@ STATIC = {
     "Darwin": [],
     "Dispatch": [],
     "Sqlite3": ["-lsqlite3"],
+    # usr/include packages (framework = "usr:<name>"): libSystem except
+    # libcompression.
+    "Compression": ["-lcompression"],
+    "OS": [],
+    "DarwinNotify": [],
+    "XPC": [],
+    "AppleArchive": ["-lAppleArchive"],
+    "EndpointSecurity": ["-lEndpointSecurity"],
+    "DNSSD": [],
 }
 PROVIDED_BY_RUNTIME = {"Foundation"}
 # Extra frameworks a package's own stubs touch (beyond its own framework).

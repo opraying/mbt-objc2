@@ -1,0 +1,14 @@
+// Compression. Failures on unported crates are expected.
+
+import {
+  "opraying/objc2/Objc2Runtime",
+  "opraying/objc2/CoreFoundation",
+}
+
+supported_targets = "native"
+
+warnings = "-deprecated"
+
+options(
+  "native-stub": [ "compression.generated.m" ],
+)

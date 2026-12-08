@@ -1,0 +1,990 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/objc2/AppleArchive"
+
+import {
+  "moonbitlang/core/debug",
+  "moonbitlang/core/ref",
+  "opraying/objc2/Objc2Runtime",
+}
+
+// Values
+pub const AA_ACE_QUALIFIER_TYPE_GROUP : UInt32 = 71
+
+pub const AA_ACE_QUALIFIER_TYPE_SID : UInt32 = 83
+
+pub const AA_ACE_QUALIFIER_TYPE_USER : UInt32 = 85
+
+pub const AA_ACE_QUALIFIER_TYPE_UUID : UInt32 = 73
+
+pub const AA_COMPRESSION_ALGORITHM_LZ4 : UInt32 = 256
+
+pub const AA_COMPRESSION_ALGORITHM_LZBITMAP : UInt32 = 1794
+
+pub const AA_COMPRESSION_ALGORITHM_LZFSE : UInt32 = 2049
+
+pub const AA_COMPRESSION_ALGORITHM_LZMA : UInt32 = 774
+
+pub const AA_COMPRESSION_ALGORITHM_LZRAVEN : UInt32 = 3333
+
+pub const AA_COMPRESSION_ALGORITHM_NONE : UInt32 = 0
+
+pub const AA_COMPRESSION_ALGORITHM_ZLIB : UInt32 = 1285
+
+pub const AA_ENTRY_MESSAGE_CONVERT_EXCLUDE : UInt32 = 40
+
+pub const AA_ENTRY_MESSAGE_DECODE_READING : UInt32 = 60
+
+pub const AA_ENTRY_MESSAGE_ENCODE_SCANNING : UInt32 = 30
+
+pub const AA_ENTRY_MESSAGE_ENCODE_WRITING : UInt32 = 31
+
+pub const AA_ENTRY_MESSAGE_EXTRACT_ACL : UInt32 = 25
+
+pub const AA_ENTRY_MESSAGE_EXTRACT_ATTRIBUTES : UInt32 = 23
+
+pub const AA_ENTRY_MESSAGE_EXTRACT_BEGIN : UInt32 = 20
+
+pub const AA_ENTRY_MESSAGE_EXTRACT_END : UInt32 = 21
+
+pub const AA_ENTRY_MESSAGE_EXTRACT_FAIL : UInt32 = 22
+
+pub const AA_ENTRY_MESSAGE_EXTRACT_XAT : UInt32 = 24
+
+pub const AA_ENTRY_MESSAGE_PROCESS_EXCLUDE : UInt32 = 50
+
+pub const AA_ENTRY_MESSAGE_SEARCH_EXCLUDE : UInt32 = 11
+
+pub const AA_ENTRY_MESSAGE_SEARCH_FAIL : UInt32 = 12
+
+pub const AA_ENTRY_MESSAGE_SEARCH_PRUNE_DIR : UInt32 = 10
+
+pub const AA_ENTRY_TYPE_BLK : UInt32 = 66
+
+pub const AA_ENTRY_TYPE_CHR : UInt32 = 67
+
+pub const AA_ENTRY_TYPE_DIR : UInt32 = 68
+
+pub const AA_ENTRY_TYPE_DOOR : UInt32 = 82
+
+pub const AA_ENTRY_TYPE_FIFO : UInt32 = 80
+
+pub const AA_ENTRY_TYPE_LNK : UInt32 = 76
+
+pub const AA_ENTRY_TYPE_METADATA : UInt32 = 77
+
+pub const AA_ENTRY_TYPE_PORT : UInt32 = 84
+
+pub const AA_ENTRY_TYPE_REG : UInt32 = 70
+
+pub const AA_ENTRY_TYPE_SOCK : UInt32 = 83
+
+pub const AA_ENTRY_TYPE_WHT : UInt32 = 87
+
+pub const AA_FIELD_TYPE_BLOB : UInt32 = 5
+
+pub const AA_FIELD_TYPE_FLAG : UInt32 = 0
+
+pub const AA_FIELD_TYPE_HASH : UInt32 = 3
+
+pub const AA_FIELD_TYPE_STRING : UInt32 = 2
+
+pub const AA_FIELD_TYPE_TIMESPEC : UInt32 = 4
+
+pub const AA_FIELD_TYPE_UINT : UInt32 = 1
+
+pub const AA_FLAG_ARCHIVE_DEDUPLICATE_DAT : UInt64 = 2
+
+pub const AA_FLAG_ARCHIVE_NO_RESOLVE_ACL_QUALIFIERS : UInt64 = 4
+
+pub const AA_FLAG_CROSS_VOLUME_BOUNDARIES : UInt64 = 64
+
+pub const AA_FLAG_DECODE_INSERT_IDX : UInt64 = 256
+
+pub const AA_FLAG_EXCLUDE_METADATA_ENTRIES : UInt64 = 512
+
+pub const AA_FLAG_EXTRACT_AUTO_DEDUP_AS_HARD_LINKS : UInt64 = 128
+
+pub const AA_FLAG_EXTRACT_NO_AUTO_DEDUP : UInt64 = 16
+
+pub const AA_FLAG_EXTRACT_NO_AUTO_SPARSE : UInt64 = 32
+
+pub const AA_FLAG_IGNORE_EPERM : UInt64 = 1
+
+pub const AA_FLAG_PROCESS_RANDOM_ACCESS_OUTPUT : UInt64 = 1024
+
+pub const AA_FLAG_REPLACE_ATTRIBUTES : UInt64 = 8
+
+pub const AA_FLAG_VERBOSITY_0 : UInt64 = 0
+
+pub const AA_FLAG_VERBOSITY_1 : UInt64 = 4611686018427387904
+
+pub const AA_FLAG_VERBOSITY_2 : UInt64 = 9223372036854775808
+
+pub const AA_FLAG_VERBOSITY_3 : UInt64 = 13835058055282163712
+
+pub const AA_HASH_FUNCTION_CRC32 : UInt32 = 1
+
+pub const AA_HASH_FUNCTION_SHA1 : UInt32 = 2
+
+pub const AA_HASH_FUNCTION_SHA256 : UInt32 = 3
+
+pub const AA_HASH_FUNCTION_SHA384 : UInt32 = 4
+
+pub const AA_HASH_FUNCTION_SHA512 : UInt32 = 5
+
+pub const AEA_CONTEXT_CHECKSUM_MURMURHASH64 : UInt32 = 1
+
+pub const AEA_CONTEXT_CHECKSUM_NONE : UInt32 = 0
+
+pub const AEA_CONTEXT_CHECKSUM_SHA256 : UInt32 = 2
+
+pub const AEA_CONTEXT_CIPHERSUITE_HKDF_SHA256_AESCTR_HMAC : UInt32 = 1
+
+pub const AEA_CONTEXT_CIPHERSUITE_HKDF_SHA256_HMAC : UInt32 = 0
+
+pub const AEA_CONTEXT_ENCRYPTION_ECDHE_P256 : UInt32 = 2
+
+pub const AEA_CONTEXT_ENCRYPTION_NONE : UInt32 = 0
+
+pub const AEA_CONTEXT_ENCRYPTION_SCRYPT : UInt32 = 3
+
+pub const AEA_CONTEXT_ENCRYPTION_SYMMETRIC : UInt32 = 1
+
+pub const AEA_CONTEXT_FIELD_ARCHIVE_IDENTIFIER : UInt32 = 18
+
+pub const AEA_CONTEXT_FIELD_AUTH_DATA : UInt32 = 5
+
+pub const AEA_CONTEXT_FIELD_BLOCKS_PER_CLUSTER : UInt32 = 17
+
+pub const AEA_CONTEXT_FIELD_CHECKSUM_MODE : UInt32 = 2
+
+pub const AEA_CONTEXT_FIELD_COMPRESSION_ALGORITHM : UInt32 = 3
+
+pub const AEA_CONTEXT_FIELD_COMPRESSION_BLOCK_SIZE : UInt32 = 4
+
+pub const AEA_CONTEXT_FIELD_CONTAINER_SIZE : UInt32 = 14
+
+pub const AEA_CONTEXT_FIELD_MAIN_KEY : UInt32 = 6
+
+pub const AEA_CONTEXT_FIELD_PADDING_SIZE : UInt32 = 1
+
+pub const AEA_CONTEXT_FIELD_PASSWORD : UInt32 = 19
+
+pub const AEA_CONTEXT_FIELD_PROFILE : UInt32 = 0
+
+pub const AEA_CONTEXT_FIELD_RAW_SIZE : UInt32 = 13
+
+pub const AEA_CONTEXT_FIELD_RECIPIENT_PRIVATE_KEY : UInt32 = 11
+
+pub const AEA_CONTEXT_FIELD_RECIPIENT_PUBLIC_KEY : UInt32 = 10
+
+pub const AEA_CONTEXT_FIELD_REPRESENTATION_GENERATE : UInt32 = 2
+
+pub const AEA_CONTEXT_FIELD_REPRESENTATION_RAW : UInt32 = 0
+
+pub const AEA_CONTEXT_FIELD_REPRESENTATION_X963 : UInt32 = 1
+
+pub const AEA_CONTEXT_FIELD_SIGNATURE_ENCRYPTION_KEY : UInt32 = 12
+
+pub const AEA_CONTEXT_FIELD_SIGNING_PRIVATE_KEY : UInt32 = 8
+
+pub const AEA_CONTEXT_FIELD_SIGNING_PUBLIC_KEY : UInt32 = 7
+
+pub const AEA_CONTEXT_FIELD_SYMMETRIC_KEY : UInt32 = 9
+
+pub const AEA_CONTEXT_PADDING_ADAPTIVE : UInt32 = 1
+
+pub const AEA_CONTEXT_PADDING_MIN_SIZE : UInt32 = 16
+
+pub const AEA_CONTEXT_PADDING_NONE : UInt32 = 0
+
+pub const AEA_CONTEXT_SIGNATURE_ECDSA_P256 : UInt32 = 1
+
+pub const AEA_CONTEXT_SIGNATURE_NONE : UInt32 = 0
+
+pub const AEA_PROFILE__HKDF_SHA256_AESCTR_HMAC__ECDHE_P256__ECDSA_P256 : UInt32 = 4
+
+pub const AEA_PROFILE__HKDF_SHA256_AESCTR_HMAC__ECDHE_P256__NONE : UInt32 = 3
+
+pub const AEA_PROFILE__HKDF_SHA256_AESCTR_HMAC__SCRYPT__NONE : UInt32 = 5
+
+pub const AEA_PROFILE__HKDF_SHA256_AESCTR_HMAC__SYMMETRIC__ECDSA_P256 : UInt32 = 2
+
+pub const AEA_PROFILE__HKDF_SHA256_AESCTR_HMAC__SYMMETRIC__NONE : UInt32 = 1
+
+pub const AEA_PROFILE__HKDF_SHA256_HMAC__NONE__ECDSA_P256 : UInt32 = 0
+
+pub const APPLE_ARCHIVE_API_VERSION : Int64 = 1200
+
+pub fn aa_archive_stream_cancel(AAArchiveStream) -> Unit
+
+pub fn aa_archive_stream_close(AAArchiveStream?) -> Int32
+
+pub fn aa_archive_stream_process(AAArchiveStream, AAArchiveStream, Bytes, @Objc2Runtime.Ptr, UInt64, Int32) -> Int64
+
+pub fn aa_archive_stream_read_header(AAArchiveStream) -> AAHeader
+
+pub fn aa_archive_stream_write_header(AAArchiveStream, AAHeader) -> Int32
+
+pub fn aa_archive_stream_write_path_list(AAArchiveStream, AAPathList, AAFieldKeySet, String, Bytes, @Objc2Runtime.Ptr, UInt64, Int32) -> Int32
+
+pub fn aa_byte_stream_cancel(AAByteStream) -> Unit
+
+pub fn aa_byte_stream_close(AAByteStream?) -> Int32
+
+pub fn aa_byte_stream_p_read(AAByteStream, Bytes, UInt64, Int64) -> Int64
+
+pub fn aa_byte_stream_p_write(AAByteStream, Bytes, UInt64, Int64) -> Int64
+
+pub fn aa_byte_stream_process(AAByteStream, AAByteStream) -> Int64
+
+pub fn aa_byte_stream_read(AAByteStream, Bytes, UInt64) -> Int64
+
+pub fn aa_byte_stream_seek(AAByteStream, Int64, Int32) -> Int64
+
+pub fn aa_byte_stream_write(AAByteStream, Bytes, UInt64) -> Int64
+
+pub fn aa_compression_output_stream_open(AAByteStream, UInt32, UInt64, UInt64, Int32) -> AAByteStream
+
+pub fn aa_compression_output_stream_open_existing(AAByteStream, UInt64, Int32) -> AAByteStream
+
+pub fn aa_convert_archive_output_stream_open(AAArchiveStream, AAFieldKeySet, AAFieldKeySet, Bytes, @Objc2Runtime.Ptr, UInt64, Int32) -> AAArchiveStream
+
+pub fn aa_custom_archive_stream_open() -> AAArchiveStream
+
+pub fn aa_custom_archive_stream_set_cancel_proc(AAArchiveStream, @Objc2Runtime.Ptr) -> Unit
+
+pub fn aa_custom_archive_stream_set_close_proc(AAArchiveStream, @Objc2Runtime.Ptr) -> Unit
+
+pub fn aa_custom_archive_stream_set_data(AAArchiveStream, Bytes) -> Unit
+
+pub fn aa_custom_archive_stream_set_read_blob_proc(AAArchiveStream, @Objc2Runtime.Ptr) -> Unit
+
+pub fn aa_custom_archive_stream_set_read_header_proc(AAArchiveStream, @Objc2Runtime.Ptr) -> Unit
+
+pub fn aa_custom_archive_stream_set_write_blob_proc(AAArchiveStream, @Objc2Runtime.Ptr) -> Unit
+
+pub fn aa_custom_archive_stream_set_write_header_proc(AAArchiveStream, @Objc2Runtime.Ptr) -> Unit
+
+pub fn aa_custom_byte_stream_open() -> AAByteStream
+
+pub fn aa_custom_byte_stream_set_cancel_proc(AAByteStream, @Objc2Runtime.Ptr) -> Unit
+
+pub fn aa_custom_byte_stream_set_close_proc(AAByteStream, @Objc2Runtime.Ptr) -> Unit
+
+pub fn aa_custom_byte_stream_set_data(AAByteStream, Bytes) -> Unit
+
+pub fn aa_custom_byte_stream_set_p_read_proc(AAByteStream, @Objc2Runtime.Ptr) -> Unit
+
+pub fn aa_custom_byte_stream_set_p_write_proc(AAByteStream, @Objc2Runtime.Ptr) -> Unit
+
+pub fn aa_custom_byte_stream_set_read_proc(AAByteStream, @Objc2Runtime.Ptr) -> Unit
+
+pub fn aa_custom_byte_stream_set_seek_proc(AAByteStream, @Objc2Runtime.Ptr) -> Unit
+
+pub fn aa_custom_byte_stream_set_write_proc(AAByteStream, @Objc2Runtime.Ptr) -> Unit
+
+pub fn aa_decode_archive_input_stream_open(AAByteStream, Bytes, @Objc2Runtime.Ptr, UInt64, Int32) -> AAArchiveStream
+
+pub fn aa_decompression_input_stream_open(AAByteStream, UInt64, Int32) -> AAByteStream
+
+pub fn aa_decompression_random_access_input_stream_open(AAByteStream, UInt64, UInt64, Int32) -> AAByteStream
+
+pub fn aa_encode_archive_output_stream_open(AAByteStream, Bytes, @Objc2Runtime.Ptr, UInt64, Int32) -> AAArchiveStream
+
+pub fn aa_entry_acl_blob_append_entry(AAEntryACLBlob, (UInt32, UInt64, UInt64, UInt32), Bytes, UInt64) -> Int32
+
+pub fn aa_entry_acl_blob_apply_to_path(AAEntryACLBlob, String, String, UInt64) -> Int32
+
+pub fn aa_entry_acl_blob_clear(AAEntryACLBlob) -> Int32
+
+pub fn aa_entry_acl_blob_create() -> AAEntryACLBlob
+
+pub fn aa_entry_acl_blob_create_with_encoded_data(Bytes, UInt64) -> AAEntryACLBlob
+
+pub fn aa_entry_acl_blob_create_with_path(String, String, UInt64) -> AAEntryACLBlob
+
+pub fn aa_entry_acl_blob_destroy(AAEntryACLBlob?) -> Unit
+
+pub fn aa_entry_acl_blob_get_encoded_data(AAEntryACLBlob) -> @Objc2Runtime.Ptr
+
+pub fn aa_entry_acl_blob_get_encoded_size(AAEntryACLBlob) -> UInt64
+
+pub fn aa_entry_acl_blob_get_entry(AAEntryACLBlob, UInt32, UInt64, Bytes, @ref.Ref[UInt64]?) -> (Int32, (UInt32, UInt64, UInt64, UInt32))
+
+pub fn aa_entry_acl_blob_get_entry_count(AAEntryACLBlob) -> UInt32
+
+pub fn aa_entry_acl_blob_remove_entry(AAEntryACLBlob, UInt32) -> Int32
+
+pub fn aa_entry_acl_blob_set_entry(AAEntryACLBlob, UInt32, (UInt32, UInt64, UInt64, UInt32), Bytes, UInt64) -> Int32
+
+pub fn aa_entry_xat_blob_append_entry(AAEntryXATBlob, String, Bytes, UInt64) -> Int32
+
+pub fn aa_entry_xat_blob_apply_to_path(AAEntryXATBlob, String, String, UInt64) -> Int32
+
+pub fn aa_entry_xat_blob_clear(AAEntryXATBlob) -> Int32
+
+pub fn aa_entry_xat_blob_create() -> AAEntryXATBlob
+
+pub fn aa_entry_xat_blob_create_with_encoded_data(Bytes, UInt64) -> AAEntryXATBlob
+
+pub fn aa_entry_xat_blob_create_with_path(String, String, UInt64) -> AAEntryXATBlob
+
+pub fn aa_entry_xat_blob_destroy(AAEntryXATBlob?) -> Unit
+
+pub fn aa_entry_xat_blob_get_encoded_data(AAEntryXATBlob) -> @Objc2Runtime.Ptr
+
+pub fn aa_entry_xat_blob_get_encoded_size(AAEntryXATBlob) -> UInt64
+
+pub fn aa_entry_xat_blob_get_entry(AAEntryXATBlob, UInt32, UInt64, Bytes, @ref.Ref[UInt64]?, UInt64, Bytes, @ref.Ref[UInt64]?) -> Int32
+
+pub fn aa_entry_xat_blob_get_entry_count(AAEntryXATBlob) -> UInt32
+
+pub fn aa_entry_xat_blob_remove_entry(AAEntryXATBlob, UInt32) -> Int32
+
+pub fn aa_entry_xat_blob_set_entry(AAEntryXATBlob, UInt32, String, Bytes, UInt64) -> Int32
+
+pub fn aa_extract_archive_output_stream_open(String, Bytes, @Objc2Runtime.Ptr, UInt64, Int32) -> AAArchiveStream
+
+pub fn aa_field_key_set_clear(AAFieldKeySet) -> Int32
+
+pub fn aa_field_key_set_clone(AAFieldKeySet) -> AAFieldKeySet
+
+pub fn aa_field_key_set_create() -> AAFieldKeySet
+
+pub fn aa_field_key_set_create_with_string(String) -> AAFieldKeySet
+
+pub fn aa_field_key_set_destroy(AAFieldKeySet?) -> Unit
+
+pub fn aa_field_key_set_get_key_count(AAFieldKeySet) -> UInt32
+
+pub fn aa_field_key_set_insert_key_set(AAFieldKeySet, AAFieldKeySet) -> Int32
+
+pub fn aa_field_key_set_remove_key_set(AAFieldKeySet, AAFieldKeySet) -> Int32
+
+pub fn aa_field_key_set_select_key_set(AAFieldKeySet, AAFieldKeySet) -> Int32
+
+pub fn aa_field_key_set_serialize(AAFieldKeySet, UInt64, Bytes) -> Int32
+
+pub fn aa_file_stream_open_with_fd(Int32, Int32) -> AAByteStream
+
+pub fn aa_file_stream_open_with_path(String, Int32, UInt16) -> AAByteStream
+
+pub fn aa_header_assign(AAHeader, AAHeader) -> Int32
+
+pub fn aa_header_clear(AAHeader) -> Int32
+
+pub fn aa_header_clone(AAHeader) -> AAHeader
+
+pub fn aa_header_create() -> AAHeader
+
+pub fn aa_header_create_with_encoded_data(UInt64, Bytes) -> AAHeader
+
+pub fn aa_header_create_with_path(AAFieldKeySet, String, String, UInt64) -> AAHeader
+
+pub fn aa_header_destroy(AAHeader?) -> Unit
+
+pub fn aa_header_get_encoded_data(AAHeader) -> @Objc2Runtime.Ptr
+
+pub fn aa_header_get_encoded_size(AAHeader) -> UInt64
+
+pub fn aa_header_get_field_blob(AAHeader, UInt32, @ref.Ref[UInt64], @ref.Ref[UInt64]) -> Int32
+
+pub fn aa_header_get_field_count(AAHeader) -> UInt32
+
+pub fn aa_header_get_field_hash(AAHeader, UInt32, UInt64, Bytes, Bytes) -> Int32
+
+pub fn aa_header_get_field_string(AAHeader, UInt32, UInt64, Bytes, @ref.Ref[UInt64]?) -> Int32
+
+pub fn aa_header_get_field_timespec(AAHeader, UInt32) -> (Int32, (Int64, Int64))
+
+pub fn aa_header_get_field_type(AAHeader, UInt32) -> Int32
+
+pub fn aa_header_get_field_u_int(AAHeader, UInt32, @ref.Ref[UInt64]) -> Int32
+
+pub fn aa_header_get_payload_size(AAHeader) -> UInt64
+
+pub fn aa_header_remove_field(AAHeader, UInt32) -> Int32
+
+pub fn aa_path_list_create_with_directory_contents(String, Bytes, Bytes, @Objc2Runtime.Ptr, UInt64, Int32) -> AAPathList
+
+pub fn aa_path_list_create_with_path(String, String) -> AAPathList
+
+pub fn aa_path_list_destroy(AAPathList?) -> Unit
+
+pub fn aa_path_list_node_first(AAPathList) -> UInt64
+
+pub fn aa_path_list_node_get_path(AAPathList, UInt64, UInt64, Bytes, @ref.Ref[UInt64]?) -> Int32
+
+pub fn aa_path_list_node_next(AAPathList, UInt64) -> UInt64
+
+pub fn aa_random_access_byte_stream_process(AAByteStream, AAByteStream, Int64, UInt64, UInt64, Int32) -> Int64
+
+pub fn aa_shared_buffer_pipe_open(UInt64) -> (AAByteStream, AAByteStream)
+
+pub fn aa_temp_file_stream_open() -> AAByteStream
+
+pub fn adopt_aaarchivestream(AAArchiveStream) -> AAArchiveStream?
+
+pub fn adopt_aabytestream(AAByteStream) -> AAByteStream?
+
+pub fn adopt_aaentryaclblob(AAEntryACLBlob) -> AAEntryACLBlob?
+
+pub fn adopt_aaentryxatblob(AAEntryXATBlob) -> AAEntryXATBlob?
+
+pub fn adopt_aafieldkeyset(AAFieldKeySet) -> AAFieldKeySet?
+
+pub fn adopt_aaheader(AAHeader) -> AAHeader?
+
+pub fn adopt_aapathlist(AAPathList) -> AAPathList?
+
+pub fn adopt_aeaauthdata(AEAAuthData) -> AEAAuthData?
+
+pub fn adopt_aeacontext(AEAContext) -> AEAContext?
+
+pub fn aea_auth_data_append_entry(AEAAuthData, String, Bytes, UInt64) -> Int32
+
+pub fn aea_auth_data_clear(AEAAuthData) -> Int32
+
+pub fn aea_auth_data_create() -> AEAAuthData
+
+pub fn aea_auth_data_create_with_context(AEAContext) -> AEAAuthData
+
+pub fn aea_auth_data_destroy(AEAAuthData?) -> Unit
+
+pub fn aea_auth_data_get_encoded_data(AEAAuthData) -> @Objc2Runtime.Ptr
+
+pub fn aea_auth_data_get_encoded_size(AEAAuthData) -> UInt64
+
+pub fn aea_auth_data_get_entry(AEAAuthData, UInt32, UInt64, Bytes, @ref.Ref[UInt64]?, UInt64, Bytes, @ref.Ref[UInt64]?) -> Int32
+
+pub fn aea_auth_data_get_entry_count(AEAAuthData) -> UInt32
+
+pub fn aea_auth_data_remove_entry(AEAAuthData, UInt32) -> Int32
+
+pub fn aea_auth_data_set_entry(AEAAuthData, UInt32, String, Bytes, UInt64) -> Int32
+
+pub fn aea_context_create_with_encrypted_stream(AAByteStream) -> AEAContext
+
+pub fn aea_context_create_with_profile(UInt32) -> AEAContext
+
+pub fn aea_context_decrypt_attributes(AEAContext) -> Int32
+
+pub fn aea_context_destroy(AEAContext?) -> Unit
+
+pub fn aea_context_generate_field_blob(AEAContext, UInt32) -> Int32
+
+pub fn aea_context_get_field_blob(AEAContext, UInt32, UInt32, UInt64, Bytes, @ref.Ref[UInt64]?) -> Int32
+
+pub fn aea_context_get_field_u_int(AEAContext, UInt32) -> UInt64
+
+pub fn aea_context_set_field_blob(AEAContext, UInt32, UInt32, Bytes, UInt64) -> Int32
+
+pub fn aea_context_set_field_u_int(AEAContext, UInt32, UInt64) -> Int32
+
+pub fn aea_decryption_input_stream_open(AAByteStream, AEAContext, UInt64, Int32) -> AAByteStream
+
+pub fn aea_decryption_random_access_input_stream_open(AAByteStream, AEAContext, UInt64, UInt64, Int32) -> AAByteStream
+
+pub fn aea_encryption_output_stream_close_and_update_context(AAByteStream, AEAContext) -> Int32
+
+pub fn aea_encryption_output_stream_open(AAByteStream, AEAContext, UInt64, Int32) -> AAByteStream
+
+pub fn aea_encryption_output_stream_open_existing(AAByteStream, AEAContext, UInt64, Int32) -> AAByteStream
+
+pub fn aea_stream_sign(AAByteStream, AEAContext) -> Int32
+
+pub fn null_aaarchivestream() -> AAArchiveStream
+
+pub fn null_aabytestream() -> AAByteStream
+
+pub fn null_aaentryaclblob() -> AAEntryACLBlob
+
+pub fn null_aaentryxatblob() -> AAEntryXATBlob
+
+pub fn null_aafieldkeyset() -> AAFieldKeySet
+
+pub fn null_aaheader() -> AAHeader
+
+pub fn null_aapathlist() -> AAPathList
+
+pub fn null_aeaauthdata() -> AEAAuthData
+
+pub fn null_aeacontext() -> AEAContext
+
+// Errors
+
+// Types and methods
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct AAACEQualifierTypes(UInt32)
+pub fn AAACEQualifierTypes::aa_ace_qualifier_type_group() -> Self
+pub fn AAACEQualifierTypes::aa_ace_qualifier_type_sid() -> Self
+pub fn AAACEQualifierTypes::aa_ace_qualifier_type_user() -> Self
+pub fn AAACEQualifierTypes::aa_ace_qualifier_type_uuid() -> Self
+pub fn AAACEQualifierTypes::compare(Self, Self) -> Int32
+pub fn AAACEQualifierTypes::equal(Self, Self) -> Bool
+pub fn AAACEQualifierTypes::from_raw(Int64) -> Self
+pub fn AAACEQualifierTypes::hash(Self) -> Int32
+pub fn AAACEQualifierTypes::hash_combine(Self, Hasher) -> Unit
+pub fn AAACEQualifierTypes::not_equal(Self, Self) -> Bool
+pub fn AAACEQualifierTypes::op_ge(Self, Self) -> Bool
+pub fn AAACEQualifierTypes::op_gt(Self, Self) -> Bool
+pub fn AAACEQualifierTypes::op_le(Self, Self) -> Bool
+pub fn AAACEQualifierTypes::op_lt(Self, Self) -> Bool
+pub fn AAACEQualifierTypes::output(Self, &Logger) -> Unit
+pub fn AAACEQualifierTypes::to_raw(Self) -> Int64
+pub fn AAACEQualifierTypes::to_repr(Self) -> @debug.Repr
+pub fn AAACEQualifierTypes::to_string(Self) -> String
+pub impl Show for AAACEQualifierTypes
+pub impl @Objc2Runtime.CEnum for AAACEQualifierTypes
+
+#external
+pub type AAArchiveStream
+pub fn AAArchiveStream::as_ptr(Self) -> @Objc2Runtime.Ptr
+pub fn AAArchiveStream::cancel(Self) -> Unit
+pub fn AAArchiveStream::close(Self) -> Int32
+pub fn AAArchiveStream::equal(Self, Self) -> Bool
+pub fn AAArchiveStream::from_ptr(@Objc2Runtime.Ptr) -> Self
+pub fn AAArchiveStream::not_equal(Self, Self) -> Bool
+pub fn AAArchiveStream::process(Self, Self, Bytes, @Objc2Runtime.Ptr, UInt64, Int32) -> Int64
+pub fn AAArchiveStream::read_header(Self) -> AAHeader
+pub fn AAArchiveStream::write_header(Self, AAHeader) -> Int32
+pub fn AAArchiveStream::write_path_list(Self, AAPathList, AAFieldKeySet, String, Bytes, @Objc2Runtime.Ptr, UInt64, Int32) -> Int32
+pub impl Eq for AAArchiveStream
+
+#external
+pub type AAByteStream
+pub fn AAByteStream::as_ptr(Self) -> @Objc2Runtime.Ptr
+pub fn AAByteStream::cancel(Self) -> Unit
+pub fn AAByteStream::close(Self) -> Int32
+pub fn AAByteStream::equal(Self, Self) -> Bool
+pub fn AAByteStream::from_ptr(@Objc2Runtime.Ptr) -> Self
+pub fn AAByteStream::not_equal(Self, Self) -> Bool
+pub fn AAByteStream::p_read(Self, Bytes, UInt64, Int64) -> Int64
+pub fn AAByteStream::p_write(Self, Bytes, UInt64, Int64) -> Int64
+pub fn AAByteStream::process(Self, Self) -> Int64
+pub fn AAByteStream::read(Self, Bytes, UInt64) -> Int64
+pub fn AAByteStream::seek(Self, Int64, Int32) -> Int64
+pub fn AAByteStream::write(Self, Bytes, UInt64) -> Int64
+pub impl Eq for AAByteStream
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct AACompressionAlgorithms(UInt32)
+pub fn AACompressionAlgorithms::compare(Self, Self) -> Int32
+pub fn AACompressionAlgorithms::compressionalgorithmlz4() -> Self
+pub fn AACompressionAlgorithms::compressionalgorithmlzbitmap() -> Self
+pub fn AACompressionAlgorithms::compressionalgorithmlzfse() -> Self
+pub fn AACompressionAlgorithms::compressionalgorithmlzma() -> Self
+pub fn AACompressionAlgorithms::compressionalgorithmlzraven() -> Self
+pub fn AACompressionAlgorithms::compressionalgorithmnone() -> Self
+pub fn AACompressionAlgorithms::compressionalgorithmzlib() -> Self
+pub fn AACompressionAlgorithms::equal(Self, Self) -> Bool
+pub fn AACompressionAlgorithms::from_raw(Int64) -> Self
+pub fn AACompressionAlgorithms::hash(Self) -> Int32
+pub fn AACompressionAlgorithms::hash_combine(Self, Hasher) -> Unit
+pub fn AACompressionAlgorithms::not_equal(Self, Self) -> Bool
+pub fn AACompressionAlgorithms::op_ge(Self, Self) -> Bool
+pub fn AACompressionAlgorithms::op_gt(Self, Self) -> Bool
+pub fn AACompressionAlgorithms::op_le(Self, Self) -> Bool
+pub fn AACompressionAlgorithms::op_lt(Self, Self) -> Bool
+pub fn AACompressionAlgorithms::output(Self, &Logger) -> Unit
+pub fn AACompressionAlgorithms::to_raw(Self) -> Int64
+pub fn AACompressionAlgorithms::to_repr(Self) -> @debug.Repr
+pub fn AACompressionAlgorithms::to_string(Self) -> String
+pub impl Show for AACompressionAlgorithms
+pub impl @Objc2Runtime.CEnum for AACompressionAlgorithms
+
+#external
+pub type AAEntryACLBlob
+pub fn AAEntryACLBlob::append_entry(Self, (UInt32, UInt64, UInt64, UInt32), Bytes, UInt64) -> Int32
+pub fn AAEntryACLBlob::apply_to_path(Self, String, String, UInt64) -> Int32
+pub fn AAEntryACLBlob::as_ptr(Self) -> @Objc2Runtime.Ptr
+pub fn AAEntryACLBlob::clear(Self) -> Int32
+pub fn AAEntryACLBlob::destroy(Self) -> Unit
+pub fn AAEntryACLBlob::encoded_data(Self) -> @Objc2Runtime.Ptr
+pub fn AAEntryACLBlob::encoded_size(Self) -> UInt64
+pub fn AAEntryACLBlob::entry(Self, UInt32, UInt64, Bytes, @ref.Ref[UInt64]?) -> (Int32, (UInt32, UInt64, UInt64, UInt32))
+pub fn AAEntryACLBlob::entry_count(Self) -> UInt32
+pub fn AAEntryACLBlob::equal(Self, Self) -> Bool
+pub fn AAEntryACLBlob::from_ptr(@Objc2Runtime.Ptr) -> Self
+pub fn AAEntryACLBlob::not_equal(Self, Self) -> Bool
+pub fn AAEntryACLBlob::remove_entry(Self, UInt32) -> Int32
+pub fn AAEntryACLBlob::set_entry(Self, UInt32, (UInt32, UInt64, UInt64, UInt32), Bytes, UInt64) -> Int32
+pub impl Eq for AAEntryACLBlob
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct AAEntryMessages(UInt32)
+pub fn AAEntryMessages::compare(Self, Self) -> Int32
+pub fn AAEntryMessages::entrymessageconvertexclude() -> Self
+pub fn AAEntryMessages::entrymessagedecodereading() -> Self
+pub fn AAEntryMessages::entrymessageencodescanning() -> Self
+pub fn AAEntryMessages::entrymessageencodewriting() -> Self
+pub fn AAEntryMessages::entrymessageextractacl() -> Self
+pub fn AAEntryMessages::entrymessageextractattributes() -> Self
+pub fn AAEntryMessages::entrymessageextractbegin() -> Self
+pub fn AAEntryMessages::entrymessageextractend() -> Self
+pub fn AAEntryMessages::entrymessageextractfail() -> Self
+pub fn AAEntryMessages::entrymessageextractxat() -> Self
+pub fn AAEntryMessages::entrymessageprocessexclude() -> Self
+pub fn AAEntryMessages::entrymessagesearchexclude() -> Self
+pub fn AAEntryMessages::entrymessagesearchfail() -> Self
+pub fn AAEntryMessages::entrymessagesearchprunedir() -> Self
+pub fn AAEntryMessages::equal(Self, Self) -> Bool
+pub fn AAEntryMessages::from_raw(Int64) -> Self
+pub fn AAEntryMessages::hash(Self) -> Int32
+pub fn AAEntryMessages::hash_combine(Self, Hasher) -> Unit
+pub fn AAEntryMessages::not_equal(Self, Self) -> Bool
+pub fn AAEntryMessages::op_ge(Self, Self) -> Bool
+pub fn AAEntryMessages::op_gt(Self, Self) -> Bool
+pub fn AAEntryMessages::op_le(Self, Self) -> Bool
+pub fn AAEntryMessages::op_lt(Self, Self) -> Bool
+pub fn AAEntryMessages::output(Self, &Logger) -> Unit
+pub fn AAEntryMessages::to_raw(Self) -> Int64
+pub fn AAEntryMessages::to_repr(Self) -> @debug.Repr
+pub fn AAEntryMessages::to_string(Self) -> String
+pub impl Show for AAEntryMessages
+pub impl @Objc2Runtime.CEnum for AAEntryMessages
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct AAEntryTypes(UInt32)
+pub fn AAEntryTypes::compare(Self, Self) -> Int32
+pub fn AAEntryTypes::entrytypeblk() -> Self
+pub fn AAEntryTypes::entrytypechr() -> Self
+pub fn AAEntryTypes::entrytypedir() -> Self
+pub fn AAEntryTypes::entrytypedoor() -> Self
+pub fn AAEntryTypes::entrytypefifo() -> Self
+pub fn AAEntryTypes::entrytypelnk() -> Self
+pub fn AAEntryTypes::entrytypemetadata() -> Self
+pub fn AAEntryTypes::entrytypeport() -> Self
+pub fn AAEntryTypes::entrytypereg() -> Self
+pub fn AAEntryTypes::entrytypesock() -> Self
+pub fn AAEntryTypes::entrytypewht() -> Self
+pub fn AAEntryTypes::equal(Self, Self) -> Bool
+pub fn AAEntryTypes::from_raw(Int64) -> Self
+pub fn AAEntryTypes::hash(Self) -> Int32
+pub fn AAEntryTypes::hash_combine(Self, Hasher) -> Unit
+pub fn AAEntryTypes::not_equal(Self, Self) -> Bool
+pub fn AAEntryTypes::op_ge(Self, Self) -> Bool
+pub fn AAEntryTypes::op_gt(Self, Self) -> Bool
+pub fn AAEntryTypes::op_le(Self, Self) -> Bool
+pub fn AAEntryTypes::op_lt(Self, Self) -> Bool
+pub fn AAEntryTypes::output(Self, &Logger) -> Unit
+pub fn AAEntryTypes::to_raw(Self) -> Int64
+pub fn AAEntryTypes::to_repr(Self) -> @debug.Repr
+pub fn AAEntryTypes::to_string(Self) -> String
+pub impl Show for AAEntryTypes
+pub impl @Objc2Runtime.CEnum for AAEntryTypes
+
+#external
+pub type AAEntryXATBlob
+pub fn AAEntryXATBlob::append_entry(Self, String, Bytes, UInt64) -> Int32
+pub fn AAEntryXATBlob::apply_to_path(Self, String, String, UInt64) -> Int32
+pub fn AAEntryXATBlob::as_ptr(Self) -> @Objc2Runtime.Ptr
+pub fn AAEntryXATBlob::clear(Self) -> Int32
+pub fn AAEntryXATBlob::destroy(Self) -> Unit
+pub fn AAEntryXATBlob::encoded_data(Self) -> @Objc2Runtime.Ptr
+pub fn AAEntryXATBlob::encoded_size(Self) -> UInt64
+pub fn AAEntryXATBlob::entry(Self, UInt32, UInt64, Bytes, @ref.Ref[UInt64]?, UInt64, Bytes, @ref.Ref[UInt64]?) -> Int32
+pub fn AAEntryXATBlob::entry_count(Self) -> UInt32
+pub fn AAEntryXATBlob::equal(Self, Self) -> Bool
+pub fn AAEntryXATBlob::from_ptr(@Objc2Runtime.Ptr) -> Self
+pub fn AAEntryXATBlob::not_equal(Self, Self) -> Bool
+pub fn AAEntryXATBlob::remove_entry(Self, UInt32) -> Int32
+pub fn AAEntryXATBlob::set_entry(Self, UInt32, String, Bytes, UInt64) -> Int32
+pub impl Eq for AAEntryXATBlob
+
+#external
+pub type AAFieldKeySet
+pub fn AAFieldKeySet::as_ptr(Self) -> @Objc2Runtime.Ptr
+pub fn AAFieldKeySet::clear(Self) -> Int32
+pub fn AAFieldKeySet::clone(Self) -> Self
+pub fn AAFieldKeySet::destroy(Self) -> Unit
+pub fn AAFieldKeySet::equal(Self, Self) -> Bool
+pub fn AAFieldKeySet::from_ptr(@Objc2Runtime.Ptr) -> Self
+pub fn AAFieldKeySet::insert_key_set(Self, Self) -> Int32
+pub fn AAFieldKeySet::key_count(Self) -> UInt32
+pub fn AAFieldKeySet::not_equal(Self, Self) -> Bool
+pub fn AAFieldKeySet::remove_key_set(Self, Self) -> Int32
+pub fn AAFieldKeySet::select_key_set(Self, Self) -> Int32
+pub fn AAFieldKeySet::serialize(Self, UInt64, Bytes) -> Int32
+pub impl Eq for AAFieldKeySet
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct AAFieldTypes(UInt32)
+pub fn AAFieldTypes::compare(Self, Self) -> Int32
+pub fn AAFieldTypes::equal(Self, Self) -> Bool
+pub fn AAFieldTypes::fieldtypeblob() -> Self
+pub fn AAFieldTypes::fieldtypeflag() -> Self
+pub fn AAFieldTypes::fieldtypehash() -> Self
+pub fn AAFieldTypes::fieldtypestring() -> Self
+pub fn AAFieldTypes::fieldtypetimespec() -> Self
+pub fn AAFieldTypes::fieldtypeuint() -> Self
+pub fn AAFieldTypes::from_raw(Int64) -> Self
+pub fn AAFieldTypes::hash(Self) -> Int32
+pub fn AAFieldTypes::hash_combine(Self, Hasher) -> Unit
+pub fn AAFieldTypes::not_equal(Self, Self) -> Bool
+pub fn AAFieldTypes::op_ge(Self, Self) -> Bool
+pub fn AAFieldTypes::op_gt(Self, Self) -> Bool
+pub fn AAFieldTypes::op_le(Self, Self) -> Bool
+pub fn AAFieldTypes::op_lt(Self, Self) -> Bool
+pub fn AAFieldTypes::output(Self, &Logger) -> Unit
+pub fn AAFieldTypes::to_raw(Self) -> Int64
+pub fn AAFieldTypes::to_repr(Self) -> @debug.Repr
+pub fn AAFieldTypes::to_string(Self) -> String
+pub impl Show for AAFieldTypes
+pub impl @Objc2Runtime.CEnum for AAFieldTypes
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct AAFlags(UInt64)
+pub fn AAFlags::compare(Self, Self) -> Int32
+pub fn AAFlags::equal(Self, Self) -> Bool
+pub fn AAFlags::flagarchivededuplicatedat() -> Self
+pub fn AAFlags::flagarchivenoresolveaclqualifiers() -> Self
+pub fn AAFlags::flagcrossvolumeboundaries() -> Self
+pub fn AAFlags::flagdecodeinsertidx() -> Self
+pub fn AAFlags::flagexcludemetadataentries() -> Self
+pub fn AAFlags::flagextractautodedupashardlinks() -> Self
+pub fn AAFlags::flagextractnoautodedup() -> Self
+pub fn AAFlags::flagextractnoautosparse() -> Self
+pub fn AAFlags::flagignoreeperm() -> Self
+pub fn AAFlags::flagprocessrandomaccessoutput() -> Self
+pub fn AAFlags::flagreplaceattributes() -> Self
+pub fn AAFlags::flagverbosity0() -> Self
+pub fn AAFlags::flagverbosity1() -> Self
+pub fn AAFlags::flagverbosity2() -> Self
+pub fn AAFlags::flagverbosity3() -> Self
+pub fn AAFlags::from_raw(Int64) -> Self
+pub fn AAFlags::hash(Self) -> Int32
+pub fn AAFlags::hash_combine(Self, Hasher) -> Unit
+pub fn AAFlags::not_equal(Self, Self) -> Bool
+pub fn AAFlags::op_ge(Self, Self) -> Bool
+pub fn AAFlags::op_gt(Self, Self) -> Bool
+pub fn AAFlags::op_le(Self, Self) -> Bool
+pub fn AAFlags::op_lt(Self, Self) -> Bool
+pub fn AAFlags::output(Self, &Logger) -> Unit
+pub fn AAFlags::to_raw(Self) -> Int64
+pub fn AAFlags::to_repr(Self) -> @debug.Repr
+pub fn AAFlags::to_string(Self) -> String
+pub impl Show for AAFlags
+pub impl @Objc2Runtime.CEnum for AAFlags
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct AAHashFunctions(UInt32)
+pub fn AAHashFunctions::compare(Self, Self) -> Int32
+pub fn AAHashFunctions::equal(Self, Self) -> Bool
+pub fn AAHashFunctions::from_raw(Int64) -> Self
+pub fn AAHashFunctions::hash(Self) -> Int32
+pub fn AAHashFunctions::hash_combine(Self, Hasher) -> Unit
+pub fn AAHashFunctions::hashfunctioncrc32() -> Self
+pub fn AAHashFunctions::hashfunctionsha1() -> Self
+pub fn AAHashFunctions::hashfunctionsha256() -> Self
+pub fn AAHashFunctions::hashfunctionsha384() -> Self
+pub fn AAHashFunctions::hashfunctionsha512() -> Self
+pub fn AAHashFunctions::not_equal(Self, Self) -> Bool
+pub fn AAHashFunctions::op_ge(Self, Self) -> Bool
+pub fn AAHashFunctions::op_gt(Self, Self) -> Bool
+pub fn AAHashFunctions::op_le(Self, Self) -> Bool
+pub fn AAHashFunctions::op_lt(Self, Self) -> Bool
+pub fn AAHashFunctions::output(Self, &Logger) -> Unit
+pub fn AAHashFunctions::to_raw(Self) -> Int64
+pub fn AAHashFunctions::to_repr(Self) -> @debug.Repr
+pub fn AAHashFunctions::to_string(Self) -> String
+pub impl Show for AAHashFunctions
+pub impl @Objc2Runtime.CEnum for AAHashFunctions
+
+#external
+pub type AAHeader
+pub fn AAHeader::as_ptr(Self) -> @Objc2Runtime.Ptr
+pub fn AAHeader::assign(Self, Self) -> Int32
+pub fn AAHeader::clear(Self) -> Int32
+pub fn AAHeader::clone(Self) -> Self
+pub fn AAHeader::destroy(Self) -> Unit
+pub fn AAHeader::encoded_data(Self) -> @Objc2Runtime.Ptr
+pub fn AAHeader::encoded_size(Self) -> UInt64
+pub fn AAHeader::equal(Self, Self) -> Bool
+pub fn AAHeader::field_blob(Self, UInt32, @ref.Ref[UInt64], @ref.Ref[UInt64]) -> Int32
+pub fn AAHeader::field_count(Self) -> UInt32
+pub fn AAHeader::field_hash(Self, UInt32, UInt64, Bytes, Bytes) -> Int32
+pub fn AAHeader::field_string(Self, UInt32, UInt64, Bytes, @ref.Ref[UInt64]?) -> Int32
+pub fn AAHeader::field_timespec(Self, UInt32) -> (Int32, (Int64, Int64))
+pub fn AAHeader::field_type(Self, UInt32) -> Int32
+pub fn AAHeader::field_u_int(Self, UInt32, @ref.Ref[UInt64]) -> Int32
+pub fn AAHeader::from_ptr(@Objc2Runtime.Ptr) -> Self
+pub fn AAHeader::not_equal(Self, Self) -> Bool
+pub fn AAHeader::payload_size(Self) -> UInt64
+pub fn AAHeader::remove_field(Self, UInt32) -> Int32
+pub impl Eq for AAHeader
+
+#external
+pub type AAPathList
+pub fn AAPathList::as_ptr(Self) -> @Objc2Runtime.Ptr
+pub fn AAPathList::destroy(Self) -> Unit
+pub fn AAPathList::equal(Self, Self) -> Bool
+pub fn AAPathList::from_ptr(@Objc2Runtime.Ptr) -> Self
+pub fn AAPathList::node_first(Self) -> UInt64
+pub fn AAPathList::node_get_path(Self, UInt64, UInt64, Bytes, @ref.Ref[UInt64]?) -> Int32
+pub fn AAPathList::node_next(Self, UInt64) -> UInt64
+pub fn AAPathList::not_equal(Self, Self) -> Bool
+pub impl Eq for AAPathList
+
+#external
+pub type AEAAuthData
+pub fn AEAAuthData::append_entry(Self, String, Bytes, UInt64) -> Int32
+pub fn AEAAuthData::as_ptr(Self) -> @Objc2Runtime.Ptr
+pub fn AEAAuthData::clear(Self) -> Int32
+pub fn AEAAuthData::destroy(Self) -> Unit
+pub fn AEAAuthData::encoded_data(Self) -> @Objc2Runtime.Ptr
+pub fn AEAAuthData::encoded_size(Self) -> UInt64
+pub fn AEAAuthData::entry(Self, UInt32, UInt64, Bytes, @ref.Ref[UInt64]?, UInt64, Bytes, @ref.Ref[UInt64]?) -> Int32
+pub fn AEAAuthData::entry_count(Self) -> UInt32
+pub fn AEAAuthData::equal(Self, Self) -> Bool
+pub fn AEAAuthData::from_ptr(@Objc2Runtime.Ptr) -> Self
+pub fn AEAAuthData::not_equal(Self, Self) -> Bool
+pub fn AEAAuthData::remove_entry(Self, UInt32) -> Int32
+pub fn AEAAuthData::set_entry(Self, UInt32, String, Bytes, UInt64) -> Int32
+pub impl Eq for AEAAuthData
+
+#external
+pub type AEAContext
+pub fn AEAContext::as_ptr(Self) -> @Objc2Runtime.Ptr
+pub fn AEAContext::decrypt_attributes(Self) -> Int32
+pub fn AEAContext::destroy(Self) -> Unit
+pub fn AEAContext::equal(Self, Self) -> Bool
+pub fn AEAContext::field_blob(Self, UInt32, UInt32, UInt64, Bytes, @ref.Ref[UInt64]?) -> Int32
+pub fn AEAContext::field_u_int(Self, UInt32) -> UInt64
+pub fn AEAContext::from_ptr(@Objc2Runtime.Ptr) -> Self
+pub fn AEAContext::generate_field_blob(Self, UInt32) -> Int32
+pub fn AEAContext::not_equal(Self, Self) -> Bool
+pub fn AEAContext::set_field_blob(Self, UInt32, UInt32, Bytes, UInt64) -> Int32
+pub fn AEAContext::set_field_u_int(Self, UInt32, UInt64) -> Int32
+pub impl Eq for AEAContext
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct AEAContextFieldRepresentations(UInt32)
+pub fn AEAContextFieldRepresentations::compare(Self, Self) -> Int32
+pub fn AEAContextFieldRepresentations::contextfieldrepresentationgenerate() -> Self
+pub fn AEAContextFieldRepresentations::contextfieldrepresentationraw() -> Self
+pub fn AEAContextFieldRepresentations::contextfieldrepresentationx963() -> Self
+pub fn AEAContextFieldRepresentations::equal(Self, Self) -> Bool
+pub fn AEAContextFieldRepresentations::from_raw(Int64) -> Self
+pub fn AEAContextFieldRepresentations::hash(Self) -> Int32
+pub fn AEAContextFieldRepresentations::hash_combine(Self, Hasher) -> Unit
+pub fn AEAContextFieldRepresentations::not_equal(Self, Self) -> Bool
+pub fn AEAContextFieldRepresentations::op_ge(Self, Self) -> Bool
+pub fn AEAContextFieldRepresentations::op_gt(Self, Self) -> Bool
+pub fn AEAContextFieldRepresentations::op_le(Self, Self) -> Bool
+pub fn AEAContextFieldRepresentations::op_lt(Self, Self) -> Bool
+pub fn AEAContextFieldRepresentations::output(Self, &Logger) -> Unit
+pub fn AEAContextFieldRepresentations::to_raw(Self) -> Int64
+pub fn AEAContextFieldRepresentations::to_repr(Self) -> @debug.Repr
+pub fn AEAContextFieldRepresentations::to_string(Self) -> String
+pub impl Show for AEAContextFieldRepresentations
+pub impl @Objc2Runtime.CEnum for AEAContextFieldRepresentations
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct AEAContextFieldValues(UInt32)
+pub fn AEAContextFieldValues::compare(Self, Self) -> Int32
+pub fn AEAContextFieldValues::contextchecksummurmurhash64() -> Self
+pub fn AEAContextFieldValues::contextchecksumnone() -> Self
+pub fn AEAContextFieldValues::contextchecksumsha256() -> Self
+pub fn AEAContextFieldValues::contextciphersuitehkdfsha256_aesctrhmac() -> Self
+pub fn AEAContextFieldValues::contextciphersuitehkdfsha256_hmac() -> Self
+pub fn AEAContextFieldValues::contextencryptionecdhep256() -> Self
+pub fn AEAContextFieldValues::contextencryptionnone() -> Self
+pub fn AEAContextFieldValues::contextencryptionscrypt() -> Self
+pub fn AEAContextFieldValues::contextencryptionsymmetric() -> Self
+pub fn AEAContextFieldValues::contextpaddingadaptive() -> Self
+pub fn AEAContextFieldValues::contextpaddingminsize() -> Self
+pub fn AEAContextFieldValues::contextpaddingnone() -> Self
+pub fn AEAContextFieldValues::contextsignatureecdsap256() -> Self
+pub fn AEAContextFieldValues::contextsignaturenone() -> Self
+pub fn AEAContextFieldValues::equal(Self, Self) -> Bool
+pub fn AEAContextFieldValues::from_raw(Int64) -> Self
+pub fn AEAContextFieldValues::hash(Self) -> Int32
+pub fn AEAContextFieldValues::hash_combine(Self, Hasher) -> Unit
+pub fn AEAContextFieldValues::not_equal(Self, Self) -> Bool
+pub fn AEAContextFieldValues::op_ge(Self, Self) -> Bool
+pub fn AEAContextFieldValues::op_gt(Self, Self) -> Bool
+pub fn AEAContextFieldValues::op_le(Self, Self) -> Bool
+pub fn AEAContextFieldValues::op_lt(Self, Self) -> Bool
+pub fn AEAContextFieldValues::output(Self, &Logger) -> Unit
+pub fn AEAContextFieldValues::to_raw(Self) -> Int64
+pub fn AEAContextFieldValues::to_repr(Self) -> @debug.Repr
+pub fn AEAContextFieldValues::to_string(Self) -> String
+pub impl Show for AEAContextFieldValues
+pub impl @Objc2Runtime.CEnum for AEAContextFieldValues
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct AEAContextFields(UInt32)
+pub fn AEAContextFields::compare(Self, Self) -> Int32
+pub fn AEAContextFields::contextfieldarchiveidentifier() -> Self
+pub fn AEAContextFields::contextfieldauthdata() -> Self
+pub fn AEAContextFields::contextfieldblockspercluster() -> Self
+pub fn AEAContextFields::contextfieldchecksummode() -> Self
+pub fn AEAContextFields::contextfieldcompressionalgorithm() -> Self
+pub fn AEAContextFields::contextfieldcompressionblocksize() -> Self
+pub fn AEAContextFields::contextfieldcontainersize() -> Self
+pub fn AEAContextFields::contextfieldmainkey() -> Self
+pub fn AEAContextFields::contextfieldpaddingsize() -> Self
+pub fn AEAContextFields::contextfieldpassword() -> Self
+pub fn AEAContextFields::contextfieldprofile() -> Self
+pub fn AEAContextFields::contextfieldrawsize() -> Self
+pub fn AEAContextFields::contextfieldrecipientprivatekey() -> Self
+pub fn AEAContextFields::contextfieldrecipientpublickey() -> Self
+pub fn AEAContextFields::contextfieldsignatureencryptionkey() -> Self
+pub fn AEAContextFields::contextfieldsigningprivatekey() -> Self
+pub fn AEAContextFields::contextfieldsigningpublickey() -> Self
+pub fn AEAContextFields::contextfieldsymmetrickey() -> Self
+pub fn AEAContextFields::equal(Self, Self) -> Bool
+pub fn AEAContextFields::from_raw(Int64) -> Self
+pub fn AEAContextFields::hash(Self) -> Int32
+pub fn AEAContextFields::hash_combine(Self, Hasher) -> Unit
+pub fn AEAContextFields::not_equal(Self, Self) -> Bool
+pub fn AEAContextFields::op_ge(Self, Self) -> Bool
+pub fn AEAContextFields::op_gt(Self, Self) -> Bool
+pub fn AEAContextFields::op_le(Self, Self) -> Bool
+pub fn AEAContextFields::op_lt(Self, Self) -> Bool
+pub fn AEAContextFields::output(Self, &Logger) -> Unit
+pub fn AEAContextFields::to_raw(Self) -> Int64
+pub fn AEAContextFields::to_repr(Self) -> @debug.Repr
+pub fn AEAContextFields::to_string(Self) -> String
+pub impl Show for AEAContextFields
+pub impl @Objc2Runtime.CEnum for AEAContextFields
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct AEAProfiles(UInt32)
+pub fn AEAProfiles::compare(Self, Self) -> Int32
+pub fn AEAProfiles::equal(Self, Self) -> Bool
+pub fn AEAProfiles::from_raw(Int64) -> Self
+pub fn AEAProfiles::hash(Self) -> Int32
+pub fn AEAProfiles::hash_combine(Self, Hasher) -> Unit
+pub fn AEAProfiles::not_equal(Self, Self) -> Bool
+pub fn AEAProfiles::op_ge(Self, Self) -> Bool
+pub fn AEAProfiles::op_gt(Self, Self) -> Bool
+pub fn AEAProfiles::op_le(Self, Self) -> Bool
+pub fn AEAProfiles::op_lt(Self, Self) -> Bool
+pub fn AEAProfiles::output(Self, &Logger) -> Unit
+pub fn AEAProfiles::profilehkdfsha256_aesctrhmacecdhep256_ecdsap256() -> Self
+pub fn AEAProfiles::profilehkdfsha256_aesctrhmacecdhep256_none() -> Self
+pub fn AEAProfiles::profilehkdfsha256_aesctrhmacscryptnone() -> Self
+pub fn AEAProfiles::profilehkdfsha256_aesctrhmacsymmetricecdsap256() -> Self
+pub fn AEAProfiles::profilehkdfsha256_aesctrhmacsymmetricnone() -> Self
+pub fn AEAProfiles::profilehkdfsha256_hmacnoneecdsap256() -> Self
+pub fn AEAProfiles::to_raw(Self) -> Int64
+pub fn AEAProfiles::to_repr(Self) -> @debug.Repr
+pub fn AEAProfiles::to_string(Self) -> String
+pub impl Show for AEAProfiles
+pub impl @Objc2Runtime.CEnum for AEAProfiles
+
+// Type aliases
+pub using @Objc2Runtime {type CFType}
+
+pub using @Objc2Runtime {type Class}
+
+pub using @Objc2Runtime {type NullableObject}
+
+pub using @Objc2Runtime {type Object}
+
+pub using @Objc2Runtime {type Sel}
+
+// Traits

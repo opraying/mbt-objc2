@@ -1,0 +1,56 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/objc2/NetFS"
+
+import {
+  "opraying/objc2/CoreFoundation",
+  "opraying/objc2/Dispatch",
+  "opraying/objc2/Objc2Runtime",
+}
+
+// Values
+pub const ENETFSACCOUNTRESTRICTED : Int64 = -5999
+
+pub const ENETFSNOAUTHMECHSUPP : Int64 = -5997
+
+pub const ENETFSNOPROTOVERSSUPP : Int64 = -5996
+
+pub const ENETFSNOSHARESAVAIL : Int64 = -5998
+
+pub const ENETFSPWDNEEDSCHANGE : Int64 = -5045
+
+pub const ENETFSPWDPOLICY : Int64 = -5046
+
+pub fn net_fs_copy_url_for_remounting_volume(@CoreFoundation.CFURL) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFURL]? raise @Objc2Runtime.CocoaError
+
+pub fn net_fs_copy_url_for_remounting_volume_available() -> Bool
+
+pub fn[S : @CoreFoundation.AsCFString, S2 : @CoreFoundation.AsCFString] net_fs_mount_url_async(@CoreFoundation.CFURL, @CoreFoundation.CFURL, S, S2, @CoreFoundation.CFMutableDictionary, @CoreFoundation.CFMutableDictionary, @Dispatch.DispatchQueue, (Int32, @Objc2Runtime.Ptr, @CoreFoundation.CFArray) -> Unit) -> @Objc2Runtime.Ptr raise @Objc2Runtime.CocoaError
+
+pub fn net_fs_mount_url_async_available() -> Bool
+
+pub fn[S : @CoreFoundation.AsCFString, S2 : @CoreFoundation.AsCFString] net_fs_mount_url_async_raw(@CoreFoundation.CFURL, @CoreFoundation.CFURL, S, S2, @CoreFoundation.CFMutableDictionary, @CoreFoundation.CFMutableDictionary, @Dispatch.DispatchQueue, @Objc2Runtime.Block) -> @Objc2Runtime.Ptr raise @Objc2Runtime.CocoaError
+
+pub fn net_fs_mount_url_async_raw_available() -> Bool
+
+pub fn net_fs_mount_url_cancel(@Objc2Runtime.Ptr) -> Int32
+
+pub fn[S : @CoreFoundation.AsCFString] net_fs_mount_url_probe(S) -> @CoreFoundation.CFString
+
+pub fn[S : @CoreFoundation.AsCFString, S2 : @CoreFoundation.AsCFString] net_fs_mount_url_sync(@CoreFoundation.CFURL, @CoreFoundation.CFURL, S, S2, @CoreFoundation.CFMutableDictionary, @CoreFoundation.CFMutableDictionary) -> @CoreFoundation.CFArray
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+pub using @Objc2Runtime {type CFType}
+
+pub using @Objc2Runtime {type Class}
+
+pub using @Objc2Runtime {type NullableObject}
+
+pub using @Objc2Runtime {type Object}
+
+pub using @Objc2Runtime {type Sel}
+
+// Traits

@@ -1,0 +1,945 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/objc2/PCSC"
+
+import {
+  "moonbitlang/core/ref",
+  "opraying/objc2/Objc2Runtime",
+}
+
+// Values
+pub const BLOCK_STATUS_BLOCKING : Int64 = 250
+
+pub const BLOCK_STATUS_RESUME : Int64 = 255
+
+pub const INFINITE : Int64 = 4294967295
+
+pub const MAX_ATR_SIZE : Int64 = 33
+
+pub const MAX_BUFFER_SIZE : Int64 = 264
+
+pub const MAX_DEVICENAME : Int64 = 255
+
+pub const MAX_LIBNAME : Int64 = 100
+
+pub const MAX_READERNAME : Int64 = 52
+
+pub const MSC_AUTH_FAILED : Int64 = 39938
+
+pub const MSC_AUT_ALL : Int64 = 0
+
+pub const MSC_AUT_KEY_0 : Int64 = 256
+
+pub const MSC_AUT_KEY_1 : Int64 = 512
+
+pub const MSC_AUT_KEY_2 : Int64 = 1024
+
+pub const MSC_AUT_KEY_3 : Int64 = 2048
+
+pub const MSC_AUT_KEY_4 : Int64 = 4096
+
+pub const MSC_AUT_KEY_5 : Int64 = 8192
+
+pub const MSC_AUT_NONE : Int64 = 65535
+
+pub const MSC_AUT_PIN_0 : Int64 = 1
+
+pub const MSC_AUT_PIN_1 : Int64 = 2
+
+pub const MSC_AUT_PIN_2 : Int64 = 4
+
+pub const MSC_AUT_PIN_3 : Int64 = 8
+
+pub const MSC_AUT_PIN_4 : Int64 = 16
+
+pub const MSC_AUT_USR_0 : Int64 = 16384
+
+pub const MSC_AUT_USR_1 : Int64 = 32768
+
+pub const MSC_BLOB_ENC_CRYPT : Int64 = 1
+
+pub const MSC_BLOB_ENC_PLAIN : Int64 = 0
+
+pub const MSC_BLOCKSTATUS_BLOCKING : Int64 = 1
+
+pub const MSC_BLOCKSTATUS_CANCELLING : Int64 = 2
+
+pub const MSC_BLOCKSTATUS_RESUME : Int64 = 0
+
+pub const MSC_CANCELLED : Int64 = 40016
+
+pub const MSC_CAPABLE_3DES_3KEY : Int64 = 8192
+
+pub const MSC_CAPABLE_3DES_CBC : Int64 = 16384
+
+pub const MSC_CAPABLE_3DES_EBC : Int64 = 32768
+
+pub const MSC_CAPABLE_3DES_ECB : Int64 = 65536
+
+pub const MSC_CAPABLE_3DES_KEYGEN : Int64 = 4096
+
+pub const MSC_CAPABLE_AES_CBC : Int64 = 8192
+
+pub const MSC_CAPABLE_AES_ECB : Int64 = 32768
+
+pub const MSC_CAPABLE_AES_KEYGEN : Int64 = 4096
+
+pub const MSC_CAPABLE_DES_CBC : Int64 = 8192
+
+pub const MSC_CAPABLE_DES_EBC : Int64 = 16384
+
+pub const MSC_CAPABLE_DES_ECB : Int64 = 32768
+
+pub const MSC_CAPABLE_DES_KEYGEN : Int64 = 4096
+
+pub const MSC_CAPABLE_DSA_1024 : Int64 = 4
+
+pub const MSC_CAPABLE_DSA_2048 : Int64 = 8
+
+pub const MSC_CAPABLE_DSA_4096 : Int64 = 16
+
+pub const MSC_CAPABLE_DSA_512 : Int64 = 1
+
+pub const MSC_CAPABLE_DSA_768 : Int64 = 2
+
+pub const MSC_CAPABLE_DSA_KEYGEN : Int64 = 4096
+
+pub const MSC_CAPABLE_IDEA_CBC : Int64 = 8192
+
+pub const MSC_CAPABLE_IDEA_ECB : Int64 = 32768
+
+pub const MSC_CAPABLE_IDEA_KEYGEN : Int64 = 4096
+
+pub const MSC_CAPABLE_ID_STATE : Int64 = 1
+
+pub const MSC_CAPABLE_OBJ_ZERO : Int64 = 65536
+
+pub const MSC_CAPABLE_PIN_0_9 : Int64 = 4
+
+pub const MSC_CAPABLE_PIN_A_Z : Int64 = 1
+
+pub const MSC_CAPABLE_PIN_CALC : Int64 = 16
+
+pub const MSC_CAPABLE_PIN_HISTORY : Int64 = 4096
+
+pub const MSC_CAPABLE_PIN_LEAVE : Int64 = 512
+
+pub const MSC_CAPABLE_PIN_NONALPHA : Int64 = 32
+
+pub const MSC_CAPABLE_PIN_RESET : Int64 = 256
+
+pub const MSC_CAPABLE_PIN_SPACE : Int64 = 8
+
+pub const MSC_CAPABLE_PIN_a_z : Int64 = 2
+
+pub const MSC_CAPABLE_RANDOM_SEED : Int64 = 1
+
+pub const MSC_CAPABLE_RSA_1024 : Int64 = 4
+
+pub const MSC_CAPABLE_RSA_2048 : Int64 = 8
+
+pub const MSC_CAPABLE_RSA_4096 : Int64 = 16
+
+pub const MSC_CAPABLE_RSA_512 : Int64 = 1
+
+pub const MSC_CAPABLE_RSA_768 : Int64 = 2
+
+pub const MSC_CAPABLE_RSA_KEYGEN : Int64 = 4096
+
+pub const MSC_CAPABLE_RSA_NOPAD : Int64 = 8192
+
+pub const MSC_CAPABLE_RSA_PKCS1 : Int64 = 16384
+
+pub const MSC_CIPHER_FINAL : Int64 = 3
+
+pub const MSC_CIPHER_INIT : Int64 = 1
+
+pub const MSC_CIPHER_PROCESS : Int64 = 2
+
+pub const MSC_DIR_DECRYPT : Int64 = 4
+
+pub const MSC_DIR_ENCRYPT : Int64 = 3
+
+pub const MSC_DIR_SIGN : Int64 = 1
+
+pub const MSC_DIR_VERIFY : Int64 = 2
+
+pub const MSC_GEN_ALG_3DES : Int64 = 4
+
+pub const MSC_GEN_ALG_3DES3 : Int64 = 5
+
+pub const MSC_GEN_ALG_DES : Int64 = 3
+
+pub const MSC_GEN_ALG_DSA : Int64 = 2
+
+pub const MSC_GEN_ALG_RSA : Int64 = 0
+
+pub const MSC_GEN_ALG_RSA_CRT : Int64 = 1
+
+pub const MSC_IDENTITY_BLOCKED : Int64 = 39948
+
+pub const MSC_INCONSISTENT_STATUS : Int64 = 39940
+
+pub const MSC_INCORRECT_ALG : Int64 = 39945
+
+pub const MSC_INCORRECT_P1 : Int64 = 39952
+
+pub const MSC_INCORRECT_P2 : Int64 = 39953
+
+pub const MSC_INIT_DEFAULT_KEY : Int64 = 0
+
+pub const MSC_INIT_IGNORE_KEY : Int64 = 1
+
+pub const MSC_INIT_USE_KEY : Int64 = 2
+
+pub const MSC_INSUFFICIENT_BUFFER : Int64 = 40017
+
+pub const MSC_INTERNAL_ERROR : Int64 = 40191
+
+pub const MSC_INVALID_HANDLE : Int64 = 40025
+
+pub const MSC_INVALID_PARAMETER : Int64 = 39951
+
+pub const MSC_KEYPOLICY_DIR_DECRYPT : Int64 = 2048
+
+pub const MSC_KEYPOLICY_DIR_ENCRYPT : Int64 = 1024
+
+pub const MSC_KEYPOLICY_DIR_SIGN : Int64 = 256
+
+pub const MSC_KEYPOLICY_DIR_VERIFY : Int64 = 512
+
+pub const MSC_KEYPOLICY_MODE_DES_CBC_NOPAD : Int64 = 8
+
+pub const MSC_KEYPOLICY_MODE_DES_ECB_NOPAD : Int64 = 16
+
+pub const MSC_KEYPOLICY_MODE_DSA_SHA : Int64 = 4
+
+pub const MSC_KEYPOLICY_MODE_RSA_NOPAD : Int64 = 1
+
+pub const MSC_KEYPOLICY_MODE_RSA_PAD_PKCS1 : Int64 = 2
+
+pub const MSC_KEY_3DES : Int64 = 7
+
+pub const MSC_KEY_3DES3 : Int64 = 8
+
+pub const MSC_KEY_DES : Int64 = 6
+
+pub const MSC_KEY_DSA_PRIVATE : Int64 = 5
+
+pub const MSC_KEY_DSA_PUBLIC : Int64 = 4
+
+pub const MSC_KEY_RSA_PRIVATE : Int64 = 2
+
+pub const MSC_KEY_RSA_PRIVATE_CRT : Int64 = 3
+
+pub const MSC_KEY_RSA_PUBLIC : Int64 = 1
+
+pub const MSC_LIST_ALL : Int64 = 3
+
+pub const MSC_LIST_KNOWN : Int64 = 1
+
+pub const MSC_LIST_SLOTS : Int64 = 2
+
+pub const MSC_MAXSIZEOF_APDU_DATALEN : Int64 = 255
+
+pub const MSC_MAXSIZE_AID : Int64 = 64
+
+pub const MSC_MAXSIZE_CERT_ISSUER : Int64 = 512
+
+pub const MSC_MAXSIZE_CERT_SERIAL : Int64 = 512
+
+pub const MSC_MAXSIZE_CERT_SUBJECT : Int64 = 512
+
+pub const MSC_MAXSIZE_LABEL : Int64 = 32
+
+pub const MSC_MAXSIZE_MAC : Int64 = 128
+
+pub const MSC_MAXSIZE_OBJID : Int64 = 16
+
+pub const MSC_MAXSIZE_SVCPROV : Int64 = 200
+
+pub const MSC_MAXSIZE_TOKENAME : Int64 = 150
+
+pub const MSC_MAXSIZE_TOKENARRAY : Int64 = 255
+
+pub const MSC_MAX_KEYS : Int64 = 16
+
+pub const MSC_MAX_PINS : Int64 = 8
+
+pub const MSC_MODE_DES_CBC_NOPAD : Int64 = 32
+
+pub const MSC_MODE_DES_ECB_NOPAD : Int64 = 33
+
+pub const MSC_MODE_DSA_SHA : Int64 = 16
+
+pub const MSC_MODE_RSA_NOPAD : Int64 = 0
+
+pub const MSC_MODE_RSA_PAD_PKCS1 : Int64 = 1
+
+pub const MSC_NO_MEMORY_LEFT : Int64 = 39937
+
+pub const MSC_OBJECT_EXISTS : Int64 = 39944
+
+pub const MSC_OBJECT_NOT_FOUND : Int64 = 39943
+
+pub const MSC_OPERATION_NOT_ALLOWED : Int64 = 39939
+
+pub const MSC_OPT_DEFAULT : Int64 = 0
+
+pub const MSC_OPT_DSA_GPQ : Int64 = 2
+
+pub const MSC_OPT_RSA_PUB_EXP : Int64 = 1
+
+pub const MSC_PERCENT_STEPSIZE : Int64 = 1000
+
+pub const MSC_SEQUENCE_END : Int64 = 39954
+
+pub const MSC_SEQUENCE_NEXT : Int64 = 1
+
+pub const MSC_SEQUENCE_RESET : Int64 = 0
+
+pub const MSC_SERVICE_UNRESPONSIVE : Int64 = 40019
+
+pub const MSC_SHARING_VIOLATION : Int64 = 40032
+
+pub const MSC_SIGNATURE_INVALID : Int64 = 39947
+
+pub const MSC_SINGLE_READ_PACKET : Int64 = 255
+
+pub const MSC_SIZEOF_KEYPACKET : Int64 = 200
+
+pub const MSC_STATE_UNAWARE : Int64 = 16384
+
+pub const MSC_SUCCESS : Int64 = 36864
+
+pub const MSC_SUPPORT_3DES : Int64 = 32
+
+pub const MSC_SUPPORT_AES : Int64 = 128
+
+pub const MSC_SUPPORT_BLOWFISH : Int64 = 256
+
+pub const MSC_SUPPORT_CHANGEPIN : Int64 = 256
+
+pub const MSC_SUPPORT_COMPUTECRYPT : Int64 = 8
+
+pub const MSC_SUPPORT_CREATEOBJECT : Int64 = 2048
+
+pub const MSC_SUPPORT_CREATEPIN : Int64 = 64
+
+pub const MSC_SUPPORT_DELETEOBJECT : Int64 = 4096
+
+pub const MSC_SUPPORT_DES : Int64 = 16
+
+pub const MSC_SUPPORT_DSA : Int64 = 2
+
+pub const MSC_SUPPORT_ECURVE : Int64 = 4
+
+pub const MSC_SUPPORT_ELGAMAL : Int64 = 8
+
+pub const MSC_SUPPORT_EXPORTKEY : Int64 = 4
+
+pub const MSC_SUPPORT_EXTAUTH : Int64 = 16
+
+pub const MSC_SUPPORT_GENKEYS : Int64 = 1
+
+pub const MSC_SUPPORT_GETCHALLENGE : Int64 = 131072
+
+pub const MSC_SUPPORT_IDEA : Int64 = 64
+
+pub const MSC_SUPPORT_IMPORTKEY : Int64 = 2
+
+pub const MSC_SUPPORT_LISTKEYS : Int64 = 32
+
+pub const MSC_SUPPORT_LISTOBJECTS : Int64 = 32768
+
+pub const MSC_SUPPORT_LISTPINS : Int64 = 1024
+
+pub const MSC_SUPPORT_LOGOUTALL : Int64 = 65536
+
+pub const MSC_SUPPORT_MD5 : Int64 = 2048
+
+pub const MSC_SUPPORT_READOBJECT : Int64 = 16384
+
+pub const MSC_SUPPORT_RSA : Int64 = 1
+
+pub const MSC_SUPPORT_SHA1 : Int64 = 1024
+
+pub const MSC_SUPPORT_TWOFISH : Int64 = 512
+
+pub const MSC_SUPPORT_UNBLOCKPIN : Int64 = 512
+
+pub const MSC_SUPPORT_VERIFYPIN : Int64 = 128
+
+pub const MSC_SUPPORT_WRITEOBJECT : Int64 = 8192
+
+pub const MSC_TAG_CAPABLE_3DES : Int64 = 202
+
+pub const MSC_TAG_CAPABLE_AES : Int64 = 204
+
+pub const MSC_TAG_CAPABLE_BLOWFISH : Int64 = 205
+
+pub const MSC_TAG_CAPABLE_DES : Int64 = 201
+
+pub const MSC_TAG_CAPABLE_DSA : Int64 = 104
+
+pub const MSC_TAG_CAPABLE_ECURVE : Int64 = 105
+
+pub const MSC_TAG_CAPABLE_ELGAMAL : Int64 = 106
+
+pub const MSC_TAG_CAPABLE_IDEA : Int64 = 203
+
+pub const MSC_TAG_CAPABLE_ID_STATE : Int64 = 501
+
+pub const MSC_TAG_CAPABLE_KEY_AUTH : Int64 = 180
+
+pub const MSC_TAG_CAPABLE_MD5 : Int64 = 207
+
+pub const MSC_TAG_CAPABLE_OBJ_ATTR : Int64 = 301
+
+pub const MSC_TAG_CAPABLE_OBJ_AUTH : Int64 = 303
+
+pub const MSC_TAG_CAPABLE_OBJ_IDSIZE : Int64 = 302
+
+pub const MSC_TAG_CAPABLE_OBJ_MAXNUM : Int64 = 304
+
+pub const MSC_TAG_CAPABLE_PIN_ATTR : Int64 = 401
+
+pub const MSC_TAG_CAPABLE_PIN_AUTH : Int64 = 407
+
+pub const MSC_TAG_CAPABLE_PIN_CHARSET : Int64 = 405
+
+pub const MSC_TAG_CAPABLE_PIN_MAXNUM : Int64 = 402
+
+pub const MSC_TAG_CAPABLE_PIN_MAXSIZE : Int64 = 404
+
+pub const MSC_TAG_CAPABLE_PIN_MINSIZE : Int64 = 403
+
+pub const MSC_TAG_CAPABLE_PIN_POLICY : Int64 = 406
+
+pub const MSC_TAG_CAPABLE_RANDOM : Int64 = 600
+
+pub const MSC_TAG_CAPABLE_RANDOM_MAX : Int64 = 601
+
+pub const MSC_TAG_CAPABLE_RANDOM_MIN : Int64 = 602
+
+pub const MSC_TAG_CAPABLE_RSA : Int64 = 103
+
+pub const MSC_TAG_CAPABLE_SHA1 : Int64 = 208
+
+pub const MSC_TAG_CAPABLE_TWOFISH : Int64 = 206
+
+pub const MSC_TAG_SUPPORT_CRYPTOALG : Int64 = 102
+
+pub const MSC_TAG_SUPPORT_FUNCTIONS : Int64 = 101
+
+pub const MSC_TIMEOUT_OCCURRED : Int64 = 40020
+
+pub const MSC_TOKEN_EMPTY_STR : String = "Token Removed"
+
+pub const MSC_TOKEN_INSERTED : Int64 = 40023
+
+pub const MSC_TOKEN_REMOVED : Int64 = 40021
+
+pub const MSC_TOKEN_RESET : Int64 = 40022
+
+pub const MSC_TOKEN_TYPE_KNOWN : Int64 = 4
+
+pub const MSC_TOKEN_TYPE_REMOVED : Int64 = 1
+
+pub const MSC_TOKEN_TYPE_RESET : Int64 = 8
+
+pub const MSC_TOKEN_TYPE_UNKNOWN : Int64 = 2
+
+pub const MSC_TOKEN_UNKNOWN_STR : String = "Token Unknown"
+
+pub const MSC_TOKEN_UNRESPONSIVE : Int64 = 40024
+
+pub const MSC_TRANSPORT_ERROR : Int64 = 39950
+
+pub const MSC_UNAUTHORIZED : Int64 = 39942
+
+pub const MSC_UNRECOGNIZED_TOKEN : Int64 = 40018
+
+pub const MSC_UNSPECIFIED_ERROR : Int64 = 39949
+
+pub const MSC_UNSUPPORTED_FEATURE : Int64 = 39941
+
+pub const MSC_ZF_DEFAULT : Int64 = 0
+
+pub const MSC_ZF_WRITE_ZERO : Int64 = 1
+
+pub const PCSCLITE_CLIENT_ATTEMPTS : Int64 = 120
+
+pub const PCSCLITE_CONFIG_DIR : String = "/etc"
+
+pub const PCSCLITE_INFINITE_TIMEOUT : Int64 = 4320000
+
+pub const PCSCLITE_IPC_DIR : String = "/var/run"
+
+pub const PCSCLITE_MAX_APPLICATIONS : Int64 = 16
+
+pub const PCSCLITE_MAX_APPLICATION_CONTEXTS : Int64 = 16
+
+pub const PCSCLITE_MAX_APPLICATION_CONTEXT_CHANNELS : Int64 = 16
+
+pub const PCSCLITE_MAX_CHANNELS : Int64 = 16
+
+pub const PCSCLITE_MAX_COMSIZE : Int64 = 64
+
+pub const PCSCLITE_MAX_CONTEXTS : Int64 = 16
+
+pub const PCSCLITE_MAX_MESSAGE_SIZE : Int64 = 2048
+
+pub const PCSCLITE_MAX_READERS_CONTEXTS : Int64 = 16
+
+pub const PCSCLITE_MAX_READER_CONTEXT_CHANNELS : Int64 = 16
+
+pub const PCSCLITE_MAX_THREADS : Int64 = 16
+
+pub const PCSCLITE_MCLIENT_ATTEMPTS : Int64 = 20
+
+pub const PCSCLITE_MSG_KEY_LEN : Int64 = 16
+
+pub const PCSCLITE_RW_ATTEMPTS : Int64 = 100
+
+pub const PCSCLITE_SERVER_ATTEMPTS : Int64 = 5
+
+pub const PCSCLITE_STATUS_POLL_RATE : Int64 = 400000
+
+pub const PCSCLITE_STATUS_WAIT : Int64 = 200000
+
+pub const PCSCLITE_SVC_IDENTITY : Int64 = 16973824
+
+pub const PCSCLITE_TRANSACTION_TIMEOUT : Int64 = 40
+
+pub const PCSCLITE_VERSION_NUMBER : String = "1.4.0"
+
+pub const SCARD_ABSENT : Int64 = 2
+
+pub const SCARD_EJECT_CARD : Int64 = 3
+
+pub const SCARD_E_BAD_SEEK : Int64 = 2148532265
+
+pub const SCARD_E_CANCELLED : Int64 = 2148532226
+
+pub const SCARD_E_CANT_DISPOSE : Int64 = 2148532238
+
+pub const SCARD_E_CARD_UNSUPPORTED : Int64 = 2148532252
+
+pub const SCARD_E_CERTIFICATE_UNAVAILABLE : Int64 = 2148532269
+
+pub const SCARD_E_COMM_DATA_LOST : Int64 = 2148532271
+
+pub const SCARD_E_DIR_NOT_FOUND : Int64 = 2148532259
+
+pub const SCARD_E_DUPLICATE_READER : Int64 = 2148532251
+
+pub const SCARD_E_FILE_NOT_FOUND : Int64 = 2148532260
+
+pub const SCARD_E_ICC_CREATEORDER : Int64 = 2148532257
+
+pub const SCARD_E_ICC_INSTALLATION : Int64 = 2148532256
+
+pub const SCARD_E_INSUFFICIENT_BUFFER : Int64 = 2148532232
+
+pub const SCARD_E_INVALID_ATR : Int64 = 2148532245
+
+pub const SCARD_E_INVALID_CHV : Int64 = 2148532266
+
+pub const SCARD_E_INVALID_HANDLE : Int64 = 2148532227
+
+pub const SCARD_E_INVALID_PARAMETER : Int64 = 2148532228
+
+pub const SCARD_E_INVALID_TARGET : Int64 = 2148532229
+
+pub const SCARD_E_INVALID_VALUE : Int64 = 2148532241
+
+pub const SCARD_E_NOT_READY : Int64 = 2148532240
+
+pub const SCARD_E_NOT_TRANSACTED : Int64 = 2148532246
+
+pub const SCARD_E_NO_ACCESS : Int64 = 2148532263
+
+pub const SCARD_E_NO_DIR : Int64 = 2148532261
+
+pub const SCARD_E_NO_FILE : Int64 = 2148532262
+
+pub const SCARD_E_NO_KEY_CONTAINER : Int64 = 2148532272
+
+pub const SCARD_E_NO_MEMORY : Int64 = 2148532230
+
+pub const SCARD_E_NO_READERS_AVAILABLE : Int64 = 2148532270
+
+pub const SCARD_E_NO_SERVICE : Int64 = 2148532253
+
+pub const SCARD_E_NO_SMARTCARD : Int64 = 2148532236
+
+pub const SCARD_E_NO_SUCH_CERTIFICATE : Int64 = 2148532268
+
+pub const SCARD_E_PCI_TOO_SMALL : Int64 = 2148532249
+
+pub const SCARD_E_PROTO_MISMATCH : Int64 = 2148532239
+
+pub const SCARD_E_READER_UNAVAILABLE : Int64 = 2148532247
+
+pub const SCARD_E_READER_UNSUPPORTED : Int64 = 2148532250
+
+pub const SCARD_E_SERVER_TOO_BUSY : Int64 = 2148532273
+
+pub const SCARD_E_SERVICE_STOPPED : Int64 = 2148532254
+
+pub const SCARD_E_SHARING_VIOLATION : Int64 = 2148532235
+
+pub const SCARD_E_SYSTEM_CANCELLED : Int64 = 2148532242
+
+pub const SCARD_E_TIMEOUT : Int64 = 2148532234
+
+pub const SCARD_E_UNEXPECTED : Int64 = 2148532255
+
+pub const SCARD_E_UNKNOWN_CARD : Int64 = 2148532237
+
+pub const SCARD_E_UNKNOWN_READER : Int64 = 2148532233
+
+pub const SCARD_E_UNKNOWN_RES_MNG : Int64 = 2148532267
+
+pub const SCARD_E_UNSUPPORTED_FEATURE : Int64 = 2148532255
+
+pub const SCARD_E_WRITE_TOO_MANY : Int64 = 2148532264
+
+pub const SCARD_F_COMM_ERROR : Int64 = 2148532243
+
+pub const SCARD_F_INTERNAL_ERROR : Int64 = 2148532225
+
+pub const SCARD_F_UNKNOWN_ERROR : Int64 = 2148532244
+
+pub const SCARD_F_WAITED_TOO_LONG : Int64 = 2148532231
+
+pub const SCARD_INSERTED : Int64 = 2
+
+pub const SCARD_LEAVE_CARD : Int64 = 0
+
+pub const SCARD_NEGOTIABLE : Int64 = 32
+
+pub const SCARD_POWERED : Int64 = 16
+
+pub const SCARD_PRESENT : Int64 = 4
+
+pub const SCARD_PROTOCOL_RAW : Int64 = 4
+
+pub const SCARD_PROTOCOL_T0 : Int64 = 1
+
+pub const SCARD_PROTOCOL_T1 : Int64 = 2
+
+pub const SCARD_PROTOCOL_T15 : Int64 = 8
+
+pub const SCARD_PROTOCOL_UNDEFINED : Int64 = 0
+
+pub const SCARD_P_SHUTDOWN : Int64 = 2148532248
+
+pub const SCARD_REMOVED : Int64 = 4
+
+pub const SCARD_RESET : Int64 = 1
+
+pub const SCARD_RESET_CARD : Int64 = 1
+
+pub const SCARD_SCOPE_GLOBAL : Int64 = 3
+
+pub const SCARD_SCOPE_SYSTEM : Int64 = 2
+
+pub const SCARD_SCOPE_TERMINAL : Int64 = 1
+
+pub const SCARD_SCOPE_USER : Int64 = 0
+
+pub const SCARD_SHARE_DIRECT : Int64 = 3
+
+pub const SCARD_SHARE_EXCLUSIVE : Int64 = 1
+
+pub const SCARD_SHARE_SHARED : Int64 = 2
+
+pub const SCARD_SPECIFIC : Int64 = 64
+
+pub const SCARD_STATE_ATRMATCH : Int64 = 64
+
+pub const SCARD_STATE_CHANGED : Int64 = 2
+
+pub const SCARD_STATE_EMPTY : Int64 = 16
+
+pub const SCARD_STATE_EXCLUSIVE : Int64 = 128
+
+pub const SCARD_STATE_IGNORE : Int64 = 1
+
+pub const SCARD_STATE_INUSE : Int64 = 256
+
+pub const SCARD_STATE_MUTE : Int64 = 512
+
+pub const SCARD_STATE_PRESENT : Int64 = 32
+
+pub const SCARD_STATE_UNAVAILABLE : Int64 = 8
+
+pub const SCARD_STATE_UNAWARE : Int64 = 0
+
+pub const SCARD_STATE_UNKNOWN : Int64 = 4
+
+pub const SCARD_STATE_UNPOWERED : Int64 = 1024
+
+pub const SCARD_SWALLOWED : Int64 = 8
+
+pub const SCARD_S_SUCCESS : Int64 = 0
+
+pub const SCARD_UNKNOWN : Int64 = 1
+
+pub const SCARD_UNPOWER_CARD : Int64 = 2
+
+pub const SCARD_W_CANCELLED_BY_USER : Int64 = 2148532334
+
+pub const SCARD_W_CARD_NOT_AUTHENTICATED : Int64 = 2148532335
+
+pub const SCARD_W_CHV_BLOCKED : Int64 = 2148532332
+
+pub const SCARD_W_EOF : Int64 = 2148532333
+
+pub const SCARD_W_INSERTED_CARD : Int64 = 2148532330
+
+pub const SCARD_W_REMOVED_CARD : Int64 = 2148532329
+
+pub const SCARD_W_RESET_CARD : Int64 = 2148532328
+
+pub const SCARD_W_SECURITY_VIOLATION : Int64 = 2148532330
+
+pub const SCARD_W_UNPOWERED_CARD : Int64 = 2148532327
+
+pub const SCARD_W_UNRESPONSIVE_CARD : Int64 = 2148532326
+
+pub const SCARD_W_UNSUPPORTED_CARD : Int64 = 2148532325
+
+pub const SCARD_W_WRONG_CHV : Int64 = 2148532331
+
+pub fn msc_begin_transaction(@Objc2Runtime.Ptr) -> UInt32 raise @Objc2Runtime.CocoaError
+
+pub fn msc_begin_transaction_available() -> Bool
+
+pub fn msc_cancel_event_wait() -> UInt32 raise @Objc2Runtime.CocoaError
+
+pub fn msc_cancel_event_wait_available() -> Bool
+
+pub fn msc_change_pin(@Objc2Runtime.Ptr, Int32, Bytes, Int32, Bytes, Int32) -> UInt32 raise @Objc2Runtime.CocoaError
+
+pub fn msc_change_pin_available() -> Bool
+
+pub fn msc_clear_reset(@Objc2Runtime.Ptr) -> Int32
+
+pub fn msc_compute_crypt(@Objc2Runtime.Ptr, @Objc2Runtime.Ptr, Bytes, UInt32, Bytes, @ref.Ref[UInt32]) -> UInt32 raise @Objc2Runtime.CocoaError
+
+pub fn msc_compute_crypt_available() -> Bool
+
+pub fn msc_create_object(@Objc2Runtime.Ptr, Bytes, UInt32, @Objc2Runtime.Ptr) -> UInt32 raise @Objc2Runtime.CocoaError
+
+pub fn msc_create_object_available() -> Bool
+
+pub fn msc_create_pin(@Objc2Runtime.Ptr, Int32, Int32, Bytes, UInt32, Bytes, Int32) -> UInt32 raise @Objc2Runtime.CocoaError
+
+pub fn msc_create_pin_available() -> Bool
+
+pub fn msc_delete_object(@Objc2Runtime.Ptr, Bytes, Int32) -> UInt32 raise @Objc2Runtime.CocoaError
+
+pub fn msc_delete_object_available() -> Bool
+
+pub fn msc_end_transaction(@Objc2Runtime.Ptr, UInt32) -> UInt32 raise @Objc2Runtime.CocoaError
+
+pub fn msc_end_transaction_available() -> Bool
+
+pub fn msc_error(UInt64) -> Bytes raise @Objc2Runtime.CocoaError
+
+pub fn msc_error_available() -> Bool
+
+pub fn msc_establish_connection(@Objc2Runtime.Ptr, UInt32, Bytes, UInt32, @Objc2Runtime.Ptr) -> UInt32 raise @Objc2Runtime.CocoaError
+
+pub fn msc_establish_connection_available() -> Bool
+
+pub fn msc_export_key(@Objc2Runtime.Ptr, Int32, Bytes, @ref.Ref[UInt32], @Objc2Runtime.Ptr, Int32) -> UInt32 raise @Objc2Runtime.CocoaError
+
+pub fn msc_export_key_available() -> Bool
+
+pub fn msc_ext_authenticate(@Objc2Runtime.Ptr, Int32, Int32, Int32, Bytes, UInt32) -> UInt32 raise @Objc2Runtime.CocoaError
+
+pub fn msc_ext_authenticate_available() -> Bool
+
+pub fn msc_extended_feature(@Objc2Runtime.Ptr, UInt32, Bytes, UInt32, Bytes, @ref.Ref[UInt32]) -> UInt32 raise @Objc2Runtime.CocoaError
+
+pub fn msc_extended_feature_available() -> Bool
+
+pub fn msc_generate_keys(@Objc2Runtime.Ptr, Int32, Int32, @Objc2Runtime.Ptr) -> UInt32 raise @Objc2Runtime.CocoaError
+
+pub fn msc_generate_keys_available() -> Bool
+
+pub fn msc_get_capabilities(@Objc2Runtime.Ptr, UInt32, Bytes, @ref.Ref[UInt32]) -> UInt32 raise @Objc2Runtime.CocoaError
+
+pub fn msc_get_capabilities_available() -> Bool
+
+pub fn msc_get_challenge(@Objc2Runtime.Ptr, Bytes, UInt16, Bytes, UInt16) -> UInt32 raise @Objc2Runtime.CocoaError
+
+pub fn msc_get_challenge_available() -> Bool
+
+pub fn msc_get_key_attributes(@Objc2Runtime.Ptr, Int32, @Objc2Runtime.Ptr) -> UInt32 raise @Objc2Runtime.CocoaError
+
+pub fn msc_get_key_attributes_available() -> Bool
+
+pub fn msc_get_object_attributes(@Objc2Runtime.Ptr, Bytes, @Objc2Runtime.Ptr) -> UInt32 raise @Objc2Runtime.CocoaError
+
+pub fn msc_get_object_attributes_available() -> Bool
+
+pub fn msc_get_status(@Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> UInt32 raise @Objc2Runtime.CocoaError
+
+pub fn msc_get_status_available() -> Bool
+
+pub fn msc_import_key(@Objc2Runtime.Ptr, Int32, @Objc2Runtime.Ptr, Bytes, UInt32, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr, Int32) -> UInt32 raise @Objc2Runtime.CocoaError
+
+pub fn msc_import_key_available() -> Bool
+
+pub fn msc_is_token_changed(@Objc2Runtime.Ptr) -> Int32
+
+pub fn msc_is_token_known(@Objc2Runtime.Ptr) -> Int32
+
+pub fn msc_is_token_moved(@Objc2Runtime.Ptr) -> Int32
+
+pub fn msc_is_token_reset(@Objc2Runtime.Ptr) -> Int32
+
+pub fn msc_list_keys(@Objc2Runtime.Ptr, Int32, @Objc2Runtime.Ptr) -> UInt32 raise @Objc2Runtime.CocoaError
+
+pub fn msc_list_keys_available() -> Bool
+
+pub fn msc_list_objects(@Objc2Runtime.Ptr, Int32, @Objc2Runtime.Ptr) -> UInt32 raise @Objc2Runtime.CocoaError
+
+pub fn msc_list_objects_available() -> Bool
+
+pub fn msc_list_pins(@Objc2Runtime.Ptr, @ref.Ref[UInt16]) -> UInt32 raise @Objc2Runtime.CocoaError
+
+pub fn msc_list_pins_available() -> Bool
+
+pub fn msc_list_tokens(UInt32, @Objc2Runtime.Ptr, @ref.Ref[UInt32]) -> UInt32 raise @Objc2Runtime.CocoaError
+
+pub fn msc_list_tokens_available() -> Bool
+
+pub fn msc_logout_all(@Objc2Runtime.Ptr) -> UInt32 raise @Objc2Runtime.CocoaError
+
+pub fn msc_logout_all_available() -> Bool
+
+pub fn msc_read_allocate_object(@Objc2Runtime.Ptr, Bytes, @Objc2Runtime.Ptr, @ref.Ref[UInt32], @Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> UInt32 raise @Objc2Runtime.CocoaError
+
+pub fn msc_read_allocate_object_available() -> Bool
+
+pub fn msc_read_object(@Objc2Runtime.Ptr, Bytes, UInt32, Bytes, UInt32, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> UInt32 raise @Objc2Runtime.CocoaError
+
+pub fn msc_read_object_available() -> Bool
+
+pub fn msc_release_connection(@Objc2Runtime.Ptr, UInt32) -> UInt32 raise @Objc2Runtime.CocoaError
+
+pub fn msc_release_connection_available() -> Bool
+
+pub fn msc_unblock_pin(@Objc2Runtime.Ptr, Int32, Bytes, UInt32) -> UInt32 raise @Objc2Runtime.CocoaError
+
+pub fn msc_unblock_pin_available() -> Bool
+
+pub fn msc_verify_pin(@Objc2Runtime.Ptr, Int32, Bytes, UInt32) -> UInt32 raise @Objc2Runtime.CocoaError
+
+pub fn msc_verify_pin_available() -> Bool
+
+pub fn msc_wait_for_token_event(@Objc2Runtime.Ptr, UInt32, UInt32) -> UInt32 raise @Objc2Runtime.CocoaError
+
+pub fn msc_wait_for_token_event_available() -> Bool
+
+pub fn msc_write_framework(@Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> UInt32 raise @Objc2Runtime.CocoaError
+
+pub fn msc_write_framework_available() -> Bool
+
+pub fn msc_write_object(@Objc2Runtime.Ptr, Bytes, UInt32, Bytes, UInt32, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> UInt32 raise @Objc2Runtime.CocoaError
+
+pub fn msc_write_object_available() -> Bool
+
+pub fn pcsc_stringify_error(Int32) -> Bytes
+
+pub fn s_card_begin_transaction(Int32) -> Int32
+
+pub fn s_card_cancel(Int32) -> Int32
+
+pub fn s_card_cancel_transaction(Int32) -> Int32
+
+pub fn s_card_connect(Int32, String, UInt32, UInt32) -> (Int32, Int32, UInt32) raise @Objc2Runtime.CocoaError
+
+pub fn s_card_connect_available() -> Bool
+
+pub fn s_card_control(Int32, Bytes, UInt32, Bytes, @ref.Ref[UInt32]) -> Int32 raise @Objc2Runtime.CocoaError
+
+pub fn s_card_control132(Int32, UInt32, Bytes, UInt32, Bytes, UInt32, Bytes) -> Int32 raise @Objc2Runtime.CocoaError
+
+pub fn s_card_control132_available() -> Bool
+
+pub fn s_card_control_available() -> Bool
+
+pub fn s_card_disconnect(Int32, UInt32) -> Int32 raise @Objc2Runtime.CocoaError
+
+pub fn s_card_disconnect_available() -> Bool
+
+pub fn s_card_end_transaction(Int32, UInt32) -> Int32 raise @Objc2Runtime.CocoaError
+
+pub fn s_card_end_transaction_available() -> Bool
+
+pub fn s_card_establish_context(UInt32, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr, @ref.Ref[Int32]) -> Int32 raise @Objc2Runtime.CocoaError
+
+pub fn s_card_establish_context_available() -> Bool
+
+pub fn s_card_get_attrib(Int32, UInt32, Bytes, @ref.Ref[UInt32]) -> Int32 raise @Objc2Runtime.CocoaError
+
+pub fn s_card_get_attrib_available() -> Bool
+
+pub fn s_card_get_status_change(Int32, UInt32, @Objc2Runtime.Ptr, UInt32) -> Int32 raise @Objc2Runtime.CocoaError
+
+pub fn s_card_get_status_change_available() -> Bool
+
+pub fn s_card_is_valid_context(Int32) -> Int32
+
+pub fn s_card_list_reader_groups(Int32, Bytes, Bytes) -> Int32
+
+pub fn s_card_list_readers(Int32, String, Bytes, Bytes) -> Int32 raise @Objc2Runtime.CocoaError
+
+pub fn s_card_list_readers_available() -> Bool
+
+pub fn s_card_reconnect(Int32, UInt32, UInt32, UInt32, @ref.Ref[UInt32]) -> Int32 raise @Objc2Runtime.CocoaError
+
+pub fn s_card_reconnect_available() -> Bool
+
+pub fn s_card_release_context(Int32) -> Int32
+
+pub fn s_card_set_attrib(Int32, UInt32, Bytes, UInt32) -> Int32 raise @Objc2Runtime.CocoaError
+
+pub fn s_card_set_attrib_available() -> Bool
+
+pub fn s_card_set_timeout(Int32, UInt32) -> Int32 raise @Objc2Runtime.CocoaError
+
+pub fn s_card_set_timeout_available() -> Bool
+
+pub fn s_card_status(Int32, Bytes, @ref.Ref[UInt32], @ref.Ref[UInt32], @ref.Ref[UInt32], Bytes, @ref.Ref[UInt32]) -> Int32 raise @Objc2Runtime.CocoaError
+
+pub fn s_card_status_available() -> Bool
+
+pub fn s_card_transmit(Int32, @Objc2Runtime.Ptr, Bytes, UInt32, @Objc2Runtime.Ptr, Bytes, @ref.Ref[UInt32]) -> Int32 raise @Objc2Runtime.CocoaError
+
+pub fn s_card_transmit_available() -> Bool
+
+pub fn s_card_unload() -> Unit
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+pub using @Objc2Runtime {type CFType}
+
+pub using @Objc2Runtime {type Class}
+
+pub using @Objc2Runtime {type NullableObject}
+
+pub using @Objc2Runtime {type Object}
+
+pub using @Objc2Runtime {type Sel}
+
+// Traits

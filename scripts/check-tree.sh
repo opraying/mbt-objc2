@@ -156,6 +156,8 @@ REMOVED_FRAMEWORKS = {
     "GLKit": "macOS 10.14 / iOS 12; use MetalKit",
     "MLCompute": "macOS 14.3 / iOS 17.4; use MPSGraph or BNNS",
     "NotificationCenter": "macOS 11 / iOS 14; use WidgetKit",
+    "AVRouting": "iOS 27; use AVSystemRouting",
+    "MultipeerConnectivity": "macOS / iOS / tvOS 27; use Network",
     "OpenGL": "macOS 10.14; use Metal",
     "OpenGLES": "iOS / tvOS 12; use Metal",
     "Social": "macOS 10.13 / iOS 11; use a vendor SDK",

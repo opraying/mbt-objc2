@@ -1,0 +1,444 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/objc2/OS"
+
+import {
+  "moonbitlang/core/builtin",
+  "moonbitlang/core/debug",
+  "moonbitlang/core/ref",
+  "opraying/objc2/Foundation",
+  "opraying/objc2/Objc2Runtime",
+}
+
+// Values
+pub const API_TO_BE_DEPRECATED : Int64 = 100000
+
+pub const API_TO_BE_DEPRECATED_DRIVERKIT : Int64 = 100000
+
+pub const API_TO_BE_DEPRECATED_IOS : Int64 = 100000
+
+pub const API_TO_BE_DEPRECATED_MACOS : Int64 = 100000
+
+pub const API_TO_BE_DEPRECATED_TVOS : Int64 = 100000
+
+pub const API_TO_BE_DEPRECATED_VISIONOS : Int64 = 100000
+
+pub const API_TO_BE_DEPRECATED_WATCHOS : Int64 = 100000
+
+pub const OS_ACTIVITY_FLAG_DEFAULT : UInt32 = 0
+
+pub const OS_ACTIVITY_FLAG_DETACHED : UInt32 = 1
+
+pub const OS_ACTIVITY_FLAG_IF_NONE_PRESENT : UInt32 = 2
+
+pub const OS_ACTIVITY_OBJECT_API : Int64 = 1
+
+pub const OS_CLOCK_MACH_ABSOLUTE_TIME : UInt32 = 32
+
+pub const OS_LOCK_API_VERSION : Int64 = 20160309
+
+pub const OS_LOG_CATEGORY_DYNAMIC_STACK_TRACING : String = "DynamicStackTracing"
+
+pub const OS_LOG_CATEGORY_DYNAMIC_TRACING : String = "DynamicTracing"
+
+pub const OS_LOG_CATEGORY_POINTS_OF_INTEREST : String = "PointsOfInterest"
+
+pub const OS_LOG_STRING_SECTION : String = "__TEXT,__oslogstring,cstring_literals"
+
+pub const OS_LOG_TARGET_HAS_10_12_FEATURES : Int64 = 1
+
+pub const OS_LOG_TARGET_HAS_10_13_FEATURES : Int64 = 1
+
+pub const OS_LOG_TARGET_HAS_10_14_FEATURES : Int64 = 1
+
+pub const OS_LOG_TARGET_HAS_10_15_FEATURES : Int64 = 1
+
+pub const OS_LOG_TYPE_DEBUG : Int32 = 2
+
+pub const OS_LOG_TYPE_DEFAULT : Int32 = 0
+
+pub const OS_LOG_TYPE_ERROR : Int32 = 16
+
+pub const OS_LOG_TYPE_FAULT : Int32 = 17
+
+pub const OS_LOG_TYPE_INFO : Int32 = 1
+
+pub const OS_OBJECT_HAVE_OBJC_SUPPORT : Int64 = 1
+
+pub const OS_OBJECT_SWIFT3 : Int64 = 0
+
+pub const OS_OBJECT_USE_OBJC : Int64 = 1
+
+pub const OS_OBJECT_USE_OBJC_RETAIN_RELEASE : Int64 = 0
+
+pub const OS_SIGNPOST_EVENT : Int32 = 0
+
+pub const OS_SIGNPOST_INTERVAL_BEGIN : Int32 = 1
+
+pub const OS_SIGNPOST_INTERVAL_END : Int32 = 2
+
+pub const OS_SIGNPOST_TYPE_MASK : Int64 = 3
+
+pub const OS_TRACE_TYPE_DEBUG : Int64 = 2
+
+pub const OS_TRACE_TYPE_INFO : Int64 = 4
+
+pub const OS_TRACE_TYPE_RELEASE : Int64 = 1
+
+pub const OS_UNFAIR_LOCK_FLAG_ADAPTIVE_SPIN : UInt32 = 262144
+
+pub const OS_UNFAIR_LOCK_FLAG_NONE : UInt32 = 0
+
+pub fn _os_activity_create(@Objc2Runtime.Ptr, String, @Objc2Runtime.Object, UInt32) -> @Foundation.NSObject
+
+pub fn _os_activity_initiate(@Objc2Runtime.Ptr, String, UInt32, () -> Unit) -> Unit
+
+pub fn _os_activity_initiate_f(@Objc2Runtime.Ptr, String, UInt32, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> Unit
+
+pub fn _os_activity_initiate_raw(@Objc2Runtime.Ptr, String, UInt32, @Objc2Runtime.Block) -> Unit
+
+pub fn _os_activity_label_useraction(@Objc2Runtime.Ptr, String) -> Unit
+
+#deprecated
+pub fn _os_activity_set_breadcrumb(@Objc2Runtime.Ptr, String) -> Unit
+
+#deprecated
+pub fn _os_activity_start(@Objc2Runtime.Ptr, String, UInt32) -> @Foundation.NSObject
+
+pub fn _os_log_create(@Objc2Runtime.Ptr, String, String) -> @Foundation.NSObject?
+
+pub fn _os_log_debug_impl(@Objc2Runtime.Ptr, @Objc2Runtime.Object, Int32, String, Bytes, UInt32) -> Unit
+
+pub fn _os_log_error_impl(@Objc2Runtime.Ptr, @Objc2Runtime.Object, Int32, String, Bytes, UInt32) -> Unit
+
+pub fn _os_log_fault_impl(@Objc2Runtime.Ptr, @Objc2Runtime.Object, Int32, String, Bytes, UInt32) -> Unit
+
+pub fn _os_log_impl(@Objc2Runtime.Ptr, @Objc2Runtime.Object, Int32, String, Bytes, UInt32) -> Unit
+
+pub fn _os_signpost_emit_with_name_impl(@Objc2Runtime.Ptr, @Objc2Runtime.Object, Int32, UInt64, String, String, Bytes, UInt32) -> Unit
+
+#deprecated
+pub fn _os_trace_with_buffer(@Objc2Runtime.Ptr, String, Int32, Bytes, UInt64, (@Objc2Runtime.Object?) -> Unit) -> Unit
+
+pub fn _os_trace_with_buffer_raw(@Objc2Runtime.Ptr, String, Int32, Bytes, UInt64, @Objc2Runtime.Block) -> Unit
+
+pub fn adopt_osworkgroupmptattr(OsWorkgroupMptAttr) -> OsWorkgroupMptAttr?
+
+pub fn null_osworkgroupmptattr() -> OsWorkgroupMptAttr
+
+pub fn os_activity_apply(@Objc2Runtime.Object, () -> Unit) -> Unit
+
+pub fn os_activity_apply_f(@Objc2Runtime.Object, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> Unit
+
+pub fn os_activity_apply_raw(@Objc2Runtime.Object, @Objc2Runtime.Block) -> Unit
+
+#deprecated
+pub fn os_activity_end(@Objc2Runtime.Object) -> Unit
+
+#deprecated
+pub fn os_activity_get_active(Bytes, @ref.Ref[UInt32]) -> UInt32
+
+pub fn os_activity_get_identifier(@Objc2Runtime.Object, @ref.Ref[UInt64]?) -> UInt64
+
+pub fn os_activity_scope_enter(@Objc2Runtime.Object, @Objc2Runtime.Ptr) -> Unit
+
+pub fn os_activity_scope_leave(@Objc2Runtime.Ptr) -> Unit
+
+pub fn os_log_create(String, String) -> @Foundation.NSObject?
+
+#deprecated
+pub fn os_log_is_debug_enabled(@Objc2Runtime.Object) -> Bool
+
+#deprecated
+pub fn os_log_is_enabled(@Objc2Runtime.Object) -> Bool
+
+pub fn os_log_type_enabled(@Objc2Runtime.Object, Int32) -> Bool
+
+pub fn os_release(@Objc2Runtime.Ptr) -> Unit
+
+pub fn os_retain(@Objc2Runtime.Ptr) -> @Objc2Runtime.Ptr
+
+pub fn os_signpost_enabled(@Objc2Runtime.Object) -> Bool
+
+pub fn os_signpost_id_generate(@Objc2Runtime.Object) -> UInt64
+
+pub fn os_signpost_id_make_with_pointer(@Objc2Runtime.Object, @Objc2Runtime.Ptr) -> UInt64
+
+#deprecated
+pub fn os_trace_debug_enabled() -> Bool
+
+#deprecated
+pub fn os_trace_info_enabled() -> Bool
+
+pub fn os_unfair_lock_assert_not_owner(Int32) -> Unit
+
+pub fn os_unfair_lock_assert_owner(Int32) -> Unit
+
+pub fn os_unfair_lock_lock(@Objc2Runtime.Ptr) -> Unit
+
+pub fn os_unfair_lock_lock_with_flags(@Objc2Runtime.Ptr, UInt32) -> Unit raise @Objc2Runtime.CocoaError
+
+pub fn os_unfair_lock_lock_with_flags_available() -> Bool
+
+pub fn os_unfair_lock_trylock(@Objc2Runtime.Ptr) -> Bool
+
+pub fn os_unfair_lock_unlock(@Objc2Runtime.Ptr) -> Unit
+
+pub fn os_workgroup_cancel(OS_os_workgroup) -> Unit
+
+pub fn os_workgroup_copy_port(OS_os_workgroup, @ref.Ref[UInt32]) -> Int32 raise @Objc2Runtime.CocoaError
+
+pub fn os_workgroup_copy_port_available() -> Bool
+
+pub fn os_workgroup_create_with_port(Bytes, UInt32) -> OS_os_workgroup? raise @Objc2Runtime.CocoaError
+
+pub fn os_workgroup_create_with_port_available() -> Bool
+
+pub fn os_workgroup_create_with_workgroup(Bytes, OS_os_workgroup) -> OS_os_workgroup?
+
+pub fn os_workgroup_get_working_arena(OS_os_workgroup, @ref.Ref[UInt32]?) -> @Objc2Runtime.Ptr
+
+pub fn os_workgroup_interval_finish(OS_os_workgroup, @Objc2Runtime.Ptr) -> Int32
+
+pub fn os_workgroup_interval_start(OS_os_workgroup, UInt64, UInt64, @Objc2Runtime.Ptr) -> Int32
+
+pub fn os_workgroup_interval_update(OS_os_workgroup, UInt64, @Objc2Runtime.Ptr) -> Int32
+
+pub fn os_workgroup_join(OS_os_workgroup, @Objc2Runtime.Ptr) -> Int32
+
+pub fn os_workgroup_leave(OS_os_workgroup, @Objc2Runtime.Ptr) -> Unit
+
+pub fn os_workgroup_max_parallel_threads(OS_os_workgroup, OsWorkgroupMptAttr?) -> Int32
+
+pub fn os_workgroup_parallel_create(Bytes, @Objc2Runtime.Ptr) -> OS_os_workgroup?
+
+pub fn os_workgroup_set_working_arena(OS_os_workgroup, @Objc2Runtime.Ptr, UInt32, @Objc2Runtime.Ptr) -> Int32
+
+pub fn os_workgroup_testcancel(OS_os_workgroup) -> Bool
+
+// Errors
+
+// Types and methods
+#derive(Eq, @debug.Debug)
+pub(all) enum LogLevel {
+  Default
+  Info
+  Debug
+  Error
+  Fault
+}
+
+pub struct Logger {
+  // private fields
+}
+pub fn Logger::default() -> Self
+pub fn Logger::error(Self, String) -> Unit
+pub fn Logger::event(Self, UInt64, String) -> Unit
+pub fn Logger::info(Self, String) -> Unit
+pub fn Logger::interval_begin(Self, UInt64, String) -> Unit
+pub fn Logger::interval_end(Self, UInt64, String) -> Unit
+pub fn Logger::log(Self, LogLevel, String) -> Unit
+pub fn Logger::new(String, String) -> Self
+pub fn Logger::signpost_id(Self) -> UInt64
+
+pub struct OS_object(@Objc2Runtime.Object)
+pub fn OS_object::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn OS_object::alloc() -> Self
+pub fn OS_object::as_nsobject(Self) -> @Foundation.NSObject
+pub fn OS_object::as_object(Self) -> @Objc2Runtime.Object
+pub fn OS_object::as_os_object(Self) -> Self
+pub fn[S : @Objc2Runtime.ObjCObject] OS_object::cast(S) -> Self?
+pub fn OS_object::class() -> @Objc2Runtime.Class
+pub fn OS_object::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn OS_object::debug_description() -> String?
+pub fn OS_object::description() -> String?
+pub fn OS_object::equal(Self, Self) -> Bool
+pub fn OS_object::from_object(@Objc2Runtime.Object) -> Self
+pub fn OS_object::hash() -> UInt64
+pub fn OS_object::hash_combine(Self, Hasher) -> Unit
+pub fn OS_object::init(Self) -> Self
+pub fn OS_object::initialize() -> Unit
+pub fn OS_object::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn OS_object::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn OS_object::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn OS_object::load() -> Unit
+pub fn OS_object::new() -> Self
+pub fn OS_object::not_equal(Self, Self) -> Bool
+pub fn OS_object::output(Self, &@builtin.Logger) -> Unit
+pub fn OS_object::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn OS_object::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn OS_object::static_class() -> @Objc2Runtime.Class?
+pub fn OS_object::superclass() -> @Objc2Runtime.Class
+pub fn OS_object::tap(Self, (Self) -> Unit) -> Self
+pub fn OS_object::to_string(Self) -> String
+pub impl Eq for OS_object
+pub impl Hash for OS_object
+pub impl Show for OS_object
+pub impl @Foundation.IsNSObject for OS_object
+pub impl IsOS_object for OS_object
+pub impl @Objc2Runtime.ObjCObject for OS_object
+
+pub struct OS_os_workgroup(@Objc2Runtime.Object)
+pub fn OS_os_workgroup::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn OS_os_workgroup::alloc() -> Self
+pub fn OS_os_workgroup::as_nsobject(Self) -> @Foundation.NSObject
+pub fn OS_os_workgroup::as_object(Self) -> @Objc2Runtime.Object
+pub fn OS_os_workgroup::as_os_object(Self) -> OS_object
+pub fn OS_os_workgroup::as_os_os_workgroup(Self) -> Self
+pub fn[S : @Objc2Runtime.ObjCObject] OS_os_workgroup::cast(S) -> Self?
+pub fn OS_os_workgroup::class() -> @Objc2Runtime.Class
+pub fn OS_os_workgroup::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn OS_os_workgroup::debug_description() -> String?
+pub fn OS_os_workgroup::description() -> String?
+pub fn OS_os_workgroup::equal(Self, Self) -> Bool
+pub fn OS_os_workgroup::from_object(@Objc2Runtime.Object) -> Self
+pub fn OS_os_workgroup::hash() -> UInt64
+pub fn OS_os_workgroup::hash_combine(Self, Hasher) -> Unit
+pub fn OS_os_workgroup::init(Self) -> Self
+pub fn OS_os_workgroup::initialize() -> Unit
+pub fn OS_os_workgroup::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn OS_os_workgroup::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn OS_os_workgroup::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn OS_os_workgroup::load() -> Unit
+pub fn OS_os_workgroup::new() -> Self
+pub fn OS_os_workgroup::not_equal(Self, Self) -> Bool
+pub fn OS_os_workgroup::output(Self, &@builtin.Logger) -> Unit
+pub fn OS_os_workgroup::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn OS_os_workgroup::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn OS_os_workgroup::static_class() -> @Objc2Runtime.Class?
+pub fn OS_os_workgroup::superclass() -> @Objc2Runtime.Class
+pub fn OS_os_workgroup::tap(Self, (Self) -> Unit) -> Self
+pub fn OS_os_workgroup::to_string(Self) -> String
+pub impl Eq for OS_os_workgroup
+pub impl Hash for OS_os_workgroup
+pub impl Show for OS_os_workgroup
+pub impl @Foundation.IsNSObject for OS_os_workgroup
+pub impl IsOS_object for OS_os_workgroup
+pub impl IsOS_os_workgroup for OS_os_workgroup
+pub impl @Objc2Runtime.ObjCObject for OS_os_workgroup
+
+pub struct OS_os_workgroup_interval(@Objc2Runtime.Object)
+pub fn OS_os_workgroup_interval::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn OS_os_workgroup_interval::alloc() -> Self
+pub fn OS_os_workgroup_interval::as_nsobject(Self) -> @Foundation.NSObject
+pub fn OS_os_workgroup_interval::as_object(Self) -> @Objc2Runtime.Object
+pub fn OS_os_workgroup_interval::as_os_object(Self) -> OS_object
+pub fn OS_os_workgroup_interval::as_os_os_workgroup(Self) -> OS_os_workgroup
+pub fn OS_os_workgroup_interval::as_os_os_workgroup_interval(Self) -> Self
+pub fn[S : @Objc2Runtime.ObjCObject] OS_os_workgroup_interval::cast(S) -> Self?
+pub fn OS_os_workgroup_interval::class() -> @Objc2Runtime.Class
+pub fn OS_os_workgroup_interval::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn OS_os_workgroup_interval::debug_description() -> String?
+pub fn OS_os_workgroup_interval::description() -> String?
+pub fn OS_os_workgroup_interval::equal(Self, Self) -> Bool
+pub fn OS_os_workgroup_interval::from_object(@Objc2Runtime.Object) -> Self
+pub fn OS_os_workgroup_interval::hash() -> UInt64
+pub fn OS_os_workgroup_interval::hash_combine(Self, Hasher) -> Unit
+pub fn OS_os_workgroup_interval::init(Self) -> Self
+pub fn OS_os_workgroup_interval::initialize() -> Unit
+pub fn OS_os_workgroup_interval::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn OS_os_workgroup_interval::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn OS_os_workgroup_interval::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn OS_os_workgroup_interval::load() -> Unit
+pub fn OS_os_workgroup_interval::new() -> Self
+pub fn OS_os_workgroup_interval::not_equal(Self, Self) -> Bool
+pub fn OS_os_workgroup_interval::output(Self, &@builtin.Logger) -> Unit
+pub fn OS_os_workgroup_interval::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn OS_os_workgroup_interval::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn OS_os_workgroup_interval::static_class() -> @Objc2Runtime.Class?
+pub fn OS_os_workgroup_interval::superclass() -> @Objc2Runtime.Class
+pub fn OS_os_workgroup_interval::tap(Self, (Self) -> Unit) -> Self
+pub fn OS_os_workgroup_interval::to_string(Self) -> String
+pub impl Eq for OS_os_workgroup_interval
+pub impl Hash for OS_os_workgroup_interval
+pub impl Show for OS_os_workgroup_interval
+pub impl @Foundation.IsNSObject for OS_os_workgroup_interval
+pub impl IsOS_object for OS_os_workgroup_interval
+pub impl IsOS_os_workgroup for OS_os_workgroup_interval
+pub impl IsOS_os_workgroup_interval for OS_os_workgroup_interval
+pub impl @Objc2Runtime.ObjCObject for OS_os_workgroup_interval
+
+pub struct OS_os_workgroup_parallel(@Objc2Runtime.Object)
+pub fn OS_os_workgroup_parallel::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn OS_os_workgroup_parallel::alloc() -> Self
+pub fn OS_os_workgroup_parallel::as_nsobject(Self) -> @Foundation.NSObject
+pub fn OS_os_workgroup_parallel::as_object(Self) -> @Objc2Runtime.Object
+pub fn OS_os_workgroup_parallel::as_os_object(Self) -> OS_object
+pub fn OS_os_workgroup_parallel::as_os_os_workgroup(Self) -> OS_os_workgroup
+pub fn OS_os_workgroup_parallel::as_os_os_workgroup_parallel(Self) -> Self
+pub fn[S : @Objc2Runtime.ObjCObject] OS_os_workgroup_parallel::cast(S) -> Self?
+pub fn OS_os_workgroup_parallel::class() -> @Objc2Runtime.Class
+pub fn OS_os_workgroup_parallel::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn OS_os_workgroup_parallel::debug_description() -> String?
+pub fn OS_os_workgroup_parallel::description() -> String?
+pub fn OS_os_workgroup_parallel::equal(Self, Self) -> Bool
+pub fn OS_os_workgroup_parallel::from_object(@Objc2Runtime.Object) -> Self
+pub fn OS_os_workgroup_parallel::hash() -> UInt64
+pub fn OS_os_workgroup_parallel::hash_combine(Self, Hasher) -> Unit
+pub fn OS_os_workgroup_parallel::init(Self) -> Self
+pub fn OS_os_workgroup_parallel::initialize() -> Unit
+pub fn OS_os_workgroup_parallel::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn OS_os_workgroup_parallel::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn OS_os_workgroup_parallel::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn OS_os_workgroup_parallel::load() -> Unit
+pub fn OS_os_workgroup_parallel::new() -> Self
+pub fn OS_os_workgroup_parallel::not_equal(Self, Self) -> Bool
+pub fn OS_os_workgroup_parallel::output(Self, &@builtin.Logger) -> Unit
+pub fn OS_os_workgroup_parallel::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn OS_os_workgroup_parallel::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn OS_os_workgroup_parallel::static_class() -> @Objc2Runtime.Class?
+pub fn OS_os_workgroup_parallel::superclass() -> @Objc2Runtime.Class
+pub fn OS_os_workgroup_parallel::tap(Self, (Self) -> Unit) -> Self
+pub fn OS_os_workgroup_parallel::to_string(Self) -> String
+pub impl Eq for OS_os_workgroup_parallel
+pub impl Hash for OS_os_workgroup_parallel
+pub impl Show for OS_os_workgroup_parallel
+pub impl @Foundation.IsNSObject for OS_os_workgroup_parallel
+pub impl IsOS_object for OS_os_workgroup_parallel
+pub impl IsOS_os_workgroup for OS_os_workgroup_parallel
+pub impl IsOS_os_workgroup_parallel for OS_os_workgroup_parallel
+pub impl @Objc2Runtime.ObjCObject for OS_os_workgroup_parallel
+
+#external
+pub type OsWorkgroupMptAttr
+pub fn OsWorkgroupMptAttr::as_ptr(Self) -> @Objc2Runtime.Ptr
+pub fn OsWorkgroupMptAttr::equal(Self, Self) -> Bool
+pub fn OsWorkgroupMptAttr::from_ptr(@Objc2Runtime.Ptr) -> Self
+pub fn OsWorkgroupMptAttr::not_equal(Self, Self) -> Bool
+pub impl Eq for OsWorkgroupMptAttr
+
+pub struct UnfairLock {
+  // private fields
+}
+pub fn UnfairLock::lock(Self) -> Unit
+pub fn[T] UnfairLock::locked(Self, () -> T) -> T
+pub fn UnfairLock::new() -> Self
+pub fn UnfairLock::try_lock(Self) -> Bool
+pub fn UnfairLock::unlock(Self) -> Unit
+
+// Type aliases
+pub using @Objc2Runtime {type CFType}
+
+pub using @Objc2Runtime {type Class}
+
+pub using @Objc2Runtime {type NullableObject}
+
+pub using @Objc2Runtime {type Object}
+
+pub using @Objc2Runtime {type Sel}
+
+// Traits
+pub(open) trait IsOS_object {
+  fn as_os_object(Self) -> OS_object
+}
+
+pub(open) trait IsOS_os_workgroup {
+  fn as_os_os_workgroup(Self) -> OS_os_workgroup
+}
+
+pub(open) trait IsOS_os_workgroup_interval {
+  fn as_os_os_workgroup_interval(Self) -> OS_os_workgroup_interval
+}
+
+pub(open) trait IsOS_os_workgroup_parallel {
+  fn as_os_os_workgroup_parallel(Self) -> OS_os_workgroup_parallel
+}

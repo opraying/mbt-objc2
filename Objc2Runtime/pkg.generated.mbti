@@ -76,15 +76,13 @@ pub fn adopt_cssmtuplegroupptr(CSSMTUPLEGROUPPTR) -> CSSMTUPLEGROUPPTR?
 
 pub fn adopt_dispatchsourcetype(DispatchSourceType) -> DispatchSourceType?
 
-pub fn adopt_dnsrecord(DNSRecord) -> DNSRecord?
-
-pub fn adopt_dnsservice(DNSService) -> DNSService?
-
-pub fn adopt_dnsserviceattribute(DNSServiceAttribute) -> DNSServiceAttribute?
-
 pub fn adopt_dyldkernelimageinfoarray(DyldKernelImageInfoArray) -> DyldKernelImageInfoArray?
 
 pub fn adopt_exception(NullableObject) -> Exception?
+
+pub fn adopt_ffdhidden(FFDHIDDEN) -> FFDHIDDEN?
+
+pub fn adopt_ffehidden(FFEHIDDEN) -> FFEHIDDEN?
 
 pub fn adopt_filesec(Filesec) -> Filesec?
 
@@ -94,9 +92,13 @@ pub fn adopt_glkmatrixstack_retained(GLKMatrixStack) -> CFRetained[GLKMatrixStac
 
 pub fn adopt_glsync(GLsync) -> GLsync?
 
-pub fn adopt_hashinfobucketarray(HashInfoBucketArray) -> HashInfoBucketArray?
+pub fn adopt_gssbufferset(GssBufferSet) -> GssBufferSet?
 
-pub fn adopt_interfaceref(InterfaceRef) -> InterfaceRef?
+pub fn adopt_gssoid(GssOID) -> GssOID?
+
+pub fn adopt_gssoidset(GssOIDSet) -> GssOIDSet?
+
+pub fn adopt_hashinfobucketarray(HashInfoBucketArray) -> HashInfoBucketArray?
 
 pub fn adopt_ipcinfonamearray(IpcInfoNameArray) -> IpcInfoNameArray?
 
@@ -120,8 +122,6 @@ pub fn adopt_nserror(NullableObject) -> NSError?
 
 pub fn adopt_object(NullableObject) -> Object?
 
-pub fn adopt_osworkgroupmptattr(OsWorkgroupMptAttr) -> OsWorkgroupMptAttr?
-
 pub fn adopt_speechchannel(SpeechChannel) -> SpeechChannel?
 
 pub fn adopt_string(NullableString) -> String?
@@ -132,13 +132,7 @@ pub fn adopt_txtrecord(TXTRecord) -> TXTRecord?
 
 pub fn adopt_vminfoobjectarray(VmInfoObjectArray) -> VmInfoObjectArray?
 
-pub fn adopt_vmnetnetworkconfigurationref(VmnetNetworkConfigurationRef) -> VmnetNetworkConfigurationRef?
-
-pub fn adopt_vmnetnetworkref(VmnetNetworkRef) -> VmnetNetworkRef?
-
 pub fn adopt_vouchermachmsgstate(VoucherMachMsgState) -> VoucherMachMsgState?
-
-pub fn adopt_xpctype(XpcType) -> XpcType?
 
 pub async fn[X] all_async(ArrayView[async () -> X], max_concurrent? : Int32) -> Array[X]
 
@@ -1072,13 +1066,11 @@ pub fn null_cssmtuplegroupptr() -> CSSMTUPLEGROUPPTR
 
 pub fn null_dispatchsourcetype() -> DispatchSourceType
 
-pub fn null_dnsrecord() -> DNSRecord
-
-pub fn null_dnsservice() -> DNSService
-
-pub fn null_dnsserviceattribute() -> DNSServiceAttribute
-
 pub fn null_dyldkernelimageinfoarray() -> DyldKernelImageInfoArray
+
+pub fn null_ffdhidden() -> FFDHIDDEN
+
+pub fn null_ffehidden() -> FFEHIDDEN
 
 pub fn null_filesec() -> Filesec
 
@@ -1086,9 +1078,13 @@ pub fn null_glkmatrixstack() -> GLKMatrixStack
 
 pub fn null_glsync() -> GLsync
 
-pub fn null_hashinfobucketarray() -> HashInfoBucketArray
+pub fn null_gssbufferset() -> GssBufferSet
 
-pub fn null_interfaceref() -> InterfaceRef
+pub fn null_gssoid() -> GssOID
+
+pub fn null_gssoidset() -> GssOIDSet
+
+pub fn null_hashinfobucketarray() -> HashInfoBucketArray
 
 pub fn null_ipcinfonamearray() -> IpcInfoNameArray
 
@@ -1110,8 +1106,6 @@ pub fn null_nsappleeventmanagersuspension() -> NSAppleEventManagerSuspension
 
 pub fn null_object() -> NullableObject
 
-pub fn null_osworkgroupmptattr() -> OsWorkgroupMptAttr
-
 pub fn null_ptr() -> Ptr
 
 pub fn null_speechchannel() -> SpeechChannel
@@ -1122,13 +1116,7 @@ pub fn null_txtrecord() -> TXTRecord
 
 pub fn null_vminfoobjectarray() -> VmInfoObjectArray
 
-pub fn null_vmnetnetworkconfigurationref() -> VmnetNetworkConfigurationRef
-
-pub fn null_vmnetnetworkref() -> VmnetNetworkRef
-
 pub fn null_vouchermachmsgstate() -> VoucherMachMsgState
-
-pub fn null_xpctype() -> XpcType
 
 pub fn object_class(Object) -> Class?
 
@@ -1952,30 +1940,6 @@ pub fn ComponentInstance::not_equal(Self, Self) -> Bool
 pub impl Eq for ComponentInstance
 
 #external
-pub type DNSRecord
-pub fn DNSRecord::as_ptr(Self) -> Ptr
-pub fn DNSRecord::equal(Self, Self) -> Bool
-pub fn DNSRecord::from_ptr(Ptr) -> Self
-pub fn DNSRecord::not_equal(Self, Self) -> Bool
-pub impl Eq for DNSRecord
-
-#external
-pub type DNSService
-pub fn DNSService::as_ptr(Self) -> Ptr
-pub fn DNSService::equal(Self, Self) -> Bool
-pub fn DNSService::from_ptr(Ptr) -> Self
-pub fn DNSService::not_equal(Self, Self) -> Bool
-pub impl Eq for DNSService
-
-#external
-pub type DNSServiceAttribute
-pub fn DNSServiceAttribute::as_ptr(Self) -> Ptr
-pub fn DNSServiceAttribute::equal(Self, Self) -> Bool
-pub fn DNSServiceAttribute::from_ptr(Ptr) -> Self
-pub fn DNSServiceAttribute::not_equal(Self, Self) -> Bool
-pub impl Eq for DNSServiceAttribute
-
-#external
 pub type DispatchSourceType
 pub fn DispatchSourceType::as_ptr(Self) -> Ptr
 pub fn DispatchSourceType::equal(Self, Self) -> Bool
@@ -1999,6 +1963,22 @@ pub fn Exception::output(Self, &Logger) -> Unit
 pub fn Exception::to_string(Self) -> String
 pub impl Eq for Exception
 pub impl Show for Exception
+
+#external
+pub type FFDHIDDEN
+pub fn FFDHIDDEN::as_ptr(Self) -> Ptr
+pub fn FFDHIDDEN::equal(Self, Self) -> Bool
+pub fn FFDHIDDEN::from_ptr(Ptr) -> Self
+pub fn FFDHIDDEN::not_equal(Self, Self) -> Bool
+pub impl Eq for FFDHIDDEN
+
+#external
+pub type FFEHIDDEN
+pub fn FFEHIDDEN::as_ptr(Self) -> Ptr
+pub fn FFEHIDDEN::equal(Self, Self) -> Bool
+pub fn FFEHIDDEN::from_ptr(Ptr) -> Self
+pub fn FFEHIDDEN::not_equal(Self, Self) -> Bool
+pub impl Eq for FFEHIDDEN
 
 pub type FastEnumerator
 pub fn FastEnumerator::iter(Self) -> Iter[Object]
@@ -2043,6 +2023,30 @@ pub fn GilReleaseToken::release() -> Self
 pub fn GilReleaseToken::restore(Self) -> Unit
 
 #external
+pub type GssBufferSet
+pub fn GssBufferSet::as_ptr(Self) -> Ptr
+pub fn GssBufferSet::equal(Self, Self) -> Bool
+pub fn GssBufferSet::from_ptr(Ptr) -> Self
+pub fn GssBufferSet::not_equal(Self, Self) -> Bool
+pub impl Eq for GssBufferSet
+
+#external
+pub type GssOID
+pub fn GssOID::as_ptr(Self) -> Ptr
+pub fn GssOID::equal(Self, Self) -> Bool
+pub fn GssOID::from_ptr(Ptr) -> Self
+pub fn GssOID::not_equal(Self, Self) -> Bool
+pub impl Eq for GssOID
+
+#external
+pub type GssOIDSet
+pub fn GssOIDSet::as_ptr(Self) -> Ptr
+pub fn GssOIDSet::equal(Self, Self) -> Bool
+pub fn GssOIDSet::from_ptr(Ptr) -> Self
+pub fn GssOIDSet::not_equal(Self, Self) -> Bool
+pub impl Eq for GssOIDSet
+
+#external
 pub type HashInfoBucketArray
 pub fn HashInfoBucketArray::as_ptr(Self) -> Ptr
 pub fn HashInfoBucketArray::equal(Self, Self) -> Bool
@@ -2084,14 +2088,6 @@ pub fn ImpSig::from_encoding(Bytes) -> Self?
 pub fn ImpSig::from_tag(Int32) -> Self?
 pub fn ImpSig::label(Self) -> String
 pub fn ImpSig::not_equal(Self, Self) -> Bool
-
-#external
-pub type InterfaceRef
-pub fn InterfaceRef::as_ptr(Self) -> Ptr
-pub fn InterfaceRef::equal(Self, Self) -> Bool
-pub fn InterfaceRef::from_ptr(Ptr) -> Self
-pub fn InterfaceRef::not_equal(Self, Self) -> Bool
-pub impl Eq for InterfaceRef
 
 pub struct Invocation(Object)
 pub fn Invocation::arg_block(Self, Int32) -> Block?
@@ -2324,14 +2320,6 @@ pub impl Hash for Object
 pub impl Show for Object
 pub impl ObjCObject for Object
 
-#external
-pub type OsWorkgroupMptAttr
-pub fn OsWorkgroupMptAttr::as_ptr(Self) -> Ptr
-pub fn OsWorkgroupMptAttr::equal(Self, Self) -> Bool
-pub fn OsWorkgroupMptAttr::from_ptr(Ptr) -> Self
-pub fn OsWorkgroupMptAttr::not_equal(Self, Self) -> Bool
-pub impl Eq for OsWorkgroupMptAttr
-
 pub(all) struct Out[T] {
   mut val : T?
 }
@@ -2551,22 +2539,6 @@ pub fn VmInfoObjectArray::not_equal(Self, Self) -> Bool
 pub impl Eq for VmInfoObjectArray
 
 #external
-pub type VmnetNetworkConfigurationRef
-pub fn VmnetNetworkConfigurationRef::as_ptr(Self) -> Ptr
-pub fn VmnetNetworkConfigurationRef::equal(Self, Self) -> Bool
-pub fn VmnetNetworkConfigurationRef::from_ptr(Ptr) -> Self
-pub fn VmnetNetworkConfigurationRef::not_equal(Self, Self) -> Bool
-pub impl Eq for VmnetNetworkConfigurationRef
-
-#external
-pub type VmnetNetworkRef
-pub fn VmnetNetworkRef::as_ptr(Self) -> Ptr
-pub fn VmnetNetworkRef::equal(Self, Self) -> Bool
-pub fn VmnetNetworkRef::from_ptr(Ptr) -> Self
-pub fn VmnetNetworkRef::not_equal(Self, Self) -> Bool
-pub impl Eq for VmnetNetworkRef
-
-#external
 pub type VoucherMachMsgState
 pub fn VoucherMachMsgState::as_ptr(Self) -> Ptr
 pub fn VoucherMachMsgState::equal(Self, Self) -> Bool
@@ -2581,14 +2553,6 @@ pub fn[T : ObjCObject] WeakRef::get(Self[T]) -> T?
 pub fn[T : ObjCObject] WeakRef::new(T) -> Self[T]
 
 type WeakStorage
-
-#external
-pub type XpcType
-pub fn XpcType::as_ptr(Self) -> Ptr
-pub fn XpcType::equal(Self, Self) -> Bool
-pub fn XpcType::from_ptr(Ptr) -> Self
-pub fn XpcType::not_equal(Self, Self) -> Bool
-pub impl Eq for XpcType
 
 // Type aliases
 

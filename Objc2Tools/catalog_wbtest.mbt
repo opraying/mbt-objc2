@@ -8,13 +8,13 @@ test "every copied crate has translation-config.toml" {
   inspect(
     cfgs.length(),
     content=(
-      #|184
+      #|198
     ),
   )
 }
 
 ///|
-test "translate_units includes all 184 SDK packages" {
+test "translate_units includes all 198 SDK packages" {
   let units = translate_units()
   let mut nsdk = 0
   for u in units {
@@ -25,7 +25,7 @@ test "translate_units includes all 184 SDK packages" {
   inspect(
     nsdk,
     content=(
-      #|184
+      #|198
     ),
   )
 }
@@ -42,7 +42,7 @@ test "every Apple package has moon.pkg and *_test.mbt" {
   inspect(
     n,
     content=(
-      #|184
+      #|198
     ),
   )
 }

@@ -1,0 +1,1882 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/objc2/AudioVideoBridging"
+
+import {
+  "moonbitlang/core/debug",
+  "opraying/objc2/Foundation",
+  "opraying/objc2/Objc2Runtime",
+}
+
+// Values
+pub const AVB17221ACMPMessageTypeConnectRXCommand : Int32 = 6
+
+pub const AVB17221ACMPMessageTypeConnectRXResponse : Int32 = 7
+
+pub const AVB17221ACMPMessageTypeConnectTXCommand : Int32 = 0
+
+pub const AVB17221ACMPMessageTypeConnectTXResponse : Int32 = 1
+
+pub const AVB17221ACMPMessageTypeDisconnectRXCommand : Int32 = 8
+
+pub const AVB17221ACMPMessageTypeDisconnectRXResponse : Int32 = 9
+
+pub const AVB17221ACMPMessageTypeDisconnectTXCommand : Int32 = 2
+
+pub const AVB17221ACMPMessageTypeDisconnectTXResponse : Int32 = 3
+
+pub const AVB17221ACMPMessageTypeGetRXStateCommand : Int32 = 10
+
+pub const AVB17221ACMPMessageTypeGetRXStateResponse : Int32 = 11
+
+pub const AVB17221ACMPMessageTypeGetTXConnectionCommand : Int32 = 12
+
+pub const AVB17221ACMPMessageTypeGetTXConnectionResponse : Int32 = 13
+
+pub const AVB17221ACMPMessageTypeGetTXStateCommand : Int32 = 4
+
+pub const AVB17221ACMPMessageTypeGetTXStateResponse : Int32 = 5
+
+pub const AVB17221ACMPStatusControllerNotAuthorized : Int32 = 16
+
+pub const AVB17221ACMPStatusIncompatibleRequest : Int32 = 17
+
+pub const AVB17221ACMPStatusListenerCanOnlyListenOnce : Int32 = 19
+
+pub const AVB17221ACMPStatusListenerExclusive : Int32 = 8
+
+pub const AVB17221ACMPStatusListenerInvalidConnection : Int32 = 18
+
+pub const AVB17221ACMPStatusListenerMisbehaving : Int32 = 14
+
+pub const AVB17221ACMPStatusListenerTalkerTimeout : Int32 = 7
+
+pub const AVB17221ACMPStatusListenerUnknownID : Int32 = 1
+
+pub const AVB17221ACMPStatusNoSuchConnection : Int32 = 11
+
+pub const AVB17221ACMPStatusNotConnected : Int32 = 10
+
+pub const AVB17221ACMPStatusNotSupported : Int32 = 31
+
+pub const AVB17221ACMPStatusSRPFace : Int32 = 15
+
+pub const AVB17221ACMPStatusStateUnavailable : Int32 = 9
+
+pub const AVB17221ACMPStatusSuccess : Int32 = 0
+
+pub const AVB17221ACMPStatusTalkerDestMACFail : Int32 = 3
+
+pub const AVB17221ACMPStatusTalkerExclusive : Int32 = 6
+
+pub const AVB17221ACMPStatusTalkerMisbehaving : Int32 = 13
+
+pub const AVB17221ACMPStatusTalkerNoBandwidth : Int32 = 5
+
+pub const AVB17221ACMPStatusTalkerNoStreamIndex : Int32 = 4
+
+pub const AVB17221ACMPStatusTalkerUnknownID : Int32 = 2
+
+pub const AVB17221ACMPStatusUnableToSendMessage : Int32 = 12
+
+pub const AVB17221ADPEntityCapabilitiesACMPAcquireWithAEM : UInt32 = 262144
+
+pub const AVB17221ADPEntityCapabilitiesACMPAuthenticateWithAEM : UInt32 = 524288
+
+pub const AVB17221ADPEntityCapabilitiesAEMAuthenticationRequired : UInt32 = 4096
+
+pub const AVB17221ADPEntityCapabilitiesAEMAuthenticationSupported : UInt32 = 2048
+
+pub const AVB17221ADPEntityCapabilitiesAEMConfigurationIndexValid : UInt32 = 33554432
+
+pub const AVB17221ADPEntityCapabilitiesAEMIdenitifyControlIndexValid : UInt32 = 16384
+
+pub const AVB17221ADPEntityCapabilitiesAEMInterfaceIndexValid : UInt32 = 32768
+
+pub const AVB17221ADPEntityCapabilitiesAEMPersistentAcquireSupported : UInt32 = 8192
+
+pub const AVB17221ADPEntityCapabilitiesAEMSupported : UInt32 = 8
+
+pub const AVB17221ADPEntityCapabilitiesASSupported : UInt32 = 1024
+
+pub const AVB17221ADPEntityCapabilitiesAddressAccessSupported : UInt32 = 2
+
+pub const AVB17221ADPEntityCapabilitiesAssociationIDSupported : UInt32 = 32
+
+pub const AVB17221ADPEntityCapabilitiesAssociationIDValid : UInt32 = 64
+
+pub const AVB17221ADPEntityCapabilitiesClassASupported : UInt32 = 256
+
+pub const AVB17221ADPEntityCapabilitiesClassBSupported : UInt32 = 512
+
+pub const AVB17221ADPEntityCapabilitiesDFUMode : UInt32 = 1
+
+pub const AVB17221ADPEntityCapabilitiesEFUMode : UInt32 = 1
+
+pub const AVB17221ADPEntityCapabilitiesEntityNotReady : UInt32 = 131072
+
+pub const AVB17221ADPEntityCapabilitiesGPTPSupported : UInt32 = 1024
+
+pub const AVB17221ADPEntityCapabilitiesGatewayEntity : UInt32 = 4
+
+pub const AVB17221ADPEntityCapabilitiesGeneralControllerIgnore : UInt32 = 65536
+
+pub const AVB17221ADPEntityCapabilitiesLegacyAVC : UInt32 = 16
+
+pub const AVB17221ADPEntityCapabilitiesMultiplePTPInstances : UInt32 = 16777216
+
+pub const AVB17221ADPEntityCapabilitiesSupportsUDPv4ATDECC : UInt32 = 1048576
+
+pub const AVB17221ADPEntityCapabilitiesSupportsUDPv4Streaming : UInt32 = 2097152
+
+pub const AVB17221ADPEntityCapabilitiesSupportsUDPv6ATDECC : UInt32 = 4194304
+
+pub const AVB17221ADPEntityCapabilitiesSupportsUDPv6Streaming : UInt32 = 8388608
+
+pub const AVB17221ADPEntityCapabilitiesVendorUniqueSupported : UInt32 = 128
+
+pub const AVB17221AECPAddressAccessTLVModeExecute : Int32 = 2
+
+pub const AVB17221AECPAddressAccessTLVModeRead : Int32 = 0
+
+pub const AVB17221AECPAddressAccessTLVModeWrite : Int32 = 1
+
+pub const AVB17221AECPMessageTypeAEMCommand : Int32 = 0
+
+pub const AVB17221AECPMessageTypeAEMResponse : Int32 = 1
+
+pub const AVB17221AECPMessageTypeAddressAccessCommand : Int32 = 2
+
+pub const AVB17221AECPMessageTypeAddressAccessResponse : Int32 = 3
+
+pub const AVB17221AECPMessageTypeLegacyAVCCommand : Int32 = 4
+
+pub const AVB17221AECPMessageTypeLegacyAVCResponse : Int32 = 5
+
+pub const AVB17221AECPMessageTypeVendorUniqueCommand : Int32 = 6
+
+pub const AVB17221AECPMessageTypeVendorUniqueResponse : Int32 = 7
+
+pub const AVB17221AECPStatusAVCFailure : Int32 = 2
+
+pub const AVB17221AECPStatusAddressAccessAddressInvalid : Int32 = 4
+
+pub const AVB17221AECPStatusAddressAccessAddressTooHigh : Int32 = 3
+
+pub const AVB17221AECPStatusAddressAccessAddressTooLow : Int32 = 2
+
+pub const AVB17221AECPStatusAddressAccessDataInvalid : Int32 = 6
+
+pub const AVB17221AECPStatusAddressAccessTLVInvalid : Int32 = 5
+
+pub const AVB17221AECPStatusAddressAccessUnsupported : Int32 = 7
+
+pub const AVB17221AECPStatusBadArguments : Int32 = 7
+
+pub const AVB17221AECPStatusEntityAcquired : Int32 = 4
+
+pub const AVB17221AECPStatusEntityLocked : Int32 = 3
+
+pub const AVB17221AECPStatusEntityMisbehaving : Int32 = 10
+
+pub const AVB17221AECPStatusInProgress : Int32 = 9
+
+pub const AVB17221AECPStatusInsufficientPrivileges : Int32 = 6
+
+pub const AVB17221AECPStatusNoResources : Int32 = 8
+
+pub const AVB17221AECPStatusNoSuchDescriptor : Int32 = 2
+
+pub const AVB17221AECPStatusNotAuthorized : Int32 = 5
+
+pub const AVB17221AECPStatusNotImplemented : Int32 = 1
+
+pub const AVB17221AECPStatusNotSupported : Int32 = 11
+
+pub const AVB17221AECPStatusStreamIsRunning : Int32 = 12
+
+pub const AVB17221AECPStatusSuccess : Int32 = 0
+
+pub const AVB17221AEMCommandTypeAbortOperation : UInt16 = 53
+
+pub const AVB17221AEMCommandTypeAcquireEntity : UInt16 = 0
+
+pub const AVB17221AEMCommandTypeAddAudioMapping : UInt16 = 44
+
+pub const AVB17221AEMCommandTypeAddSensorMapping : UInt16 = 50
+
+pub const AVB17221AEMCommandTypeAddVideoMapping : UInt16 = 47
+
+pub const AVB17221AEMCommandTypeAuthenticate : UInt16 = 65
+
+pub const AVB17221AEMCommandTypeAuthenticationAddKey : UInt16 = 55
+
+pub const AVB17221AEMCommandTypeAuthenticationAddKeyNonce : UInt16 = 104
+
+pub const AVB17221AEMCommandTypeAuthenticationAddKeyToChain : UInt16 = 59
+
+pub const AVB17221AEMCommandTypeAuthenticationAddToken : UInt16 = 63
+
+pub const AVB17221AEMCommandTypeAuthenticationDeleteKey : UInt16 = 56
+
+pub const AVB17221AEMCommandTypeAuthenticationDeleteKeyFromChain : UInt16 = 60
+
+pub const AVB17221AEMCommandTypeAuthenticationDeleteToken : UInt16 = 64
+
+pub const AVB17221AEMCommandTypeAuthenticationGetIdentity : UInt16 = 62
+
+pub const AVB17221AEMCommandTypeAuthenticationGetKey : UInt16 = 58
+
+pub const AVB17221AEMCommandTypeAuthenticationGetKeyList : UInt16 = 57
+
+pub const AVB17221AEMCommandTypeAuthenticationGetKeychainList : UInt16 = 61
+
+pub const AVB17221AEMCommandTypeAuthenticationGetNonce : UInt16 = 103
+
+pub const AVB17221AEMCommandTypeControllerAvailable : UInt16 = 3
+
+pub const AVB17221AEMCommandTypeDeauthenticate : UInt16 = 66
+
+pub const AVB17221AEMCommandTypeDecrementControl : UInt16 = 27
+
+pub const AVB17221AEMCommandTypeDeregisterUnsolicitedNotification : UInt16 = 37
+
+pub const AVB17221AEMCommandTypeDisableStreamEncryption : UInt16 = 70
+
+pub const AVB17221AEMCommandTypeDisableTransportSecurity : UInt16 = 68
+
+pub const AVB17221AEMCommandTypeEnableStreamEncryption : UInt16 = 69
+
+pub const AVB17221AEMCommandTypeEnableTransportSecurity : UInt16 = 67
+
+pub const AVB17221AEMCommandTypeEntityAvailable : UInt16 = 2
+
+pub const AVB17221AEMCommandTypeGetASPath : UInt16 = 40
+
+pub const AVB17221AEMCommandTypeGetAVBInfo : UInt16 = 39
+
+pub const AVB17221AEMCommandTypeGetAssociationID : UInt16 = 19
+
+pub const AVB17221AEMCommandTypeGetAudioMap : UInt16 = 43
+
+pub const AVB17221AEMCommandTypeGetClockSource : UInt16 = 23
+
+pub const AVB17221AEMCommandTypeGetConfiguration : UInt16 = 7
+
+pub const AVB17221AEMCommandTypeGetControl : UInt16 = 25
+
+pub const AVB17221AEMCommandTypeGetCounters : UInt16 = 41
+
+pub const AVB17221AEMCommandTypeGetDynamicInfo : UInt16 = 75
+
+pub const AVB17221AEMCommandTypeGetMatrix : UInt16 = 33
+
+pub const AVB17221AEMCommandTypeGetMaxTransitTime : UInt16 = 77
+
+pub const AVB17221AEMCommandTypeGetMemoryObjectLength : UInt16 = 72
+
+pub const AVB17221AEMCommandTypeGetMixer : UInt16 = 31
+
+pub const AVB17221AEMCommandTypeGetName : UInt16 = 17
+
+pub const AVB17221AEMCommandTypeGetPTPInstanceExtendedInfo : UInt16 = 82
+
+pub const AVB17221AEMCommandTypeGetPTPInstanceGrandmasterInfo : UInt16 = 83
+
+pub const AVB17221AEMCommandTypeGetPTPInstanceInfo : UInt16 = 81
+
+pub const AVB17221AEMCommandTypeGetPTPInstancePathCount : UInt16 = 84
+
+pub const AVB17221AEMCommandTypeGetPTPInstancePathTrace : UInt16 = 85
+
+pub const AVB17221AEMCommandTypeGetPTPInstancePerformanceMonitoringCount : UInt16 = 86
+
+pub const AVB17221AEMCommandTypeGetPTPInstancePerformanceMonitoringRecord : UInt16 = 87
+
+pub const AVB17221AEMCommandTypeGetPTPPortCurrentIntervals : UInt16 = 91
+
+pub const AVB17221AEMCommandTypeGetPTPPortInfo : UInt16 = 95
+
+pub const AVB17221AEMCommandTypeGetPTPPortInitialIntervals : UInt16 = 89
+
+pub const AVB17221AEMCommandTypeGetPTPPortOverrides : UInt16 = 97
+
+pub const AVB17221AEMCommandTypeGetPTPPortPDelayMonitoringCount : UInt16 = 98
+
+pub const AVB17221AEMCommandTypeGetPTPPortPDelayMonitoringRecord : UInt16 = 99
+
+pub const AVB17221AEMCommandTypeGetPTPPortPerformanceMonitoringCount : UInt16 = 100
+
+pub const AVB17221AEMCommandTypeGetPTPPortPerformanceMonitoringRecord : UInt16 = 101
+
+pub const AVB17221AEMCommandTypeGetPTPPortRemoteIntervals : UInt16 = 93
+
+pub const AVB17221AEMCommandTypeGetPathLatency : UInt16 = 102
+
+pub const AVB17221AEMCommandTypeGetSamplingRate : UInt16 = 21
+
+pub const AVB17221AEMCommandTypeGetSamplingRateRange : UInt16 = 79
+
+pub const AVB17221AEMCommandTypeGetSensorFormat : UInt16 = 13
+
+pub const AVB17221AEMCommandTypeGetSensorMap : UInt16 = 49
+
+pub const AVB17221AEMCommandTypeGetSignalSelector : UInt16 = 29
+
+pub const AVB17221AEMCommandTypeGetStreamBackup : UInt16 = 74
+
+pub const AVB17221AEMCommandTypeGetStreamFormat : UInt16 = 9
+
+pub const AVB17221AEMCommandTypeGetStreamInfo : UInt16 = 15
+
+pub const AVB17221AEMCommandTypeGetVideoFormat : UInt16 = 11
+
+pub const AVB17221AEMCommandTypeGetVideoMap : UInt16 = 46
+
+pub const AVB17221AEMCommandTypeIdentifyNotification : UInt16 = 38
+
+pub const AVB17221AEMCommandTypeIncrementControl : UInt16 = 26
+
+pub const AVB17221AEMCommandTypeLockEntity : UInt16 = 1
+
+pub const AVB17221AEMCommandTypeOperationStatus : UInt16 = 54
+
+pub const AVB17221AEMCommandTypeReadDescriptor : UInt16 = 4
+
+pub const AVB17221AEMCommandTypeReboot : UInt16 = 42
+
+pub const AVB17221AEMCommandTypeRegisterUnsolicitedNotification : UInt16 = 36
+
+pub const AVB17221AEMCommandTypeRemoveAudioMapping : UInt16 = 45
+
+pub const AVB17221AEMCommandTypeRemoveSensorMapping : UInt16 = 51
+
+pub const AVB17221AEMCommandTypeRemoveVideoMapping : UInt16 = 48
+
+pub const AVB17221AEMCommandTypeSetAssociationID : UInt16 = 18
+
+pub const AVB17221AEMCommandTypeSetClockSource : UInt16 = 22
+
+pub const AVB17221AEMCommandTypeSetConfiguration : UInt16 = 6
+
+pub const AVB17221AEMCommandTypeSetControl : UInt16 = 24
+
+pub const AVB17221AEMCommandTypeSetMatrix : UInt16 = 32
+
+pub const AVB17221AEMCommandTypeSetMaxTransitTime : UInt16 = 76
+
+pub const AVB17221AEMCommandTypeSetMemoryObjectLength : UInt16 = 71
+
+pub const AVB17221AEMCommandTypeSetMixer : UInt16 = 30
+
+pub const AVB17221AEMCommandTypeSetName : UInt16 = 16
+
+pub const AVB17221AEMCommandTypeSetPTPInstanceInfo : UInt16 = 80
+
+pub const AVB17221AEMCommandTypeSetPTPPortInfo : UInt16 = 94
+
+pub const AVB17221AEMCommandTypeSetPTPPortInitialIntervals : UInt16 = 88
+
+pub const AVB17221AEMCommandTypeSetPTPPortOverrides : UInt16 = 96
+
+pub const AVB17221AEMCommandTypeSetPTPPortRemoteIntervals : UInt16 = 92
+
+pub const AVB17221AEMCommandTypeSetSamplingRate : UInt16 = 20
+
+pub const AVB17221AEMCommandTypeSetSamplingRateRange : UInt16 = 78
+
+pub const AVB17221AEMCommandTypeSetSensorFormat : UInt16 = 12
+
+pub const AVB17221AEMCommandTypeSetSignalSelector : UInt16 = 28
+
+pub const AVB17221AEMCommandTypeSetStreamBackup : UInt16 = 73
+
+pub const AVB17221AEMCommandTypeSetStreamFormat : UInt16 = 8
+
+pub const AVB17221AEMCommandTypeSetStreamInfo : UInt16 = 14
+
+pub const AVB17221AEMCommandTypeSetVideoFormat : UInt16 = 10
+
+pub const AVB17221AEMCommandTypeStartOperation : UInt16 = 52
+
+pub const AVB17221AEMCommandTypeStartStreaming : UInt16 = 34
+
+pub const AVB17221AEMCommandTypeStopStreaming : UInt16 = 35
+
+pub const AVB17221AEMCommandTypeWriteDescriptor : UInt16 = 5
+
+pub const AVBMACAddressSize : Int64 = 6
+
+pub fn avb_error_domain() -> String?
+
+pub fn avb_null_eui64() -> Int64
+
+// Errors
+
+// Types and methods
+pub struct AVB17221ACMPClient(@Objc2Runtime.Object)
+pub fn AVB17221ACMPClient::acmp_did_receive_command(Self, AVB17221ACMPMessage, on_interface~ : AVB17221ACMPInterface) -> Bool
+pub fn AVB17221ACMPClient::acmp_did_receive_response(Self, AVB17221ACMPMessage, on_interface~ : AVB17221ACMPInterface) -> Bool
+pub fn AVB17221ACMPClient::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn AVB17221ACMPClient::as_avb17221acmpclient(Self) -> Self
+pub fn AVB17221ACMPClient::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Objc2Runtime.ObjCObject] AVB17221ACMPClient::cast(S) -> Self?
+pub fn AVB17221ACMPClient::equal(Self, Self) -> Bool
+pub fn AVB17221ACMPClient::from_object(@Objc2Runtime.Object) -> Self
+pub fn AVB17221ACMPClient::hash(Self) -> Int32
+pub fn AVB17221ACMPClient::hash_combine(Self, Hasher) -> Unit
+pub fn AVB17221ACMPClient::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
+pub fn AVB17221ACMPClient::not_equal(Self, Self) -> Bool
+pub fn AVB17221ACMPClient::on_acmp_did_receive_command(@Objc2Runtime.ClassDecl, (Self, AVB17221ACMPMessage, AVB17221ACMPInterface) -> Bool) -> @Objc2Runtime.ClassDecl
+pub fn AVB17221ACMPClient::on_acmp_did_receive_response(@Objc2Runtime.ClassDecl, (Self, AVB17221ACMPMessage, AVB17221ACMPInterface) -> Bool) -> @Objc2Runtime.ClassDecl
+pub fn AVB17221ACMPClient::output(Self, &Logger) -> Unit
+pub fn AVB17221ACMPClient::static_class() -> @Objc2Runtime.Class?
+pub fn AVB17221ACMPClient::tap(Self, (Self) -> Unit) -> Self
+pub fn AVB17221ACMPClient::to_string(Self) -> String
+pub impl Eq for AVB17221ACMPClient
+pub impl Hash for AVB17221ACMPClient
+pub impl Show for AVB17221ACMPClient
+pub impl IsAVB17221ACMPClient for AVB17221ACMPClient
+pub impl @Objc2Runtime.ObjCObject for AVB17221ACMPClient
+
+pub enum AVB17221ACMPFlags {
+}
+pub fn AVB17221ACMPFlags::class_b() -> @Objc2Runtime.Bitflags[Self]
+pub fn AVB17221ACMPFlags::encrypted_pdu() -> @Objc2Runtime.Bitflags[Self]
+pub fn AVB17221ACMPFlags::fast_connect() -> @Objc2Runtime.Bitflags[Self]
+pub fn AVB17221ACMPFlags::none() -> @Objc2Runtime.Bitflags[Self]
+pub fn AVB17221ACMPFlags::saved_state() -> @Objc2Runtime.Bitflags[Self]
+pub fn AVB17221ACMPFlags::streaming_connected_listeners_valid() -> @Objc2Runtime.Bitflags[Self]
+pub fn AVB17221ACMPFlags::streaming_no_stream_reservation_protocol() -> @Objc2Runtime.Bitflags[Self]
+pub fn AVB17221ACMPFlags::streaming_talker_failed() -> @Objc2Runtime.Bitflags[Self]
+pub fn AVB17221ACMPFlags::streaming_using_udp() -> @Objc2Runtime.Bitflags[Self]
+pub fn AVB17221ACMPFlags::streaming_wait() -> @Objc2Runtime.Bitflags[Self]
+pub fn AVB17221ACMPFlags::supports_encrypted() -> @Objc2Runtime.Bitflags[Self]
+
+pub enum AVB17221ACMPIPFlag {
+}
+pub fn AVB17221ACMPIPFlag::none() -> @Objc2Runtime.Bitflags[Self]
+
+pub struct AVB17221ACMPInterface(@Objc2Runtime.Object)
+pub fn AVB17221ACMPInterface::access_instance_variables_directly() -> Bool
+pub fn AVB17221ACMPInterface::acmp_interface_with_interface(AVBInterface) -> Self
+pub fn[S : @Foundation.ToNSString] AVB17221ACMPInterface::acmp_interface_with_interface_named(S) -> Self
+pub fn AVB17221ACMPInterface::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn AVB17221ACMPInterface::alloc() -> Self
+pub fn AVB17221ACMPInterface::as_avb17221acmpinterface(Self) -> Self
+pub fn AVB17221ACMPInterface::as_avb1722controlinterface(Self) -> AVB1722ControlInterface
+pub fn AVB17221ACMPInterface::as_nsobject(Self) -> @Foundation.NSObject
+pub fn AVB17221ACMPInterface::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] AVB17221ACMPInterface::automatically_notifies_observers_for_key(S) -> Bool
+pub fn AVB17221ACMPInterface::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn AVB17221ACMPInterface::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] AVB17221ACMPInterface::cast(S) -> Self?
+pub fn AVB17221ACMPInterface::class() -> @Objc2Runtime.Class
+pub fn AVB17221ACMPInterface::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn AVB17221ACMPInterface::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn AVB17221ACMPInterface::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn AVB17221ACMPInterface::debug_description() -> String?
+pub fn AVB17221ACMPInterface::description() -> String?
+pub fn AVB17221ACMPInterface::equal(Self, Self) -> Bool
+pub fn AVB17221ACMPInterface::from_object(@Objc2Runtime.Object) -> Self
+pub fn AVB17221ACMPInterface::hash() -> UInt64
+pub fn AVB17221ACMPInterface::hash_combine(Self, Hasher) -> Unit
+pub fn AVB17221ACMPInterface::init(Self) -> Self
+pub fn AVB17221ACMPInterface::init_with_interface(Self, AVBInterface) -> Self?
+pub fn[S : @Foundation.ToNSString] AVB17221ACMPInterface::init_with_interface_name(Self, S) -> Self?
+pub fn AVB17221ACMPInterface::initialize() -> Unit
+pub fn AVB17221ACMPInterface::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn AVB17221ACMPInterface::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn AVB17221ACMPInterface::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] AVB17221ACMPInterface::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn AVB17221ACMPInterface::load() -> Unit
+pub fn AVB17221ACMPInterface::multicast_destination_address(Self) -> AVBMACAddress
+pub fn AVB17221ACMPInterface::new() -> Self
+pub fn AVB17221ACMPInterface::new_with_interface(AVBInterface) -> Self?
+pub fn[S : @Foundation.ToNSString] AVB17221ACMPInterface::new_with_interface_name(S) -> Self?
+pub fn AVB17221ACMPInterface::not_equal(Self, Self) -> Bool
+pub fn AVB17221ACMPInterface::output(Self, &Logger) -> Unit
+pub fn AVB17221ACMPInterface::remove_handler_for_entity_id(Self, UInt64) -> Unit
+pub fn AVB17221ACMPInterface::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn AVB17221ACMPInterface::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn AVB17221ACMPInterface::send_acmp_command_message(Self, AVB17221ACMPMessage, (@Objc2Runtime.CocoaError?, AVB17221ACMPMessage?) -> Unit) -> Bool
+pub fn AVB17221ACMPInterface::send_acmp_command_message_raw(Self, AVB17221ACMPMessage, @Objc2Runtime.Block) -> Bool
+pub fn AVB17221ACMPInterface::send_acmp_response_message(Self, AVB17221ACMPMessage) -> Unit raise @Objc2Runtime.CocoaError
+pub fn AVB17221ACMPInterface::set_handler(Self, AVB17221ACMPClient, for_entity_id~ : UInt64) -> Bool
+pub fn[S : @Foundation.ToNSString] AVB17221ACMPInterface::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn AVB17221ACMPInterface::set_version(Int64) -> Unit
+pub fn AVB17221ACMPInterface::static_class() -> @Objc2Runtime.Class?
+pub fn AVB17221ACMPInterface::superclass() -> @Objc2Runtime.Class
+pub fn AVB17221ACMPInterface::tap(Self, (Self) -> Unit) -> Self
+pub fn AVB17221ACMPInterface::to_string(Self) -> String
+pub fn AVB17221ACMPInterface::use_stored_accessor() -> Bool
+pub fn AVB17221ACMPInterface::version() -> Int64
+pub impl Eq for AVB17221ACMPInterface
+pub impl Hash for AVB17221ACMPInterface
+pub impl Show for AVB17221ACMPInterface
+pub impl IsAVB17221ACMPInterface for AVB17221ACMPInterface
+pub impl IsAVB1722ControlInterface for AVB17221ACMPInterface
+pub impl @Foundation.IsNSObject for AVB17221ACMPInterface
+pub impl @Objc2Runtime.ObjCObject for AVB17221ACMPInterface
+
+pub struct AVB17221ACMPMessage(@Objc2Runtime.Object)
+pub fn AVB17221ACMPMessage::access_instance_variables_directly() -> Bool
+pub fn AVB17221ACMPMessage::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn AVB17221ACMPMessage::alloc() -> Self
+pub fn AVB17221ACMPMessage::as_avb17221acmpmessage(Self) -> Self
+pub fn AVB17221ACMPMessage::as_nsobject(Self) -> @Foundation.NSObject
+pub fn AVB17221ACMPMessage::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] AVB17221ACMPMessage::automatically_notifies_observers_for_key(S) -> Bool
+pub fn AVB17221ACMPMessage::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn AVB17221ACMPMessage::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] AVB17221ACMPMessage::cast(S) -> Self?
+pub fn AVB17221ACMPMessage::class() -> @Objc2Runtime.Class
+pub fn AVB17221ACMPMessage::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn AVB17221ACMPMessage::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn AVB17221ACMPMessage::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn AVB17221ACMPMessage::connected_listeners_entries(Self) -> UInt16
+pub fn AVB17221ACMPMessage::connected_listeners_entries_valid(Self) -> Bool
+pub fn AVB17221ACMPMessage::connection_count(Self) -> UInt16
+pub fn AVB17221ACMPMessage::controller_entity_id(Self) -> UInt64
+pub fn AVB17221ACMPMessage::debug_description() -> String?
+pub fn AVB17221ACMPMessage::description() -> String?
+pub fn AVB17221ACMPMessage::destination_ip_address(Self) -> AVBIPAddress
+pub fn AVB17221ACMPMessage::destination_mac(Self) -> AVBMACAddress?
+pub fn AVB17221ACMPMessage::destination_port(Self) -> UInt16
+pub fn AVB17221ACMPMessage::equal(Self, Self) -> Bool
+pub fn AVB17221ACMPMessage::error_for_status_code(Int32) -> @Foundation.NSError?
+pub fn AVB17221ACMPMessage::error_for_status_code_2(Self) -> @Foundation.NSError?
+pub fn AVB17221ACMPMessage::flags(Self) -> @Objc2Runtime.Bitflags[AVB17221ACMPFlags]
+pub fn AVB17221ACMPMessage::from_object(@Objc2Runtime.Object) -> Self
+pub fn AVB17221ACMPMessage::hash() -> UInt64
+pub fn AVB17221ACMPMessage::hash_combine(Self, Hasher) -> Unit
+pub fn AVB17221ACMPMessage::init(Self) -> Self
+pub fn AVB17221ACMPMessage::initialize() -> Unit
+pub fn AVB17221ACMPMessage::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn AVB17221ACMPMessage::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn AVB17221ACMPMessage::ip_flags(Self) -> @Objc2Runtime.Bitflags[AVB17221ACMPIPFlag]
+pub fn AVB17221ACMPMessage::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] AVB17221ACMPMessage::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn AVB17221ACMPMessage::listener_entity_id(Self) -> UInt64
+pub fn AVB17221ACMPMessage::listener_unique_id(Self) -> UInt16
+pub fn AVB17221ACMPMessage::load() -> Unit
+pub fn AVB17221ACMPMessage::message_type(Self) -> Int32
+pub fn AVB17221ACMPMessage::new() -> Self
+pub fn AVB17221ACMPMessage::not_equal(Self, Self) -> Bool
+pub fn AVB17221ACMPMessage::output(Self, &Logger) -> Unit
+pub fn AVB17221ACMPMessage::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn AVB17221ACMPMessage::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn AVB17221ACMPMessage::sequence_id(Self) -> UInt16
+pub fn AVB17221ACMPMessage::set_connected_listeners_entries(Self, UInt16) -> Unit
+pub fn AVB17221ACMPMessage::set_connected_listeners_entries_valid(Self, Bool) -> Unit
+pub fn AVB17221ACMPMessage::set_connection_count(Self, UInt16) -> Unit
+pub fn AVB17221ACMPMessage::set_controller_entity_id(Self, UInt64) -> Unit
+pub fn AVB17221ACMPMessage::set_destination_ip_address(Self, AVBIPAddress) -> Unit
+pub fn AVB17221ACMPMessage::set_destination_mac(Self, AVBMACAddress?) -> Unit
+pub fn AVB17221ACMPMessage::set_destination_port(Self, UInt16) -> Unit
+pub fn AVB17221ACMPMessage::set_flags(Self, @Objc2Runtime.Bitflags[AVB17221ACMPFlags]) -> Unit
+pub fn AVB17221ACMPMessage::set_ip_flags(Self, @Objc2Runtime.Bitflags[AVB17221ACMPIPFlag]) -> Unit
+pub fn[S : @Foundation.ToNSString] AVB17221ACMPMessage::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn AVB17221ACMPMessage::set_listener_entity_id(Self, UInt64) -> Unit
+pub fn AVB17221ACMPMessage::set_listener_unique_id(Self, UInt16) -> Unit
+pub fn AVB17221ACMPMessage::set_message_type(Self, Int32) -> Unit
+pub fn AVB17221ACMPMessage::set_sequence_id(Self, UInt16) -> Unit
+pub fn AVB17221ACMPMessage::set_source_ip_address(Self, AVBIPAddress) -> Unit
+pub fn AVB17221ACMPMessage::set_source_mac(Self, AVBMACAddress?) -> Unit
+pub fn AVB17221ACMPMessage::set_source_port(Self, UInt16) -> Unit
+pub fn AVB17221ACMPMessage::set_status(Self, Int32) -> Unit
+pub fn AVB17221ACMPMessage::set_stream_id(Self, UInt64) -> Unit
+pub fn AVB17221ACMPMessage::set_talker_entity_id(Self, UInt64) -> Unit
+pub fn AVB17221ACMPMessage::set_talker_unique_id(Self, UInt16) -> Unit
+pub fn AVB17221ACMPMessage::set_version(Int64) -> Unit
+pub fn AVB17221ACMPMessage::set_vlan_id(Self, UInt16) -> Unit
+pub fn AVB17221ACMPMessage::source_ip_address(Self) -> AVBIPAddress
+pub fn AVB17221ACMPMessage::source_mac(Self) -> AVBMACAddress?
+pub fn AVB17221ACMPMessage::source_port(Self) -> UInt16
+pub fn AVB17221ACMPMessage::static_class() -> @Objc2Runtime.Class?
+pub fn AVB17221ACMPMessage::status(Self) -> Int32
+pub fn AVB17221ACMPMessage::stream_id(Self) -> UInt64
+pub fn AVB17221ACMPMessage::superclass() -> @Objc2Runtime.Class
+pub fn AVB17221ACMPMessage::talker_entity_id(Self) -> UInt64
+pub fn AVB17221ACMPMessage::talker_unique_id(Self) -> UInt16
+pub fn AVB17221ACMPMessage::tap(Self, (Self) -> Unit) -> Self
+pub fn AVB17221ACMPMessage::to_string(Self) -> String
+pub fn AVB17221ACMPMessage::use_stored_accessor() -> Bool
+pub fn AVB17221ACMPMessage::version() -> Int64
+pub fn AVB17221ACMPMessage::vlan_id(Self) -> UInt16
+pub impl Eq for AVB17221ACMPMessage
+pub impl Hash for AVB17221ACMPMessage
+pub impl Show for AVB17221ACMPMessage
+pub impl IsAVB17221ACMPMessage for AVB17221ACMPMessage
+pub impl @Foundation.IsNSObject for AVB17221ACMPMessage
+pub impl @Objc2Runtime.ObjCObject for AVB17221ACMPMessage
+
+pub enum AVB17221ADPControllerCapabilities {
+}
+pub fn AVB17221ADPControllerCapabilities::implemented() -> @Objc2Runtime.Bitflags[Self]
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct AVB17221ADPEntityCapabilities(UInt32)
+pub fn AVB17221ADPEntityCapabilities::acmp_acquire_with_aem() -> Self
+pub fn AVB17221ADPEntityCapabilities::acmp_authenticate_with_aem() -> Self
+pub fn AVB17221ADPEntityCapabilities::address_access_supported() -> Self
+pub fn AVB17221ADPEntityCapabilities::aem_authentication_required() -> Self
+pub fn AVB17221ADPEntityCapabilities::aem_authentication_supported() -> Self
+pub fn AVB17221ADPEntityCapabilities::aem_configuration_index_valid() -> Self
+pub fn AVB17221ADPEntityCapabilities::aem_idenitify_control_index_valid() -> Self
+pub fn AVB17221ADPEntityCapabilities::aem_interface_index_valid() -> Self
+pub fn AVB17221ADPEntityCapabilities::aem_persistent_acquire_supported() -> Self
+pub fn AVB17221ADPEntityCapabilities::aem_supported() -> Self
+pub fn AVB17221ADPEntityCapabilities::as_supported() -> Self
+pub fn AVB17221ADPEntityCapabilities::association_id_supported() -> Self
+pub fn AVB17221ADPEntityCapabilities::association_id_valid() -> Self
+pub fn AVB17221ADPEntityCapabilities::class_a_supported() -> Self
+pub fn AVB17221ADPEntityCapabilities::class_b_supported() -> Self
+pub fn AVB17221ADPEntityCapabilities::compare(Self, Self) -> Int32
+pub fn AVB17221ADPEntityCapabilities::dfu_mode() -> Self
+pub fn AVB17221ADPEntityCapabilities::efu_mode() -> Self
+pub fn AVB17221ADPEntityCapabilities::entity_not_ready() -> Self
+pub fn AVB17221ADPEntityCapabilities::equal(Self, Self) -> Bool
+pub fn AVB17221ADPEntityCapabilities::from_raw(Int64) -> Self
+pub fn AVB17221ADPEntityCapabilities::gateway_entity() -> Self
+pub fn AVB17221ADPEntityCapabilities::general_controller_ignore() -> Self
+pub fn AVB17221ADPEntityCapabilities::gptp_supported() -> Self
+pub fn AVB17221ADPEntityCapabilities::hash(Self) -> Int32
+pub fn AVB17221ADPEntityCapabilities::hash_combine(Self, Hasher) -> Unit
+pub fn AVB17221ADPEntityCapabilities::legacy_avc() -> Self
+pub fn AVB17221ADPEntityCapabilities::multiple_ptp_instances() -> Self
+pub fn AVB17221ADPEntityCapabilities::not_equal(Self, Self) -> Bool
+pub fn AVB17221ADPEntityCapabilities::op_ge(Self, Self) -> Bool
+pub fn AVB17221ADPEntityCapabilities::op_gt(Self, Self) -> Bool
+pub fn AVB17221ADPEntityCapabilities::op_le(Self, Self) -> Bool
+pub fn AVB17221ADPEntityCapabilities::op_lt(Self, Self) -> Bool
+pub fn AVB17221ADPEntityCapabilities::output(Self, &Logger) -> Unit
+pub fn AVB17221ADPEntityCapabilities::supports_ud_pv4_atdecc() -> Self
+pub fn AVB17221ADPEntityCapabilities::supports_ud_pv4_streaming() -> Self
+pub fn AVB17221ADPEntityCapabilities::supports_ud_pv6_atdecc() -> Self
+pub fn AVB17221ADPEntityCapabilities::supports_ud_pv6_streaming() -> Self
+pub fn AVB17221ADPEntityCapabilities::to_raw(Self) -> Int64
+pub fn AVB17221ADPEntityCapabilities::to_repr(Self) -> @debug.Repr
+pub fn AVB17221ADPEntityCapabilities::to_string(Self) -> String
+pub fn AVB17221ADPEntityCapabilities::vendor_unique_supported() -> Self
+pub impl Show for AVB17221ADPEntityCapabilities
+pub impl @Objc2Runtime.CEnum for AVB17221ADPEntityCapabilities
+
+pub enum AVB17221ADPListenerCapabilities {
+}
+pub fn AVB17221ADPListenerCapabilities::has_audio_sink() -> @Objc2Runtime.Bitflags[Self]
+pub fn AVB17221ADPListenerCapabilities::has_control_sink() -> @Objc2Runtime.Bitflags[Self]
+pub fn AVB17221ADPListenerCapabilities::has_media_clock_sink() -> @Objc2Runtime.Bitflags[Self]
+pub fn AVB17221ADPListenerCapabilities::has_midi_sink() -> @Objc2Runtime.Bitflags[Self]
+pub fn AVB17221ADPListenerCapabilities::has_other_sink() -> @Objc2Runtime.Bitflags[Self]
+pub fn AVB17221ADPListenerCapabilities::has_smpte_sink() -> @Objc2Runtime.Bitflags[Self]
+pub fn AVB17221ADPListenerCapabilities::has_video_sink() -> @Objc2Runtime.Bitflags[Self]
+pub fn AVB17221ADPListenerCapabilities::implemented() -> @Objc2Runtime.Bitflags[Self]
+
+pub enum AVB17221ADPTalkerCapabilities {
+}
+pub fn AVB17221ADPTalkerCapabilities::has_audio_source() -> @Objc2Runtime.Bitflags[Self]
+pub fn AVB17221ADPTalkerCapabilities::has_control_source() -> @Objc2Runtime.Bitflags[Self]
+pub fn AVB17221ADPTalkerCapabilities::has_media_clock_source() -> @Objc2Runtime.Bitflags[Self]
+pub fn AVB17221ADPTalkerCapabilities::has_midi_source() -> @Objc2Runtime.Bitflags[Self]
+pub fn AVB17221ADPTalkerCapabilities::has_other_source() -> @Objc2Runtime.Bitflags[Self]
+pub fn AVB17221ADPTalkerCapabilities::has_smpte_source() -> @Objc2Runtime.Bitflags[Self]
+pub fn AVB17221ADPTalkerCapabilities::has_video_source() -> @Objc2Runtime.Bitflags[Self]
+pub fn AVB17221ADPTalkerCapabilities::implemented() -> @Objc2Runtime.Bitflags[Self]
+
+pub struct AVB17221AECPAEMMessage(@Objc2Runtime.Object)
+pub fn AVB17221AECPAEMMessage::access_instance_variables_directly() -> Bool
+pub fn AVB17221AECPAEMMessage::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn AVB17221AECPAEMMessage::alloc() -> Self
+pub fn AVB17221AECPAEMMessage::as_avb17221aecpaemmessage(Self) -> Self
+pub fn AVB17221AECPAEMMessage::as_avb17221aecpmessage(Self) -> AVB17221AECPMessage
+pub fn AVB17221AECPAEMMessage::as_nsobject(Self) -> @Foundation.NSObject
+pub fn AVB17221AECPAEMMessage::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] AVB17221AECPAEMMessage::automatically_notifies_observers_for_key(S) -> Bool
+pub fn AVB17221AECPAEMMessage::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn AVB17221AECPAEMMessage::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] AVB17221AECPAEMMessage::cast(S) -> Self?
+pub fn AVB17221AECPAEMMessage::class() -> @Objc2Runtime.Class
+pub fn AVB17221AECPAEMMessage::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn AVB17221AECPAEMMessage::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn AVB17221AECPAEMMessage::command_message() -> Self
+pub fn AVB17221AECPAEMMessage::command_specific_data(Self) -> @Foundation.NSData?
+pub fn AVB17221AECPAEMMessage::command_type(Self) -> AVB17221AEMCommandType
+pub fn AVB17221AECPAEMMessage::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn AVB17221AECPAEMMessage::debug_description() -> String?
+pub fn AVB17221AECPAEMMessage::description() -> String?
+pub fn AVB17221AECPAEMMessage::equal(Self, Self) -> Bool
+pub fn AVB17221AECPAEMMessage::error_for_status_code(Int32) -> @Foundation.NSError?
+pub fn AVB17221AECPAEMMessage::from_object(@Objc2Runtime.Object) -> Self
+pub fn AVB17221AECPAEMMessage::hash() -> UInt64
+pub fn AVB17221AECPAEMMessage::hash_combine(Self, Hasher) -> Unit
+pub fn AVB17221AECPAEMMessage::init(Self) -> Self
+pub fn AVB17221AECPAEMMessage::initialize() -> Unit
+pub fn AVB17221AECPAEMMessage::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn AVB17221AECPAEMMessage::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn AVB17221AECPAEMMessage::is_controller_request(Self) -> Bool
+pub fn AVB17221AECPAEMMessage::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn AVB17221AECPAEMMessage::is_unsolicited(Self) -> Bool
+pub fn[S : @Foundation.ToNSString] AVB17221AECPAEMMessage::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn AVB17221AECPAEMMessage::load() -> Unit
+pub fn AVB17221AECPAEMMessage::new() -> Self
+pub fn AVB17221AECPAEMMessage::not_equal(Self, Self) -> Bool
+pub fn AVB17221AECPAEMMessage::output(Self, &Logger) -> Unit
+pub fn AVB17221AECPAEMMessage::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn AVB17221AECPAEMMessage::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn AVB17221AECPAEMMessage::response_message() -> Self
+pub fn AVB17221AECPAEMMessage::response_message_from_command_message(Self) -> Self
+pub fn AVB17221AECPAEMMessage::set_command_specific_data(Self, @Foundation.NSData?) -> Unit
+pub fn AVB17221AECPAEMMessage::set_command_type(Self, AVB17221AEMCommandType) -> Unit
+pub fn AVB17221AECPAEMMessage::set_controller_request(Self, Bool) -> Unit
+pub fn[S : @Foundation.ToNSString] AVB17221AECPAEMMessage::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn AVB17221AECPAEMMessage::set_unsolicited(Self, Bool) -> Unit
+pub fn AVB17221AECPAEMMessage::set_version(Int64) -> Unit
+pub fn AVB17221AECPAEMMessage::static_class() -> @Objc2Runtime.Class?
+pub fn AVB17221AECPAEMMessage::superclass() -> @Objc2Runtime.Class
+pub fn AVB17221AECPAEMMessage::tap(Self, (Self) -> Unit) -> Self
+pub fn AVB17221AECPAEMMessage::to_string(Self) -> String
+pub fn AVB17221AECPAEMMessage::use_stored_accessor() -> Bool
+pub fn AVB17221AECPAEMMessage::version() -> Int64
+pub impl Eq for AVB17221AECPAEMMessage
+pub impl Hash for AVB17221AECPAEMMessage
+pub impl Show for AVB17221AECPAEMMessage
+pub impl IsAVB17221AECPAEMMessage for AVB17221AECPAEMMessage
+pub impl IsAVB17221AECPMessage for AVB17221AECPAEMMessage
+pub impl @Foundation.IsNSObject for AVB17221AECPAEMMessage
+pub impl @Objc2Runtime.ObjCObject for AVB17221AECPAEMMessage
+
+pub struct AVB17221AECPAVCMessage(@Objc2Runtime.Object)
+pub fn AVB17221AECPAVCMessage::access_instance_variables_directly() -> Bool
+pub fn AVB17221AECPAVCMessage::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn AVB17221AECPAVCMessage::alloc() -> Self
+pub fn AVB17221AECPAVCMessage::as_avb17221aecpavcmessage(Self) -> Self
+pub fn AVB17221AECPAVCMessage::as_avb17221aecpmessage(Self) -> AVB17221AECPMessage
+pub fn AVB17221AECPAVCMessage::as_nsobject(Self) -> @Foundation.NSObject
+pub fn AVB17221AECPAVCMessage::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] AVB17221AECPAVCMessage::automatically_notifies_observers_for_key(S) -> Bool
+pub fn AVB17221AECPAVCMessage::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn AVB17221AECPAVCMessage::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] AVB17221AECPAVCMessage::cast(S) -> Self?
+pub fn AVB17221AECPAVCMessage::class() -> @Objc2Runtime.Class
+pub fn AVB17221AECPAVCMessage::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn AVB17221AECPAVCMessage::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn AVB17221AECPAVCMessage::command_response(Self) -> @Foundation.NSData?
+pub fn AVB17221AECPAVCMessage::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn AVB17221AECPAVCMessage::debug_description() -> String?
+pub fn AVB17221AECPAVCMessage::description() -> String?
+pub fn AVB17221AECPAVCMessage::equal(Self, Self) -> Bool
+pub fn AVB17221AECPAVCMessage::error_for_status_code(Int32) -> @Foundation.NSError?
+pub fn AVB17221AECPAVCMessage::from_object(@Objc2Runtime.Object) -> Self
+pub fn AVB17221AECPAVCMessage::hash() -> UInt64
+pub fn AVB17221AECPAVCMessage::hash_combine(Self, Hasher) -> Unit
+pub fn AVB17221AECPAVCMessage::init(Self) -> Self
+pub fn AVB17221AECPAVCMessage::initialize() -> Unit
+pub fn AVB17221AECPAVCMessage::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn AVB17221AECPAVCMessage::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn AVB17221AECPAVCMessage::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] AVB17221AECPAVCMessage::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn AVB17221AECPAVCMessage::load() -> Unit
+pub fn AVB17221AECPAVCMessage::new() -> Self
+pub fn AVB17221AECPAVCMessage::not_equal(Self, Self) -> Bool
+pub fn AVB17221AECPAVCMessage::output(Self, &Logger) -> Unit
+pub fn AVB17221AECPAVCMessage::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn AVB17221AECPAVCMessage::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn AVB17221AECPAVCMessage::set_command_response(Self, @Foundation.NSData?) -> Unit
+pub fn[S : @Foundation.ToNSString] AVB17221AECPAVCMessage::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn AVB17221AECPAVCMessage::set_version(Int64) -> Unit
+pub fn AVB17221AECPAVCMessage::static_class() -> @Objc2Runtime.Class?
+pub fn AVB17221AECPAVCMessage::superclass() -> @Objc2Runtime.Class
+pub fn AVB17221AECPAVCMessage::tap(Self, (Self) -> Unit) -> Self
+pub fn AVB17221AECPAVCMessage::to_string(Self) -> String
+pub fn AVB17221AECPAVCMessage::use_stored_accessor() -> Bool
+pub fn AVB17221AECPAVCMessage::version() -> Int64
+pub impl Eq for AVB17221AECPAVCMessage
+pub impl Hash for AVB17221AECPAVCMessage
+pub impl Show for AVB17221AECPAVCMessage
+pub impl IsAVB17221AECPAVCMessage for AVB17221AECPAVCMessage
+pub impl IsAVB17221AECPMessage for AVB17221AECPAVCMessage
+pub impl @Foundation.IsNSObject for AVB17221AECPAVCMessage
+pub impl @Objc2Runtime.ObjCObject for AVB17221AECPAVCMessage
+
+pub struct AVB17221AECPAddressAccessMessage(@Objc2Runtime.Object)
+pub fn AVB17221AECPAddressAccessMessage::access_instance_variables_directly() -> Bool
+pub fn AVB17221AECPAddressAccessMessage::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn AVB17221AECPAddressAccessMessage::alloc() -> Self
+pub fn AVB17221AECPAddressAccessMessage::as_avb17221aecpaddressaccessmessage(Self) -> Self
+pub fn AVB17221AECPAddressAccessMessage::as_avb17221aecpmessage(Self) -> AVB17221AECPMessage
+pub fn AVB17221AECPAddressAccessMessage::as_nsobject(Self) -> @Foundation.NSObject
+pub fn AVB17221AECPAddressAccessMessage::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] AVB17221AECPAddressAccessMessage::automatically_notifies_observers_for_key(S) -> Bool
+pub fn AVB17221AECPAddressAccessMessage::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn AVB17221AECPAddressAccessMessage::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] AVB17221AECPAddressAccessMessage::cast(S) -> Self?
+pub fn AVB17221AECPAddressAccessMessage::class() -> @Objc2Runtime.Class
+pub fn AVB17221AECPAddressAccessMessage::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn AVB17221AECPAddressAccessMessage::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn AVB17221AECPAddressAccessMessage::command_message() -> Self
+pub fn AVB17221AECPAddressAccessMessage::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn AVB17221AECPAddressAccessMessage::debug_description() -> String?
+pub fn AVB17221AECPAddressAccessMessage::description() -> String?
+pub fn AVB17221AECPAddressAccessMessage::equal(Self, Self) -> Bool
+pub fn AVB17221AECPAddressAccessMessage::error_for_status_code(Int32) -> @Foundation.NSError?
+pub fn AVB17221AECPAddressAccessMessage::from_object(@Objc2Runtime.Object) -> Self
+pub fn AVB17221AECPAddressAccessMessage::hash() -> UInt64
+pub fn AVB17221AECPAddressAccessMessage::hash_combine(Self, Hasher) -> Unit
+pub fn AVB17221AECPAddressAccessMessage::init(Self) -> Self
+pub fn AVB17221AECPAddressAccessMessage::initialize() -> Unit
+pub fn AVB17221AECPAddressAccessMessage::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn AVB17221AECPAddressAccessMessage::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn AVB17221AECPAddressAccessMessage::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] AVB17221AECPAddressAccessMessage::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn AVB17221AECPAddressAccessMessage::load() -> Unit
+pub fn AVB17221AECPAddressAccessMessage::new() -> Self
+pub fn AVB17221AECPAddressAccessMessage::not_equal(Self, Self) -> Bool
+pub fn AVB17221AECPAddressAccessMessage::output(Self, &Logger) -> Unit
+pub fn AVB17221AECPAddressAccessMessage::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn AVB17221AECPAddressAccessMessage::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn AVB17221AECPAddressAccessMessage::response_message() -> Self
+pub fn[S : @Foundation.ToNSString] AVB17221AECPAddressAccessMessage::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn AVB17221AECPAddressAccessMessage::set_tlvs(Self, @Foundation.NSArrayOf[AVB17221AECPAddressAccessTLV]?) -> Unit
+pub fn AVB17221AECPAddressAccessMessage::set_version(Int64) -> Unit
+pub fn AVB17221AECPAddressAccessMessage::static_class() -> @Objc2Runtime.Class?
+pub fn AVB17221AECPAddressAccessMessage::superclass() -> @Objc2Runtime.Class
+pub fn AVB17221AECPAddressAccessMessage::tap(Self, (Self) -> Unit) -> Self
+pub fn AVB17221AECPAddressAccessMessage::tlvs(Self) -> @Foundation.NSArrayOf[AVB17221AECPAddressAccessTLV]?
+pub fn AVB17221AECPAddressAccessMessage::to_string(Self) -> String
+pub fn AVB17221AECPAddressAccessMessage::use_stored_accessor() -> Bool
+pub fn AVB17221AECPAddressAccessMessage::version() -> Int64
+pub impl Eq for AVB17221AECPAddressAccessMessage
+pub impl Hash for AVB17221AECPAddressAccessMessage
+pub impl Show for AVB17221AECPAddressAccessMessage
+pub impl IsAVB17221AECPAddressAccessMessage for AVB17221AECPAddressAccessMessage
+pub impl IsAVB17221AECPMessage for AVB17221AECPAddressAccessMessage
+pub impl @Foundation.IsNSObject for AVB17221AECPAddressAccessMessage
+pub impl @Objc2Runtime.ObjCObject for AVB17221AECPAddressAccessMessage
+
+pub struct AVB17221AECPAddressAccessTLV(@Objc2Runtime.Object)
+pub fn AVB17221AECPAddressAccessTLV::access_instance_variables_directly() -> Bool
+pub fn AVB17221AECPAddressAccessTLV::address(Self) -> UInt64
+pub fn AVB17221AECPAddressAccessTLV::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn AVB17221AECPAddressAccessTLV::alloc() -> Self
+pub fn AVB17221AECPAddressAccessTLV::as_avb17221aecpaddressaccesstlv(Self) -> Self
+pub fn AVB17221AECPAddressAccessTLV::as_nsobject(Self) -> @Foundation.NSObject
+pub fn AVB17221AECPAddressAccessTLV::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] AVB17221AECPAddressAccessTLV::automatically_notifies_observers_for_key(S) -> Bool
+pub fn AVB17221AECPAddressAccessTLV::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn AVB17221AECPAddressAccessTLV::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] AVB17221AECPAddressAccessTLV::cast(S) -> Self?
+pub fn AVB17221AECPAddressAccessTLV::class() -> @Objc2Runtime.Class
+pub fn AVB17221AECPAddressAccessTLV::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn AVB17221AECPAddressAccessTLV::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn AVB17221AECPAddressAccessTLV::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn AVB17221AECPAddressAccessTLV::debug_description() -> String?
+pub fn AVB17221AECPAddressAccessTLV::description() -> String?
+pub fn AVB17221AECPAddressAccessTLV::equal(Self, Self) -> Bool
+pub fn AVB17221AECPAddressAccessTLV::from_object(@Objc2Runtime.Object) -> Self
+pub fn AVB17221AECPAddressAccessTLV::hash() -> UInt64
+pub fn AVB17221AECPAddressAccessTLV::hash_combine(Self, Hasher) -> Unit
+pub fn AVB17221AECPAddressAccessTLV::init(Self) -> Self
+pub fn AVB17221AECPAddressAccessTLV::initialize() -> Unit
+pub fn AVB17221AECPAddressAccessTLV::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn AVB17221AECPAddressAccessTLV::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn AVB17221AECPAddressAccessTLV::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] AVB17221AECPAddressAccessTLV::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn AVB17221AECPAddressAccessTLV::load() -> Unit
+pub fn AVB17221AECPAddressAccessTLV::memory_data(Self) -> @Foundation.NSData?
+pub fn AVB17221AECPAddressAccessTLV::mode(Self) -> Int32
+pub fn AVB17221AECPAddressAccessTLV::new() -> Self
+pub fn AVB17221AECPAddressAccessTLV::not_equal(Self, Self) -> Bool
+pub fn AVB17221AECPAddressAccessTLV::output(Self, &Logger) -> Unit
+pub fn AVB17221AECPAddressAccessTLV::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn AVB17221AECPAddressAccessTLV::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn AVB17221AECPAddressAccessTLV::set_address(Self, UInt64) -> Unit
+pub fn[S : @Foundation.ToNSString] AVB17221AECPAddressAccessTLV::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn AVB17221AECPAddressAccessTLV::set_memory_data(Self, @Foundation.NSData?) -> Unit
+pub fn AVB17221AECPAddressAccessTLV::set_mode(Self, Int32) -> Unit
+pub fn AVB17221AECPAddressAccessTLV::set_version(Int64) -> Unit
+pub fn AVB17221AECPAddressAccessTLV::static_class() -> @Objc2Runtime.Class?
+pub fn AVB17221AECPAddressAccessTLV::superclass() -> @Objc2Runtime.Class
+pub fn AVB17221AECPAddressAccessTLV::tap(Self, (Self) -> Unit) -> Self
+pub fn AVB17221AECPAddressAccessTLV::to_string(Self) -> String
+pub fn AVB17221AECPAddressAccessTLV::use_stored_accessor() -> Bool
+pub fn AVB17221AECPAddressAccessTLV::version() -> Int64
+pub impl Eq for AVB17221AECPAddressAccessTLV
+pub impl Hash for AVB17221AECPAddressAccessTLV
+pub impl Show for AVB17221AECPAddressAccessTLV
+pub impl IsAVB17221AECPAddressAccessTLV for AVB17221AECPAddressAccessTLV
+pub impl @Foundation.IsNSObject for AVB17221AECPAddressAccessTLV
+pub impl @Objc2Runtime.ObjCObject for AVB17221AECPAddressAccessTLV
+
+pub struct AVB17221AECPClient(@Objc2Runtime.Object)
+pub fn AVB17221AECPClient::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn AVB17221AECPClient::aecp_did_receive_command(Self, AVB17221AECPMessage, on_interface~ : AVB17221AECPInterface) -> Bool
+pub fn AVB17221AECPClient::aecp_did_receive_response(Self, AVB17221AECPMessage, on_interface~ : AVB17221AECPInterface) -> Bool
+pub fn AVB17221AECPClient::as_avb17221aecpclient(Self) -> Self
+pub fn AVB17221AECPClient::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Objc2Runtime.ObjCObject] AVB17221AECPClient::cast(S) -> Self?
+pub fn AVB17221AECPClient::equal(Self, Self) -> Bool
+pub fn AVB17221AECPClient::from_object(@Objc2Runtime.Object) -> Self
+pub fn AVB17221AECPClient::hash(Self) -> Int32
+pub fn AVB17221AECPClient::hash_combine(Self, Hasher) -> Unit
+pub fn AVB17221AECPClient::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
+pub fn AVB17221AECPClient::not_equal(Self, Self) -> Bool
+pub fn AVB17221AECPClient::on_aecp_did_receive_command(@Objc2Runtime.ClassDecl, (Self, AVB17221AECPMessage, AVB17221AECPInterface) -> Bool) -> @Objc2Runtime.ClassDecl
+pub fn AVB17221AECPClient::on_aecp_did_receive_response(@Objc2Runtime.ClassDecl, (Self, AVB17221AECPMessage, AVB17221AECPInterface) -> Bool) -> @Objc2Runtime.ClassDecl
+pub fn AVB17221AECPClient::output(Self, &Logger) -> Unit
+pub fn AVB17221AECPClient::static_class() -> @Objc2Runtime.Class?
+pub fn AVB17221AECPClient::tap(Self, (Self) -> Unit) -> Self
+pub fn AVB17221AECPClient::to_string(Self) -> String
+pub impl Eq for AVB17221AECPClient
+pub impl Hash for AVB17221AECPClient
+pub impl Show for AVB17221AECPClient
+pub impl IsAVB17221AECPClient for AVB17221AECPClient
+pub impl @Objc2Runtime.ObjCObject for AVB17221AECPClient
+
+pub struct AVB17221AECPInterface(@Objc2Runtime.Object)
+pub fn AVB17221AECPInterface::access_instance_variables_directly() -> Bool
+pub fn AVB17221AECPInterface::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn AVB17221AECPInterface::aecp_interface_with_interface(AVBInterface) -> Self?
+pub fn[S : @Foundation.ToNSString] AVB17221AECPInterface::aecp_interface_with_interface_named(S) -> Self?
+pub fn AVB17221AECPInterface::alloc() -> Self
+pub fn AVB17221AECPInterface::as_avb17221aecpinterface(Self) -> Self
+pub fn AVB17221AECPInterface::as_avb1722controlinterface(Self) -> AVB1722ControlInterface
+pub fn AVB17221AECPInterface::as_nsobject(Self) -> @Foundation.NSObject
+pub fn AVB17221AECPInterface::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] AVB17221AECPInterface::automatically_notifies_observers_for_key(S) -> Bool
+pub fn AVB17221AECPInterface::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn AVB17221AECPInterface::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] AVB17221AECPInterface::cast(S) -> Self?
+pub fn AVB17221AECPInterface::class() -> @Objc2Runtime.Class
+pub fn AVB17221AECPInterface::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn AVB17221AECPInterface::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn AVB17221AECPInterface::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn AVB17221AECPInterface::debug_description() -> String?
+pub fn AVB17221AECPInterface::description() -> String?
+pub fn AVB17221AECPInterface::equal(Self, Self) -> Bool
+pub fn AVB17221AECPInterface::from_object(@Objc2Runtime.Object) -> Self
+pub fn AVB17221AECPInterface::hash() -> UInt64
+pub fn AVB17221AECPInterface::hash_combine(Self, Hasher) -> Unit
+pub fn AVB17221AECPInterface::init(Self) -> Self
+pub fn AVB17221AECPInterface::init_with_interface(Self, AVBInterface) -> Self?
+pub fn[S : @Foundation.ToNSString] AVB17221AECPInterface::init_with_interface_name(Self, S) -> Self?
+pub fn AVB17221AECPInterface::initialize() -> Unit
+pub fn AVB17221AECPInterface::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn AVB17221AECPInterface::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn AVB17221AECPInterface::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] AVB17221AECPInterface::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn AVB17221AECPInterface::load() -> Unit
+pub fn AVB17221AECPInterface::new() -> Self
+pub fn AVB17221AECPInterface::new_with_interface(AVBInterface) -> Self?
+pub fn[S : @Foundation.ToNSString] AVB17221AECPInterface::new_with_interface_name(S) -> Self?
+pub fn AVB17221AECPInterface::not_equal(Self, Self) -> Bool
+pub fn AVB17221AECPInterface::output(Self, &Logger) -> Unit
+pub fn AVB17221AECPInterface::remove_command_handler_for_entity_id(Self, UInt64) -> Unit
+pub fn AVB17221AECPInterface::remove_response_handler_for_controller_entity_id(Self, UInt64) -> Unit
+pub fn AVB17221AECPInterface::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn AVB17221AECPInterface::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn AVB17221AECPInterface::send_command(Self, AVB17221AECPMessage, to_mac_address~ : AVBMACAddress, completion_handler~ : (@Objc2Runtime.CocoaError?, AVB17221AECPMessage?) -> Unit) -> Bool
+pub fn AVB17221AECPInterface::send_command_raw(Self, AVB17221AECPMessage, to_mac_address~ : AVBMACAddress, completion_handler~ : @Objc2Runtime.Block) -> Bool
+pub fn AVB17221AECPInterface::send_response(Self, AVB17221AECPMessage, to_mac_address~ : AVBMACAddress) -> Unit raise @Objc2Runtime.CocoaError
+pub fn AVB17221AECPInterface::send_vendor_unique_command(Self, AVB17221AECPVendorMessage, to_mac_address~ : AVBMACAddress, expect_response_within_timeout~ : Int64, completion_handler~ : (@Objc2Runtime.CocoaError?, AVB17221AECPMessage?) -> Unit) -> Bool
+pub fn AVB17221AECPInterface::send_vendor_unique_command_raw(Self, AVB17221AECPVendorMessage, to_mac_address~ : AVBMACAddress, expect_response_within_timeout~ : Int64, completion_handler~ : @Objc2Runtime.Block) -> Bool
+pub fn AVB17221AECPInterface::set_command_handler(Self, AVB17221AECPClient, for_entity_id~ : UInt64) -> Bool
+pub fn[S : @Foundation.ToNSString] AVB17221AECPInterface::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn AVB17221AECPInterface::set_response_handler(Self, AVB17221AECPClient, for_controller_entity_id~ : UInt64) -> Bool
+pub fn AVB17221AECPInterface::set_version(Int64) -> Unit
+pub fn AVB17221AECPInterface::static_class() -> @Objc2Runtime.Class?
+pub fn AVB17221AECPInterface::superclass() -> @Objc2Runtime.Class
+pub fn AVB17221AECPInterface::tap(Self, (Self) -> Unit) -> Self
+pub fn AVB17221AECPInterface::to_string(Self) -> String
+pub fn AVB17221AECPInterface::use_stored_accessor() -> Bool
+pub fn AVB17221AECPInterface::version() -> Int64
+pub impl Eq for AVB17221AECPInterface
+pub impl Hash for AVB17221AECPInterface
+pub impl Show for AVB17221AECPInterface
+pub impl IsAVB17221AECPInterface for AVB17221AECPInterface
+pub impl IsAVB1722ControlInterface for AVB17221AECPInterface
+pub impl @Foundation.IsNSObject for AVB17221AECPInterface
+pub impl @Objc2Runtime.ObjCObject for AVB17221AECPInterface
+
+pub struct AVB17221AECPMessage(@Objc2Runtime.Object)
+pub fn AVB17221AECPMessage::access_instance_variables_directly() -> Bool
+pub fn AVB17221AECPMessage::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn AVB17221AECPMessage::alloc() -> Self
+pub fn AVB17221AECPMessage::as_avb17221aecpmessage(Self) -> Self
+pub fn AVB17221AECPMessage::as_nsobject(Self) -> @Foundation.NSObject
+pub fn AVB17221AECPMessage::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] AVB17221AECPMessage::automatically_notifies_observers_for_key(S) -> Bool
+pub fn AVB17221AECPMessage::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn AVB17221AECPMessage::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] AVB17221AECPMessage::cast(S) -> Self?
+pub fn AVB17221AECPMessage::class() -> @Objc2Runtime.Class
+pub fn AVB17221AECPMessage::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn AVB17221AECPMessage::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn AVB17221AECPMessage::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn AVB17221AECPMessage::controller_entity_id(Self) -> UInt64
+pub fn AVB17221AECPMessage::debug_description() -> String?
+pub fn AVB17221AECPMessage::description() -> String?
+pub fn AVB17221AECPMessage::equal(Self, Self) -> Bool
+pub fn AVB17221AECPMessage::error_for_status_code(Int32) -> @Foundation.NSError?
+pub fn AVB17221AECPMessage::error_for_status_code_2(Self) -> @Foundation.NSError?
+pub fn AVB17221AECPMessage::from_object(@Objc2Runtime.Object) -> Self
+pub fn AVB17221AECPMessage::hash() -> UInt64
+pub fn AVB17221AECPMessage::hash_combine(Self, Hasher) -> Unit
+pub fn AVB17221AECPMessage::init(Self) -> Self
+pub fn AVB17221AECPMessage::initialize() -> Unit
+pub fn AVB17221AECPMessage::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn AVB17221AECPMessage::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn AVB17221AECPMessage::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] AVB17221AECPMessage::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn AVB17221AECPMessage::load() -> Unit
+pub fn AVB17221AECPMessage::message_type(Self) -> Int32
+pub fn AVB17221AECPMessage::new() -> Self
+pub fn AVB17221AECPMessage::not_equal(Self, Self) -> Bool
+pub fn AVB17221AECPMessage::output(Self, &Logger) -> Unit
+pub fn AVB17221AECPMessage::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn AVB17221AECPMessage::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn AVB17221AECPMessage::sequence_id(Self) -> UInt16
+pub fn AVB17221AECPMessage::set_controller_entity_id(Self, UInt64) -> Unit
+pub fn[S : @Foundation.ToNSString] AVB17221AECPMessage::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn AVB17221AECPMessage::set_message_type(Self, Int32) -> Unit
+pub fn AVB17221AECPMessage::set_sequence_id(Self, UInt16) -> Unit
+pub fn AVB17221AECPMessage::set_source_mac(Self, AVBMACAddress) -> Unit
+pub fn AVB17221AECPMessage::set_status(Self, Int32) -> Unit
+pub fn AVB17221AECPMessage::set_target_entity_id(Self, UInt64) -> Unit
+pub fn AVB17221AECPMessage::set_version(Int64) -> Unit
+pub fn AVB17221AECPMessage::source_mac(Self) -> AVBMACAddress
+pub fn AVB17221AECPMessage::static_class() -> @Objc2Runtime.Class?
+pub fn AVB17221AECPMessage::status(Self) -> Int32
+pub fn AVB17221AECPMessage::superclass() -> @Objc2Runtime.Class
+pub fn AVB17221AECPMessage::tap(Self, (Self) -> Unit) -> Self
+pub fn AVB17221AECPMessage::target_entity_id(Self) -> UInt64
+pub fn AVB17221AECPMessage::to_string(Self) -> String
+pub fn AVB17221AECPMessage::use_stored_accessor() -> Bool
+pub fn AVB17221AECPMessage::version() -> Int64
+pub impl Eq for AVB17221AECPMessage
+pub impl Hash for AVB17221AECPMessage
+pub impl Show for AVB17221AECPMessage
+pub impl IsAVB17221AECPMessage for AVB17221AECPMessage
+pub impl @Foundation.IsNSObject for AVB17221AECPMessage
+pub impl @Objc2Runtime.ObjCObject for AVB17221AECPMessage
+
+pub struct AVB17221AECPVendorMessage(@Objc2Runtime.Object)
+pub fn AVB17221AECPVendorMessage::access_instance_variables_directly() -> Bool
+pub fn AVB17221AECPVendorMessage::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn AVB17221AECPVendorMessage::alloc() -> Self
+pub fn AVB17221AECPVendorMessage::as_avb17221aecpmessage(Self) -> AVB17221AECPMessage
+pub fn AVB17221AECPVendorMessage::as_avb17221aecpvendormessage(Self) -> Self
+pub fn AVB17221AECPVendorMessage::as_nsobject(Self) -> @Foundation.NSObject
+pub fn AVB17221AECPVendorMessage::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] AVB17221AECPVendorMessage::automatically_notifies_observers_for_key(S) -> Bool
+pub fn AVB17221AECPVendorMessage::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn AVB17221AECPVendorMessage::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] AVB17221AECPVendorMessage::cast(S) -> Self?
+pub fn AVB17221AECPVendorMessage::class() -> @Objc2Runtime.Class
+pub fn AVB17221AECPVendorMessage::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn AVB17221AECPVendorMessage::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn AVB17221AECPVendorMessage::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn AVB17221AECPVendorMessage::debug_description() -> String?
+pub fn AVB17221AECPVendorMessage::description() -> String?
+pub fn AVB17221AECPVendorMessage::equal(Self, Self) -> Bool
+pub fn AVB17221AECPVendorMessage::error_for_status_code(Int32) -> @Foundation.NSError?
+pub fn AVB17221AECPVendorMessage::from_object(@Objc2Runtime.Object) -> Self
+pub fn AVB17221AECPVendorMessage::hash() -> UInt64
+pub fn AVB17221AECPVendorMessage::hash_combine(Self, Hasher) -> Unit
+pub fn AVB17221AECPVendorMessage::init(Self) -> Self
+pub fn AVB17221AECPVendorMessage::initialize() -> Unit
+pub fn AVB17221AECPVendorMessage::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn AVB17221AECPVendorMessage::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn AVB17221AECPVendorMessage::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] AVB17221AECPVendorMessage::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn AVB17221AECPVendorMessage::load() -> Unit
+pub fn AVB17221AECPVendorMessage::new() -> Self
+pub fn AVB17221AECPVendorMessage::not_equal(Self, Self) -> Bool
+pub fn AVB17221AECPVendorMessage::output(Self, &Logger) -> Unit
+pub fn AVB17221AECPVendorMessage::protocol_id(Self) -> UInt64
+pub fn AVB17221AECPVendorMessage::protocol_specific_data(Self) -> @Foundation.NSData?
+pub fn AVB17221AECPVendorMessage::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn AVB17221AECPVendorMessage::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] AVB17221AECPVendorMessage::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn AVB17221AECPVendorMessage::set_protocol_id(Self, UInt64) -> Unit
+pub fn AVB17221AECPVendorMessage::set_protocol_specific_data(Self, @Foundation.NSData?) -> Unit
+pub fn AVB17221AECPVendorMessage::set_version(Int64) -> Unit
+pub fn AVB17221AECPVendorMessage::static_class() -> @Objc2Runtime.Class?
+pub fn AVB17221AECPVendorMessage::superclass() -> @Objc2Runtime.Class
+pub fn AVB17221AECPVendorMessage::tap(Self, (Self) -> Unit) -> Self
+pub fn AVB17221AECPVendorMessage::to_string(Self) -> String
+pub fn AVB17221AECPVendorMessage::use_stored_accessor() -> Bool
+pub fn AVB17221AECPVendorMessage::version() -> Int64
+pub impl Eq for AVB17221AECPVendorMessage
+pub impl Hash for AVB17221AECPVendorMessage
+pub impl Show for AVB17221AECPVendorMessage
+pub impl IsAVB17221AECPMessage for AVB17221AECPVendorMessage
+pub impl IsAVB17221AECPVendorMessage for AVB17221AECPVendorMessage
+pub impl @Foundation.IsNSObject for AVB17221AECPVendorMessage
+pub impl @Objc2Runtime.ObjCObject for AVB17221AECPVendorMessage
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct AVB17221AEMCommandType(UInt16)
+pub fn AVB17221AEMCommandType::abort_operation() -> Self
+pub fn AVB17221AEMCommandType::acquire_entity() -> Self
+pub fn AVB17221AEMCommandType::add_audio_mapping() -> Self
+pub fn AVB17221AEMCommandType::add_sensor_mapping() -> Self
+pub fn AVB17221AEMCommandType::add_video_mapping() -> Self
+pub fn AVB17221AEMCommandType::authenticate() -> Self
+pub fn AVB17221AEMCommandType::authentication_add_key() -> Self
+pub fn AVB17221AEMCommandType::authentication_add_key_nonce() -> Self
+pub fn AVB17221AEMCommandType::authentication_add_key_to_chain() -> Self
+pub fn AVB17221AEMCommandType::authentication_add_token() -> Self
+pub fn AVB17221AEMCommandType::authentication_delete_key() -> Self
+pub fn AVB17221AEMCommandType::authentication_delete_key_from_chain() -> Self
+pub fn AVB17221AEMCommandType::authentication_delete_token() -> Self
+pub fn AVB17221AEMCommandType::authentication_get_identity() -> Self
+pub fn AVB17221AEMCommandType::authentication_get_key() -> Self
+pub fn AVB17221AEMCommandType::authentication_get_key_list() -> Self
+pub fn AVB17221AEMCommandType::authentication_get_keychain_list() -> Self
+pub fn AVB17221AEMCommandType::authentication_get_nonce() -> Self
+pub fn AVB17221AEMCommandType::compare(Self, Self) -> Int32
+pub fn AVB17221AEMCommandType::controller_available() -> Self
+pub fn AVB17221AEMCommandType::deauthenticate() -> Self
+pub fn AVB17221AEMCommandType::decrement_control() -> Self
+pub fn AVB17221AEMCommandType::deregister_unsolicited_notification() -> Self
+pub fn AVB17221AEMCommandType::disable_stream_encryption() -> Self
+pub fn AVB17221AEMCommandType::disable_transport_security() -> Self
+pub fn AVB17221AEMCommandType::enable_stream_encryption() -> Self
+pub fn AVB17221AEMCommandType::enable_transport_security() -> Self
+pub fn AVB17221AEMCommandType::entity_available() -> Self
+pub fn AVB17221AEMCommandType::equal(Self, Self) -> Bool
+pub fn AVB17221AEMCommandType::from_raw(Int64) -> Self
+pub fn AVB17221AEMCommandType::get_as_path() -> Self
+pub fn AVB17221AEMCommandType::get_association_id() -> Self
+pub fn AVB17221AEMCommandType::get_audio_map() -> Self
+pub fn AVB17221AEMCommandType::get_avb_info() -> Self
+pub fn AVB17221AEMCommandType::get_clock_source() -> Self
+pub fn AVB17221AEMCommandType::get_configuration() -> Self
+pub fn AVB17221AEMCommandType::get_control() -> Self
+pub fn AVB17221AEMCommandType::get_counters() -> Self
+pub fn AVB17221AEMCommandType::get_dynamic_info() -> Self
+pub fn AVB17221AEMCommandType::get_matrix() -> Self
+pub fn AVB17221AEMCommandType::get_max_transit_time() -> Self
+pub fn AVB17221AEMCommandType::get_memory_object_length() -> Self
+pub fn AVB17221AEMCommandType::get_mixer() -> Self
+pub fn AVB17221AEMCommandType::get_name() -> Self
+pub fn AVB17221AEMCommandType::get_path_latency() -> Self
+pub fn AVB17221AEMCommandType::get_ptp_instance_extended_info() -> Self
+pub fn AVB17221AEMCommandType::get_ptp_instance_grandmaster_info() -> Self
+pub fn AVB17221AEMCommandType::get_ptp_instance_info() -> Self
+pub fn AVB17221AEMCommandType::get_ptp_instance_path_count() -> Self
+pub fn AVB17221AEMCommandType::get_ptp_instance_path_trace() -> Self
+pub fn AVB17221AEMCommandType::get_ptp_instance_performance_monitoring_count() -> Self
+pub fn AVB17221AEMCommandType::get_ptp_instance_performance_monitoring_record() -> Self
+pub fn AVB17221AEMCommandType::get_ptp_port_current_intervals() -> Self
+pub fn AVB17221AEMCommandType::get_ptp_port_info() -> Self
+pub fn AVB17221AEMCommandType::get_ptp_port_initial_intervals() -> Self
+pub fn AVB17221AEMCommandType::get_ptp_port_overrides() -> Self
+pub fn AVB17221AEMCommandType::get_ptp_port_p_delay_monitoring_count() -> Self
+pub fn AVB17221AEMCommandType::get_ptp_port_p_delay_monitoring_record() -> Self
+pub fn AVB17221AEMCommandType::get_ptp_port_performance_monitoring_count() -> Self
+pub fn AVB17221AEMCommandType::get_ptp_port_performance_monitoring_record() -> Self
+pub fn AVB17221AEMCommandType::get_ptp_port_remote_intervals() -> Self
+pub fn AVB17221AEMCommandType::get_sampling_rate() -> Self
+pub fn AVB17221AEMCommandType::get_sampling_rate_range() -> Self
+pub fn AVB17221AEMCommandType::get_sensor_format() -> Self
+pub fn AVB17221AEMCommandType::get_sensor_map() -> Self
+pub fn AVB17221AEMCommandType::get_signal_selector() -> Self
+pub fn AVB17221AEMCommandType::get_stream_backup() -> Self
+pub fn AVB17221AEMCommandType::get_stream_format() -> Self
+pub fn AVB17221AEMCommandType::get_stream_info() -> Self
+pub fn AVB17221AEMCommandType::get_video_format() -> Self
+pub fn AVB17221AEMCommandType::get_video_map() -> Self
+pub fn AVB17221AEMCommandType::hash(Self) -> Int32
+pub fn AVB17221AEMCommandType::hash_combine(Self, Hasher) -> Unit
+pub fn AVB17221AEMCommandType::identify_notification() -> Self
+pub fn AVB17221AEMCommandType::increment_control() -> Self
+pub fn AVB17221AEMCommandType::lock_entity() -> Self
+pub fn AVB17221AEMCommandType::not_equal(Self, Self) -> Bool
+pub fn AVB17221AEMCommandType::op_ge(Self, Self) -> Bool
+pub fn AVB17221AEMCommandType::op_gt(Self, Self) -> Bool
+pub fn AVB17221AEMCommandType::op_le(Self, Self) -> Bool
+pub fn AVB17221AEMCommandType::op_lt(Self, Self) -> Bool
+pub fn AVB17221AEMCommandType::operation_status() -> Self
+pub fn AVB17221AEMCommandType::output(Self, &Logger) -> Unit
+pub fn AVB17221AEMCommandType::read_descriptor() -> Self
+pub fn AVB17221AEMCommandType::reboot() -> Self
+pub fn AVB17221AEMCommandType::register_unsolicited_notification() -> Self
+pub fn AVB17221AEMCommandType::remove_audio_mapping() -> Self
+pub fn AVB17221AEMCommandType::remove_sensor_mapping() -> Self
+pub fn AVB17221AEMCommandType::remove_video_mapping() -> Self
+pub fn AVB17221AEMCommandType::set_association_id() -> Self
+pub fn AVB17221AEMCommandType::set_clock_source() -> Self
+pub fn AVB17221AEMCommandType::set_configuration() -> Self
+pub fn AVB17221AEMCommandType::set_control() -> Self
+pub fn AVB17221AEMCommandType::set_matrix() -> Self
+pub fn AVB17221AEMCommandType::set_max_transit_time() -> Self
+pub fn AVB17221AEMCommandType::set_memory_object_length() -> Self
+pub fn AVB17221AEMCommandType::set_mixer() -> Self
+pub fn AVB17221AEMCommandType::set_name() -> Self
+pub fn AVB17221AEMCommandType::set_ptp_instance_info() -> Self
+pub fn AVB17221AEMCommandType::set_ptp_port_info() -> Self
+pub fn AVB17221AEMCommandType::set_ptp_port_initial_intervals() -> Self
+pub fn AVB17221AEMCommandType::set_ptp_port_overrides() -> Self
+pub fn AVB17221AEMCommandType::set_ptp_port_remote_intervals() -> Self
+pub fn AVB17221AEMCommandType::set_sampling_rate() -> Self
+pub fn AVB17221AEMCommandType::set_sampling_rate_range() -> Self
+pub fn AVB17221AEMCommandType::set_sensor_format() -> Self
+pub fn AVB17221AEMCommandType::set_signal_selector() -> Self
+pub fn AVB17221AEMCommandType::set_stream_backup() -> Self
+pub fn AVB17221AEMCommandType::set_stream_format() -> Self
+pub fn AVB17221AEMCommandType::set_stream_info() -> Self
+pub fn AVB17221AEMCommandType::set_video_format() -> Self
+pub fn AVB17221AEMCommandType::start_operation() -> Self
+pub fn AVB17221AEMCommandType::start_streaming() -> Self
+pub fn AVB17221AEMCommandType::stop_streaming() -> Self
+pub fn AVB17221AEMCommandType::to_raw(Self) -> Int64
+pub fn AVB17221AEMCommandType::to_repr(Self) -> @debug.Repr
+pub fn AVB17221AEMCommandType::to_string(Self) -> String
+pub fn AVB17221AEMCommandType::write_descriptor() -> Self
+pub impl Show for AVB17221AEMCommandType
+pub impl @Objc2Runtime.CEnum for AVB17221AEMCommandType
+
+pub struct AVB17221Entity(@Objc2Runtime.Object)
+pub fn AVB17221Entity::access_instance_variables_directly() -> Bool
+pub fn AVB17221Entity::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn AVB17221Entity::alloc() -> Self
+pub fn AVB17221Entity::as_avb17221entity(Self) -> Self
+pub fn AVB17221Entity::as_nsobject(Self) -> @Foundation.NSObject
+pub fn AVB17221Entity::as_object(Self) -> @Objc2Runtime.Object
+pub fn AVB17221Entity::association_id(Self) -> UInt64
+pub fn[S : @Foundation.ToNSString] AVB17221Entity::automatically_notifies_observers_for_key(S) -> Bool
+pub fn AVB17221Entity::available_index(Self) -> UInt32
+pub fn AVB17221Entity::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn AVB17221Entity::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] AVB17221Entity::cast(S) -> Self?
+pub fn AVB17221Entity::class() -> @Objc2Runtime.Class
+pub fn AVB17221Entity::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn AVB17221Entity::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn AVB17221Entity::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn AVB17221Entity::controller_capabilities(Self) -> @Objc2Runtime.Bitflags[AVB17221ADPControllerCapabilities]
+pub fn AVB17221Entity::current_configuration_index(Self) -> UInt16
+pub fn AVB17221Entity::debug_description() -> String?
+pub fn AVB17221Entity::description() -> String?
+pub fn AVB17221Entity::entity_capabilities(Self) -> AVB17221ADPEntityCapabilities
+pub fn AVB17221Entity::entity_discovery(Self) -> AVB17221EntityDiscovery?
+pub fn AVB17221Entity::entity_id(Self) -> UInt64
+pub fn AVB17221Entity::entity_model_id(Self) -> UInt64
+pub fn AVB17221Entity::equal(Self, Self) -> Bool
+pub fn AVB17221Entity::from_object(@Objc2Runtime.Object) -> Self
+pub fn AVB17221Entity::g_ptp_domain_number(Self) -> Int32
+pub fn AVB17221Entity::g_ptp_grandmaster_id(Self) -> UInt64
+pub fn AVB17221Entity::hash() -> UInt64
+pub fn AVB17221Entity::hash_combine(Self, Hasher) -> Unit
+pub fn AVB17221Entity::identify_control_index(Self) -> UInt16
+pub fn AVB17221Entity::init(Self) -> Self
+pub fn AVB17221Entity::initialize() -> Unit
+pub fn AVB17221Entity::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn AVB17221Entity::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn AVB17221Entity::interface_index(Self) -> UInt16
+pub fn AVB17221Entity::is_local_entity(Self) -> Bool
+pub fn AVB17221Entity::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] AVB17221Entity::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn AVB17221Entity::listener_capabilities(Self) -> @Objc2Runtime.Bitflags[AVB17221ADPListenerCapabilities]
+pub fn AVB17221Entity::listener_stream_sinks(Self) -> UInt16
+pub fn AVB17221Entity::load() -> Unit
+pub fn AVB17221Entity::mac_addresses(Self) -> @Foundation.NSArrayOf[AVBMACAddress]
+pub fn AVB17221Entity::new() -> Self
+pub fn AVB17221Entity::not_equal(Self, Self) -> Bool
+pub fn AVB17221Entity::output(Self, &Logger) -> Unit
+pub fn AVB17221Entity::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn AVB17221Entity::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn AVB17221Entity::set_association_id(Self, UInt64) -> Unit
+pub fn AVB17221Entity::set_available_index(Self, UInt32) -> Unit
+pub fn AVB17221Entity::set_controller_capabilities(Self, @Objc2Runtime.Bitflags[AVB17221ADPControllerCapabilities]) -> Unit
+pub fn AVB17221Entity::set_current_configuration_index(Self, UInt16) -> Unit
+pub fn AVB17221Entity::set_entity_capabilities(Self, AVB17221ADPEntityCapabilities) -> Unit
+pub fn AVB17221Entity::set_entity_discovery(Self, AVB17221EntityDiscovery?) -> Unit
+pub fn AVB17221Entity::set_entity_id(Self, UInt64) -> Unit
+pub fn AVB17221Entity::set_entity_model_id(Self, UInt64) -> Unit
+pub fn AVB17221Entity::set_gptp_domain_number(Self, Int32) -> Unit
+pub fn AVB17221Entity::set_gptp_grandmaster_id(Self, UInt64) -> Unit
+pub fn AVB17221Entity::set_identify_control_index(Self, UInt16) -> Unit
+pub fn AVB17221Entity::set_interface_index(Self, UInt16) -> Unit
+pub fn[S : @Foundation.ToNSString] AVB17221Entity::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn AVB17221Entity::set_listener_capabilities(Self, @Objc2Runtime.Bitflags[AVB17221ADPListenerCapabilities]) -> Unit
+pub fn AVB17221Entity::set_listener_stream_sinks(Self, UInt16) -> Unit
+pub fn AVB17221Entity::set_local_entity(Self, Bool) -> Unit
+pub fn AVB17221Entity::set_mac_addresses(Self, @Foundation.NSArrayOf[AVBMACAddress]) -> Unit
+pub fn AVB17221Entity::set_talker_capabilities(Self, @Objc2Runtime.Bitflags[AVB17221ADPTalkerCapabilities]) -> Unit
+pub fn AVB17221Entity::set_talker_stream_sources(Self, UInt16) -> Unit
+pub fn AVB17221Entity::set_time_to_live(Self, Int32) -> Unit
+pub fn AVB17221Entity::set_version(Int64) -> Unit
+pub fn AVB17221Entity::static_class() -> @Objc2Runtime.Class?
+pub fn AVB17221Entity::superclass() -> @Objc2Runtime.Class
+pub fn AVB17221Entity::talker_capabilities(Self) -> @Objc2Runtime.Bitflags[AVB17221ADPTalkerCapabilities]
+pub fn AVB17221Entity::talker_stream_sources(Self) -> UInt16
+pub fn AVB17221Entity::tap(Self, (Self) -> Unit) -> Self
+pub fn AVB17221Entity::time_to_live(Self) -> Int32
+pub fn AVB17221Entity::to_string(Self) -> String
+pub fn AVB17221Entity::use_stored_accessor() -> Bool
+pub fn AVB17221Entity::version() -> Int64
+pub impl Eq for AVB17221Entity
+pub impl Hash for AVB17221Entity
+pub impl Show for AVB17221Entity
+pub impl IsAVB17221Entity for AVB17221Entity
+pub impl @Foundation.IsNSObject for AVB17221Entity
+pub impl @Objc2Runtime.ObjCObject for AVB17221Entity
+
+pub struct AVB17221EntityDiscovery(@Objc2Runtime.Object)
+pub fn AVB17221EntityDiscovery::access_instance_variables_directly() -> Bool
+pub fn AVB17221EntityDiscovery::add_local_entity(Self, AVB17221Entity) -> Unit raise @Objc2Runtime.CocoaError
+pub fn AVB17221EntityDiscovery::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn AVB17221EntityDiscovery::alloc() -> Self
+pub fn AVB17221EntityDiscovery::as_avb17221entitydiscovery(Self) -> Self
+pub fn AVB17221EntityDiscovery::as_nsobject(Self) -> @Foundation.NSObject
+pub fn AVB17221EntityDiscovery::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] AVB17221EntityDiscovery::automatically_notifies_observers_for_key(S) -> Bool
+pub fn AVB17221EntityDiscovery::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn AVB17221EntityDiscovery::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] AVB17221EntityDiscovery::cast(S) -> Self?
+pub fn AVB17221EntityDiscovery::change_entity_with_entity_id(Self, UInt64, to_new_gptp_grandmaster_id~ : UInt64) -> Unit raise @Objc2Runtime.CocoaError
+pub fn AVB17221EntityDiscovery::class() -> @Objc2Runtime.Class
+pub fn AVB17221EntityDiscovery::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn AVB17221EntityDiscovery::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn AVB17221EntityDiscovery::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn AVB17221EntityDiscovery::debug_description() -> String?
+pub fn AVB17221EntityDiscovery::description() -> String?
+pub fn AVB17221EntityDiscovery::discover_entities(Self) -> Bool
+pub fn AVB17221EntityDiscovery::discover_entity(Self, UInt64) -> Bool
+pub fn AVB17221EntityDiscovery::discovery_delegate(Self) -> AVB17221EntityDiscoveryDelegate?
+pub fn AVB17221EntityDiscovery::equal(Self, Self) -> Bool
+pub fn AVB17221EntityDiscovery::from_object(@Objc2Runtime.Object) -> Self
+pub fn AVB17221EntityDiscovery::hash() -> UInt64
+pub fn AVB17221EntityDiscovery::hash_combine(Self, Hasher) -> Unit
+pub fn AVB17221EntityDiscovery::init(Self) -> Self
+pub fn[S : @Foundation.ToNSString] AVB17221EntityDiscovery::init_with_interface_name(Self, S) -> Self
+pub fn AVB17221EntityDiscovery::initialize() -> Unit
+pub fn AVB17221EntityDiscovery::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn AVB17221EntityDiscovery::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn AVB17221EntityDiscovery::interface(Self) -> AVBInterface?
+pub fn AVB17221EntityDiscovery::interface_name(Self) -> String
+pub fn AVB17221EntityDiscovery::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] AVB17221EntityDiscovery::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn AVB17221EntityDiscovery::load() -> Unit
+pub fn AVB17221EntityDiscovery::new() -> Self
+pub fn[S : @Foundation.ToNSString] AVB17221EntityDiscovery::new_with_interface_name(S) -> Self
+pub fn AVB17221EntityDiscovery::not_equal(Self, Self) -> Bool
+pub fn AVB17221EntityDiscovery::output(Self, &Logger) -> Unit
+pub fn AVB17221EntityDiscovery::prime_iterators(Self) -> Unit
+pub fn AVB17221EntityDiscovery::remove_local_entity(Self, UInt64) -> Unit raise @Objc2Runtime.CocoaError
+pub fn AVB17221EntityDiscovery::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn AVB17221EntityDiscovery::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn AVB17221EntityDiscovery::set_discovery_delegate(Self, AVB17221EntityDiscoveryDelegate?) -> Unit
+pub fn[S : @Foundation.ToNSString] AVB17221EntityDiscovery::set_interface_name(Self, S) -> Unit
+pub fn[S : @Foundation.ToNSString] AVB17221EntityDiscovery::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn AVB17221EntityDiscovery::set_version(Int64) -> Unit
+pub fn AVB17221EntityDiscovery::static_class() -> @Objc2Runtime.Class?
+pub fn AVB17221EntityDiscovery::superclass() -> @Objc2Runtime.Class
+pub fn AVB17221EntityDiscovery::tap(Self, (Self) -> Unit) -> Self
+pub fn AVB17221EntityDiscovery::to_string(Self) -> String
+pub fn AVB17221EntityDiscovery::use_stored_accessor() -> Bool
+pub fn AVB17221EntityDiscovery::version() -> Int64
+pub impl Eq for AVB17221EntityDiscovery
+pub impl Hash for AVB17221EntityDiscovery
+pub impl Show for AVB17221EntityDiscovery
+pub impl IsAVB17221EntityDiscovery for AVB17221EntityDiscovery
+pub impl @Foundation.IsNSObject for AVB17221EntityDiscovery
+pub impl @Objc2Runtime.ObjCObject for AVB17221EntityDiscovery
+
+pub struct AVB17221EntityDiscoveryDelegate(@Objc2Runtime.Object)
+pub fn AVB17221EntityDiscoveryDelegate::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn AVB17221EntityDiscoveryDelegate::as_avb17221entitydiscoverydelegate(Self) -> Self
+pub fn AVB17221EntityDiscoveryDelegate::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Objc2Runtime.ObjCObject] AVB17221EntityDiscoveryDelegate::cast(S) -> Self?
+pub fn AVB17221EntityDiscoveryDelegate::did_add_local_entity(Self, AVB17221Entity, on17221_entity_discovery~ : AVB17221EntityDiscovery) -> Unit
+pub fn AVB17221EntityDiscoveryDelegate::did_add_remote_entity(Self, AVB17221Entity, on17221_entity_discovery~ : AVB17221EntityDiscovery) -> Unit
+pub fn AVB17221EntityDiscoveryDelegate::did_rediscover_local_entity(Self, AVB17221Entity, on17221_entity_discovery~ : AVB17221EntityDiscovery) -> Unit
+pub fn AVB17221EntityDiscoveryDelegate::did_rediscover_remote_entity(Self, AVB17221Entity, on17221_entity_discovery~ : AVB17221EntityDiscovery) -> Unit
+pub fn AVB17221EntityDiscoveryDelegate::did_remove_local_entity(Self, AVB17221Entity, on17221_entity_discovery~ : AVB17221EntityDiscovery) -> Unit
+pub fn AVB17221EntityDiscoveryDelegate::did_remove_remote_entity(Self, AVB17221Entity, on17221_entity_discovery~ : AVB17221EntityDiscovery) -> Unit
+pub fn AVB17221EntityDiscoveryDelegate::did_update_local_entity(Self, AVB17221Entity, changed_properties~ : @Objc2Runtime.Bitflags[AVB17221EntityPropertyChanged], on17221_entity_discovery~ : AVB17221EntityDiscovery) -> Unit
+pub fn AVB17221EntityDiscoveryDelegate::did_update_remote_entity(Self, AVB17221Entity, changed_properties~ : @Objc2Runtime.Bitflags[AVB17221EntityPropertyChanged], on17221_entity_discovery~ : AVB17221EntityDiscovery) -> Unit
+pub fn AVB17221EntityDiscoveryDelegate::equal(Self, Self) -> Bool
+pub fn AVB17221EntityDiscoveryDelegate::from_object(@Objc2Runtime.Object) -> Self
+pub fn AVB17221EntityDiscoveryDelegate::hash(Self) -> Int32
+pub fn AVB17221EntityDiscoveryDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn AVB17221EntityDiscoveryDelegate::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
+pub fn AVB17221EntityDiscoveryDelegate::not_equal(Self, Self) -> Bool
+pub fn AVB17221EntityDiscoveryDelegate::on_did_add_local_entity(@Objc2Runtime.ClassDecl, (Self, AVB17221Entity, AVB17221EntityDiscovery) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn AVB17221EntityDiscoveryDelegate::on_did_add_remote_entity(@Objc2Runtime.ClassDecl, (Self, AVB17221Entity, AVB17221EntityDiscovery) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn AVB17221EntityDiscoveryDelegate::on_did_rediscover_local_entity(@Objc2Runtime.ClassDecl, (Self, AVB17221Entity, AVB17221EntityDiscovery) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn AVB17221EntityDiscoveryDelegate::on_did_rediscover_remote_entity(@Objc2Runtime.ClassDecl, (Self, AVB17221Entity, AVB17221EntityDiscovery) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn AVB17221EntityDiscoveryDelegate::on_did_remove_local_entity(@Objc2Runtime.ClassDecl, (Self, AVB17221Entity, AVB17221EntityDiscovery) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn AVB17221EntityDiscoveryDelegate::on_did_remove_remote_entity(@Objc2Runtime.ClassDecl, (Self, AVB17221Entity, AVB17221EntityDiscovery) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn AVB17221EntityDiscoveryDelegate::on_did_update_local_entity(@Objc2Runtime.ClassDecl, (Self, AVB17221Entity, @Objc2Runtime.Bitflags[AVB17221EntityPropertyChanged], AVB17221EntityDiscovery) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn AVB17221EntityDiscoveryDelegate::on_did_update_remote_entity(@Objc2Runtime.ClassDecl, (Self, AVB17221Entity, @Objc2Runtime.Bitflags[AVB17221EntityPropertyChanged], AVB17221EntityDiscovery) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn AVB17221EntityDiscoveryDelegate::output(Self, &Logger) -> Unit
+pub fn AVB17221EntityDiscoveryDelegate::static_class() -> @Objc2Runtime.Class?
+pub fn AVB17221EntityDiscoveryDelegate::tap(Self, (Self) -> Unit) -> Self
+pub fn AVB17221EntityDiscoveryDelegate::to_string(Self) -> String
+pub impl Eq for AVB17221EntityDiscoveryDelegate
+pub impl Hash for AVB17221EntityDiscoveryDelegate
+pub impl Show for AVB17221EntityDiscoveryDelegate
+pub impl IsAVB17221EntityDiscoveryDelegate for AVB17221EntityDiscoveryDelegate
+pub impl @Objc2Runtime.ObjCObject for AVB17221EntityDiscoveryDelegate
+
+pub enum AVB17221EntityPropertyChanged {
+}
+pub fn AVB17221EntityPropertyChanged::as_grandmaster_id() -> @Objc2Runtime.Bitflags[Self]
+pub fn AVB17221EntityPropertyChanged::association_id() -> @Objc2Runtime.Bitflags[Self]
+pub fn AVB17221EntityPropertyChanged::available_index() -> @Objc2Runtime.Bitflags[Self]
+pub fn AVB17221EntityPropertyChanged::controller_capabilities() -> @Objc2Runtime.Bitflags[Self]
+pub fn AVB17221EntityPropertyChanged::current_configuration_index() -> @Objc2Runtime.Bitflags[Self]
+pub fn AVB17221EntityPropertyChanged::entity_capabilities() -> @Objc2Runtime.Bitflags[Self]
+pub fn AVB17221EntityPropertyChanged::entity_id() -> @Objc2Runtime.Bitflags[Self]
+pub fn AVB17221EntityPropertyChanged::entity_type() -> @Objc2Runtime.Bitflags[Self]
+pub fn AVB17221EntityPropertyChanged::gptp_domain_number() -> @Objc2Runtime.Bitflags[Self]
+pub fn AVB17221EntityPropertyChanged::gptp_grandmaster_id() -> @Objc2Runtime.Bitflags[Self]
+pub fn AVB17221EntityPropertyChanged::guid() -> @Objc2Runtime.Bitflags[Self]
+pub fn AVB17221EntityPropertyChanged::identify_control_index() -> @Objc2Runtime.Bitflags[Self]
+pub fn AVB17221EntityPropertyChanged::interface_index() -> @Objc2Runtime.Bitflags[Self]
+pub fn AVB17221EntityPropertyChanged::listener_capabilities() -> @Objc2Runtime.Bitflags[Self]
+pub fn AVB17221EntityPropertyChanged::listener_stream_sinks() -> @Objc2Runtime.Bitflags[Self]
+pub fn AVB17221EntityPropertyChanged::mac_address() -> @Objc2Runtime.Bitflags[Self]
+pub fn AVB17221EntityPropertyChanged::model_id() -> @Objc2Runtime.Bitflags[Self]
+pub fn AVB17221EntityPropertyChanged::talker_capabilities() -> @Objc2Runtime.Bitflags[Self]
+pub fn AVB17221EntityPropertyChanged::talker_stream_sources() -> @Objc2Runtime.Bitflags[Self]
+pub fn AVB17221EntityPropertyChanged::time_to_live() -> @Objc2Runtime.Bitflags[Self]
+pub fn AVB17221EntityPropertyChanged::vendor_id() -> @Objc2Runtime.Bitflags[Self]
+
+pub struct AVB1722ControlInterface(@Objc2Runtime.Object)
+pub fn AVB1722ControlInterface::access_instance_variables_directly() -> Bool
+pub fn AVB1722ControlInterface::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn AVB1722ControlInterface::alloc() -> Self
+pub fn AVB1722ControlInterface::as_avb1722controlinterface(Self) -> Self
+pub fn AVB1722ControlInterface::as_nsobject(Self) -> @Foundation.NSObject
+pub fn AVB1722ControlInterface::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] AVB1722ControlInterface::automatically_notifies_observers_for_key(S) -> Bool
+pub fn AVB1722ControlInterface::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn AVB1722ControlInterface::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] AVB1722ControlInterface::cast(S) -> Self?
+pub fn AVB1722ControlInterface::class() -> @Objc2Runtime.Class
+pub fn AVB1722ControlInterface::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn AVB1722ControlInterface::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn AVB1722ControlInterface::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn AVB1722ControlInterface::debug_description() -> String?
+pub fn AVB1722ControlInterface::description() -> String?
+pub fn AVB1722ControlInterface::equal(Self, Self) -> Bool
+pub fn AVB1722ControlInterface::from_object(@Objc2Runtime.Object) -> Self
+pub fn AVB1722ControlInterface::hash() -> UInt64
+pub fn AVB1722ControlInterface::hash_combine(Self, Hasher) -> Unit
+pub fn AVB1722ControlInterface::init_with_interface(Self, AVBInterface) -> Self?
+pub fn[S : @Foundation.ToNSString] AVB1722ControlInterface::init_with_interface_name(Self, S) -> Self?
+pub fn AVB1722ControlInterface::initialize() -> Unit
+pub fn AVB1722ControlInterface::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn AVB1722ControlInterface::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn AVB1722ControlInterface::interface(Self) -> AVBInterface?
+pub fn AVB1722ControlInterface::interface_name(Self) -> String
+pub fn AVB1722ControlInterface::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] AVB1722ControlInterface::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn AVB1722ControlInterface::load() -> Unit
+pub fn AVB1722ControlInterface::new() -> Self
+pub fn AVB1722ControlInterface::new_with_interface(AVBInterface) -> Self?
+pub fn[S : @Foundation.ToNSString] AVB1722ControlInterface::new_with_interface_name(S) -> Self?
+pub fn AVB1722ControlInterface::not_equal(Self, Self) -> Bool
+pub fn AVB1722ControlInterface::output(Self, &Logger) -> Unit
+pub fn AVB1722ControlInterface::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn AVB1722ControlInterface::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] AVB1722ControlInterface::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn AVB1722ControlInterface::set_version(Int64) -> Unit
+pub fn AVB1722ControlInterface::static_class() -> @Objc2Runtime.Class?
+pub fn AVB1722ControlInterface::superclass() -> @Objc2Runtime.Class
+pub fn AVB1722ControlInterface::tap(Self, (Self) -> Unit) -> Self
+pub fn AVB1722ControlInterface::to_string(Self) -> String
+pub fn AVB1722ControlInterface::use_stored_accessor() -> Bool
+pub fn AVB1722ControlInterface::version() -> Int64
+pub impl Eq for AVB1722ControlInterface
+pub impl Hash for AVB1722ControlInterface
+pub impl Show for AVB1722ControlInterface
+pub impl IsAVB1722ControlInterface for AVB1722ControlInterface
+pub impl @Foundation.IsNSObject for AVB1722ControlInterface
+pub impl @Objc2Runtime.ObjCObject for AVB1722ControlInterface
+
+pub struct AVBCentralManager(@Objc2Runtime.Object)
+pub fn AVBCentralManager::access_instance_variables_directly() -> Bool
+pub fn AVBCentralManager::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn AVBCentralManager::alloc() -> Self
+pub fn AVBCentralManager::as_avbcentralmanager(Self) -> Self
+pub fn AVBCentralManager::as_nsobject(Self) -> @Foundation.NSObject
+pub fn AVBCentralManager::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] AVBCentralManager::automatically_notifies_observers_for_key(S) -> Bool
+pub fn AVBCentralManager::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn AVBCentralManager::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] AVBCentralManager::cast(S) -> Self?
+pub fn AVBCentralManager::class() -> @Objc2Runtime.Class
+pub fn AVBCentralManager::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn AVBCentralManager::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn AVBCentralManager::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn AVBCentralManager::debug_description() -> String?
+pub fn AVBCentralManager::description() -> String?
+pub fn AVBCentralManager::did_add_interface(Self, AVBInterface) -> Unit
+pub fn AVBCentralManager::did_remove_interface(Self, AVBInterface) -> Unit
+pub fn AVBCentralManager::equal(Self, Self) -> Bool
+pub fn AVBCentralManager::from_object(@Objc2Runtime.Object) -> Self
+pub fn AVBCentralManager::hash() -> UInt64
+pub fn AVBCentralManager::hash_combine(Self, Hasher) -> Unit
+pub fn AVBCentralManager::init(Self) -> Self
+pub fn AVBCentralManager::initialize() -> Unit
+pub fn AVBCentralManager::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn AVBCentralManager::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn AVBCentralManager::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] AVBCentralManager::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn AVBCentralManager::load() -> Unit
+pub fn AVBCentralManager::new() -> Self
+pub fn AVBCentralManager::next_available_dynamic_entity_id() -> UInt64
+pub fn AVBCentralManager::next_available_dynamic_entity_model_id() -> UInt64
+pub fn AVBCentralManager::not_equal(Self, Self) -> Bool
+pub fn AVBCentralManager::output(Self, &Logger) -> Unit
+pub fn AVBCentralManager::release_dynamic_entity_id(UInt64) -> Unit
+pub fn AVBCentralManager::release_dynamic_entity_model_id(UInt64) -> Unit
+pub fn AVBCentralManager::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn AVBCentralManager::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] AVBCentralManager::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn AVBCentralManager::set_version(Int64) -> Unit
+pub fn AVBCentralManager::start_controller_matching(Self) -> Unit
+pub fn AVBCentralManager::static_class() -> @Objc2Runtime.Class?
+pub fn AVBCentralManager::streaming_enabled_interfaces_only(Self) -> Bool
+pub fn AVBCentralManager::superclass() -> @Objc2Runtime.Class
+pub fn AVBCentralManager::tap(Self, (Self) -> Unit) -> Self
+pub fn AVBCentralManager::to_string(Self) -> String
+pub fn AVBCentralManager::use_stored_accessor() -> Bool
+pub fn AVBCentralManager::version() -> Int64
+pub impl Eq for AVBCentralManager
+pub impl Hash for AVBCentralManager
+pub impl Show for AVBCentralManager
+pub impl IsAVBCentralManager for AVBCentralManager
+pub impl @Foundation.IsNSObject for AVBCentralManager
+pub impl @Objc2Runtime.ObjCObject for AVBCentralManager
+
+pub struct AVBEthernetInterface(@Objc2Runtime.Object)
+pub fn AVBEthernetInterface::access_instance_variables_directly() -> Bool
+pub fn AVBEthernetInterface::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn AVBEthernetInterface::alloc() -> Self
+pub fn AVBEthernetInterface::as_avbethernetinterface(Self) -> Self
+pub fn AVBEthernetInterface::as_avbinterface(Self) -> AVBInterface
+pub fn AVBEthernetInterface::as_nsobject(Self) -> @Foundation.NSObject
+pub fn AVBEthernetInterface::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] AVBEthernetInterface::automatically_notifies_observers_for_key(S) -> Bool
+pub fn AVBEthernetInterface::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn AVBEthernetInterface::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] AVBEthernetInterface::cast(S) -> Self?
+pub fn AVBEthernetInterface::class() -> @Objc2Runtime.Class
+pub fn AVBEthernetInterface::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn AVBEthernetInterface::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn AVBEthernetInterface::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn AVBEthernetInterface::debug_description() -> String?
+pub fn AVBEthernetInterface::description() -> String?
+pub fn AVBEthernetInterface::equal(Self, Self) -> Bool
+pub fn AVBEthernetInterface::from_object(@Objc2Runtime.Object) -> Self
+pub fn AVBEthernetInterface::hash() -> UInt64
+pub fn AVBEthernetInterface::hash_combine(Self, Hasher) -> Unit
+pub fn AVBEthernetInterface::init(Self) -> Self
+pub fn[S : @Foundation.ToNSString] AVBEthernetInterface::init_with_interface_name(Self, S) -> Self?
+pub fn AVBEthernetInterface::initialize() -> Unit
+pub fn AVBEthernetInterface::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn AVBEthernetInterface::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] AVBEthernetInterface::is_avb_capable_interface_named(S) -> Bool
+pub fn[S : @Foundation.ToNSString] AVBEthernetInterface::is_avb_enabled_on_interface_named(S) -> Bool
+pub fn AVBEthernetInterface::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] AVBEthernetInterface::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn AVBEthernetInterface::load() -> Unit
+pub fn[S : @Foundation.ToNSString] AVBEthernetInterface::mac_address_for_interface_named(S) -> AVBMACAddress?
+pub fn AVBEthernetInterface::my_entity_id() -> UInt64
+pub fn AVBEthernetInterface::new() -> Self
+pub fn[S : @Foundation.ToNSString] AVBEthernetInterface::new_with_interface_name(S) -> Self?
+pub fn AVBEthernetInterface::not_equal(Self, Self) -> Bool
+pub fn AVBEthernetInterface::output(Self, &Logger) -> Unit
+pub fn AVBEthernetInterface::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn AVBEthernetInterface::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] AVBEthernetInterface::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn AVBEthernetInterface::set_version(Int64) -> Unit
+pub fn AVBEthernetInterface::static_class() -> @Objc2Runtime.Class?
+pub fn AVBEthernetInterface::superclass() -> @Objc2Runtime.Class
+pub fn AVBEthernetInterface::supported_interfaces() -> @Foundation.NSArrayOf[@Foundation.NSString]?
+pub fn AVBEthernetInterface::tap(Self, (Self) -> Unit) -> Self
+pub fn AVBEthernetInterface::to_string(Self) -> String
+pub fn AVBEthernetInterface::use_stored_accessor() -> Bool
+pub fn AVBEthernetInterface::version() -> Int64
+pub impl Eq for AVBEthernetInterface
+pub impl Hash for AVBEthernetInterface
+pub impl Show for AVBEthernetInterface
+pub impl IsAVBEthernetInterface for AVBEthernetInterface
+pub impl IsAVBInterface for AVBEthernetInterface
+pub impl @Foundation.IsNSObject for AVBEthernetInterface
+pub impl @Objc2Runtime.ObjCObject for AVBEthernetInterface
+
+pub struct AVBIPAddress(@Objc2Runtime.Object)
+pub fn AVBIPAddress::access_instance_variables_directly() -> Bool
+pub fn AVBIPAddress::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn AVBIPAddress::alloc() -> Self
+pub fn AVBIPAddress::as_avbipaddress(Self) -> Self
+pub fn AVBIPAddress::as_nsobject(Self) -> @Foundation.NSObject
+pub fn AVBIPAddress::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] AVBIPAddress::automatically_notifies_observers_for_key(S) -> Bool
+pub fn AVBIPAddress::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn AVBIPAddress::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] AVBIPAddress::cast(S) -> Self?
+pub fn AVBIPAddress::class() -> @Objc2Runtime.Class
+pub fn AVBIPAddress::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn AVBIPAddress::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn AVBIPAddress::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn AVBIPAddress::debug_description() -> String?
+pub fn AVBIPAddress::description() -> String?
+pub fn AVBIPAddress::equal(Self, Self) -> Bool
+pub fn AVBIPAddress::from_object(@Objc2Runtime.Object) -> Self
+pub fn AVBIPAddress::hash() -> UInt64
+pub fn AVBIPAddress::hash_combine(Self, Hasher) -> Unit
+pub fn AVBIPAddress::init(Self) -> Self
+pub fn AVBIPAddress::init_with_i_pv4_address(Self, UInt32) -> Self
+pub fn AVBIPAddress::init_with_i_pv6_address(Self, Bytes) -> Self
+pub fn AVBIPAddress::init_with_i_pv6_address_data(Self, @Foundation.NSData) -> Self
+pub fn AVBIPAddress::init_with_sock_addr(Self, (Byte, Byte, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Int32)) -> Self
+pub fn AVBIPAddress::initialize() -> Unit
+pub fn AVBIPAddress::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn AVBIPAddress::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn AVBIPAddress::ipv4_address(Self) -> UInt32
+pub fn AVBIPAddress::ipv6_address(Self) -> @Foundation.NSData
+pub fn AVBIPAddress::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] AVBIPAddress::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn AVBIPAddress::load() -> Unit
+pub fn AVBIPAddress::new() -> Self
+pub fn AVBIPAddress::new_with_i_pv4_address(UInt32) -> Self
+pub fn AVBIPAddress::new_with_i_pv6_address(Bytes) -> Self
+pub fn AVBIPAddress::new_with_i_pv6_address_data(@Foundation.NSData) -> Self
+pub fn AVBIPAddress::new_with_sock_addr((Byte, Byte, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Int32)) -> Self
+pub fn AVBIPAddress::not_equal(Self, Self) -> Bool
+pub fn AVBIPAddress::output(Self, &Logger) -> Unit
+pub fn AVBIPAddress::represents_i_pv4_address(Self) -> Bool
+pub fn AVBIPAddress::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn AVBIPAddress::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn AVBIPAddress::set_ipv4_address(Self, UInt32) -> Unit
+pub fn AVBIPAddress::set_ipv6_address(Self, @Foundation.NSData) -> Unit
+pub fn[S : @Foundation.ToNSString] AVBIPAddress::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn[S : @Foundation.ToNSString] AVBIPAddress::set_string_representation(Self, S) -> Unit
+pub fn AVBIPAddress::set_version(Int64) -> Unit
+pub fn AVBIPAddress::static_class() -> @Objc2Runtime.Class?
+pub fn AVBIPAddress::string_representation(Self) -> String
+pub fn AVBIPAddress::superclass() -> @Objc2Runtime.Class
+pub fn AVBIPAddress::tap(Self, (Self) -> Unit) -> Self
+pub fn AVBIPAddress::to_string(Self) -> String
+pub fn AVBIPAddress::use_stored_accessor() -> Bool
+pub fn AVBIPAddress::version() -> Int64
+pub impl Eq for AVBIPAddress
+pub impl Hash for AVBIPAddress
+pub impl Show for AVBIPAddress
+pub impl IsAVBIPAddress for AVBIPAddress
+pub impl @Foundation.IsNSObject for AVBIPAddress
+pub impl @Objc2Runtime.ObjCObject for AVBIPAddress
+
+pub struct AVBInterface(@Objc2Runtime.Object)
+pub fn AVBInterface::access_instance_variables_directly() -> Bool
+pub fn AVBInterface::acmp(Self) -> AVB17221ACMPInterface?
+pub fn AVBInterface::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn AVBInterface::aecp(Self) -> AVB17221AECPInterface?
+pub fn AVBInterface::alloc() -> Self
+pub fn AVBInterface::as_avbinterface(Self) -> Self
+pub fn AVBInterface::as_nsobject(Self) -> @Foundation.NSObject
+pub fn AVBInterface::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] AVBInterface::automatically_notifies_observers_for_key(S) -> Bool
+pub fn AVBInterface::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn AVBInterface::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] AVBInterface::cast(S) -> Self?
+pub fn AVBInterface::class() -> @Objc2Runtime.Class
+pub fn AVBInterface::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn AVBInterface::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn AVBInterface::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn AVBInterface::debug_description() -> String?
+pub fn AVBInterface::description() -> String?
+pub fn AVBInterface::entity_discovery(Self) -> AVB17221EntityDiscovery?
+pub fn AVBInterface::equal(Self, Self) -> Bool
+pub fn AVBInterface::from_object(@Objc2Runtime.Object) -> Self
+pub fn AVBInterface::hash() -> UInt64
+pub fn AVBInterface::hash_combine(Self, Hasher) -> Unit
+pub fn[S : @Foundation.ToNSString] AVBInterface::init_with_interface_name(Self, S) -> Self?
+pub fn AVBInterface::initialize() -> Unit
+pub fn AVBInterface::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn AVBInterface::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn AVBInterface::interface_name(Self) -> String
+pub fn[S : @Foundation.ToNSString] AVBInterface::is_avb_capable_interface_named(S) -> Bool
+pub fn[S : @Foundation.ToNSString] AVBInterface::is_avb_enabled_on_interface_named(S) -> Bool
+pub fn AVBInterface::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] AVBInterface::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn AVBInterface::load() -> Unit
+pub fn[S : @Foundation.ToNSString] AVBInterface::mac_address_for_interface_named(S) -> AVBMACAddress?
+pub fn AVBInterface::my_entity_id() -> UInt64
+pub fn AVBInterface::new() -> Self
+pub fn[S : @Foundation.ToNSString] AVBInterface::new_with_interface_name(S) -> Self?
+pub fn AVBInterface::not_equal(Self, Self) -> Bool
+pub fn AVBInterface::output(Self, &Logger) -> Unit
+pub fn AVBInterface::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn AVBInterface::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn[S : @Foundation.ToNSString] AVBInterface::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn AVBInterface::set_version(Int64) -> Unit
+pub fn AVBInterface::static_class() -> @Objc2Runtime.Class?
+pub fn AVBInterface::superclass() -> @Objc2Runtime.Class
+pub fn AVBInterface::supported_interfaces() -> @Foundation.NSArrayOf[@Foundation.NSString]?
+pub fn AVBInterface::tap(Self, (Self) -> Unit) -> Self
+pub fn AVBInterface::to_string(Self) -> String
+pub fn AVBInterface::use_stored_accessor() -> Bool
+pub fn AVBInterface::version() -> Int64
+pub impl Eq for AVBInterface
+pub impl Hash for AVBInterface
+pub impl Show for AVBInterface
+pub impl IsAVBInterface for AVBInterface
+pub impl @Foundation.IsNSObject for AVBInterface
+pub impl @Objc2Runtime.ObjCObject for AVBInterface
+
+pub struct AVBMACAddress(@Objc2Runtime.Object)
+pub fn AVBMACAddress::access_instance_variables_directly() -> Bool
+pub fn AVBMACAddress::adopt(@Objc2Runtime.NullableObject) -> Self?
+pub fn AVBMACAddress::alloc() -> Self
+pub fn AVBMACAddress::as_avbmacaddress(Self) -> Self
+pub fn AVBMACAddress::as_nsobject(Self) -> @Foundation.NSObject
+pub fn AVBMACAddress::as_object(Self) -> @Objc2Runtime.Object
+pub fn[S : @Foundation.ToNSString] AVBMACAddress::automatically_notifies_observers_for_key(S) -> Bool
+pub fn AVBMACAddress::bytes(Self) -> @Objc2Runtime.Ptr
+pub fn AVBMACAddress::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+pub fn AVBMACAddress::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+pub fn[S : @Objc2Runtime.ObjCObject] AVBMACAddress::cast(S) -> Self?
+pub fn AVBMACAddress::class() -> @Objc2Runtime.Class
+pub fn AVBMACAddress::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+pub fn AVBMACAddress::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+pub fn AVBMACAddress::conforms_to_protocol(@Foundation.NSObject) -> Bool
+pub fn AVBMACAddress::data_representation(Self) -> @Foundation.NSData
+pub fn AVBMACAddress::debug_description() -> String?
+pub fn AVBMACAddress::description() -> String?
+pub fn AVBMACAddress::equal(Self, Self) -> Bool
+pub fn AVBMACAddress::from_object(@Objc2Runtime.Object) -> Self
+pub fn AVBMACAddress::hash() -> UInt64
+pub fn AVBMACAddress::hash_combine(Self, Hasher) -> Unit
+pub fn AVBMACAddress::init(Self) -> Self
+pub fn AVBMACAddress::init_with_bytes(Self, Bytes) -> Self
+pub fn AVBMACAddress::initialize() -> Unit
+pub fn AVBMACAddress::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+pub fn AVBMACAddress::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+pub fn AVBMACAddress::is_multicast(Self) -> Bool
+pub fn AVBMACAddress::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+pub fn[S : @Foundation.ToNSString] AVBMACAddress::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+pub fn AVBMACAddress::load() -> Unit
+pub fn AVBMACAddress::new() -> Self
+pub fn AVBMACAddress::new_with_bytes(Bytes) -> Self
+pub fn AVBMACAddress::not_equal(Self, Self) -> Bool
+pub fn AVBMACAddress::output(Self, &Logger) -> Unit
+pub fn AVBMACAddress::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+pub fn AVBMACAddress::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+pub fn AVBMACAddress::set_data_representation(Self, @Foundation.NSData) -> Unit
+pub fn[S : @Foundation.ToNSString] AVBMACAddress::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+pub fn AVBMACAddress::set_multicast(Self, Bool) -> Unit
+pub fn[S : @Foundation.ToNSString] AVBMACAddress::set_string_representation(Self, S) -> Unit
+pub fn AVBMACAddress::set_version(Int64) -> Unit
+pub fn AVBMACAddress::static_class() -> @Objc2Runtime.Class?
+pub fn AVBMACAddress::string_representation(Self) -> String
+pub fn AVBMACAddress::superclass() -> @Objc2Runtime.Class
+pub fn AVBMACAddress::tap(Self, (Self) -> Unit) -> Self
+pub fn AVBMACAddress::to_string(Self) -> String
+pub fn AVBMACAddress::use_stored_accessor() -> Bool
+pub fn AVBMACAddress::version() -> Int64
+pub impl Eq for AVBMACAddress
+pub impl Hash for AVBMACAddress
+pub impl Show for AVBMACAddress
+pub impl IsAVBMACAddress for AVBMACAddress
+pub impl @Foundation.IsNSObject for AVBMACAddress
+pub impl @Objc2Runtime.ObjCObject for AVBMACAddress
+
+// Type aliases
+pub using @Objc2Runtime {type CFType}
+
+pub using @Objc2Runtime {type Class}
+
+pub using @Objc2Runtime {type NullableObject}
+
+pub using @Objc2Runtime {type Object}
+
+pub using @Objc2Runtime {type Sel}
+
+// Traits
+pub(open) trait IsAVB17221ACMPClient {
+  fn as_avb17221acmpclient(Self) -> AVB17221ACMPClient
+}
+
+pub(open) trait IsAVB17221ACMPInterface {
+  fn as_avb17221acmpinterface(Self) -> AVB17221ACMPInterface
+}
+
+pub(open) trait IsAVB17221ACMPMessage {
+  fn as_avb17221acmpmessage(Self) -> AVB17221ACMPMessage
+}
+
+pub(open) trait IsAVB17221AECPAEMMessage {
+  fn as_avb17221aecpaemmessage(Self) -> AVB17221AECPAEMMessage
+}
+
+pub(open) trait IsAVB17221AECPAVCMessage {
+  fn as_avb17221aecpavcmessage(Self) -> AVB17221AECPAVCMessage
+}
+
+pub(open) trait IsAVB17221AECPAddressAccessMessage {
+  fn as_avb17221aecpaddressaccessmessage(Self) -> AVB17221AECPAddressAccessMessage
+}
+
+pub(open) trait IsAVB17221AECPAddressAccessTLV {
+  fn as_avb17221aecpaddressaccesstlv(Self) -> AVB17221AECPAddressAccessTLV
+}
+
+pub(open) trait IsAVB17221AECPClient {
+  fn as_avb17221aecpclient(Self) -> AVB17221AECPClient
+}
+
+pub(open) trait IsAVB17221AECPInterface {
+  fn as_avb17221aecpinterface(Self) -> AVB17221AECPInterface
+}
+
+pub(open) trait IsAVB17221AECPMessage {
+  fn as_avb17221aecpmessage(Self) -> AVB17221AECPMessage
+}
+
+pub(open) trait IsAVB17221AECPVendorMessage {
+  fn as_avb17221aecpvendormessage(Self) -> AVB17221AECPVendorMessage
+}
+
+pub(open) trait IsAVB17221Entity {
+  fn as_avb17221entity(Self) -> AVB17221Entity
+}
+
+pub(open) trait IsAVB17221EntityDiscovery {
+  fn as_avb17221entitydiscovery(Self) -> AVB17221EntityDiscovery
+}
+
+pub(open) trait IsAVB17221EntityDiscoveryDelegate {
+  fn as_avb17221entitydiscoverydelegate(Self) -> AVB17221EntityDiscoveryDelegate
+}
+
+pub(open) trait IsAVB1722ControlInterface {
+  fn as_avb1722controlinterface(Self) -> AVB1722ControlInterface
+}
+
+pub(open) trait IsAVBCentralManager {
+  fn as_avbcentralmanager(Self) -> AVBCentralManager
+}
+
+pub(open) trait IsAVBEthernetInterface {
+  fn as_avbethernetinterface(Self) -> AVBEthernetInterface
+}
+
+pub(open) trait IsAVBIPAddress {
+  fn as_avbipaddress(Self) -> AVBIPAddress
+}
+
+pub(open) trait IsAVBInterface {
+  fn as_avbinterface(Self) -> AVBInterface
+}
+
+pub(open) trait IsAVBMACAddress {
+  fn as_avbmacaddress(Self) -> AVBMACAddress
+}

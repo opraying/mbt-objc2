@@ -1017,6 +1017,22 @@ static int emit_type(buf_t *b, CXType attributed) {
   return ok;
 }
 
+/* usr/include components a package claims as `framework = "usr:<name>"`.
+ * Everything else under usr/include (objc/, MacTypes.h, dispatch/, …) stays
+ * frameworkless: Foundation owns `NSObject` from objc/NSObject.h and other
+ * units rely on libc types being unowned. */
+static int usr_include_claimed(const char *seg, size_t n) {
+  static const char *const claimed[] = {"os", "compression", "notify", "xpc", "AppleArchive",
+                                       "EndpointSecurity", "dns_sd"};
+  size_t i;
+  for (i = 0; i < sizeof claimed / sizeof claimed[0]; i++) {
+    if (strlen(claimed[i]) == n && strncmp(seg, claimed[i], n) == 0) {
+      return 1;
+    }
+  }
+  return 0;
+}
+
 static void framework_from_path(const char *path, char *out, size_t outlen) {
   const char *hit;
   const char *start;
@@ -1029,6 +1045,31 @@ static void framework_from_path(const char *path, char *out, size_t outlen) {
   if (hit == NULL) {
     hit = strstr(path, ".framework");
     if (hit == NULL || hit[10] != '\0') {
+      /* `<sdk>/usr/include/os/log.h` → "usr:os", `usr/include/notify.h` →
+       * "usr:notify": libSystem headers a package can claim with
+       * `framework = "usr:<name>"`. The `usr:` prefix never names a
+       * package directory, so other units still treat them as foreign. */
+      const char *inc = strstr(path, "/usr/include/");
+      const char *seg;
+      const char *end;
+      if (inc == NULL) {
+        return;
+      }
+      seg = inc + 13;
+      end = strchr(seg, '/');
+      if (end == NULL) {
+        end = strrchr(seg, '.');
+        if (end == NULL) {
+          end = seg + strlen(seg);
+        }
+      }
+      n = (size_t)(end - seg);
+      if (n == 0 || n + 4 >= outlen || !usr_include_claimed(seg, n)) {
+        return;
+      }
+      memcpy(out, "usr:", 4);
+      memcpy(out + 4, seg, n);
+      out[n + 4] = '\0';
       return;
     }
   }

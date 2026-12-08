@@ -48,6 +48,7 @@ CTFrame	CoreText	CoreText
 Control	Carbon	Carbon
 CpFrame	CompositorServices	CompositorServices
 GrafPtr	ApplicationServices	ApplicationServices
+GssName	GSS	GSS
 HIShape	ApplicationServices	ApplicationServices
 JSClass	JavaScriptCore	JavaScriptCore
 JSValue	JavaScriptCore	JavaScriptCore		JSValueRef
@@ -60,6 +61,8 @@ PMPaper	ApplicationServices	ApplicationServices
 SKIndex	CoreServices	CoreServices
 SecCode	Security	Security
 SecTask	Security	Security
+XpcType	XPC	XPC
+AAHeader	AppleArchive	AppleArchive
 AEStream	CoreServices	CoreServices
 CFBundle	CoreFoundation	CoreFoundation
 CFLocale	CoreFoundation	CoreFoundation
@@ -71,6 +74,8 @@ CMBuffer	CoreMedia	CoreMedia
 CVBuffer	CoreVideo	CoreVideo
 Collator	CoreServices	CoreServices
 DragItem	Carbon	Carbon
+FFTSetup	Accelerate	Accelerate
+GssCtxId	GSS	GSS
 HIObject	Carbon	Carbon
 HIWindow	Carbon	Carbon
 JSObject	JavaScriptCore	JavaScriptCore
@@ -94,7 +99,10 @@ CGPattern	CoreGraphics	CoreGraphics
 CGShading	CoreGraphics	CoreGraphics
 CTTextTab	CoreText	CoreText
 DASession	DiskArbitration	DiskArbitration
+DNSRecord	DNSSD	DNSSD
 EventLoop	Carbon	Carbon
+FFTSetupD	Accelerate	Accelerate
+GssCredId	GSS	GSS
 HIToolbar	Carbon	Carbon
 IOSurface	IOSurface	IOSurface
 JSContext	JavaScriptCore	JavaScriptCore		JSContextRef
@@ -113,6 +121,8 @@ SecRandom	Security	Security
 TECObject	CoreServices	CoreServices
 TXNObject	Carbon	Carbon
 VTSession	VideoToolbox	VideoToolbox
+AAPathList	AppleArchive	AppleArchive
+AEAContext	AppleArchive	AppleArchive
 AXObserver	ApplicationServices	ApplicationServices
 AudioCodec	AudioToolbox	AudioToolbox
 AudioQueue	AudioToolbox	AudioToolbox
@@ -128,6 +138,7 @@ CMTimebase	CoreMedia	CoreMedia
 CSIdentity	CoreServices	CoreServices
 Collection	CoreServices	CoreServices
 CpDrawable	CompositorServices	CompositorServices
+DNSService	DNSSD	DNSSD
 EventQueue	Carbon	Carbon
 FSIterator	CoreServices	CoreServices
 ICInstance	ApplicationServices	ApplicationServices
@@ -139,6 +150,7 @@ Pasteboard	ApplicationServices	ApplicationServices
 SKDocument	CoreServices	CoreServices
 SSLContext	Security	Security
 ThreadTask	CoreServices	CoreServices
+AEAAuthData	AppleArchive	AppleArchive
 AXUIElement	ApplicationServices	ApplicationServices
 AudioFileID	AudioToolbox	AudioToolbox
 CFAllocator	CoreFoundation	CoreFoundation
@@ -160,6 +172,7 @@ SecIdentity	Security	Security
 SecKeychain	Security	Security
 Translation	ApplicationServices	ApplicationServices
 VTFrameSilo	VideoToolbox	VideoToolbox
+AAByteStream	AppleArchive	AppleArchive
 AXTextMarker	ApplicationServices	ApplicationServices
 CFBinaryHeap	CoreFoundation	CoreFoundation
 CFDictionary	CoreFoundation	CoreFoundation
@@ -176,12 +189,15 @@ EventHandler	Carbon	Carbon
 ExtAudioFile	AudioToolbox	AudioToolbox
 IOHIDElement	IOKit	IOKit
 IOHIDManager	IOKit	IOKit
+InterfaceRef	vmnet	vmnet
 PMPageFormat	ApplicationServices	ApplicationServices
 SCBondStatus	SystemConfiguration	SystemConfiguration
 SCNetworkSet	SystemConfiguration	SystemConfiguration
 SRRecognizer	Carbon	Carbon
 SecTransform	Security	Security
 UCTypeSelect	CoreServices	CoreServices
+VDSPDFTSetup	Accelerate	Accelerate
+AAFieldKeySet	AppleArchive	AppleArchive
 Authorization	Security	Security
 CFHTTPMessage	CFNetwork	CFNetwork
 CFMessagePort	CoreFoundation	CoreFoundation
@@ -217,6 +233,9 @@ SKSearchGroup	CoreServices	CoreServices
 SSLConnection	Security	Security
 SecStaticCode	Security	Security
 TSMDocumentID	Carbon	Carbon
+VDSPDFTSetupD	Accelerate	Accelerate
+AAEntryACLBlob	AppleArchive	AppleArchive
+AAEntryXATBlob	AppleArchive	AppleArchive
 AudioComponent	AudioToolbox	AudioToolbox
 AudioConverter	AudioToolbox	AudioToolbox
 CFCharacterSet	CoreFoundation	CoreFoundation
@@ -241,6 +260,7 @@ SRSpeechObject	Carbon	Carbon
 SecCertificate	Security	Security
 SecRequirement	Security	Security
 TISInputSource	Carbon	Carbon
+AAArchiveStream	AppleArchive	AppleArchive
 ATSFontIterator	ApplicationServices	ApplicationServices
 AUEventListener	AudioToolbox	AudioToolbox
 CFDateFormatter	CoreFoundation	CoreFoundation
@@ -268,6 +288,8 @@ SRLanguageModel	Carbon	Carbon
 SecKeyAlgorithm	Security	Security
 SecKeychainItem	Security	Security
 SecPolicySearch	Security	Security
+VDSPBiquadSetup	Accelerate	Accelerate
+VmnetNetworkRef	vmnet	vmnet
 AudioQueueBuffer	AudioToolbox	AudioToolbox
 CFFileDescriptor	CoreFoundation	CoreFoundation
 CFPlugInInstance	CoreFoundation	CoreFoundation
@@ -289,6 +311,8 @@ SRLanguageObject	Carbon	Carbon
 SecAccessControl	Security	Security
 TECSnifferObject	CoreServices	CoreServices
 TextBreakLocator	CoreServices	CoreServices
+VDSPBiquadSetupD	Accelerate	Accelerate
+VDSPBiquadmSetup	Accelerate	Accelerate
 AXTextMarkerRange	ApplicationServices	ApplicationServices
 AudioFileStreamID	AudioToolbox	AudioToolbox
 CFNumberFormatter	CoreFoundation	CoreFoundation
@@ -305,8 +329,10 @@ SCNetworkProtocol	SystemConfiguration	SystemConfiguration
 SecGroupTransform	Security	Security
 SecIdentitySearch	Security	Security
 SecKeychainSearch	Security	Security
+SparseMatrixFloat	Accelerate	Accelerate
 TextToUnicodeInfo	CoreServices	CoreServices
 UnicodeToTextInfo	CoreServices	CoreServices
+VDSPBiquadmSetupD	Accelerate	Accelerate
 WSProtocolHandler	CoreServices	CoreServices
 AudioQueueTimeline	AudioToolbox	AudioToolbox
 CFAttributedString	CoreFoundation	CoreFoundation
@@ -326,8 +352,10 @@ IOHIDServiceClient	IOKit	IOKit
 IONotificationPort	IOKit	IOKit
 MPCriticalRegionID	CoreServices	CoreServices
 MusicEventIterator	AudioToolbox	AudioToolbox
+OsWorkgroupMptAttr	OS	OS
 QLThumbnailRequest	QuickLook	QuickLook
 SCNetworkInterface	SystemConfiguration	SystemConfiguration
+SparseMatrixDouble	Accelerate	Accelerate
 VTMultiPassStorage	VideoToolbox	VideoToolbox
 WSMethodInvocation	CoreServices	CoreServices
 ATSFontNotification	ApplicationServices	ApplicationServices
@@ -341,6 +369,7 @@ CMFormatDescription	CoreMedia	CoreMedia
 CMTaggedBufferGroup	CoreMedia	CoreMedia
 CSIdentityAuthority	CoreServices	CoreServices
 CVMetalTextureCache	CoreVideo	CoreVideo
+DNSServiceAttribute	DNSSD	DNSSD
 DataBrowserItemData	Carbon	Carbon
 JSPropertyNameArray	JavaScriptCore	JavaScriptCore
 SCNetworkConnection	SystemConfiguration	SystemConfiguration
@@ -380,19 +409,25 @@ CMTextFormatDescription	CoreMedia	CoreMedia
 CTMutableFontCollection	CoreText	CoreText
 ColorSyncMutableProfile	ColorSync	ColorSync
 CpDrawableRenderContext	CompositorServices	CompositorServices
+FFDeviceObjectReference	ForceFeedback	ForceFeedback
+FFEffectObjectReference	ForceFeedback	ForceFeedback
 IOBluetoothL2CAPChannel	IOBluetooth	IOBluetooth		IOBluetoothL2CAPChannelRef
 SKIndexDocumentIterator	CoreServices	CoreServices
+VDSPDFTInterleavedSetup	Accelerate	Accelerate
 CMAudioFormatDescription	CoreMedia	CoreMedia
 CMImageDescriptionFlavor	CoreMedia	CoreMedia
 CMMuxedFormatDescription	CoreMedia	CoreMedia
 CMSoundDescriptionFlavor	CoreMedia	CoreMedia
 CMVideoFormatDescription	CoreMedia	CoreMedia
 IOBluetoothRFCOMMChannel	IOBluetooth	IOBluetooth		IOBluetoothRFCOMMChannelRef
+SparseMatrixFloatComplex	Accelerate	Accelerate
+VDSPDFTInterleavedSetupD	Accelerate	Accelerate
 CFMutableAttributedString	CoreFoundation	CoreFoundation
 CGRenderingBufferProvider	CoreGraphics	CoreGraphics
 CMBufferQueueTriggerToken	CoreMedia	CoreMedia
 IOBluetoothSDPDataElement	IOBluetooth	IOBluetooth		IOBluetoothSDPDataElementRef
 JSPropertyNameAccumulator	JavaScriptCore	JavaScriptCore
+SparseMatrixDoubleComplex	Accelerate	Accelerate
 VTMotionEstimationSession	VideoToolbox	VideoToolbox
 SecTransformImplementation	Security	Security
 CMMetadataDescriptionFlavor	CoreMedia	CoreMedia
@@ -401,7 +436,9 @@ CMTimeCodeDescriptionFlavor	CoreMedia	CoreMedia
 CMTimeCodeFormatDescription	CoreMedia	CoreMedia
 IOBluetoothSDPServiceRecord	IOBluetooth	IOBluetooth		IOBluetoothSDPServiceRecordRef
 IOBluetoothUserNotification	IOBluetooth	IOBluetooth		IOBluetoothUserNotificationRef
+VImageMultidimensionalTable	Accelerate	Accelerate
 IOBluetoothPairingController	IOBluetoothUI	IOBluetoothUI		IOBluetoothPairingControllerRef
+VmnetNetworkConfigurationRef	vmnet	vmnet
 SecTransformStringOrAttribute	Security	Security
 NSAppleEventManagerSuspensionID	Foundation	Foundation
 CMClosedCaptionDescriptionFlavor	CoreMedia	CoreMedia

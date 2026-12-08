@@ -12,5 +12,7 @@ visionos = "1.0"
 external.AVGroupExperienceCoordinator.module = "AVKit.AVPlayerViewController"
 external.AVContentProposal.module = "AVKit.AVPlayerViewController"
 
-# Defined in AVRouting.
-external.AVCustomRoutingController.module = "AVRouting.AVCustomRoutingController"
+# AVCustomRoutingController lives in AVRouting, removed in 0.4.0 (deprecated
+# by Apple in the 27.0 SDKs; use AVSystemRouting).
+class.AVRoutePickerView.methods."customRoutingController".skipped = true
+class.AVRoutePickerView.methods."setCustomRoutingController:".skipped = true

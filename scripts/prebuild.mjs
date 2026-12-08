@@ -95,6 +95,15 @@ const STATIC = {
   Darwin: [],
   Dispatch: [],
   Sqlite3: ["-lsqlite3"],
+  // usr/include packages (framework = "usr:<name>"): libSystem except
+  // libcompression.
+  Compression: ["-lcompression"],
+  OS: [],
+  DarwinNotify: [],
+  XPC: [],
+  AppleArchive: ["-lAppleArchive"],
+  EndpointSecurity: ["-lEndpointSecurity"],
+  DNSSD: [],
 }
 
 const PROVIDED_BY_RUNTIME = new Set(["Foundation"])

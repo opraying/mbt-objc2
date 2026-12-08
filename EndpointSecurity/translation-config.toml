@@ -1,0 +1,8 @@
+# libSystem `EndpointSecurity` (usr/include): claimed as the pseudo framework
+# "usr:EndpointSecurity" (Objc2Tools clang_ir.c usr_include_claimed).
+framework = "usr:EndpointSecurity"
+crate = "objc2-endpoint-security"
+clang_file = "endpoint-security.m"
+import = "<EndpointSecurity/EndpointSecurity.h>"
+required-crates = ["objc2-core-foundation"]
+macos = "14.0"

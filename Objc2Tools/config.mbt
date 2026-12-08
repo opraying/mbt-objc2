@@ -846,7 +846,7 @@ fn parse_quoted(s : String) -> Result[String, String] {
       if i >= chars.length() {
         return Err("unterminated escape")
       }
-      buf.write_char(chars[i])
+      buf.write_char(toml_unescape(chars[i]))
       i = i + 1
     } else if c == '"' {
       if i != chars.length() - 1 {
@@ -1270,6 +1270,8 @@ fn is_unit_key(s : String) -> Bool {
   s == "stub" ||
   s == "clang_file" ||
   s == "crate" ||
+  // `"fixed-array"`: numeric pointers bind zero-copy (`emit_numeric.mbt`).
+  s == "numeric_buffers" ||
   // Whole framework deprecated where clang cannot see it (`apply_pkg_deprecation`).
   s == "deprecated"
 }
@@ -1823,5 +1825,16 @@ fn check_nullability(s : String) -> Result[Unit, String] {
     Ok(())
   } else {
     Err("nullability must be \"nullable\" or \"nonnull\"")
+  }
+}
+
+///|
+/// TOML basic-string escape: `\n` / `\t` / `\r`; `\"` and `\\` are themselves.
+fn toml_unescape(c : Char) -> Char {
+  match c {
+    'n' => '\n'
+    't' => '\t'
+    'r' => '\r'
+    _ => c
   }
 }

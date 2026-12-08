@@ -1,0 +1,375 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/objc2/GSS"
+
+import {
+  "moonbitlang/core/ref",
+  "opraying/objc2/CoreFoundation",
+  "opraying/objc2/Objc2Runtime",
+}
+
+// Values
+pub const GSSAPI_GSSAPI_OID : Int64 = 1
+
+pub const GSS_C_ACCEPT : Int64 = 2
+
+pub const GSS_C_AF_APPLETALK : Int64 = 16
+
+pub const GSS_C_AF_BSC : Int64 = 17
+
+pub const GSS_C_AF_CCITT : Int64 = 10
+
+pub const GSS_C_AF_CHAOS : Int64 = 5
+
+pub const GSS_C_AF_DATAKIT : Int64 = 9
+
+pub const GSS_C_AF_DECnet : Int64 = 12
+
+pub const GSS_C_AF_DLI : Int64 = 13
+
+pub const GSS_C_AF_DSS : Int64 = 18
+
+pub const GSS_C_AF_ECMA : Int64 = 8
+
+pub const GSS_C_AF_HYLINK : Int64 = 15
+
+pub const GSS_C_AF_IMPLINK : Int64 = 3
+
+pub const GSS_C_AF_INET : Int64 = 2
+
+pub const GSS_C_AF_INET6 : Int64 = 24
+
+pub const GSS_C_AF_LAT : Int64 = 14
+
+pub const GSS_C_AF_LOCAL : Int64 = 1
+
+pub const GSS_C_AF_NBS : Int64 = 7
+
+pub const GSS_C_AF_NS : Int64 = 6
+
+pub const GSS_C_AF_NULLADDR : Int64 = 255
+
+pub const GSS_C_AF_OSI : Int64 = 19
+
+pub const GSS_C_AF_PUP : Int64 = 4
+
+pub const GSS_C_AF_SNA : Int64 = 11
+
+pub const GSS_C_AF_UNSPEC : Int64 = 0
+
+pub const GSS_C_AF_X25 : Int64 = 21
+
+pub const GSS_C_ANON_FLAG : Int64 = 64
+
+pub const GSS_C_BOTH : Int64 = 0
+
+pub const GSS_C_CALLING_ERROR_MASK : Int64 = 255
+
+pub const GSS_C_CALLING_ERROR_OFFSET : Int64 = 24
+
+pub const GSS_C_CONF_FLAG : Int64 = 16
+
+pub const GSS_C_CRED_NO_UI : Int64 = 65536
+
+pub const GSS_C_DCE_STYLE : Int64 = 4096
+
+pub const GSS_C_DELEG_FLAG : Int64 = 1
+
+pub const GSS_C_DELEG_POLICY_FLAG : Int64 = 32768
+
+pub const GSS_C_EXTENDED_ERROR_FLAG : Int64 = 16384
+
+pub const GSS_C_GSS_CODE : Int64 = 1
+
+pub const GSS_C_IDENTIFY_FLAG : Int64 = 8192
+
+pub const GSS_C_INDEFINITE : Int64 = 4294967295
+
+pub const GSS_C_INITIATE : Int64 = 1
+
+pub const GSS_C_INTEG_FLAG : Int64 = 32
+
+pub const GSS_C_MECH_CODE : Int64 = 2
+
+pub const GSS_C_MUTUAL_FLAG : Int64 = 2
+
+pub const GSS_C_OPTION_MASK : Int64 = 65535
+
+pub const GSS_C_PRF_KEY_FULL : Int64 = 0
+
+pub const GSS_C_PRF_KEY_PARTIAL : Int64 = 1
+
+pub const GSS_C_PROT_READY_FLAG : Int64 = 128
+
+pub const GSS_C_QOP_DEFAULT : Int64 = 0
+
+pub const GSS_C_REPLAY_FLAG : Int64 = 4
+
+pub const GSS_C_ROUTINE_ERROR_MASK : Int64 = 255
+
+pub const GSS_C_ROUTINE_ERROR_OFFSET : Int64 = 16
+
+pub const GSS_C_SEQUENCE_FLAG : Int64 = 8
+
+pub const GSS_C_SUPPLEMENTARY_MASK : Int64 = 65535
+
+pub const GSS_C_SUPPLEMENTARY_OFFSET : Int64 = 0
+
+pub const GSS_C_TRANS_FLAG : Int64 = 256
+
+pub const GSS_IOV_BUFFER_FLAG_ALLOCATE : Int64 = 65536
+
+pub const GSS_IOV_BUFFER_FLAG_ALLOCATED : Int64 = 131072
+
+pub const GSS_IOV_BUFFER_TYPE_DATA : Int64 = 1
+
+pub const GSS_IOV_BUFFER_TYPE_EMPTY : Int64 = 0
+
+pub const GSS_IOV_BUFFER_TYPE_FLAG_ALLOCATE : Int64 = 65536
+
+pub const GSS_IOV_BUFFER_TYPE_FLAG_ALLOCATED : Int64 = 131072
+
+pub const GSS_IOV_BUFFER_TYPE_FLAG_MASK : Int64 = 4294901760
+
+pub const GSS_IOV_BUFFER_TYPE_HEADER : Int64 = 2
+
+pub const GSS_IOV_BUFFER_TYPE_MECH_PARAMS : Int64 = 3
+
+pub const GSS_IOV_BUFFER_TYPE_PADDING : Int64 = 9
+
+pub const GSS_IOV_BUFFER_TYPE_SIGN_ONLY : Int64 = 11
+
+pub const GSS_IOV_BUFFER_TYPE_STREAM : Int64 = 10
+
+pub const GSS_IOV_BUFFER_TYPE_TRAILER : Int64 = 7
+
+pub const GSS_KRB5_CONF_C_QOP_DES : Int64 = 256
+
+pub const GSS_KRB5_CONF_C_QOP_DES3_KD : Int64 = 512
+
+pub const GSS_S_COMPLETE : Int64 = 0
+
+pub fn adopt_gsscredid(GssCredId) -> GssCredId?
+
+pub fn adopt_gssctxid(GssCtxId) -> GssCtxId?
+
+pub fn adopt_gssname(GssName) -> GssName?
+
+pub fn[S : @CoreFoundation.AsCFDictionary] gss_aapl_change_password(GssName, @Objc2Runtime.Ptr, S) -> UInt32 raise @Objc2Runtime.CocoaError
+
+pub fn gss_aapl_initial_cred(GssName, @Objc2Runtime.Ptr, @CoreFoundation.CFDictionary?) -> GssCredId raise @Objc2Runtime.CocoaError
+
+pub fn gss_accept_sec_context(@ref.Ref[UInt32], GssCredId?, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr, Bytes, @ref.Ref[UInt32]?) -> (GssCtxId, GssName, @Objc2Runtime.GssOID, GssCredId)
+
+pub fn gss_acquire_cred(@ref.Ref[UInt32], GssName?, UInt32, @Objc2Runtime.Ptr, Int32, @ref.Ref[UInt32]?) -> (GssCredId, @Objc2Runtime.GssOIDSet)
+
+pub fn gss_acquire_cred_with_password(@ref.Ref[UInt32], GssName, @Objc2Runtime.Ptr, UInt32, @Objc2Runtime.Ptr, Int32, @ref.Ref[UInt32]?) -> (GssCredId, @Objc2Runtime.GssOIDSet)
+
+pub fn gss_add_buffer_set_member(@ref.Ref[UInt32], @Objc2Runtime.Ptr) -> @Objc2Runtime.GssBufferSet
+
+pub fn gss_add_cred(@ref.Ref[UInt32], GssCredId?, GssName?, @Objc2Runtime.Ptr, Int32, UInt32, UInt32) -> (GssCredId, @Objc2Runtime.GssOIDSet, UInt32, UInt32)
+
+pub fn gss_add_oid_set_member(@ref.Ref[UInt32], @Objc2Runtime.Ptr) -> @Objc2Runtime.GssOIDSet
+
+pub fn gss_canonicalize_name(@ref.Ref[UInt32], GssName, @Objc2Runtime.Ptr) -> GssName
+
+pub fn gss_compare_name(@ref.Ref[UInt32], GssName, GssName, @ref.Ref[Int32]) -> UInt32
+
+pub fn gss_context_time(@ref.Ref[UInt32], GssCtxId, @ref.Ref[UInt32]) -> UInt32
+
+pub fn gss_create_credential_from_uuid(@CoreFoundation.CFUUID) -> GssCredId
+
+pub fn gss_create_empty_buffer_set(@ref.Ref[UInt32]) -> @Objc2Runtime.GssBufferSet
+
+pub fn gss_create_empty_oid_set(@ref.Ref[UInt32]) -> @Objc2Runtime.GssOIDSet
+
+pub fn gss_create_error(@Objc2Runtime.Ptr, UInt32, UInt32) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFError]?
+
+pub fn[S : @Objc2Runtime.IsCFType] gss_create_name(S, @Objc2Runtime.Ptr) -> GssName raise @Objc2Runtime.CocoaError
+
+pub fn gss_credential_copy_name(GssCredId) -> GssName
+
+pub fn gss_credential_copy_uuid(GssCredId) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFUUID]?
+
+pub fn gss_credential_get_lifetime(GssCredId) -> UInt32
+
+pub fn gss_decapsulate_token(@Objc2Runtime.Ptr, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> UInt32
+
+pub fn gss_delete_sec_context(@ref.Ref[UInt32], @Objc2Runtime.Ptr) -> GssCtxId
+
+pub fn gss_destroy_cred(@ref.Ref[UInt32]) -> GssCredId
+
+pub fn gss_display_mech_attr(@ref.Ref[UInt32], @Objc2Runtime.Ptr, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> UInt32
+
+pub fn gss_display_name(@ref.Ref[UInt32], GssName, @Objc2Runtime.Ptr) -> @Objc2Runtime.GssOID
+
+pub fn gss_display_status(@ref.Ref[UInt32], UInt32, Int32, @Objc2Runtime.Ptr, @ref.Ref[UInt32], @Objc2Runtime.Ptr) -> UInt32
+
+pub fn gss_duplicate_name(@ref.Ref[UInt32], GssName) -> GssName
+
+#deprecated
+pub fn gss_duplicate_oid(@ref.Ref[UInt32], @Objc2Runtime.Ptr) -> @Objc2Runtime.GssOID
+
+pub fn gss_encapsulate_token(@Objc2Runtime.Ptr, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> UInt32
+
+pub fn gss_export_cred(@ref.Ref[UInt32], GssCredId, @Objc2Runtime.Ptr) -> UInt32
+
+pub fn gss_export_name(@ref.Ref[UInt32], GssName, @Objc2Runtime.Ptr) -> UInt32
+
+pub fn gss_export_sec_context(@ref.Ref[UInt32], @Objc2Runtime.Ptr) -> GssCtxId
+
+pub fn gss_get_mic(@ref.Ref[UInt32], GssCtxId, UInt32, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> UInt32
+
+pub fn gss_import_cred(@ref.Ref[UInt32], @Objc2Runtime.Ptr) -> GssCredId
+
+pub fn gss_import_name(@ref.Ref[UInt32], @Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> GssName
+
+pub fn gss_import_sec_context(@ref.Ref[UInt32], @Objc2Runtime.Ptr) -> GssCtxId
+
+pub fn gss_indicate_mechs(@ref.Ref[UInt32]) -> @Objc2Runtime.GssOIDSet
+
+pub fn gss_indicate_mechs_by_attrs(@ref.Ref[UInt32], @Objc2Runtime.Ptr, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> @Objc2Runtime.GssOIDSet
+
+pub fn gss_init_sec_context(@ref.Ref[UInt32], GssCredId?, GssName, @Objc2Runtime.Ptr, UInt32, UInt32, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr, Bytes, @ref.Ref[UInt32]?) -> (GssCtxId, @Objc2Runtime.GssOID)
+
+pub fn gss_inquire_attrs_for_mech(@ref.Ref[UInt32], @Objc2Runtime.Ptr) -> (@Objc2Runtime.GssOIDSet, @Objc2Runtime.GssOIDSet)
+
+pub fn gss_inquire_context(@ref.Ref[UInt32], GssCtxId, @ref.Ref[UInt32]?, Bytes) -> (GssName, GssName, @Objc2Runtime.GssOID, Int32, Int32)
+
+pub fn gss_inquire_cred(@ref.Ref[UInt32], GssCredId?) -> (GssName, @Objc2Runtime.GssOIDSet, UInt32, Int32)
+
+pub fn gss_inquire_cred_by_mech(@ref.Ref[UInt32], GssCredId?, @Objc2Runtime.Ptr) -> (GssName, UInt32, UInt32, Int32)
+
+pub fn gss_inquire_cred_by_oid(@ref.Ref[UInt32], GssCredId, @Objc2Runtime.Ptr) -> @Objc2Runtime.GssBufferSet
+
+pub fn gss_inquire_mech_for_saslname(@ref.Ref[UInt32], @Objc2Runtime.Ptr) -> @Objc2Runtime.GssOID
+
+pub fn gss_inquire_mechs_for_name(@ref.Ref[UInt32], GssName) -> @Objc2Runtime.GssOIDSet
+
+pub fn gss_inquire_name(@ref.Ref[UInt32], GssName, @ref.Ref[Int32]) -> (@Objc2Runtime.GssOID, @Objc2Runtime.GssBufferSet)
+
+pub fn gss_inquire_names_for_mech(@ref.Ref[UInt32], @Objc2Runtime.Ptr) -> @Objc2Runtime.GssOIDSet
+
+pub fn gss_inquire_saslname_for_mech(@ref.Ref[UInt32], @Objc2Runtime.Ptr, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> UInt32
+
+pub fn gss_inquire_sec_context_by_oid(@ref.Ref[UInt32], GssCtxId, @Objc2Runtime.Ptr) -> @Objc2Runtime.GssBufferSet
+
+pub fn gss_iter_creds(@ref.Ref[UInt32], UInt32, @Objc2Runtime.Ptr, (@Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> Unit) -> UInt32
+
+pub fn gss_iter_creds_f(@ref.Ref[UInt32], UInt32, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> UInt32
+
+pub fn gss_iter_creds_raw(@ref.Ref[UInt32], UInt32, @Objc2Runtime.Ptr, @Objc2Runtime.Block) -> UInt32
+
+pub fn gss_krb5_ccache_name(@ref.Ref[UInt32], Bytes, @Objc2Runtime.Ptr) -> UInt32
+
+#deprecated
+pub fn[S : @Objc2Runtime.IsCFType] gss_krb5_copy_ccache(@ref.Ref[UInt32], GssCredId, S) -> UInt32
+
+pub fn gss_krb5_export_lucid_sec_context(@ref.Ref[UInt32], UInt32) -> (GssCtxId, @Objc2Runtime.Ptr)
+
+pub fn gss_krb5_free_lucid_sec_context(@ref.Ref[UInt32], @Objc2Runtime.Ptr) -> UInt32
+
+pub fn gss_krb5_set_allowable_enctypes(@ref.Ref[UInt32], GssCredId, UInt32, Bytes) -> UInt32
+
+pub fn gss_name_create_display_string(GssName) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFString]?
+
+pub fn gss_oid_equal(@Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> Int32
+
+pub fn gss_oid_to_str(@ref.Ref[UInt32], @Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> UInt32
+
+pub fn gss_process_context_token(@ref.Ref[UInt32], GssCtxId, @Objc2Runtime.Ptr) -> UInt32
+
+pub fn gss_pseudo_random(@ref.Ref[UInt32], GssCtxId, Int32, @Objc2Runtime.Ptr, Int64, @Objc2Runtime.Ptr) -> UInt32
+
+pub fn gss_release_buffer(@ref.Ref[UInt32], @Objc2Runtime.Ptr) -> UInt32
+
+pub fn gss_release_buffer_set(@ref.Ref[UInt32]) -> @Objc2Runtime.GssBufferSet
+
+pub fn gss_release_cred(@ref.Ref[UInt32]) -> GssCredId
+
+pub fn gss_release_name(@ref.Ref[UInt32]) -> GssName
+
+#deprecated
+pub fn gss_release_oid(@ref.Ref[UInt32]) -> @Objc2Runtime.GssOID
+
+pub fn gss_release_oid_set(@ref.Ref[UInt32]) -> @Objc2Runtime.GssOIDSet
+
+#deprecated
+pub fn gss_seal(@ref.Ref[UInt32], GssCtxId, Int32, Int32, @Objc2Runtime.Ptr, @ref.Ref[Int32], @Objc2Runtime.Ptr) -> UInt32
+
+pub fn gss_set_cred_option(@ref.Ref[UInt32], @Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> GssCredId
+
+pub fn gss_set_sec_context_option(@ref.Ref[UInt32], @Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> GssCtxId
+
+#deprecated
+pub fn gss_sign(@ref.Ref[UInt32], GssCtxId, Int32, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> UInt32
+
+pub fn gss_test_oid_set_member(@ref.Ref[UInt32], @Objc2Runtime.Ptr, @Objc2Runtime.Ptr, @ref.Ref[Int32]) -> UInt32
+
+#deprecated
+pub fn gss_unseal(@ref.Ref[UInt32], GssCtxId, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> (UInt32, Int32, Int32)
+
+pub fn gss_unwrap(@ref.Ref[UInt32], GssCtxId, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> (UInt32, Int32, UInt32)
+
+pub fn gss_userok(GssName, String) -> Int32
+
+#deprecated
+pub fn gss_verify(@ref.Ref[UInt32], GssCtxId, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr, @ref.Ref[Int32]) -> UInt32
+
+pub fn gss_verify_mic(@ref.Ref[UInt32], GssCtxId, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr, @ref.Ref[UInt32]?) -> UInt32
+
+pub fn gss_wrap(@ref.Ref[UInt32], GssCtxId, Int32, UInt32, @Objc2Runtime.Ptr, @ref.Ref[Int32]?, @Objc2Runtime.Ptr) -> UInt32
+
+pub fn gss_wrap_size_limit(@ref.Ref[UInt32], GssCtxId, Int32, UInt32, UInt32, @ref.Ref[UInt32]) -> UInt32
+
+pub fn gsskrb5_extract_authz_data_from_sec_context(@ref.Ref[UInt32], GssCtxId, Int32, @Objc2Runtime.Ptr) -> UInt32
+
+pub fn gsskrb5_register_acceptor_identity(String) -> UInt32
+
+pub fn krb5_gss_register_acceptor_identity(String) -> UInt32
+
+pub fn null_gsscredid() -> GssCredId
+
+pub fn null_gssctxid() -> GssCtxId
+
+pub fn null_gssname() -> GssName
+
+// Errors
+
+// Types and methods
+#external
+pub type GssCredId
+pub fn GssCredId::as_ptr(Self) -> @Objc2Runtime.Ptr
+pub fn GssCredId::equal(Self, Self) -> Bool
+pub fn GssCredId::from_ptr(@Objc2Runtime.Ptr) -> Self
+pub fn GssCredId::not_equal(Self, Self) -> Bool
+pub impl Eq for GssCredId
+
+#external
+pub type GssCtxId
+pub fn GssCtxId::as_ptr(Self) -> @Objc2Runtime.Ptr
+pub fn GssCtxId::equal(Self, Self) -> Bool
+pub fn GssCtxId::from_ptr(@Objc2Runtime.Ptr) -> Self
+pub fn GssCtxId::not_equal(Self, Self) -> Bool
+pub impl Eq for GssCtxId
+
+#external
+pub type GssName
+pub fn GssName::as_ptr(Self) -> @Objc2Runtime.Ptr
+pub fn GssName::create_display_string(Self) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFString]?
+pub fn GssName::equal(Self, Self) -> Bool
+pub fn GssName::from_ptr(@Objc2Runtime.Ptr) -> Self
+pub fn GssName::not_equal(Self, Self) -> Bool
+pub impl Eq for GssName
+
+// Type aliases
+pub using @Objc2Runtime {type CFType}
+
+pub using @Objc2Runtime {type Class}
+
+pub using @Objc2Runtime {type NullableObject}
+
+pub using @Objc2Runtime {type Object}
+
+pub using @Objc2Runtime {type Sel}
+
+// Traits

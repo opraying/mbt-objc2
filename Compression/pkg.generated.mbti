@@ -1,0 +1,68 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/objc2/Compression"
+
+import {
+  "opraying/objc2/Objc2Runtime",
+}
+
+// Values
+pub const COMPRESSION_BROTLI : UInt32 = 2818
+
+pub const COMPRESSION_LZ4 : UInt32 = 256
+
+pub const COMPRESSION_LZ4_RAW : UInt32 = 257
+
+pub const COMPRESSION_LZBITMAP : UInt32 = 1794
+
+pub const COMPRESSION_LZFSE : UInt32 = 2049
+
+pub const COMPRESSION_LZMA : UInt32 = 774
+
+pub const COMPRESSION_LZMESH : UInt32 = 3589
+
+pub const COMPRESSION_LZRAVEN : UInt32 = 3333
+
+pub const COMPRESSION_STATUS_END : Int32 = 1
+
+pub const COMPRESSION_STATUS_ERROR : Int32 = -1
+
+pub const COMPRESSION_STATUS_OK : Int32 = 0
+
+pub const COMPRESSION_STREAM_DECODE : UInt32 = 1
+
+pub const COMPRESSION_STREAM_ENCODE : UInt32 = 0
+
+pub const COMPRESSION_STREAM_FINALIZE : UInt32 = 1
+
+pub const COMPRESSION_ZLIB : UInt32 = 517
+
+pub fn compression_decode_buffer(Bytes, UInt64, Bytes, UInt64, @Objc2Runtime.Ptr, Int32) -> UInt64
+
+pub fn compression_decode_scratch_buffer_size(Int32) -> UInt64
+
+pub fn compression_encode_buffer(Bytes, UInt64, Bytes, UInt64, @Objc2Runtime.Ptr, Int32) -> UInt64
+
+pub fn compression_encode_scratch_buffer_size(Int32) -> UInt64
+
+pub fn compression_stream_destroy(@Objc2Runtime.Ptr) -> Int32
+
+pub fn compression_stream_init(@Objc2Runtime.Ptr, Int32, Int32) -> Int32
+
+pub fn compression_stream_process(@Objc2Runtime.Ptr, Int32) -> Int32
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+pub using @Objc2Runtime {type CFType}
+
+pub using @Objc2Runtime {type Class}
+
+pub using @Objc2Runtime {type NullableObject}
+
+pub using @Objc2Runtime {type Object}
+
+pub using @Objc2Runtime {type Sel}
+
+// Traits

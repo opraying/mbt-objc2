@@ -1,0 +1,1 @@
+../generated/GSS/opaques.generated.mbt

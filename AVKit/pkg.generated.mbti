@@ -5,7 +5,6 @@ import {
   "moonbitlang/core/debug",
   "opraying/objc2/AVFAudio",
   "opraying/objc2/AVFoundation",
-  "opraying/objc2/AVRouting",
   "opraying/objc2/AppKit",
   "opraying/objc2/CoreFoundation",
   "opraying/objc2/CoreMedia",
@@ -3945,7 +3944,6 @@ pub fn AVRoutePickerView::class() -> @Objc2Runtime.Class
 pub fn AVRoutePickerView::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
 pub fn AVRoutePickerView::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
 pub fn AVRoutePickerView::conforms_to_protocol(@Foundation.NSObject) -> Bool
-pub fn AVRoutePickerView::custom_routing_controller(Self) -> @AVRouting.AVCustomRoutingController?
 pub fn AVRoutePickerView::debug_description() -> String?
 pub fn[S : @Foundation.ToNSString] AVRoutePickerView::default_animation_for_key(S) -> @Foundation.NSObject?
 pub fn AVRoutePickerView::default_focus_ring_type() -> @AppKit.NSFocusRingType
@@ -3984,7 +3982,6 @@ pub fn AVRoutePickerView::restorable_state_key_paths() -> @Foundation.NSArrayOf[
 pub fn AVRoutePickerView::route_picker_button_color_for_state(Self, AVRoutePickerViewButtonState) -> @AppKit.NSColor
 pub fn AVRoutePickerView::route_picker_button_style(Self) -> AVRoutePickerViewButtonStyle
 pub fn AVRoutePickerView::set_active_tint_color(Self, @UIKit.UIColor) -> Unit
-pub fn AVRoutePickerView::set_custom_routing_controller(Self, @AVRouting.AVCustomRoutingController?) -> Unit
 pub fn AVRoutePickerView::set_delegate(Self, AVRoutePickerViewDelegate?) -> Unit
 pub fn[S : @Foundation.ToNSString] AVRoutePickerView::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
 pub fn AVRoutePickerView::set_player(Self, @AVFoundation.AVPlayer?) -> Unit

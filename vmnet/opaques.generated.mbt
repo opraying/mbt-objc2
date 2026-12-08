@@ -1,0 +1,1 @@
+../generated/vmnet/opaques.generated.mbt

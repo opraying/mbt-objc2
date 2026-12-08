@@ -1,0 +1,582 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/objc2/DNSSD"
+
+import {
+  "moonbitlang/core/debug",
+  "moonbitlang/core/ref",
+  "opraying/objc2/Dispatch",
+  "opraying/objc2/Objc2Runtime",
+}
+
+// Values
+pub const DNS_SD_ORIGINAL_ENCODING_VERSION_NUMBER_MAX : Int64 = 16610000
+
+pub fn adopt_dnsrecord(DNSRecord) -> DNSRecord?
+
+pub fn adopt_dnsservice(DNSService) -> DNSService?
+
+pub fn adopt_dnsserviceattribute(DNSServiceAttribute) -> DNSServiceAttribute?
+
+pub fn dns_service_add_record(DNSService, DNSServiceFlags, UInt16, UInt16, Bytes, UInt32) -> DNSRecord
+
+pub fn dns_service_attribute_create() -> DNSServiceAttribute
+
+pub fn dns_service_attribute_deallocate(DNSServiceAttribute) -> Unit
+
+pub fn dns_service_attribute_set_aaaa_policy(DNSServiceAttribute, DNSServiceAAAAPolicy) -> Int32
+
+pub fn dns_service_attribute_set_host_key_hash(DNSServiceAttribute, UInt32) -> Int32 raise @Objc2Runtime.CocoaError
+
+pub fn dns_service_attribute_set_host_key_hash_available() -> Bool
+
+pub fn dns_service_attribute_set_timestamp(DNSServiceAttribute, UInt32) -> Int32
+
+pub fn dns_service_browse(DNSServiceFlags, UInt32, String, String, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> DNSService
+
+pub fn dns_service_construct_full_name(Bytes, String, String, String) -> Int32
+
+pub fn dns_service_create_connection() -> DNSService
+
+pub fn dns_service_enumerate_domains(DNSServiceFlags, UInt32, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> DNSService
+
+pub fn dns_service_get_addr_info(DNSServiceFlags, UInt32, DNSServiceProtocol, String, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> DNSService
+
+pub fn dns_service_get_property(String, Bytes, @ref.Ref[UInt32]) -> Int32
+
+pub fn dns_service_nat_port_mapping_create(DNSServiceFlags, UInt32, DNSServiceProtocol, UInt16, UInt16, UInt32, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> DNSService
+
+pub fn dns_service_process_result(DNSService) -> Int32
+
+pub fn dns_service_query_record(DNSServiceFlags, UInt32, String, UInt16, UInt16, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> DNSService
+
+pub fn[S : @Objc2Runtime.IsCFType] dns_service_query_record_with_attribute(DNSServiceFlags, UInt32, Bytes, UInt16, UInt16, S, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> DNSService
+
+pub fn dns_service_reconfirm_record(DNSServiceFlags, UInt32, String, UInt16, UInt16, UInt16, Bytes) -> Int32
+
+pub fn dns_service_ref_deallocate(DNSService) -> Unit
+
+pub fn dns_service_ref_sock_fd(DNSService) -> Int32
+
+pub fn dns_service_register(DNSServiceFlags, UInt32, String, String, String, String, UInt16, UInt16, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> DNSService
+
+pub fn dns_service_register_record(DNSService, DNSServiceFlags, UInt32, String, UInt16, UInt16, UInt16, Bytes, UInt32, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> DNSRecord
+
+pub fn dns_service_register_record_with_attribute(DNSService?, DNSServiceFlags, UInt32, Bytes, UInt16, UInt16, UInt16, Bytes, UInt32, DNSServiceAttribute?, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> DNSRecord
+
+pub fn dns_service_register_with_attribute(DNSServiceFlags, UInt32, Bytes, Bytes, Bytes, Bytes, UInt16, UInt16, @Objc2Runtime.Ptr, DNSServiceAttribute?, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> DNSService
+
+pub fn dns_service_remove_record(DNSService, DNSRecord, DNSServiceFlags) -> Int32
+
+pub fn dns_service_resolve(DNSServiceFlags, UInt32, String, String, String, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> DNSService
+
+pub fn dns_service_send_queued_requests(DNSService?) -> Int32
+
+pub fn dns_service_set_dispatch_queue(DNSService, @Dispatch.DispatchQueue) -> Int32
+
+pub fn dns_service_sleep_keepalive(DNSServiceFlags, Int32, UInt32, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> DNSService
+
+pub fn dns_service_update_record(DNSService, DNSRecord, DNSServiceFlags, UInt16, Bytes, UInt32) -> Int32
+
+pub fn dns_service_update_record_with_attribute(DNSService?, DNSRecord?, DNSServiceFlags, UInt16, Bytes, UInt32, DNSServiceAttribute?) -> Int32
+
+pub let kDNSServiceAAAAPolicyFallback : UInt32
+
+pub let kDNSServiceAAAAPolicyNone : UInt32
+
+pub let kDNSServiceClass_IN : UInt32
+
+pub let kDNSServiceErr_AWDLTimeout : Int32
+
+pub let kDNSServiceErr_AlreadyRegistered : Int32
+
+pub let kDNSServiceErr_BadFlags : Int32
+
+pub let kDNSServiceErr_BadInterfaceIndex : Int32
+
+pub let kDNSServiceErr_BadKey : Int32
+
+pub let kDNSServiceErr_BadParam : Int32
+
+pub let kDNSServiceErr_BadReference : Int32
+
+pub let kDNSServiceErr_BadSig : Int32
+
+pub let kDNSServiceErr_BadState : Int32
+
+pub let kDNSServiceErr_BadTime : Int32
+
+pub let kDNSServiceErr_DefunctConnection : Int32
+
+pub let kDNSServiceErr_DoubleNAT : Int32
+
+pub let kDNSServiceErr_Firewall : Int32
+
+pub let kDNSServiceErr_Incompatible : Int32
+
+pub let kDNSServiceErr_Invalid : Int32
+
+pub let kDNSServiceErr_NATPortMappingDisabled : Int32
+
+pub let kDNSServiceErr_NATPortMappingUnsupported : Int32
+
+pub let kDNSServiceErr_NATTraversal : Int32
+
+pub let kDNSServiceErr_NameConflict : Int32
+
+pub let kDNSServiceErr_NoAuth : Int32
+
+pub let kDNSServiceErr_NoError : Int32
+
+pub let kDNSServiceErr_NoMemory : Int32
+
+pub let kDNSServiceErr_NoRouter : Int32
+
+pub let kDNSServiceErr_NoSuchKey : Int32
+
+pub let kDNSServiceErr_NoSuchName : Int32
+
+pub let kDNSServiceErr_NoSuchRecord : Int32
+
+pub let kDNSServiceErr_NotInitialized : Int32
+
+pub let kDNSServiceErr_NotPermitted : Int32
+
+pub let kDNSServiceErr_PolicyDenied : Int32
+
+pub let kDNSServiceErr_PollingMode : Int32
+
+pub let kDNSServiceErr_Refused : Int32
+
+pub let kDNSServiceErr_ServiceNotRunning : Int32
+
+pub let kDNSServiceErr_StaleData : Int32
+
+pub let kDNSServiceErr_Timeout : Int32
+
+pub let kDNSServiceErr_Transient : Int32
+
+pub let kDNSServiceErr_Unknown : Int32
+
+pub let kDNSServiceErr_Unsupported : Int32
+
+pub let kDNSServiceFlagAnsweredFromCache : UInt32
+
+pub let kDNSServiceFlagsAdd : UInt32
+
+pub let kDNSServiceFlagsAllowExpiredAnswers : UInt32
+
+pub let kDNSServiceFlagsAllowRemoteQuery : UInt32
+
+pub let kDNSServiceFlagsAutoTrigger : UInt32
+
+pub let kDNSServiceFlagsBackgroundTrafficClass : UInt32
+
+pub let kDNSServiceFlagsBogus : UInt32
+
+pub let kDNSServiceFlagsBrowseDomains : UInt32
+
+pub let kDNSServiceFlagsDefault : UInt32
+
+pub let kDNSServiceFlagsEnableDNSSEC : UInt32
+
+pub let kDNSServiceFlagsExpiredAnswer : UInt32
+
+pub let kDNSServiceFlagsForce : UInt32
+
+pub let kDNSServiceFlagsForceMulticast : UInt32
+
+pub let kDNSServiceFlagsIncludeAWDL : UInt32
+
+pub let kDNSServiceFlagsIncludeP2P : UInt32
+
+pub let kDNSServiceFlagsIndeterminate : UInt32
+
+pub let kDNSServiceFlagsInsecure : UInt32
+
+pub let kDNSServiceFlagsKnownUnique : UInt32
+
+pub let kDNSServiceFlagsLongLivedQuery : UInt32
+
+pub let kDNSServiceFlagsMoreComing : UInt32
+
+pub let kDNSServiceFlagsNoAutoRename : UInt32
+
+pub let kDNSServiceFlagsPrivateFive : UInt32
+
+pub let kDNSServiceFlagsPrivateFour : UInt32
+
+pub let kDNSServiceFlagsPrivateOne : UInt32
+
+pub let kDNSServiceFlagsPrivateThree : UInt32
+
+pub let kDNSServiceFlagsPrivateTwo : UInt32
+
+pub let kDNSServiceFlagsQueueRequest : UInt32
+
+pub let kDNSServiceFlagsRegistrationDomains : UInt32
+
+pub let kDNSServiceFlagsReturnIntermediates : UInt32
+
+pub let kDNSServiceFlagsSecure : UInt32
+
+pub let kDNSServiceFlagsShareConnection : UInt32
+
+pub let kDNSServiceFlagsShared : UInt32
+
+pub let kDNSServiceFlagsSuppressUnusable : UInt32
+
+pub let kDNSServiceFlagsThresholdFinder : UInt32
+
+pub let kDNSServiceFlagsThresholdOne : UInt32
+
+pub let kDNSServiceFlagsThresholdReached : UInt32
+
+pub let kDNSServiceFlagsTimeout : UInt32
+
+pub let kDNSServiceFlagsUnicastResponse : UInt32
+
+pub let kDNSServiceFlagsUnique : UInt32
+
+pub let kDNSServiceFlagsValidate : UInt32
+
+pub let kDNSServiceFlagsValidateOptional : UInt32
+
+pub let kDNSServiceFlagsWakeOnResolve : UInt32
+
+pub let kDNSServiceFlagsWakeOnlyService : UInt32
+
+pub let kDNSServiceInterfaceIndexAny : Int64
+
+pub let kDNSServiceMaxDomainName : Int64
+
+pub let kDNSServiceMaxServiceName : Int64
+
+pub let kDNSServiceProperty_DaemonVersion : String
+
+pub let kDNSServiceProtocol_IPv4 : UInt32
+
+pub let kDNSServiceProtocol_IPv6 : UInt32
+
+pub let kDNSServiceProtocol_TCP : UInt32
+
+pub let kDNSServiceProtocol_UDP : UInt32
+
+pub let kDNSServiceType_A : UInt32
+
+pub let kDNSServiceType_A6 : UInt32
+
+pub let kDNSServiceType_AAAA : UInt32
+
+pub let kDNSServiceType_AFSDB : UInt32
+
+pub let kDNSServiceType_ANY : UInt32
+
+pub let kDNSServiceType_APL : UInt32
+
+pub let kDNSServiceType_ATMA : UInt32
+
+pub let kDNSServiceType_AXFR : UInt32
+
+pub let kDNSServiceType_CERT : UInt32
+
+pub let kDNSServiceType_CNAME : UInt32
+
+pub let kDNSServiceType_DHCID : UInt32
+
+pub let kDNSServiceType_DNAME : UInt32
+
+pub let kDNSServiceType_DNSKEY : UInt32
+
+pub let kDNSServiceType_DS : UInt32
+
+pub let kDNSServiceType_EID : UInt32
+
+pub let kDNSServiceType_GID : UInt32
+
+pub let kDNSServiceType_GPOS : UInt32
+
+pub let kDNSServiceType_HINFO : UInt32
+
+pub let kDNSServiceType_HIP : UInt32
+
+pub let kDNSServiceType_HTTPS : UInt32
+
+pub let kDNSServiceType_IPSECKEY : UInt32
+
+pub let kDNSServiceType_ISDN : UInt32
+
+pub let kDNSServiceType_IXFR : UInt32
+
+pub let kDNSServiceType_KEY : UInt32
+
+pub let kDNSServiceType_KX : UInt32
+
+pub let kDNSServiceType_LOC : UInt32
+
+pub let kDNSServiceType_MAILA : UInt32
+
+pub let kDNSServiceType_MAILB : UInt32
+
+pub let kDNSServiceType_MB : UInt32
+
+pub let kDNSServiceType_MD : UInt32
+
+pub let kDNSServiceType_MF : UInt32
+
+pub let kDNSServiceType_MG : UInt32
+
+pub let kDNSServiceType_MINFO : UInt32
+
+pub let kDNSServiceType_MR : UInt32
+
+pub let kDNSServiceType_MX : UInt32
+
+pub let kDNSServiceType_NAPTR : UInt32
+
+pub let kDNSServiceType_NIMLOC : UInt32
+
+pub let kDNSServiceType_NS : UInt32
+
+pub let kDNSServiceType_NSAP : UInt32
+
+pub let kDNSServiceType_NSAP_PTR : UInt32
+
+pub let kDNSServiceType_NSEC : UInt32
+
+pub let kDNSServiceType_NSEC3 : UInt32
+
+pub let kDNSServiceType_NSEC3PARAM : UInt32
+
+pub let kDNSServiceType_NULL : UInt32
+
+pub let kDNSServiceType_NXT : UInt32
+
+pub let kDNSServiceType_OPT : UInt32
+
+pub let kDNSServiceType_PTR : UInt32
+
+pub let kDNSServiceType_PX : UInt32
+
+pub let kDNSServiceType_RP : UInt32
+
+pub let kDNSServiceType_RRSIG : UInt32
+
+pub let kDNSServiceType_RT : UInt32
+
+pub let kDNSServiceType_SIG : UInt32
+
+pub let kDNSServiceType_SINK : UInt32
+
+pub let kDNSServiceType_SOA : UInt32
+
+pub let kDNSServiceType_SPF : UInt32
+
+pub let kDNSServiceType_SRV : UInt32
+
+pub let kDNSServiceType_SSHFP : UInt32
+
+pub let kDNSServiceType_SVCB : UInt32
+
+pub let kDNSServiceType_TKEY : UInt32
+
+pub let kDNSServiceType_TSIG : UInt32
+
+pub let kDNSServiceType_TXT : UInt32
+
+pub let kDNSServiceType_UID : UInt32
+
+pub let kDNSServiceType_UINFO : UInt32
+
+pub let kDNSServiceType_UNSPEC : UInt32
+
+pub let kDNSServiceType_WKS : UInt32
+
+pub let kDNSServiceType_X25 : UInt32
+
+pub fn null_dnsrecord() -> DNSRecord
+
+pub fn null_dnsservice() -> DNSService
+
+pub fn null_dnsserviceattribute() -> DNSServiceAttribute
+
+pub fn peer_connection_release(DNSServiceFlags, String, String, String) -> Int32
+
+pub fn txt_record_contains_key(UInt16, @Objc2Runtime.Ptr, String) -> Int32
+
+pub fn txt_record_create(@Objc2Runtime.TXTRecord, UInt16, Bytes) -> Unit
+
+pub fn txt_record_deallocate(@Objc2Runtime.TXTRecord) -> Unit
+
+pub fn txt_record_get_bytes_ptr(@Objc2Runtime.TXTRecord) -> @Objc2Runtime.Ptr
+
+pub fn txt_record_get_count(UInt16, @Objc2Runtime.Ptr) -> UInt16
+
+pub fn txt_record_get_item_at_index(UInt16, @Objc2Runtime.Ptr, UInt16, UInt16, Bytes, Bytes, @Objc2Runtime.Ptr) -> Int32
+
+pub fn txt_record_get_length(@Objc2Runtime.TXTRecord) -> UInt16
+
+pub fn txt_record_get_value_ptr(UInt16, @Objc2Runtime.Ptr, Bytes, Bytes) -> @Objc2Runtime.Ptr
+
+pub fn txt_record_remove_value(@Objc2Runtime.TXTRecord, String) -> Int32
+
+pub fn txt_record_set_value(@Objc2Runtime.TXTRecord, Bytes, Int32, @Objc2Runtime.Ptr) -> Int32
+
+// Errors
+
+// Types and methods
+#external
+pub type DNSRecord
+pub fn DNSRecord::as_ptr(Self) -> @Objc2Runtime.Ptr
+pub fn DNSRecord::equal(Self, Self) -> Bool
+pub fn DNSRecord::from_ptr(@Objc2Runtime.Ptr) -> Self
+pub fn DNSRecord::not_equal(Self, Self) -> Bool
+pub impl Eq for DNSRecord
+
+#external
+pub type DNSService
+pub fn DNSService::add_record(Self, DNSServiceFlags, UInt16, UInt16, Bytes, UInt32) -> DNSRecord
+pub fn DNSService::as_ptr(Self) -> @Objc2Runtime.Ptr
+pub fn DNSService::equal(Self, Self) -> Bool
+pub fn DNSService::from_ptr(@Objc2Runtime.Ptr) -> Self
+pub fn DNSService::not_equal(Self, Self) -> Bool
+pub fn DNSService::process_result(Self) -> Int32
+pub fn DNSService::ref_deallocate(Self) -> Unit
+pub fn DNSService::ref_sock_fd(Self) -> Int32
+pub fn DNSService::register_record(Self, DNSServiceFlags, UInt32, String, UInt16, UInt16, UInt16, Bytes, UInt32, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> DNSRecord
+pub fn DNSService::register_record_with_attribute(Self, DNSServiceFlags, UInt32, Bytes, UInt16, UInt16, UInt16, Bytes, UInt32, DNSServiceAttribute?, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> DNSRecord
+pub fn DNSService::remove_record(Self, DNSRecord, DNSServiceFlags) -> Int32
+pub fn DNSService::send_queued_requests(Self) -> Int32
+pub fn DNSService::set_dispatch_queue(Self, @Dispatch.DispatchQueue) -> Int32
+pub fn DNSService::update_record(Self, DNSRecord, DNSServiceFlags, UInt16, Bytes, UInt32) -> Int32
+pub fn DNSService::update_record_with_attribute(Self, DNSRecord?, DNSServiceFlags, UInt16, Bytes, UInt32, DNSServiceAttribute?) -> Int32
+pub impl Eq for DNSService
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct DNSServiceAAAAPolicy(UInt32)
+pub fn DNSServiceAAAAPolicy::compare(Self, Self) -> Int32
+pub fn DNSServiceAAAAPolicy::equal(Self, Self) -> Bool
+pub fn DNSServiceAAAAPolicy::fallback() -> Self
+pub fn DNSServiceAAAAPolicy::from_raw(Int64) -> Self
+pub fn DNSServiceAAAAPolicy::hash(Self) -> Int32
+pub fn DNSServiceAAAAPolicy::hash_combine(Self, Hasher) -> Unit
+pub fn DNSServiceAAAAPolicy::none() -> Self
+pub fn DNSServiceAAAAPolicy::not_equal(Self, Self) -> Bool
+pub fn DNSServiceAAAAPolicy::op_ge(Self, Self) -> Bool
+pub fn DNSServiceAAAAPolicy::op_gt(Self, Self) -> Bool
+pub fn DNSServiceAAAAPolicy::op_le(Self, Self) -> Bool
+pub fn DNSServiceAAAAPolicy::op_lt(Self, Self) -> Bool
+pub fn DNSServiceAAAAPolicy::output(Self, &Logger) -> Unit
+pub fn DNSServiceAAAAPolicy::to_raw(Self) -> Int64
+pub fn DNSServiceAAAAPolicy::to_repr(Self) -> @debug.Repr
+pub fn DNSServiceAAAAPolicy::to_string(Self) -> String
+pub impl Show for DNSServiceAAAAPolicy
+pub impl @Objc2Runtime.CEnum for DNSServiceAAAAPolicy
+
+#external
+pub type DNSServiceAttribute
+pub fn DNSServiceAttribute::as_ptr(Self) -> @Objc2Runtime.Ptr
+pub fn DNSServiceAttribute::deallocate(Self) -> Unit
+pub fn DNSServiceAttribute::equal(Self, Self) -> Bool
+pub fn DNSServiceAttribute::from_ptr(@Objc2Runtime.Ptr) -> Self
+pub fn DNSServiceAttribute::not_equal(Self, Self) -> Bool
+pub fn DNSServiceAttribute::set_aaaa_policy(Self, DNSServiceAAAAPolicy) -> Int32
+pub fn DNSServiceAttribute::set_host_key_hash(Self, UInt32) -> Int32 raise @Objc2Runtime.CocoaError
+pub fn DNSServiceAttribute::set_timestamp(Self, UInt32) -> Int32
+pub impl Eq for DNSServiceAttribute
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct DNSServiceFlags(UInt32)
+pub fn DNSServiceFlags::add() -> Self
+pub fn DNSServiceFlags::allow_expired_answers() -> Self
+pub fn DNSServiceFlags::allow_remote_query() -> Self
+pub fn DNSServiceFlags::auto_trigger() -> Self
+pub fn DNSServiceFlags::background_traffic_class() -> Self
+pub fn DNSServiceFlags::bogus() -> Self
+pub fn DNSServiceFlags::browse_domains() -> Self
+pub fn DNSServiceFlags::compare(Self, Self) -> Int32
+pub fn DNSServiceFlags::default() -> Self
+pub fn DNSServiceFlags::enable_dnssec() -> Self
+pub fn DNSServiceFlags::equal(Self, Self) -> Bool
+pub fn DNSServiceFlags::expired_answer() -> Self
+pub fn DNSServiceFlags::force() -> Self
+pub fn DNSServiceFlags::force_multicast() -> Self
+pub fn DNSServiceFlags::from_raw(Int64) -> Self
+pub fn DNSServiceFlags::hash(Self) -> Int32
+pub fn DNSServiceFlags::hash_combine(Self, Hasher) -> Unit
+pub fn DNSServiceFlags::include_awdl() -> Self
+pub fn DNSServiceFlags::include_p2_p() -> Self
+pub fn DNSServiceFlags::indeterminate() -> Self
+pub fn DNSServiceFlags::insecure() -> Self
+pub fn DNSServiceFlags::known_unique() -> Self
+pub fn DNSServiceFlags::long_lived_query() -> Self
+pub fn DNSServiceFlags::more_coming() -> Self
+pub fn DNSServiceFlags::no_auto_rename() -> Self
+pub fn DNSServiceFlags::not_equal(Self, Self) -> Bool
+pub fn DNSServiceFlags::op_ge(Self, Self) -> Bool
+pub fn DNSServiceFlags::op_gt(Self, Self) -> Bool
+pub fn DNSServiceFlags::op_le(Self, Self) -> Bool
+pub fn DNSServiceFlags::op_lt(Self, Self) -> Bool
+pub fn DNSServiceFlags::output(Self, &Logger) -> Unit
+pub fn DNSServiceFlags::private_five() -> Self
+pub fn DNSServiceFlags::private_four() -> Self
+pub fn DNSServiceFlags::private_one() -> Self
+pub fn DNSServiceFlags::private_three() -> Self
+pub fn DNSServiceFlags::private_two() -> Self
+pub fn DNSServiceFlags::queue_request() -> Self
+pub fn DNSServiceFlags::registration_domains() -> Self
+pub fn DNSServiceFlags::return_intermediates() -> Self
+pub fn DNSServiceFlags::secure() -> Self
+pub fn DNSServiceFlags::share_connection() -> Self
+pub fn DNSServiceFlags::shared() -> Self
+pub fn DNSServiceFlags::suppress_unusable() -> Self
+pub fn DNSServiceFlags::threshold_finder() -> Self
+pub fn DNSServiceFlags::threshold_one() -> Self
+pub fn DNSServiceFlags::threshold_reached() -> Self
+pub fn DNSServiceFlags::timeout() -> Self
+pub fn DNSServiceFlags::to_raw(Self) -> Int64
+pub fn DNSServiceFlags::to_repr(Self) -> @debug.Repr
+pub fn DNSServiceFlags::to_string(Self) -> String
+pub fn DNSServiceFlags::unicast_response() -> Self
+pub fn DNSServiceFlags::unique() -> Self
+pub fn DNSServiceFlags::validate() -> Self
+pub fn DNSServiceFlags::validate_optional() -> Self
+pub fn DNSServiceFlags::wake_on_resolve() -> Self
+pub fn DNSServiceFlags::wake_only_service() -> Self
+pub impl Show for DNSServiceFlags
+pub impl @Objc2Runtime.CEnum for DNSServiceFlags
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct DNSServiceProtocol(UInt32)
+pub fn DNSServiceProtocol::compare(Self, Self) -> Int32
+pub fn DNSServiceProtocol::equal(Self, Self) -> Bool
+pub fn DNSServiceProtocol::from_raw(Int64) -> Self
+pub fn DNSServiceProtocol::hash(Self) -> Int32
+pub fn DNSServiceProtocol::hash_combine(Self, Hasher) -> Unit
+pub fn DNSServiceProtocol::i_pv4() -> Self
+pub fn DNSServiceProtocol::i_pv6() -> Self
+pub fn DNSServiceProtocol::not_equal(Self, Self) -> Bool
+pub fn DNSServiceProtocol::op_ge(Self, Self) -> Bool
+pub fn DNSServiceProtocol::op_gt(Self, Self) -> Bool
+pub fn DNSServiceProtocol::op_le(Self, Self) -> Bool
+pub fn DNSServiceProtocol::op_lt(Self, Self) -> Bool
+pub fn DNSServiceProtocol::output(Self, &Logger) -> Unit
+pub fn DNSServiceProtocol::tcp() -> Self
+pub fn DNSServiceProtocol::to_raw(Self) -> Int64
+pub fn DNSServiceProtocol::to_repr(Self) -> @debug.Repr
+pub fn DNSServiceProtocol::to_string(Self) -> String
+pub fn DNSServiceProtocol::udp() -> Self
+pub impl Show for DNSServiceProtocol
+pub impl @Objc2Runtime.CEnum for DNSServiceProtocol
+
+// Type aliases
+pub using @Objc2Runtime {type CFType}
+
+pub using @Objc2Runtime {type Class}
+
+pub using @Objc2Runtime {type NullableObject}
+
+pub using @Objc2Runtime {type Object}
+
+pub using @Objc2Runtime {type Sel}
+
+// Traits

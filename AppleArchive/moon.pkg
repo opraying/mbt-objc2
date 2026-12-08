@@ -1,0 +1,15 @@
+// AppleArchive. Failures on unported crates are expected.
+
+import {
+  "opraying/objc2/Objc2Runtime",
+  "opraying/objc2/CoreFoundation",
+  "moonbitlang/core/debug",
+}
+
+supported_targets = "native"
+
+warnings = "-deprecated"
+
+options(
+  "native-stub": [ "apple-archive.generated.m" ],
+)

@@ -1,0 +1,13 @@
+# libSystem `compression` (usr/include): claimed as the pseudo framework
+# "usr:compression" (Objc2Tools clang_ir.c usr_include_claimed).
+framework = "usr:compression"
+crate = "objc2-compression"
+clang_file = "compression.m"
+import = "<compression.h>"
+required-crates = ["objc2-core-foundation"]
+macos = "14.0"
+maccatalyst = "17.0"
+ios = "17.0"
+tvos = "17.0"
+watchos = "10.0"
+visionos = "1.0"

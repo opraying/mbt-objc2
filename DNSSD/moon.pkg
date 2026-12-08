@@ -1,0 +1,16 @@
+// DNSSD. Failures on unported crates are expected.
+
+import {
+  "opraying/objc2/Objc2Runtime",
+  "opraying/objc2/CoreFoundation",
+  "opraying/objc2/Dispatch",
+  "moonbitlang/core/debug",
+}
+
+supported_targets = "native"
+
+warnings = "-deprecated"
+
+options(
+  "native-stub": [ "dnssd.generated.m" ],
+)

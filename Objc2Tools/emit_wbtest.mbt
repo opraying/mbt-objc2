@@ -1351,7 +1351,7 @@ test "translate_units lists fixtures then SDK packages" {
   inspect(
     nsdk,
     content=(
-      #|184
+      #|198
     ),
   )
   inspect(found_foundation, content="true")

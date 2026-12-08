@@ -1,0 +1,14 @@
+framework = "Accelerate"
+crate = "objc2-accelerate"
+# No upstream objc2 crate: vecLib (vDSP / vForce / BLAS / LAPACK / BNNS /
+# Sparse) and vImage are plain C. vImage takes CoreGraphics / CoreVideo
+# types.
+# Numeric pointers are zero-copy FixedArray buffers (Objc2Tools emit_numeric.mbt).
+numeric_buffers = "fixed-array"
+required-crates = ["objc2-core-foundation", "objc2-core-graphics", "objc2-core-video"]
+macos = "14.0"
+maccatalyst = "17.0"
+ios = "17.0"
+tvos = "17.0"
+watchos = "10.0"
+visionos = "1.0"

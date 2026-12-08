@@ -536,6 +536,37 @@ fn update_opaque_table(
     "Objc2Runtime",
     read_pkg_handwritten_mbt("Objc2Runtime"),
   )
+  // `usr:xpc` (a usr/include pseudo framework) is owned by the package
+  // that claims it (`XPC`).
+  let usr_alias : Map[String, String] = Map([])
+  for p, _ in pkg_configs {
+    match read_utf8_file("\{p}/translation-config.toml") {
+      Ok(t) =>
+        for line in t.split("\n") {
+          let l = line.trim()
+          if l.has_prefix("framework = \"usr:") {
+            usr_alias.set(
+              l["framework = \"".length():l.length() - 1].to_owned(),
+              p,
+            )
+          }
+        }
+      Err(_) => ()
+    }
+  }
+  // Accelerate's umbrella re-exports its sub-frameworks (macOS also ships
+  // them top-level).
+  if pkg_configs.contains("Accelerate") {
+    usr_alias.set("vecLib", "Accelerate")
+    usr_alias.set("vImage", "Accelerate")
+  }
+  for entry in opaque_refs.owner_fw.to_array() {
+    let (n, fw) = entry
+    match usr_alias.get(fw) {
+      Some(p) => opaque_refs.owner_fw.set(n, p)
+      None => ()
+    }
+  }
   let closures : Map[String, Map[String, Bool]] = Map([])
   let (def, decl, blocked, rename) = compute_opaque_table(
     opaques,

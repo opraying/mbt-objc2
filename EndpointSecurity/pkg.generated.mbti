@@ -1,0 +1,868 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/objc2/EndpointSecurity"
+
+import {
+  "moonbitlang/core/ref",
+  "opraying/objc2/Foundation",
+  "opraying/objc2/Objc2Runtime",
+}
+
+// Values
+pub const ES_ACTION_TYPE_AUTH : UInt32 = 0
+
+pub const ES_ACTION_TYPE_NOTIFY : UInt32 = 1
+
+pub const ES_ADDRESS_TYPE_IPV4 : UInt32 = 1
+
+pub const ES_ADDRESS_TYPE_IPV6 : UInt32 = 2
+
+pub const ES_ADDRESS_TYPE_NAMED_SOCKET : UInt32 = 3
+
+pub const ES_ADDRESS_TYPE_NONE : UInt32 = 0
+
+pub const ES_AUTHENTICATION_TYPE_AUTO_UNLOCK : UInt32 = 3
+
+pub const ES_AUTHENTICATION_TYPE_LAST : UInt32 = 4
+
+pub const ES_AUTHENTICATION_TYPE_OD : UInt32 = 0
+
+pub const ES_AUTHENTICATION_TYPE_TOKEN : UInt32 = 2
+
+pub const ES_AUTHENTICATION_TYPE_TOUCHID : UInt32 = 1
+
+pub const ES_AUTHORIZATION_RULE_CLASS_ALLOW : UInt32 = 3
+
+pub const ES_AUTHORIZATION_RULE_CLASS_DENY : UInt32 = 4
+
+pub const ES_AUTHORIZATION_RULE_CLASS_INVALID : UInt32 = 6
+
+pub const ES_AUTHORIZATION_RULE_CLASS_MECHANISM : UInt32 = 2
+
+pub const ES_AUTHORIZATION_RULE_CLASS_RULE : UInt32 = 1
+
+pub const ES_AUTHORIZATION_RULE_CLASS_UNKNOWN : UInt32 = 5
+
+pub const ES_AUTHORIZATION_RULE_CLASS_USER : UInt32 = 0
+
+pub const ES_AUTH_RESULT_ALLOW : UInt32 = 0
+
+pub const ES_AUTH_RESULT_DENY : UInt32 = 1
+
+pub const ES_AUTO_UNLOCK_AUTH_PROMPT : UInt32 = 2
+
+pub const ES_AUTO_UNLOCK_MACHINE_UNLOCK : UInt32 = 1
+
+pub const ES_BOOTSTRAP_TARGET_TYPE_JOB : UInt32 = 1
+
+pub const ES_BOOTSTRAP_TARGET_TYPE_PROCESS : UInt32 = 0
+
+pub const ES_BTM_ITEM_TYPE_AGENT : UInt32 = 3
+
+pub const ES_BTM_ITEM_TYPE_APP : UInt32 = 1
+
+pub const ES_BTM_ITEM_TYPE_DAEMON : UInt32 = 4
+
+pub const ES_BTM_ITEM_TYPE_LOGIN_ITEM : UInt32 = 2
+
+pub const ES_BTM_ITEM_TYPE_USER_ITEM : UInt32 = 0
+
+pub const ES_CLEAR : UInt32 = 1
+
+pub const ES_CLEAR_CACHE_RESULT_ERR_INTERNAL : UInt32 = 1
+
+pub const ES_CLEAR_CACHE_RESULT_ERR_THROTTLE : UInt32 = 2
+
+pub const ES_CLEAR_CACHE_RESULT_SUCCESS : UInt32 = 0
+
+pub const ES_CS_VALIDATION_CATEGORY_APP_STORE : UInt32 = 4
+
+pub const ES_CS_VALIDATION_CATEGORY_DEVELOPER_ID : UInt32 = 6
+
+pub const ES_CS_VALIDATION_CATEGORY_DEVELOPMENT : UInt32 = 3
+
+pub const ES_CS_VALIDATION_CATEGORY_ENTERPRISE : UInt32 = 5
+
+pub const ES_CS_VALIDATION_CATEGORY_INVALID : UInt32 = 0
+
+pub const ES_CS_VALIDATION_CATEGORY_LOCAL_SIGNING : UInt32 = 7
+
+pub const ES_CS_VALIDATION_CATEGORY_NONE : UInt32 = 10
+
+pub const ES_CS_VALIDATION_CATEGORY_OOPJIT : UInt32 = 9
+
+pub const ES_CS_VALIDATION_CATEGORY_PLATFORM : UInt32 = 1
+
+pub const ES_CS_VALIDATION_CATEGORY_ROSETTA : UInt32 = 8
+
+pub const ES_CS_VALIDATION_CATEGORY_TESTFLIGHT : UInt32 = 2
+
+pub const ES_DEADLINE_MISS_MODE_FAIL_CLOSED : UInt32 = 1
+
+pub const ES_DEADLINE_MISS_MODE_FAIL_OPEN : UInt32 = 2
+
+pub const ES_DEADLINE_MISS_MODE_KILL : UInt32 = 0
+
+pub const ES_DESTINATION_TYPE_EXISTING_FILE : UInt32 = 0
+
+pub const ES_DESTINATION_TYPE_NEW_PATH : UInt32 = 1
+
+pub const ES_EVENT_TYPE_AUTH_BOOTSTRAP_CHECK_IN : UInt32 = 158
+
+pub const ES_EVENT_TYPE_AUTH_BOOTSTRAP_LOOK_UP : UInt32 = 160
+
+pub const ES_EVENT_TYPE_AUTH_CHDIR : UInt32 = 50
+
+pub const ES_EVENT_TYPE_AUTH_CHROOT : UInt32 = 56
+
+pub const ES_EVENT_TYPE_AUTH_CLONE : UInt32 = 60
+
+pub const ES_EVENT_TYPE_AUTH_COPYFILE : UInt32 = 109
+
+pub const ES_EVENT_TYPE_AUTH_CREATE : UInt32 = 44
+
+pub const ES_EVENT_TYPE_AUTH_DELETEEXTATTR : UInt32 = 69
+
+pub const ES_EVENT_TYPE_AUTH_EXCHANGEDATA : UInt32 = 80
+
+pub const ES_EVENT_TYPE_AUTH_EXEC : UInt32 = 0
+
+pub const ES_EVENT_TYPE_AUTH_FCNTL : UInt32 = 90
+
+pub const ES_EVENT_TYPE_AUTH_FILE_PROVIDER_MATERIALIZE : UInt32 = 34
+
+pub const ES_EVENT_TYPE_AUTH_FILE_PROVIDER_UPDATE : UInt32 = 36
+
+pub const ES_EVENT_TYPE_AUTH_FSGETPATH : UInt32 = 71
+
+pub const ES_EVENT_TYPE_AUTH_GETATTRLIST : UInt32 = 52
+
+pub const ES_EVENT_TYPE_AUTH_GETEXTATTR : UInt32 = 63
+
+pub const ES_EVENT_TYPE_AUTH_GET_TASK : UInt32 = 87
+
+pub const ES_EVENT_TYPE_AUTH_GET_TASK_READ : UInt32 = 100
+
+pub const ES_EVENT_TYPE_AUTH_IOKIT_OPEN : UInt32 = 91
+
+pub const ES_EVENT_TYPE_AUTH_KEXTLOAD : UInt32 = 2
+
+pub const ES_EVENT_TYPE_AUTH_LINK : UInt32 = 42
+
+pub const ES_EVENT_TYPE_AUTH_LISTEXTATTR : UInt32 = 65
+
+pub const ES_EVENT_TYPE_AUTH_MMAP : UInt32 = 3
+
+pub const ES_EVENT_TYPE_AUTH_MOUNT : UInt32 = 5
+
+pub const ES_EVENT_TYPE_AUTH_MPROTECT : UInt32 = 4
+
+pub const ES_EVENT_TYPE_AUTH_OPEN : UInt32 = 1
+
+pub const ES_EVENT_TYPE_AUTH_PROC_CHECK : UInt32 = 85
+
+pub const ES_EVENT_TYPE_AUTH_PROC_SUSPEND_RESUME : UInt32 = 92
+
+pub const ES_EVENT_TYPE_AUTH_READDIR : UInt32 = 67
+
+pub const ES_EVENT_TYPE_AUTH_READLINK : UInt32 = 38
+
+pub const ES_EVENT_TYPE_AUTH_REMOUNT : UInt32 = 98
+
+pub const ES_EVENT_TYPE_AUTH_RENAME : UInt32 = 6
+
+pub const ES_EVENT_TYPE_AUTH_SEARCHFS : UInt32 = 88
+
+pub const ES_EVENT_TYPE_AUTH_SETACL : UInt32 = 81
+
+pub const ES_EVENT_TYPE_AUTH_SETATTRLIST : UInt32 = 45
+
+pub const ES_EVENT_TYPE_AUTH_SETEXTATTR : UInt32 = 46
+
+pub const ES_EVENT_TYPE_AUTH_SETFLAGS : UInt32 = 47
+
+pub const ES_EVENT_TYPE_AUTH_SETMODE : UInt32 = 48
+
+pub const ES_EVENT_TYPE_AUTH_SETOWNER : UInt32 = 49
+
+pub const ES_EVENT_TYPE_AUTH_SETTIME : UInt32 = 74
+
+pub const ES_EVENT_TYPE_AUTH_SIGNAL : UInt32 = 7
+
+pub const ES_EVENT_TYPE_AUTH_TRUNCATE : UInt32 = 40
+
+pub const ES_EVENT_TYPE_AUTH_UIPC_BIND : UInt32 = 77
+
+pub const ES_EVENT_TYPE_AUTH_UIPC_CONNECT : UInt32 = 79
+
+pub const ES_EVENT_TYPE_AUTH_UNLINK : UInt32 = 8
+
+pub const ES_EVENT_TYPE_AUTH_UTIMES : UInt32 = 58
+
+pub const ES_EVENT_TYPE_AUTH_XPC_CONNECT : UInt32 = 157
+
+pub const ES_EVENT_TYPE_LAST : UInt32 = 172
+
+pub const ES_EVENT_TYPE_NOTIFY_ACCESS : UInt32 = 55
+
+pub const ES_EVENT_TYPE_NOTIFY_AUTHENTICATION : UInt32 = 111
+
+pub const ES_EVENT_TYPE_NOTIFY_AUTHORIZATION_JUDGEMENT : UInt32 = 130
+
+pub const ES_EVENT_TYPE_NOTIFY_AUTHORIZATION_PETITION : UInt32 = 129
+
+pub const ES_EVENT_TYPE_NOTIFY_BOOTSTRAP_CHECK_IN : UInt32 = 159
+
+pub const ES_EVENT_TYPE_NOTIFY_BOOTSTRAP_LOOK_UP : UInt32 = 161
+
+pub const ES_EVENT_TYPE_NOTIFY_BTM_LAUNCH_ITEM_ADD : UInt32 = 124
+
+pub const ES_EVENT_TYPE_NOTIFY_BTM_LAUNCH_ITEM_REMOVE : UInt32 = 125
+
+pub const ES_EVENT_TYPE_NOTIFY_CHDIR : UInt32 = 51
+
+pub const ES_EVENT_TYPE_NOTIFY_CHROOT : UInt32 = 57
+
+pub const ES_EVENT_TYPE_NOTIFY_CLONE : UInt32 = 61
+
+pub const ES_EVENT_TYPE_NOTIFY_CLOSE : UInt32 = 12
+
+pub const ES_EVENT_TYPE_NOTIFY_COPYFILE : UInt32 = 110
+
+pub const ES_EVENT_TYPE_NOTIFY_CREATE : UInt32 = 13
+
+pub const ES_EVENT_TYPE_NOTIFY_CS_INVALIDATED : UInt32 = 94
+
+pub const ES_EVENT_TYPE_NOTIFY_DELETEEXTATTR : UInt32 = 70
+
+pub const ES_EVENT_TYPE_NOTIFY_DUP : UInt32 = 73
+
+pub const ES_EVENT_TYPE_NOTIFY_EXCHANGEDATA : UInt32 = 14
+
+pub const ES_EVENT_TYPE_NOTIFY_EXEC : UInt32 = 9
+
+pub const ES_EVENT_TYPE_NOTIFY_EXIT : UInt32 = 15
+
+pub const ES_EVENT_TYPE_NOTIFY_FCNTL : UInt32 = 62
+
+pub const ES_EVENT_TYPE_NOTIFY_FILE_PROVIDER_MATERIALIZE : UInt32 = 35
+
+pub const ES_EVENT_TYPE_NOTIFY_FILE_PROVIDER_UPDATE : UInt32 = 37
+
+pub const ES_EVENT_TYPE_NOTIFY_FORK : UInt32 = 11
+
+pub const ES_EVENT_TYPE_NOTIFY_FSGETPATH : UInt32 = 72
+
+pub const ES_EVENT_TYPE_NOTIFY_GATEKEEPER_USER_OVERRIDE : UInt32 = 146
+
+pub const ES_EVENT_TYPE_NOTIFY_GETATTRLIST : UInt32 = 53
+
+pub const ES_EVENT_TYPE_NOTIFY_GETEXTATTR : UInt32 = 64
+
+pub const ES_EVENT_TYPE_NOTIFY_GET_TASK : UInt32 = 16
+
+pub const ES_EVENT_TYPE_NOTIFY_GET_TASK_INSPECT : UInt32 = 102
+
+pub const ES_EVENT_TYPE_NOTIFY_GET_TASK_NAME : UInt32 = 95
+
+pub const ES_EVENT_TYPE_NOTIFY_GET_TASK_READ : UInt32 = 101
+
+pub const ES_EVENT_TYPE_NOTIFY_IOKIT_OPEN : UInt32 = 24
+
+pub const ES_EVENT_TYPE_NOTIFY_KEXTLOAD : UInt32 = 17
+
+pub const ES_EVENT_TYPE_NOTIFY_KEXTUNLOAD : UInt32 = 18
+
+pub const ES_EVENT_TYPE_NOTIFY_LINK : UInt32 = 19
+
+pub const ES_EVENT_TYPE_NOTIFY_LISTEXTATTR : UInt32 = 66
+
+pub const ES_EVENT_TYPE_NOTIFY_LOGIN_LOGIN : UInt32 = 122
+
+pub const ES_EVENT_TYPE_NOTIFY_LOGIN_LOGOUT : UInt32 = 123
+
+pub const ES_EVENT_TYPE_NOTIFY_LOOKUP : UInt32 = 43
+
+pub const ES_EVENT_TYPE_NOTIFY_LW_SESSION_LOCK : UInt32 = 116
+
+pub const ES_EVENT_TYPE_NOTIFY_LW_SESSION_LOGIN : UInt32 = 114
+
+pub const ES_EVENT_TYPE_NOTIFY_LW_SESSION_LOGOUT : UInt32 = 115
+
+pub const ES_EVENT_TYPE_NOTIFY_LW_SESSION_UNLOCK : UInt32 = 117
+
+pub const ES_EVENT_TYPE_NOTIFY_MMAP : UInt32 = 20
+
+pub const ES_EVENT_TYPE_NOTIFY_MOUNT : UInt32 = 22
+
+pub const ES_EVENT_TYPE_NOTIFY_MPROTECT : UInt32 = 21
+
+pub const ES_EVENT_TYPE_NOTIFY_OD_ATTRIBUTE_SET : UInt32 = 140
+
+pub const ES_EVENT_TYPE_NOTIFY_OD_ATTRIBUTE_VALUE_ADD : UInt32 = 138
+
+pub const ES_EVENT_TYPE_NOTIFY_OD_ATTRIBUTE_VALUE_REMOVE : UInt32 = 139
+
+pub const ES_EVENT_TYPE_NOTIFY_OD_CREATE_GROUP : UInt32 = 142
+
+pub const ES_EVENT_TYPE_NOTIFY_OD_CREATE_USER : UInt32 = 141
+
+pub const ES_EVENT_TYPE_NOTIFY_OD_DELETE_GROUP : UInt32 = 144
+
+pub const ES_EVENT_TYPE_NOTIFY_OD_DELETE_USER : UInt32 = 143
+
+pub const ES_EVENT_TYPE_NOTIFY_OD_DISABLE_USER : UInt32 = 136
+
+pub const ES_EVENT_TYPE_NOTIFY_OD_ENABLE_USER : UInt32 = 137
+
+pub const ES_EVENT_TYPE_NOTIFY_OD_GROUP_ADD : UInt32 = 132
+
+pub const ES_EVENT_TYPE_NOTIFY_OD_GROUP_REMOVE : UInt32 = 133
+
+pub const ES_EVENT_TYPE_NOTIFY_OD_GROUP_SET : UInt32 = 134
+
+pub const ES_EVENT_TYPE_NOTIFY_OD_MODIFY_PASSWORD : UInt32 = 135
+
+pub const ES_EVENT_TYPE_NOTIFY_OPEN : UInt32 = 10
+
+pub const ES_EVENT_TYPE_NOTIFY_OPENSSH_LOGIN : UInt32 = 120
+
+pub const ES_EVENT_TYPE_NOTIFY_OPENSSH_LOGOUT : UInt32 = 121
+
+pub const ES_EVENT_TYPE_NOTIFY_PROC_CHECK : UInt32 = 86
+
+pub const ES_EVENT_TYPE_NOTIFY_PROC_SUSPEND_RESUME : UInt32 = 93
+
+pub const ES_EVENT_TYPE_NOTIFY_PROFILE_ADD : UInt32 = 126
+
+pub const ES_EVENT_TYPE_NOTIFY_PROFILE_REMOVE : UInt32 = 127
+
+pub const ES_EVENT_TYPE_NOTIFY_PTY_CLOSE : UInt32 = 84
+
+pub const ES_EVENT_TYPE_NOTIFY_PTY_GRANT : UInt32 = 83
+
+pub const ES_EVENT_TYPE_NOTIFY_READDIR : UInt32 = 68
+
+pub const ES_EVENT_TYPE_NOTIFY_READLINK : UInt32 = 39
+
+pub const ES_EVENT_TYPE_NOTIFY_REMOTE_THREAD_CREATE : UInt32 = 97
+
+pub const ES_EVENT_TYPE_NOTIFY_REMOUNT : UInt32 = 99
+
+pub const ES_EVENT_TYPE_NOTIFY_RENAME : UInt32 = 25
+
+pub const ES_EVENT_TYPE_NOTIFY_SCREENSHARING_ATTACH : UInt32 = 118
+
+pub const ES_EVENT_TYPE_NOTIFY_SCREENSHARING_DETACH : UInt32 = 119
+
+pub const ES_EVENT_TYPE_NOTIFY_SEARCHFS : UInt32 = 89
+
+pub const ES_EVENT_TYPE_NOTIFY_SETACL : UInt32 = 82
+
+pub const ES_EVENT_TYPE_NOTIFY_SETATTRLIST : UInt32 = 26
+
+pub const ES_EVENT_TYPE_NOTIFY_SETEGID : UInt32 = 106
+
+pub const ES_EVENT_TYPE_NOTIFY_SETEUID : UInt32 = 105
+
+pub const ES_EVENT_TYPE_NOTIFY_SETEXTATTR : UInt32 = 27
+
+pub const ES_EVENT_TYPE_NOTIFY_SETFLAGS : UInt32 = 28
+
+pub const ES_EVENT_TYPE_NOTIFY_SETGID : UInt32 = 104
+
+pub const ES_EVENT_TYPE_NOTIFY_SETMODE : UInt32 = 29
+
+pub const ES_EVENT_TYPE_NOTIFY_SETOWNER : UInt32 = 30
+
+pub const ES_EVENT_TYPE_NOTIFY_SETREGID : UInt32 = 108
+
+pub const ES_EVENT_TYPE_NOTIFY_SETREUID : UInt32 = 107
+
+pub const ES_EVENT_TYPE_NOTIFY_SETTIME : UInt32 = 75
+
+pub const ES_EVENT_TYPE_NOTIFY_SETUID : UInt32 = 103
+
+pub const ES_EVENT_TYPE_NOTIFY_SIGNAL : UInt32 = 31
+
+pub const ES_EVENT_TYPE_NOTIFY_STAT : UInt32 = 54
+
+pub const ES_EVENT_TYPE_NOTIFY_SU : UInt32 = 128
+
+pub const ES_EVENT_TYPE_NOTIFY_SUDO : UInt32 = 131
+
+pub const ES_EVENT_TYPE_NOTIFY_TCC_MODIFY : UInt32 = 147
+
+pub const ES_EVENT_TYPE_NOTIFY_TRACE : UInt32 = 96
+
+pub const ES_EVENT_TYPE_NOTIFY_TRUNCATE : UInt32 = 41
+
+pub const ES_EVENT_TYPE_NOTIFY_UIPC_BIND : UInt32 = 76
+
+pub const ES_EVENT_TYPE_NOTIFY_UIPC_CONNECT : UInt32 = 78
+
+pub const ES_EVENT_TYPE_NOTIFY_UNLINK : UInt32 = 32
+
+pub const ES_EVENT_TYPE_NOTIFY_UNMOUNT : UInt32 = 23
+
+pub const ES_EVENT_TYPE_NOTIFY_UTIMES : UInt32 = 59
+
+pub const ES_EVENT_TYPE_NOTIFY_WRITE : UInt32 = 33
+
+pub const ES_EVENT_TYPE_NOTIFY_XPC_CONNECT : UInt32 = 145
+
+pub const ES_EVENT_TYPE_NOTIFY_XP_MALWARE_DETECTED : UInt32 = 112
+
+pub const ES_EVENT_TYPE_NOTIFY_XP_MALWARE_REMEDIATED : UInt32 = 113
+
+pub const ES_EVENT_TYPE_RESERVED_0 : UInt32 = 148
+
+pub const ES_EVENT_TYPE_RESERVED_1 : UInt32 = 149
+
+pub const ES_EVENT_TYPE_RESERVED_10 : UInt32 = 163
+
+pub const ES_EVENT_TYPE_RESERVED_11 : UInt32 = 164
+
+pub const ES_EVENT_TYPE_RESERVED_12 : UInt32 = 165
+
+pub const ES_EVENT_TYPE_RESERVED_13 : UInt32 = 166
+
+pub const ES_EVENT_TYPE_RESERVED_14 : UInt32 = 167
+
+pub const ES_EVENT_TYPE_RESERVED_15 : UInt32 = 168
+
+pub const ES_EVENT_TYPE_RESERVED_16 : UInt32 = 169
+
+pub const ES_EVENT_TYPE_RESERVED_17 : UInt32 = 170
+
+pub const ES_EVENT_TYPE_RESERVED_18 : UInt32 = 171
+
+pub const ES_EVENT_TYPE_RESERVED_2 : UInt32 = 150
+
+pub const ES_EVENT_TYPE_RESERVED_3 : UInt32 = 151
+
+pub const ES_EVENT_TYPE_RESERVED_4 : UInt32 = 152
+
+pub const ES_EVENT_TYPE_RESERVED_5 : UInt32 = 153
+
+pub const ES_EVENT_TYPE_RESERVED_6 : UInt32 = 154
+
+pub const ES_EVENT_TYPE_RESERVED_7 : UInt32 = 155
+
+pub const ES_EVENT_TYPE_RESERVED_8 : UInt32 = 156
+
+pub const ES_EVENT_TYPE_RESERVED_9 : UInt32 = 162
+
+pub const ES_GATEKEEPER_USER_OVERRIDE_FILE_TYPE_FILE : UInt32 = 1
+
+pub const ES_GATEKEEPER_USER_OVERRIDE_FILE_TYPE_PATH : UInt32 = 0
+
+pub const ES_GET_TASK_TYPE_EXPOSE_TASK : UInt32 = 1
+
+pub const ES_GET_TASK_TYPE_IDENTITY_TOKEN : UInt32 = 2
+
+pub const ES_GET_TASK_TYPE_TASK_FOR_PID : UInt32 = 0
+
+pub const ES_MOUNT_DISPOSITION_EXTERNAL : UInt32 = 0
+
+pub const ES_MOUNT_DISPOSITION_INTERNAL : UInt32 = 1
+
+pub const ES_MOUNT_DISPOSITION_NETWORK : UInt32 = 2
+
+pub const ES_MOUNT_DISPOSITION_NULLFS : UInt32 = 4
+
+pub const ES_MOUNT_DISPOSITION_UNKNOWN : UInt32 = 5
+
+pub const ES_MOUNT_DISPOSITION_VIRTUAL : UInt32 = 3
+
+pub const ES_MUTE_INVERSION_TYPE_LAST : UInt32 = 3
+
+pub const ES_MUTE_INVERSION_TYPE_PATH : UInt32 = 1
+
+pub const ES_MUTE_INVERSION_TYPE_PROCESS : UInt32 = 0
+
+pub const ES_MUTE_INVERSION_TYPE_TARGET_PATH : UInt32 = 2
+
+pub const ES_MUTE_INVERTED : UInt32 = 0
+
+pub const ES_MUTE_INVERTED_ERROR : UInt32 = 2
+
+pub const ES_MUTE_NOT_INVERTED : UInt32 = 1
+
+pub const ES_MUTE_PATH_TYPE_LITERAL : UInt32 = 1
+
+pub const ES_MUTE_PATH_TYPE_PREFIX : UInt32 = 0
+
+pub const ES_MUTE_PATH_TYPE_TARGET_LITERAL : UInt32 = 3
+
+pub const ES_MUTE_PATH_TYPE_TARGET_PREFIX : UInt32 = 2
+
+pub const ES_NEW_CLIENT_RESULT_ERR_INTERNAL : UInt32 = 2
+
+pub const ES_NEW_CLIENT_RESULT_ERR_INVALID_ARGUMENT : UInt32 = 1
+
+pub const ES_NEW_CLIENT_RESULT_ERR_NOT_ENTITLED : UInt32 = 3
+
+pub const ES_NEW_CLIENT_RESULT_ERR_NOT_PERMITTED : UInt32 = 4
+
+pub const ES_NEW_CLIENT_RESULT_ERR_NOT_PRIVILEGED : UInt32 = 5
+
+pub const ES_NEW_CLIENT_RESULT_ERR_TOO_MANY_CLIENTS : UInt32 = 6
+
+pub const ES_NEW_CLIENT_RESULT_SUCCESS : UInt32 = 0
+
+pub const ES_OD_ACCOUNT_TYPE_COMPUTER : UInt32 = 1
+
+pub const ES_OD_ACCOUNT_TYPE_USER : UInt32 = 0
+
+pub const ES_OD_MEMBER_TYPE_GROUP_UUID : UInt32 = 2
+
+pub const ES_OD_MEMBER_TYPE_USER_NAME : UInt32 = 0
+
+pub const ES_OD_MEMBER_TYPE_USER_UUID : UInt32 = 1
+
+pub const ES_OD_RECORD_TYPE_GROUP : UInt32 = 1
+
+pub const ES_OD_RECORD_TYPE_USER : UInt32 = 0
+
+pub const ES_OPENSSH_AUTH_FAIL_GSSAPI : UInt32 = 8
+
+pub const ES_OPENSSH_AUTH_FAIL_HOSTBASED : UInt32 = 7
+
+pub const ES_OPENSSH_AUTH_FAIL_KBDINT : UInt32 = 5
+
+pub const ES_OPENSSH_AUTH_FAIL_NONE : UInt32 = 3
+
+pub const ES_OPENSSH_AUTH_FAIL_PASSWD : UInt32 = 4
+
+pub const ES_OPENSSH_AUTH_FAIL_PUBKEY : UInt32 = 6
+
+pub const ES_OPENSSH_AUTH_SUCCESS : UInt32 = 2
+
+pub const ES_OPENSSH_INVALID_USER : UInt32 = 9
+
+pub const ES_OPENSSH_LOGIN_EXCEED_MAXTRIES : UInt32 = 0
+
+pub const ES_OPENSSH_LOGIN_ROOT_DENIED : UInt32 = 1
+
+pub const ES_PROC_CHECK_TYPE_DIRTYCONTROL : UInt32 = 8
+
+pub const ES_PROC_CHECK_TYPE_KERNMSGBUF : UInt32 = 4
+
+pub const ES_PROC_CHECK_TYPE_LISTPIDS : UInt32 = 1
+
+pub const ES_PROC_CHECK_TYPE_PIDFDINFO : UInt32 = 3
+
+pub const ES_PROC_CHECK_TYPE_PIDFILEPORTINFO : UInt32 = 6
+
+pub const ES_PROC_CHECK_TYPE_PIDINFO : UInt32 = 2
+
+pub const ES_PROC_CHECK_TYPE_PIDRUSAGE : UInt32 = 9
+
+pub const ES_PROC_CHECK_TYPE_SETCONTROL : UInt32 = 5
+
+pub const ES_PROC_CHECK_TYPE_TERMINATE : UInt32 = 7
+
+pub const ES_PROC_CHECK_TYPE_UDATA_INFO : UInt32 = 14
+
+pub const ES_PROC_SUSPEND_RESUME_TYPE_RESUME : UInt32 = 1
+
+pub const ES_PROC_SUSPEND_RESUME_TYPE_SHUTDOWN_SOCKETS : UInt32 = 3
+
+pub const ES_PROC_SUSPEND_RESUME_TYPE_SUSPEND : UInt32 = 0
+
+pub const ES_PROFILE_SOURCE_INSTALL : UInt32 = 1
+
+pub const ES_PROFILE_SOURCE_MANAGED : UInt32 = 0
+
+pub const ES_RESPOND_RESULT_ERR_DUPLICATE_RESPONSE : UInt32 = 4
+
+pub const ES_RESPOND_RESULT_ERR_EVENT_TYPE : UInt32 = 5
+
+pub const ES_RESPOND_RESULT_ERR_INTERNAL : UInt32 = 2
+
+pub const ES_RESPOND_RESULT_ERR_INVALID_ARGUMENT : UInt32 = 1
+
+pub const ES_RESPOND_RESULT_NOT_FOUND : UInt32 = 3
+
+pub const ES_RESPOND_RESULT_SUCCESS : UInt32 = 0
+
+pub const ES_RESULT_TYPE_AUTH : UInt32 = 0
+
+pub const ES_RESULT_TYPE_FLAGS : UInt32 = 1
+
+pub const ES_RETURN_ERROR : UInt32 = 1
+
+pub const ES_RETURN_SUCCESS : UInt32 = 0
+
+pub const ES_SET : UInt32 = 0
+
+pub const ES_SUDO_PLUGIN_TYPE_APPROVAL : UInt32 = 5
+
+pub const ES_SUDO_PLUGIN_TYPE_AUDIT : UInt32 = 4
+
+pub const ES_SUDO_PLUGIN_TYPE_FRONT_END : UInt32 = 1
+
+pub const ES_SUDO_PLUGIN_TYPE_IO : UInt32 = 3
+
+pub const ES_SUDO_PLUGIN_TYPE_POLICY : UInt32 = 2
+
+pub const ES_SUDO_PLUGIN_TYPE_UNKNOWN : UInt32 = 0
+
+pub const ES_TCC_AUTHORIZATION_REASON_APP_TYPE_POLICY : UInt32 = 12
+
+pub const ES_TCC_AUTHORIZATION_REASON_ENTITLED : UInt32 = 11
+
+pub const ES_TCC_AUTHORIZATION_REASON_ERROR : UInt32 = 1
+
+pub const ES_TCC_AUTHORIZATION_REASON_MDM_POLICY : UInt32 = 6
+
+pub const ES_TCC_AUTHORIZATION_REASON_MISSING_USAGE_STRING : UInt32 = 8
+
+pub const ES_TCC_AUTHORIZATION_REASON_NONE : UInt32 = 0
+
+pub const ES_TCC_AUTHORIZATION_REASON_PREFLIGHT_UNKNOWN : UInt32 = 10
+
+pub const ES_TCC_AUTHORIZATION_REASON_PROMPT_CANCEL : UInt32 = 13
+
+pub const ES_TCC_AUTHORIZATION_REASON_PROMPT_TIMEOUT : UInt32 = 9
+
+pub const ES_TCC_AUTHORIZATION_REASON_SERVICE_OVERRIDE_POLICY : UInt32 = 7
+
+pub const ES_TCC_AUTHORIZATION_REASON_SERVICE_POLICY : UInt32 = 5
+
+pub const ES_TCC_AUTHORIZATION_REASON_SYSTEM_SET : UInt32 = 4
+
+pub const ES_TCC_AUTHORIZATION_REASON_USER_CONSENT : UInt32 = 2
+
+pub const ES_TCC_AUTHORIZATION_REASON_USER_SET : UInt32 = 3
+
+pub const ES_TCC_AUTHORIZATION_RIGHT_ADD_MODIFY_ADDED : UInt32 = 4
+
+pub const ES_TCC_AUTHORIZATION_RIGHT_ALLOWED : UInt32 = 2
+
+pub const ES_TCC_AUTHORIZATION_RIGHT_DENIED : UInt32 = 0
+
+pub const ES_TCC_AUTHORIZATION_RIGHT_LEARN_MORE : UInt32 = 6
+
+pub const ES_TCC_AUTHORIZATION_RIGHT_LIMITED : UInt32 = 3
+
+pub const ES_TCC_AUTHORIZATION_RIGHT_SESSION_PID : UInt32 = 5
+
+pub const ES_TCC_AUTHORIZATION_RIGHT_UNKNOWN : UInt32 = 1
+
+pub const ES_TCC_EVENT_TYPE_CREATE : UInt32 = 1
+
+pub const ES_TCC_EVENT_TYPE_DELETE : UInt32 = 3
+
+pub const ES_TCC_EVENT_TYPE_MODIFY : UInt32 = 2
+
+pub const ES_TCC_EVENT_TYPE_UNKNOWN : UInt32 = 0
+
+pub const ES_TCC_IDENTITY_TYPE_BUNDLE_ID : UInt32 = 0
+
+pub const ES_TCC_IDENTITY_TYPE_EXECUTABLE_PATH : UInt32 = 1
+
+pub const ES_TCC_IDENTITY_TYPE_FILE_PROVIDER_DOMAIN_ID : UInt32 = 3
+
+pub const ES_TCC_IDENTITY_TYPE_POLICY_ID : UInt32 = 2
+
+pub const ES_TOUCHID_MODE_IDENTIFICATION : UInt32 = 1
+
+pub const ES_TOUCHID_MODE_VERIFICATION : UInt32 = 0
+
+pub const ES_XPC_DOMAIN_TYPE_GUI : UInt32 = 8
+
+pub const ES_XPC_DOMAIN_TYPE_MANAGER : UInt32 = 6
+
+pub const ES_XPC_DOMAIN_TYPE_PID : UInt32 = 5
+
+pub const ES_XPC_DOMAIN_TYPE_PORT : UInt32 = 7
+
+pub const ES_XPC_DOMAIN_TYPE_SESSION : UInt32 = 4
+
+pub const ES_XPC_DOMAIN_TYPE_SYSTEM : UInt32 = 1
+
+pub const ES_XPC_DOMAIN_TYPE_USER : UInt32 = 2
+
+pub const ES_XPC_DOMAIN_TYPE_USER_LOGIN : UInt32 = 3
+
+pub fn[S : @Objc2Runtime.IsCFType] es_clear_cache(S) -> Int32
+
+#deprecated
+pub fn es_copy_message(@Objc2Runtime.Ptr) -> @Objc2Runtime.Ptr
+
+pub fn[S : @Objc2Runtime.IsCFType] es_delete_client(S) -> Int32
+
+pub fn es_exec_arg_count(@Objc2Runtime.Ptr) -> UInt32 raise @Objc2Runtime.CocoaError
+
+pub fn es_exec_arg_count_available() -> Bool
+
+pub fn es_exec_entitlements(@Objc2Runtime.Ptr) -> @Foundation.NSObject? raise @Objc2Runtime.CocoaError
+
+pub fn es_exec_entitlements_available() -> Bool
+
+pub fn es_exec_env_count(@Objc2Runtime.Ptr) -> UInt32 raise @Objc2Runtime.CocoaError
+
+pub fn es_exec_env_count_available() -> Bool
+
+pub fn es_exec_fd(@Objc2Runtime.Ptr, UInt32) -> @Objc2Runtime.Ptr raise @Objc2Runtime.CocoaError
+
+pub fn es_exec_fd_available() -> Bool
+
+pub fn es_exec_fd_count(@Objc2Runtime.Ptr) -> UInt32 raise @Objc2Runtime.CocoaError
+
+pub fn es_exec_fd_count_available() -> Bool
+
+#deprecated
+pub fn es_free_message(@Objc2Runtime.Ptr) -> Unit
+
+pub fn[S : @Objc2Runtime.IsCFType] es_get_deadline_max_milliseconds(S, Int32, Bytes) -> Int32 raise @Objc2Runtime.CocoaError
+
+pub fn es_get_deadline_max_milliseconds_available() -> Bool
+
+pub fn[S : @Objc2Runtime.IsCFType] es_get_deadline_min_milliseconds(S, Int32, Bytes) -> Int32 raise @Objc2Runtime.CocoaError
+
+pub fn es_get_deadline_min_milliseconds_available() -> Bool
+
+pub fn[S : @Objc2Runtime.IsCFType] es_get_deadline_miss_mode(S, @ref.Ref[Int32]) -> Int32 raise @Objc2Runtime.CocoaError
+
+pub fn es_get_deadline_miss_mode_available() -> Bool
+
+pub fn[S : @Objc2Runtime.IsCFType] es_invert_muting(S, Int32) -> Int32
+
+#deprecated
+pub fn es_message_size(@Objc2Runtime.Ptr) -> UInt64 raise @Objc2Runtime.CocoaError
+
+pub fn es_message_size_available() -> Bool
+
+pub fn[S : @Objc2Runtime.IsCFType] es_mute_path(S, String, Int32) -> Int32 raise @Objc2Runtime.CocoaError
+
+pub fn es_mute_path_available() -> Bool
+
+pub fn[S : @Objc2Runtime.IsCFType] es_mute_path_events(S, String, Int32, ArrayView[Int32]) -> Int32 raise @Objc2Runtime.CocoaError
+
+pub fn es_mute_path_events_available() -> Bool
+
+#deprecated
+pub fn[S : @Objc2Runtime.IsCFType] es_mute_path_literal(S, String) -> Int32 raise @Objc2Runtime.CocoaError
+
+pub fn es_mute_path_literal_available() -> Bool
+
+#deprecated
+pub fn[S : @Objc2Runtime.IsCFType] es_mute_path_prefix(S, String) -> Int32 raise @Objc2Runtime.CocoaError
+
+pub fn es_mute_path_prefix_available() -> Bool
+
+pub fn[S : @Objc2Runtime.IsCFType] es_mute_process(S, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Int32) -> Int32
+
+pub fn[S : @Objc2Runtime.IsCFType] es_mute_process_events(S, (UInt32, UInt32, UInt32, UInt32, UInt32, UInt32, UInt32, UInt32), ArrayView[Int32]) -> Int32 raise @Objc2Runtime.CocoaError
+
+pub fn es_mute_process_events_available() -> Bool
+
+pub fn[S : @Objc2Runtime.IsCFType] es_muted_paths_events(S) -> @Objc2Runtime.CFType
+
+#deprecated
+pub fn[S : @Objc2Runtime.IsCFType] es_muted_processes(S, @ref.Ref[UInt64]) -> @Objc2Runtime.CFType raise @Objc2Runtime.CocoaError
+
+pub fn es_muted_processes_available() -> Bool
+
+pub fn[S : @Objc2Runtime.IsCFType] es_muted_processes_events(S) -> @Objc2Runtime.CFType
+
+pub fn[S : @Objc2Runtime.IsCFType] es_muting_inverted(S, Int32) -> Int32
+
+pub fn es_new_client((@Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> Unit) -> @Objc2Runtime.CFType raise @Objc2Runtime.CocoaError
+
+pub fn es_new_client_available() -> Bool
+
+pub fn es_new_client_raw(@Objc2Runtime.Block) -> @Objc2Runtime.CFType
+
+pub fn es_new_descendants_client((@Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> Unit) -> @Objc2Runtime.CFType raise @Objc2Runtime.CocoaError
+
+pub fn es_new_descendants_client_available() -> Bool
+
+pub fn es_new_descendants_client_raw(@Objc2Runtime.Block) -> @Objc2Runtime.CFType raise @Objc2Runtime.CocoaError
+
+pub fn es_new_descendants_client_raw_available() -> Bool
+
+pub fn es_release_message(@Objc2Runtime.Ptr) -> Unit
+
+pub fn es_release_muted_paths(@Objc2Runtime.Ptr) -> Unit
+
+pub fn es_release_muted_processes(@Objc2Runtime.Ptr) -> Unit
+
+pub fn[S : @Objc2Runtime.IsCFType] es_respond_auth_result(S, @Objc2Runtime.Ptr, Int32, Bool) -> Int32
+
+pub fn[S : @Objc2Runtime.IsCFType] es_respond_flags_result(S, @Objc2Runtime.Ptr, UInt32, Bool) -> Int32 raise @Objc2Runtime.CocoaError
+
+pub fn es_respond_flags_result_available() -> Bool
+
+pub fn es_retain_message(@Objc2Runtime.Ptr) -> Unit
+
+pub fn[S : @Objc2Runtime.IsCFType] es_set_deadline_max_milliseconds(S, ArrayView[Int32], UInt32) -> Int32 raise @Objc2Runtime.CocoaError
+
+pub fn es_set_deadline_max_milliseconds_available() -> Bool
+
+pub fn[S : @Objc2Runtime.IsCFType] es_set_deadline_min_milliseconds(S, ArrayView[Int32], UInt32) -> Int32 raise @Objc2Runtime.CocoaError
+
+pub fn es_set_deadline_min_milliseconds_available() -> Bool
+
+pub fn[S : @Objc2Runtime.IsCFType] es_set_deadline_miss_mode(S, Int32) -> Int32 raise @Objc2Runtime.CocoaError
+
+pub fn es_set_deadline_miss_mode_available() -> Bool
+
+pub fn[S : @Objc2Runtime.IsCFType] es_subscribe(S, ArrayView[Int32]) -> Int32 raise @Objc2Runtime.CocoaError
+
+pub fn es_subscribe_available() -> Bool
+
+pub fn[S : @Objc2Runtime.IsCFType] es_subscriptions(S, @ref.Ref[UInt64]) -> @Objc2Runtime.Ptr raise @Objc2Runtime.CocoaError
+
+pub fn es_subscriptions_available() -> Bool
+
+pub fn[S : @Objc2Runtime.IsCFType] es_sync_client(S, () -> Unit) -> Int32 raise @Objc2Runtime.CocoaError
+
+pub fn es_sync_client_available() -> Bool
+
+pub fn[S : @Objc2Runtime.IsCFType] es_sync_client_raw(S, @Objc2Runtime.Block) -> Int32 raise @Objc2Runtime.CocoaError
+
+pub fn es_sync_client_raw_available() -> Bool
+
+pub fn[S : @Objc2Runtime.IsCFType] es_unmute_all_paths(S) -> Int32
+
+pub fn[S : @Objc2Runtime.IsCFType] es_unmute_all_target_paths(S) -> Int32
+
+pub fn[S : @Objc2Runtime.IsCFType] es_unmute_path(S, String, Int32) -> Int32 raise @Objc2Runtime.CocoaError
+
+pub fn es_unmute_path_available() -> Bool
+
+pub fn[S : @Objc2Runtime.IsCFType] es_unmute_path_events(S, String, Int32, ArrayView[Int32]) -> Int32 raise @Objc2Runtime.CocoaError
+
+pub fn es_unmute_path_events_available() -> Bool
+
+pub fn[S : @Objc2Runtime.IsCFType] es_unmute_process(S, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Int32) -> Int32
+
+pub fn[S : @Objc2Runtime.IsCFType] es_unmute_process_events(S, (UInt32, UInt32, UInt32, UInt32, UInt32, UInt32, UInt32, UInt32), ArrayView[Int32]) -> Int32 raise @Objc2Runtime.CocoaError
+
+pub fn es_unmute_process_events_available() -> Bool
+
+pub fn[S : @Objc2Runtime.IsCFType] es_unsubscribe(S, ArrayView[Int32]) -> Int32 raise @Objc2Runtime.CocoaError
+
+pub fn[S : @Objc2Runtime.IsCFType] es_unsubscribe_all(S) -> Int32
+
+pub fn es_unsubscribe_available() -> Bool
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+pub using @Objc2Runtime {type CFType}
+
+pub using @Objc2Runtime {type Class}
+
+pub using @Objc2Runtime {type NullableObject}
+
+pub using @Objc2Runtime {type Object}
+
+pub using @Objc2Runtime {type Sel}
+
+// Traits

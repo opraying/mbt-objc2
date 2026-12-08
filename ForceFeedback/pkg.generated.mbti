@@ -1,0 +1,295 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/objc2/ForceFeedback"
+
+import {
+  "moonbitlang/core/ref",
+  "opraying/objc2/CoreFoundation",
+  "opraying/objc2/Objc2Runtime",
+}
+
+// Values
+pub const E_PENDING : Int64 = 2147483658
+
+pub const FFCAP_ET_CONSTANTFORCE : UInt32 = 1
+
+pub const FFCAP_ET_CUSTOMFORCE : UInt32 = 2048
+
+pub const FFCAP_ET_DAMPER : UInt32 = 256
+
+pub const FFCAP_ET_FRICTION : UInt32 = 1024
+
+pub const FFCAP_ET_INERTIA : UInt32 = 512
+
+pub const FFCAP_ET_RAMPFORCE : UInt32 = 2
+
+pub const FFCAP_ET_SAWTOOTHDOWN : UInt32 = 64
+
+pub const FFCAP_ET_SAWTOOTHUP : UInt32 = 32
+
+pub const FFCAP_ET_SINE : UInt32 = 8
+
+pub const FFCAP_ET_SPRING : UInt32 = 128
+
+pub const FFCAP_ET_SQUARE : UInt32 = 4
+
+pub const FFCAP_ET_TRIANGLE : UInt32 = 16
+
+pub const FFCAP_ST_KINESTHETIC : UInt32 = 1
+
+pub const FFCAP_ST_VIBRATION : UInt32 = 2
+
+pub const FFEB_NOTRIGGER : UInt32 = 4294967295
+
+pub const FFEFF_CARTESIAN : UInt32 = 16
+
+pub const FFEFF_OBJECTOFFSETS : Int64 = 2
+
+pub const FFEFF_POLAR : UInt32 = 32
+
+pub const FFEFF_SPHERICAL : UInt32 = 64
+
+pub const FFEGES_EMULATED : UInt32 = 2
+
+pub const FFEGES_NOTPLAYING : UInt32 = 0
+
+pub const FFEGES_PLAYING : UInt32 = 1
+
+pub const FFEP_ALLPARAMS : UInt32 = 1023
+
+pub const FFEP_AXES : UInt32 = 32
+
+pub const FFEP_DIRECTION : UInt32 = 64
+
+pub const FFEP_DURATION : UInt32 = 1
+
+pub const FFEP_ENVELOPE : UInt32 = 128
+
+pub const FFEP_GAIN : UInt32 = 4
+
+pub const FFEP_NODOWNLOAD : UInt32 = 2147483648
+
+pub const FFEP_NORESTART : UInt32 = 1073741824
+
+pub const FFEP_SAMPLEPERIOD : UInt32 = 2
+
+pub const FFEP_START : UInt32 = 536870912
+
+pub const FFEP_STARTDELAY : UInt32 = 512
+
+pub const FFEP_TRIGGERBUTTON : UInt32 = 8
+
+pub const FFEP_TRIGGERREPEATINTERVAL : UInt32 = 16
+
+pub const FFEP_TYPESPECIFICPARAMS : UInt32 = 256
+
+pub const FFERR_DEVICEFULL : Int64 = 2147746305
+
+pub const FFERR_DEVICEPAUSED : Int64 = 2147746561
+
+pub const FFERR_DEVICERELEASED : Int64 = 2147746567
+
+pub const FFERR_EFFECTPLAYING : Int64 = 2147746312
+
+pub const FFERR_EFFECTTYPEMISMATCH : Int64 = 2147746563
+
+pub const FFERR_EFFECTTYPENOTSUPPORTED : Int64 = 2147746566
+
+pub const FFERR_HASEFFECTS : Int64 = 2147746308
+
+pub const FFERR_INCOMPLETEEFFECT : Int64 = 2147746310
+
+pub const FFERR_INTERNAL : Int64 = 2147746562
+
+pub const FFERR_INVALIDDOWNLOADID : Int64 = 2147746560
+
+pub const FFERR_MOREDATA : Int64 = 2147746306
+
+pub const FFERR_NOTDOWNLOADED : Int64 = 2147746307
+
+pub const FFERR_NOTINITIALIZED : Int64 = 2147746565
+
+pub const FFERR_UNPLUGGED : Int64 = 2147746313
+
+pub const FFERR_UNSUPPORTEDAXIS : Int64 = 2147746564
+
+pub const FFES_NODOWNLOAD : UInt32 = 2147483648
+
+pub const FFES_SOLO : UInt32 = 1
+
+pub const FFGFFS_ACTUATORSOFF : UInt32 = 32
+
+pub const FFGFFS_ACTUATORSON : UInt32 = 16
+
+pub const FFGFFS_DEVICELOST : UInt32 = 2147483648
+
+pub const FFGFFS_EMPTY : UInt32 = 1
+
+pub const FFGFFS_PAUSED : UInt32 = 4
+
+pub const FFGFFS_POWEROFF : UInt32 = 128
+
+pub const FFGFFS_POWERON : UInt32 = 64
+
+pub const FFGFFS_SAFETYSWITCHOFF : UInt32 = 512
+
+pub const FFGFFS_SAFETYSWITCHON : UInt32 = 256
+
+pub const FFGFFS_STOPPED : UInt32 = 2
+
+pub const FFGFFS_USERFFSWITCHOFF : UInt32 = 2048
+
+pub const FFGFFS_USERFFSWITCHON : UInt32 = 1024
+
+pub const FFJOFS_RX : Int64 = 12
+
+pub const FFJOFS_RY : Int64 = 16
+
+pub const FFJOFS_RZ : Int64 = 20
+
+pub const FFJOFS_X : Int64 = 0
+
+pub const FFJOFS_Y : Int64 = 4
+
+pub const FFJOFS_Z : Int64 = 8
+
+pub const FFPROP_AUTOCENTER : UInt32 = 3
+
+pub const FFPROP_FFGAIN : UInt32 = 1
+
+pub const FFSCL_BACKGROUND : UInt32 = 8
+
+pub const FFSCL_EXCLUSIVE : UInt32 = 1
+
+pub const FFSCL_FOREGROUND : UInt32 = 4
+
+pub const FFSCL_NONEXCLUSIVE : UInt32 = 2
+
+pub const FFSFFC_CONTINUE : UInt32 = 8
+
+pub const FFSFFC_PAUSE : UInt32 = 4
+
+pub const FFSFFC_RESET : UInt32 = 1
+
+pub const FFSFFC_SETACTUATORSOFF : UInt32 = 32
+
+pub const FFSFFC_SETACTUATORSON : UInt32 = 16
+
+pub const FFSFFC_STOPALL : UInt32 = 2
+
+pub const FF_DEGREES : Int64 = 100
+
+pub const FF_FFNOMINALMAX : Int64 = 10000
+
+pub const FF_INFINITE : Int64 = 4294967295
+
+pub const FF_SECONDS : Int64 = 1000000
+
+pub fn adopt_ffdeviceobjectreference(FFDeviceObjectReference) -> FFDeviceObjectReference?
+
+pub fn adopt_ffeffectobjectreference(FFEffectObjectReference) -> FFEffectObjectReference?
+
+pub fn ff_create_device(UInt32) -> FFDeviceObjectReference raise @Objc2Runtime.CocoaError
+
+pub fn ff_create_device_available() -> Bool
+
+pub fn ff_device_create_effect(FFDeviceObjectReference, @CoreFoundation.CFUUID, @Objc2Runtime.Ptr) -> FFEffectObjectReference
+
+pub fn ff_device_escape(FFDeviceObjectReference, @Objc2Runtime.Ptr) -> Int32
+
+pub fn ff_device_get_force_feedback_capabilities(FFDeviceObjectReference, @Objc2Runtime.Ptr) -> Int32
+
+pub fn ff_device_get_force_feedback_property(FFDeviceObjectReference, UInt32, Bytes, UInt64) -> Int32 raise @Objc2Runtime.CocoaError
+
+pub fn ff_device_get_force_feedback_property_available() -> Bool
+
+pub fn ff_device_get_force_feedback_state(FFDeviceObjectReference, @ref.Ref[UInt32]) -> Int32 raise @Objc2Runtime.CocoaError
+
+pub fn ff_device_get_force_feedback_state_available() -> Bool
+
+pub fn ff_device_release_effect(FFDeviceObjectReference, FFEffectObjectReference) -> Int32
+
+pub fn ff_device_send_force_feedback_command(FFDeviceObjectReference, UInt32) -> Int32 raise @Objc2Runtime.CocoaError
+
+pub fn ff_device_send_force_feedback_command_available() -> Bool
+
+pub fn ff_device_set_cooperative_level(FFDeviceObjectReference, @Objc2Runtime.Ptr, UInt32) -> Int32 raise @Objc2Runtime.CocoaError
+
+pub fn ff_device_set_cooperative_level_available() -> Bool
+
+pub fn ff_device_set_force_feedback_property(FFDeviceObjectReference, UInt32, Bytes) -> Int32 raise @Objc2Runtime.CocoaError
+
+pub fn ff_device_set_force_feedback_property_available() -> Bool
+
+pub fn ff_effect_download(FFEffectObjectReference) -> Int32
+
+pub fn ff_effect_escape(FFEffectObjectReference, @Objc2Runtime.Ptr) -> Int32
+
+pub fn ff_effect_get_effect_status(FFEffectObjectReference, Bytes) -> Int32
+
+pub fn ff_effect_get_parameters(FFEffectObjectReference, @Objc2Runtime.Ptr, UInt32) -> Int32 raise @Objc2Runtime.CocoaError
+
+pub fn ff_effect_get_parameters_available() -> Bool
+
+pub fn ff_effect_set_parameters(FFEffectObjectReference, @Objc2Runtime.Ptr, UInt32) -> Int32 raise @Objc2Runtime.CocoaError
+
+pub fn ff_effect_set_parameters_available() -> Bool
+
+pub fn ff_effect_start(FFEffectObjectReference, UInt32, UInt32) -> Int32 raise @Objc2Runtime.CocoaError
+
+pub fn ff_effect_start_available() -> Bool
+
+pub fn ff_effect_stop(FFEffectObjectReference) -> Int32
+
+pub fn ff_effect_unload(FFEffectObjectReference) -> Int32
+
+pub fn ff_is_force_feedback(UInt32) -> Int32 raise @Objc2Runtime.CocoaError
+
+pub fn ff_is_force_feedback_available() -> Bool
+
+pub fn ff_release_device(FFDeviceObjectReference) -> Int32
+
+pub let kFFAPIMajorRev : UInt32
+
+pub let kFFAPIMinorAndBugRev : UInt32
+
+pub let kFFAPINonRelRev : UInt32
+
+pub let kFFAPIStage : UInt32
+
+pub fn null_ffdeviceobjectreference() -> FFDeviceObjectReference
+
+pub fn null_ffeffectobjectreference() -> FFEffectObjectReference
+
+// Errors
+
+// Types and methods
+#external
+pub type FFDeviceObjectReference
+pub fn FFDeviceObjectReference::as_ffdhidden(Self) -> @Objc2Runtime.FFDHIDDEN
+pub fn FFDeviceObjectReference::as_ptr(Self) -> @Objc2Runtime.Ptr
+pub fn FFDeviceObjectReference::equal(Self, Self) -> Bool
+pub fn FFDeviceObjectReference::from_ptr(@Objc2Runtime.Ptr) -> Self
+pub fn FFDeviceObjectReference::not_equal(Self, Self) -> Bool
+pub impl Eq for FFDeviceObjectReference
+
+#external
+pub type FFEffectObjectReference
+pub fn FFEffectObjectReference::as_ffehidden(Self) -> @Objc2Runtime.FFEHIDDEN
+pub fn FFEffectObjectReference::as_ptr(Self) -> @Objc2Runtime.Ptr
+pub fn FFEffectObjectReference::equal(Self, Self) -> Bool
+pub fn FFEffectObjectReference::from_ptr(@Objc2Runtime.Ptr) -> Self
+pub fn FFEffectObjectReference::not_equal(Self, Self) -> Bool
+pub impl Eq for FFEffectObjectReference
+
+// Type aliases
+pub using @Objc2Runtime {type CFType}
+
+pub using @Objc2Runtime {type Class}
+
+pub using @Objc2Runtime {type NullableObject}
+
+pub using @Objc2Runtime {type Object}
+
+pub using @Objc2Runtime {type Sel}
+
+// Traits

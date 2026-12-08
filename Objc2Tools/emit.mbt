@@ -806,6 +806,14 @@ pub fn HeaderIr::emit_with_config(
       }
       continue
     }
+    if config.numeric_buffers() &&
+      emit_mbt_numeric_fn(f, config, fn_avail_req(self.docs, f), taken_fn)
+      is Some(ms) {
+      if config.emit_mbt {
+        mbt_fns.push(with_doc(ms, fn_avail_doc(config.doc_links, self.docs, f)))
+      }
+      continue
+    }
     match c_fn_prototype(f, config) {
       Err(e) => {
         skips.push("\{f.name}: \{e}")

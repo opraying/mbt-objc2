@@ -1,0 +1,529 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/objc2/XPC"
+
+import {
+  "moonbitlang/core/ref",
+  "opraying/objc2/Dispatch",
+  "opraying/objc2/Foundation",
+  "opraying/objc2/Objc2Runtime",
+}
+
+// Values
+pub const IPHONE_SIMULATOR_HOST_MIN_VERSION_REQUIRED : Int64 = 999999
+
+pub const XPC_ACTIVITY_STATE_CHECK_IN : UInt32 = 0
+
+pub const XPC_ACTIVITY_STATE_CONTINUE : UInt32 = 4
+
+pub const XPC_ACTIVITY_STATE_DEFER : UInt32 = 3
+
+pub const XPC_ACTIVITY_STATE_DONE : UInt32 = 5
+
+pub const XPC_ACTIVITY_STATE_RUN : UInt32 = 2
+
+pub const XPC_ACTIVITY_STATE_WAIT : UInt32 = 1
+
+pub const XPC_API_VERSION : Int64 = 20200610
+
+pub const XPC_CONNECTION_MACH_SERVICE_LISTENER : Int64 = 1
+
+pub const XPC_CONNECTION_MACH_SERVICE_PRIVILEGED : Int64 = 2
+
+pub const XPC_LISTENER_CREATE_FORCE_MACH : UInt64 = 2
+
+pub const XPC_LISTENER_CREATE_FORCE_XPCSERVICE : UInt64 = 4
+
+pub const XPC_LISTENER_CREATE_INACTIVE : UInt64 = 1
+
+pub const XPC_LISTENER_CREATE_NONE : UInt64 = 0
+
+pub const XPC_SESSION_CREATE_INACTIVE : UInt64 = 1
+
+pub const XPC_SESSION_CREATE_MACH_PRIVILEGED : UInt64 = 2
+
+pub const XPC_SESSION_CREATE_NONE : UInt64 = 0
+
+pub fn adopt_xpctype(XpcType) -> XpcType?
+
+pub fn null_xpctype() -> XpcType
+
+pub fn xpc_activity_allow_battery() -> Bytes
+
+pub fn xpc_activity_check_in() -> @Foundation.NSObject?
+
+pub fn xpc_activity_copy_criteria(@Objc2Runtime.Object) -> @Foundation.NSObject? raise @Objc2Runtime.CocoaError
+
+pub fn xpc_activity_copy_criteria_available() -> Bool
+
+pub fn xpc_activity_delay() -> Bytes
+
+pub fn xpc_activity_get_state(@Objc2Runtime.Object) -> Int64
+
+pub fn xpc_activity_grace_period() -> Bytes
+
+pub fn xpc_activity_interval() -> Bytes
+
+pub fn xpc_activity_interval_15_min() -> Int64
+
+pub fn xpc_activity_interval_1_day() -> Int64
+
+pub fn xpc_activity_interval_1_hour() -> Int64
+
+pub fn xpc_activity_interval_1_min() -> Int64
+
+pub fn xpc_activity_interval_30_min() -> Int64
+
+pub fn xpc_activity_interval_4_hours() -> Int64
+
+pub fn xpc_activity_interval_5_min() -> Int64
+
+pub fn xpc_activity_interval_7_days() -> Int64
+
+pub fn xpc_activity_interval_8_hours() -> Int64
+
+pub fn xpc_activity_prevent_device_sleep() -> Bytes
+
+pub fn xpc_activity_priority() -> Bytes
+
+pub fn xpc_activity_priority_maintenance() -> Bytes
+
+pub fn xpc_activity_priority_utility() -> Bytes
+
+pub fn xpc_activity_register(String, @Objc2Runtime.Object, (@Objc2Runtime.Object) -> Unit) -> Unit raise @Objc2Runtime.CocoaError
+
+pub fn xpc_activity_register_available() -> Bool
+
+pub fn xpc_activity_register_raw(String, @Objc2Runtime.Object, @Objc2Runtime.Block) -> Unit raise @Objc2Runtime.CocoaError
+
+pub fn xpc_activity_register_raw_available() -> Bool
+
+pub fn xpc_activity_repeating() -> Bytes
+
+pub fn xpc_activity_require_battery_level() -> Bytes
+
+pub fn xpc_activity_require_hdd_spinning() -> Bytes
+
+pub fn xpc_activity_require_screen_sleep() -> Bytes
+
+pub fn xpc_activity_set_criteria(@Objc2Runtime.Object, @Objc2Runtime.Object) -> Unit
+
+pub fn xpc_activity_set_state(@Objc2Runtime.Object, Int64) -> Bool
+
+pub fn xpc_activity_should_defer(@Objc2Runtime.Object) -> Bool
+
+pub fn xpc_activity_unregister(String) -> Unit raise @Objc2Runtime.CocoaError
+
+pub fn xpc_activity_unregister_available() -> Bool
+
+pub fn xpc_array_append_value(@Objc2Runtime.Object, @Objc2Runtime.Object) -> Unit
+
+pub fn xpc_array_apply(@Objc2Runtime.Object, (UInt64, @Objc2Runtime.Object) -> Bool) -> Bool
+
+pub fn xpc_array_apply_raw(@Objc2Runtime.Object, @Objc2Runtime.Block) -> Bool
+
+pub fn xpc_array_create(@Objc2Runtime.Ptr, UInt64) -> @Foundation.NSObject
+
+pub fn xpc_array_create_connection(@Objc2Runtime.Object, UInt64) -> @Foundation.NSObject?
+
+pub fn xpc_array_create_empty() -> @Foundation.NSObject
+
+pub fn xpc_array_dup_fd(@Objc2Runtime.Object, UInt64) -> Int32
+
+pub fn xpc_array_get_array(@Objc2Runtime.Object, UInt64) -> @Foundation.NSObject?
+
+pub fn xpc_array_get_bool(@Objc2Runtime.Object, UInt64) -> Bool
+
+pub fn xpc_array_get_count(@Objc2Runtime.Object) -> UInt64
+
+pub fn xpc_array_get_data(@Objc2Runtime.Object, UInt64, @ref.Ref[UInt64]?) -> @Objc2Runtime.Ptr
+
+pub fn xpc_array_get_date(@Objc2Runtime.Object, UInt64) -> Int64
+
+pub fn xpc_array_get_dictionary(@Objc2Runtime.Object, UInt64) -> @Foundation.NSObject?
+
+pub fn xpc_array_get_double(@Objc2Runtime.Object, UInt64) -> Double
+
+pub fn xpc_array_get_int64(@Objc2Runtime.Object, UInt64) -> Int64
+
+pub fn xpc_array_get_string(@Objc2Runtime.Object, UInt64) -> Bytes
+
+pub fn xpc_array_get_uint64(@Objc2Runtime.Object, UInt64) -> UInt64
+
+pub fn xpc_array_get_uuid(@Objc2Runtime.Object, UInt64) -> @Objc2Runtime.Ptr
+
+pub fn xpc_array_get_value(@Objc2Runtime.Object, UInt64) -> @Foundation.NSObject
+
+pub fn xpc_array_set_bool(@Objc2Runtime.Object, UInt64, Bool) -> Unit
+
+pub fn xpc_array_set_connection(@Objc2Runtime.Object, UInt64, @Objc2Runtime.Object) -> Unit
+
+pub fn xpc_array_set_data(@Objc2Runtime.Object, UInt64, Bytes, UInt64) -> Unit
+
+pub fn xpc_array_set_date(@Objc2Runtime.Object, UInt64, Int64) -> Unit
+
+pub fn xpc_array_set_double(@Objc2Runtime.Object, UInt64, Double) -> Unit
+
+pub fn xpc_array_set_fd(@Objc2Runtime.Object, UInt64, Int32) -> Unit
+
+pub fn xpc_array_set_int64(@Objc2Runtime.Object, UInt64, Int64) -> Unit
+
+pub fn xpc_array_set_string(@Objc2Runtime.Object, UInt64, String) -> Unit
+
+pub fn xpc_array_set_uint64(@Objc2Runtime.Object, UInt64, UInt64) -> Unit
+
+pub fn xpc_array_set_uuid(@Objc2Runtime.Object, UInt64, Bytes) -> Unit
+
+pub fn xpc_array_set_value(@Objc2Runtime.Object, UInt64, @Objc2Runtime.Object) -> Unit
+
+pub fn xpc_bool_create(Bool) -> @Foundation.NSObject
+
+pub fn xpc_bool_get_value(@Objc2Runtime.Object) -> Bool
+
+pub fn xpc_connection_activate(@Objc2Runtime.Object) -> Unit
+
+pub fn xpc_connection_cancel(@Objc2Runtime.Object) -> Unit
+
+pub fn xpc_connection_copy_invalidation_reason(@Objc2Runtime.Object) -> Bytes
+
+pub fn xpc_connection_create(Bytes, @Dispatch.DispatchQueue?) -> @Foundation.NSObject
+
+pub fn xpc_connection_create_from_endpoint(@Objc2Runtime.Object) -> @Foundation.NSObject
+
+pub fn xpc_connection_create_mach_service(String, @Dispatch.DispatchQueue?, UInt64) -> @Foundation.NSObject raise @Objc2Runtime.CocoaError
+
+pub fn xpc_connection_create_mach_service_available() -> Bool
+
+pub fn xpc_connection_get_asid(@Objc2Runtime.Object) -> Int32
+
+pub fn xpc_connection_get_context(@Objc2Runtime.Object) -> @Objc2Runtime.Ptr
+
+pub fn xpc_connection_get_egid(@Objc2Runtime.Object) -> UInt32
+
+pub fn xpc_connection_get_euid(@Objc2Runtime.Object) -> UInt32
+
+pub fn xpc_connection_get_name(@Objc2Runtime.Object) -> Bytes
+
+pub fn xpc_connection_get_pid(@Objc2Runtime.Object) -> Int32
+
+pub fn xpc_connection_resume(@Objc2Runtime.Object) -> Unit
+
+pub fn xpc_connection_send_barrier(@Objc2Runtime.Object, () -> Unit) -> Unit
+
+pub fn xpc_connection_send_barrier_raw(@Objc2Runtime.Object, @Objc2Runtime.Block) -> Unit
+
+pub fn xpc_connection_send_message(@Objc2Runtime.Object, @Objc2Runtime.Object) -> Unit
+
+pub fn xpc_connection_send_message_with_reply(@Objc2Runtime.Object, @Objc2Runtime.Object, @Dispatch.DispatchQueue?, (@Objc2Runtime.Object) -> Unit) -> Unit
+
+pub fn xpc_connection_send_message_with_reply_raw(@Objc2Runtime.Object, @Objc2Runtime.Object, @Dispatch.DispatchQueue?, @Objc2Runtime.Block) -> Unit
+
+pub fn xpc_connection_send_message_with_reply_sync(@Objc2Runtime.Object, @Objc2Runtime.Object) -> @Foundation.NSObject
+
+pub fn xpc_connection_set_context(@Objc2Runtime.Object, @Objc2Runtime.Ptr) -> Unit
+
+pub fn xpc_connection_set_event_handler(@Objc2Runtime.Object, (@Objc2Runtime.Object) -> Unit) -> Unit
+
+pub fn xpc_connection_set_event_handler_raw(@Objc2Runtime.Object, @Objc2Runtime.Block) -> Unit
+
+pub fn xpc_connection_set_finalizer_f(@Objc2Runtime.Object, @Objc2Runtime.Ptr) -> Unit
+
+pub fn xpc_connection_set_peer_code_signing_requirement(@Objc2Runtime.Object, String) -> Int32 raise @Objc2Runtime.CocoaError
+
+pub fn xpc_connection_set_peer_code_signing_requirement_available() -> Bool
+
+pub fn xpc_connection_set_peer_entitlement_exists_requirement(@Objc2Runtime.Object, String) -> Int32 raise @Objc2Runtime.CocoaError
+
+pub fn xpc_connection_set_peer_entitlement_exists_requirement_available() -> Bool
+
+pub fn xpc_connection_set_peer_entitlement_matches_value_requirement(@Objc2Runtime.Object, String, @Objc2Runtime.Object) -> Int32 raise @Objc2Runtime.CocoaError
+
+pub fn xpc_connection_set_peer_entitlement_matches_value_requirement_available() -> Bool
+
+pub fn xpc_connection_set_peer_lightweight_code_requirement(@Objc2Runtime.Object, @Objc2Runtime.Object) -> Int32 raise @Objc2Runtime.CocoaError
+
+pub fn xpc_connection_set_peer_lightweight_code_requirement_available() -> Bool
+
+pub fn xpc_connection_set_peer_platform_identity_requirement(@Objc2Runtime.Object, Bytes) -> Int32 raise @Objc2Runtime.CocoaError
+
+pub fn xpc_connection_set_peer_platform_identity_requirement_available() -> Bool
+
+pub fn xpc_connection_set_peer_requirement(@Objc2Runtime.Object, @Objc2Runtime.Object) -> Unit raise @Objc2Runtime.CocoaError
+
+pub fn xpc_connection_set_peer_requirement_available() -> Bool
+
+pub fn xpc_connection_set_peer_team_identity_requirement(@Objc2Runtime.Object, Bytes) -> Int32 raise @Objc2Runtime.CocoaError
+
+pub fn xpc_connection_set_peer_team_identity_requirement_available() -> Bool
+
+pub fn xpc_connection_set_target_queue(@Objc2Runtime.Object, @Dispatch.DispatchQueue?) -> Unit
+
+pub fn xpc_connection_suspend(@Objc2Runtime.Object) -> Unit
+
+pub fn xpc_copy(@Objc2Runtime.Object) -> @Foundation.NSObject?
+
+pub fn xpc_copy_description(@Objc2Runtime.Object) -> Bytes
+
+pub fn xpc_data_create(Bytes, UInt64) -> @Foundation.NSObject
+
+pub fn xpc_data_create_with_dispatch_data(@Dispatch.DispatchData) -> @Foundation.NSObject
+
+pub fn xpc_data_get_bytes(@Objc2Runtime.Object, Bytes, UInt64, UInt64) -> UInt64
+
+pub fn xpc_data_get_bytes_ptr(@Objc2Runtime.Object) -> @Objc2Runtime.Ptr
+
+pub fn xpc_data_get_length(@Objc2Runtime.Object) -> UInt64
+
+pub fn xpc_date_create(Int64) -> @Foundation.NSObject
+
+pub fn xpc_date_create_from_current() -> @Foundation.NSObject
+
+pub fn xpc_date_get_value(@Objc2Runtime.Object) -> Int64
+
+pub fn xpc_debugger_api_misuse_info() -> Bytes
+
+pub fn xpc_dictionary_apply(@Objc2Runtime.Object, (Bytes, @Objc2Runtime.Object) -> Bool) -> Bool
+
+pub fn xpc_dictionary_apply_raw(@Objc2Runtime.Object, @Objc2Runtime.Block) -> Bool
+
+pub fn xpc_dictionary_copy_mach_send(@Objc2Runtime.Object, String) -> UInt32
+
+pub fn xpc_dictionary_create(@Objc2Runtime.Ptr, @Objc2Runtime.Ptr, UInt64) -> @Foundation.NSObject
+
+pub fn xpc_dictionary_create_connection(@Objc2Runtime.Object, String) -> @Foundation.NSObject?
+
+pub fn xpc_dictionary_create_empty() -> @Foundation.NSObject
+
+pub fn xpc_dictionary_create_reply(@Objc2Runtime.Object) -> @Foundation.NSObject?
+
+pub fn xpc_dictionary_dup_fd(@Objc2Runtime.Object, String) -> Int32
+
+pub fn xpc_dictionary_get_array(@Objc2Runtime.Object, String) -> @Foundation.NSObject?
+
+pub fn xpc_dictionary_get_bool(@Objc2Runtime.Object, String) -> Bool
+
+pub fn xpc_dictionary_get_count(@Objc2Runtime.Object) -> UInt64
+
+pub fn xpc_dictionary_get_data(@Objc2Runtime.Object, Bytes, @ref.Ref[UInt64]?) -> @Objc2Runtime.Ptr
+
+pub fn xpc_dictionary_get_date(@Objc2Runtime.Object, String) -> Int64
+
+pub fn xpc_dictionary_get_dictionary(@Objc2Runtime.Object, String) -> @Foundation.NSObject?
+
+pub fn xpc_dictionary_get_double(@Objc2Runtime.Object, String) -> Double
+
+pub fn xpc_dictionary_get_int64(@Objc2Runtime.Object, String) -> Int64
+
+pub fn xpc_dictionary_get_remote_connection(@Objc2Runtime.Object) -> @Foundation.NSObject?
+
+pub fn xpc_dictionary_get_string(@Objc2Runtime.Object, String) -> Bytes
+
+pub fn xpc_dictionary_get_uint64(@Objc2Runtime.Object, String) -> UInt64
+
+pub fn xpc_dictionary_get_uuid(@Objc2Runtime.Object, String) -> @Objc2Runtime.Ptr
+
+pub fn xpc_dictionary_get_value(@Objc2Runtime.Object, String) -> @Foundation.NSObject?
+
+pub fn xpc_dictionary_set_bool(@Objc2Runtime.Object, String, Bool) -> Unit
+
+pub fn xpc_dictionary_set_connection(@Objc2Runtime.Object, String, @Objc2Runtime.Object) -> Unit
+
+pub fn xpc_dictionary_set_data(@Objc2Runtime.Object, String, Bytes, UInt64) -> Unit
+
+pub fn xpc_dictionary_set_date(@Objc2Runtime.Object, String, Int64) -> Unit
+
+pub fn xpc_dictionary_set_double(@Objc2Runtime.Object, String, Double) -> Unit
+
+pub fn xpc_dictionary_set_fd(@Objc2Runtime.Object, String, Int32) -> Unit
+
+pub fn xpc_dictionary_set_int64(@Objc2Runtime.Object, String, Int64) -> Unit
+
+pub fn xpc_dictionary_set_mach_send(@Objc2Runtime.Object, String, UInt32) -> Unit
+
+pub fn xpc_dictionary_set_string(@Objc2Runtime.Object, String, String) -> Unit
+
+pub fn xpc_dictionary_set_uint64(@Objc2Runtime.Object, String, UInt64) -> Unit
+
+pub fn xpc_dictionary_set_uuid(@Objc2Runtime.Object, String, Bytes) -> Unit
+
+pub fn xpc_dictionary_set_value(@Objc2Runtime.Object, String, @Objc2Runtime.Object?) -> Unit
+
+pub fn xpc_double_create(Double) -> @Foundation.NSObject
+
+pub fn xpc_double_get_value(@Objc2Runtime.Object) -> Double
+
+pub fn xpc_endpoint_create(@Objc2Runtime.Object) -> @Foundation.NSObject
+
+pub fn xpc_equal(@Objc2Runtime.Object, @Objc2Runtime.Object) -> Bool
+
+pub fn xpc_fd_create(Int32) -> @Foundation.NSObject?
+
+pub fn xpc_fd_dup(@Objc2Runtime.Object) -> Int32
+
+pub fn xpc_get_type(@Objc2Runtime.Object) -> XpcType
+
+pub fn xpc_hash(@Objc2Runtime.Object) -> UInt64
+
+pub fn xpc_int64_create(Int64) -> @Foundation.NSObject
+
+pub fn xpc_int64_get_value(@Objc2Runtime.Object) -> Int64
+
+pub fn xpc_listener_activate(@Objc2Runtime.Object, @Objc2Runtime.Ptr) -> Bool
+
+pub fn xpc_listener_cancel(@Objc2Runtime.Object) -> Unit
+
+pub fn xpc_listener_copy_description(@Objc2Runtime.Object) -> Bytes
+
+pub fn xpc_listener_create(String, @Dispatch.DispatchQueue?, UInt64, (@Objc2Runtime.Object) -> Unit, @Objc2Runtime.Ptr) -> @Foundation.NSObject? raise @Objc2Runtime.CocoaError
+
+pub fn xpc_listener_create_available() -> Bool
+
+pub fn xpc_listener_create_raw(String, @Dispatch.DispatchQueue?, UInt64, @Objc2Runtime.Block, @Objc2Runtime.Ptr) -> @Foundation.NSObject? raise @Objc2Runtime.CocoaError
+
+pub fn xpc_listener_create_raw_available() -> Bool
+
+pub fn xpc_listener_reject_peer(@Objc2Runtime.Object, String) -> Unit raise @Objc2Runtime.CocoaError
+
+pub fn xpc_listener_reject_peer_available() -> Bool
+
+pub fn xpc_listener_set_peer_code_signing_requirement(@Objc2Runtime.Object, String) -> Int32 raise @Objc2Runtime.CocoaError
+
+pub fn xpc_listener_set_peer_code_signing_requirement_available() -> Bool
+
+pub fn xpc_listener_set_peer_requirement(@Objc2Runtime.Object, @Objc2Runtime.Object) -> Unit raise @Objc2Runtime.CocoaError
+
+pub fn xpc_listener_set_peer_requirement_available() -> Bool
+
+pub fn xpc_main(@Objc2Runtime.Ptr) -> Unit
+
+pub fn xpc_null_create() -> @Foundation.NSObject
+
+pub fn xpc_peer_requirement_create_entitlement_exists(String, @Objc2Runtime.Ptr) -> @Foundation.NSObject? raise @Objc2Runtime.CocoaError
+
+pub fn xpc_peer_requirement_create_entitlement_exists_available() -> Bool
+
+pub fn xpc_peer_requirement_create_entitlement_matches_value(String, @Objc2Runtime.Object, @Objc2Runtime.Ptr) -> @Foundation.NSObject? raise @Objc2Runtime.CocoaError
+
+pub fn xpc_peer_requirement_create_entitlement_matches_value_available() -> Bool
+
+pub fn xpc_peer_requirement_create_lwcr(@Objc2Runtime.Object, @Objc2Runtime.Ptr) -> @Foundation.NSObject? raise @Objc2Runtime.CocoaError
+
+pub fn xpc_peer_requirement_create_lwcr_available() -> Bool
+
+pub fn xpc_peer_requirement_create_platform_identity(Bytes, @Objc2Runtime.Ptr) -> @Foundation.NSObject? raise @Objc2Runtime.CocoaError
+
+pub fn xpc_peer_requirement_create_platform_identity_available() -> Bool
+
+pub fn xpc_peer_requirement_create_team_identity(Bytes, @Objc2Runtime.Ptr) -> @Foundation.NSObject? raise @Objc2Runtime.CocoaError
+
+pub fn xpc_peer_requirement_create_team_identity_available() -> Bool
+
+pub fn xpc_peer_requirement_match_received_message(@Objc2Runtime.Object, @Objc2Runtime.Object, @Objc2Runtime.Ptr) -> Bool raise @Objc2Runtime.CocoaError
+
+pub fn xpc_peer_requirement_match_received_message_available() -> Bool
+
+pub fn xpc_release(@Objc2Runtime.Object) -> Unit
+
+pub fn xpc_retain(@Objc2Runtime.Object) -> @Foundation.NSObject
+
+pub fn xpc_rich_error_can_retry(@Objc2Runtime.Object) -> Bool
+
+pub fn xpc_rich_error_copy_description(@Objc2Runtime.Object) -> Bytes
+
+pub fn xpc_session_activate(@Objc2Runtime.Object, @Objc2Runtime.Ptr) -> Bool
+
+pub fn xpc_session_cancel(@Objc2Runtime.Object) -> Unit
+
+pub fn xpc_session_copy_description(@Objc2Runtime.Object) -> Bytes
+
+pub fn xpc_session_create_mach_service(String, @Dispatch.DispatchQueue?, UInt64, @Objc2Runtime.Ptr) -> @Foundation.NSObject? raise @Objc2Runtime.CocoaError
+
+pub fn xpc_session_create_mach_service_available() -> Bool
+
+pub fn xpc_session_create_xpc_service(String, @Dispatch.DispatchQueue?, UInt64, @Objc2Runtime.Ptr) -> @Foundation.NSObject? raise @Objc2Runtime.CocoaError
+
+pub fn xpc_session_create_xpc_service_available() -> Bool
+
+pub fn xpc_session_send_message(@Objc2Runtime.Object, @Objc2Runtime.Object) -> @Foundation.NSObject?
+
+pub fn xpc_session_send_message_with_reply_async(@Objc2Runtime.Object, @Objc2Runtime.Object, (@Objc2Runtime.Object?, @Objc2Runtime.Object?) -> Unit) -> Unit
+
+pub fn xpc_session_send_message_with_reply_async_raw(@Objc2Runtime.Object, @Objc2Runtime.Object, @Objc2Runtime.Block) -> Unit
+
+pub fn xpc_session_send_message_with_reply_sync(@Objc2Runtime.Object, @Objc2Runtime.Object, @Objc2Runtime.Ptr) -> @Foundation.NSObject?
+
+pub fn xpc_session_set_cancel_handler(@Objc2Runtime.Object, (@Objc2Runtime.Object) -> Unit) -> Unit
+
+pub fn xpc_session_set_cancel_handler_raw(@Objc2Runtime.Object, @Objc2Runtime.Block) -> Unit
+
+pub fn xpc_session_set_incoming_message_handler(@Objc2Runtime.Object, (@Objc2Runtime.Object) -> Unit) -> Unit
+
+pub fn xpc_session_set_incoming_message_handler_raw(@Objc2Runtime.Object, @Objc2Runtime.Block) -> Unit
+
+pub fn xpc_session_set_peer_code_signing_requirement(@Objc2Runtime.Object, String) -> Int32 raise @Objc2Runtime.CocoaError
+
+pub fn xpc_session_set_peer_code_signing_requirement_available() -> Bool
+
+pub fn xpc_session_set_peer_requirement(@Objc2Runtime.Object, @Objc2Runtime.Object) -> Unit raise @Objc2Runtime.CocoaError
+
+pub fn xpc_session_set_peer_requirement_available() -> Bool
+
+pub fn xpc_session_set_target_queue(@Objc2Runtime.Object, @Dispatch.DispatchQueue?) -> Unit
+
+pub fn xpc_set_event_stream_handler(String, @Dispatch.DispatchQueue?, (@Objc2Runtime.Object) -> Unit) -> Unit raise @Objc2Runtime.CocoaError
+
+pub fn xpc_set_event_stream_handler_available() -> Bool
+
+pub fn xpc_set_event_stream_handler_raw(String, @Dispatch.DispatchQueue?, @Objc2Runtime.Block) -> Unit raise @Objc2Runtime.CocoaError
+
+pub fn xpc_set_event_stream_handler_raw_available() -> Bool
+
+pub fn xpc_shmem_create(@Objc2Runtime.Ptr, UInt64) -> @Foundation.NSObject
+
+pub fn xpc_shmem_map(@Objc2Runtime.Object) -> @Objc2Runtime.Ptr
+
+pub fn xpc_string_create(String) -> @Foundation.NSObject
+
+pub fn xpc_string_create_with_format_and_arguments(String, Bytes) -> @Foundation.NSObject
+
+pub fn xpc_string_get_length(@Objc2Runtime.Object) -> UInt64
+
+pub fn xpc_string_get_string_ptr(@Objc2Runtime.Object) -> Bytes
+
+pub fn xpc_transaction_begin() -> Unit
+
+pub fn xpc_transaction_end() -> Unit
+
+pub fn xpc_type_get_name(XpcType) -> Bytes
+
+pub fn xpc_uint64_create(UInt64) -> @Foundation.NSObject
+
+pub fn xpc_uint64_get_value(@Objc2Runtime.Object) -> UInt64
+
+pub fn xpc_uuid_create(Bytes) -> @Foundation.NSObject
+
+pub fn xpc_uuid_get_bytes(@Objc2Runtime.Object) -> @Objc2Runtime.Ptr
+
+// Errors
+
+// Types and methods
+#external
+pub type XpcType
+pub fn XpcType::as_ptr(Self) -> @Objc2Runtime.Ptr
+pub fn XpcType::equal(Self, Self) -> Bool
+pub fn XpcType::from_ptr(@Objc2Runtime.Ptr) -> Self
+pub fn XpcType::name(Self) -> Bytes
+pub fn XpcType::not_equal(Self, Self) -> Bool
+pub impl Eq for XpcType
+
+// Type aliases
+pub using @Objc2Runtime {type CFType}
+
+pub using @Objc2Runtime {type Class}
+
+pub using @Objc2Runtime {type NullableObject}
+
+pub using @Objc2Runtime {type Object}
+
+pub using @Objc2Runtime {type Sel}
+
+// Traits

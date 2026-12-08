@@ -90,11 +90,19 @@ fn unit_from_package_config(config_path : String) -> TranslateUnit? {
             None => "\{framework}.m"
             Some(s) => s
           }
-          Some(
-            sdk_unit(
-              framework, clang_file, header_import, config_path, stub, "",
-            ),
+          let u = sdk_unit(
+            framework, clang_file, header_import, config_path, stub, "",
           )
+          // `usr:os` is not a directory name: write under the package.
+          if framework.has_prefix("usr:") {
+            Some({
+              ..u,
+              c_out: "generated/\{pkg}/\{stub}.m",
+              mbt_out: "generated/\{pkg}/\{stub}.mbt",
+            })
+          } else {
+            Some(u)
+          }
         }
       }
   }
