@@ -1,0 +1,44 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/objc2/WidgetKit"
+
+import {
+  "moonbitlang/core/debug",
+  "opraying/objc2/Objc2Runtime",
+}
+
+// Values
+pub async fn current_configurations() -> Array[WidgetInfo] raise @Objc2Runtime.CocoaError
+
+pub fn invalidate_configuration_recommendations() -> Unit
+
+pub fn is_supported() -> Bool
+
+pub fn reload_controls(kind? : String) -> Bool
+
+pub fn reload_timelines(kind? : String) -> Unit
+
+// Errors
+
+// Types and methods
+#derive(Eq, @debug.Debug)
+pub(all) enum WidgetFamily {
+  SystemSmall
+  SystemMedium
+  SystemLarge
+  SystemExtraLarge
+  AccessoryCircular
+  AccessoryRectangular
+  AccessoryInline
+  AccessoryCorner
+  OtherFamily(String)
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct WidgetInfo {
+  kind : String
+  family : WidgetFamily
+}
+
+// Type aliases
+
+// Traits

@@ -113,7 +113,7 @@ is the floor check (part of `ci.sh --apple`).
 ## Swift-only frameworks (Swift bridge)
 
 Frameworks (or parts of frameworks) with no Objective-C or C API (`CryptoKit`,
-`FoundationModels`, `ActivityKit`, StoreKit 2 in `StoreKit/`) get a
+`FoundationModels`, `ActivityKit`, `WidgetKit`, StoreKit 2 in `StoreKit/`) get a
 hand-written Swift bridge: `<Pkg>/*.swift` with `@_cdecl("objc2_…")`
 functions that take and return C types (byte buffers in, caller-owned
 buffers out, negative return codes for errors), plus a MoonBit overlay that

@@ -1,0 +1,12 @@
+// WidgetKit app-side API (Swift-only): reload widget timelines / controls,
+// list installed widgets. Hand-written Swift bridge
+// (widget_kit_bridge.swift, compiled and weak-linked by
+// scripts/prebuild.mjs) + MoonBit overlay (widget_kit.mbt). The widgets
+// themselves are SwiftUI in the app's widget extension.
+
+import {
+  "opraying/objc2/Objc2Runtime",
+  "moonbitlang/core/json",
+}
+
+supported_targets = "native"

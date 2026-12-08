@@ -104,6 +104,8 @@ const STATIC = {
   FoundationModels: [],
   // ActivityKit (iOS): the Swift bridge autolinks it on iOS only.
   ActivityKit: [],
+  // WidgetKit app-side API (Swift-only); weak-linked in swiftFlags.
+  WidgetKit: [],
   OS: [],
   DarwinNotify: [],
   XPC: [],
@@ -235,6 +237,7 @@ function mtime(p) {
 // systems (and on SDKs without it the bridge compiles its fallback branch).
 const SWIFT_WEAK_FRAMEWORKS = {
   FoundationModels: ["FoundationModels"],
+  WidgetKit: ["WidgetKit"],
 }
 
 function swiftFlags(root, pkgDir, entry, target, sdk) {
