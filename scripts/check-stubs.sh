@@ -23,18 +23,7 @@ targets=("$@")
 
 # Exactly the files each package lists under "native-stub" in moon.pkg.
 stubs=()
-while IFS= read -r f; do stubs+=("$f"); done < <(python3 - <<'PY'
-import glob, os, re
-for pkg in sorted(glob.glob('*/moon.pkg')):
-    d = os.path.dirname(pkg)
-    if d in ('Objc2Tools', 'Objc2Encode'):
-        continue
-    m = re.search(r'"native-stub"\s*:\s*\[([^\]]*)\]', open(pkg).read())
-    if m:
-        for name in re.findall(r'"([^"]+)"', m.group(1)):
-            print(os.path.join(d, name))
-PY
-)
+while IFS= read -r f; do stubs+=("$f"); done < <(node scripts/lib/native-stubs.mjs)
 
 # shellcheck source=min-os.env
 source scripts/min-os.env

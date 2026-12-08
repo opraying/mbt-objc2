@@ -29,19 +29,7 @@ else
 fi
 
 stubs=()
-while IFS= read -r f; do stubs+=("$f"); done < <(python3 - <<'PY'
-import glob, os, re
-for pkg in sorted(glob.glob('*/moon.pkg')):
-    d = os.path.dirname(pkg)
-    if d in ('Objc2Tools', 'Objc2Encode'):
-        continue
-    m = re.search(r'"native-stub"\s*:\s*\[([^\]]*)\]', open(pkg).read())
-    if m:
-        for name in re.findall(r'"([^"]+)"', m.group(1)):
-            if '.generated.' not in name:
-                print(os.path.join(d, name))
-PY
-)
+while IFS= read -r f; do stubs+=("$f"); done < <(node scripts/lib/native-stubs.mjs --hand-written)
 
 fail=0
 for t in "${targets[@]}"; do
@@ -76,48 +64,7 @@ for t in "${targets[@]}"; do
 done
 
 if compgen -G "generated/*/*.mbt" >/dev/null; then
-  read -r since guards < <(python3 - <<'PY'
-import glob, re
-since = guards = 0
-bad = []
-def fn_name(h):
-    m = re.match(r'pub (?:async )?fn(?:\[[^\]]*\])? ([A-Za-z0-9_:]+)\(', h)
-    return m.group(1) if m else None
-for path in glob.glob('generated/*/*.generated.mbt'):
-    lines = open(path).read().split('\n')
-    bodies = {}
-    for i, l in enumerate(lines):
-        n = fn_name(l) if l.startswith('pub ') else None
-        if n:
-            j = i + 1
-            while j < len(lines) and lines[j] != '}':
-                j += 1
-            bodies[n] = '\n'.join(lines[i + 1:j])
-    calls = {n: set(re.findall(r'([A-Za-z_][A-Za-z0-9_]*(?:::[A-Za-z0-9_]+)?)\(', b)) for n, b in bodies.items()}
-    guarded = {n for n, b in bodies.items() if 'require_os(' in b}
-    # Forwarding forms (typed, labelled, method-of-a-function) reach a
-    # guarded binding of this file, possibly through another form.
-    grew = True
-    while grew:
-        new = {n for n, c in calls.items() if n not in guarded and c & guarded}
-        guarded |= new
-        grew = bool(new)
-    for i, l in enumerate(lines):
-        if (l.startswith('/// Since:') or l.startswith('/// Since ')) and 'older systems raise' in l:
-            since += 1
-            j = i + 1
-            while j < len(lines) and not lines[j].startswith('pub '):
-                j += 1
-            n = fn_name(lines[j]) if j < len(lines) else None
-            if n in guarded:
-                guards += 1
-            else:
-                bad.append('%s:%d' % (path, i + 1))
-for b in bad[:20]:
-    print('unguarded', b, file=__import__('sys').stderr)
-print(since, guards)
-PY
-)
+  read -r since guards < <(node scripts/lib/min-os-guards.mjs)
   echo "min-os generated: ${since} members above the floor, ${guards} guarded"
   [[ "$since" == "$guards" ]] || fail=1
 fi

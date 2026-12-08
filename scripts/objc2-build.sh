@@ -342,35 +342,7 @@ run_publish_check() {
       if [[ -f "${p}/moon.pkg" ]]; then pub_pkgs+=("${p}"); fi
     done
   fi
-  python3 - "${pub_pkgs[@]}" <<'PY'
-import glob, os, sys
-
-pkgs = sys.argv[1:]
-missing = []
-broken = []
-for pkg in pkgs:
-    mp = f"{pkg}/moon.pkg"
-    if not os.path.isfile(mp):
-        missing.append(mp)
-        continue
-    gens = glob.glob(f"{pkg}/*.generated.*")
-    core = {"Objc2Encode", "Objc2Tools", "Objc2Runtime", "Darwin", "Dispatch", "Sqlite3"}
-    if not gens and pkg not in core:
-        missing.append(f"{pkg}/*.generated.*")
-    for g in gens:
-        if not os.path.exists(g):
-            broken.append(g)
-        elif os.path.islink(g) and not os.path.exists(os.path.realpath(g)):
-            broken.append(g)
-
-if missing or broken:
-    for m in missing:
-        print(f"error: missing: {m}", file=sys.stderr)
-    for b in broken:
-        print(f"error: broken generated symlink: {b}", file=sys.stderr)
-    sys.exit(1)
-print(f"==> Verified {len(pkgs)} packages (moon.pkg + resolved generated stubs).")
-PY
+  node scripts/lib/publish-check.mjs "${pub_pkgs[@]}"
   run_check "${pub_pkgs[@]}"
   echo "==> publish-check ok (${#pub_pkgs[@]} packages)"
   echo "note: moon publish --dry-run requires moon login; use ./scripts/pack-sdk.sh for a path-dep tarball."

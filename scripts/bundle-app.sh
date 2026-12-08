@@ -202,12 +202,7 @@ SLUG="$(printf '%s' "${BASE_STEM}" | tr '[:upper:]_' '[:lower:]-' | sed -E 's/[^
 [[ -n "${SLUG}" ]] || SLUG="app"
 
 if [[ -z "${APP_NAME}" ]]; then
-  APP_NAME="$(python3 - "${BASE_STEM}" <<'PY'
-import re, sys
-parts = [p for p in re.split(r"[^a-zA-Z0-9]+", sys.argv[1]) if p]
-print("".join(p[:1].upper() + p[1:] for p in parts) or "App")
-PY
-)"
+  APP_NAME="$(node "${SCRIPT_DIR}/lib/info-plist.mjs" app-name "${BASE_STEM}")"
 fi
 
 if [[ -z "${BUNDLE_ID}" ]]; then
@@ -317,96 +312,12 @@ case "${TARGET}" in
   maccatalyst)
     # LaunchServices validates LSMinimumSystemVersion against macOS version
     # (iOS/Catalyst major N maps to macOS major N - 3, e.g. 17.0 -> 14.0).
-    MIN_OS="$(python3 -c 'import sys; p=sys.argv[1].split("."); maj=max(11, int(p[0])-3); print(f"{maj}.{p[1]}" if len(p)>1 else f"{maj}.0")' "${OBJC2_MIN_MACCATALYST}")"
+    MIN_OS="$(node "${SCRIPT_DIR}/lib/info-plist.mjs" catalyst-min-os "${OBJC2_MIN_MACCATALYST}")"
     ;;
 esac
 
-python3 - "${PLIST_PATH}" "${TARGET}" "${EXEC_NAME}" "${BUNDLE_ID}" "${APP_NAME}" \
-  "${APP_VERSION}" "${BUILD_NUMBER}" "${MIN_OS}" "${LS_UI_ELEMENT}" "${ICON_FILE}" <<'PY'
-import plistlib, sys
-
-(
-    plist_path,
-    target,
-    exec_name,
-    bundle_id,
-    app_name,
-    version,
-    build_num,
-    min_os,
-    lsui,
-    icon_file,
-) = sys.argv[1:]
-
-data = {
-    "CFBundleDevelopmentRegion": "en",
-    "CFBundleExecutable": exec_name,
-    "CFBundleIdentifier": bundle_id,
-    "CFBundleInfoDictionaryVersion": "6.0",
-    "CFBundleName": app_name,
-    "CFBundleDisplayName": app_name,
-    "CFBundlePackageType": "APPL",
-    "CFBundleShortVersionString": version,
-    "CFBundleVersion": build_num,
-}
-
-if icon_file:
-    data["CFBundleIconFile"] = icon_file
-
-if target in ("macos", "maccatalyst"):
-    data["LSMinimumSystemVersion"] = min_os
-    data["NSHighResolutionCapable"] = True
-    data["NSSupportsAutomaticGraphicsSwitching"] = True
-    if lsui == "1":
-        data["LSUIElement"] = True
-else:
-    plat_map = {
-        "ios": "iPhoneOS",
-        "ios-sim": "iPhoneSimulator",
-        "tvos": "AppleTVOS",
-        "tvos-sim": "AppleTVSimulator",
-        "visionos": "XROS",
-        "visionos-sim": "XRSimulator",
-        "watchos": "WatchOS",
-        "watchos-sim": "WatchSimulator",
-    }
-    data["CFBundleSupportedPlatforms"] = [plat_map.get(target, "iPhoneSimulator")]
-    data["MinimumOSVersion"] = min_os
-    if target in ("ios", "ios-sim"):
-        data["LSRequiresIPhoneOS"] = True
-        data["UIDeviceFamily"] = [1, 2]
-        data["UILaunchScreen"] = {}
-        data["UIApplicationSceneManifest"] = {
-            "UIApplicationSupportsMultipleScenes": False,
-            "UISceneConfigurations": {},
-        }
-        data["UISupportedInterfaceOrientations"] = [
-            "UIInterfaceOrientationPortrait",
-            "UIInterfaceOrientationLandscapeLeft",
-            "UIInterfaceOrientationLandscapeRight",
-        ]
-        data["UISupportedInterfaceOrientations~ipad"] = [
-            "UIInterfaceOrientationPortrait",
-            "UIInterfaceOrientationPortraitUpsideDown",
-            "UIInterfaceOrientationLandscapeLeft",
-            "UIInterfaceOrientationLandscapeRight",
-        ]
-    elif target in ("tvos", "tvos-sim"):
-        data["UIDeviceFamily"] = [3]
-    elif target in ("visionos", "visionos-sim"):
-        data["UIDeviceFamily"] = [7]
-        data["UIApplicationSceneManifest"] = {
-            "UIApplicationPreferredDefaultSceneSessionRole": "UIWindowSceneSessionRoleApplication",
-            "UIApplicationSupportsMultipleScenes": True,
-            "UISceneConfigurations": {},
-        }
-    elif target in ("watchos", "watchos-sim"):
-        data["UIDeviceFamily"] = [4]
-        data["WKApplication"] = True
-
-with open(plist_path, "wb") as f:
-    plistlib.dump(data, f, fmt=plistlib.FMT_XML, sort_keys=True)
-PY
+node "${SCRIPT_DIR}/lib/info-plist.mjs" write "${PLIST_PATH}" "${TARGET}" "${EXEC_NAME}" "${BUNDLE_ID}" \
+  "${APP_NAME}" "${APP_VERSION}" "${BUILD_NUMBER}" "${MIN_OS}" "${LS_UI_ELEMENT}" "${ICON_FILE}"
 
 if command -v plutil >/dev/null 2>&1; then
   plutil -lint -s "${PLIST_PATH}"

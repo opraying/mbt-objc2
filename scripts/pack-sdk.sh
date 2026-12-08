@@ -40,13 +40,7 @@ while [[ $# -gt 0 ]]; do
   esac
 done
 
-VERSION="$(python3 - <<'PY'
-import re
-text=open("moon.mod").read()
-m=re.search(r'version\s*=\s*"([^"]+)"', text)
-print(m.group(1) if m else "0.0.0")
-PY
-)"
+VERSION="$(node -e 'const m = /version\s*=\s*"([^"]+)"/.exec(require("fs").readFileSync("moon.mod", "utf8")); console.log(m ? m[1] : "0.0.0")')"
 NAME="objc2-${VERSION}"
 OUT_ROOT="_release"
 TARBALL="${OUT_ROOT}/${NAME}.tar.gz"
