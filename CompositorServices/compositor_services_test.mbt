@@ -34,7 +34,7 @@ test "cp_layer_renderer_configuration_error_domain" {
   match @CompositorServices.cp_layer_renderer_configuration_error_domain() {
     Some(cf) =>
       assert_eq(
-        @Objc2Runtime.cfstring_to_string(cf),
+        @Objc2Runtime.cfstring_to_string(cf.as_cftype()),
         "com.apple.compositor.layer_configuration",
       )
     // Platforms without the framework (iOS) resolve no symbol.

@@ -663,11 +663,11 @@ pub fn cf_calendar_copy_locale(CFCalendar) -> @Objc2Runtime.CFRetained[CFLocale]
 
 pub fn cf_calendar_copy_time_zone(CFCalendar) -> @Objc2Runtime.CFRetained[CFTimeZone]?
 
-pub fn[S : @Objc2Runtime.IsCFType] cf_calendar_create_with_identifier(allocator? : CFAllocator, S) -> @Objc2Runtime.CFRetained[CFCalendar]?
+pub fn[S : AsCFString] cf_calendar_create_with_identifier(allocator? : CFAllocator, S) -> @Objc2Runtime.CFRetained[CFCalendar]?
 
 pub fn cf_calendar_get_first_weekday(CFCalendar) -> Int64
 
-pub fn cf_calendar_get_identifier(CFCalendar) -> @Objc2Runtime.CFType
+pub fn cf_calendar_get_identifier(CFCalendar) -> CFString
 
 pub fn cf_calendar_get_maximum_range_of_unit(CFCalendar, @Objc2Runtime.Bitflags[CFCalendarUnit]) -> CFRange
 
@@ -781,7 +781,7 @@ pub fn cf_date_compare(CFDate, CFDate, @Objc2Runtime.Ptr) -> CFComparisonResult
 
 pub fn cf_date_create(allocator? : CFAllocator, Double) -> @Objc2Runtime.CFRetained[CFDate]?
 
-pub fn[S : @Objc2Runtime.IsCFType] cf_date_formatter_copy_property(CFDateFormatter, S) -> @Objc2Runtime.CFRetained[@Objc2Runtime.CFType]?
+pub fn[S : AsCFString] cf_date_formatter_copy_property(CFDateFormatter, S) -> @Objc2Runtime.CFRetained[@Objc2Runtime.CFType]?
 
 pub fn cf_date_formatter_create(allocator? : CFAllocator, CFLocale, CFDateFormatterStyle, CFDateFormatterStyle) -> @Objc2Runtime.CFRetained[CFDateFormatter]?
 
@@ -875,13 +875,13 @@ pub fn cf_error_copy_recovery_suggestion(CFError) -> @Objc2Runtime.CFRetained[CF
 
 pub fn cf_error_copy_user_info(CFError) -> @Objc2Runtime.CFRetained[CFDictionary]?
 
-pub fn[S : @Objc2Runtime.IsCFType, S2 : AsCFDictionary] cf_error_create(allocator? : CFAllocator, S, Int64, S2) -> @Objc2Runtime.CFRetained[CFError]?
+pub fn[S : AsCFString, S2 : AsCFDictionary] cf_error_create(allocator? : CFAllocator, S, Int64, S2) -> @Objc2Runtime.CFRetained[CFError]?
 
-pub fn[S : @Objc2Runtime.IsCFType] cf_error_create_with_user_info_keys_and_values(allocator? : CFAllocator, S, Int64, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr, Int64) -> @Objc2Runtime.CFRetained[CFError]?
+pub fn[S : AsCFString] cf_error_create_with_user_info_keys_and_values(allocator? : CFAllocator, S, Int64, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr, Int64) -> @Objc2Runtime.CFRetained[CFError]?
 
 pub fn cf_error_get_code(CFError) -> Int64
 
-pub fn cf_error_get_domain(CFError) -> @Objc2Runtime.CFType
+pub fn cf_error_get_domain(CFError) -> CFString
 
 pub fn cf_error_get_type_id() -> UInt64
 
@@ -953,7 +953,7 @@ pub fn cf_locale_copy_common_iso_currency_codes() -> @Objc2Runtime.CFRetained[CF
 
 pub fn cf_locale_copy_current() -> @Objc2Runtime.CFRetained[CFLocale]?
 
-pub fn[S : @Objc2Runtime.IsCFType, S2 : AsCFString] cf_locale_copy_display_name_for_property_value(CFLocale, S, S2) -> @Objc2Runtime.CFRetained[CFString]?
+pub fn[S : AsCFString, S2 : AsCFString] cf_locale_copy_display_name_for_property_value(CFLocale, S, S2) -> @Objc2Runtime.CFRetained[CFString]?
 
 pub fn cf_locale_copy_iso_country_codes() -> @Objc2Runtime.CFRetained[CFArray]?
 
@@ -963,23 +963,23 @@ pub fn cf_locale_copy_iso_language_codes() -> @Objc2Runtime.CFRetained[CFArray]?
 
 pub fn cf_locale_copy_preferred_languages() -> @Objc2Runtime.CFRetained[CFArray]?
 
-pub fn[S : @Objc2Runtime.IsCFType] cf_locale_create(allocator? : CFAllocator, S) -> @Objc2Runtime.CFRetained[CFLocale]?
+pub fn[S : AsCFString] cf_locale_create(allocator? : CFAllocator, S) -> @Objc2Runtime.CFRetained[CFLocale]?
 
-pub fn[S : AsCFString] cf_locale_create_canonical_language_identifier_from_string(allocator? : CFAllocator, S) -> @Objc2Runtime.CFRetained[@Objc2Runtime.CFType]?
+pub fn[S : AsCFString] cf_locale_create_canonical_language_identifier_from_string(allocator? : CFAllocator, S) -> @Objc2Runtime.CFRetained[CFString]?
 
-pub fn cf_locale_create_canonical_locale_identifier_from_script_manager_codes(allocator? : CFAllocator, Int32, Int32) -> @Objc2Runtime.CFRetained[@Objc2Runtime.CFType]?
+pub fn cf_locale_create_canonical_locale_identifier_from_script_manager_codes(allocator? : CFAllocator, Int32, Int32) -> @Objc2Runtime.CFRetained[CFString]?
 
-pub fn[S : AsCFString] cf_locale_create_canonical_locale_identifier_from_string(allocator? : CFAllocator, S) -> @Objc2Runtime.CFRetained[@Objc2Runtime.CFType]?
+pub fn[S : AsCFString] cf_locale_create_canonical_locale_identifier_from_string(allocator? : CFAllocator, S) -> @Objc2Runtime.CFRetained[CFString]?
 
-pub fn[S : @Objc2Runtime.IsCFType] cf_locale_create_components_from_locale_identifier(allocator? : CFAllocator, S) -> @Objc2Runtime.CFRetained[CFDictionary]?
+pub fn[S : AsCFString] cf_locale_create_components_from_locale_identifier(allocator? : CFAllocator, S) -> @Objc2Runtime.CFRetained[CFDictionary]?
 
 pub fn cf_locale_create_copy(allocator? : CFAllocator, CFLocale) -> @Objc2Runtime.CFRetained[CFLocale]?
 
-pub fn[S : AsCFDictionary] cf_locale_create_locale_identifier_from_components(allocator? : CFAllocator, S) -> @Objc2Runtime.CFRetained[@Objc2Runtime.CFType]?
+pub fn[S : AsCFDictionary] cf_locale_create_locale_identifier_from_components(allocator? : CFAllocator, S) -> @Objc2Runtime.CFRetained[CFString]?
 
-pub fn cf_locale_create_locale_identifier_from_windows_locale_code(allocator? : CFAllocator, UInt32) -> @Objc2Runtime.CFRetained[@Objc2Runtime.CFType]?
+pub fn cf_locale_create_locale_identifier_from_windows_locale_code(allocator? : CFAllocator, UInt32) -> @Objc2Runtime.CFRetained[CFString]?
 
-pub fn cf_locale_get_identifier(CFLocale) -> @Objc2Runtime.CFType
+pub fn cf_locale_get_identifier(CFLocale) -> CFString
 
 pub fn[S : AsCFString] cf_locale_get_language_character_direction(S) -> CFLocaleLanguageDirection
 
@@ -989,9 +989,9 @@ pub fn cf_locale_get_system() -> CFLocale
 
 pub fn cf_locale_get_type_id() -> UInt64
 
-pub fn[S : @Objc2Runtime.IsCFType] cf_locale_get_value(CFLocale, S) -> @Objc2Runtime.CFType
+pub fn[S : AsCFString] cf_locale_get_value(CFLocale, S) -> @Objc2Runtime.CFType
 
-pub fn[S : @Objc2Runtime.IsCFType] cf_locale_get_windows_locale_code_from_locale_identifier(S) -> UInt32
+pub fn[S : AsCFString] cf_locale_get_windows_locale_code_from_locale_identifier(S) -> UInt32
 
 pub fn cf_mach_port_create(allocator? : CFAllocator, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> (CFMachPort, Bool)
 
@@ -1055,13 +1055,13 @@ pub fn cf_notification_center_get_local_center() -> CFNotificationCenter
 
 pub fn cf_notification_center_get_type_id() -> UInt64
 
-pub fn[S : @Objc2Runtime.IsCFType, S2 : AsCFDictionary] cf_notification_center_post_notification(CFNotificationCenter, S, @Objc2Runtime.Ptr, S2, Bool) -> Unit
+pub fn[S : AsCFString, S2 : AsCFDictionary] cf_notification_center_post_notification(CFNotificationCenter, S, @Objc2Runtime.Ptr, S2, Bool) -> Unit
 
-pub fn[S : @Objc2Runtime.IsCFType, S2 : AsCFDictionary] cf_notification_center_post_notification_with_options(CFNotificationCenter, S, @Objc2Runtime.Ptr, S2, UInt64) -> Unit
+pub fn[S : AsCFString, S2 : AsCFDictionary] cf_notification_center_post_notification_with_options(CFNotificationCenter, S, @Objc2Runtime.Ptr, S2, UInt64) -> Unit
 
 pub fn cf_notification_center_remove_every_observer(CFNotificationCenter, @Objc2Runtime.Ptr) -> Unit
 
-pub fn[S : @Objc2Runtime.IsCFType] cf_notification_center_remove_observer(CFNotificationCenter, @Objc2Runtime.Ptr, S, @Objc2Runtime.Ptr) -> Unit
+pub fn[S : AsCFString] cf_notification_center_remove_observer(CFNotificationCenter, @Objc2Runtime.Ptr, S, @Objc2Runtime.Ptr) -> Unit
 
 pub fn cf_null() -> @Objc2Runtime.CFType
 
@@ -1073,7 +1073,7 @@ pub fn cf_number_create(allocator? : CFAllocator, CFNumberType, @Objc2Runtime.Pt
 
 pub fn cf_number_f64(Double) -> @Objc2Runtime.CFRetained[CFNumber]?
 
-pub fn[S : @Objc2Runtime.IsCFType] cf_number_formatter_copy_property(CFNumberFormatter, S) -> @Objc2Runtime.CFRetained[@Objc2Runtime.CFType]?
+pub fn[S : AsCFString] cf_number_formatter_copy_property(CFNumberFormatter, S) -> @Objc2Runtime.CFRetained[@Objc2Runtime.CFType]?
 
 pub fn cf_number_formatter_create(allocator? : CFAllocator, CFLocale, CFNumberFormatterStyle) -> @Objc2Runtime.CFRetained[CFNumberFormatter]?
 
@@ -1097,7 +1097,7 @@ pub fn[S : AsCFString] cf_number_formatter_get_value_from_string(CFNumberFormatt
 
 pub fn[S : AsCFString] cf_number_formatter_set_format(CFNumberFormatter, S) -> Unit
 
-pub fn[S : @Objc2Runtime.IsCFType, S2 : @Objc2Runtime.IsCFType] cf_number_formatter_set_property(CFNumberFormatter, S, S2) -> Unit
+pub fn[S : AsCFString, S2 : @Objc2Runtime.IsCFType] cf_number_formatter_set_property(CFNumberFormatter, S, S2) -> Unit
 
 pub fn cf_number_get_byte_size(CFNumber) -> Int64
 
@@ -1218,7 +1218,7 @@ pub fn cf_read_stream_copy_dispatch_queue(CFReadStream) -> @Dispatch.DispatchQue
 
 pub fn cf_read_stream_copy_error(CFReadStream) -> @Objc2Runtime.CFRetained[CFError]?
 
-pub fn[S : @Objc2Runtime.IsCFType] cf_read_stream_copy_property(CFReadStream, S) -> @Objc2Runtime.CFRetained[@Objc2Runtime.CFType]?
+pub fn[S : AsCFString] cf_read_stream_copy_property(CFReadStream, S) -> @Objc2Runtime.CFRetained[@Objc2Runtime.CFType]?
 
 pub fn cf_read_stream_create_with_bytes_no_copy(allocator? : CFAllocator, Bytes, Int64, bytes_deallocator? : CFAllocator) -> @Objc2Runtime.CFRetained[CFReadStream]?
 
@@ -1238,15 +1238,15 @@ pub fn cf_read_stream_open(CFReadStream) -> Bool
 
 pub fn cf_read_stream_read(CFReadStream, Bytes, Int64) -> Int64
 
-pub fn[S : @Objc2Runtime.IsCFType] cf_read_stream_schedule_with_run_loop(CFReadStream, CFRunLoop, S) -> Unit
+pub fn[S : AsCFString] cf_read_stream_schedule_with_run_loop(CFReadStream, CFRunLoop, S) -> Unit
 
 pub fn cf_read_stream_set_client(CFReadStream, UInt64, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> Bool
 
 pub fn cf_read_stream_set_dispatch_queue(CFReadStream, @Dispatch.DispatchQueue) -> Unit
 
-pub fn[S : @Objc2Runtime.IsCFType, S2 : @Objc2Runtime.IsCFType] cf_read_stream_set_property(CFReadStream, S, S2) -> Bool
+pub fn[S : AsCFString, S2 : @Objc2Runtime.IsCFType] cf_read_stream_set_property(CFReadStream, S, S2) -> Bool
 
-pub fn[S : @Objc2Runtime.IsCFType] cf_read_stream_unschedule_from_run_loop(CFReadStream, CFRunLoop, S) -> Unit
+pub fn[S : AsCFString] cf_read_stream_unschedule_from_run_loop(CFReadStream, CFRunLoop, S) -> Unit
 
 pub fn[S : @Objc2Runtime.IsCFType] cf_release(S) -> Unit
 
@@ -1254,29 +1254,29 @@ pub fn[C : @Objc2Runtime.IsCFType] cf_release_now(C) -> Unit
 
 pub fn[S : @Objc2Runtime.IsCFType] cf_retain(S) -> @Objc2Runtime.CFType
 
-pub fn[S : @Objc2Runtime.IsCFType] cf_run_loop_add_common_mode(CFRunLoop, S) -> Unit
+pub fn[S : AsCFString] cf_run_loop_add_common_mode(CFRunLoop, S) -> Unit
 
-pub fn[S : @Objc2Runtime.IsCFType] cf_run_loop_add_observer(CFRunLoop, CFRunLoopObserver, S) -> Unit
+pub fn[S : AsCFString] cf_run_loop_add_observer(CFRunLoop, CFRunLoopObserver, S) -> Unit
 
-pub fn[S : @Objc2Runtime.IsCFType] cf_run_loop_add_source(CFRunLoop, CFRunLoopSource, S) -> Unit
+pub fn[S : AsCFString] cf_run_loop_add_source(CFRunLoop, CFRunLoopSource, S) -> Unit
 
-pub fn[S : @Objc2Runtime.IsCFType] cf_run_loop_add_timer(CFRunLoop, CFRunLoopTimer, S) -> Unit
+pub fn[S : AsCFString] cf_run_loop_add_timer(CFRunLoop, CFRunLoopTimer, S) -> Unit
 
-pub fn[S : @Objc2Runtime.IsCFType] cf_run_loop_contains_observer(CFRunLoop, CFRunLoopObserver, S) -> Bool
+pub fn[S : AsCFString] cf_run_loop_contains_observer(CFRunLoop, CFRunLoopObserver, S) -> Bool
 
-pub fn[S : @Objc2Runtime.IsCFType] cf_run_loop_contains_source(CFRunLoop, CFRunLoopSource, S) -> Bool
+pub fn[S : AsCFString] cf_run_loop_contains_source(CFRunLoop, CFRunLoopSource, S) -> Bool
 
-pub fn[S : @Objc2Runtime.IsCFType] cf_run_loop_contains_timer(CFRunLoop, CFRunLoopTimer, S) -> Bool
+pub fn[S : AsCFString] cf_run_loop_contains_timer(CFRunLoop, CFRunLoopTimer, S) -> Bool
 
 pub fn cf_run_loop_copy_all_modes(CFRunLoop) -> @Objc2Runtime.CFRetained[CFArray]?
 
-pub fn cf_run_loop_copy_current_mode(CFRunLoop) -> @Objc2Runtime.CFRetained[@Objc2Runtime.CFType]?
+pub fn cf_run_loop_copy_current_mode(CFRunLoop) -> @Objc2Runtime.CFRetained[CFString]?
 
 pub fn cf_run_loop_get_current() -> CFRunLoop
 
 pub fn cf_run_loop_get_main() -> CFRunLoop
 
-pub fn[S : @Objc2Runtime.IsCFType] cf_run_loop_get_next_timer_fire_date(CFRunLoop, S) -> Double
+pub fn[S : AsCFString] cf_run_loop_get_next_timer_fire_date(CFRunLoop, S) -> Double
 
 pub fn cf_run_loop_get_type_id() -> UInt64
 
@@ -1306,15 +1306,15 @@ pub fn[S : @Objc2Runtime.IsCFType] cf_run_loop_perform_block(CFRunLoop, S, () ->
 
 pub fn[S : @Objc2Runtime.IsCFType] cf_run_loop_perform_block_raw(CFRunLoop, S, @Objc2Runtime.Block) -> Unit
 
-pub fn[S : @Objc2Runtime.IsCFType] cf_run_loop_remove_observer(CFRunLoop, CFRunLoopObserver, S) -> Unit
+pub fn[S : AsCFString] cf_run_loop_remove_observer(CFRunLoop, CFRunLoopObserver, S) -> Unit
 
-pub fn[S : @Objc2Runtime.IsCFType] cf_run_loop_remove_source(CFRunLoop, CFRunLoopSource, S) -> Unit
+pub fn[S : AsCFString] cf_run_loop_remove_source(CFRunLoop, CFRunLoopSource, S) -> Unit
 
-pub fn[S : @Objc2Runtime.IsCFType] cf_run_loop_remove_timer(CFRunLoop, CFRunLoopTimer, S) -> Unit
+pub fn[S : AsCFString] cf_run_loop_remove_timer(CFRunLoop, CFRunLoopTimer, S) -> Unit
 
 pub fn cf_run_loop_run() -> Unit
 
-pub fn[S : @Objc2Runtime.IsCFType] cf_run_loop_run_in_mode(S, Double, Bool) -> CFRunLoopRunResult
+pub fn[S : AsCFString] cf_run_loop_run_in_mode(S, Double, Bool) -> CFRunLoopRunResult
 
 pub fn cf_run_loop_source_create(allocator? : CFAllocator, Int64, @Objc2Runtime.Ptr) -> @Objc2Runtime.CFRetained[CFRunLoopSource]?
 
@@ -1764,7 +1764,7 @@ pub fn cf_write_stream_copy_dispatch_queue(CFWriteStream) -> @Dispatch.DispatchQ
 
 pub fn cf_write_stream_copy_error(CFWriteStream) -> @Objc2Runtime.CFRetained[CFError]?
 
-pub fn[S : @Objc2Runtime.IsCFType] cf_write_stream_copy_property(CFWriteStream, S) -> @Objc2Runtime.CFRetained[@Objc2Runtime.CFType]?
+pub fn[S : AsCFString] cf_write_stream_copy_property(CFWriteStream, S) -> @Objc2Runtime.CFRetained[@Objc2Runtime.CFType]?
 
 pub fn cf_write_stream_create_with_allocated_buffers(allocator? : CFAllocator, buffer_allocator? : CFAllocator) -> @Objc2Runtime.CFRetained[CFWriteStream]?
 
@@ -1780,15 +1780,15 @@ pub fn cf_write_stream_get_type_id() -> UInt64
 
 pub fn cf_write_stream_open(CFWriteStream) -> Bool
 
-pub fn[S : @Objc2Runtime.IsCFType] cf_write_stream_schedule_with_run_loop(CFWriteStream, CFRunLoop, S) -> Unit
+pub fn[S : AsCFString] cf_write_stream_schedule_with_run_loop(CFWriteStream, CFRunLoop, S) -> Unit
 
 pub fn cf_write_stream_set_client(CFWriteStream, UInt64, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> Bool
 
 pub fn cf_write_stream_set_dispatch_queue(CFWriteStream, @Dispatch.DispatchQueue) -> Unit
 
-pub fn[S : @Objc2Runtime.IsCFType, S2 : @Objc2Runtime.IsCFType] cf_write_stream_set_property(CFWriteStream, S, S2) -> Bool
+pub fn[S : AsCFString, S2 : @Objc2Runtime.IsCFType] cf_write_stream_set_property(CFWriteStream, S, S2) -> Bool
 
-pub fn[S : @Objc2Runtime.IsCFType] cf_write_stream_unschedule_from_run_loop(CFWriteStream, CFRunLoop, S) -> Unit
+pub fn[S : AsCFString] cf_write_stream_unschedule_from_run_loop(CFWriteStream, CFRunLoop, S) -> Unit
 
 pub fn cf_write_stream_write(CFWriteStream, Bytes, Int64) -> Int64
 
@@ -2776,13 +2776,13 @@ pub fn k_cf_allocator_system_default() -> CFAllocator?
 
 pub fn k_cf_allocator_use_context() -> CFAllocator?
 
-pub fn k_cf_bangla_calendar() -> @Objc2Runtime.CFType?
+pub fn k_cf_bangla_calendar() -> CFString?
 
 pub fn k_cf_boolean_false() -> CFBoolean?
 
 pub fn k_cf_boolean_true() -> CFBoolean?
 
-pub fn k_cf_buddhist_calendar() -> @Objc2Runtime.CFType?
+pub fn k_cf_buddhist_calendar() -> CFString?
 
 pub fn k_cf_bundle_development_region_key() -> CFString?
 
@@ -2798,79 +2798,79 @@ pub fn k_cf_bundle_name_key() -> CFString?
 
 pub fn k_cf_bundle_version_key() -> CFString?
 
-pub fn k_cf_chinese_calendar() -> @Objc2Runtime.CFType?
+pub fn k_cf_chinese_calendar() -> CFString?
 
 pub fn k_cf_core_foundation_version_number() -> Double
 
-pub fn k_cf_dangi_calendar() -> @Objc2Runtime.CFType?
+pub fn k_cf_dangi_calendar() -> CFString?
 
-pub fn k_cf_date_formatter_am_symbol() -> @Objc2Runtime.CFType?
+pub fn k_cf_date_formatter_am_symbol() -> CFString?
 
-pub fn k_cf_date_formatter_calendar() -> @Objc2Runtime.CFType?
+pub fn k_cf_date_formatter_calendar() -> CFString?
 
-pub fn k_cf_date_formatter_calendar_name() -> @Objc2Runtime.CFType?
+pub fn k_cf_date_formatter_calendar_name() -> CFString?
 
-pub fn k_cf_date_formatter_default_date() -> @Objc2Runtime.CFType?
+pub fn k_cf_date_formatter_default_date() -> CFString?
 
-pub fn k_cf_date_formatter_default_format() -> @Objc2Runtime.CFType?
+pub fn k_cf_date_formatter_default_format() -> CFString?
 
-pub fn k_cf_date_formatter_does_relative_date_formatting_key() -> @Objc2Runtime.CFType?
+pub fn k_cf_date_formatter_does_relative_date_formatting_key() -> CFString?
 
-pub fn k_cf_date_formatter_era_symbols() -> @Objc2Runtime.CFType?
+pub fn k_cf_date_formatter_era_symbols() -> CFString?
 
-pub fn k_cf_date_formatter_gregorian_start_date() -> @Objc2Runtime.CFType?
+pub fn k_cf_date_formatter_gregorian_start_date() -> CFString?
 
-pub fn k_cf_date_formatter_is_lenient() -> @Objc2Runtime.CFType?
+pub fn k_cf_date_formatter_is_lenient() -> CFString?
 
-pub fn k_cf_date_formatter_long_era_symbols() -> @Objc2Runtime.CFType?
+pub fn k_cf_date_formatter_long_era_symbols() -> CFString?
 
-pub fn k_cf_date_formatter_month_symbols() -> @Objc2Runtime.CFType?
+pub fn k_cf_date_formatter_month_symbols() -> CFString?
 
-pub fn k_cf_date_formatter_pm_symbol() -> @Objc2Runtime.CFType?
+pub fn k_cf_date_formatter_pm_symbol() -> CFString?
 
-pub fn k_cf_date_formatter_quarter_symbols() -> @Objc2Runtime.CFType?
+pub fn k_cf_date_formatter_quarter_symbols() -> CFString?
 
-pub fn k_cf_date_formatter_short_month_symbols() -> @Objc2Runtime.CFType?
+pub fn k_cf_date_formatter_short_month_symbols() -> CFString?
 
-pub fn k_cf_date_formatter_short_quarter_symbols() -> @Objc2Runtime.CFType?
+pub fn k_cf_date_formatter_short_quarter_symbols() -> CFString?
 
-pub fn k_cf_date_formatter_short_standalone_month_symbols() -> @Objc2Runtime.CFType?
+pub fn k_cf_date_formatter_short_standalone_month_symbols() -> CFString?
 
-pub fn k_cf_date_formatter_short_standalone_quarter_symbols() -> @Objc2Runtime.CFType?
+pub fn k_cf_date_formatter_short_standalone_quarter_symbols() -> CFString?
 
-pub fn k_cf_date_formatter_short_standalone_weekday_symbols() -> @Objc2Runtime.CFType?
+pub fn k_cf_date_formatter_short_standalone_weekday_symbols() -> CFString?
 
-pub fn k_cf_date_formatter_short_weekday_symbols() -> @Objc2Runtime.CFType?
+pub fn k_cf_date_formatter_short_weekday_symbols() -> CFString?
 
-pub fn k_cf_date_formatter_standalone_month_symbols() -> @Objc2Runtime.CFType?
+pub fn k_cf_date_formatter_standalone_month_symbols() -> CFString?
 
-pub fn k_cf_date_formatter_standalone_quarter_symbols() -> @Objc2Runtime.CFType?
+pub fn k_cf_date_formatter_standalone_quarter_symbols() -> CFString?
 
-pub fn k_cf_date_formatter_standalone_weekday_symbols() -> @Objc2Runtime.CFType?
+pub fn k_cf_date_formatter_standalone_weekday_symbols() -> CFString?
 
-pub fn k_cf_date_formatter_time_zone() -> @Objc2Runtime.CFType?
+pub fn k_cf_date_formatter_time_zone() -> CFString?
 
-pub fn k_cf_date_formatter_two_digit_start_date() -> @Objc2Runtime.CFType?
+pub fn k_cf_date_formatter_two_digit_start_date() -> CFString?
 
-pub fn k_cf_date_formatter_very_short_month_symbols() -> @Objc2Runtime.CFType?
+pub fn k_cf_date_formatter_very_short_month_symbols() -> CFString?
 
-pub fn k_cf_date_formatter_very_short_standalone_month_symbols() -> @Objc2Runtime.CFType?
+pub fn k_cf_date_formatter_very_short_standalone_month_symbols() -> CFString?
 
-pub fn k_cf_date_formatter_very_short_standalone_weekday_symbols() -> @Objc2Runtime.CFType?
+pub fn k_cf_date_formatter_very_short_standalone_weekday_symbols() -> CFString?
 
-pub fn k_cf_date_formatter_very_short_weekday_symbols() -> @Objc2Runtime.CFType?
+pub fn k_cf_date_formatter_very_short_weekday_symbols() -> CFString?
 
-pub fn k_cf_date_formatter_weekday_symbols() -> @Objc2Runtime.CFType?
+pub fn k_cf_date_formatter_weekday_symbols() -> CFString?
 
 pub fn k_cf_error_description_key() -> CFString?
 
-pub fn k_cf_error_domain_cocoa() -> @Objc2Runtime.CFType?
+pub fn k_cf_error_domain_cocoa() -> CFString?
 
-pub fn k_cf_error_domain_mach() -> @Objc2Runtime.CFType?
+pub fn k_cf_error_domain_mach() -> CFString?
 
-pub fn k_cf_error_domain_os_status() -> @Objc2Runtime.CFType?
+pub fn k_cf_error_domain_os_status() -> CFString?
 
-pub fn k_cf_error_domain_posix() -> @Objc2Runtime.CFType?
+pub fn k_cf_error_domain_posix() -> CFString?
 
 pub fn k_cf_error_file_path_key() -> CFString?
 
@@ -2886,151 +2886,151 @@ pub fn k_cf_error_underlying_error_key() -> CFString?
 
 pub fn k_cf_error_url_key() -> CFString?
 
-pub fn k_cf_gregorian_calendar() -> @Objc2Runtime.CFType?
+pub fn k_cf_gregorian_calendar() -> CFString?
 
-pub fn k_cf_gujarati_calendar() -> @Objc2Runtime.CFType?
+pub fn k_cf_gujarati_calendar() -> CFString?
 
-pub fn k_cf_hebrew_calendar() -> @Objc2Runtime.CFType?
+pub fn k_cf_hebrew_calendar() -> CFString?
 
-pub fn k_cf_indian_calendar() -> @Objc2Runtime.CFType?
+pub fn k_cf_indian_calendar() -> CFString?
 
-pub fn k_cf_islamic_calendar() -> @Objc2Runtime.CFType?
+pub fn k_cf_islamic_calendar() -> CFString?
 
-pub fn k_cf_islamic_civil_calendar() -> @Objc2Runtime.CFType?
+pub fn k_cf_islamic_civil_calendar() -> CFString?
 
-pub fn k_cf_islamic_tabular_calendar() -> @Objc2Runtime.CFType?
+pub fn k_cf_islamic_tabular_calendar() -> CFString?
 
-pub fn k_cf_islamic_umm_al_qura_calendar() -> @Objc2Runtime.CFType?
+pub fn k_cf_islamic_umm_al_qura_calendar() -> CFString?
 
-pub fn k_cf_japanese_calendar() -> @Objc2Runtime.CFType?
+pub fn k_cf_japanese_calendar() -> CFString?
 
-pub fn k_cf_kannada_calendar() -> @Objc2Runtime.CFType?
+pub fn k_cf_kannada_calendar() -> CFString?
 
-pub fn k_cf_locale_alternate_quotation_begin_delimiter_key() -> @Objc2Runtime.CFType?
+pub fn k_cf_locale_alternate_quotation_begin_delimiter_key() -> CFString?
 
-pub fn k_cf_locale_alternate_quotation_end_delimiter_key() -> @Objc2Runtime.CFType?
+pub fn k_cf_locale_alternate_quotation_end_delimiter_key() -> CFString?
 
-pub fn k_cf_locale_calendar() -> @Objc2Runtime.CFType?
+pub fn k_cf_locale_calendar() -> CFString?
 
-pub fn k_cf_locale_calendar_identifier() -> @Objc2Runtime.CFType?
+pub fn k_cf_locale_calendar_identifier() -> CFString?
 
-pub fn k_cf_locale_collation_identifier() -> @Objc2Runtime.CFType?
+pub fn k_cf_locale_collation_identifier() -> CFString?
 
-pub fn k_cf_locale_collator_identifier() -> @Objc2Runtime.CFType?
+pub fn k_cf_locale_collator_identifier() -> CFString?
 
-pub fn k_cf_locale_country_code() -> @Objc2Runtime.CFType?
+pub fn k_cf_locale_country_code() -> CFString?
 
-pub fn k_cf_locale_currency_code() -> @Objc2Runtime.CFType?
+pub fn k_cf_locale_currency_code() -> CFString?
 
-pub fn k_cf_locale_currency_symbol() -> @Objc2Runtime.CFType?
+pub fn k_cf_locale_currency_symbol() -> CFString?
 
-pub fn k_cf_locale_current_locale_did_change_notification() -> @Objc2Runtime.CFType?
+pub fn k_cf_locale_current_locale_did_change_notification() -> CFString?
 
-pub fn k_cf_locale_decimal_separator() -> @Objc2Runtime.CFType?
+pub fn k_cf_locale_decimal_separator() -> CFString?
 
-pub fn k_cf_locale_exemplar_character_set() -> @Objc2Runtime.CFType?
+pub fn k_cf_locale_exemplar_character_set() -> CFString?
 
-pub fn k_cf_locale_grouping_separator() -> @Objc2Runtime.CFType?
+pub fn k_cf_locale_grouping_separator() -> CFString?
 
-pub fn k_cf_locale_identifier() -> @Objc2Runtime.CFType?
+pub fn k_cf_locale_identifier() -> CFString?
 
-pub fn k_cf_locale_language_code() -> @Objc2Runtime.CFType?
+pub fn k_cf_locale_language_code() -> CFString?
 
-pub fn k_cf_locale_measurement_system() -> @Objc2Runtime.CFType?
+pub fn k_cf_locale_measurement_system() -> CFString?
 
-pub fn k_cf_locale_quotation_begin_delimiter_key() -> @Objc2Runtime.CFType?
+pub fn k_cf_locale_quotation_begin_delimiter_key() -> CFString?
 
-pub fn k_cf_locale_quotation_end_delimiter_key() -> @Objc2Runtime.CFType?
+pub fn k_cf_locale_quotation_end_delimiter_key() -> CFString?
 
-pub fn k_cf_locale_script_code() -> @Objc2Runtime.CFType?
+pub fn k_cf_locale_script_code() -> CFString?
 
-pub fn k_cf_locale_uses_metric_system() -> @Objc2Runtime.CFType?
+pub fn k_cf_locale_uses_metric_system() -> CFString?
 
-pub fn k_cf_locale_variant_code() -> @Objc2Runtime.CFType?
+pub fn k_cf_locale_variant_code() -> CFString?
 
-pub fn k_cf_malayalam_calendar() -> @Objc2Runtime.CFType?
+pub fn k_cf_malayalam_calendar() -> CFString?
 
-pub fn k_cf_marathi_calendar() -> @Objc2Runtime.CFType?
+pub fn k_cf_marathi_calendar() -> CFString?
 
 pub fn k_cf_null() -> CFNull?
 
-pub fn k_cf_number_formatter_always_show_decimal_separator() -> @Objc2Runtime.CFType?
+pub fn k_cf_number_formatter_always_show_decimal_separator() -> CFString?
 
-pub fn k_cf_number_formatter_currency_code() -> @Objc2Runtime.CFType?
+pub fn k_cf_number_formatter_currency_code() -> CFString?
 
-pub fn k_cf_number_formatter_currency_decimal_separator() -> @Objc2Runtime.CFType?
+pub fn k_cf_number_formatter_currency_decimal_separator() -> CFString?
 
-pub fn k_cf_number_formatter_currency_grouping_separator() -> @Objc2Runtime.CFType?
+pub fn k_cf_number_formatter_currency_grouping_separator() -> CFString?
 
-pub fn k_cf_number_formatter_currency_symbol() -> @Objc2Runtime.CFType?
+pub fn k_cf_number_formatter_currency_symbol() -> CFString?
 
-pub fn k_cf_number_formatter_decimal_separator() -> @Objc2Runtime.CFType?
+pub fn k_cf_number_formatter_decimal_separator() -> CFString?
 
-pub fn k_cf_number_formatter_default_format() -> @Objc2Runtime.CFType?
+pub fn k_cf_number_formatter_default_format() -> CFString?
 
-pub fn k_cf_number_formatter_exponent_symbol() -> @Objc2Runtime.CFType?
+pub fn k_cf_number_formatter_exponent_symbol() -> CFString?
 
-pub fn k_cf_number_formatter_format_width() -> @Objc2Runtime.CFType?
+pub fn k_cf_number_formatter_format_width() -> CFString?
 
-pub fn k_cf_number_formatter_grouping_separator() -> @Objc2Runtime.CFType?
+pub fn k_cf_number_formatter_grouping_separator() -> CFString?
 
-pub fn k_cf_number_formatter_grouping_size() -> @Objc2Runtime.CFType?
+pub fn k_cf_number_formatter_grouping_size() -> CFString?
 
-pub fn k_cf_number_formatter_infinity_symbol() -> @Objc2Runtime.CFType?
+pub fn k_cf_number_formatter_infinity_symbol() -> CFString?
 
-pub fn k_cf_number_formatter_international_currency_symbol() -> @Objc2Runtime.CFType?
+pub fn k_cf_number_formatter_international_currency_symbol() -> CFString?
 
-pub fn k_cf_number_formatter_is_lenient() -> @Objc2Runtime.CFType?
+pub fn k_cf_number_formatter_is_lenient() -> CFString?
 
-pub fn k_cf_number_formatter_max_fraction_digits() -> @Objc2Runtime.CFType?
+pub fn k_cf_number_formatter_max_fraction_digits() -> CFString?
 
-pub fn k_cf_number_formatter_max_integer_digits() -> @Objc2Runtime.CFType?
+pub fn k_cf_number_formatter_max_integer_digits() -> CFString?
 
-pub fn k_cf_number_formatter_max_significant_digits() -> @Objc2Runtime.CFType?
+pub fn k_cf_number_formatter_max_significant_digits() -> CFString?
 
-pub fn k_cf_number_formatter_min_fraction_digits() -> @Objc2Runtime.CFType?
+pub fn k_cf_number_formatter_min_fraction_digits() -> CFString?
 
-pub fn k_cf_number_formatter_min_grouping_digits() -> @Objc2Runtime.CFType?
+pub fn k_cf_number_formatter_min_grouping_digits() -> CFString?
 
-pub fn k_cf_number_formatter_min_integer_digits() -> @Objc2Runtime.CFType?
+pub fn k_cf_number_formatter_min_integer_digits() -> CFString?
 
-pub fn k_cf_number_formatter_min_significant_digits() -> @Objc2Runtime.CFType?
+pub fn k_cf_number_formatter_min_significant_digits() -> CFString?
 
-pub fn k_cf_number_formatter_minus_sign() -> @Objc2Runtime.CFType?
+pub fn k_cf_number_formatter_minus_sign() -> CFString?
 
-pub fn k_cf_number_formatter_multiplier() -> @Objc2Runtime.CFType?
+pub fn k_cf_number_formatter_multiplier() -> CFString?
 
-pub fn k_cf_number_formatter_na_n_symbol() -> @Objc2Runtime.CFType?
+pub fn k_cf_number_formatter_na_n_symbol() -> CFString?
 
-pub fn k_cf_number_formatter_negative_prefix() -> @Objc2Runtime.CFType?
+pub fn k_cf_number_formatter_negative_prefix() -> CFString?
 
-pub fn k_cf_number_formatter_negative_suffix() -> @Objc2Runtime.CFType?
+pub fn k_cf_number_formatter_negative_suffix() -> CFString?
 
-pub fn k_cf_number_formatter_padding_character() -> @Objc2Runtime.CFType?
+pub fn k_cf_number_formatter_padding_character() -> CFString?
 
-pub fn k_cf_number_formatter_padding_position() -> @Objc2Runtime.CFType?
+pub fn k_cf_number_formatter_padding_position() -> CFString?
 
-pub fn k_cf_number_formatter_per_mill_symbol() -> @Objc2Runtime.CFType?
+pub fn k_cf_number_formatter_per_mill_symbol() -> CFString?
 
-pub fn k_cf_number_formatter_percent_symbol() -> @Objc2Runtime.CFType?
+pub fn k_cf_number_formatter_percent_symbol() -> CFString?
 
-pub fn k_cf_number_formatter_plus_sign() -> @Objc2Runtime.CFType?
+pub fn k_cf_number_formatter_plus_sign() -> CFString?
 
-pub fn k_cf_number_formatter_positive_prefix() -> @Objc2Runtime.CFType?
+pub fn k_cf_number_formatter_positive_prefix() -> CFString?
 
-pub fn k_cf_number_formatter_positive_suffix() -> @Objc2Runtime.CFType?
+pub fn k_cf_number_formatter_positive_suffix() -> CFString?
 
-pub fn k_cf_number_formatter_rounding_increment() -> @Objc2Runtime.CFType?
+pub fn k_cf_number_formatter_rounding_increment() -> CFString?
 
-pub fn k_cf_number_formatter_rounding_mode() -> @Objc2Runtime.CFType?
+pub fn k_cf_number_formatter_rounding_mode() -> CFString?
 
-pub fn k_cf_number_formatter_secondary_grouping_size() -> @Objc2Runtime.CFType?
+pub fn k_cf_number_formatter_secondary_grouping_size() -> CFString?
 
-pub fn k_cf_number_formatter_use_grouping_separator() -> @Objc2Runtime.CFType?
+pub fn k_cf_number_formatter_use_grouping_separator() -> CFString?
 
-pub fn k_cf_number_formatter_use_significant_digits() -> @Objc2Runtime.CFType?
+pub fn k_cf_number_formatter_use_significant_digits() -> CFString?
 
-pub fn k_cf_number_formatter_zero_symbol() -> @Objc2Runtime.CFType?
+pub fn k_cf_number_formatter_zero_symbol() -> CFString?
 
 pub fn k_cf_number_na_n() -> CFNumber?
 
@@ -3038,9 +3038,9 @@ pub fn k_cf_number_negative_infinity() -> CFNumber?
 
 pub fn k_cf_number_positive_infinity() -> CFNumber?
 
-pub fn k_cf_odia_calendar() -> @Objc2Runtime.CFType?
+pub fn k_cf_odia_calendar() -> CFString?
 
-pub fn k_cf_persian_calendar() -> @Objc2Runtime.CFType?
+pub fn k_cf_persian_calendar() -> CFString?
 
 pub fn k_cf_plug_in_dynamic_register_function_key() -> CFString?
 
@@ -3064,11 +3064,11 @@ pub fn k_cf_preferences_current_host() -> CFString?
 
 pub fn k_cf_preferences_current_user() -> CFString?
 
-pub fn k_cf_republic_of_china_calendar() -> @Objc2Runtime.CFType?
+pub fn k_cf_republic_of_china_calendar() -> CFString?
 
-pub fn k_cf_run_loop_common_modes() -> @Objc2Runtime.CFType?
+pub fn k_cf_run_loop_common_modes() -> CFString?
 
-pub fn k_cf_run_loop_default_mode() -> @Objc2Runtime.CFType?
+pub fn k_cf_run_loop_default_mode() -> CFString?
 
 pub fn k_cf_socket_command_key() -> CFString?
 
@@ -3088,19 +3088,19 @@ pub fn k_cf_stream_error_domain_socks() -> Int32
 
 pub fn k_cf_stream_error_domain_ssl() -> Int32
 
-pub fn k_cf_stream_property_append_to_file() -> @Objc2Runtime.CFType?
+pub fn k_cf_stream_property_append_to_file() -> CFString?
 
-pub fn k_cf_stream_property_data_written() -> @Objc2Runtime.CFType?
+pub fn k_cf_stream_property_data_written() -> CFString?
 
-pub fn k_cf_stream_property_file_current_offset() -> @Objc2Runtime.CFType?
+pub fn k_cf_stream_property_file_current_offset() -> CFString?
 
 pub fn k_cf_stream_property_should_close_native_socket() -> CFString?
 
-pub fn k_cf_stream_property_socket_native_handle() -> @Objc2Runtime.CFType?
+pub fn k_cf_stream_property_socket_native_handle() -> CFString?
 
-pub fn k_cf_stream_property_socket_remote_host_name() -> @Objc2Runtime.CFType?
+pub fn k_cf_stream_property_socket_remote_host_name() -> CFString?
 
-pub fn k_cf_stream_property_socket_remote_port_number() -> @Objc2Runtime.CFType?
+pub fn k_cf_stream_property_socket_remote_port_number() -> CFString?
 
 pub fn k_cf_stream_property_socket_security_level() -> CFString?
 
@@ -3162,11 +3162,11 @@ pub fn k_cf_string_transform_to_unicode_name() -> CFString?
 
 pub fn k_cf_string_transform_to_xml_hex() -> CFString?
 
-pub fn k_cf_tamil_calendar() -> @Objc2Runtime.CFType?
+pub fn k_cf_tamil_calendar() -> CFString?
 
-pub fn k_cf_telugu_calendar() -> @Objc2Runtime.CFType?
+pub fn k_cf_telugu_calendar() -> CFString?
 
-pub fn k_cf_time_zone_system_time_zone_did_change_notification() -> @Objc2Runtime.CFType?
+pub fn k_cf_time_zone_system_time_zone_did_change_notification() -> CFString?
 
 pub fn k_cf_user_notification_alert_accessibility_identifier_key() -> CFString?
 
@@ -3208,11 +3208,11 @@ pub fn k_cf_user_notification_text_field_titles_key() -> CFString?
 
 pub fn k_cf_user_notification_text_field_values_key() -> CFString?
 
-pub fn k_cf_vietnamese_calendar() -> @Objc2Runtime.CFType?
+pub fn k_cf_vietnamese_calendar() -> CFString?
 
-pub fn k_cf_vikram_calendar() -> @Objc2Runtime.CFType?
+pub fn k_cf_vikram_calendar() -> CFString?
 
-pub fn k_cfiso8601_calendar() -> @Objc2Runtime.CFType?
+pub fn k_cfiso8601_calendar() -> CFString?
 
 pub fn k_cfurl_added_to_directory_date_key() -> CFString?
 
@@ -3931,7 +3931,7 @@ pub fn CFCalendar::equal(Self, Self) -> Bool
 pub fn CFCalendar::first_weekday(Self) -> Int64
 pub fn CFCalendar::from_cftype(@Objc2Runtime.CFType) -> Self
 pub fn CFCalendar::from_ptr(@Objc2Runtime.Ptr) -> Self
-pub fn CFCalendar::identifier(Self) -> @Objc2Runtime.CFType
+pub fn CFCalendar::identifier(Self) -> CFString
 pub fn CFCalendar::maximum_range_of_unit(Self, @Objc2Runtime.Bitflags[CFCalendarUnit]) -> CFRange
 pub fn CFCalendar::minimum_days_in_first_week(Self) -> Int64
 pub fn CFCalendar::minimum_range_of_unit(Self, @Objc2Runtime.Bitflags[CFCalendarUnit]) -> CFRange
@@ -4082,7 +4082,7 @@ pub type CFDateFormatter
 pub fn[S : AsCFString] CFDateFormatter::absolute_time_from_string(Self, S, @ref.Ref[Double]) -> (Bool, CFRange)
 pub fn CFDateFormatter::as_cftype(Self) -> @Objc2Runtime.CFType
 pub fn CFDateFormatter::as_ptr(Self) -> @Objc2Runtime.Ptr
-pub fn[S : @Objc2Runtime.IsCFType] CFDateFormatter::copy_property(Self, S) -> @Objc2Runtime.CFRetained[@Objc2Runtime.CFType]?
+pub fn[S : AsCFString] CFDateFormatter::copy_property(Self, S) -> @Objc2Runtime.CFRetained[@Objc2Runtime.CFType]?
 pub fn CFDateFormatter::date_style(Self) -> CFDateFormatterStyle
 pub fn CFDateFormatter::equal(Self, Self) -> Bool
 pub fn CFDateFormatter::format(Self) -> CFString
@@ -4153,7 +4153,7 @@ pub fn CFError::copy_description(Self) -> @Objc2Runtime.CFRetained[CFString]?
 pub fn CFError::copy_failure_reason(Self) -> @Objc2Runtime.CFRetained[CFString]?
 pub fn CFError::copy_recovery_suggestion(Self) -> @Objc2Runtime.CFRetained[CFString]?
 pub fn CFError::copy_user_info(Self) -> @Objc2Runtime.CFRetained[CFDictionary]?
-pub fn CFError::domain(Self) -> @Objc2Runtime.CFType
+pub fn CFError::domain(Self) -> CFString
 pub fn CFError::equal(Self, Self) -> Bool
 pub fn CFError::from_cftype(@Objc2Runtime.CFType) -> Self
 pub fn CFError::from_ptr(@Objc2Runtime.Ptr) -> Self
@@ -4243,14 +4243,14 @@ pub fn CFISO8601DateFormatOptions::with_year() -> @Objc2Runtime.Bitflags[Self]
 pub type CFLocale
 pub fn CFLocale::as_cftype(Self) -> @Objc2Runtime.CFType
 pub fn CFLocale::as_ptr(Self) -> @Objc2Runtime.Ptr
-pub fn[S : @Objc2Runtime.IsCFType, S2 : AsCFString] CFLocale::copy_display_name_for_property_value(Self, S, S2) -> @Objc2Runtime.CFRetained[CFString]?
+pub fn[S : AsCFString, S2 : AsCFString] CFLocale::copy_display_name_for_property_value(Self, S, S2) -> @Objc2Runtime.CFRetained[CFString]?
 pub fn CFLocale::equal(Self, Self) -> Bool
 pub fn CFLocale::from_cftype(@Objc2Runtime.CFType) -> Self
 pub fn CFLocale::from_ptr(@Objc2Runtime.Ptr) -> Self
-pub fn CFLocale::identifier(Self) -> @Objc2Runtime.CFType
+pub fn CFLocale::identifier(Self) -> CFString
 pub fn CFLocale::not_equal(Self, Self) -> Bool
 pub fn CFLocale::try_from_cftype(@Objc2Runtime.CFType) -> Self?
-pub fn[S : @Objc2Runtime.IsCFType] CFLocale::value(Self, S) -> @Objc2Runtime.CFType
+pub fn[S : AsCFString] CFLocale::value(Self, S) -> @Objc2Runtime.CFType
 pub impl Eq for CFLocale
 pub impl @Objc2Runtime.IsCFType for CFLocale
 
@@ -4453,10 +4453,10 @@ pub fn CFNotificationCenter::equal(Self, Self) -> Bool
 pub fn CFNotificationCenter::from_cftype(@Objc2Runtime.CFType) -> Self
 pub fn CFNotificationCenter::from_ptr(@Objc2Runtime.Ptr) -> Self
 pub fn CFNotificationCenter::not_equal(Self, Self) -> Bool
-pub fn[S : @Objc2Runtime.IsCFType, S2 : AsCFDictionary] CFNotificationCenter::post_notification(Self, S, @Objc2Runtime.Ptr, S2, Bool) -> Unit
-pub fn[S : @Objc2Runtime.IsCFType, S2 : AsCFDictionary] CFNotificationCenter::post_notification_with_options(Self, S, @Objc2Runtime.Ptr, S2, UInt64) -> Unit
+pub fn[S : AsCFString, S2 : AsCFDictionary] CFNotificationCenter::post_notification(Self, S, @Objc2Runtime.Ptr, S2, Bool) -> Unit
+pub fn[S : AsCFString, S2 : AsCFDictionary] CFNotificationCenter::post_notification_with_options(Self, S, @Objc2Runtime.Ptr, S2, UInt64) -> Unit
 pub fn CFNotificationCenter::remove_every_observer(Self, @Objc2Runtime.Ptr) -> Unit
-pub fn[S : @Objc2Runtime.IsCFType] CFNotificationCenter::remove_observer(Self, @Objc2Runtime.Ptr, S, @Objc2Runtime.Ptr) -> Unit
+pub fn[S : AsCFString] CFNotificationCenter::remove_observer(Self, @Objc2Runtime.Ptr, S, @Objc2Runtime.Ptr) -> Unit
 pub fn CFNotificationCenter::try_from_cftype(@Objc2Runtime.CFType) -> Self?
 pub impl Eq for CFNotificationCenter
 pub impl @Objc2Runtime.IsCFType for CFNotificationCenter
@@ -4517,7 +4517,7 @@ pub impl @Objc2Runtime.IsCFType for CFNumber
 pub type CFNumberFormatter
 pub fn CFNumberFormatter::as_cftype(Self) -> @Objc2Runtime.CFType
 pub fn CFNumberFormatter::as_ptr(Self) -> @Objc2Runtime.Ptr
-pub fn[S : @Objc2Runtime.IsCFType] CFNumberFormatter::copy_property(Self, S) -> @Objc2Runtime.CFRetained[@Objc2Runtime.CFType]?
+pub fn[S : AsCFString] CFNumberFormatter::copy_property(Self, S) -> @Objc2Runtime.CFRetained[@Objc2Runtime.CFType]?
 pub fn CFNumberFormatter::equal(Self, Self) -> Bool
 pub fn CFNumberFormatter::format(Self) -> CFString
 pub fn CFNumberFormatter::from_cftype(@Objc2Runtime.CFType) -> Self
@@ -4525,7 +4525,7 @@ pub fn CFNumberFormatter::from_ptr(@Objc2Runtime.Ptr) -> Self
 pub fn CFNumberFormatter::locale(Self) -> CFLocale
 pub fn CFNumberFormatter::not_equal(Self, Self) -> Bool
 pub fn[S : AsCFString] CFNumberFormatter::set_format(Self, S) -> Unit
-pub fn[S : @Objc2Runtime.IsCFType, S2 : @Objc2Runtime.IsCFType] CFNumberFormatter::set_property(Self, S, S2) -> Unit
+pub fn[S : AsCFString, S2 : @Objc2Runtime.IsCFType] CFNumberFormatter::set_property(Self, S, S2) -> Unit
 pub fn CFNumberFormatter::style(Self) -> CFNumberFormatterStyle
 pub fn CFNumberFormatter::try_from_cftype(@Objc2Runtime.CFType) -> Self?
 pub fn[S : AsCFString] CFNumberFormatter::value_from_string(Self, S, @Objc2Runtime.Ptr, CFNumberType, Bytes) -> Bool
@@ -4731,7 +4731,7 @@ pub fn CFReadStream::buffer(Self, Int64, @ref.Ref[Int64]) -> @Objc2Runtime.Ptr
 pub fn CFReadStream::close(Self) -> Unit
 pub fn CFReadStream::copy_dispatch_queue(Self) -> @Dispatch.DispatchQueue?
 pub fn CFReadStream::copy_error(Self) -> @Objc2Runtime.CFRetained[CFError]?
-pub fn[S : @Objc2Runtime.IsCFType] CFReadStream::copy_property(Self, S) -> @Objc2Runtime.CFRetained[@Objc2Runtime.CFType]?
+pub fn[S : AsCFString] CFReadStream::copy_property(Self, S) -> @Objc2Runtime.CFRetained[@Objc2Runtime.CFType]?
 pub fn CFReadStream::equal(Self, Self) -> Bool
 pub fn CFReadStream::error(Self) -> (Int64, Int32)
 pub fn CFReadStream::from_cftype(@Objc2Runtime.CFType) -> Self
@@ -4740,40 +4740,40 @@ pub fn CFReadStream::has_bytes_available(Self) -> Bool
 pub fn CFReadStream::not_equal(Self, Self) -> Bool
 pub fn CFReadStream::open(Self) -> Bool
 pub fn CFReadStream::read(Self, Bytes, Int64) -> Int64
-pub fn[S : @Objc2Runtime.IsCFType] CFReadStream::schedule_with_run_loop(Self, CFRunLoop, S) -> Unit
+pub fn[S : AsCFString] CFReadStream::schedule_with_run_loop(Self, CFRunLoop, S) -> Unit
 pub fn CFReadStream::set_client(Self, UInt64, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> Bool
 pub fn CFReadStream::set_dispatch_queue(Self, @Dispatch.DispatchQueue) -> Unit
-pub fn[S : @Objc2Runtime.IsCFType, S2 : @Objc2Runtime.IsCFType] CFReadStream::set_property(Self, S, S2) -> Bool
+pub fn[S : AsCFString, S2 : @Objc2Runtime.IsCFType] CFReadStream::set_property(Self, S, S2) -> Bool
 pub fn CFReadStream::status(Self) -> CFStreamStatus
 pub fn CFReadStream::try_from_cftype(@Objc2Runtime.CFType) -> Self?
-pub fn[S : @Objc2Runtime.IsCFType] CFReadStream::unschedule_from_run_loop(Self, CFRunLoop, S) -> Unit
+pub fn[S : AsCFString] CFReadStream::unschedule_from_run_loop(Self, CFRunLoop, S) -> Unit
 pub impl Eq for CFReadStream
 pub impl @Objc2Runtime.IsCFType for CFReadStream
 
 #external
 pub type CFRunLoop
-pub fn[S : @Objc2Runtime.IsCFType] CFRunLoop::add_common_mode(Self, S) -> Unit
-pub fn[S : @Objc2Runtime.IsCFType] CFRunLoop::add_observer(Self, CFRunLoopObserver, S) -> Unit
-pub fn[S : @Objc2Runtime.IsCFType] CFRunLoop::add_source(Self, CFRunLoopSource, S) -> Unit
-pub fn[S : @Objc2Runtime.IsCFType] CFRunLoop::add_timer(Self, CFRunLoopTimer, S) -> Unit
+pub fn[S : AsCFString] CFRunLoop::add_common_mode(Self, S) -> Unit
+pub fn[S : AsCFString] CFRunLoop::add_observer(Self, CFRunLoopObserver, S) -> Unit
+pub fn[S : AsCFString] CFRunLoop::add_source(Self, CFRunLoopSource, S) -> Unit
+pub fn[S : AsCFString] CFRunLoop::add_timer(Self, CFRunLoopTimer, S) -> Unit
 pub fn CFRunLoop::as_cftype(Self) -> @Objc2Runtime.CFType
 pub fn CFRunLoop::as_ptr(Self) -> @Objc2Runtime.Ptr
-pub fn[S : @Objc2Runtime.IsCFType] CFRunLoop::contains_observer(Self, CFRunLoopObserver, S) -> Bool
-pub fn[S : @Objc2Runtime.IsCFType] CFRunLoop::contains_source(Self, CFRunLoopSource, S) -> Bool
-pub fn[S : @Objc2Runtime.IsCFType] CFRunLoop::contains_timer(Self, CFRunLoopTimer, S) -> Bool
+pub fn[S : AsCFString] CFRunLoop::contains_observer(Self, CFRunLoopObserver, S) -> Bool
+pub fn[S : AsCFString] CFRunLoop::contains_source(Self, CFRunLoopSource, S) -> Bool
+pub fn[S : AsCFString] CFRunLoop::contains_timer(Self, CFRunLoopTimer, S) -> Bool
 pub fn CFRunLoop::copy_all_modes(Self) -> @Objc2Runtime.CFRetained[CFArray]?
-pub fn CFRunLoop::copy_current_mode(Self) -> @Objc2Runtime.CFRetained[@Objc2Runtime.CFType]?
+pub fn CFRunLoop::copy_current_mode(Self) -> @Objc2Runtime.CFRetained[CFString]?
 pub fn CFRunLoop::equal(Self, Self) -> Bool
 pub fn CFRunLoop::from_cftype(@Objc2Runtime.CFType) -> Self
 pub fn CFRunLoop::from_ptr(@Objc2Runtime.Ptr) -> Self
 pub fn CFRunLoop::is_waiting(Self) -> Bool
-pub fn[S : @Objc2Runtime.IsCFType] CFRunLoop::next_timer_fire_date(Self, S) -> Double
+pub fn[S : AsCFString] CFRunLoop::next_timer_fire_date(Self, S) -> Double
 pub fn CFRunLoop::not_equal(Self, Self) -> Bool
 pub fn[S : @Objc2Runtime.IsCFType] CFRunLoop::perform_block(Self, S, () -> Unit) -> Unit
 pub fn[S : @Objc2Runtime.IsCFType] CFRunLoop::perform_block_raw(Self, S, @Objc2Runtime.Block) -> Unit
-pub fn[S : @Objc2Runtime.IsCFType] CFRunLoop::remove_observer(Self, CFRunLoopObserver, S) -> Unit
-pub fn[S : @Objc2Runtime.IsCFType] CFRunLoop::remove_source(Self, CFRunLoopSource, S) -> Unit
-pub fn[S : @Objc2Runtime.IsCFType] CFRunLoop::remove_timer(Self, CFRunLoopTimer, S) -> Unit
+pub fn[S : AsCFString] CFRunLoop::remove_observer(Self, CFRunLoopObserver, S) -> Unit
+pub fn[S : AsCFString] CFRunLoop::remove_source(Self, CFRunLoopSource, S) -> Unit
+pub fn[S : AsCFString] CFRunLoop::remove_timer(Self, CFRunLoopTimer, S) -> Unit
 pub fn CFRunLoop::stop(Self) -> Unit
 pub fn CFRunLoop::try_from_cftype(@Objc2Runtime.CFType) -> Self?
 pub fn CFRunLoop::wake_up(Self) -> Unit
@@ -5604,20 +5604,20 @@ pub fn CFWriteStream::can_accept_bytes(Self) -> Bool
 pub fn CFWriteStream::close(Self) -> Unit
 pub fn CFWriteStream::copy_dispatch_queue(Self) -> @Dispatch.DispatchQueue?
 pub fn CFWriteStream::copy_error(Self) -> @Objc2Runtime.CFRetained[CFError]?
-pub fn[S : @Objc2Runtime.IsCFType] CFWriteStream::copy_property(Self, S) -> @Objc2Runtime.CFRetained[@Objc2Runtime.CFType]?
+pub fn[S : AsCFString] CFWriteStream::copy_property(Self, S) -> @Objc2Runtime.CFRetained[@Objc2Runtime.CFType]?
 pub fn CFWriteStream::equal(Self, Self) -> Bool
 pub fn CFWriteStream::error(Self) -> (Int64, Int32)
 pub fn CFWriteStream::from_cftype(@Objc2Runtime.CFType) -> Self
 pub fn CFWriteStream::from_ptr(@Objc2Runtime.Ptr) -> Self
 pub fn CFWriteStream::not_equal(Self, Self) -> Bool
 pub fn CFWriteStream::open(Self) -> Bool
-pub fn[S : @Objc2Runtime.IsCFType] CFWriteStream::schedule_with_run_loop(Self, CFRunLoop, S) -> Unit
+pub fn[S : AsCFString] CFWriteStream::schedule_with_run_loop(Self, CFRunLoop, S) -> Unit
 pub fn CFWriteStream::set_client(Self, UInt64, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> Bool
 pub fn CFWriteStream::set_dispatch_queue(Self, @Dispatch.DispatchQueue) -> Unit
-pub fn[S : @Objc2Runtime.IsCFType, S2 : @Objc2Runtime.IsCFType] CFWriteStream::set_property(Self, S, S2) -> Bool
+pub fn[S : AsCFString, S2 : @Objc2Runtime.IsCFType] CFWriteStream::set_property(Self, S, S2) -> Bool
 pub fn CFWriteStream::status(Self) -> CFStreamStatus
 pub fn CFWriteStream::try_from_cftype(@Objc2Runtime.CFType) -> Self?
-pub fn[S : @Objc2Runtime.IsCFType] CFWriteStream::unschedule_from_run_loop(Self, CFRunLoop, S) -> Unit
+pub fn[S : AsCFString] CFWriteStream::unschedule_from_run_loop(Self, CFRunLoop, S) -> Unit
 pub fn CFWriteStream::write(Self, Bytes, Int64) -> Int64
 pub impl Eq for CFWriteStream
 pub impl @Objc2Runtime.IsCFType for CFWriteStream

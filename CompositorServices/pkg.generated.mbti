@@ -3,6 +3,7 @@ package "opraying/objc2/CompositorServices"
 
 import {
   "moonbitlang/core/debug",
+  "opraying/objc2/CoreFoundation",
   "opraying/objc2/Foundation",
   "opraying/objc2/Metal",
   "opraying/objc2/Objc2Runtime",
@@ -321,7 +322,7 @@ pub let cp_layer_renderer_configuration_error_code_unsupported_tracking_areas_us
 
 pub let cp_layer_renderer_configuration_error_code_variable_rasterization_rate_is_not_supported : Int64
 
-pub fn cp_layer_renderer_configuration_error_domain() -> @Objc2Runtime.CFType?
+pub fn cp_layer_renderer_configuration_error_domain() -> @CoreFoundation.CFString?
 
 pub fn cp_layer_renderer_configuration_get_color_format(CP_OBJECT_cp_layer_renderer_configuration) -> @Metal.MTLPixelFormat raise @Objc2Runtime.CocoaError
 

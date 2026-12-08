@@ -1590,7 +1590,13 @@ fn named_opaque_mbt(ty : TypeIr) -> String? {
     return None
   }
   match named_opaque_bare(ty) {
-    None => None
+    None =>
+      // A CF typedef the spelling does not name (`CFErrorDomain`,
+      // `CFLocaleIdentifier`): its struct tag is the CF type.
+      match cf_struct_tag_type(ty) {
+        Some(n) => Some("@\{opaque_pkg(n)}.\{opaque_ident(n)}")
+        None => None
+      }
     Some(n) => Some("@\{opaque_pkg(n)}.\{opaque_ident(n)}")
   }
 }
@@ -1634,6 +1640,29 @@ fn encode_opaque_tag_name(ty : TypeIr) -> String? {
       } else {
         None
       }
+  }
+}
+
+///|
+/// `^{__CFString=}` / `^{__CFDictionary=}` …: the CoreFoundation type a
+/// typedef'd CF pointer really is (`CFCalendarIdentifier` → `CFString`).
+/// Only the core value types, which `@CoreFoundation` defines.
+fn cf_struct_tag_type(ty : TypeIr) -> String? {
+  match opaque_struct_tag(ty.encode) {
+    Some(tag) =>
+      match tag {
+        "__CFString" => Some("CFString")
+        "__CFDictionary" => Some("CFDictionary")
+        "__CFArray" => Some("CFArray")
+        "__CFNumber" => Some("CFNumber")
+        "__CFBoolean" => Some("CFBoolean")
+        "__CFData" => Some("CFData")
+        "__CFDate" => Some("CFDate")
+        "__CFURL" => Some("CFURL")
+        "__CFSet" => Some("CFSet")
+        _ => None
+      }
+    None => None
   }
 }
 
@@ -4575,7 +4604,14 @@ fn emit_mbt_symbol_const(
     )
   } else if is_empty_opaque_ptr_encode(f.return_ty.encode) {
     let fn_name = uniquify_ident(mbt_safe_ident(snake), taken)
-    match named_opaque_bare(f.return_ty) {
+    let bare = match named_opaque_bare(f.return_ty) {
+      Some(b) => Some(b)
+      // `const CFCalendarIdentifier kCFChineseCalendar`: a typedef the
+      // spelling does not name, over `^{__CFString=}`. The struct tag is
+      // the CoreFoundation type.
+      None => cf_struct_tag_type(f.return_ty)
+    }
+    match bare {
       Some(bare) => {
         let p = opaque_pkg(bare)
         let bare = opaque_ident(bare)
