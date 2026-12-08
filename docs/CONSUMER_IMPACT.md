@@ -27,3 +27,11 @@ To check consumers:
 - Migration: code that wrapped one of these results in `CFString::from_cftype(...)` drops the wrapper. Code that needs a `CFType` calls `.as_cftype()`.
 - Consumers: none outside mbt-objc2 calls any of the 274 changed free functions, so only a pin bump is needed. Inside the repo, two tests were updated: `CoreFoundation/error_test.mbt` and `CompositorServices/compositor_services_test.mbt`.
 
+## Unreleased: non-CF out-slots are `Ptr`; COM `Interface **` is an input
+
+- Generator change, part 1: when the out-param's pointee has an elided struct body (`AuthorizationItemSet **` → `^{?}`, `CGRect **` → `^{CGRect}`) or is a Carbon `Handle` typedef (`AliasHandle *`), the single out-param is returned as `@Objc2Runtime.Ptr` instead of `CFType`. Before, these malloc'd or Handle pointers were typed as CF objects.
+- Generator change, part 2: `IOCFPlugInInterface **` is the object itself, so it is no longer an out-param. `io_destroy_plug_in_interface` takes the interface and returns `Unit`. Before, it destroyed a fresh NULL slot.
+- Scope: 8 generated files (CoreServices, Security, IOKit, CoreGraphics, Accelerate, ApplicationServices, Carbon).
+- API: 11 packages changed. Including the CF typedef entry above, that is 45 changed names. This entry adds Security `authorization_copy_info`/`authorization_copy_rights`, CoreServices `fs_new_alias*`, `read_icon_from_fs_ref`, `tec_get_info`, CoreGraphics `cg_wait_for_screen_refresh_rects`, Accelerate `bnns_fused_filter_apply_backward_*` and `sparse_outer_product_dense_*`.
+- Consumers: none outside mbt-objc2 calls them, so only a pin bump is needed.
+

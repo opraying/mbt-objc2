@@ -922,13 +922,11 @@ pub fn io_deregister_for_system_power_status(@ref.Ref[UInt32]) -> Int32 raise @O
 
 pub fn io_deregister_for_system_power_status_available() -> Bool
 
-pub fn io_destroy_plug_in_interface() -> @Objc2Runtime.CFType raise
+pub fn io_destroy_plug_in_interface(@Objc2Runtime.Ptr) -> Unit raise
 
 pub fn io_destroy_plug_in_interface_available() -> Bool
 
-pub fn io_destroy_plug_in_interface_status() -> (Int32, @Objc2Runtime.CFType) raise @Objc2Runtime.CocoaError
-
-pub fn io_destroy_plug_in_interface_status_available() -> Bool
+pub fn io_destroy_plug_in_interface_status(@Objc2Runtime.Ptr) -> Int32
 
 pub fn io_display_commit_parameters(UInt32, UInt32) -> Unit raise
 

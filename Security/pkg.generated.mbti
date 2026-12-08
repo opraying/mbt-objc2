@@ -4187,11 +4187,11 @@ pub fn aes_gcm_decrypt(Bytes, Bytes, Bytes, aad? : Bytes) -> Bytes raise @Objc2R
 
 pub fn aes_gcm_encrypt(Bytes, Bytes, Bytes, aad? : Bytes) -> Bytes raise @Objc2Runtime.CocoaError
 
-pub fn authorization_copy_info(Authorization, Bytes) -> @Objc2Runtime.CFType raise
+pub fn authorization_copy_info(Authorization, Bytes) -> @Objc2Runtime.Ptr raise
 
 pub fn authorization_copy_info_available() -> Bool
 
-pub fn authorization_copy_info_status(Authorization, Bytes) -> (Int32, @Objc2Runtime.CFType) raise @Objc2Runtime.CocoaError
+pub fn authorization_copy_info_status(Authorization, Bytes) -> (Int32, @Objc2Runtime.Ptr) raise @Objc2Runtime.CocoaError
 
 pub fn authorization_copy_info_status_available() -> Bool
 
@@ -4204,7 +4204,7 @@ pub fn authorization_copy_privileged_reference_status(@Objc2Runtime.Bitflags[Aut
 
 pub fn authorization_copy_privileged_reference_status_available() -> Bool
 
-pub fn authorization_copy_rights(Authorization, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr, @Objc2Runtime.Bitflags[AuthorizationFlags]) -> @Objc2Runtime.CFType raise
+pub fn authorization_copy_rights(Authorization, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr, @Objc2Runtime.Bitflags[AuthorizationFlags]) -> @Objc2Runtime.Ptr raise
 
 pub fn authorization_copy_rights_async(Authorization, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr, @Objc2Runtime.Bitflags[AuthorizationFlags], (Int32, @Objc2Runtime.Ptr) -> Unit) -> Unit raise @Objc2Runtime.CocoaError
 
@@ -4216,7 +4216,7 @@ pub fn authorization_copy_rights_async_raw_available() -> Bool
 
 pub fn authorization_copy_rights_available() -> Bool
 
-pub fn authorization_copy_rights_status(Authorization, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr, @Objc2Runtime.Bitflags[AuthorizationFlags]) -> (Int32, @Objc2Runtime.CFType) raise @Objc2Runtime.CocoaError
+pub fn authorization_copy_rights_status(Authorization, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr, @Objc2Runtime.Bitflags[AuthorizationFlags]) -> (Int32, @Objc2Runtime.Ptr) raise @Objc2Runtime.CocoaError
 
 pub fn authorization_copy_rights_status_available() -> Bool
 
@@ -9421,11 +9421,11 @@ pub fn sec_keychain_add_internet_password_status(SecKeychain?, UInt32, Bytes, UI
 pub fn sec_keychain_add_internet_password_status_available() -> Bool
 
 #deprecated
-pub fn sec_keychain_attribute_info_for_item_id(SecKeychain?, UInt32) -> @Objc2Runtime.CFType raise
+pub fn sec_keychain_attribute_info_for_item_id(SecKeychain?, UInt32) -> @Objc2Runtime.Ptr raise
 
 pub fn sec_keychain_attribute_info_for_item_id_available() -> Bool
 
-pub fn sec_keychain_attribute_info_for_item_id_status(SecKeychain?, UInt32) -> (Int32, @Objc2Runtime.CFType) raise @Objc2Runtime.CocoaError
+pub fn sec_keychain_attribute_info_for_item_id_status(SecKeychain?, UInt32) -> (Int32, @Objc2Runtime.Ptr) raise @Objc2Runtime.CocoaError
 
 pub fn sec_keychain_attribute_info_for_item_id_status_available() -> Bool
 
@@ -9602,7 +9602,7 @@ pub fn sec_keychain_item_copy_access_status(SecKeychainItem) -> (Int32, @Objc2Ru
 pub fn sec_keychain_item_copy_access_status_available() -> Bool
 
 #deprecated
-pub fn sec_keychain_item_copy_attributes_and_data(SecKeychainItem, @Objc2Runtime.Ptr, @ref.Ref[SecItemClass]?, @ref.Ref[UInt32]?) -> (@Objc2Runtime.CFType, @Objc2Runtime.Ptr) raise @Objc2Runtime.CocoaError
+pub fn sec_keychain_item_copy_attributes_and_data(SecKeychainItem, @Objc2Runtime.Ptr, @ref.Ref[SecItemClass]?, @ref.Ref[UInt32]?) -> (@Objc2Runtime.Ptr, @Objc2Runtime.Ptr) raise @Objc2Runtime.CocoaError
 
 pub fn sec_keychain_item_copy_attributes_and_data_available() -> Bool
 
@@ -10274,7 +10274,7 @@ pub fn sec_trust_get_network_fetch_allowed(SecTrust) -> Bool raise @Objc2Runtime
 pub fn sec_trust_get_network_fetch_allowed_status(SecTrust) -> (Int32, Bool)
 
 #deprecated
-pub fn sec_trust_get_result(SecTrust, @ref.Ref[SecTrustResultType]?) -> (@CoreFoundation.CFArray, @Objc2Runtime.CFType) raise @Objc2Runtime.CocoaError
+pub fn sec_trust_get_result(SecTrust, @ref.Ref[SecTrustResultType]?) -> (@CoreFoundation.CFArray, @Objc2Runtime.Ptr) raise @Objc2Runtime.CocoaError
 
 pub fn sec_trust_get_result_available() -> Bool
 
@@ -11198,8 +11198,8 @@ pub let tls_protocol_version_TLSv13 : UInt16
 #external
 pub type Authorization
 pub fn Authorization::as_ptr(Self) -> @Objc2Runtime.Ptr
-pub fn Authorization::copy_info(Self, Bytes) -> @Objc2Runtime.CFType raise
-pub fn Authorization::copy_rights(Self, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr, @Objc2Runtime.Bitflags[AuthorizationFlags]) -> @Objc2Runtime.CFType raise
+pub fn Authorization::copy_info(Self, Bytes) -> @Objc2Runtime.Ptr raise
+pub fn Authorization::copy_rights(Self, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr, @Objc2Runtime.Bitflags[AuthorizationFlags]) -> @Objc2Runtime.Ptr raise
 pub fn Authorization::copy_rights_async(Self, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr, @Objc2Runtime.Bitflags[AuthorizationFlags], (Int32, @Objc2Runtime.Ptr) -> Unit) -> Unit raise @Objc2Runtime.CocoaError
 pub fn Authorization::copy_rights_async_raw(Self, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr, @Objc2Runtime.Bitflags[AuthorizationFlags], @Objc2Runtime.Block) -> Unit raise @Objc2Runtime.CocoaError
 pub fn Authorization::equal(Self, Self) -> Bool
@@ -12446,7 +12446,7 @@ pub fn SecKeychain::add_internet_password(Self, UInt32, Bytes, UInt32, Bytes, UI
 pub fn SecKeychain::as_cftype(Self) -> @Objc2Runtime.CFType
 pub fn SecKeychain::as_ptr(Self) -> @Objc2Runtime.Ptr
 #deprecated
-pub fn SecKeychain::attribute_info_for_item_id(Self, UInt32) -> @Objc2Runtime.CFType raise
+pub fn SecKeychain::attribute_info_for_item_id(Self, UInt32) -> @Objc2Runtime.Ptr raise
 #deprecated
 pub fn SecKeychain::copy_access(Self) -> @Objc2Runtime.CFRetained[SecAccess]? raise
 #deprecated
@@ -12529,7 +12529,7 @@ pub fn SecKeychainItem::as_ptr(Self) -> @Objc2Runtime.Ptr
 #deprecated
 pub fn SecKeychainItem::copy_access(Self) -> @Objc2Runtime.CFRetained[SecAccess]? raise
 #deprecated
-pub fn SecKeychainItem::copy_attributes_and_data(Self, @Objc2Runtime.Ptr, @ref.Ref[SecItemClass]?, @ref.Ref[UInt32]?) -> (@Objc2Runtime.CFType, @Objc2Runtime.Ptr) raise @Objc2Runtime.CocoaError
+pub fn SecKeychainItem::copy_attributes_and_data(Self, @Objc2Runtime.Ptr, @ref.Ref[SecItemClass]?, @ref.Ref[UInt32]?) -> (@Objc2Runtime.Ptr, @Objc2Runtime.Ptr) raise @Objc2Runtime.CocoaError
 #deprecated
 pub fn SecKeychainItem::copy_content(Self, @ref.Ref[SecItemClass]?, @Objc2Runtime.Ptr, @ref.Ref[UInt32]?) -> @Objc2Runtime.Ptr raise
 #deprecated
@@ -12933,7 +12933,7 @@ pub fn SecTrust::from_ptr(@Objc2Runtime.Ptr) -> Self
 pub fn SecTrust::network_fetch_allowed(Self) -> Bool raise @Objc2Runtime.StatusError
 pub fn SecTrust::not_equal(Self, Self) -> Bool
 #deprecated
-pub fn SecTrust::result(Self, @ref.Ref[SecTrustResultType]?) -> (@CoreFoundation.CFArray, @Objc2Runtime.CFType) raise @Objc2Runtime.CocoaError
+pub fn SecTrust::result(Self, @ref.Ref[SecTrustResultType]?) -> (@CoreFoundation.CFArray, @Objc2Runtime.Ptr) raise @Objc2Runtime.CocoaError
 pub fn SecTrust::set_anchor_certificates(Self, @CoreFoundation.CFArray?) -> Unit raise @Objc2Runtime.StatusError
 pub fn SecTrust::set_anchor_certificates_only(Self, Bool) -> Unit raise @Objc2Runtime.StatusError
 pub fn SecTrust::set_exceptions(Self, @CoreFoundation.CFData?) -> Bool

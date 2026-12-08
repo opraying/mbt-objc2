@@ -2183,20 +2183,20 @@ pub fn cg_size_make_with_dictionary_representation(@CoreFoundation.CFDictionary?
 pub fn cg_unregister_screen_refresh_callback(@Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> Unit
 
 #deprecated
-pub fn cg_wait_for_screen_refresh_rects(@ref.Ref[UInt32]?) -> @Objc2Runtime.CFType raise
+pub fn cg_wait_for_screen_refresh_rects(@ref.Ref[UInt32]?) -> @Objc2Runtime.Ptr raise
 
 pub fn cg_wait_for_screen_refresh_rects_available() -> Bool
 
-pub fn cg_wait_for_screen_refresh_rects_status(@ref.Ref[UInt32]?) -> (Int32, @Objc2Runtime.CFType) raise @Objc2Runtime.CocoaError
+pub fn cg_wait_for_screen_refresh_rects_status(@ref.Ref[UInt32]?) -> (Int32, @Objc2Runtime.Ptr) raise @Objc2Runtime.CocoaError
 
 pub fn cg_wait_for_screen_refresh_rects_status_available() -> Bool
 
 #deprecated
-pub fn cg_wait_for_screen_update_rects(@Objc2Runtime.Bitflags[CGScreenUpdateOperation], @ref.Ref[@Objc2Runtime.Bitflags[CGScreenUpdateOperation]]?, @ref.Ref[UInt64]?) -> (@Objc2Runtime.CFType, (Int32, Int32)) raise
+pub fn cg_wait_for_screen_update_rects(@Objc2Runtime.Bitflags[CGScreenUpdateOperation], @ref.Ref[@Objc2Runtime.Bitflags[CGScreenUpdateOperation]]?, @ref.Ref[UInt64]?) -> (@Objc2Runtime.Ptr, (Int32, Int32)) raise
 
 pub fn cg_wait_for_screen_update_rects_available() -> Bool
 
-pub fn cg_wait_for_screen_update_rects_status(@Objc2Runtime.Bitflags[CGScreenUpdateOperation], @ref.Ref[@Objc2Runtime.Bitflags[CGScreenUpdateOperation]]?, @ref.Ref[UInt64]?) -> (Int32, (@Objc2Runtime.CFType, (Int32, Int32))) raise @Objc2Runtime.CocoaError
+pub fn cg_wait_for_screen_update_rects_status(@Objc2Runtime.Bitflags[CGScreenUpdateOperation], @ref.Ref[@Objc2Runtime.Bitflags[CGScreenUpdateOperation]]?, @ref.Ref[UInt64]?) -> (Int32, (@Objc2Runtime.Ptr, (Int32, Int32))) raise @Objc2Runtime.CocoaError
 
 pub fn cg_wait_for_screen_update_rects_status_available() -> Bool
 

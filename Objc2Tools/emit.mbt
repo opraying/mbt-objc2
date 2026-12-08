@@ -1221,9 +1221,23 @@ fn is_out_param(ty : TypeIr) -> Bool {
     false
   } else if is_const_spelling(ty.spelling) {
     false
+  } else if is_com_interface_ptr(ty.spelling) {
+    false
   } else {
     ty.spelling.contains("*")
   }
+}
+
+///|
+/// `IOCFPlugInInterface **`: a COM-style interface is always held as a
+/// pointer to its vtable pointer, so two `*` are the object itself (an
+/// input), and only `***` is an out-param.
+fn is_com_interface_ptr(spelling : String) -> Bool {
+  let mut s = spelling
+  for q in ["_Nullable", "_Nonnull", "_Null_unspecified", " "] {
+    s = s.replace_all(old=q, new="")
+  }
+  s.has_suffix("Interface**") && !s.has_suffix("***")
 }
 
 ///|
@@ -1323,10 +1337,26 @@ fn out_pointee_ty(ty : TypeIr) -> TypeIr {
 /// One data out-param becomes the MoonBit result. Named opaques
 /// (`CMSampleBufferRef *`) stay `CMSampleBuffer`, not a blanket `CFType`.
 fn out_slot_mbt_type(ty : TypeIr) -> String {
-  match fn_mbt_return_type(out_pointee_ty(ty)) {
+  let pointee = out_pointee_ty(ty)
+  match fn_mbt_return_type(pointee) {
+    Ok("CFType") if is_non_cf_out_pointee(pointee) => "@Objc2Runtime.Ptr"
     Ok(t) => t
     Err(_) => "CFType"
   }
+}
+
+///|
+/// An out-slot whose pointee is not a CF object, though its encode looks
+/// like one. Past one level of pointer clang elides struct bodies: the
+/// pointee of `AuthorizationItemSet **` is `^{?}` and that of `CGRect **`
+/// is `^{CGRect}`. Carbon `Handle` typedefs (`AliasHandle *` → `^^{…}`)
+/// are pointers to pointers. Only a `…Ref` spelling keeps `CFType`.
+fn is_non_cf_out_pointee(pointee : TypeIr) -> Bool {
+  if is_handle_typedef(pointee) {
+    return true
+  }
+  let k = encode_key(pointee.encode)
+  k.has_prefix("^{") && !k.contains("=") && !has_ref_spelling(pointee.spelling)
 }
 
 ///|

@@ -1153,9 +1153,9 @@ pub fn bnns_filter_create_vector_activation_layer(Int64, Int32, Double, Double, 
 
 pub fn bnns_filter_destroy(@Objc2Runtime.Ptr) -> Unit
 
-pub fn bnns_fused_filter_apply_backward_batch(@Objc2Runtime.Ptr, UInt64, @Objc2Runtime.Ptr, UInt64, @Objc2Runtime.Ptr, UInt64, @Objc2Runtime.Ptr, UInt64, @Objc2Runtime.Ptr, UInt64) -> @Objc2Runtime.CFType
+pub fn bnns_fused_filter_apply_backward_batch(@Objc2Runtime.Ptr, UInt64, @Objc2Runtime.Ptr, UInt64, @Objc2Runtime.Ptr, UInt64, @Objc2Runtime.Ptr, UInt64, @Objc2Runtime.Ptr, UInt64) -> @Objc2Runtime.Ptr
 
-pub fn bnns_fused_filter_apply_backward_multi_input_batch(@Objc2Runtime.Ptr, UInt64, UInt64, @Objc2Runtime.Ptr, Bytes, @Objc2Runtime.Ptr, Bytes, @Objc2Runtime.Ptr, UInt64, @Objc2Runtime.Ptr, UInt64) -> @Objc2Runtime.CFType
+pub fn bnns_fused_filter_apply_backward_multi_input_batch(@Objc2Runtime.Ptr, UInt64, UInt64, @Objc2Runtime.Ptr, Bytes, @Objc2Runtime.Ptr, Bytes, @Objc2Runtime.Ptr, UInt64, @Objc2Runtime.Ptr, UInt64) -> @Objc2Runtime.Ptr
 
 pub fn bnns_fused_filter_apply_batch(@Objc2Runtime.Ptr, UInt64, @Objc2Runtime.Ptr, UInt64, Bytes, UInt64, Bool) -> Int32
 
@@ -5814,9 +5814,9 @@ pub fn sparse_operator_norm_float_complex(SparseMatrixFloatComplex, SparseNorm) 
 
 pub fn sparse_operator_norm_float_complex_available() -> Bool
 
-pub fn sparse_outer_product_dense_double(UInt64, UInt64, UInt64, Double, ArrayView[Double], Int64, ArrayView[Double], Bytes) -> @Objc2Runtime.CFType
+pub fn sparse_outer_product_dense_double(UInt64, UInt64, UInt64, Double, ArrayView[Double], Int64, ArrayView[Double], Bytes) -> @Objc2Runtime.Ptr
 
-pub fn sparse_outer_product_dense_float(UInt64, UInt64, UInt64, Double, ArrayView[Double], Int64, ArrayView[Double], Bytes) -> @Objc2Runtime.CFType
+pub fn sparse_outer_product_dense_float(UInt64, UInt64, UInt64, Double, ArrayView[Double], Int64, ArrayView[Double], Bytes) -> @Objc2Runtime.Ptr
 
 pub fn sparse_pack_vector_double(UInt64, UInt64, FixedArray[Double], Int64, FixedArray[Double], FixedArray[Int64]) -> Int64
 
