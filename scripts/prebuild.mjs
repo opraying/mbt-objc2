@@ -102,6 +102,8 @@ const STATIC = {
   CryptoKit: ["-framework", "CryptoKit"],
   // Weak-linked in swiftFlags (newer than the deployment floor).
   FoundationModels: [],
+  // ActivityKit (iOS): the Swift bridge autolinks it on iOS only.
+  ActivityKit: [],
   OS: [],
   DarwinNotify: [],
   XPC: [],
@@ -393,6 +395,11 @@ function main() {
       }
       if (entry === "Carbon" && flags.includes("Carbon")) {
         flags.push("-undefined", "dynamic_lookup")
+      }
+      // Generated ObjC package with a hand-written Swift bridge next to it
+      // (StoreKit 2 in StoreKit/): only where the framework links.
+      if (flags.includes(fw)) {
+        flags.push(...swiftFlags(root, pkgDir, entry, target, sdk))
       }
     }
     if (flags.length > 0) {

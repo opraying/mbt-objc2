@@ -1,0 +1,71 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/objc2/ActivityKit"
+
+import {
+  "moonbitlang/core/debug",
+  "opraying/objc2/Objc2Runtime",
+}
+
+// Values
+pub fn frequent_pushes_enabled() -> Bool
+
+pub fn observe_push_to_start((String) -> Unit) -> Observer
+
+pub fn support() -> Support
+
+// Errors
+
+// Types and methods
+pub(all) enum ActivityEvent {
+  StateChanged(ActivityState)
+  ContentChanged(Map[String, String])
+  PushToken(String)
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) enum ActivityState {
+  Active
+  Ended
+  Dismissed
+  Stale
+  Pending
+  OtherState
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) enum Dismissal {
+  Default
+  Immediate
+  After(Double)
+}
+
+pub struct LiveActivity {
+  // private fields
+}
+pub fn LiveActivity::activity_state(Self) -> ActivityState
+pub fn LiveActivity::all() -> Array[Self]
+pub fn LiveActivity::attributes(Self) -> Map[String, String]
+pub async fn LiveActivity::end(Self, state? : Map[String, String], dismissal? : Dismissal) -> Unit raise @Objc2Runtime.CocoaError
+pub fn LiveActivity::id(Self) -> String
+pub fn LiveActivity::kind(Self) -> String
+pub fn LiveActivity::observe(Self, (ActivityEvent) -> Unit) -> Observer
+pub fn LiveActivity::push_token(Self) -> String?
+pub async fn LiveActivity::request(String, attributes? : Map[String, String], state? : Map[String, String], stale_at? : Double, relevance? : Double, push? : Bool) -> Self raise @Objc2Runtime.CocoaError
+pub fn LiveActivity::state(Self) -> Map[String, String]
+pub async fn LiveActivity::update(Self, Map[String, String], stale_at? : Double, relevance? : Double, alert? : (String, String)) -> Unit raise @Objc2Runtime.CocoaError
+
+pub struct Observer {
+  // private fields
+}
+pub fn Observer::cancel(Self) -> Unit
+
+#derive(Eq, @debug.Debug)
+pub(all) enum Support {
+  Enabled
+  Disabled
+  Unsupported
+}
+
+// Type aliases
+
+// Traits

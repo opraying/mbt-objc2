@@ -112,7 +112,8 @@ is the floor check (part of `ci.sh --apple`).
 
 ## Swift-only frameworks (Swift bridge)
 
-Frameworks with no Objective-C or C API (`CryptoKit`, `FoundationModels`) get a
+Frameworks (or parts of frameworks) with no Objective-C or C API (`CryptoKit`,
+`FoundationModels`, `ActivityKit`, StoreKit 2 in `StoreKit/`) get a
 hand-written Swift bridge: `<Pkg>/*.swift` with `@_cdecl("objc2_…")`
 functions that take and return C types (byte buffers in, caller-owned
 buffers out, negative return codes for errors), plus a MoonBit overlay that
@@ -140,6 +141,20 @@ binds them with `extern "C"`.
 - Frameworks newer than the floor go in `SWIFT_WEAK_FRAMEWORKS`
   (`prebuild.mjs`): autolinking off, `-weak_framework`, every use behind
   `if #available` (and `#if canImport` for platforms without it).
+- Swift values (`Product`, `VerificationResult<Transaction>`, `Activity<T>`)
+  live in small `NSObject` boxes returned as handles; MoonBit wraps each in a
+  struct with a private `Object` field. Fields are read through one
+  `@_cdecl` per kind (`…_string(box, field)`, `…_date(box, field)`);
+  string maps cross as JSON (`ActivityKit`).
+- Repeating Swift streams (`Transaction.updates`, `Activity.pushTokenUpdates`)
+  run in a `Task` owned by a listener box and call a MoonBit block on the
+  **main queue** (MoonBit runs on the main thread). Cancelling the listener
+  or dropping its last reference ends the task.
+- A bridge can sit next to a generated ObjC package (`StoreKit/`): prebuild
+  adds the Swift archive wherever that framework links.
+- Generic Swift types the app must also compile (ActivityKit's
+  `Objc2ActivityAttributes`, shared with the app's SwiftUI widget extension)
+  live in their own `.swift` file in the package.
 - Scope: system services only. Swift language / UI libraries (SwiftUI,
   Combine, Observation, SwiftData) are out of scope.
 - Not generated yet: the bridge and its bindings are written by hand.

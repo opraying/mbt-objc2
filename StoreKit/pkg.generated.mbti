@@ -137,6 +137,10 @@ pub const SKProductStorePromotionVisibilityHide : Int64 = 2
 
 pub const SKProductStorePromotionVisibilityShow : Int64 = 1
 
+pub async fn app_store_sync() -> Unit raise @Objc2Runtime.CocoaError
+
+pub fn can_make_payments() -> Bool
+
 pub fn sk_ad_network_coarse_conversion_value_high() -> String?
 
 pub fn sk_ad_network_coarse_conversion_value_low() -> String?
@@ -216,6 +220,45 @@ pub fn skan_error_domain() -> String?
 // Errors
 
 // Types and methods
+#derive(Eq, @debug.Debug)
+pub(all) enum PeriodUnit {
+  Day
+  Week
+  Month
+  Year
+}
+
+pub struct Product {
+  // private fields
+}
+pub fn Product::currency_code(Self) -> String
+pub fn Product::description(Self) -> String
+pub fn Product::display_name(Self) -> String
+pub fn Product::display_price(Self) -> String
+pub async fn Product::fetch(ArrayView[String]) -> Array[Self] raise @Objc2Runtime.CocoaError
+pub fn Product::id(Self) -> String
+pub fn Product::json(Self) -> String
+pub fn Product::kind(Self) -> ProductKind
+pub fn Product::price(Self) -> String
+pub async fn Product::purchase(Self, app_account_token? : String) -> PurchaseResult raise @Objc2Runtime.CocoaError
+pub fn Product::subscription_period(Self) -> SubscriptionPeriod?
+
+#derive(Eq, @debug.Debug)
+pub(all) enum ProductKind {
+  Consumable
+  NonConsumable
+  AutoRenewable
+  NonRenewable
+  OtherKind
+}
+
+pub(all) enum PurchaseResult {
+  Purchased(Transaction)
+  Unverified(Transaction, reason~ : String)
+  UserCancelled
+  Pending
+}
+
 #derive(Compare, Eq, Hash, @debug.Debug)
 pub(all) struct SKANError(Int64)
 pub fn SKANError::ad_network_id_missing() -> Self
@@ -2287,6 +2330,41 @@ pub impl Show for SKStorefront
 pub impl @Foundation.IsNSObject for SKStorefront
 pub impl @Objc2Runtime.ObjCObject for SKStorefront
 pub impl IsSKStorefront for SKStorefront
+
+#derive(Eq, @debug.Debug)
+pub(all) struct SubscriptionPeriod {
+  value : Int32
+  unit : PeriodUnit
+}
+
+pub struct Transaction {
+  // private fields
+}
+pub fn Transaction::app_account_token(Self) -> String?
+pub async fn Transaction::current_entitlements() -> Array[Self] raise @Objc2Runtime.CocoaError
+pub fn Transaction::environment(Self) -> String
+pub fn Transaction::expiration_date(Self) -> Double?
+pub async fn Transaction::finish(Self) -> Unit raise @Objc2Runtime.CocoaError
+pub fn Transaction::id(Self) -> UInt64
+pub fn Transaction::is_upgraded(Self) -> Bool
+pub fn Transaction::is_verified(Self) -> Bool
+pub fn Transaction::json(Self) -> String
+pub async fn Transaction::latest(String) -> Self? raise @Objc2Runtime.CocoaError
+pub fn Transaction::listen((Self) -> Unit) -> TransactionListener
+pub fn Transaction::original_id(Self) -> UInt64
+pub fn Transaction::original_purchase_date(Self) -> Double
+pub fn Transaction::product_id(Self) -> String
+pub fn Transaction::product_kind(Self) -> ProductKind
+pub fn Transaction::purchase_date(Self) -> Double
+pub fn Transaction::purchased_quantity(Self) -> Int32
+pub fn Transaction::revocation_date(Self) -> Double?
+pub fn Transaction::signed_date(Self) -> Double
+pub fn Transaction::verification_error(Self) -> String?
+
+pub struct TransactionListener {
+  // private fields
+}
+pub fn TransactionListener::cancel(Self) -> Unit
 
 // Type aliases
 pub using @Objc2Runtime {type Class}
