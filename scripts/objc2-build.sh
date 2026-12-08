@@ -246,6 +246,10 @@ run_generate() {
     args+=(--jobs "${jobs}")
   fi
   env -u MOON_CC OBJC2_TARGET=macos moon run Objc2Tools --target native --release -- ${args[@]+"${args[@]}"}
+  # moon is layout-sensitive: the formatter's output is the canonical form.
+  # Normalise everything the generator wrote (moon.pkg files and
+  # generated/**/*.generated.mbt) with moonfmt.
+  ./scripts/check-fmt.sh write >/dev/null
 }
 
 run_check() {
