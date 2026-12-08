@@ -353,3 +353,39 @@ pub async fn UIApplication::open_settings_async(
     None => false
   }
 }
+
+///|
+/// Key window of the foreground-active window scene, the scene-aware
+/// replacement for `-[UIApplication keyWindow]` (deprecated in iOS 13: it
+/// spans every connected scene). Falls back to any foreground scene's key
+/// window, then its first window. `None` when UIKit is unavailable.
+pub fn UIApplication::active_key_window(self : UIApplication) -> UIWindow? {
+  guard is_uikit_available() else { return None }
+  let scenes = self.connected_scenes().to_array()
+  let windows : Array[UIWindowScene] = []
+  for s in scenes {
+    match UIWindowScene::cast(s) {
+      Some(ws) =>
+        if s.activation_state() == UISceneActivationState::foreground_active() {
+          windows.insert(0, ws)
+        } else if s.activation_state() ==
+          UISceneActivationState::foreground_inactive() {
+          windows.push(ws)
+        }
+      None => ()
+    }
+  }
+  for ws in windows {
+    match ws.key_window() {
+      Some(w) => return Some(w)
+      None => ()
+    }
+  }
+  for ws in windows {
+    match ws.windows().to_array() {
+      [w, ..] => return Some(w)
+      [] => ()
+    }
+  }
+  None
+}

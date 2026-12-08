@@ -718,6 +718,10 @@ test "OBJC2-API-2: UIFont::resolve_styled supports system italic, mono, custom f
 
 ///|
 test "Perceus-safe interior-pointer overlays: UIColor, UIImage, UIBezierPath, UIView border, haptics, and document picker" {
+  // Typecheck reference for UIApplication::active_key_window (scene-aware keyWindow).
+  let _key_window_fn : (@UIKit.UIApplication) -> @UIKit.UIWindow? = app => {
+    app.active_key_window()
+  }
   // Typecheck reference for UIApplication::open_settings / open_settings_async without launching Settings.
   let _open_settings_fn : (@UIKit.UIApplication) -> Bool = app => {
     app.open_settings()

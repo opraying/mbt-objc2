@@ -12150,6 +12150,7 @@ pub struct UIApplication(@Objc2Runtime.Object)
 pub fn UIApplication::access_instance_variables_directly() -> Bool
 pub fn UIApplication::activate_scene_session_for_request(Self, UISceneSessionActivationRequest, error_handler~ : (@Objc2Runtime.CocoaError) -> Unit) -> Unit
 pub fn UIApplication::activate_scene_session_for_request_raw(Self, UISceneSessionActivationRequest, error_handler~ : @Objc2Runtime.Block) -> Unit
+pub fn UIApplication::active_key_window(Self) -> UIWindow?
 pub fn UIApplication::adopt(@Objc2Runtime.NullableObject) -> Self?
 pub fn UIApplication::alloc() -> Self
 pub fn UIApplication::alloc_on_main(@Objc2Runtime.MainThreadMarker) -> Self
