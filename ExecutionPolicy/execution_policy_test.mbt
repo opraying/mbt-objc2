@@ -27,14 +27,18 @@ test "EPExecutionPolicy new and EPDeveloperTool status" {
 }
 
 ///|
-test "addPolicyExceptionForURL returns Ok without an NSError" {
-  // ExecutionPolicy reports success (YES, nil error) for any file URL from a
-  // non-developer-tool process; a native probe confirms this on macOS 26.
+test "addPolicyExceptionForURL: Ok, or an NSError (not a crash)" {
+  // macOS 26 reports success (YES, nil error) for any file URL from a
+  // non-developer-tool process; macOS 27 refuses with NSPOSIXErrorDomain
+  // EPERM. Either way the BOOL + NSError** pair maps to Ok / CocoaError.
   let p = @ExecutionPolicy.EPExecutionPolicy::new()
   for path in ["/nonexistent/moonbit-objc2/not-a-binary"] {
     let url = @Foundation.NSURL::file_url_with_path(path)
     p.add_policy_exception_for_url(url) catch {
-      e => fail("addPolicyExceptionForURL \{path}: \{e}")
+      e => {
+        assert_true(e.domain().length() > 0)
+        assert_true(e.code() != 0L)
+      }
     }
   }
 }

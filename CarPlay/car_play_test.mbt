@@ -171,16 +171,20 @@ test "CPInformationItem, CPTextButton, CPBarButton, CPAlertAction" {
 
 ///|
 test "NSStringFromCPManeuverType / NSStringFromCPTrafficSide" {
-  let m = @CarPlay.ns_string_from_cp_maneuver_type(@CarPlay.CPManeuverTypeUTurn)
-  let t = @CarPlay.ns_string_from_cp_traffic_side(@CarPlay.CPTrafficSideLeft)
-  if @Objc2Runtime.symbol_available(b"NSStringFromCPManeuverType") {
-    let ms = need(m, "maneuver")
-    let ts = need(t, "traffic side")
-    assert_true(ms.length() > 0)
-    assert_true(ts.length() > 0)
+  if @CarPlay.ns_string_from_cp_maneuver_type_available() {
+    let m = @CarPlay.ns_string_from_cp_maneuver_type(
+      @CarPlay.CPManeuverTypeUTurn,
+    )
+    let t = @CarPlay.ns_string_from_cp_traffic_side(@CarPlay.CPTrafficSideLeft)
+    assert_true(need(m, "maneuver").length() > 0)
+    assert_true(need(t, "traffic side").length() > 0)
   } else {
-    // macOS: no CarPlay framework; the call degrades to NULL, not a link error.
-    assert_true(m is None)
-    assert_true(t is None)
+    // macOS: no CarPlay symbol; the call raises CocoaError, not a link error.
+    let r = Some(
+      @CarPlay.ns_string_from_cp_maneuver_type(@CarPlay.CPManeuverTypeUTurn),
+    ) catch {
+      _ => None
+    }
+    assert_true(r is None)
   }
 }

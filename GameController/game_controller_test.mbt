@@ -52,9 +52,11 @@ test "snapshot extended gamepad: buttons, triggers, d-pad, thumbstick" {
   assert_eq(stick.x_axis().value(), -0.25)
   assert_eq(stick.y_axis().value(), 0.75)
 
-  // The gamepad points back at its controller.
+  // The gamepad points back at its controller. That back-reference is weak:
+  // `controller` is used again below so Perceus keeps it alive until then.
   let owner = need(pad.controller(), "controller")
   assert_true(owner.is_snapshot())
+  assert_true(controller.is_snapshot())
 }
 
 ///|

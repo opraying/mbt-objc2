@@ -25,8 +25,9 @@ fn has_qlthumbnail() -> Bool {
 ///|
 test "QLThumbnail create from system plist" {
   guard has_qlthumbnail() else {
-    // Unavailable platform: the typed fallback returns 0, not a crash.
-    assert_eq(@QuickLook.ql_thumbnail_get_type_id(), 0UL)
+    // Unavailable platform: the guarded call raises CocoaError, not a crash.
+    let r = Some(@QuickLook.ql_thumbnail_get_type_id()) catch { _ => None }
+    assert_true(r is None)
     return
   }
   assert_true(@QuickLook.ql_thumbnail_get_type_id() > 0UL)

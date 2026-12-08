@@ -242,23 +242,26 @@ test "SystemConfiguration constants" {
 ///|
 /// `SCDynamicStoreCopyConsoleUser` is API_UNAVAILABLE(ios). The binding is
 /// resolved at run time (Objc2Tools `weak_fns`), so this test links on
-/// iOS too, where the call returns NULL instead of failing to link.
+/// iOS too, where the call raises CocoaError instead of failing to link.
 test "SCDynamicStoreCopyConsoleUser links on every platform" {
+  if !@SystemConfiguration.sc_dynamic_store_copy_console_user_available() {
+    // iOS & co.: no symbol; the guarded call raises CocoaError, not a link error.
+    let r = Some(@SystemConfiguration.sc_dynamic_store_copy_console_user(None)) catch {
+      _ => None
+    }
+    assert_true(r is None)
+    return
+  }
+  assert_true(is_macos())
   let (raw_user, _uid, _gid) = @SystemConfiguration.sc_dynamic_store_copy_console_user(
     None,
   )
-  let user = @CoreFoundation.adopt_cfstring(raw_user)
-  if @Objc2Runtime.symbol_available(b"SCDynamicStoreCopyConsoleUser") {
-    assert_true(is_macos())
-    match user {
-      // No console session (headless CI): NULL is a valid answer.
-      None => ()
-      Some(name) => {
-        assert_true(@CoreFoundation.cfstring_length(name) > 0L)
-        @CoreFoundation.cf_release_now(name)
-      }
+  match @CoreFoundation.adopt_cfstring(raw_user) {
+    // No console session (headless CI): NULL is a valid answer.
+    None => ()
+    Some(name) => {
+      assert_true(@CoreFoundation.cfstring_length(name) > 0L)
+      @CoreFoundation.cf_release_now(name)
     }
-  } else {
-    assert_true(user is None)
   }
 }

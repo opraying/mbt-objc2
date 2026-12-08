@@ -112,6 +112,21 @@ const STATIC = {
 
 const PROVIDED_BY_RUNTIME = new Set(["Foundation"])
 
+// Drop `-lX` when the target SDK has no libX (EndpointSecurity is macOS-only,
+// libAppleArchive is missing from some slices), like framework flags are
+// dropped when the framework is not linkable. An import of such a package
+// then links on every target; calls raise via the generated availability
+// guards instead of failing at link time.
+function sdkPresent(flags, sdk) {
+  if (!sdk) return flags
+  return flags.filter((f) => {
+    const m = /^-l(.+)$/.exec(f)
+    if (!m || m[1] === "objc" || m[1] === "m") return true
+    const lib = join(sdk, "usr/lib", `lib${m[1]}`)
+    return [".tbd", ".dylib", ".a"].some((ext) => existsSync(lib + ext))
+  })
+}
+
 // Extra frameworks a package's own stubs touch (beyond its own framework).
 const EXTRA = {
   AVFoundation: ["CoreMedia", "CoreVideo", "IOSurface"],
@@ -349,7 +364,7 @@ function main() {
     }
     let flags
     if (Object.prototype.hasOwnProperty.call(STATIC, entry)) {
-      flags = [...STATIC[entry], ...swiftFlags(root, pkgDir, entry, target, sdk)]
+      flags = [...sdkPresent(STATIC[entry], sdk), ...swiftFlags(root, pkgDir, entry, target, sdk)]
     } else {
       const cfg = join(pkgDir, "translation-config.toml")
       if (!isFile(cfg)) continue
