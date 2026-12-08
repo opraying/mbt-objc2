@@ -19,7 +19,7 @@ Link flags: `scripts/prebuild.mjs` + `OBJC2_TARGET` (default `macos`). Switching
 ### Apple documentation links (optional)
 
 ```bash
-python3 scripts/fetch-doc-links.py      # ~40 s, writes Objc2Tools/doc-links.tsv (gitignored)
+node scripts/fetch-doc-links.mjs        # ~40 s, writes Objc2Tools/doc-links.tsv (gitignored)
 ./scripts/objc2-build.sh generate -j 8  # links appear in every generated package
 ```
 
@@ -234,7 +234,7 @@ Non-macOS still cannot link Apple frameworks. The pack is a macOS source SDK.
 Bump `version` in `moon.mod`. Generate (`generate -j 8`), `publish-check`, then `pack --check` and `./scripts/test-sdk-consumer.sh`. Tag:
 
 ```bash
-git tag -a "v$(python3 -c 'import re;print(re.search(r"version\s*=\s*\"([^\"]+)\"",open("moon.mod").read()).group(1))')" -m "opraying/objc2 release"
+git tag -a "v$(node -e 'console.log(/version\s*=\s*"([^"]+)"/.exec(require("fs").readFileSync("moon.mod", "utf8"))[1])')" -m "opraying/objc2 release"
 ```
 
 Attach `_release/objc2-*.tar.gz` to the release.

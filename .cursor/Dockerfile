@@ -16,7 +16,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     llvm \
     libclang-dev \
     pkg-config \
-    python3 \
+    nodejs \
     && rm -rf /var/lib/apt/lists/*
 
 RUN id -u ubuntu >/dev/null 2>&1 || useradd -m -s /bin/bash ubuntu \
