@@ -6,10 +6,8 @@
 
 ///|
 test "NSURLSession::data_task_with_url_async: result, and timeout cancels the task" {
-  let q = @Network.main_queue()
-  let params = @Network.NWParameters::from_object(
-    need(@Network.nw_tcp_plain_parameters(), "tcp params"),
-  )
+  let q = @Dispatch.DispatchQueue::main()
+  let params = @Network.NWParameters::tcp()
   params.set_local_endpoint(Some(@Network.NWEndpoint::host("127.0.0.1", "0")))
   let listener = need(@Network.NWListener::new(params), "NWListener::new")
   listener.set_queue(q)
@@ -27,7 +25,7 @@ test "NSURLSession::data_task_with_url_async: result, and timeout cancels the ta
     conn.start()
     conn.receive(1, 65536, fn(content, _ctx, _complete, _err) {
       let request = match content {
-        Some(d) => @Network.nw_data_to_bytes(d)
+        Some(d) => d.to_bytes()
         None => b""
       }
       let ok = b"GET /ok"
@@ -36,7 +34,7 @@ test "NSURLSession::data_task_with_url_async: result, and timeout cancels the ta
       if is_ok {
         conn.send(
           Some(
-            @Network.nw_data_of_bytes(
+            @Dispatch.DispatchData::of_bytes(
               b"HTTP/1.1 200 OK\r\nContent-Length: 2\r\nConnection: close\r\n\r\nhi",
             ),
           ),

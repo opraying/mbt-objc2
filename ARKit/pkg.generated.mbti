@@ -233,97 +233,9 @@ pub const ARWorldMappingStatusMapped : Int64 = 3
 
 pub const ARWorldMappingStatusNotAvailable : Int64 = 0
 
-pub fn ar_accessories_add_accessories(@Objc2Runtime.Object, @Objc2Runtime.Object) -> Unit raise @Objc2Runtime.CocoaError
-
-pub fn ar_accessories_add_accessories_available() -> Bool
-
-pub fn ar_accessories_add_accessory(@Objc2Runtime.Object, @Objc2Runtime.Object) -> Unit raise @Objc2Runtime.CocoaError
-
-pub fn ar_accessories_add_accessory_available() -> Bool
-
-pub fn ar_accessories_create() -> @Foundation.NSObject raise @Objc2Runtime.CocoaError
-
-pub fn ar_accessories_create_available() -> Bool
-
-pub fn ar_accessories_enumerate_accessories(@Objc2Runtime.Object, (@Objc2Runtime.Object) -> Bool) -> Unit raise @Objc2Runtime.CocoaError
-
-pub fn ar_accessories_enumerate_accessories_available() -> Bool
-
 pub fn ar_accessories_enumerate_accessories_f(@Objc2Runtime.Object, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> Unit raise @Objc2Runtime.CocoaError
 
 pub fn ar_accessories_enumerate_accessories_f_available() -> Bool
-
-pub fn ar_accessories_enumerate_accessories_raw(@Objc2Runtime.Object, @Objc2Runtime.Block) -> Unit raise @Objc2Runtime.CocoaError
-
-pub fn ar_accessories_enumerate_accessories_raw_available() -> Bool
-
-pub fn ar_accessories_get_count(@Objc2Runtime.Object) -> UInt64 raise @Objc2Runtime.CocoaError
-
-pub fn ar_accessories_get_count_available() -> Bool
-
-pub fn ar_accessories_remove_accessories(@Objc2Runtime.Object, @Objc2Runtime.Object) -> Unit raise @Objc2Runtime.CocoaError
-
-pub fn ar_accessories_remove_accessories_available() -> Bool
-
-pub fn ar_accessories_remove_accessory(@Objc2Runtime.Object, @Objc2Runtime.Object) -> Unit raise @Objc2Runtime.CocoaError
-
-pub fn ar_accessories_remove_accessory_available() -> Bool
-
-pub fn ar_accessory_anchor_create() -> @Foundation.NSObject raise @Objc2Runtime.CocoaError
-
-pub fn ar_accessory_anchor_create_available() -> Bool
-
-pub fn ar_accessory_anchor_get_accessory(@Objc2Runtime.Object) -> @Foundation.NSObject raise @Objc2Runtime.CocoaError
-
-pub fn ar_accessory_anchor_get_accessory_available() -> Bool
-
-pub fn ar_accessory_anchor_get_anchor_from_location_transform_with_correction(@Objc2Runtime.Object, String, ArTransformCorrection) -> (Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double) raise @Objc2Runtime.CocoaError
-
-pub fn ar_accessory_anchor_get_anchor_from_location_transform_with_correction_available() -> Bool
-
-pub fn ar_accessory_anchor_get_angular_velocity(@Objc2Runtime.Object) -> (Double, Double, Double) raise @Objc2Runtime.CocoaError
-
-pub fn ar_accessory_anchor_get_angular_velocity_available() -> Bool
-
-pub fn ar_accessory_anchor_get_held_chirality(@Objc2Runtime.Object) -> ArAccessoryChirality raise @Objc2Runtime.CocoaError
-
-pub fn ar_accessory_anchor_get_held_chirality_available() -> Bool
-
-pub fn ar_accessory_anchor_get_identifier(@Objc2Runtime.Object, Bytes) -> Unit raise @Objc2Runtime.CocoaError
-
-pub fn ar_accessory_anchor_get_identifier_available() -> Bool
-
-pub fn ar_accessory_anchor_get_origin_from_anchor_transform(@Objc2Runtime.Object) -> (Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double) raise @Objc2Runtime.CocoaError
-
-pub fn ar_accessory_anchor_get_origin_from_anchor_transform_available() -> Bool
-
-pub fn ar_accessory_anchor_get_origin_from_anchor_transform_with_correction(@Objc2Runtime.Object, ArTransformCorrection) -> (Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double) raise @Objc2Runtime.CocoaError
-
-pub fn ar_accessory_anchor_get_origin_from_anchor_transform_with_correction_available() -> Bool
-
-pub fn ar_accessory_anchor_get_timestamp(@Objc2Runtime.Object) -> Double raise @Objc2Runtime.CocoaError
-
-pub fn ar_accessory_anchor_get_timestamp_available() -> Bool
-
-pub fn ar_accessory_anchor_get_tracking_state(@Objc2Runtime.Object) -> ArAccessoryAnchorTrackingState raise @Objc2Runtime.CocoaError
-
-pub fn ar_accessory_anchor_get_tracking_state_available() -> Bool
-
-pub fn ar_accessory_anchor_get_velocity(@Objc2Runtime.Object) -> (Double, Double, Double) raise @Objc2Runtime.CocoaError
-
-pub fn ar_accessory_anchor_get_velocity_available() -> Bool
-
-pub fn ar_accessory_anchor_is_equal_to_accessory_anchor(@Objc2Runtime.Object?, @Objc2Runtime.Object?) -> Bool raise @Objc2Runtime.CocoaError
-
-pub fn ar_accessory_anchor_is_equal_to_accessory_anchor_available() -> Bool
-
-pub fn ar_accessory_anchor_is_held(@Objc2Runtime.Object) -> Bool raise @Objc2Runtime.CocoaError
-
-pub fn ar_accessory_anchor_is_held_available() -> Bool
-
-pub fn ar_accessory_anchor_is_tracked(@Objc2Runtime.Object) -> Bool raise @Objc2Runtime.CocoaError
-
-pub fn ar_accessory_anchor_is_tracked_available() -> Bool
 
 pub let ar_accessory_anchor_tracking_state_orientation_tracked : Int64
 
@@ -333,21 +245,9 @@ pub let ar_accessory_anchor_tracking_state_position_orientation_tracked_low_accu
 
 pub let ar_accessory_anchor_tracking_state_untracked : Int64
 
-pub fn ar_accessory_anchors_enumerate_anchors(@Objc2Runtime.Object, (@Objc2Runtime.Object) -> Bool) -> Unit raise @Objc2Runtime.CocoaError
-
-pub fn ar_accessory_anchors_enumerate_anchors_available() -> Bool
-
 pub fn ar_accessory_anchors_enumerate_anchors_f(@Objc2Runtime.Object, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> Unit raise @Objc2Runtime.CocoaError
 
 pub fn ar_accessory_anchors_enumerate_anchors_f_available() -> Bool
-
-pub fn ar_accessory_anchors_enumerate_anchors_raw(@Objc2Runtime.Object, @Objc2Runtime.Block) -> Unit raise @Objc2Runtime.CocoaError
-
-pub fn ar_accessory_anchors_enumerate_anchors_raw_available() -> Bool
-
-pub fn ar_accessory_anchors_get_count(@Objc2Runtime.Object) -> UInt64 raise @Objc2Runtime.CocoaError
-
-pub fn ar_accessory_anchors_get_count_available() -> Bool
 
 pub let ar_accessory_chirality_left : Int64
 
@@ -355,49 +255,9 @@ pub let ar_accessory_chirality_right : Int64
 
 pub let ar_accessory_chirality_unspecified : Int64
 
-pub fn ar_accessory_copy_location_names(@Objc2Runtime.Object) -> @Foundation.NSObject raise @Objc2Runtime.CocoaError
-
-pub fn ar_accessory_copy_location_names_available() -> Bool
-
-pub fn ar_accessory_get_identifier(@Objc2Runtime.Object, Bytes) -> Unit raise @Objc2Runtime.CocoaError
-
-pub fn ar_accessory_get_identifier_available() -> Bool
-
-pub fn ar_accessory_get_inherent_chirality(@Objc2Runtime.Object) -> ArAccessoryChirality raise @Objc2Runtime.CocoaError
-
-pub fn ar_accessory_get_inherent_chirality_available() -> Bool
-
-pub fn ar_accessory_get_name(@Objc2Runtime.Object) -> Bytes raise @Objc2Runtime.CocoaError
-
-pub fn ar_accessory_get_name_available() -> Bool
-
-pub fn ar_accessory_get_source_device(@Objc2Runtime.Object) -> @GameController.GCDevice? raise @Objc2Runtime.CocoaError
-
-pub fn ar_accessory_get_source_device_available() -> Bool
-
-pub fn ar_accessory_get_source_type(@Objc2Runtime.Object) -> ArAccessorySourceType raise @Objc2Runtime.CocoaError
-
-pub fn ar_accessory_get_source_type_available() -> Bool
-
-pub fn ar_accessory_get_usdz_file_path(@Objc2Runtime.Object) -> @CoreFoundation.CFURL? raise @Objc2Runtime.CocoaError
-
-pub fn ar_accessory_get_usdz_file_path_available() -> Bool
-
-pub fn ar_accessory_is_equal_to_accessory(@Objc2Runtime.Object?, @Objc2Runtime.Object?) -> Bool raise @Objc2Runtime.CocoaError
-
-pub fn ar_accessory_is_equal_to_accessory_available() -> Bool
-
-pub fn ar_accessory_load_from_device(@GameController.GCDevice, (@GameController.GCDevice, Bool, @Objc2Runtime.Object?, @Objc2Runtime.Object?) -> Unit) -> Unit raise @Objc2Runtime.CocoaError
-
-pub fn ar_accessory_load_from_device_available() -> Bool
-
 pub fn ar_accessory_load_from_device_f(@GameController.GCDevice, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> Unit raise @Objc2Runtime.CocoaError
 
 pub fn ar_accessory_load_from_device_f_available() -> Bool
-
-pub fn ar_accessory_load_from_device_raw(@GameController.GCDevice, @Objc2Runtime.Block) -> Unit raise @Objc2Runtime.CocoaError
-
-pub fn ar_accessory_load_from_device_raw_available() -> Bool
 
 pub fn ar_accessory_location_name_aim() -> Bytes
 
@@ -407,99 +267,23 @@ pub fn ar_accessory_location_name_grip_surface() -> Bytes
 
 pub let ar_accessory_source_type_device : Int64
 
-pub fn ar_accessory_tracking_configuration_create() -> @Foundation.NSObject raise @Objc2Runtime.CocoaError
-
-pub fn ar_accessory_tracking_configuration_create_available() -> Bool
-
-pub fn ar_accessory_tracking_configuration_set_accessories(@Objc2Runtime.Object, @Objc2Runtime.Object) -> Unit raise @Objc2Runtime.CocoaError
-
-pub fn ar_accessory_tracking_configuration_set_accessories_available() -> Bool
-
 pub let ar_accessory_tracking_error_code_accessory_loading_failed : Int64
 
 pub let ar_accessory_tracking_error_code_update_accessories_failed : Int64
-
-pub fn ar_accessory_tracking_provider_create(@Objc2Runtime.Object) -> @Foundation.NSObject raise @Objc2Runtime.CocoaError
-
-pub fn ar_accessory_tracking_provider_create_available() -> Bool
-
-pub fn ar_accessory_tracking_provider_get_latest_anchors(@Objc2Runtime.Object) -> @Foundation.NSObject raise @Objc2Runtime.CocoaError
-
-pub fn ar_accessory_tracking_provider_get_latest_anchors_available() -> Bool
-
-pub fn ar_accessory_tracking_provider_get_required_authorization_type() -> ArAuthorizationType raise @Objc2Runtime.CocoaError
-
-pub fn ar_accessory_tracking_provider_get_required_authorization_type_available() -> Bool
-
-pub fn ar_accessory_tracking_provider_is_supported() -> Bool raise @Objc2Runtime.CocoaError
-
-pub fn ar_accessory_tracking_provider_is_supported_available() -> Bool
-
-pub fn ar_accessory_tracking_provider_predict_anchor_at_timestamp(@Objc2Runtime.Object, @Objc2Runtime.Object, Double, @Objc2Runtime.Object) -> Bool raise @Objc2Runtime.CocoaError
-
-pub fn ar_accessory_tracking_provider_predict_anchor_at_timestamp_available() -> Bool
-
-pub fn ar_accessory_tracking_provider_set_update_handler(@Objc2Runtime.Object, @Dispatch.DispatchQueue?, (@Objc2Runtime.Object, @Objc2Runtime.Object, @Objc2Runtime.Object) -> Unit) -> Unit raise @Objc2Runtime.CocoaError
-
-pub fn ar_accessory_tracking_provider_set_update_handler_available() -> Bool
 
 pub fn ar_accessory_tracking_provider_set_update_handler_f(@Objc2Runtime.Object, @Dispatch.DispatchQueue?, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> Unit raise @Objc2Runtime.CocoaError
 
 pub fn ar_accessory_tracking_provider_set_update_handler_f_available() -> Bool
 
-pub fn ar_accessory_tracking_provider_set_update_handler_raw(@Objc2Runtime.Object, @Dispatch.DispatchQueue?, @Objc2Runtime.Block) -> Unit raise @Objc2Runtime.CocoaError
-
-pub fn ar_accessory_tracking_provider_set_update_handler_raw_available() -> Bool
-
-pub fn ar_accessory_tracking_provider_update_accessories(@Objc2Runtime.Object, @Objc2Runtime.Object, (Bool, @Objc2Runtime.Object?) -> Unit) -> Unit raise @Objc2Runtime.CocoaError
-
-pub fn ar_accessory_tracking_provider_update_accessories_available() -> Bool
-
 pub fn ar_accessory_tracking_provider_update_accessories_f(@Objc2Runtime.Object, @Objc2Runtime.Object, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> Unit raise @Objc2Runtime.CocoaError
 
 pub fn ar_accessory_tracking_provider_update_accessories_f_available() -> Bool
 
-pub fn ar_accessory_tracking_provider_update_accessories_raw(@Objc2Runtime.Object, @Objc2Runtime.Object, @Objc2Runtime.Block) -> Unit raise @Objc2Runtime.CocoaError
-
-pub fn ar_accessory_tracking_provider_update_accessories_raw_available() -> Bool
-
-pub fn ar_anchor_get_identifier(@Objc2Runtime.Object, Bytes) -> Unit raise @Objc2Runtime.CocoaError
-
-pub fn ar_anchor_get_identifier_available() -> Bool
-
-pub fn ar_anchor_get_origin_from_anchor_transform(@Objc2Runtime.Object) -> (Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double) raise @Objc2Runtime.CocoaError
-
-pub fn ar_anchor_get_origin_from_anchor_transform_available() -> Bool
-
-pub fn ar_anchor_get_timestamp(@Objc2Runtime.Object) -> Double raise @Objc2Runtime.CocoaError
-
-pub fn ar_anchor_get_timestamp_available() -> Bool
-
 pub fn ar_anchor_is_nsobject_subclass() -> Bool
-
-pub fn ar_authorization_result_get_authorization_type(@Objc2Runtime.Object) -> ArAuthorizationType raise @Objc2Runtime.CocoaError
-
-pub fn ar_authorization_result_get_authorization_type_available() -> Bool
-
-pub fn ar_authorization_result_get_status(@Objc2Runtime.Object) -> ArAuthorizationStatus raise @Objc2Runtime.CocoaError
-
-pub fn ar_authorization_result_get_status_available() -> Bool
-
-pub fn ar_authorization_results_enumerate_results(@Objc2Runtime.Object, (@Objc2Runtime.Object) -> Bool) -> Unit raise @Objc2Runtime.CocoaError
-
-pub fn ar_authorization_results_enumerate_results_available() -> Bool
 
 pub fn ar_authorization_results_enumerate_results_f(@Objc2Runtime.Object, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> Unit raise @Objc2Runtime.CocoaError
 
 pub fn ar_authorization_results_enumerate_results_f_available() -> Bool
-
-pub fn ar_authorization_results_enumerate_results_raw(@Objc2Runtime.Object, @Objc2Runtime.Block) -> Unit raise @Objc2Runtime.CocoaError
-
-pub fn ar_authorization_results_enumerate_results_raw_available() -> Bool
-
-pub fn ar_authorization_results_get_count(@Objc2Runtime.Object) -> UInt64 raise @Objc2Runtime.CocoaError
-
-pub fn ar_authorization_results_get_count_available() -> Bool
 
 pub let ar_authorization_status_allowed : Int64
 
@@ -517,85 +301,13 @@ pub let ar_authorization_type_none : UInt64
 
 pub let ar_authorization_type_world_sensing : UInt64
 
-pub fn ar_barcode_anchor_copy_payload_data(@Objc2Runtime.Object) -> @Foundation.NSObject raise @Objc2Runtime.CocoaError
-
-pub fn ar_barcode_anchor_copy_payload_data_available() -> Bool
-
-pub fn ar_barcode_anchor_get_extent(@Objc2Runtime.Object) -> (Double, Double, Double) raise @Objc2Runtime.CocoaError
-
-pub fn ar_barcode_anchor_get_extent_available() -> Bool
-
-pub fn ar_barcode_anchor_get_identifier(@Objc2Runtime.Object, Bytes) -> Unit raise @Objc2Runtime.CocoaError
-
-pub fn ar_barcode_anchor_get_identifier_available() -> Bool
-
-pub fn ar_barcode_anchor_get_origin_from_anchor_transform(@Objc2Runtime.Object) -> (Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double) raise @Objc2Runtime.CocoaError
-
-pub fn ar_barcode_anchor_get_origin_from_anchor_transform_available() -> Bool
-
-pub fn ar_barcode_anchor_get_origin_from_anchor_transform_with_correction(@Objc2Runtime.Object, ArTransformCorrection) -> (Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double) raise @Objc2Runtime.CocoaError
-
-pub fn ar_barcode_anchor_get_origin_from_anchor_transform_with_correction_available() -> Bool
-
-pub fn ar_barcode_anchor_get_payload_string_value(@Objc2Runtime.Object) -> Bytes raise @Objc2Runtime.CocoaError
-
-pub fn ar_barcode_anchor_get_payload_string_value_available() -> Bool
-
-pub fn ar_barcode_anchor_get_symbology(@Objc2Runtime.Object) -> ArBarcodeDetectionSymbology raise @Objc2Runtime.CocoaError
-
-pub fn ar_barcode_anchor_get_symbology_available() -> Bool
-
-pub fn ar_barcode_anchor_get_timestamp(@Objc2Runtime.Object) -> Double raise @Objc2Runtime.CocoaError
-
-pub fn ar_barcode_anchor_get_timestamp_available() -> Bool
-
-pub fn ar_barcode_anchors_enumerate_anchors(@Objc2Runtime.Object, (@Objc2Runtime.Object) -> Bool) -> Unit raise @Objc2Runtime.CocoaError
-
-pub fn ar_barcode_anchors_enumerate_anchors_available() -> Bool
-
 pub fn ar_barcode_anchors_enumerate_anchors_f(@Objc2Runtime.Object, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> Unit raise @Objc2Runtime.CocoaError
 
 pub fn ar_barcode_anchors_enumerate_anchors_f_available() -> Bool
 
-pub fn ar_barcode_anchors_enumerate_anchors_raw(@Objc2Runtime.Object, @Objc2Runtime.Block) -> Unit raise @Objc2Runtime.CocoaError
-
-pub fn ar_barcode_anchors_enumerate_anchors_raw_available() -> Bool
-
-pub fn ar_barcode_anchors_get_count(@Objc2Runtime.Object) -> UInt64 raise @Objc2Runtime.CocoaError
-
-pub fn ar_barcode_anchors_get_count_available() -> Bool
-
-pub fn ar_barcode_detection_configuration_create() -> @Foundation.NSObject raise @Objc2Runtime.CocoaError
-
-pub fn ar_barcode_detection_configuration_create_available() -> Bool
-
-pub fn ar_barcode_detection_configuration_set_detection_symbology(@Objc2Runtime.Object, ArBarcodeDetectionSymbology) -> Unit raise @Objc2Runtime.CocoaError
-
-pub fn ar_barcode_detection_configuration_set_detection_symbology_available() -> Bool
-
-pub fn ar_barcode_detection_provider_create(@Objc2Runtime.Object) -> @Foundation.NSObject raise @Objc2Runtime.CocoaError
-
-pub fn ar_barcode_detection_provider_create_available() -> Bool
-
-pub fn ar_barcode_detection_provider_get_required_authorization_type() -> ArAuthorizationType raise @Objc2Runtime.CocoaError
-
-pub fn ar_barcode_detection_provider_get_required_authorization_type_available() -> Bool
-
-pub fn ar_barcode_detection_provider_is_supported() -> Bool raise @Objc2Runtime.CocoaError
-
-pub fn ar_barcode_detection_provider_is_supported_available() -> Bool
-
-pub fn ar_barcode_detection_provider_set_update_handler(@Objc2Runtime.Object, @Dispatch.DispatchQueue?, (@Objc2Runtime.Object, @Objc2Runtime.Object, @Objc2Runtime.Object) -> Unit) -> Unit raise @Objc2Runtime.CocoaError
-
-pub fn ar_barcode_detection_provider_set_update_handler_available() -> Bool
-
 pub fn ar_barcode_detection_provider_set_update_handler_f(@Objc2Runtime.Object, @Dispatch.DispatchQueue?, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> Unit raise @Objc2Runtime.CocoaError
 
 pub fn ar_barcode_detection_provider_set_update_handler_f_available() -> Bool
-
-pub fn ar_barcode_detection_provider_set_update_handler_raw(@Objc2Runtime.Object, @Dispatch.DispatchQueue?, @Objc2Runtime.Block) -> Unit raise @Objc2Runtime.CocoaError
-
-pub fn ar_barcode_detection_provider_set_update_handler_raw_available() -> Bool
 
 pub let ar_barcode_detection_symbology_aztec : UInt64
 
@@ -751,109 +463,13 @@ pub fn ar_blend_shape_location_nose_sneer_right() -> String?
 
 pub fn ar_blend_shape_location_tongue_out() -> String?
 
-pub fn ar_camera_frame_get_frame_sample(@Objc2Runtime.Object, ArCameraPosition) -> @Foundation.NSObject? raise @Objc2Runtime.CocoaError
-
-pub fn ar_camera_frame_get_frame_sample_available() -> Bool
-
-pub fn ar_camera_frame_get_frame_samples(@Objc2Runtime.Object) -> @Foundation.NSObject raise @Objc2Runtime.CocoaError
-
-pub fn ar_camera_frame_get_frame_samples_available() -> Bool
-
-pub fn ar_camera_frame_get_primary_frame_sample(@Objc2Runtime.Object) -> @Foundation.NSObject raise @Objc2Runtime.CocoaError
-
-pub fn ar_camera_frame_get_primary_frame_sample_available() -> Bool
-
-pub fn ar_camera_frame_is_equal_to_camera_frame(@Objc2Runtime.Object?, @Objc2Runtime.Object?) -> Bool raise @Objc2Runtime.CocoaError
-
-pub fn ar_camera_frame_is_equal_to_camera_frame_available() -> Bool
-
-pub fn ar_camera_frame_parameters_get_camera_position(@Objc2Runtime.Object) -> ArCameraPosition raise @Objc2Runtime.CocoaError
-
-pub fn ar_camera_frame_parameters_get_camera_position_available() -> Bool
-
-pub fn ar_camera_frame_parameters_get_camera_type(@Objc2Runtime.Object) -> ArCameraType raise @Objc2Runtime.CocoaError
-
-pub fn ar_camera_frame_parameters_get_camera_type_available() -> Bool
-
-pub fn ar_camera_frame_parameters_get_capture_timestamp(@Objc2Runtime.Object) -> Double raise @Objc2Runtime.CocoaError
-
-pub fn ar_camera_frame_parameters_get_capture_timestamp_available() -> Bool
-
-pub fn ar_camera_frame_parameters_get_color_temperature(@Objc2Runtime.Object) -> UInt32 raise @Objc2Runtime.CocoaError
-
-pub fn ar_camera_frame_parameters_get_color_temperature_available() -> Bool
-
-pub fn ar_camera_frame_parameters_get_exposure_duration(@Objc2Runtime.Object) -> Double raise @Objc2Runtime.CocoaError
-
-pub fn ar_camera_frame_parameters_get_exposure_duration_available() -> Bool
-
-pub fn ar_camera_frame_parameters_get_extrinsics(@Objc2Runtime.Object) -> (Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double) raise @Objc2Runtime.CocoaError
-
-pub fn ar_camera_frame_parameters_get_extrinsics_available() -> Bool
-
-pub fn ar_camera_frame_parameters_get_intrinsics(@Objc2Runtime.Object) -> (Double, Double, Double, Double, Double, Double, Double, Double, Double) raise @Objc2Runtime.CocoaError
-
-pub fn ar_camera_frame_parameters_get_intrinsics_available() -> Bool
-
-pub fn ar_camera_frame_parameters_get_mid_exposure_timestamp(@Objc2Runtime.Object) -> Double raise @Objc2Runtime.CocoaError
-
-pub fn ar_camera_frame_parameters_get_mid_exposure_timestamp_available() -> Bool
-
-pub fn ar_camera_frame_parameters_is_equal_to_camera_frame_parameters(@Objc2Runtime.Object?, @Objc2Runtime.Object?) -> Bool raise @Objc2Runtime.CocoaError
-
-pub fn ar_camera_frame_parameters_is_equal_to_camera_frame_parameters_available() -> Bool
-
-pub fn ar_camera_frame_provider_create() -> @Foundation.NSObject raise @Objc2Runtime.CocoaError
-
-pub fn ar_camera_frame_provider_create_available() -> Bool
-
-pub fn ar_camera_frame_provider_get_required_authorization_type() -> ArAuthorizationType raise @Objc2Runtime.CocoaError
-
-pub fn ar_camera_frame_provider_get_required_authorization_type_available() -> Bool
-
-pub fn ar_camera_frame_provider_is_supported() -> Bool raise @Objc2Runtime.CocoaError
-
-pub fn ar_camera_frame_provider_is_supported_available() -> Bool
-
-pub fn ar_camera_frame_provider_set_update_handler(@Objc2Runtime.Object, @Objc2Runtime.Object, @Dispatch.DispatchQueue?, (@Objc2Runtime.Object) -> Unit) -> Unit raise @Objc2Runtime.CocoaError
-
-pub fn ar_camera_frame_provider_set_update_handler_available() -> Bool
-
 pub fn ar_camera_frame_provider_set_update_handler_f(@Objc2Runtime.Object, @Objc2Runtime.Object, @Dispatch.DispatchQueue?, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> Unit raise @Objc2Runtime.CocoaError
 
 pub fn ar_camera_frame_provider_set_update_handler_f_available() -> Bool
 
-pub fn ar_camera_frame_provider_set_update_handler_raw(@Objc2Runtime.Object, @Objc2Runtime.Object, @Dispatch.DispatchQueue?, @Objc2Runtime.Block) -> Unit raise @Objc2Runtime.CocoaError
-
-pub fn ar_camera_frame_provider_set_update_handler_raw_available() -> Bool
-
-pub fn ar_camera_frame_sample_get_camera_frame_parameters(@Objc2Runtime.Object) -> @Foundation.NSObject raise @Objc2Runtime.CocoaError
-
-pub fn ar_camera_frame_sample_get_camera_frame_parameters_available() -> Bool
-
-pub fn ar_camera_frame_sample_get_pixel_buffer(@Objc2Runtime.Object) -> @CoreVideo.CVPixelBuffer raise @Objc2Runtime.CocoaError
-
-pub fn ar_camera_frame_sample_get_pixel_buffer_available() -> Bool
-
-pub fn ar_camera_frame_sample_is_equal_to_camera_frame_sample(@Objc2Runtime.Object?, @Objc2Runtime.Object?) -> Bool raise @Objc2Runtime.CocoaError
-
-pub fn ar_camera_frame_sample_is_equal_to_camera_frame_sample_available() -> Bool
-
-pub fn ar_camera_frame_samples_enumerate_frame_samples(@Objc2Runtime.Object, (@Objc2Runtime.Object) -> Bool) -> Unit raise @Objc2Runtime.CocoaError
-
-pub fn ar_camera_frame_samples_enumerate_frame_samples_available() -> Bool
-
 pub fn ar_camera_frame_samples_enumerate_frame_samples_f(@Objc2Runtime.Object, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> Unit raise @Objc2Runtime.CocoaError
 
 pub fn ar_camera_frame_samples_enumerate_frame_samples_f_available() -> Bool
-
-pub fn ar_camera_frame_samples_enumerate_frame_samples_raw(@Objc2Runtime.Object, @Objc2Runtime.Block) -> Unit raise @Objc2Runtime.CocoaError
-
-pub fn ar_camera_frame_samples_enumerate_frame_samples_raw_available() -> Bool
-
-pub fn ar_camera_frame_samples_get_count(@Objc2Runtime.Object) -> UInt64 raise @Objc2Runtime.CocoaError
-
-pub fn ar_camera_frame_samples_get_count_available() -> Bool
 
 pub let ar_camera_position_left : UInt16
 
@@ -863,65 +479,9 @@ pub let ar_camera_rectification_type_mono : Int64
 
 pub let ar_camera_rectification_type_stereo_corrected : Int64
 
-pub fn ar_camera_region_anchor_create_with_parameters((Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double), Double, Double, ArCameraRegionCameraEnhancement) -> @Foundation.NSObject raise @Objc2Runtime.CocoaError
-
-pub fn ar_camera_region_anchor_create_with_parameters_available() -> Bool
-
-pub fn ar_camera_region_anchor_get_camera_enhancement(@Objc2Runtime.Object) -> ArCameraRegionCameraEnhancement raise @Objc2Runtime.CocoaError
-
-pub fn ar_camera_region_anchor_get_camera_enhancement_available() -> Bool
-
-pub fn ar_camera_region_anchor_get_height(@Objc2Runtime.Object) -> Double raise @Objc2Runtime.CocoaError
-
-pub fn ar_camera_region_anchor_get_height_available() -> Bool
-
-pub fn ar_camera_region_anchor_get_identifier(@Objc2Runtime.Object, Bytes) -> Unit raise @Objc2Runtime.CocoaError
-
-pub fn ar_camera_region_anchor_get_identifier_available() -> Bool
-
-pub fn ar_camera_region_anchor_get_origin_from_anchor_transform(@Objc2Runtime.Object) -> (Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double) raise @Objc2Runtime.CocoaError
-
-pub fn ar_camera_region_anchor_get_origin_from_anchor_transform_available() -> Bool
-
-pub fn ar_camera_region_anchor_get_origin_from_anchor_transform_with_correction(@Objc2Runtime.Object, ArTransformCorrection) -> (Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double) raise @Objc2Runtime.CocoaError
-
-pub fn ar_camera_region_anchor_get_origin_from_anchor_transform_with_correction_available() -> Bool
-
-pub fn ar_camera_region_anchor_get_pixel_buffer(@Objc2Runtime.Object) -> @CoreVideo.CVPixelBuffer raise @Objc2Runtime.CocoaError
-
-pub fn ar_camera_region_anchor_get_pixel_buffer_available() -> Bool
-
-pub fn ar_camera_region_anchor_get_timestamp(@Objc2Runtime.Object) -> Double raise @Objc2Runtime.CocoaError
-
-pub fn ar_camera_region_anchor_get_timestamp_available() -> Bool
-
-pub fn ar_camera_region_anchor_get_width(@Objc2Runtime.Object) -> Double raise @Objc2Runtime.CocoaError
-
-pub fn ar_camera_region_anchor_get_width_available() -> Bool
-
-pub fn ar_camera_region_anchor_is_equal_to_camera_region_anchor(@Objc2Runtime.Object?, @Objc2Runtime.Object?) -> Bool raise @Objc2Runtime.CocoaError
-
-pub fn ar_camera_region_anchor_is_equal_to_camera_region_anchor_available() -> Bool
-
-pub fn ar_camera_region_anchors_enumerate_anchors(@Objc2Runtime.Object, (@Objc2Runtime.Object) -> Bool) -> Unit raise @Objc2Runtime.CocoaError
-
-pub fn ar_camera_region_anchors_enumerate_anchors_available() -> Bool
-
 pub fn ar_camera_region_anchors_enumerate_anchors_f(@Objc2Runtime.Object, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> Unit raise @Objc2Runtime.CocoaError
 
 pub fn ar_camera_region_anchors_enumerate_anchors_f_available() -> Bool
-
-pub fn ar_camera_region_anchors_enumerate_anchors_raw(@Objc2Runtime.Object, @Objc2Runtime.Block) -> Unit raise @Objc2Runtime.CocoaError
-
-pub fn ar_camera_region_anchors_enumerate_anchors_raw_available() -> Bool
-
-pub fn ar_camera_region_anchors_get_count(@Objc2Runtime.Object) -> UInt64 raise @Objc2Runtime.CocoaError
-
-pub fn ar_camera_region_anchors_get_count_available() -> Bool
-
-pub fn ar_camera_region_configuration_create() -> @Foundation.NSObject raise @Objc2Runtime.CocoaError
-
-pub fn ar_camera_region_configuration_create_available() -> Bool
 
 pub let ar_camera_region_contrast_and_vibrancy : Int64
 
@@ -931,149 +491,29 @@ pub let ar_camera_region_error_code_anchor_max_limit_reached : Int64
 
 pub let ar_camera_region_error_code_remove_anchor_failed : Int64
 
-pub fn ar_camera_region_provider_add_camera_region_anchor(@Objc2Runtime.Object, @Objc2Runtime.Object, (@Objc2Runtime.Object, Bool, @Objc2Runtime.Object?) -> Unit) -> Unit raise @Objc2Runtime.CocoaError
-
-pub fn ar_camera_region_provider_add_camera_region_anchor_available() -> Bool
-
 pub fn ar_camera_region_provider_add_camera_region_anchor_f(@Objc2Runtime.Object, @Objc2Runtime.Object, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> Unit raise @Objc2Runtime.CocoaError
 
 pub fn ar_camera_region_provider_add_camera_region_anchor_f_available() -> Bool
-
-pub fn ar_camera_region_provider_add_camera_region_anchor_raw(@Objc2Runtime.Object, @Objc2Runtime.Object, @Objc2Runtime.Block) -> Unit raise @Objc2Runtime.CocoaError
-
-pub fn ar_camera_region_provider_add_camera_region_anchor_raw_available() -> Bool
-
-pub fn ar_camera_region_provider_create(@Objc2Runtime.Object) -> @Foundation.NSObject raise @Objc2Runtime.CocoaError
-
-pub fn ar_camera_region_provider_create_available() -> Bool
-
-pub fn ar_camera_region_provider_get_required_authorization_type() -> ArAuthorizationType raise @Objc2Runtime.CocoaError
-
-pub fn ar_camera_region_provider_get_required_authorization_type_available() -> Bool
-
-pub fn ar_camera_region_provider_is_supported() -> Bool raise @Objc2Runtime.CocoaError
-
-pub fn ar_camera_region_provider_is_supported_available() -> Bool
-
-pub fn ar_camera_region_provider_remove_camera_region_anchor(@Objc2Runtime.Object, @Objc2Runtime.Object, (@Objc2Runtime.Object, Bool, @Objc2Runtime.Object?) -> Unit) -> Unit raise @Objc2Runtime.CocoaError
-
-pub fn ar_camera_region_provider_remove_camera_region_anchor_available() -> Bool
 
 pub fn ar_camera_region_provider_remove_camera_region_anchor_f(@Objc2Runtime.Object, @Objc2Runtime.Object, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> Unit raise @Objc2Runtime.CocoaError
 
 pub fn ar_camera_region_provider_remove_camera_region_anchor_f_available() -> Bool
 
-pub fn ar_camera_region_provider_remove_camera_region_anchor_raw(@Objc2Runtime.Object, @Objc2Runtime.Object, @Objc2Runtime.Block) -> Unit raise @Objc2Runtime.CocoaError
-
-pub fn ar_camera_region_provider_remove_camera_region_anchor_raw_available() -> Bool
-
-pub fn ar_camera_region_provider_remove_camera_region_anchor_with_identifier(@Objc2Runtime.Object, Bytes, @Objc2Runtime.Block) -> Unit raise @Objc2Runtime.CocoaError
-
-pub fn ar_camera_region_provider_remove_camera_region_anchor_with_identifier_available() -> Bool
-
 pub fn ar_camera_region_provider_remove_camera_region_anchor_with_identifier_f(@Objc2Runtime.Object, Bytes, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> Unit raise @Objc2Runtime.CocoaError
 
 pub fn ar_camera_region_provider_remove_camera_region_anchor_with_identifier_f_available() -> Bool
-
-pub fn ar_camera_region_provider_set_update_handler_for_anchor_with_identifier(@Objc2Runtime.Object, Bytes, @Dispatch.DispatchQueue?, (@Objc2Runtime.Object?, @Objc2Runtime.Object?, @Objc2Runtime.Object?) -> Unit) -> Unit raise @Objc2Runtime.CocoaError
-
-pub fn ar_camera_region_provider_set_update_handler_for_anchor_with_identifier_available() -> Bool
 
 pub fn ar_camera_region_provider_set_update_handler_for_anchor_with_identifier_f(@Objc2Runtime.Object, Bytes, @Dispatch.DispatchQueue?, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> Unit raise @Objc2Runtime.CocoaError
 
 pub fn ar_camera_region_provider_set_update_handler_for_anchor_with_identifier_f_available() -> Bool
 
-pub fn ar_camera_region_provider_set_update_handler_for_anchor_with_identifier_raw(@Objc2Runtime.Object, Bytes, @Dispatch.DispatchQueue?, @Objc2Runtime.Block) -> Unit raise @Objc2Runtime.CocoaError
-
-pub fn ar_camera_region_provider_set_update_handler_for_anchor_with_identifier_raw_available() -> Bool
-
 pub let ar_camera_region_stabilization : Int64
 
 pub let ar_camera_type_main : Int64
 
-pub fn ar_camera_video_format_copy_supported_video_formats(ArCameraType, ArCameraPosition) -> @Foundation.NSObject raise @Objc2Runtime.CocoaError
-
-pub fn ar_camera_video_format_copy_supported_video_formats_available() -> Bool
-
-pub fn ar_camera_video_format_get_camera_position(@Objc2Runtime.Object) -> ArCameraPosition raise @Objc2Runtime.CocoaError
-
-pub fn ar_camera_video_format_get_camera_position_available() -> Bool
-
-pub fn ar_camera_video_format_get_camera_rectification_type(@Objc2Runtime.Object) -> ArCameraRectificationType raise @Objc2Runtime.CocoaError
-
-pub fn ar_camera_video_format_get_camera_rectification_type_available() -> Bool
-
-pub fn ar_camera_video_format_get_camera_type(@Objc2Runtime.Object) -> ArCameraType raise @Objc2Runtime.CocoaError
-
-pub fn ar_camera_video_format_get_camera_type_available() -> Bool
-
-pub fn ar_camera_video_format_get_frame_size(@Objc2Runtime.Object) -> @CoreFoundation.CGSize raise @Objc2Runtime.CocoaError
-
-pub fn ar_camera_video_format_get_frame_size_available() -> Bool
-
-pub fn ar_camera_video_format_get_maximum_frame_duration(@Objc2Runtime.Object) -> Double raise @Objc2Runtime.CocoaError
-
-pub fn ar_camera_video_format_get_maximum_frame_duration_available() -> Bool
-
-pub fn ar_camera_video_format_get_minimum_frame_duration(@Objc2Runtime.Object) -> Double raise @Objc2Runtime.CocoaError
-
-pub fn ar_camera_video_format_get_minimum_frame_duration_available() -> Bool
-
-pub fn ar_camera_video_format_get_pixel_format(@Objc2Runtime.Object) -> UInt32 raise @Objc2Runtime.CocoaError
-
-pub fn ar_camera_video_format_get_pixel_format_available() -> Bool
-
-pub fn ar_camera_video_format_is_equal_to_camera_video_format(@Objc2Runtime.Object?, @Objc2Runtime.Object?) -> Bool raise @Objc2Runtime.CocoaError
-
-pub fn ar_camera_video_format_is_equal_to_camera_video_format_available() -> Bool
-
-pub fn ar_camera_video_formats_enumerate_video_formats(@Objc2Runtime.Object, (@Objc2Runtime.Object) -> Bool) -> Unit raise @Objc2Runtime.CocoaError
-
-pub fn ar_camera_video_formats_enumerate_video_formats_available() -> Bool
-
 pub fn ar_camera_video_formats_enumerate_video_formats_f(@Objc2Runtime.Object, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> Unit raise @Objc2Runtime.CocoaError
 
 pub fn ar_camera_video_formats_enumerate_video_formats_f_available() -> Bool
-
-pub fn ar_camera_video_formats_enumerate_video_formats_raw(@Objc2Runtime.Object, @Objc2Runtime.Block) -> Unit raise @Objc2Runtime.CocoaError
-
-pub fn ar_camera_video_formats_enumerate_video_formats_raw_available() -> Bool
-
-pub fn ar_camera_video_formats_get_count(@Objc2Runtime.Object) -> UInt64 raise @Objc2Runtime.CocoaError
-
-pub fn ar_camera_video_formats_get_count_available() -> Bool
-
-pub fn ar_coordinate_space_data_copy_cfdata(@Objc2Runtime.Object) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFData]? raise @Objc2Runtime.CocoaError
-
-pub fn ar_coordinate_space_data_copy_cfdata_available() -> Bool
-
-pub fn ar_coordinate_space_data_copy_recipient_identifers(@Objc2Runtime.Object) -> @Foundation.NSObject raise @Objc2Runtime.CocoaError
-
-pub fn ar_coordinate_space_data_copy_recipient_identifers_available() -> Bool
-
-pub fn ar_coordinate_space_data_copy_recipient_identifiers(@Objc2Runtime.Object) -> @Foundation.NSObject raise @Objc2Runtime.CocoaError
-
-pub fn ar_coordinate_space_data_copy_recipient_identifiers_available() -> Bool
-
-pub fn[S : @CoreFoundation.AsCFData] ar_coordinate_space_data_create_from_cfdata(S) -> @Foundation.NSObject? raise @Objc2Runtime.CocoaError
-
-pub fn ar_coordinate_space_data_create_from_cfdata_available() -> Bool
-
-pub fn ar_data_get_bytes(@Objc2Runtime.Object) -> @Objc2Runtime.Ptr raise @Objc2Runtime.CocoaError
-
-pub fn ar_data_get_bytes_available() -> Bool
-
-pub fn ar_data_get_length(@Objc2Runtime.Object) -> UInt64 raise @Objc2Runtime.CocoaError
-
-pub fn ar_data_get_length_available() -> Bool
-
-pub fn ar_data_provider_get_required_authorization_type(@Objc2Runtime.Object) -> ArAuthorizationType raise @Objc2Runtime.CocoaError
-
-pub fn ar_data_provider_get_required_authorization_type_available() -> Bool
-
-pub fn ar_data_provider_get_state(@Objc2Runtime.Object) -> ArDataProviderState raise @Objc2Runtime.CocoaError
-
-pub fn ar_data_provider_get_state_available() -> Bool
 
 pub let ar_data_provider_state_initialized : Int64
 
@@ -1083,69 +523,9 @@ pub let ar_data_provider_state_running : Int64
 
 pub let ar_data_provider_state_stopped : Int64
 
-pub fn ar_data_providers_add_data_provider(@Objc2Runtime.Object, @Objc2Runtime.Object) -> Unit raise @Objc2Runtime.CocoaError
-
-pub fn ar_data_providers_add_data_provider_available() -> Bool
-
-pub fn ar_data_providers_add_data_providers(@Objc2Runtime.Object, @Objc2Runtime.Object) -> Unit raise @Objc2Runtime.CocoaError
-
-pub fn ar_data_providers_add_data_providers_available() -> Bool
-
-pub fn ar_data_providers_create() -> @Foundation.NSObject raise @Objc2Runtime.CocoaError
-
-pub fn ar_data_providers_create_available() -> Bool
-
-pub fn ar_data_providers_enumerate_data_providers(@Objc2Runtime.Object, (@Objc2Runtime.Object) -> Bool) -> Unit raise @Objc2Runtime.CocoaError
-
-pub fn ar_data_providers_enumerate_data_providers_available() -> Bool
-
 pub fn ar_data_providers_enumerate_data_providers_f(@Objc2Runtime.Object, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> Unit raise @Objc2Runtime.CocoaError
 
 pub fn ar_data_providers_enumerate_data_providers_f_available() -> Bool
-
-pub fn ar_data_providers_enumerate_data_providers_raw(@Objc2Runtime.Object, @Objc2Runtime.Block) -> Unit raise @Objc2Runtime.CocoaError
-
-pub fn ar_data_providers_enumerate_data_providers_raw_available() -> Bool
-
-pub fn ar_data_providers_get_count(@Objc2Runtime.Object) -> UInt64 raise @Objc2Runtime.CocoaError
-
-pub fn ar_data_providers_get_count_available() -> Bool
-
-pub fn ar_data_providers_remove_data_provider(@Objc2Runtime.Object, @Objc2Runtime.Object) -> Unit raise @Objc2Runtime.CocoaError
-
-pub fn ar_data_providers_remove_data_provider_available() -> Bool
-
-pub fn ar_data_providers_remove_data_providers(@Objc2Runtime.Object, @Objc2Runtime.Object) -> Unit raise @Objc2Runtime.CocoaError
-
-pub fn ar_data_providers_remove_data_providers_available() -> Bool
-
-pub fn ar_device_anchor_create() -> @Foundation.NSObject raise @Objc2Runtime.CocoaError
-
-pub fn ar_device_anchor_create_available() -> Bool
-
-pub fn ar_device_anchor_get_identifier(@Objc2Runtime.Object, Bytes) -> Unit raise @Objc2Runtime.CocoaError
-
-pub fn ar_device_anchor_get_identifier_available() -> Bool
-
-pub fn ar_device_anchor_get_origin_from_anchor_transform(@Objc2Runtime.Object) -> (Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double) raise @Objc2Runtime.CocoaError
-
-pub fn ar_device_anchor_get_origin_from_anchor_transform_available() -> Bool
-
-pub fn ar_device_anchor_get_origin_from_anchor_transform_with_correction(@Objc2Runtime.Object, ArTransformCorrection) -> (Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double) raise @Objc2Runtime.CocoaError
-
-pub fn ar_device_anchor_get_origin_from_anchor_transform_with_correction_available() -> Bool
-
-pub fn ar_device_anchor_get_timestamp(@Objc2Runtime.Object) -> Double raise @Objc2Runtime.CocoaError
-
-pub fn ar_device_anchor_get_timestamp_available() -> Bool
-
-pub fn ar_device_anchor_get_tracking_state(@Objc2Runtime.Object) -> ArDeviceAnchorTrackingState raise @Objc2Runtime.CocoaError
-
-pub fn ar_device_anchor_get_tracking_state_available() -> Bool
-
-pub fn ar_device_anchor_is_tracked(@Objc2Runtime.Object) -> Bool raise @Objc2Runtime.CocoaError
-
-pub fn ar_device_anchor_is_tracked_available() -> Bool
 
 pub let ar_device_anchor_query_status_failure : Int64
 
@@ -1173,237 +553,21 @@ pub let ar_device_fit_status_unknown : Int64
 
 pub let ar_device_fit_status_valid : Int64
 
-pub fn ar_environment_light_estimation_configuration_create() -> @Foundation.NSObject raise @Objc2Runtime.CocoaError
-
-pub fn ar_environment_light_estimation_configuration_create_available() -> Bool
-
-pub fn ar_environment_light_estimation_provider_create(@Objc2Runtime.Object) -> @Foundation.NSObject raise @Objc2Runtime.CocoaError
-
-pub fn ar_environment_light_estimation_provider_create_available() -> Bool
-
-pub fn ar_environment_light_estimation_provider_get_required_authorization_type() -> ArAuthorizationType raise @Objc2Runtime.CocoaError
-
-pub fn ar_environment_light_estimation_provider_get_required_authorization_type_available() -> Bool
-
-pub fn ar_environment_light_estimation_provider_is_supported() -> Bool raise @Objc2Runtime.CocoaError
-
-pub fn ar_environment_light_estimation_provider_is_supported_available() -> Bool
-
-pub fn ar_environment_light_estimation_provider_set_update_handler(@Objc2Runtime.Object, @Dispatch.DispatchQueue?, (@Objc2Runtime.Object, @Objc2Runtime.Object, @Objc2Runtime.Object) -> Unit) -> Unit raise @Objc2Runtime.CocoaError
-
-pub fn ar_environment_light_estimation_provider_set_update_handler_available() -> Bool
-
 pub fn ar_environment_light_estimation_provider_set_update_handler_f(@Objc2Runtime.Object, @Dispatch.DispatchQueue?, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> Unit raise @Objc2Runtime.CocoaError
 
 pub fn ar_environment_light_estimation_provider_set_update_handler_f_available() -> Bool
-
-pub fn ar_environment_light_estimation_provider_set_update_handler_raw(@Objc2Runtime.Object, @Dispatch.DispatchQueue?, @Objc2Runtime.Block) -> Unit raise @Objc2Runtime.CocoaError
-
-pub fn ar_environment_light_estimation_provider_set_update_handler_raw_available() -> Bool
-
-pub fn ar_environment_probe_anchor_get_camera_scale_reference(@Objc2Runtime.Object) -> Double raise @Objc2Runtime.CocoaError
-
-pub fn ar_environment_probe_anchor_get_camera_scale_reference_available() -> Bool
-
-pub fn ar_environment_probe_anchor_get_environment_texture(@Objc2Runtime.Object) -> @Metal.MTLTexture? raise @Objc2Runtime.CocoaError
-
-pub fn ar_environment_probe_anchor_get_environment_texture_available() -> Bool
-
-pub fn ar_environment_probe_anchor_get_identifier(@Objc2Runtime.Object, Bytes) -> Unit raise @Objc2Runtime.CocoaError
-
-pub fn ar_environment_probe_anchor_get_identifier_available() -> Bool
-
-pub fn ar_environment_probe_anchor_get_origin_from_anchor_transform(@Objc2Runtime.Object) -> (Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double) raise @Objc2Runtime.CocoaError
-
-pub fn ar_environment_probe_anchor_get_origin_from_anchor_transform_available() -> Bool
-
-pub fn ar_environment_probe_anchor_get_origin_from_anchor_transform_with_correction(@Objc2Runtime.Object, ArTransformCorrection) -> (Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double) raise @Objc2Runtime.CocoaError
-
-pub fn ar_environment_probe_anchor_get_origin_from_anchor_transform_with_correction_available() -> Bool
-
-pub fn ar_environment_probe_anchor_get_timestamp(@Objc2Runtime.Object) -> Double raise @Objc2Runtime.CocoaError
-
-pub fn ar_environment_probe_anchor_get_timestamp_available() -> Bool
-
-pub fn ar_environment_probe_anchor_is_equal_to_environment_probe_anchor(@Objc2Runtime.Object?, @Objc2Runtime.Object?) -> Bool raise @Objc2Runtime.CocoaError
-
-pub fn ar_environment_probe_anchor_is_equal_to_environment_probe_anchor_available() -> Bool
-
-pub fn ar_environment_probe_anchors_enumerate_anchors(@Objc2Runtime.Object, (@Objc2Runtime.Object) -> Bool) -> Unit raise @Objc2Runtime.CocoaError
-
-pub fn ar_environment_probe_anchors_enumerate_anchors_available() -> Bool
 
 pub fn ar_environment_probe_anchors_enumerate_anchors_f(@Objc2Runtime.Object, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> Unit raise @Objc2Runtime.CocoaError
 
 pub fn ar_environment_probe_anchors_enumerate_anchors_f_available() -> Bool
 
-pub fn ar_environment_probe_anchors_enumerate_anchors_raw(@Objc2Runtime.Object, @Objc2Runtime.Block) -> Unit raise @Objc2Runtime.CocoaError
-
-pub fn ar_environment_probe_anchors_enumerate_anchors_raw_available() -> Bool
-
-pub fn ar_environment_probe_anchors_get_count(@Objc2Runtime.Object) -> UInt64 raise @Objc2Runtime.CocoaError
-
-pub fn ar_environment_probe_anchors_get_count_available() -> Bool
-
-pub fn ar_error_copy_cf_error(@Objc2Runtime.Object) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFError]? raise @Objc2Runtime.CocoaError
-
-pub fn ar_error_copy_cf_error_available() -> Bool
-
 pub fn ar_error_domain() -> String?
 
 pub fn ar_error_domain_2() -> @CoreFoundation.CFString?
 
-pub fn ar_error_get_error_code(@Objc2Runtime.Object) -> Int64 raise @Objc2Runtime.CocoaError
-
-pub fn ar_error_get_error_code_available() -> Bool
-
-pub fn ar_field_of_view_anchor_get_identifier(@Objc2Runtime.Object, Bytes) -> Unit raise @Objc2Runtime.CocoaError
-
-pub fn ar_field_of_view_anchor_get_identifier_available() -> Bool
-
-pub fn ar_field_of_view_anchor_get_left_polygon_points(@Objc2Runtime.Object) -> @Foundation.NSObject raise @Objc2Runtime.CocoaError
-
-pub fn ar_field_of_view_anchor_get_left_polygon_points_available() -> Bool
-
-pub fn ar_field_of_view_anchor_get_origin_from_anchor_transform(@Objc2Runtime.Object) -> (Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double) raise @Objc2Runtime.CocoaError
-
-pub fn ar_field_of_view_anchor_get_origin_from_anchor_transform_available() -> Bool
-
-pub fn ar_field_of_view_anchor_get_origin_from_anchor_transform_with_correction(@Objc2Runtime.Object, ArTransformCorrection) -> (Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double) raise @Objc2Runtime.CocoaError
-
-pub fn ar_field_of_view_anchor_get_origin_from_anchor_transform_with_correction_available() -> Bool
-
-pub fn ar_field_of_view_anchor_get_right_polygon_points(@Objc2Runtime.Object) -> @Foundation.NSObject raise @Objc2Runtime.CocoaError
-
-pub fn ar_field_of_view_anchor_get_right_polygon_points_available() -> Bool
-
-pub fn ar_field_of_view_anchor_get_timestamp(@Objc2Runtime.Object) -> Double raise @Objc2Runtime.CocoaError
-
-pub fn ar_field_of_view_anchor_get_timestamp_available() -> Bool
-
-pub fn ar_field_of_view_anchor_is_equal_to_field_of_view_anchor(@Objc2Runtime.Object?, @Objc2Runtime.Object?) -> Bool raise @Objc2Runtime.CocoaError
-
-pub fn ar_field_of_view_anchor_is_equal_to_field_of_view_anchor_available() -> Bool
-
-pub fn ar_field_of_view_create_polygon(@Objc2Runtime.Object) -> @Foundation.NSObject raise @Objc2Runtime.CocoaError
-
-pub fn ar_field_of_view_create_polygon_available() -> Bool
-
-pub fn ar_field_of_view_create_preset_a() -> @Foundation.NSObject raise @Objc2Runtime.CocoaError
-
-pub fn ar_field_of_view_create_preset_a_available() -> Bool
-
-pub fn ar_field_of_view_create_preset_b() -> @Foundation.NSObject raise @Objc2Runtime.CocoaError
-
-pub fn ar_field_of_view_create_preset_b_available() -> Bool
-
-pub fn ar_field_of_view_create_preset_c() -> @Foundation.NSObject raise @Objc2Runtime.CocoaError
-
-pub fn ar_field_of_view_create_preset_c_available() -> Bool
-
-pub fn ar_field_of_view_create_preset_d() -> @Foundation.NSObject raise @Objc2Runtime.CocoaError
-
-pub fn ar_field_of_view_create_preset_d_available() -> Bool
-
-pub fn ar_field_of_view_is_valid(@Objc2Runtime.Object) -> Bool raise @Objc2Runtime.CocoaError
-
-pub fn ar_field_of_view_is_valid_available() -> Bool
-
-pub fn ar_geometry_element_get_buffer(@Objc2Runtime.Object) -> @Metal.MTLBuffer raise @Objc2Runtime.CocoaError
-
-pub fn ar_geometry_element_get_buffer_available() -> Bool
-
-pub fn ar_geometry_element_get_bytes_per_index(@Objc2Runtime.Object) -> UInt64 raise @Objc2Runtime.CocoaError
-
-pub fn ar_geometry_element_get_bytes_per_index_available() -> Bool
-
-pub fn ar_geometry_element_get_count(@Objc2Runtime.Object) -> UInt64 raise @Objc2Runtime.CocoaError
-
-pub fn ar_geometry_element_get_count_available() -> Bool
-
-pub fn ar_geometry_element_get_index_count_per_primitive(@Objc2Runtime.Object) -> UInt64 raise @Objc2Runtime.CocoaError
-
-pub fn ar_geometry_element_get_index_count_per_primitive_available() -> Bool
-
-pub fn ar_geometry_element_get_primitive_type(@Objc2Runtime.Object) -> ArGeometryPrimitiveType raise @Objc2Runtime.CocoaError
-
-pub fn ar_geometry_element_get_primitive_type_available() -> Bool
-
-pub fn ar_geometry_element_is_equal_to_geometry_element(@Objc2Runtime.Object?, @Objc2Runtime.Object?) -> Bool raise @Objc2Runtime.CocoaError
-
-pub fn ar_geometry_element_is_equal_to_geometry_element_available() -> Bool
-
 pub let ar_geometry_primitive_type_line : Int64
 
 pub let ar_geometry_primitive_type_triangle : Int64
-
-pub fn ar_geometry_source_get_buffer(@Objc2Runtime.Object) -> @Metal.MTLBuffer raise @Objc2Runtime.CocoaError
-
-pub fn ar_geometry_source_get_buffer_available() -> Bool
-
-pub fn ar_geometry_source_get_components_per_vector(@Objc2Runtime.Object) -> UInt64 raise @Objc2Runtime.CocoaError
-
-pub fn ar_geometry_source_get_components_per_vector_available() -> Bool
-
-pub fn ar_geometry_source_get_count(@Objc2Runtime.Object) -> UInt64 raise @Objc2Runtime.CocoaError
-
-pub fn ar_geometry_source_get_count_available() -> Bool
-
-pub fn ar_geometry_source_get_format(@Objc2Runtime.Object) -> @Metal.MTLVertexFormat raise @Objc2Runtime.CocoaError
-
-pub fn ar_geometry_source_get_format_available() -> Bool
-
-pub fn ar_geometry_source_get_offset(@Objc2Runtime.Object) -> UInt64 raise @Objc2Runtime.CocoaError
-
-pub fn ar_geometry_source_get_offset_available() -> Bool
-
-pub fn ar_geometry_source_get_stride(@Objc2Runtime.Object) -> UInt64 raise @Objc2Runtime.CocoaError
-
-pub fn ar_geometry_source_get_stride_available() -> Bool
-
-pub fn ar_geometry_source_is_equal_to_geometry_source(@Objc2Runtime.Object?, @Objc2Runtime.Object?) -> Bool raise @Objc2Runtime.CocoaError
-
-pub fn ar_geometry_source_is_equal_to_geometry_source_available() -> Bool
-
-pub fn ar_hand_anchor_create() -> @Foundation.NSObject raise @Objc2Runtime.CocoaError
-
-pub fn ar_hand_anchor_create_available() -> Bool
-
-pub fn ar_hand_anchor_get_chirality(@Objc2Runtime.Object) -> ArHandChirality raise @Objc2Runtime.CocoaError
-
-pub fn ar_hand_anchor_get_chirality_available() -> Bool
-
-pub fn ar_hand_anchor_get_fidelity(@Objc2Runtime.Object) -> ArHandFidelity raise @Objc2Runtime.CocoaError
-
-pub fn ar_hand_anchor_get_fidelity_available() -> Bool
-
-pub fn ar_hand_anchor_get_hand_skeleton(@Objc2Runtime.Object) -> @Foundation.NSObject? raise @Objc2Runtime.CocoaError
-
-pub fn ar_hand_anchor_get_hand_skeleton_available() -> Bool
-
-pub fn ar_hand_anchor_get_identifier(@Objc2Runtime.Object, Bytes) -> Unit raise @Objc2Runtime.CocoaError
-
-pub fn ar_hand_anchor_get_identifier_available() -> Bool
-
-pub fn ar_hand_anchor_get_origin_from_anchor_transform(@Objc2Runtime.Object) -> (Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double) raise @Objc2Runtime.CocoaError
-
-pub fn ar_hand_anchor_get_origin_from_anchor_transform_available() -> Bool
-
-pub fn ar_hand_anchor_get_origin_from_anchor_transform_with_correction(@Objc2Runtime.Object, ArTransformCorrection) -> (Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double) raise @Objc2Runtime.CocoaError
-
-pub fn ar_hand_anchor_get_origin_from_anchor_transform_with_correction_available() -> Bool
-
-pub fn ar_hand_anchor_get_timestamp(@Objc2Runtime.Object) -> Double raise @Objc2Runtime.CocoaError
-
-pub fn ar_hand_anchor_get_timestamp_available() -> Bool
-
-pub fn ar_hand_anchor_is_equal_to_hand_anchor(@Objc2Runtime.Object?, @Objc2Runtime.Object?) -> Bool raise @Objc2Runtime.CocoaError
-
-pub fn ar_hand_anchor_is_equal_to_hand_anchor_available() -> Bool
-
-pub fn ar_hand_anchor_is_tracked(@Objc2Runtime.Object) -> Bool raise @Objc2Runtime.CocoaError
-
-pub fn ar_hand_anchor_is_tracked_available() -> Bool
 
 pub let ar_hand_anchor_query_status_failure : Int64
 
@@ -1417,29 +581,7 @@ pub let ar_hand_fidelity_high : Int64
 
 pub let ar_hand_fidelity_nominal : Int64
 
-pub fn ar_hand_skeleton_create() -> @Foundation.NSObject raise @Objc2Runtime.CocoaError
-
-pub fn ar_hand_skeleton_create_available() -> Bool
-
-pub fn ar_hand_skeleton_enumerate_joints(@Objc2Runtime.Object, (@Objc2Runtime.Object) -> Bool) -> Unit raise @Objc2Runtime.CocoaError
-
-pub fn ar_hand_skeleton_enumerate_joints_available() -> Bool
-
 pub fn ar_hand_skeleton_enumerate_joints_f(@Objc2Runtime.Object, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> Unit
-
-pub fn ar_hand_skeleton_enumerate_joints_raw(@Objc2Runtime.Object, @Objc2Runtime.Block) -> Unit
-
-pub fn ar_hand_skeleton_get_joint_count(@Objc2Runtime.Object) -> UInt64 raise @Objc2Runtime.CocoaError
-
-pub fn ar_hand_skeleton_get_joint_count_available() -> Bool
-
-pub fn ar_hand_skeleton_get_joint_named(@Objc2Runtime.Object, ArHandSkeletonJointName) -> @Foundation.NSObject raise @Objc2Runtime.CocoaError
-
-pub fn ar_hand_skeleton_get_joint_named_available() -> Bool
-
-pub fn ar_hand_skeleton_is_equal_to_hand_skeleton(@Objc2Runtime.Object?, @Objc2Runtime.Object?) -> Bool raise @Objc2Runtime.CocoaError
-
-pub fn ar_hand_skeleton_is_equal_to_hand_skeleton_available() -> Bool
 
 pub let ar_hand_skeleton_joint_name_forearm_arm : UInt64
 
@@ -1495,163 +637,21 @@ pub let ar_hand_skeleton_joint_name_thumb_tip : UInt64
 
 pub let ar_hand_skeleton_joint_name_wrist : UInt64
 
-pub fn ar_hand_tracking_configuration_create() -> @Foundation.NSObject raise @Objc2Runtime.CocoaError
-
-pub fn ar_hand_tracking_configuration_create_available() -> Bool
-
-pub fn ar_hand_tracking_provider_create(@Objc2Runtime.Object) -> @Foundation.NSObject raise @Objc2Runtime.CocoaError
-
-pub fn ar_hand_tracking_provider_create_available() -> Bool
-
-pub fn ar_hand_tracking_provider_get_latest_anchors(@Objc2Runtime.Object, @Objc2Runtime.Object, @Objc2Runtime.Object) -> Bool
-
-pub fn ar_hand_tracking_provider_get_required_authorization_type() -> ArAuthorizationType raise @Objc2Runtime.CocoaError
-
-pub fn ar_hand_tracking_provider_get_required_authorization_type_available() -> Bool
-
-pub fn ar_hand_tracking_provider_is_supported() -> Bool
-
-pub fn ar_hand_tracking_provider_query_anchors_at_timestamp(@Objc2Runtime.Object, Double, @Objc2Runtime.Object, @Objc2Runtime.Object) -> ArHandAnchorQueryStatus raise @Objc2Runtime.CocoaError
-
-pub fn ar_hand_tracking_provider_query_anchors_at_timestamp_available() -> Bool
-
-pub fn ar_hand_tracking_provider_set_update_handler(@Objc2Runtime.Object, @Dispatch.DispatchQueue?, (@Objc2Runtime.Object, @Objc2Runtime.Object) -> Unit) -> Unit raise @Objc2Runtime.CocoaError
-
-pub fn ar_hand_tracking_provider_set_update_handler_available() -> Bool
-
 pub fn ar_hand_tracking_provider_set_update_handler_f(@Objc2Runtime.Object, @Dispatch.DispatchQueue?, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> Unit raise @Objc2Runtime.CocoaError
 
 pub fn ar_hand_tracking_provider_set_update_handler_f_available() -> Bool
-
-pub fn ar_hand_tracking_provider_set_update_handler_raw(@Objc2Runtime.Object, @Dispatch.DispatchQueue?, @Objc2Runtime.Block) -> Unit raise @Objc2Runtime.CocoaError
-
-pub fn ar_hand_tracking_provider_set_update_handler_raw_available() -> Bool
-
-pub fn ar_identifiers_enumerate_identifiers(@Objc2Runtime.Object, @Objc2Runtime.Block) -> Unit raise @Objc2Runtime.CocoaError
-
-pub fn ar_identifiers_enumerate_identifiers_available() -> Bool
 
 pub fn ar_identifiers_enumerate_identifiers_f(@Objc2Runtime.Object, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> Unit raise @Objc2Runtime.CocoaError
 
 pub fn ar_identifiers_enumerate_identifiers_f_available() -> Bool
 
-pub fn ar_identifiers_get_count(@Objc2Runtime.Object) -> UInt64 raise @Objc2Runtime.CocoaError
-
-pub fn ar_identifiers_get_count_available() -> Bool
-
-pub fn ar_identifiers_is_equal_to_identifiers(@Objc2Runtime.Object?, @Objc2Runtime.Object?) -> Bool raise @Objc2Runtime.CocoaError
-
-pub fn ar_identifiers_is_equal_to_identifiers_available() -> Bool
-
-pub fn ar_image_anchor_get_estimated_scale_factor(@Objc2Runtime.Object) -> Double
-
-pub fn ar_image_anchor_get_identifier(@Objc2Runtime.Object, Bytes) -> Unit raise @Objc2Runtime.CocoaError
-
-pub fn ar_image_anchor_get_identifier_available() -> Bool
-
-pub fn ar_image_anchor_get_origin_from_anchor_transform(@Objc2Runtime.Object) -> (Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double) raise @Objc2Runtime.CocoaError
-
-pub fn ar_image_anchor_get_origin_from_anchor_transform_available() -> Bool
-
-pub fn ar_image_anchor_get_origin_from_anchor_transform_with_correction(@Objc2Runtime.Object, ArTransformCorrection) -> (Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double) raise @Objc2Runtime.CocoaError
-
-pub fn ar_image_anchor_get_origin_from_anchor_transform_with_correction_available() -> Bool
-
-pub fn ar_image_anchor_get_reference_image(@Objc2Runtime.Object) -> @Foundation.NSObject raise @Objc2Runtime.CocoaError
-
-pub fn ar_image_anchor_get_reference_image_available() -> Bool
-
-pub fn ar_image_anchor_get_timestamp(@Objc2Runtime.Object) -> Double raise @Objc2Runtime.CocoaError
-
-pub fn ar_image_anchor_get_timestamp_available() -> Bool
-
-pub fn ar_image_anchor_is_equal_to_image_anchor(@Objc2Runtime.Object?, @Objc2Runtime.Object?) -> Bool raise @Objc2Runtime.CocoaError
-
-pub fn ar_image_anchor_is_equal_to_image_anchor_available() -> Bool
-
-pub fn ar_image_anchor_is_tracked(@Objc2Runtime.Object) -> Bool raise @Objc2Runtime.CocoaError
-
-pub fn ar_image_anchor_is_tracked_available() -> Bool
-
-pub fn ar_image_anchors_enumerate_anchors(@Objc2Runtime.Object, (@Objc2Runtime.Object) -> Bool) -> Unit raise @Objc2Runtime.CocoaError
-
-pub fn ar_image_anchors_enumerate_anchors_available() -> Bool
-
 pub fn ar_image_anchors_enumerate_anchors_f(@Objc2Runtime.Object, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> Unit
-
-pub fn ar_image_anchors_enumerate_anchors_raw(@Objc2Runtime.Object, @Objc2Runtime.Block) -> Unit
-
-pub fn ar_image_anchors_get_count(@Objc2Runtime.Object) -> UInt64 raise @Objc2Runtime.CocoaError
-
-pub fn ar_image_anchors_get_count_available() -> Bool
-
-pub fn ar_image_tracking_configuration_add_reference_images(@Objc2Runtime.Object, @Objc2Runtime.Object) -> Unit
-
-pub fn ar_image_tracking_configuration_create() -> @Foundation.NSObject raise @Objc2Runtime.CocoaError
-
-pub fn ar_image_tracking_configuration_create_available() -> Bool
-
-pub fn ar_image_tracking_provider_copy_all_image_anchors(@Objc2Runtime.Object) -> @Foundation.NSObject raise @Objc2Runtime.CocoaError
-
-pub fn ar_image_tracking_provider_copy_all_image_anchors_available() -> Bool
-
-pub fn ar_image_tracking_provider_create(@Objc2Runtime.Object) -> @Foundation.NSObject raise @Objc2Runtime.CocoaError
-
-pub fn ar_image_tracking_provider_create_available() -> Bool
-
-pub fn ar_image_tracking_provider_get_required_authorization_type() -> ArAuthorizationType raise @Objc2Runtime.CocoaError
-
-pub fn ar_image_tracking_provider_get_required_authorization_type_available() -> Bool
-
-pub fn ar_image_tracking_provider_is_supported() -> Bool
-
-pub fn ar_image_tracking_provider_set_update_handler(@Objc2Runtime.Object, @Dispatch.DispatchQueue?, (@Objc2Runtime.Object, @Objc2Runtime.Object, @Objc2Runtime.Object) -> Unit) -> Unit raise @Objc2Runtime.CocoaError
-
-pub fn ar_image_tracking_provider_set_update_handler_available() -> Bool
 
 pub fn ar_image_tracking_provider_set_update_handler_f(@Objc2Runtime.Object, @Dispatch.DispatchQueue?, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> Unit raise @Objc2Runtime.CocoaError
 
 pub fn ar_image_tracking_provider_set_update_handler_f_available() -> Bool
 
-pub fn ar_image_tracking_provider_set_update_handler_raw(@Objc2Runtime.Object, @Dispatch.DispatchQueue?, @Objc2Runtime.Block) -> Unit raise @Objc2Runtime.CocoaError
-
-pub fn ar_image_tracking_provider_set_update_handler_raw_available() -> Bool
-
-pub fn ar_mesh_anchor_get_geometry(@Objc2Runtime.Object) -> @Foundation.NSObject raise @Objc2Runtime.CocoaError
-
-pub fn ar_mesh_anchor_get_geometry_available() -> Bool
-
-pub fn ar_mesh_anchor_get_identifier(@Objc2Runtime.Object, Bytes) -> Unit raise @Objc2Runtime.CocoaError
-
-pub fn ar_mesh_anchor_get_identifier_available() -> Bool
-
-pub fn ar_mesh_anchor_get_origin_from_anchor_transform(@Objc2Runtime.Object) -> (Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double) raise @Objc2Runtime.CocoaError
-
-pub fn ar_mesh_anchor_get_origin_from_anchor_transform_available() -> Bool
-
-pub fn ar_mesh_anchor_get_origin_from_anchor_transform_with_correction(@Objc2Runtime.Object, ArTransformCorrection) -> (Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double) raise @Objc2Runtime.CocoaError
-
-pub fn ar_mesh_anchor_get_origin_from_anchor_transform_with_correction_available() -> Bool
-
-pub fn ar_mesh_anchor_get_timestamp(@Objc2Runtime.Object) -> Double raise @Objc2Runtime.CocoaError
-
-pub fn ar_mesh_anchor_get_timestamp_available() -> Bool
-
-pub fn ar_mesh_anchor_is_equal_to_mesh_anchor(@Objc2Runtime.Object?, @Objc2Runtime.Object?) -> Bool raise @Objc2Runtime.CocoaError
-
-pub fn ar_mesh_anchor_is_equal_to_mesh_anchor_available() -> Bool
-
-pub fn ar_mesh_anchors_enumerate_anchors(@Objc2Runtime.Object, (@Objc2Runtime.Object) -> Bool) -> Unit raise @Objc2Runtime.CocoaError
-
-pub fn ar_mesh_anchors_enumerate_anchors_available() -> Bool
-
 pub fn ar_mesh_anchors_enumerate_anchors_f(@Objc2Runtime.Object, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> Unit
-
-pub fn ar_mesh_anchors_enumerate_anchors_raw(@Objc2Runtime.Object, @Objc2Runtime.Block) -> Unit
-
-pub fn ar_mesh_anchors_get_count(@Objc2Runtime.Object) -> UInt64 raise @Objc2Runtime.CocoaError
-
-pub fn ar_mesh_anchors_get_count_available() -> Bool
 
 pub let ar_mesh_classification_bed : Int64
 
@@ -1681,187 +681,19 @@ pub let ar_mesh_classification_wall : Int64
 
 pub let ar_mesh_classification_window : Int64
 
-pub fn ar_mesh_geometries_enumerate_geometries(@Objc2Runtime.Object, (@Objc2Runtime.Object) -> Bool) -> Unit raise @Objc2Runtime.CocoaError
-
-pub fn ar_mesh_geometries_enumerate_geometries_available() -> Bool
-
 pub fn ar_mesh_geometries_enumerate_geometries_f(@Objc2Runtime.Object, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> Unit raise @Objc2Runtime.CocoaError
 
 pub fn ar_mesh_geometries_enumerate_geometries_f_available() -> Bool
-
-pub fn ar_mesh_geometries_enumerate_geometries_raw(@Objc2Runtime.Object, @Objc2Runtime.Block) -> Unit raise @Objc2Runtime.CocoaError
-
-pub fn ar_mesh_geometries_enumerate_geometries_raw_available() -> Bool
-
-pub fn ar_mesh_geometries_get_count(@Objc2Runtime.Object) -> UInt64 raise @Objc2Runtime.CocoaError
-
-pub fn ar_mesh_geometries_get_count_available() -> Bool
-
-pub fn ar_mesh_geometry_get_classification(@Objc2Runtime.Object) -> @Foundation.NSObject? raise @Objc2Runtime.CocoaError
-
-pub fn ar_mesh_geometry_get_classification_available() -> Bool
-
-pub fn ar_mesh_geometry_get_faces(@Objc2Runtime.Object) -> @Foundation.NSObject raise @Objc2Runtime.CocoaError
-
-pub fn ar_mesh_geometry_get_faces_available() -> Bool
-
-pub fn ar_mesh_geometry_get_normals(@Objc2Runtime.Object) -> @Foundation.NSObject raise @Objc2Runtime.CocoaError
-
-pub fn ar_mesh_geometry_get_normals_available() -> Bool
-
-pub fn ar_mesh_geometry_get_vertices(@Objc2Runtime.Object) -> @Foundation.NSObject raise @Objc2Runtime.CocoaError
-
-pub fn ar_mesh_geometry_get_vertices_available() -> Bool
-
-pub fn ar_mesh_geometry_is_equal_to_mesh_geometry(@Objc2Runtime.Object?, @Objc2Runtime.Object?) -> Bool raise @Objc2Runtime.CocoaError
-
-pub fn ar_mesh_geometry_is_equal_to_mesh_geometry_available() -> Bool
-
-pub fn ar_object_anchor_get_bounding_box(@Objc2Runtime.Object) -> @Foundation.NSObject raise @Objc2Runtime.CocoaError
-
-pub fn ar_object_anchor_get_bounding_box_available() -> Bool
-
-pub fn ar_object_anchor_get_identifier(@Objc2Runtime.Object, Bytes) -> Unit raise @Objc2Runtime.CocoaError
-
-pub fn ar_object_anchor_get_identifier_available() -> Bool
-
-pub fn ar_object_anchor_get_origin_from_anchor_transform(@Objc2Runtime.Object) -> (Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double) raise @Objc2Runtime.CocoaError
-
-pub fn ar_object_anchor_get_origin_from_anchor_transform_available() -> Bool
-
-pub fn ar_object_anchor_get_origin_from_anchor_transform_with_correction(@Objc2Runtime.Object, ArTransformCorrection) -> (Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double) raise @Objc2Runtime.CocoaError
-
-pub fn ar_object_anchor_get_origin_from_anchor_transform_with_correction_available() -> Bool
-
-pub fn ar_object_anchor_get_reference_object(@Objc2Runtime.Object) -> @Foundation.NSObject raise @Objc2Runtime.CocoaError
-
-pub fn ar_object_anchor_get_reference_object_available() -> Bool
-
-pub fn ar_object_anchor_get_timestamp(@Objc2Runtime.Object) -> Double raise @Objc2Runtime.CocoaError
-
-pub fn ar_object_anchor_get_timestamp_available() -> Bool
-
-pub fn ar_object_anchor_is_equal_to_object_anchor(@Objc2Runtime.Object?, @Objc2Runtime.Object?) -> Bool raise @Objc2Runtime.CocoaError
-
-pub fn ar_object_anchor_is_equal_to_object_anchor_available() -> Bool
-
-pub fn ar_object_anchor_is_tracked(@Objc2Runtime.Object) -> Bool raise @Objc2Runtime.CocoaError
-
-pub fn ar_object_anchor_is_tracked_available() -> Bool
-
-pub fn ar_object_anchors_enumerate_anchors(@Objc2Runtime.Object, (@Objc2Runtime.Object) -> Bool) -> Unit raise @Objc2Runtime.CocoaError
-
-pub fn ar_object_anchors_enumerate_anchors_available() -> Bool
 
 pub fn ar_object_anchors_enumerate_anchors_f(@Objc2Runtime.Object, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> Unit raise @Objc2Runtime.CocoaError
 
 pub fn ar_object_anchors_enumerate_anchors_f_available() -> Bool
 
-pub fn ar_object_anchors_enumerate_anchors_raw(@Objc2Runtime.Object, @Objc2Runtime.Block) -> Unit raise @Objc2Runtime.CocoaError
-
-pub fn ar_object_anchors_enumerate_anchors_raw_available() -> Bool
-
-pub fn ar_object_anchors_get_count(@Objc2Runtime.Object) -> UInt64 raise @Objc2Runtime.CocoaError
-
-pub fn ar_object_anchors_get_count_available() -> Bool
-
-pub fn ar_object_axis_aligned_bounding_box_get_center(@Objc2Runtime.Object) -> (Double, Double, Double) raise @Objc2Runtime.CocoaError
-
-pub fn ar_object_axis_aligned_bounding_box_get_center_available() -> Bool
-
-pub fn ar_object_axis_aligned_bounding_box_get_extent(@Objc2Runtime.Object) -> (Double, Double, Double) raise @Objc2Runtime.CocoaError
-
-pub fn ar_object_axis_aligned_bounding_box_get_extent_available() -> Bool
-
-pub fn ar_object_axis_aligned_bounding_box_get_max(@Objc2Runtime.Object) -> (Double, Double, Double) raise @Objc2Runtime.CocoaError
-
-pub fn ar_object_axis_aligned_bounding_box_get_max_available() -> Bool
-
-pub fn ar_object_axis_aligned_bounding_box_get_min(@Objc2Runtime.Object) -> (Double, Double, Double) raise @Objc2Runtime.CocoaError
-
-pub fn ar_object_axis_aligned_bounding_box_get_min_available() -> Bool
-
-pub fn ar_object_axis_aligned_bounding_box_is_equal_to_bounding_box(@Objc2Runtime.Object?, @Objc2Runtime.Object?) -> Bool raise @Objc2Runtime.CocoaError
-
-pub fn ar_object_axis_aligned_bounding_box_is_equal_to_bounding_box_available() -> Bool
-
-pub fn ar_object_tracking_configuration_add_reference_objects(@Objc2Runtime.Object, @Objc2Runtime.Object) -> Unit raise @Objc2Runtime.CocoaError
-
-pub fn ar_object_tracking_configuration_add_reference_objects_available() -> Bool
-
-pub fn ar_object_tracking_configuration_create() -> @Foundation.NSObject raise @Objc2Runtime.CocoaError
-
-pub fn ar_object_tracking_configuration_create_available() -> Bool
-
-pub fn ar_object_tracking_configuration_get_detection_rate(@Objc2Runtime.Object) -> Double raise @Objc2Runtime.CocoaError
-
-pub fn ar_object_tracking_configuration_get_detection_rate_available() -> Bool
-
-pub fn ar_object_tracking_configuration_get_maximum_instances_per_reference_object(@Objc2Runtime.Object) -> Int32 raise @Objc2Runtime.CocoaError
-
-pub fn ar_object_tracking_configuration_get_maximum_instances_per_reference_object_available() -> Bool
-
-pub fn ar_object_tracking_configuration_get_maximum_trackable_instances(@Objc2Runtime.Object) -> Int32 raise @Objc2Runtime.CocoaError
-
-pub fn ar_object_tracking_configuration_get_maximum_trackable_instances_available() -> Bool
-
-pub fn ar_object_tracking_configuration_get_moving_object_tracking_rate(@Objc2Runtime.Object) -> Double raise @Objc2Runtime.CocoaError
-
-pub fn ar_object_tracking_configuration_get_moving_object_tracking_rate_available() -> Bool
-
-pub fn ar_object_tracking_configuration_get_stationary_object_tracking_rate(@Objc2Runtime.Object) -> Double raise @Objc2Runtime.CocoaError
-
-pub fn ar_object_tracking_configuration_get_stationary_object_tracking_rate_available() -> Bool
-
-pub fn ar_object_tracking_configuration_set_detection_rate(@Objc2Runtime.Object, Double) -> Unit raise @Objc2Runtime.CocoaError
-
-pub fn ar_object_tracking_configuration_set_detection_rate_available() -> Bool
-
-pub fn ar_object_tracking_configuration_set_maximum_instances_per_reference_object(@Objc2Runtime.Object, Int32) -> Unit raise @Objc2Runtime.CocoaError
-
-pub fn ar_object_tracking_configuration_set_maximum_instances_per_reference_object_available() -> Bool
-
-pub fn ar_object_tracking_configuration_set_maximum_trackable_instances(@Objc2Runtime.Object, Int32) -> Unit raise @Objc2Runtime.CocoaError
-
-pub fn ar_object_tracking_configuration_set_maximum_trackable_instances_available() -> Bool
-
-pub fn ar_object_tracking_configuration_set_moving_object_tracking_rate(@Objc2Runtime.Object, Double) -> Unit raise @Objc2Runtime.CocoaError
-
-pub fn ar_object_tracking_configuration_set_moving_object_tracking_rate_available() -> Bool
-
-pub fn ar_object_tracking_configuration_set_stationary_object_tracking_rate(@Objc2Runtime.Object, Double) -> Unit raise @Objc2Runtime.CocoaError
-
-pub fn ar_object_tracking_configuration_set_stationary_object_tracking_rate_available() -> Bool
-
 pub let ar_object_tracking_error_code_reference_object_loading_failed : Int64
-
-pub fn ar_object_tracking_provider_copy_all_object_anchors(@Objc2Runtime.Object) -> @Foundation.NSObject raise @Objc2Runtime.CocoaError
-
-pub fn ar_object_tracking_provider_copy_all_object_anchors_available() -> Bool
-
-pub fn ar_object_tracking_provider_create(@Objc2Runtime.Object) -> @Foundation.NSObject raise @Objc2Runtime.CocoaError
-
-pub fn ar_object_tracking_provider_create_available() -> Bool
-
-pub fn ar_object_tracking_provider_get_required_authorization_type() -> ArAuthorizationType raise @Objc2Runtime.CocoaError
-
-pub fn ar_object_tracking_provider_get_required_authorization_type_available() -> Bool
-
-pub fn ar_object_tracking_provider_is_supported() -> Bool raise @Objc2Runtime.CocoaError
-
-pub fn ar_object_tracking_provider_is_supported_available() -> Bool
-
-pub fn ar_object_tracking_provider_set_update_handler(@Objc2Runtime.Object, @Dispatch.DispatchQueue?, (@Objc2Runtime.Object, @Objc2Runtime.Object, @Objc2Runtime.Object) -> Unit) -> Unit raise @Objc2Runtime.CocoaError
-
-pub fn ar_object_tracking_provider_set_update_handler_available() -> Bool
 
 pub fn ar_object_tracking_provider_set_update_handler_f(@Objc2Runtime.Object, @Dispatch.DispatchQueue?, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> Unit raise @Objc2Runtime.CocoaError
 
 pub fn ar_object_tracking_provider_set_update_handler_f_available() -> Bool
-
-pub fn ar_object_tracking_provider_set_update_handler_raw(@Objc2Runtime.Object, @Dispatch.DispatchQueue?, @Objc2Runtime.Block) -> Unit raise @Objc2Runtime.CocoaError
-
-pub fn ar_object_tracking_provider_set_update_handler_raw_available() -> Bool
 
 pub let ar_plane_alignment_horizontal : Int64
 
@@ -1871,53 +703,7 @@ pub let ar_plane_alignment_slanted : Int64
 
 pub let ar_plane_alignment_vertical : Int64
 
-pub fn ar_plane_anchor_get_alignment(@Objc2Runtime.Object) -> ArPlaneAlignment raise @Objc2Runtime.CocoaError
-
-pub fn ar_plane_anchor_get_alignment_available() -> Bool
-
-pub fn ar_plane_anchor_get_geometry(@Objc2Runtime.Object) -> @Foundation.NSObject raise @Objc2Runtime.CocoaError
-
-pub fn ar_plane_anchor_get_geometry_available() -> Bool
-
-pub fn ar_plane_anchor_get_identifier(@Objc2Runtime.Object, Bytes) -> Unit raise @Objc2Runtime.CocoaError
-
-pub fn ar_plane_anchor_get_identifier_available() -> Bool
-
-pub fn ar_plane_anchor_get_origin_from_anchor_transform(@Objc2Runtime.Object) -> (Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double) raise @Objc2Runtime.CocoaError
-
-pub fn ar_plane_anchor_get_origin_from_anchor_transform_available() -> Bool
-
-pub fn ar_plane_anchor_get_origin_from_anchor_transform_with_correction(@Objc2Runtime.Object, ArTransformCorrection) -> (Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double) raise @Objc2Runtime.CocoaError
-
-pub fn ar_plane_anchor_get_origin_from_anchor_transform_with_correction_available() -> Bool
-
-pub fn ar_plane_anchor_get_plane_classification(@Objc2Runtime.Object) -> ArPlaneClassification raise @Objc2Runtime.CocoaError
-
-pub fn ar_plane_anchor_get_plane_classification_available() -> Bool
-
-pub fn ar_plane_anchor_get_surface_classification(@Objc2Runtime.Object) -> ArSurfaceClassification raise @Objc2Runtime.CocoaError
-
-pub fn ar_plane_anchor_get_surface_classification_available() -> Bool
-
-pub fn ar_plane_anchor_get_timestamp(@Objc2Runtime.Object) -> Double raise @Objc2Runtime.CocoaError
-
-pub fn ar_plane_anchor_get_timestamp_available() -> Bool
-
-pub fn ar_plane_anchor_is_equal_to_plane_anchor(@Objc2Runtime.Object?, @Objc2Runtime.Object?) -> Bool raise @Objc2Runtime.CocoaError
-
-pub fn ar_plane_anchor_is_equal_to_plane_anchor_available() -> Bool
-
-pub fn ar_plane_anchors_enumerate_anchors(@Objc2Runtime.Object, (@Objc2Runtime.Object) -> Bool) -> Unit raise @Objc2Runtime.CocoaError
-
-pub fn ar_plane_anchors_enumerate_anchors_available() -> Bool
-
 pub fn ar_plane_anchors_enumerate_anchors_f(@Objc2Runtime.Object, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> Unit
-
-pub fn ar_plane_anchors_enumerate_anchors_raw(@Objc2Runtime.Object, @Objc2Runtime.Block) -> Unit
-
-pub fn ar_plane_anchors_get_count(@Objc2Runtime.Object) -> UInt64 raise @Objc2Runtime.CocoaError
-
-pub fn ar_plane_anchors_get_count_available() -> Bool
 
 pub let ar_plane_classification_ceiling : Int64
 
@@ -1939,515 +725,73 @@ pub let ar_plane_classification_wall : Int64
 
 pub let ar_plane_classification_window : Int64
 
-pub fn ar_plane_detection_configuration_create() -> @Foundation.NSObject raise @Objc2Runtime.CocoaError
-
-pub fn ar_plane_detection_configuration_create_available() -> Bool
-
-pub fn ar_plane_detection_configuration_set_alignment(@Objc2Runtime.Object, ArPlaneAlignment) -> Unit raise @Objc2Runtime.CocoaError
-
-pub fn ar_plane_detection_configuration_set_alignment_available() -> Bool
-
-pub fn ar_plane_detection_provider_copy_all_plane_anchors(@Objc2Runtime.Object) -> @Foundation.NSObject raise @Objc2Runtime.CocoaError
-
-pub fn ar_plane_detection_provider_copy_all_plane_anchors_available() -> Bool
-
-pub fn ar_plane_detection_provider_create(@Objc2Runtime.Object) -> @Foundation.NSObject raise @Objc2Runtime.CocoaError
-
-pub fn ar_plane_detection_provider_create_available() -> Bool
-
-pub fn ar_plane_detection_provider_get_required_authorization_type() -> ArAuthorizationType raise @Objc2Runtime.CocoaError
-
-pub fn ar_plane_detection_provider_get_required_authorization_type_available() -> Bool
-
-pub fn ar_plane_detection_provider_is_supported() -> Bool
-
-pub fn ar_plane_detection_provider_set_update_handler(@Objc2Runtime.Object, @Dispatch.DispatchQueue?, (@Objc2Runtime.Object, @Objc2Runtime.Object, @Objc2Runtime.Object) -> Unit) -> Unit raise @Objc2Runtime.CocoaError
-
-pub fn ar_plane_detection_provider_set_update_handler_available() -> Bool
-
 pub fn ar_plane_detection_provider_set_update_handler_f(@Objc2Runtime.Object, @Dispatch.DispatchQueue?, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> Unit raise @Objc2Runtime.CocoaError
 
 pub fn ar_plane_detection_provider_set_update_handler_f_available() -> Bool
 
-pub fn ar_plane_detection_provider_set_update_handler_raw(@Objc2Runtime.Object, @Dispatch.DispatchQueue?, @Objc2Runtime.Block) -> Unit raise @Objc2Runtime.CocoaError
-
-pub fn ar_plane_detection_provider_set_update_handler_raw_available() -> Bool
-
-pub fn ar_plane_extent_get_height(@Objc2Runtime.Object) -> Double
-
-pub fn ar_plane_extent_get_plane_anchor_from_plane_extent_transform(@Objc2Runtime.Object) -> (Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double) raise @Objc2Runtime.CocoaError
-
-pub fn ar_plane_extent_get_plane_anchor_from_plane_extent_transform_available() -> Bool
-
-pub fn ar_plane_extent_get_width(@Objc2Runtime.Object) -> Double
-
-pub fn ar_plane_extent_is_equal_to_plane_extent(@Objc2Runtime.Object?, @Objc2Runtime.Object?) -> Bool raise @Objc2Runtime.CocoaError
-
-pub fn ar_plane_extent_is_equal_to_plane_extent_available() -> Bool
-
-pub fn ar_plane_geometry_get_mesh_faces(@Objc2Runtime.Object) -> @Foundation.NSObject raise @Objc2Runtime.CocoaError
-
-pub fn ar_plane_geometry_get_mesh_faces_available() -> Bool
-
-pub fn ar_plane_geometry_get_mesh_vertices(@Objc2Runtime.Object) -> @Foundation.NSObject raise @Objc2Runtime.CocoaError
-
-pub fn ar_plane_geometry_get_mesh_vertices_available() -> Bool
-
-pub fn ar_plane_geometry_get_plane_extent(@Objc2Runtime.Object) -> @Foundation.NSObject raise @Objc2Runtime.CocoaError
-
-pub fn ar_plane_geometry_get_plane_extent_available() -> Bool
-
-pub fn ar_plane_geometry_is_equal_to_plane_geometry(@Objc2Runtime.Object?, @Objc2Runtime.Object?) -> Bool raise @Objc2Runtime.CocoaError
-
-pub fn ar_plane_geometry_is_equal_to_plane_geometry_available() -> Bool
-
-pub fn ar_polygon_points_add_point(@Objc2Runtime.Object, (Double, Double)) -> Unit raise @Objc2Runtime.CocoaError
-
-pub fn ar_polygon_points_add_point_available() -> Bool
-
-pub fn ar_polygon_points_add_points(@Objc2Runtime.Object, @Objc2Runtime.Ptr, UInt64) -> Unit raise @Objc2Runtime.CocoaError
-
-pub fn ar_polygon_points_add_points_available() -> Bool
-
-pub fn ar_polygon_points_create() -> @Foundation.NSObject? raise @Objc2Runtime.CocoaError
-
-pub fn ar_polygon_points_create_available() -> Bool
-
-pub fn ar_polygon_points_get_count(@Objc2Runtime.Object) -> UInt64 raise @Objc2Runtime.CocoaError
-
-pub fn ar_polygon_points_get_count_available() -> Bool
-
-pub fn ar_polygon_points_get_point_at_index(@Objc2Runtime.Object, UInt64) -> (Double, Double) raise @Objc2Runtime.CocoaError
-
-pub fn ar_polygon_points_get_point_at_index_available() -> Bool
-
-pub fn ar_polygon_points_is_equal_to_polygon_points(@Objc2Runtime.Object?, @Objc2Runtime.Object?) -> Bool raise @Objc2Runtime.CocoaError
-
-pub fn ar_polygon_points_is_equal_to_polygon_points_available() -> Bool
-
-pub fn ar_reference_image_create_from_cgimage(@CoreGraphics.CGImage, @ImageIO.CGImagePropertyOrientation, Double) -> @Foundation.NSObject raise @Objc2Runtime.CocoaError
-
-pub fn ar_reference_image_create_from_cgimage_available() -> Bool
-
-pub fn ar_reference_image_create_from_pixel_buffer(@CoreVideo.CVPixelBuffer, @ImageIO.CGImagePropertyOrientation, Double) -> @Foundation.NSObject raise @Objc2Runtime.CocoaError
-
-pub fn ar_reference_image_create_from_pixel_buffer_available() -> Bool
-
-pub fn ar_reference_image_get_name(@Objc2Runtime.Object) -> Bytes
-
-pub fn ar_reference_image_get_physical_height(@Objc2Runtime.Object) -> Double
-
-pub fn ar_reference_image_get_physical_width(@Objc2Runtime.Object) -> Double
-
-pub fn ar_reference_image_get_resource_group_name(@Objc2Runtime.Object) -> Bytes raise @Objc2Runtime.CocoaError
-
-pub fn ar_reference_image_get_resource_group_name_available() -> Bool
-
-pub fn ar_reference_image_is_equal_to_reference_image(@Objc2Runtime.Object?, @Objc2Runtime.Object?) -> Bool raise @Objc2Runtime.CocoaError
-
-pub fn ar_reference_image_is_equal_to_reference_image_available() -> Bool
-
-pub fn ar_reference_image_set_name(@Objc2Runtime.Object, Bytes) -> Unit
-
-pub fn ar_reference_images_add_image(@Objc2Runtime.Object, @Objc2Runtime.Object) -> Unit
-
-pub fn ar_reference_images_add_images(@Objc2Runtime.Object, @Objc2Runtime.Object) -> Unit
-
-pub fn ar_reference_images_create() -> @Foundation.NSObject raise @Objc2Runtime.CocoaError
-
-pub fn ar_reference_images_create_available() -> Bool
-
-pub fn ar_reference_images_enumerate_images(@Objc2Runtime.Object, (@Objc2Runtime.Object) -> Bool) -> Unit raise @Objc2Runtime.CocoaError
-
-pub fn ar_reference_images_enumerate_images_available() -> Bool
-
 pub fn ar_reference_images_enumerate_images_f(@Objc2Runtime.Object, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> Unit
 
-pub fn ar_reference_images_enumerate_images_raw(@Objc2Runtime.Object, @Objc2Runtime.Block) -> Unit
-
-pub fn ar_reference_images_get_count(@Objc2Runtime.Object) -> UInt64 raise @Objc2Runtime.CocoaError
-
-pub fn ar_reference_images_get_count_available() -> Bool
-
-pub fn ar_reference_images_load_reference_images_in_group(String, @CoreFoundation.CFBundle?) -> @Foundation.NSObject raise @Objc2Runtime.CocoaError
-
-pub fn ar_reference_images_load_reference_images_in_group_available() -> Bool
-
 pub fn ar_reference_object_archive_extension() -> String?
-
-pub fn ar_reference_object_configuration_create() -> @Foundation.NSObject raise @Objc2Runtime.CocoaError
-
-pub fn ar_reference_object_configuration_create_available() -> Bool
-
-pub fn ar_reference_object_configuration_enable_high_frame_rate_tracking(@Objc2Runtime.Object, Bool) -> Unit raise @Objc2Runtime.CocoaError
-
-pub fn ar_reference_object_configuration_enable_high_frame_rate_tracking_available() -> Bool
-
-pub fn ar_reference_object_configuration_is_equal_to_reference_object_configuration(@Objc2Runtime.Object?, @Objc2Runtime.Object?) -> Bool raise @Objc2Runtime.CocoaError
-
-pub fn ar_reference_object_configuration_is_equal_to_reference_object_configuration_available() -> Bool
-
-pub fn ar_reference_object_configuration_is_high_frame_rate_tracking_enabled(@Objc2Runtime.Object) -> Bool raise @Objc2Runtime.CocoaError
-
-pub fn ar_reference_object_configuration_is_high_frame_rate_tracking_enabled_available() -> Bool
-
-pub fn ar_reference_object_get_identifier(@Objc2Runtime.Object, Bytes) -> Unit raise @Objc2Runtime.CocoaError
-
-pub fn ar_reference_object_get_identifier_available() -> Bool
-
-pub fn ar_reference_object_get_input_file_path(@Objc2Runtime.Object) -> @CoreFoundation.CFURL? raise @Objc2Runtime.CocoaError
-
-pub fn ar_reference_object_get_input_file_path_available() -> Bool
-
-pub fn ar_reference_object_get_name(@Objc2Runtime.Object) -> Bytes raise @Objc2Runtime.CocoaError
-
-pub fn ar_reference_object_get_name_available() -> Bool
-
-pub fn ar_reference_object_get_usdz_file_path(@Objc2Runtime.Object) -> @CoreFoundation.CFURL? raise @Objc2Runtime.CocoaError
-
-pub fn ar_reference_object_get_usdz_file_path_available() -> Bool
-
-pub fn ar_reference_object_is_equal_to_reference_object(@Objc2Runtime.Object?, @Objc2Runtime.Object?) -> Bool raise @Objc2Runtime.CocoaError
-
-pub fn ar_reference_object_is_equal_to_reference_object_available() -> Bool
-
-pub fn ar_reference_object_load_from_url(@CoreFoundation.CFURL, (@CoreFoundation.CFURL, Bool, @Objc2Runtime.Object?, @Objc2Runtime.Object?) -> Unit) -> Unit raise @Objc2Runtime.CocoaError
-
-pub fn ar_reference_object_load_from_url_available() -> Bool
 
 pub fn ar_reference_object_load_from_url_f(@CoreFoundation.CFURL, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> Unit raise @Objc2Runtime.CocoaError
 
 pub fn ar_reference_object_load_from_url_f_available() -> Bool
 
-pub fn ar_reference_object_load_from_url_raw(@CoreFoundation.CFURL, @Objc2Runtime.Block) -> Unit raise @Objc2Runtime.CocoaError
-
-pub fn ar_reference_object_load_from_url_raw_available() -> Bool
-
-pub fn ar_reference_object_load_from_url_with_configuration(@CoreFoundation.CFURL, @Objc2Runtime.Object, (@CoreFoundation.CFURL, Bool, @Objc2Runtime.Object?, @Objc2Runtime.Object?) -> Unit) -> Unit raise @Objc2Runtime.CocoaError
-
-pub fn ar_reference_object_load_from_url_with_configuration_available() -> Bool
-
 pub fn ar_reference_object_load_from_url_with_configuration_f(@CoreFoundation.CFURL, @Objc2Runtime.Object, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> Unit raise @Objc2Runtime.CocoaError
 
 pub fn ar_reference_object_load_from_url_with_configuration_f_available() -> Bool
-
-pub fn ar_reference_object_load_from_url_with_configuration_raw(@CoreFoundation.CFURL, @Objc2Runtime.Object, @Objc2Runtime.Block) -> Unit raise @Objc2Runtime.CocoaError
-
-pub fn ar_reference_object_load_from_url_with_configuration_raw_available() -> Bool
-
-pub fn ar_reference_object_load_with_name(String, @CoreFoundation.CFBundle?, (Bytes, @CoreFoundation.CFBundle, Bool, @Objc2Runtime.Object?, @Objc2Runtime.Object?) -> Unit) -> Unit raise @Objc2Runtime.CocoaError
-
-pub fn ar_reference_object_load_with_name_and_configuration(String, @CoreFoundation.CFBundle?, @Objc2Runtime.Object, (Bytes, @CoreFoundation.CFBundle, Bool, @Objc2Runtime.Object?, @Objc2Runtime.Object?) -> Unit) -> Unit raise @Objc2Runtime.CocoaError
-
-pub fn ar_reference_object_load_with_name_and_configuration_available() -> Bool
 
 pub fn ar_reference_object_load_with_name_and_configuration_f(String, @CoreFoundation.CFBundle?, @Objc2Runtime.Object, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> Unit raise @Objc2Runtime.CocoaError
 
 pub fn ar_reference_object_load_with_name_and_configuration_f_available() -> Bool
 
-pub fn ar_reference_object_load_with_name_and_configuration_raw(String, @CoreFoundation.CFBundle?, @Objc2Runtime.Object, @Objc2Runtime.Block) -> Unit raise @Objc2Runtime.CocoaError
-
-pub fn ar_reference_object_load_with_name_and_configuration_raw_available() -> Bool
-
-pub fn ar_reference_object_load_with_name_available() -> Bool
-
 pub fn ar_reference_object_load_with_name_f(String, @CoreFoundation.CFBundle?, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> Unit raise @Objc2Runtime.CocoaError
 
 pub fn ar_reference_object_load_with_name_f_available() -> Bool
-
-pub fn ar_reference_object_load_with_name_raw(String, @CoreFoundation.CFBundle?, @Objc2Runtime.Block) -> Unit raise @Objc2Runtime.CocoaError
-
-pub fn ar_reference_object_load_with_name_raw_available() -> Bool
-
-pub fn ar_reference_objects_add_object(@Objc2Runtime.Object, @Objc2Runtime.Object) -> Unit raise @Objc2Runtime.CocoaError
-
-pub fn ar_reference_objects_add_object_available() -> Bool
-
-pub fn ar_reference_objects_add_objects(@Objc2Runtime.Object, @Objc2Runtime.Object) -> Unit raise @Objc2Runtime.CocoaError
-
-pub fn ar_reference_objects_add_objects_available() -> Bool
-
-pub fn ar_reference_objects_create() -> @Foundation.NSObject raise @Objc2Runtime.CocoaError
-
-pub fn ar_reference_objects_create_available() -> Bool
-
-pub fn ar_reference_objects_enumerate_objects(@Objc2Runtime.Object, (@Objc2Runtime.Object) -> Bool) -> Unit raise @Objc2Runtime.CocoaError
-
-pub fn ar_reference_objects_enumerate_objects_available() -> Bool
 
 pub fn ar_reference_objects_enumerate_objects_f(@Objc2Runtime.Object, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> Unit raise @Objc2Runtime.CocoaError
 
 pub fn ar_reference_objects_enumerate_objects_f_available() -> Bool
 
-pub fn ar_reference_objects_enumerate_objects_raw(@Objc2Runtime.Object, @Objc2Runtime.Block) -> Unit raise @Objc2Runtime.CocoaError
-
-pub fn ar_reference_objects_enumerate_objects_raw_available() -> Bool
-
-pub fn ar_reference_objects_get_count(@Objc2Runtime.Object) -> UInt64 raise @Objc2Runtime.CocoaError
-
-pub fn ar_reference_objects_get_count_available() -> Bool
-
 pub fn ar_release(@Objc2Runtime.Ptr) -> Unit
 
 pub fn ar_retain(@Objc2Runtime.Ptr) -> @Objc2Runtime.Ptr
-
-pub fn ar_room_anchor_contains_point(@Objc2Runtime.Object, (Double, Double, Double)) -> Bool raise @Objc2Runtime.CocoaError
-
-pub fn ar_room_anchor_contains_point_available() -> Bool
-
-pub fn ar_room_anchor_get_geometry(@Objc2Runtime.Object) -> @Foundation.NSObject raise @Objc2Runtime.CocoaError
-
-pub fn ar_room_anchor_get_geometry_available() -> Bool
-
-pub fn ar_room_anchor_get_identifier(@Objc2Runtime.Object, Bytes) -> Unit raise @Objc2Runtime.CocoaError
-
-pub fn ar_room_anchor_get_identifier_available() -> Bool
-
-pub fn ar_room_anchor_get_mesh_anchor_identifiers(@Objc2Runtime.Object) -> @Foundation.NSObject raise @Objc2Runtime.CocoaError
-
-pub fn ar_room_anchor_get_mesh_anchor_identifiers_available() -> Bool
-
-pub fn ar_room_anchor_get_mesh_geometries_for_classification(@Objc2Runtime.Object, ArMeshClassification) -> @Foundation.NSObject raise @Objc2Runtime.CocoaError
-
-pub fn ar_room_anchor_get_mesh_geometries_for_classification_available() -> Bool
-
-pub fn ar_room_anchor_get_mesh_geometries_for_surface_classification(@Objc2Runtime.Object, ArSurfaceClassification) -> @Foundation.NSObject raise @Objc2Runtime.CocoaError
-
-pub fn ar_room_anchor_get_mesh_geometries_for_surface_classification_available() -> Bool
-
-pub fn ar_room_anchor_get_origin_from_anchor_transform(@Objc2Runtime.Object) -> (Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double) raise @Objc2Runtime.CocoaError
-
-pub fn ar_room_anchor_get_origin_from_anchor_transform_available() -> Bool
-
-pub fn ar_room_anchor_get_origin_from_anchor_transform_with_correction(@Objc2Runtime.Object, ArTransformCorrection) -> (Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double) raise @Objc2Runtime.CocoaError
-
-pub fn ar_room_anchor_get_origin_from_anchor_transform_with_correction_available() -> Bool
-
-pub fn ar_room_anchor_get_plane_anchor_identifiers(@Objc2Runtime.Object) -> @Foundation.NSObject raise @Objc2Runtime.CocoaError
-
-pub fn ar_room_anchor_get_plane_anchor_identifiers_available() -> Bool
-
-pub fn ar_room_anchor_get_timestamp(@Objc2Runtime.Object) -> Double raise @Objc2Runtime.CocoaError
-
-pub fn ar_room_anchor_get_timestamp_available() -> Bool
-
-pub fn ar_room_anchor_is_current_room(@Objc2Runtime.Object) -> Bool raise @Objc2Runtime.CocoaError
-
-pub fn ar_room_anchor_is_current_room_available() -> Bool
-
-pub fn ar_room_anchor_is_equal_to_room_anchor(@Objc2Runtime.Object?, @Objc2Runtime.Object?) -> Bool raise @Objc2Runtime.CocoaError
-
-pub fn ar_room_anchor_is_equal_to_room_anchor_available() -> Bool
-
-pub fn ar_room_anchors_enumerate_anchors(@Objc2Runtime.Object, (@Objc2Runtime.Object) -> Bool) -> Unit raise @Objc2Runtime.CocoaError
-
-pub fn ar_room_anchors_enumerate_anchors_available() -> Bool
 
 pub fn ar_room_anchors_enumerate_anchors_f(@Objc2Runtime.Object, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> Unit raise @Objc2Runtime.CocoaError
 
 pub fn ar_room_anchors_enumerate_anchors_f_available() -> Bool
 
-pub fn ar_room_anchors_enumerate_anchors_raw(@Objc2Runtime.Object, @Objc2Runtime.Block) -> Unit raise @Objc2Runtime.CocoaError
-
-pub fn ar_room_anchors_enumerate_anchors_raw_available() -> Bool
-
-pub fn ar_room_anchors_get_count(@Objc2Runtime.Object) -> UInt64 raise @Objc2Runtime.CocoaError
-
-pub fn ar_room_anchors_get_count_available() -> Bool
-
-pub fn ar_room_tracking_configuration_create() -> @Foundation.NSObject raise @Objc2Runtime.CocoaError
-
-pub fn ar_room_tracking_configuration_create_available() -> Bool
-
-pub fn ar_room_tracking_provider_copy_all_room_anchors(@Objc2Runtime.Object) -> @Foundation.NSObject raise @Objc2Runtime.CocoaError
-
-pub fn ar_room_tracking_provider_copy_all_room_anchors_available() -> Bool
-
-pub fn ar_room_tracking_provider_copy_current_room_anchor(@Objc2Runtime.Object) -> @Foundation.NSObject? raise @Objc2Runtime.CocoaError
-
-pub fn ar_room_tracking_provider_copy_current_room_anchor_available() -> Bool
-
-pub fn ar_room_tracking_provider_create(@Objc2Runtime.Object) -> @Foundation.NSObject raise @Objc2Runtime.CocoaError
-
-pub fn ar_room_tracking_provider_create_available() -> Bool
-
-pub fn ar_room_tracking_provider_get_required_authorization_type() -> ArAuthorizationType raise @Objc2Runtime.CocoaError
-
-pub fn ar_room_tracking_provider_get_required_authorization_type_available() -> Bool
-
-pub fn ar_room_tracking_provider_is_supported() -> Bool raise @Objc2Runtime.CocoaError
-
-pub fn ar_room_tracking_provider_is_supported_available() -> Bool
-
-pub fn ar_room_tracking_provider_set_update_handler(@Objc2Runtime.Object, @Dispatch.DispatchQueue?, (@Objc2Runtime.Object, @Objc2Runtime.Object, @Objc2Runtime.Object) -> Unit) -> Unit raise @Objc2Runtime.CocoaError
-
-pub fn ar_room_tracking_provider_set_update_handler_available() -> Bool
-
 pub fn ar_room_tracking_provider_set_update_handler_f(@Objc2Runtime.Object, @Dispatch.DispatchQueue?, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> Unit raise @Objc2Runtime.CocoaError
 
 pub fn ar_room_tracking_provider_set_update_handler_f_available() -> Bool
-
-pub fn ar_room_tracking_provider_set_update_handler_raw(@Objc2Runtime.Object, @Dispatch.DispatchQueue?, @Objc2Runtime.Block) -> Unit raise @Objc2Runtime.CocoaError
-
-pub fn ar_room_tracking_provider_set_update_handler_raw_available() -> Bool
-
-pub fn ar_scene_reconstruction_configuration_create() -> @Foundation.NSObject raise @Objc2Runtime.CocoaError
-
-pub fn ar_scene_reconstruction_configuration_create_available() -> Bool
-
-pub fn ar_scene_reconstruction_configuration_get_scene_reconstruction_mode(@Objc2Runtime.Object) -> ArSceneReconstructionMode raise @Objc2Runtime.CocoaError
-
-pub fn ar_scene_reconstruction_configuration_get_scene_reconstruction_mode_available() -> Bool
-
-pub fn ar_scene_reconstruction_configuration_set_scene_reconstruction_mode(@Objc2Runtime.Object, ArSceneReconstructionMode) -> Unit raise @Objc2Runtime.CocoaError
-
-pub fn ar_scene_reconstruction_configuration_set_scene_reconstruction_mode_available() -> Bool
 
 pub let ar_scene_reconstruction_mode_classification : UInt64
 
 pub let ar_scene_reconstruction_mode_default : UInt64
 
-pub fn ar_scene_reconstruction_provider_copy_all_mesh_anchors(@Objc2Runtime.Object) -> @Foundation.NSObject raise @Objc2Runtime.CocoaError
-
-pub fn ar_scene_reconstruction_provider_copy_all_mesh_anchors_available() -> Bool
-
-pub fn ar_scene_reconstruction_provider_create(@Objc2Runtime.Object) -> @Foundation.NSObject raise @Objc2Runtime.CocoaError
-
-pub fn ar_scene_reconstruction_provider_create_available() -> Bool
-
-pub fn ar_scene_reconstruction_provider_get_required_authorization_type() -> ArAuthorizationType raise @Objc2Runtime.CocoaError
-
-pub fn ar_scene_reconstruction_provider_get_required_authorization_type_available() -> Bool
-
-pub fn ar_scene_reconstruction_provider_is_supported() -> Bool
-
-pub fn ar_scene_reconstruction_provider_set_update_handler(@Objc2Runtime.Object, @Dispatch.DispatchQueue?, (@Objc2Runtime.Object, @Objc2Runtime.Object, @Objc2Runtime.Object) -> Unit) -> Unit raise @Objc2Runtime.CocoaError
-
-pub fn ar_scene_reconstruction_provider_set_update_handler_available() -> Bool
-
 pub fn ar_scene_reconstruction_provider_set_update_handler_f(@Objc2Runtime.Object, @Dispatch.DispatchQueue?, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> Unit raise @Objc2Runtime.CocoaError
 
 pub fn ar_scene_reconstruction_provider_set_update_handler_f_available() -> Bool
-
-pub fn ar_scene_reconstruction_provider_set_update_handler_raw(@Objc2Runtime.Object, @Dispatch.DispatchQueue?, @Objc2Runtime.Block) -> Unit raise @Objc2Runtime.CocoaError
-
-pub fn ar_scene_reconstruction_provider_set_update_handler_raw_available() -> Bool
-
-pub fn ar_session_copy_data_providers(@Objc2Runtime.Object) -> @Foundation.NSObject raise @Objc2Runtime.CocoaError
-
-pub fn ar_session_copy_data_providers_available() -> Bool
-
-pub fn ar_session_create() -> @Foundation.NSObject raise @Objc2Runtime.CocoaError
-
-pub fn ar_session_create_available() -> Bool
 
 pub let ar_session_error_code_data_provider_failed_to_run : Int64
 
 pub let ar_session_error_code_data_provider_not_authorized : Int64
 
-pub fn ar_session_query_authorization_results(@Objc2Runtime.Object, ArAuthorizationType, (@Objc2Runtime.Object, @Objc2Runtime.Object?) -> Unit) -> Unit raise @Objc2Runtime.CocoaError
-
-pub fn ar_session_query_authorization_results_available() -> Bool
-
 pub fn ar_session_query_authorization_results_f(@Objc2Runtime.Object, ArAuthorizationType, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> Unit raise @Objc2Runtime.CocoaError
 
 pub fn ar_session_query_authorization_results_f_available() -> Bool
-
-pub fn ar_session_query_authorization_results_raw(@Objc2Runtime.Object, ArAuthorizationType, @Objc2Runtime.Block) -> Unit raise @Objc2Runtime.CocoaError
-
-pub fn ar_session_query_authorization_results_raw_available() -> Bool
-
-pub fn ar_session_request_authorization(@Objc2Runtime.Object, ArAuthorizationType, (@Objc2Runtime.Object, @Objc2Runtime.Object?) -> Unit) -> Unit raise @Objc2Runtime.CocoaError
-
-pub fn ar_session_request_authorization_available() -> Bool
 
 pub fn ar_session_request_authorization_f(@Objc2Runtime.Object, ArAuthorizationType, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> Unit raise @Objc2Runtime.CocoaError
 
 pub fn ar_session_request_authorization_f_available() -> Bool
 
-pub fn ar_session_request_authorization_raw(@Objc2Runtime.Object, ArAuthorizationType, @Objc2Runtime.Block) -> Unit raise @Objc2Runtime.CocoaError
-
-pub fn ar_session_request_authorization_raw_available() -> Bool
-
-pub fn ar_session_run(@Objc2Runtime.Object, @Objc2Runtime.Object) -> Unit raise @Objc2Runtime.CocoaError
-
-pub fn ar_session_run_available() -> Bool
-
-pub fn ar_session_set_authorization_update_handler(@Objc2Runtime.Object, @Dispatch.DispatchQueue?, (@Objc2Runtime.Object) -> Unit) -> Unit raise @Objc2Runtime.CocoaError
-
-pub fn ar_session_set_authorization_update_handler_available() -> Bool
-
 pub fn ar_session_set_authorization_update_handler_f(@Objc2Runtime.Object, @Dispatch.DispatchQueue?, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> Unit raise @Objc2Runtime.CocoaError
 
 pub fn ar_session_set_authorization_update_handler_f_available() -> Bool
 
-pub fn ar_session_set_authorization_update_handler_raw(@Objc2Runtime.Object, @Dispatch.DispatchQueue?, @Objc2Runtime.Block) -> Unit raise @Objc2Runtime.CocoaError
-
-pub fn ar_session_set_authorization_update_handler_raw_available() -> Bool
-
-pub fn ar_session_set_data_provider_state_change_handler(@Objc2Runtime.Object, @Dispatch.DispatchQueue?, (@Objc2Runtime.Object, ArDataProviderState, @Objc2Runtime.Object?, @Objc2Runtime.Object?) -> Unit) -> Unit raise @Objc2Runtime.CocoaError
-
-pub fn ar_session_set_data_provider_state_change_handler_available() -> Bool
-
 pub fn ar_session_set_data_provider_state_change_handler_f(@Objc2Runtime.Object, @Dispatch.DispatchQueue?, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> Unit raise @Objc2Runtime.CocoaError
 
 pub fn ar_session_set_data_provider_state_change_handler_f_available() -> Bool
-
-pub fn ar_session_set_data_provider_state_change_handler_raw(@Objc2Runtime.Object, @Dispatch.DispatchQueue?, @Objc2Runtime.Block) -> Unit raise @Objc2Runtime.CocoaError
-
-pub fn ar_session_set_data_provider_state_change_handler_raw_available() -> Bool
-
-pub fn ar_session_stop(@Objc2Runtime.Object) -> Unit raise @Objc2Runtime.CocoaError
-
-pub fn ar_session_stop_available() -> Bool
-
-pub fn ar_shared_coordinate_provider_set_connected_participants_update_handler_f(@Objc2Runtime.Object, @Dispatch.DispatchQueue?, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> Unit raise @Objc2Runtime.CocoaError
-
-pub fn ar_shared_coordinate_provider_set_connected_participants_update_handler_f_available() -> Bool
-
-pub fn ar_shared_coordinate_space_configuration_create() -> @Foundation.NSObject raise @Objc2Runtime.CocoaError
-
-pub fn ar_shared_coordinate_space_configuration_create_available() -> Bool
-
-pub fn ar_shared_coordinate_space_provider_copy_next_coordinate_space_data(@Objc2Runtime.Object) -> @Foundation.NSObject? raise @Objc2Runtime.CocoaError
-
-pub fn ar_shared_coordinate_space_provider_copy_next_coordinate_space_data_available() -> Bool
-
-pub fn ar_shared_coordinate_space_provider_create(@Objc2Runtime.Object) -> @Foundation.NSObject raise @Objc2Runtime.CocoaError
-
-pub fn ar_shared_coordinate_space_provider_create_available() -> Bool
-
-pub fn ar_shared_coordinate_space_provider_get_participant_identifier(@Objc2Runtime.Object, Bytes) -> Unit raise @Objc2Runtime.CocoaError
-
-pub fn ar_shared_coordinate_space_provider_get_participant_identifier_available() -> Bool
-
-pub fn ar_shared_coordinate_space_provider_get_required_authorization_type() -> ArAuthorizationType raise @Objc2Runtime.CocoaError
-
-pub fn ar_shared_coordinate_space_provider_get_required_authorization_type_available() -> Bool
-
-pub fn ar_shared_coordinate_space_provider_is_sharing_enabled(@Objc2Runtime.Object) -> Bool raise @Objc2Runtime.CocoaError
-
-pub fn ar_shared_coordinate_space_provider_is_sharing_enabled_available() -> Bool
-
-pub fn ar_shared_coordinate_space_provider_is_supported() -> Bool raise @Objc2Runtime.CocoaError
-
-pub fn ar_shared_coordinate_space_provider_is_supported_available() -> Bool
-
-pub fn ar_shared_coordinate_space_provider_push_data(@Objc2Runtime.Object, @Objc2Runtime.Object) -> Unit raise @Objc2Runtime.CocoaError
-
-pub fn ar_shared_coordinate_space_provider_push_data_available() -> Bool
-
-pub fn ar_shared_coordinate_space_provider_set_connected_participants_update_handler(@Objc2Runtime.Object, @Dispatch.DispatchQueue?, (@Objc2Runtime.Object) -> Unit) -> Unit raise @Objc2Runtime.CocoaError
-
-pub fn ar_shared_coordinate_space_provider_set_connected_participants_update_handler_available() -> Bool
-
-pub fn ar_shared_coordinate_space_provider_set_connected_participants_update_handler_raw(@Objc2Runtime.Object, @Dispatch.DispatchQueue?, @Objc2Runtime.Block) -> Unit raise @Objc2Runtime.CocoaError
-
-pub fn ar_shared_coordinate_space_provider_set_connected_participants_update_handler_raw_available() -> Bool
-
-pub fn ar_shared_coordinate_space_provider_set_sharing_status_update_handler(@Objc2Runtime.Object, @Dispatch.DispatchQueue?, (Bool) -> Unit) -> Unit raise @Objc2Runtime.CocoaError
-
-pub fn ar_shared_coordinate_space_provider_set_sharing_status_update_handler_available() -> Bool
 
 pub fn ar_shared_coordinate_space_provider_set_sharing_status_update_handler_f(@Objc2Runtime.Object, @Dispatch.DispatchQueue?, @Objc2Runtime.Ptr, (@Objc2Runtime.Ptr, Bool) -> Unit) -> Unit raise @Objc2Runtime.CocoaError
 
@@ -2456,40 +800,6 @@ pub fn ar_shared_coordinate_space_provider_set_sharing_status_update_handler_f_a
 pub fn ar_shared_coordinate_space_provider_set_sharing_status_update_handler_f_raw(@Objc2Runtime.Object, @Dispatch.DispatchQueue?, @Objc2Runtime.Ptr, @Objc2Runtime.Block) -> Unit raise @Objc2Runtime.CocoaError
 
 pub fn ar_shared_coordinate_space_provider_set_sharing_status_update_handler_f_raw_available() -> Bool
-
-pub fn ar_shared_coordinate_space_provider_set_sharing_status_update_handler_raw(@Objc2Runtime.Object, @Dispatch.DispatchQueue?, @Objc2Runtime.Block) -> Unit raise @Objc2Runtime.CocoaError
-
-pub fn ar_shared_coordinate_space_provider_set_sharing_status_update_handler_raw_available() -> Bool
-
-pub fn ar_skeleton_joint_get_anchor_from_joint_transform(@Objc2Runtime.Object) -> (Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double) raise @Objc2Runtime.CocoaError
-
-pub fn ar_skeleton_joint_get_anchor_from_joint_transform_available() -> Bool
-
-pub fn ar_skeleton_joint_get_anchor_from_joint_transform_with_correction(@Objc2Runtime.Object, ArTransformCorrection) -> (Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double) raise @Objc2Runtime.CocoaError
-
-pub fn ar_skeleton_joint_get_anchor_from_joint_transform_with_correction_available() -> Bool
-
-pub fn ar_skeleton_joint_get_index(@Objc2Runtime.Object) -> UInt64 raise @Objc2Runtime.CocoaError
-
-pub fn ar_skeleton_joint_get_index_available() -> Bool
-
-pub fn ar_skeleton_joint_get_parent(@Objc2Runtime.Object) -> @Foundation.NSObject? raise @Objc2Runtime.CocoaError
-
-pub fn ar_skeleton_joint_get_parent_available() -> Bool
-
-pub fn ar_skeleton_joint_get_parent_from_joint_transform(@Objc2Runtime.Object) -> (Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double) raise @Objc2Runtime.CocoaError
-
-pub fn ar_skeleton_joint_get_parent_from_joint_transform_available() -> Bool
-
-pub fn ar_skeleton_joint_get_parent_from_joint_transform_with_correction(@Objc2Runtime.Object, ArTransformCorrection) -> (Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double) raise @Objc2Runtime.CocoaError
-
-pub fn ar_skeleton_joint_get_parent_from_joint_transform_with_correction_available() -> Bool
-
-pub fn ar_skeleton_joint_is_equal_to_skeleton_joint(@Objc2Runtime.Object?, @Objc2Runtime.Object?) -> Bool raise @Objc2Runtime.CocoaError
-
-pub fn ar_skeleton_joint_is_equal_to_skeleton_joint_available() -> Bool
-
-pub fn ar_skeleton_joint_is_tracked(@Objc2Runtime.Object) -> Bool
 
 pub fn[S : @Foundation.ToNSString] ar_skeleton_joint_name_for_recognized_point_key(S) -> String? raise @Objc2Runtime.CocoaError
 
@@ -2511,41 +821,9 @@ pub fn ar_skeleton_joint_name_right_shoulder() -> String?
 
 pub fn ar_skeleton_joint_name_root() -> String?
 
-pub fn ar_stereo_properties_configuration_create() -> @Foundation.NSObject raise @Objc2Runtime.CocoaError
-
-pub fn ar_stereo_properties_configuration_create_available() -> Bool
-
-pub fn ar_stereo_properties_provider_create(@Objc2Runtime.Object) -> @Foundation.NSObject raise @Objc2Runtime.CocoaError
-
-pub fn ar_stereo_properties_provider_create_available() -> Bool
-
-pub fn ar_stereo_properties_provider_get_required_authorization_type() -> ArAuthorizationType raise @Objc2Runtime.CocoaError
-
-pub fn ar_stereo_properties_provider_get_required_authorization_type_available() -> Bool
-
-pub fn ar_stereo_properties_provider_get_viewpoint_properties(@Objc2Runtime.Object, @Objc2Runtime.Object) -> Bool raise @Objc2Runtime.CocoaError
-
-pub fn ar_stereo_properties_provider_get_viewpoint_properties_available() -> Bool
-
-pub fn ar_stereo_properties_provider_is_supported() -> Bool raise @Objc2Runtime.CocoaError
-
-pub fn ar_stereo_properties_provider_is_supported_available() -> Bool
-
-pub fn ar_strings_enumerate_strings(@Objc2Runtime.Object, (Bytes) -> Bool) -> Unit raise @Objc2Runtime.CocoaError
-
-pub fn ar_strings_enumerate_strings_available() -> Bool
-
 pub fn ar_strings_enumerate_strings_f(@Objc2Runtime.Object, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> Unit raise @Objc2Runtime.CocoaError
 
 pub fn ar_strings_enumerate_strings_f_available() -> Bool
-
-pub fn ar_strings_enumerate_strings_raw(@Objc2Runtime.Object, @Objc2Runtime.Block) -> Unit raise @Objc2Runtime.CocoaError
-
-pub fn ar_strings_enumerate_strings_raw_available() -> Bool
-
-pub fn ar_strings_get_count(@Objc2Runtime.Object) -> UInt64 raise @Objc2Runtime.CocoaError
-
-pub fn ar_strings_get_count_available() -> Bool
 
 pub let ar_surface_classification_bed : Int64
 
@@ -2575,149 +853,23 @@ pub let ar_surface_classification_wall : Int64
 
 pub let ar_surface_classification_window : Int64
 
-pub fn ar_trackable_anchor_is_tracked(@Objc2Runtime.Object) -> Bool raise @Objc2Runtime.CocoaError
-
-pub fn ar_trackable_anchor_is_tracked_available() -> Bool
-
 pub let ar_transform_correction_none : Int64
 
 pub let ar_transform_correction_rendered : Int64
-
-pub fn ar_viewpoint_properties_create() -> @Foundation.NSObject raise @Objc2Runtime.CocoaError
-
-pub fn ar_viewpoint_properties_create_available() -> Bool
-
-pub fn ar_viewpoint_properties_get_device_from_left_viewpoint_transform(@Objc2Runtime.Object) -> (Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double) raise @Objc2Runtime.CocoaError
-
-pub fn ar_viewpoint_properties_get_device_from_left_viewpoint_transform_available() -> Bool
-
-pub fn ar_viewpoint_properties_get_device_from_right_viewpoint_transform(@Objc2Runtime.Object) -> (Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double) raise @Objc2Runtime.CocoaError
-
-pub fn ar_viewpoint_properties_get_device_from_right_viewpoint_transform_available() -> Bool
-
-pub fn ar_visual_fidelity_configuration_create() -> @Foundation.NSObject raise @Objc2Runtime.CocoaError
-
-pub fn ar_visual_fidelity_configuration_create_available() -> Bool
-
-pub fn ar_visual_fidelity_configuration_set_field_of_view(@Objc2Runtime.Object, @Objc2Runtime.Object) -> Unit raise @Objc2Runtime.CocoaError
-
-pub fn ar_visual_fidelity_configuration_set_field_of_view_available() -> Bool
-
-pub fn ar_visual_fidelity_configuration_set_present_coaching_alerts(@Objc2Runtime.Object, Bool) -> Unit raise @Objc2Runtime.CocoaError
-
-pub fn ar_visual_fidelity_configuration_set_present_coaching_alerts_available() -> Bool
-
-pub fn ar_visual_fidelity_configuration_set_request_device_fit_updates(@Objc2Runtime.Object, Bool) -> Unit raise @Objc2Runtime.CocoaError
-
-pub fn ar_visual_fidelity_configuration_set_request_device_fit_updates_available() -> Bool
-
-pub fn ar_visual_fidelity_data_get_device_fit_status(@Objc2Runtime.Object) -> ArDeviceFitStatus raise @Objc2Runtime.CocoaError
-
-pub fn ar_visual_fidelity_data_get_device_fit_status_available() -> Bool
-
-pub fn ar_visual_fidelity_data_get_timestamp(@Objc2Runtime.Object) -> Double raise @Objc2Runtime.CocoaError
-
-pub fn ar_visual_fidelity_data_get_timestamp_available() -> Bool
-
-pub fn ar_visual_fidelity_data_is_equal_to_visual_fidelity_data(@Objc2Runtime.Object?, @Objc2Runtime.Object?) -> Bool raise @Objc2Runtime.CocoaError
-
-pub fn ar_visual_fidelity_data_is_equal_to_visual_fidelity_data_available() -> Bool
-
-pub fn ar_visual_fidelity_data_is_field_of_view_valid(@Objc2Runtime.Object) -> Bool raise @Objc2Runtime.CocoaError
-
-pub fn ar_visual_fidelity_data_is_field_of_view_valid_available() -> Bool
-
-pub fn ar_visual_fidelity_provider_create(@Objc2Runtime.Object) -> @Foundation.NSObject raise @Objc2Runtime.CocoaError
-
-pub fn ar_visual_fidelity_provider_create_available() -> Bool
-
-pub fn ar_visual_fidelity_provider_get_required_authorization_type() -> ArAuthorizationType raise @Objc2Runtime.CocoaError
-
-pub fn ar_visual_fidelity_provider_get_required_authorization_type_available() -> Bool
-
-pub fn ar_visual_fidelity_provider_is_supported() -> Bool raise @Objc2Runtime.CocoaError
-
-pub fn ar_visual_fidelity_provider_is_supported_available() -> Bool
-
-pub fn ar_visual_fidelity_provider_set_anchor_update_handler(@Objc2Runtime.Object, @Dispatch.DispatchQueue?, (@Objc2Runtime.Object) -> Unit) -> Unit raise @Objc2Runtime.CocoaError
-
-pub fn ar_visual_fidelity_provider_set_anchor_update_handler_available() -> Bool
 
 pub fn ar_visual_fidelity_provider_set_anchor_update_handler_f(@Objc2Runtime.Object, @Dispatch.DispatchQueue?, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> Unit raise @Objc2Runtime.CocoaError
 
 pub fn ar_visual_fidelity_provider_set_anchor_update_handler_f_available() -> Bool
 
-pub fn ar_visual_fidelity_provider_set_anchor_update_handler_raw(@Objc2Runtime.Object, @Dispatch.DispatchQueue?, @Objc2Runtime.Block) -> Unit raise @Objc2Runtime.CocoaError
-
-pub fn ar_visual_fidelity_provider_set_anchor_update_handler_raw_available() -> Bool
-
-pub fn ar_visual_fidelity_provider_set_update_handler(@Objc2Runtime.Object, @Dispatch.DispatchQueue?, (@Objc2Runtime.Object) -> Unit) -> Unit raise @Objc2Runtime.CocoaError
-
-pub fn ar_visual_fidelity_provider_set_update_handler_available() -> Bool
-
 pub fn ar_visual_fidelity_provider_set_update_handler_f(@Objc2Runtime.Object, @Dispatch.DispatchQueue?, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> Unit raise @Objc2Runtime.CocoaError
 
 pub fn ar_visual_fidelity_provider_set_update_handler_f_available() -> Bool
-
-pub fn ar_visual_fidelity_provider_set_update_handler_raw(@Objc2Runtime.Object, @Dispatch.DispatchQueue?, @Objc2Runtime.Block) -> Unit raise @Objc2Runtime.CocoaError
-
-pub fn ar_visual_fidelity_provider_set_update_handler_raw_available() -> Bool
-
-pub fn ar_world_anchor_create_with_origin_from_anchor_transform((Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double)) -> @Foundation.NSObject raise @Objc2Runtime.CocoaError
-
-pub fn ar_world_anchor_create_with_origin_from_anchor_transform_available() -> Bool
-
-pub fn ar_world_anchor_get_identifier(@Objc2Runtime.Object, Bytes) -> Unit raise @Objc2Runtime.CocoaError
-
-pub fn ar_world_anchor_get_identifier_available() -> Bool
-
-pub fn ar_world_anchor_get_origin_from_anchor_transform(@Objc2Runtime.Object) -> (Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double) raise @Objc2Runtime.CocoaError
-
-pub fn ar_world_anchor_get_origin_from_anchor_transform_available() -> Bool
-
-pub fn ar_world_anchor_get_origin_from_anchor_transform_with_correction(@Objc2Runtime.Object, ArTransformCorrection) -> (Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double) raise @Objc2Runtime.CocoaError
-
-pub fn ar_world_anchor_get_origin_from_anchor_transform_with_correction_available() -> Bool
-
-pub fn ar_world_anchor_get_timestamp(@Objc2Runtime.Object) -> Double raise @Objc2Runtime.CocoaError
-
-pub fn ar_world_anchor_get_timestamp_available() -> Bool
-
-pub fn ar_world_anchor_is_equal_to_world_anchor(@Objc2Runtime.Object?, @Objc2Runtime.Object?) -> Bool raise @Objc2Runtime.CocoaError
-
-pub fn ar_world_anchor_is_equal_to_world_anchor_available() -> Bool
-
-pub fn ar_world_anchor_is_shared_with_nearby_participants(@Objc2Runtime.Object) -> Bool raise @Objc2Runtime.CocoaError
-
-pub fn ar_world_anchor_is_shared_with_nearby_participants_available() -> Bool
-
-pub fn ar_world_anchor_is_tracked(@Objc2Runtime.Object) -> Bool raise @Objc2Runtime.CocoaError
-
-pub fn ar_world_anchor_is_tracked_available() -> Bool
-
-pub fn ar_world_anchor_shared_with_nearby_participants_create((Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double)) -> @Foundation.NSObject raise @Objc2Runtime.CocoaError
-
-pub fn ar_world_anchor_shared_with_nearby_participants_create_available() -> Bool
 
 pub let ar_world_anchor_sharing_availability_available : Int64
 
 pub let ar_world_anchor_sharing_availability_unavailable : Int64
 
-pub fn ar_world_anchors_enumerate_anchors(@Objc2Runtime.Object, (@Objc2Runtime.Object) -> Bool) -> Unit raise @Objc2Runtime.CocoaError
-
-pub fn ar_world_anchors_enumerate_anchors_available() -> Bool
-
 pub fn ar_world_anchors_enumerate_anchors_f(@Objc2Runtime.Object, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> Unit
-
-pub fn ar_world_anchors_enumerate_anchors_raw(@Objc2Runtime.Object, @Objc2Runtime.Block) -> Unit
-
-pub fn ar_world_anchors_get_count(@Objc2Runtime.Object) -> UInt64 raise @Objc2Runtime.CocoaError
-
-pub fn ar_world_anchors_get_count_available() -> Bool
-
-pub fn ar_world_tracking_configuration_create() -> @Foundation.NSObject raise @Objc2Runtime.CocoaError
-
-pub fn ar_world_tracking_configuration_create_available() -> Bool
 
 pub let ar_world_tracking_error_code_add_anchor_failed : Int64
 
@@ -2725,45 +877,11 @@ pub let ar_world_tracking_error_code_anchor_max_limit_reached : Int64
 
 pub let ar_world_tracking_error_code_remove_anchor_failed : Int64
 
-pub fn ar_world_tracking_provider_add_anchor(@Objc2Runtime.Object, @Objc2Runtime.Object, (@Objc2Runtime.Object, Bool, @Objc2Runtime.Object?) -> Unit) -> Unit raise @Objc2Runtime.CocoaError
-
-pub fn ar_world_tracking_provider_add_anchor_available() -> Bool
-
 pub fn ar_world_tracking_provider_add_anchor_f(@Objc2Runtime.Object, @Objc2Runtime.Object, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> Unit
-
-pub fn ar_world_tracking_provider_add_anchor_raw(@Objc2Runtime.Object, @Objc2Runtime.Object, @Objc2Runtime.Block) -> Unit
-
-pub fn ar_world_tracking_provider_copy_all_world_anchors(@Objc2Runtime.Object, (@Objc2Runtime.Object?) -> Unit) -> Unit raise @Objc2Runtime.CocoaError
-
-pub fn ar_world_tracking_provider_copy_all_world_anchors_available() -> Bool
 
 pub fn ar_world_tracking_provider_copy_all_world_anchors_f(@Objc2Runtime.Object, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> Unit raise @Objc2Runtime.CocoaError
 
 pub fn ar_world_tracking_provider_copy_all_world_anchors_f_available() -> Bool
-
-pub fn ar_world_tracking_provider_copy_all_world_anchors_raw(@Objc2Runtime.Object, @Objc2Runtime.Block) -> Unit raise @Objc2Runtime.CocoaError
-
-pub fn ar_world_tracking_provider_copy_all_world_anchors_raw_available() -> Bool
-
-pub fn ar_world_tracking_provider_create(@Objc2Runtime.Object) -> @Foundation.NSObject raise @Objc2Runtime.CocoaError
-
-pub fn ar_world_tracking_provider_create_available() -> Bool
-
-pub fn ar_world_tracking_provider_get_required_authorization_type() -> ArAuthorizationType raise @Objc2Runtime.CocoaError
-
-pub fn ar_world_tracking_provider_get_required_authorization_type_available() -> Bool
-
-pub fn ar_world_tracking_provider_is_supported() -> Bool raise @Objc2Runtime.CocoaError
-
-pub fn ar_world_tracking_provider_is_supported_available() -> Bool
-
-pub fn ar_world_tracking_provider_query_device_anchor_at_timestamp(@Objc2Runtime.Object, Double, @Objc2Runtime.Object) -> ArDeviceAnchorQueryStatus raise @Objc2Runtime.CocoaError
-
-pub fn ar_world_tracking_provider_query_device_anchor_at_timestamp_available() -> Bool
-
-pub fn ar_world_tracking_provider_remove_all_anchors(@Objc2Runtime.Object, (Bool, @Objc2Runtime.Object?) -> Unit) -> Unit raise @Objc2Runtime.CocoaError
-
-pub fn ar_world_tracking_provider_remove_all_anchors_available() -> Bool
 
 pub fn ar_world_tracking_provider_remove_all_anchors_f(@Objc2Runtime.Object, @Objc2Runtime.Ptr, (@Objc2Runtime.Ptr, Bool, @Objc2Runtime.Object?) -> Unit) -> Unit raise @Objc2Runtime.CocoaError
 
@@ -2773,51 +891,19 @@ pub fn ar_world_tracking_provider_remove_all_anchors_f_raw(@Objc2Runtime.Object,
 
 pub fn ar_world_tracking_provider_remove_all_anchors_f_raw_available() -> Bool
 
-pub fn ar_world_tracking_provider_remove_all_anchors_raw(@Objc2Runtime.Object, @Objc2Runtime.Block) -> Unit raise @Objc2Runtime.CocoaError
-
-pub fn ar_world_tracking_provider_remove_all_anchors_raw_available() -> Bool
-
-pub fn ar_world_tracking_provider_remove_anchor(@Objc2Runtime.Object, @Objc2Runtime.Object, (@Objc2Runtime.Object, Bool, @Objc2Runtime.Object?) -> Unit) -> Unit raise @Objc2Runtime.CocoaError
-
-pub fn ar_world_tracking_provider_remove_anchor_available() -> Bool
-
 pub fn ar_world_tracking_provider_remove_anchor_f(@Objc2Runtime.Object, @Objc2Runtime.Object, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> Unit
-
-pub fn ar_world_tracking_provider_remove_anchor_raw(@Objc2Runtime.Object, @Objc2Runtime.Object, @Objc2Runtime.Block) -> Unit
-
-pub fn ar_world_tracking_provider_remove_anchor_with_identifier(@Objc2Runtime.Object, Bytes, (@Objc2Runtime.Object, Bool, @Objc2Runtime.Object?) -> Unit) -> Unit raise @Objc2Runtime.CocoaError
-
-pub fn ar_world_tracking_provider_remove_anchor_with_identifier_available() -> Bool
 
 pub fn ar_world_tracking_provider_remove_anchor_with_identifier_f(@Objc2Runtime.Object, Bytes, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> Unit raise @Objc2Runtime.CocoaError
 
 pub fn ar_world_tracking_provider_remove_anchor_with_identifier_f_available() -> Bool
 
-pub fn ar_world_tracking_provider_remove_anchor_with_identifier_raw(@Objc2Runtime.Object, Bytes, @Objc2Runtime.Block) -> Unit
-
-pub fn ar_world_tracking_provider_set_anchor_update_handler(@Objc2Runtime.Object, @Dispatch.DispatchQueue?, (@Objc2Runtime.Object, @Objc2Runtime.Object, @Objc2Runtime.Object) -> Unit) -> Unit raise @Objc2Runtime.CocoaError
-
-pub fn ar_world_tracking_provider_set_anchor_update_handler_available() -> Bool
-
 pub fn ar_world_tracking_provider_set_anchor_update_handler_f(@Objc2Runtime.Object, @Dispatch.DispatchQueue?, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> Unit raise @Objc2Runtime.CocoaError
 
 pub fn ar_world_tracking_provider_set_anchor_update_handler_f_available() -> Bool
 
-pub fn ar_world_tracking_provider_set_anchor_update_handler_raw(@Objc2Runtime.Object, @Dispatch.DispatchQueue?, @Objc2Runtime.Block) -> Unit raise @Objc2Runtime.CocoaError
-
-pub fn ar_world_tracking_provider_set_anchor_update_handler_raw_available() -> Bool
-
-pub fn ar_world_tracking_provider_set_world_anchor_sharing_availability_update_handler(@Objc2Runtime.Object, @Dispatch.DispatchQueue?, (ArWorldAnchorSharingAvailability) -> Unit) -> Unit raise @Objc2Runtime.CocoaError
-
-pub fn ar_world_tracking_provider_set_world_anchor_sharing_availability_update_handler_available() -> Bool
-
 pub fn ar_world_tracking_provider_set_world_anchor_sharing_availability_update_handler_f(@Objc2Runtime.Object, @Dispatch.DispatchQueue?, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> Unit raise @Objc2Runtime.CocoaError
 
 pub fn ar_world_tracking_provider_set_world_anchor_sharing_availability_update_handler_f_available() -> Bool
-
-pub fn ar_world_tracking_provider_set_world_anchor_sharing_availability_update_handler_raw(@Objc2Runtime.Object, @Dispatch.DispatchQueue?, @Objc2Runtime.Block) -> Unit raise @Objc2Runtime.CocoaError
-
-pub fn ar_world_tracking_provider_set_world_anchor_sharing_availability_update_handler_raw_available() -> Bool
 
 pub fn arscn_debug_option_show_feature_points() -> Int64
 
@@ -4687,6 +2773,49 @@ pub impl IsARConfiguration for ARImageTrackingConfiguration
 pub impl IsARImageTrackingConfiguration for ARImageTrackingConfiguration
 pub impl @Foundation.IsNSObject for ARImageTrackingConfiguration
 pub impl @Objc2Runtime.ObjCObject for ARImageTrackingConfiguration
+
+pub struct ARKitAnchor(@Objc2Runtime.Object)
+pub fn ARKitAnchor::as_object(Self) -> @Objc2Runtime.Object
+pub fn ARKitAnchor::from_object(@Objc2Runtime.Object) -> Self
+pub fn ARKitAnchor::identifier(Self, Bytes) -> Unit raise @Objc2Runtime.CocoaError
+pub fn ARKitAnchor::origin_from_anchor_transform(Self) -> (Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double) raise @Objc2Runtime.CocoaError
+pub fn ARKitAnchor::timestamp(Self) -> Double raise @Objc2Runtime.CocoaError
+
+pub struct ARKitData(@Objc2Runtime.Object)
+pub fn ARKitData::as_object(Self) -> @Objc2Runtime.Object
+pub fn ARKitData::bytes(Self) -> @Objc2Runtime.Ptr raise @Objc2Runtime.CocoaError
+pub fn ARKitData::from_object(@Objc2Runtime.Object) -> Self
+pub fn ARKitData::length(Self) -> UInt64 raise @Objc2Runtime.CocoaError
+
+pub struct ARKitError(@Objc2Runtime.Object)
+pub fn ARKitError::as_object(Self) -> @Objc2Runtime.Object
+pub fn ARKitError::cf_error(Self) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFError]? raise @Objc2Runtime.CocoaError
+pub fn ARKitError::error_code(Self) -> Int64 raise @Objc2Runtime.CocoaError
+pub fn ARKitError::from_object(@Objc2Runtime.Object) -> Self
+
+pub struct ARKitIdentifiers(@Objc2Runtime.Object)
+pub fn ARKitIdentifiers::as_object(Self) -> @Objc2Runtime.Object
+pub fn ARKitIdentifiers::count(Self) -> UInt64 raise @Objc2Runtime.CocoaError
+pub fn ARKitIdentifiers::enumerate_identifiers(Self, @Objc2Runtime.Block) -> Unit raise @Objc2Runtime.CocoaError
+pub fn ARKitIdentifiers::from_object(@Objc2Runtime.Object) -> Self
+pub fn ARKitIdentifiers::is_equal_to_identifiers(identifiers? : Self, other_identifiers? : Self) -> Bool raise @Objc2Runtime.CocoaError
+
+pub struct ARKitSession(@Objc2Runtime.Object)
+pub fn ARKitSession::as_object(Self) -> @Objc2Runtime.Object
+pub fn ARKitSession::data_providers(Self) -> DataProviders raise @Objc2Runtime.CocoaError
+pub fn ARKitSession::from_object(@Objc2Runtime.Object) -> Self
+pub fn ARKitSession::new() -> Self raise @Objc2Runtime.CocoaError
+pub fn ARKitSession::query_authorization_results(Self, ArAuthorizationType, (AuthorizationResults, ARKitError?) -> Unit) -> Unit raise @Objc2Runtime.CocoaError
+pub fn ARKitSession::request_authorization(Self, ArAuthorizationType, (AuthorizationResults, ARKitError?) -> Unit) -> Unit raise @Objc2Runtime.CocoaError
+pub fn ARKitSession::run(Self, DataProviders) -> Unit raise @Objc2Runtime.CocoaError
+pub fn ARKitSession::set_authorization_update_handler(Self, @Dispatch.DispatchQueue?, (AuthorizationResult) -> Unit) -> Unit raise @Objc2Runtime.CocoaError
+pub fn ARKitSession::set_data_provider_state_change_handler(Self, @Dispatch.DispatchQueue?, (DataProviders, ArDataProviderState, ARKitError?, DataProvider?) -> Unit) -> Unit raise @Objc2Runtime.CocoaError
+pub fn ARKitSession::stop(Self) -> Unit raise @Objc2Runtime.CocoaError
+
+pub struct ARKitTrackableAnchor(@Objc2Runtime.Object)
+pub fn ARKitTrackableAnchor::as_object(Self) -> @Objc2Runtime.Object
+pub fn ARKitTrackableAnchor::from_object(@Objc2Runtime.Object) -> Self
+pub fn ARKitTrackableAnchor::is_tracked(Self) -> Bool raise @Objc2Runtime.CocoaError
 
 pub struct ARLightEstimate(@Objc2Runtime.Object)
 pub fn ARLightEstimate::access_instance_variables_directly() -> Bool
@@ -6694,6 +4823,71 @@ pub impl IsARWorldTrackingConfiguration for ARWorldTrackingConfiguration
 pub impl @Foundation.IsNSObject for ARWorldTrackingConfiguration
 pub impl @Objc2Runtime.ObjCObject for ARWorldTrackingConfiguration
 
+pub struct Accessories(@Objc2Runtime.Object)
+pub fn Accessories::add_accessories(Self, Self) -> Unit raise @Objc2Runtime.CocoaError
+pub fn Accessories::add_accessory(Self, Accessory) -> Unit raise @Objc2Runtime.CocoaError
+pub fn Accessories::as_object(Self) -> @Objc2Runtime.Object
+pub fn Accessories::count(Self) -> UInt64 raise @Objc2Runtime.CocoaError
+pub fn Accessories::enumerate_accessories(Self, (Accessory) -> Bool) -> Unit raise @Objc2Runtime.CocoaError
+pub fn Accessories::from_object(@Objc2Runtime.Object) -> Self
+pub fn Accessories::new() -> Self raise @Objc2Runtime.CocoaError
+pub fn Accessories::remove_accessories(Self, Self) -> Unit raise @Objc2Runtime.CocoaError
+pub fn Accessories::remove_accessory(Self, Accessory) -> Unit raise @Objc2Runtime.CocoaError
+
+pub struct Accessory(@Objc2Runtime.Object)
+pub fn Accessory::as_object(Self) -> @Objc2Runtime.Object
+pub fn Accessory::from_object(@Objc2Runtime.Object) -> Self
+pub fn Accessory::identifier(Self, Bytes) -> Unit raise @Objc2Runtime.CocoaError
+pub fn Accessory::inherent_chirality(Self) -> ArAccessoryChirality raise @Objc2Runtime.CocoaError
+pub fn Accessory::is_equal_to_accessory(accessory? : Self, other_accessory? : Self) -> Bool raise @Objc2Runtime.CocoaError
+pub fn Accessory::load_from_device(@GameController.GCDevice, (@GameController.GCDevice, Bool, ARKitError?, Self?) -> Unit) -> Unit raise @Objc2Runtime.CocoaError
+pub fn Accessory::location_names(Self) -> Strings raise @Objc2Runtime.CocoaError
+pub fn Accessory::name(Self) -> Bytes raise @Objc2Runtime.CocoaError
+pub fn Accessory::source_device(Self) -> @GameController.GCDevice? raise @Objc2Runtime.CocoaError
+pub fn Accessory::source_type(Self) -> ArAccessorySourceType raise @Objc2Runtime.CocoaError
+pub fn Accessory::usdz_file_path(Self) -> @CoreFoundation.CFURL? raise @Objc2Runtime.CocoaError
+
+pub struct AccessoryAnchor(@Objc2Runtime.Object)
+pub fn AccessoryAnchor::accessory(Self) -> Accessory raise @Objc2Runtime.CocoaError
+pub fn AccessoryAnchor::anchor_from_location_transform_with_correction(Self, String, ArTransformCorrection) -> (Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double) raise @Objc2Runtime.CocoaError
+pub fn AccessoryAnchor::angular_velocity(Self) -> (Double, Double, Double) raise @Objc2Runtime.CocoaError
+pub fn AccessoryAnchor::as_object(Self) -> @Objc2Runtime.Object
+pub fn AccessoryAnchor::from_object(@Objc2Runtime.Object) -> Self
+pub fn AccessoryAnchor::held_chirality(Self) -> ArAccessoryChirality raise @Objc2Runtime.CocoaError
+pub fn AccessoryAnchor::identifier(Self, Bytes) -> Unit raise @Objc2Runtime.CocoaError
+pub fn AccessoryAnchor::is_equal_to_accessory_anchor(anchor? : Self, other_anchor? : Self) -> Bool raise @Objc2Runtime.CocoaError
+pub fn AccessoryAnchor::is_held(Self) -> Bool raise @Objc2Runtime.CocoaError
+pub fn AccessoryAnchor::is_tracked(Self) -> Bool raise @Objc2Runtime.CocoaError
+pub fn AccessoryAnchor::new() -> Self raise @Objc2Runtime.CocoaError
+pub fn AccessoryAnchor::origin_from_anchor_transform(Self) -> (Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double) raise @Objc2Runtime.CocoaError
+pub fn AccessoryAnchor::origin_from_anchor_transform_with_correction(Self, ArTransformCorrection) -> (Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double) raise @Objc2Runtime.CocoaError
+pub fn AccessoryAnchor::timestamp(Self) -> Double raise @Objc2Runtime.CocoaError
+pub fn AccessoryAnchor::tracking_state(Self) -> ArAccessoryAnchorTrackingState raise @Objc2Runtime.CocoaError
+pub fn AccessoryAnchor::velocity(Self) -> (Double, Double, Double) raise @Objc2Runtime.CocoaError
+
+pub struct AccessoryAnchors(@Objc2Runtime.Object)
+pub fn AccessoryAnchors::as_object(Self) -> @Objc2Runtime.Object
+pub fn AccessoryAnchors::count(Self) -> UInt64 raise @Objc2Runtime.CocoaError
+pub fn AccessoryAnchors::enumerate_anchors(Self, (AccessoryAnchor) -> Bool) -> Unit raise @Objc2Runtime.CocoaError
+pub fn AccessoryAnchors::from_object(@Objc2Runtime.Object) -> Self
+
+pub struct AccessoryTrackingConfiguration(@Objc2Runtime.Object)
+pub fn AccessoryTrackingConfiguration::as_object(Self) -> @Objc2Runtime.Object
+pub fn AccessoryTrackingConfiguration::from_object(@Objc2Runtime.Object) -> Self
+pub fn AccessoryTrackingConfiguration::new() -> Self raise @Objc2Runtime.CocoaError
+pub fn AccessoryTrackingConfiguration::set_accessories(Self, Accessories) -> Unit raise @Objc2Runtime.CocoaError
+
+pub struct AccessoryTrackingProvider(@Objc2Runtime.Object)
+pub fn AccessoryTrackingProvider::as_object(Self) -> @Objc2Runtime.Object
+pub fn AccessoryTrackingProvider::from_object(@Objc2Runtime.Object) -> Self
+pub fn AccessoryTrackingProvider::is_supported() -> Bool raise @Objc2Runtime.CocoaError
+pub fn AccessoryTrackingProvider::latest_anchors(Self) -> AccessoryAnchors raise @Objc2Runtime.CocoaError
+pub fn AccessoryTrackingProvider::new(AccessoryTrackingConfiguration) -> Self raise @Objc2Runtime.CocoaError
+pub fn AccessoryTrackingProvider::predict_anchor_at_timestamp(Self, AccessoryAnchor, Double, AccessoryAnchor) -> Bool raise @Objc2Runtime.CocoaError
+pub fn AccessoryTrackingProvider::required_authorization_type() -> ArAuthorizationType raise @Objc2Runtime.CocoaError
+pub fn AccessoryTrackingProvider::set_update_handler(Self, @Dispatch.DispatchQueue?, (AccessoryAnchors, AccessoryAnchors, AccessoryAnchors) -> Unit) -> Unit raise @Objc2Runtime.CocoaError
+pub fn AccessoryTrackingProvider::update_accessories(Self, Accessories, (Bool, ARKitError?) -> Unit) -> Unit raise @Objc2Runtime.CocoaError
+
 #derive(Compare, Eq, Hash, @debug.Debug)
 pub(all) struct ArAccessoryAnchorTrackingState(Int64)
 pub fn ArAccessoryAnchorTrackingState::compare(Self, Self) -> Int32
@@ -7441,6 +5635,695 @@ pub fn ArWorldTrackingErrorCode::to_repr(Self) -> @debug.Repr
 pub fn ArWorldTrackingErrorCode::to_string(Self) -> String
 pub impl Show for ArWorldTrackingErrorCode
 pub impl @Objc2Runtime.CEnum for ArWorldTrackingErrorCode
+
+pub struct AuthorizationResult(@Objc2Runtime.Object)
+pub fn AuthorizationResult::as_object(Self) -> @Objc2Runtime.Object
+pub fn AuthorizationResult::authorization_type(Self) -> ArAuthorizationType raise @Objc2Runtime.CocoaError
+pub fn AuthorizationResult::from_object(@Objc2Runtime.Object) -> Self
+pub fn AuthorizationResult::status(Self) -> ArAuthorizationStatus raise @Objc2Runtime.CocoaError
+
+pub struct AuthorizationResults(@Objc2Runtime.Object)
+pub fn AuthorizationResults::as_object(Self) -> @Objc2Runtime.Object
+pub fn AuthorizationResults::count(Self) -> UInt64 raise @Objc2Runtime.CocoaError
+pub fn AuthorizationResults::enumerate_results(Self, (AuthorizationResult) -> Bool) -> Unit raise @Objc2Runtime.CocoaError
+pub fn AuthorizationResults::from_object(@Objc2Runtime.Object) -> Self
+
+pub struct BarcodeAnchor(@Objc2Runtime.Object)
+pub fn BarcodeAnchor::as_object(Self) -> @Objc2Runtime.Object
+pub fn BarcodeAnchor::extent(Self) -> (Double, Double, Double) raise @Objc2Runtime.CocoaError
+pub fn BarcodeAnchor::from_object(@Objc2Runtime.Object) -> Self
+pub fn BarcodeAnchor::identifier(Self, Bytes) -> Unit raise @Objc2Runtime.CocoaError
+pub fn BarcodeAnchor::origin_from_anchor_transform(Self) -> (Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double) raise @Objc2Runtime.CocoaError
+pub fn BarcodeAnchor::origin_from_anchor_transform_with_correction(Self, ArTransformCorrection) -> (Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double) raise @Objc2Runtime.CocoaError
+pub fn BarcodeAnchor::payload_data(Self) -> ARKitData raise @Objc2Runtime.CocoaError
+pub fn BarcodeAnchor::payload_string_value(Self) -> Bytes raise @Objc2Runtime.CocoaError
+pub fn BarcodeAnchor::symbology(Self) -> ArBarcodeDetectionSymbology raise @Objc2Runtime.CocoaError
+pub fn BarcodeAnchor::timestamp(Self) -> Double raise @Objc2Runtime.CocoaError
+
+pub struct BarcodeAnchors(@Objc2Runtime.Object)
+pub fn BarcodeAnchors::as_object(Self) -> @Objc2Runtime.Object
+pub fn BarcodeAnchors::count(Self) -> UInt64 raise @Objc2Runtime.CocoaError
+pub fn BarcodeAnchors::enumerate_anchors(Self, (BarcodeAnchor) -> Bool) -> Unit raise @Objc2Runtime.CocoaError
+pub fn BarcodeAnchors::from_object(@Objc2Runtime.Object) -> Self
+
+pub struct BarcodeDetectionConfiguration(@Objc2Runtime.Object)
+pub fn BarcodeDetectionConfiguration::as_object(Self) -> @Objc2Runtime.Object
+pub fn BarcodeDetectionConfiguration::from_object(@Objc2Runtime.Object) -> Self
+pub fn BarcodeDetectionConfiguration::new() -> Self raise @Objc2Runtime.CocoaError
+pub fn BarcodeDetectionConfiguration::set_detection_symbology(Self, ArBarcodeDetectionSymbology) -> Unit raise @Objc2Runtime.CocoaError
+
+pub struct BarcodeDetectionProvider(@Objc2Runtime.Object)
+pub fn BarcodeDetectionProvider::as_object(Self) -> @Objc2Runtime.Object
+pub fn BarcodeDetectionProvider::from_object(@Objc2Runtime.Object) -> Self
+pub fn BarcodeDetectionProvider::is_supported() -> Bool raise @Objc2Runtime.CocoaError
+pub fn BarcodeDetectionProvider::new(BarcodeDetectionConfiguration) -> Self raise @Objc2Runtime.CocoaError
+pub fn BarcodeDetectionProvider::required_authorization_type() -> ArAuthorizationType raise @Objc2Runtime.CocoaError
+pub fn BarcodeDetectionProvider::set_update_handler(Self, @Dispatch.DispatchQueue?, (BarcodeAnchors, BarcodeAnchors, BarcodeAnchors) -> Unit) -> Unit raise @Objc2Runtime.CocoaError
+
+pub struct CameraFrame(@Objc2Runtime.Object)
+pub fn CameraFrame::as_object(Self) -> @Objc2Runtime.Object
+pub fn CameraFrame::frame_sample(Self, ArCameraPosition) -> CameraFrameSample? raise @Objc2Runtime.CocoaError
+pub fn CameraFrame::frame_samples(Self) -> CameraFrameSamples raise @Objc2Runtime.CocoaError
+pub fn CameraFrame::from_object(@Objc2Runtime.Object) -> Self
+pub fn CameraFrame::is_equal_to_camera_frame(camera_frame? : Self, other_camera_frame? : Self) -> Bool raise @Objc2Runtime.CocoaError
+pub fn CameraFrame::primary_frame_sample(Self) -> CameraFrameSample raise @Objc2Runtime.CocoaError
+
+pub struct CameraFrameParameters(@Objc2Runtime.Object)
+pub fn CameraFrameParameters::as_object(Self) -> @Objc2Runtime.Object
+pub fn CameraFrameParameters::camera_position(Self) -> ArCameraPosition raise @Objc2Runtime.CocoaError
+pub fn CameraFrameParameters::camera_type(Self) -> ArCameraType raise @Objc2Runtime.CocoaError
+pub fn CameraFrameParameters::capture_timestamp(Self) -> Double raise @Objc2Runtime.CocoaError
+pub fn CameraFrameParameters::color_temperature(Self) -> UInt32 raise @Objc2Runtime.CocoaError
+pub fn CameraFrameParameters::exposure_duration(Self) -> Double raise @Objc2Runtime.CocoaError
+pub fn CameraFrameParameters::extrinsics(Self) -> (Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double) raise @Objc2Runtime.CocoaError
+pub fn CameraFrameParameters::from_object(@Objc2Runtime.Object) -> Self
+pub fn CameraFrameParameters::intrinsics(Self) -> (Double, Double, Double, Double, Double, Double, Double, Double, Double) raise @Objc2Runtime.CocoaError
+pub fn CameraFrameParameters::is_equal_to_camera_frame_parameters(camera_frame_parameters? : Self, other_camera_frame_parameters? : Self) -> Bool raise @Objc2Runtime.CocoaError
+pub fn CameraFrameParameters::mid_exposure_timestamp(Self) -> Double raise @Objc2Runtime.CocoaError
+
+pub struct CameraFrameProvider(@Objc2Runtime.Object)
+pub fn CameraFrameProvider::as_object(Self) -> @Objc2Runtime.Object
+pub fn CameraFrameProvider::from_object(@Objc2Runtime.Object) -> Self
+pub fn CameraFrameProvider::is_supported() -> Bool raise @Objc2Runtime.CocoaError
+pub fn CameraFrameProvider::new() -> Self raise @Objc2Runtime.CocoaError
+pub fn CameraFrameProvider::required_authorization_type() -> ArAuthorizationType raise @Objc2Runtime.CocoaError
+pub fn CameraFrameProvider::set_update_handler(Self, CameraVideoFormat, @Dispatch.DispatchQueue?, (CameraFrame) -> Unit) -> Unit raise @Objc2Runtime.CocoaError
+
+pub struct CameraFrameSample(@Objc2Runtime.Object)
+pub fn CameraFrameSample::as_object(Self) -> @Objc2Runtime.Object
+pub fn CameraFrameSample::camera_frame_parameters(Self) -> CameraFrameParameters raise @Objc2Runtime.CocoaError
+pub fn CameraFrameSample::from_object(@Objc2Runtime.Object) -> Self
+pub fn CameraFrameSample::is_equal_to_camera_frame_sample(camera_frame_sample? : Self, other_camera_frame_sample? : Self) -> Bool raise @Objc2Runtime.CocoaError
+pub fn CameraFrameSample::pixel_buffer(Self) -> @CoreVideo.CVPixelBuffer raise @Objc2Runtime.CocoaError
+
+pub struct CameraFrameSamples(@Objc2Runtime.Object)
+pub fn CameraFrameSamples::as_object(Self) -> @Objc2Runtime.Object
+pub fn CameraFrameSamples::count(Self) -> UInt64 raise @Objc2Runtime.CocoaError
+pub fn CameraFrameSamples::enumerate_frame_samples(Self, (CameraFrameSample) -> Bool) -> Unit raise @Objc2Runtime.CocoaError
+pub fn CameraFrameSamples::from_object(@Objc2Runtime.Object) -> Self
+
+pub struct CameraRegionAnchor(@Objc2Runtime.Object)
+pub fn CameraRegionAnchor::as_object(Self) -> @Objc2Runtime.Object
+pub fn CameraRegionAnchor::camera_enhancement(Self) -> ArCameraRegionCameraEnhancement raise @Objc2Runtime.CocoaError
+pub fn CameraRegionAnchor::from_object(@Objc2Runtime.Object) -> Self
+pub fn CameraRegionAnchor::height(Self) -> Double raise @Objc2Runtime.CocoaError
+pub fn CameraRegionAnchor::identifier(Self, Bytes) -> Unit raise @Objc2Runtime.CocoaError
+pub fn CameraRegionAnchor::is_equal_to_camera_region_anchor(camera_region_anchor? : Self, other_camera_region_anchor? : Self) -> Bool raise @Objc2Runtime.CocoaError
+pub fn CameraRegionAnchor::origin_from_anchor_transform(Self) -> (Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double) raise @Objc2Runtime.CocoaError
+pub fn CameraRegionAnchor::origin_from_anchor_transform_with_correction(Self, ArTransformCorrection) -> (Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double) raise @Objc2Runtime.CocoaError
+pub fn CameraRegionAnchor::pixel_buffer(Self) -> @CoreVideo.CVPixelBuffer raise @Objc2Runtime.CocoaError
+pub fn CameraRegionAnchor::timestamp(Self) -> Double raise @Objc2Runtime.CocoaError
+pub fn CameraRegionAnchor::width(Self) -> Double raise @Objc2Runtime.CocoaError
+pub fn CameraRegionAnchor::with_parameters((Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double), Double, Double, ArCameraRegionCameraEnhancement) -> Self raise @Objc2Runtime.CocoaError
+
+pub struct CameraRegionAnchors(@Objc2Runtime.Object)
+pub fn CameraRegionAnchors::as_object(Self) -> @Objc2Runtime.Object
+pub fn CameraRegionAnchors::count(Self) -> UInt64 raise @Objc2Runtime.CocoaError
+pub fn CameraRegionAnchors::enumerate_anchors(Self, (CameraRegionAnchor) -> Bool) -> Unit raise @Objc2Runtime.CocoaError
+pub fn CameraRegionAnchors::from_object(@Objc2Runtime.Object) -> Self
+
+pub struct CameraRegionConfiguration(@Objc2Runtime.Object)
+pub fn CameraRegionConfiguration::as_object(Self) -> @Objc2Runtime.Object
+pub fn CameraRegionConfiguration::from_object(@Objc2Runtime.Object) -> Self
+pub fn CameraRegionConfiguration::new() -> Self raise @Objc2Runtime.CocoaError
+
+pub struct CameraRegionProvider(@Objc2Runtime.Object)
+pub fn CameraRegionProvider::add_camera_region_anchor(Self, CameraRegionAnchor, (CameraRegionAnchor, Bool, ARKitError?) -> Unit) -> Unit raise @Objc2Runtime.CocoaError
+pub fn CameraRegionProvider::as_object(Self) -> @Objc2Runtime.Object
+pub fn CameraRegionProvider::from_object(@Objc2Runtime.Object) -> Self
+pub fn CameraRegionProvider::is_supported() -> Bool raise @Objc2Runtime.CocoaError
+pub fn CameraRegionProvider::new(CameraRegionConfiguration) -> Self raise @Objc2Runtime.CocoaError
+pub fn CameraRegionProvider::remove_camera_region_anchor(Self, CameraRegionAnchor, (CameraRegionAnchor, Bool, ARKitError?) -> Unit) -> Unit raise @Objc2Runtime.CocoaError
+pub fn CameraRegionProvider::remove_camera_region_anchor_with_identifier(Self, Bytes, @Objc2Runtime.Block) -> Unit raise @Objc2Runtime.CocoaError
+pub fn CameraRegionProvider::required_authorization_type() -> ArAuthorizationType raise @Objc2Runtime.CocoaError
+pub fn CameraRegionProvider::set_update_handler_for_anchor_with_identifier(Self, Bytes, @Dispatch.DispatchQueue?, (CameraRegionAnchor?, CameraRegionAnchor?, CameraRegionAnchor?) -> Unit) -> Unit raise @Objc2Runtime.CocoaError
+
+pub struct CameraVideoFormat(@Objc2Runtime.Object)
+pub fn CameraVideoFormat::as_object(Self) -> @Objc2Runtime.Object
+pub fn CameraVideoFormat::camera_position(Self) -> ArCameraPosition raise @Objc2Runtime.CocoaError
+pub fn CameraVideoFormat::camera_rectification_type(Self) -> ArCameraRectificationType raise @Objc2Runtime.CocoaError
+pub fn CameraVideoFormat::camera_type(Self) -> ArCameraType raise @Objc2Runtime.CocoaError
+pub fn CameraVideoFormat::copy_supported_video_formats(ArCameraType, ArCameraPosition) -> CameraVideoFormats raise @Objc2Runtime.CocoaError
+pub fn CameraVideoFormat::frame_size(Self) -> @CoreFoundation.CGSize raise @Objc2Runtime.CocoaError
+pub fn CameraVideoFormat::from_object(@Objc2Runtime.Object) -> Self
+pub fn CameraVideoFormat::is_equal_to_camera_video_format(camera_video_format? : Self, other_camera_video_format? : Self) -> Bool raise @Objc2Runtime.CocoaError
+pub fn CameraVideoFormat::maximum_frame_duration(Self) -> Double raise @Objc2Runtime.CocoaError
+pub fn CameraVideoFormat::minimum_frame_duration(Self) -> Double raise @Objc2Runtime.CocoaError
+pub fn CameraVideoFormat::pixel_format(Self) -> UInt32 raise @Objc2Runtime.CocoaError
+
+pub struct CameraVideoFormats(@Objc2Runtime.Object)
+pub fn CameraVideoFormats::as_object(Self) -> @Objc2Runtime.Object
+pub fn CameraVideoFormats::count(Self) -> UInt64 raise @Objc2Runtime.CocoaError
+pub fn CameraVideoFormats::enumerate_video_formats(Self, (CameraVideoFormat) -> Bool) -> Unit raise @Objc2Runtime.CocoaError
+pub fn CameraVideoFormats::from_object(@Objc2Runtime.Object) -> Self
+
+pub struct CoordinateSpaceData(@Objc2Runtime.Object)
+pub fn CoordinateSpaceData::as_object(Self) -> @Objc2Runtime.Object
+pub fn CoordinateSpaceData::cfdata(Self) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFData]? raise @Objc2Runtime.CocoaError
+pub fn[S : @CoreFoundation.AsCFData] CoordinateSpaceData::from_cfdata(S) -> Self? raise @Objc2Runtime.CocoaError
+pub fn CoordinateSpaceData::from_object(@Objc2Runtime.Object) -> Self
+pub fn CoordinateSpaceData::recipient_identifers(Self) -> ARKitIdentifiers raise @Objc2Runtime.CocoaError
+pub fn CoordinateSpaceData::recipient_identifiers(Self) -> ARKitIdentifiers raise @Objc2Runtime.CocoaError
+
+pub struct DataProvider(@Objc2Runtime.Object)
+pub fn DataProvider::as_object(Self) -> @Objc2Runtime.Object
+pub fn DataProvider::from_object(@Objc2Runtime.Object) -> Self
+pub fn DataProvider::required_authorization_type(Self) -> ArAuthorizationType raise @Objc2Runtime.CocoaError
+pub fn DataProvider::state(Self) -> ArDataProviderState raise @Objc2Runtime.CocoaError
+
+pub struct DataProviders(@Objc2Runtime.Object)
+pub fn DataProviders::add_data_provider(Self, DataProvider) -> Unit raise @Objc2Runtime.CocoaError
+pub fn DataProviders::add_data_providers(Self, Self) -> Unit raise @Objc2Runtime.CocoaError
+pub fn DataProviders::as_object(Self) -> @Objc2Runtime.Object
+pub fn DataProviders::count(Self) -> UInt64 raise @Objc2Runtime.CocoaError
+pub fn DataProviders::enumerate_data_providers(Self, (DataProvider) -> Bool) -> Unit raise @Objc2Runtime.CocoaError
+pub fn DataProviders::from_object(@Objc2Runtime.Object) -> Self
+pub fn DataProviders::new() -> Self raise @Objc2Runtime.CocoaError
+pub fn DataProviders::remove_data_provider(Self, DataProvider) -> Unit raise @Objc2Runtime.CocoaError
+pub fn DataProviders::remove_data_providers(Self, Self) -> Unit raise @Objc2Runtime.CocoaError
+
+pub struct DeviceAnchor(@Objc2Runtime.Object)
+pub fn DeviceAnchor::as_object(Self) -> @Objc2Runtime.Object
+pub fn DeviceAnchor::from_object(@Objc2Runtime.Object) -> Self
+pub fn DeviceAnchor::identifier(Self, Bytes) -> Unit raise @Objc2Runtime.CocoaError
+pub fn DeviceAnchor::is_tracked(Self) -> Bool raise @Objc2Runtime.CocoaError
+pub fn DeviceAnchor::new() -> Self raise @Objc2Runtime.CocoaError
+pub fn DeviceAnchor::origin_from_anchor_transform(Self) -> (Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double) raise @Objc2Runtime.CocoaError
+pub fn DeviceAnchor::origin_from_anchor_transform_with_correction(Self, ArTransformCorrection) -> (Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double) raise @Objc2Runtime.CocoaError
+pub fn DeviceAnchor::timestamp(Self) -> Double raise @Objc2Runtime.CocoaError
+pub fn DeviceAnchor::tracking_state(Self) -> ArDeviceAnchorTrackingState raise @Objc2Runtime.CocoaError
+
+pub struct EnvironmentLightEstimationConfiguration(@Objc2Runtime.Object)
+pub fn EnvironmentLightEstimationConfiguration::as_object(Self) -> @Objc2Runtime.Object
+pub fn EnvironmentLightEstimationConfiguration::from_object(@Objc2Runtime.Object) -> Self
+pub fn EnvironmentLightEstimationConfiguration::new() -> Self raise @Objc2Runtime.CocoaError
+
+pub struct EnvironmentLightEstimationProvider(@Objc2Runtime.Object)
+pub fn EnvironmentLightEstimationProvider::as_object(Self) -> @Objc2Runtime.Object
+pub fn EnvironmentLightEstimationProvider::from_object(@Objc2Runtime.Object) -> Self
+pub fn EnvironmentLightEstimationProvider::is_supported() -> Bool raise @Objc2Runtime.CocoaError
+pub fn EnvironmentLightEstimationProvider::new(EnvironmentLightEstimationConfiguration) -> Self raise @Objc2Runtime.CocoaError
+pub fn EnvironmentLightEstimationProvider::required_authorization_type() -> ArAuthorizationType raise @Objc2Runtime.CocoaError
+pub fn EnvironmentLightEstimationProvider::set_update_handler(Self, @Dispatch.DispatchQueue?, (EnvironmentProbeAnchors, EnvironmentProbeAnchors, EnvironmentProbeAnchors) -> Unit) -> Unit raise @Objc2Runtime.CocoaError
+
+pub struct EnvironmentProbeAnchor(@Objc2Runtime.Object)
+pub fn EnvironmentProbeAnchor::as_object(Self) -> @Objc2Runtime.Object
+pub fn EnvironmentProbeAnchor::camera_scale_reference(Self) -> Double raise @Objc2Runtime.CocoaError
+pub fn EnvironmentProbeAnchor::environment_texture(Self) -> @Metal.MTLTexture? raise @Objc2Runtime.CocoaError
+pub fn EnvironmentProbeAnchor::from_object(@Objc2Runtime.Object) -> Self
+pub fn EnvironmentProbeAnchor::identifier(Self, Bytes) -> Unit raise @Objc2Runtime.CocoaError
+pub fn EnvironmentProbeAnchor::is_equal_to_environment_probe_anchor(environment_probe_anchor? : Self, other_environment_probe_anchor? : Self) -> Bool raise @Objc2Runtime.CocoaError
+pub fn EnvironmentProbeAnchor::origin_from_anchor_transform(Self) -> (Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double) raise @Objc2Runtime.CocoaError
+pub fn EnvironmentProbeAnchor::origin_from_anchor_transform_with_correction(Self, ArTransformCorrection) -> (Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double) raise @Objc2Runtime.CocoaError
+pub fn EnvironmentProbeAnchor::timestamp(Self) -> Double raise @Objc2Runtime.CocoaError
+
+pub struct EnvironmentProbeAnchors(@Objc2Runtime.Object)
+pub fn EnvironmentProbeAnchors::as_object(Self) -> @Objc2Runtime.Object
+pub fn EnvironmentProbeAnchors::count(Self) -> UInt64 raise @Objc2Runtime.CocoaError
+pub fn EnvironmentProbeAnchors::enumerate_anchors(Self, (EnvironmentProbeAnchor) -> Bool) -> Unit raise @Objc2Runtime.CocoaError
+pub fn EnvironmentProbeAnchors::from_object(@Objc2Runtime.Object) -> Self
+
+pub struct FieldOfView(@Objc2Runtime.Object)
+pub fn FieldOfView::as_object(Self) -> @Objc2Runtime.Object
+pub fn FieldOfView::from_object(@Objc2Runtime.Object) -> Self
+pub fn FieldOfView::is_valid(Self) -> Bool raise @Objc2Runtime.CocoaError
+pub fn FieldOfView::polygon(PolygonPoints) -> Self raise @Objc2Runtime.CocoaError
+pub fn FieldOfView::preset_a() -> Self raise @Objc2Runtime.CocoaError
+pub fn FieldOfView::preset_b() -> Self raise @Objc2Runtime.CocoaError
+pub fn FieldOfView::preset_c() -> Self raise @Objc2Runtime.CocoaError
+pub fn FieldOfView::preset_d() -> Self raise @Objc2Runtime.CocoaError
+
+pub struct FieldOfViewAnchor(@Objc2Runtime.Object)
+pub fn FieldOfViewAnchor::as_object(Self) -> @Objc2Runtime.Object
+pub fn FieldOfViewAnchor::from_object(@Objc2Runtime.Object) -> Self
+pub fn FieldOfViewAnchor::identifier(Self, Bytes) -> Unit raise @Objc2Runtime.CocoaError
+pub fn FieldOfViewAnchor::is_equal_to_field_of_view_anchor(anchor? : Self, other_anchor? : Self) -> Bool raise @Objc2Runtime.CocoaError
+pub fn FieldOfViewAnchor::left_polygon_points(Self) -> PolygonPoints raise @Objc2Runtime.CocoaError
+pub fn FieldOfViewAnchor::origin_from_anchor_transform(Self) -> (Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double) raise @Objc2Runtime.CocoaError
+pub fn FieldOfViewAnchor::origin_from_anchor_transform_with_correction(Self, ArTransformCorrection) -> (Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double) raise @Objc2Runtime.CocoaError
+pub fn FieldOfViewAnchor::right_polygon_points(Self) -> PolygonPoints raise @Objc2Runtime.CocoaError
+pub fn FieldOfViewAnchor::timestamp(Self) -> Double raise @Objc2Runtime.CocoaError
+
+pub struct GeometryElement(@Objc2Runtime.Object)
+pub fn GeometryElement::as_object(Self) -> @Objc2Runtime.Object
+pub fn GeometryElement::buffer(Self) -> @Metal.MTLBuffer raise @Objc2Runtime.CocoaError
+pub fn GeometryElement::bytes_per_index(Self) -> UInt64 raise @Objc2Runtime.CocoaError
+pub fn GeometryElement::count(Self) -> UInt64 raise @Objc2Runtime.CocoaError
+pub fn GeometryElement::from_object(@Objc2Runtime.Object) -> Self
+pub fn GeometryElement::index_count_per_primitive(Self) -> UInt64 raise @Objc2Runtime.CocoaError
+pub fn GeometryElement::is_equal_to_geometry_element(geometry_element? : Self, other_geometry_element? : Self) -> Bool raise @Objc2Runtime.CocoaError
+pub fn GeometryElement::primitive_type(Self) -> ArGeometryPrimitiveType raise @Objc2Runtime.CocoaError
+
+pub struct GeometrySource(@Objc2Runtime.Object)
+pub fn GeometrySource::as_object(Self) -> @Objc2Runtime.Object
+pub fn GeometrySource::buffer(Self) -> @Metal.MTLBuffer raise @Objc2Runtime.CocoaError
+pub fn GeometrySource::components_per_vector(Self) -> UInt64 raise @Objc2Runtime.CocoaError
+pub fn GeometrySource::count(Self) -> UInt64 raise @Objc2Runtime.CocoaError
+pub fn GeometrySource::format(Self) -> @Metal.MTLVertexFormat raise @Objc2Runtime.CocoaError
+pub fn GeometrySource::from_object(@Objc2Runtime.Object) -> Self
+pub fn GeometrySource::is_equal_to_geometry_source(geometry_source? : Self, other_geometry_source? : Self) -> Bool raise @Objc2Runtime.CocoaError
+pub fn GeometrySource::offset(Self) -> UInt64 raise @Objc2Runtime.CocoaError
+pub fn GeometrySource::stride(Self) -> UInt64 raise @Objc2Runtime.CocoaError
+
+pub struct HandAnchor(@Objc2Runtime.Object)
+pub fn HandAnchor::as_object(Self) -> @Objc2Runtime.Object
+pub fn HandAnchor::chirality(Self) -> ArHandChirality raise @Objc2Runtime.CocoaError
+pub fn HandAnchor::fidelity(Self) -> ArHandFidelity raise @Objc2Runtime.CocoaError
+pub fn HandAnchor::from_object(@Objc2Runtime.Object) -> Self
+pub fn HandAnchor::hand_skeleton(Self) -> HandSkeleton? raise @Objc2Runtime.CocoaError
+pub fn HandAnchor::identifier(Self, Bytes) -> Unit raise @Objc2Runtime.CocoaError
+pub fn HandAnchor::is_equal_to_hand_anchor(anchor? : Self, other_anchor? : Self) -> Bool raise @Objc2Runtime.CocoaError
+pub fn HandAnchor::is_tracked(Self) -> Bool raise @Objc2Runtime.CocoaError
+pub fn HandAnchor::new() -> Self raise @Objc2Runtime.CocoaError
+pub fn HandAnchor::origin_from_anchor_transform(Self) -> (Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double) raise @Objc2Runtime.CocoaError
+pub fn HandAnchor::origin_from_anchor_transform_with_correction(Self, ArTransformCorrection) -> (Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double) raise @Objc2Runtime.CocoaError
+pub fn HandAnchor::timestamp(Self) -> Double raise @Objc2Runtime.CocoaError
+
+pub struct HandSkeleton(@Objc2Runtime.Object)
+pub fn HandSkeleton::as_object(Self) -> @Objc2Runtime.Object
+pub fn HandSkeleton::enumerate_joints(Self, (SkeletonJoint) -> Bool) -> Unit raise @Objc2Runtime.CocoaError
+pub fn HandSkeleton::from_object(@Objc2Runtime.Object) -> Self
+pub fn HandSkeleton::is_equal_to_hand_skeleton(hand_skeleton? : Self, other_hand_skeleton? : Self) -> Bool raise @Objc2Runtime.CocoaError
+pub fn HandSkeleton::joint_count(Self) -> UInt64 raise @Objc2Runtime.CocoaError
+pub fn HandSkeleton::joint_named(Self, ArHandSkeletonJointName) -> SkeletonJoint raise @Objc2Runtime.CocoaError
+pub fn HandSkeleton::new() -> Self raise @Objc2Runtime.CocoaError
+
+pub struct HandTrackingConfiguration(@Objc2Runtime.Object)
+pub fn HandTrackingConfiguration::as_object(Self) -> @Objc2Runtime.Object
+pub fn HandTrackingConfiguration::from_object(@Objc2Runtime.Object) -> Self
+pub fn HandTrackingConfiguration::new() -> Self raise @Objc2Runtime.CocoaError
+
+pub struct HandTrackingProvider(@Objc2Runtime.Object)
+pub fn HandTrackingProvider::as_object(Self) -> @Objc2Runtime.Object
+pub fn HandTrackingProvider::from_object(@Objc2Runtime.Object) -> Self
+pub fn HandTrackingProvider::is_supported() -> Bool
+pub fn HandTrackingProvider::latest_anchors(Self, HandAnchor, HandAnchor) -> Bool
+pub fn HandTrackingProvider::new(HandTrackingConfiguration) -> Self raise @Objc2Runtime.CocoaError
+pub fn HandTrackingProvider::query_anchors_at_timestamp(Self, Double, HandAnchor, HandAnchor) -> ArHandAnchorQueryStatus raise @Objc2Runtime.CocoaError
+pub fn HandTrackingProvider::required_authorization_type() -> ArAuthorizationType raise @Objc2Runtime.CocoaError
+pub fn HandTrackingProvider::set_update_handler(Self, @Dispatch.DispatchQueue?, (HandAnchor, HandAnchor) -> Unit) -> Unit raise @Objc2Runtime.CocoaError
+
+pub struct ImageAnchor(@Objc2Runtime.Object)
+pub fn ImageAnchor::as_object(Self) -> @Objc2Runtime.Object
+pub fn ImageAnchor::estimated_scale_factor(Self) -> Double
+pub fn ImageAnchor::from_object(@Objc2Runtime.Object) -> Self
+pub fn ImageAnchor::identifier(Self, Bytes) -> Unit raise @Objc2Runtime.CocoaError
+pub fn ImageAnchor::is_equal_to_image_anchor(anchor? : Self, other_anchor? : Self) -> Bool raise @Objc2Runtime.CocoaError
+pub fn ImageAnchor::is_tracked(Self) -> Bool raise @Objc2Runtime.CocoaError
+pub fn ImageAnchor::origin_from_anchor_transform(Self) -> (Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double) raise @Objc2Runtime.CocoaError
+pub fn ImageAnchor::origin_from_anchor_transform_with_correction(Self, ArTransformCorrection) -> (Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double) raise @Objc2Runtime.CocoaError
+pub fn ImageAnchor::reference_image(Self) -> ReferenceImage raise @Objc2Runtime.CocoaError
+pub fn ImageAnchor::timestamp(Self) -> Double raise @Objc2Runtime.CocoaError
+
+pub struct ImageAnchors(@Objc2Runtime.Object)
+pub fn ImageAnchors::as_object(Self) -> @Objc2Runtime.Object
+pub fn ImageAnchors::count(Self) -> UInt64 raise @Objc2Runtime.CocoaError
+pub fn ImageAnchors::enumerate_anchors(Self, (ImageAnchor) -> Bool) -> Unit raise @Objc2Runtime.CocoaError
+pub fn ImageAnchors::from_object(@Objc2Runtime.Object) -> Self
+
+pub struct ImageTrackingConfiguration(@Objc2Runtime.Object)
+pub fn ImageTrackingConfiguration::add_reference_images(Self, ReferenceImages) -> Unit
+pub fn ImageTrackingConfiguration::as_object(Self) -> @Objc2Runtime.Object
+pub fn ImageTrackingConfiguration::from_object(@Objc2Runtime.Object) -> Self
+pub fn ImageTrackingConfiguration::new() -> Self raise @Objc2Runtime.CocoaError
+
+pub struct ImageTrackingProvider(@Objc2Runtime.Object)
+pub fn ImageTrackingProvider::all_image_anchors(Self) -> ImageAnchors raise @Objc2Runtime.CocoaError
+pub fn ImageTrackingProvider::as_object(Self) -> @Objc2Runtime.Object
+pub fn ImageTrackingProvider::from_object(@Objc2Runtime.Object) -> Self
+pub fn ImageTrackingProvider::is_supported() -> Bool
+pub fn ImageTrackingProvider::new(ImageTrackingConfiguration) -> Self raise @Objc2Runtime.CocoaError
+pub fn ImageTrackingProvider::required_authorization_type() -> ArAuthorizationType raise @Objc2Runtime.CocoaError
+pub fn ImageTrackingProvider::set_update_handler(Self, @Dispatch.DispatchQueue?, (ImageAnchors, ImageAnchors, ImageAnchors) -> Unit) -> Unit raise @Objc2Runtime.CocoaError
+
+pub struct MeshAnchor(@Objc2Runtime.Object)
+pub fn MeshAnchor::as_object(Self) -> @Objc2Runtime.Object
+pub fn MeshAnchor::from_object(@Objc2Runtime.Object) -> Self
+pub fn MeshAnchor::geometry(Self) -> MeshGeometry raise @Objc2Runtime.CocoaError
+pub fn MeshAnchor::identifier(Self, Bytes) -> Unit raise @Objc2Runtime.CocoaError
+pub fn MeshAnchor::is_equal_to_mesh_anchor(mesh_anchor? : Self, other_mesh_anchor? : Self) -> Bool raise @Objc2Runtime.CocoaError
+pub fn MeshAnchor::origin_from_anchor_transform(Self) -> (Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double) raise @Objc2Runtime.CocoaError
+pub fn MeshAnchor::origin_from_anchor_transform_with_correction(Self, ArTransformCorrection) -> (Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double) raise @Objc2Runtime.CocoaError
+pub fn MeshAnchor::timestamp(Self) -> Double raise @Objc2Runtime.CocoaError
+
+pub struct MeshAnchors(@Objc2Runtime.Object)
+pub fn MeshAnchors::as_object(Self) -> @Objc2Runtime.Object
+pub fn MeshAnchors::count(Self) -> UInt64 raise @Objc2Runtime.CocoaError
+pub fn MeshAnchors::enumerate_anchors(Self, (MeshAnchor) -> Bool) -> Unit raise @Objc2Runtime.CocoaError
+pub fn MeshAnchors::from_object(@Objc2Runtime.Object) -> Self
+
+pub struct MeshGeometries(@Objc2Runtime.Object)
+pub fn MeshGeometries::as_object(Self) -> @Objc2Runtime.Object
+pub fn MeshGeometries::count(Self) -> UInt64 raise @Objc2Runtime.CocoaError
+pub fn MeshGeometries::enumerate_geometries(Self, (MeshGeometry) -> Bool) -> Unit raise @Objc2Runtime.CocoaError
+pub fn MeshGeometries::from_object(@Objc2Runtime.Object) -> Self
+
+pub struct MeshGeometry(@Objc2Runtime.Object)
+pub fn MeshGeometry::as_object(Self) -> @Objc2Runtime.Object
+pub fn MeshGeometry::classification(Self) -> GeometrySource? raise @Objc2Runtime.CocoaError
+pub fn MeshGeometry::faces(Self) -> GeometryElement raise @Objc2Runtime.CocoaError
+pub fn MeshGeometry::from_object(@Objc2Runtime.Object) -> Self
+pub fn MeshGeometry::is_equal_to_mesh_geometry(mesh_geometry? : Self, other_mesh_geometry? : Self) -> Bool raise @Objc2Runtime.CocoaError
+pub fn MeshGeometry::normals(Self) -> GeometrySource raise @Objc2Runtime.CocoaError
+pub fn MeshGeometry::vertices(Self) -> GeometrySource raise @Objc2Runtime.CocoaError
+
+pub struct ObjectAnchor(@Objc2Runtime.Object)
+pub fn ObjectAnchor::as_object(Self) -> @Objc2Runtime.Object
+pub fn ObjectAnchor::bounding_box(Self) -> ObjectAxisAlignedBoundingBox raise @Objc2Runtime.CocoaError
+pub fn ObjectAnchor::from_object(@Objc2Runtime.Object) -> Self
+pub fn ObjectAnchor::identifier(Self, Bytes) -> Unit raise @Objc2Runtime.CocoaError
+pub fn ObjectAnchor::is_equal_to_object_anchor(object_anchor? : Self, other_object_anchor? : Self) -> Bool raise @Objc2Runtime.CocoaError
+pub fn ObjectAnchor::is_tracked(Self) -> Bool raise @Objc2Runtime.CocoaError
+pub fn ObjectAnchor::origin_from_anchor_transform(Self) -> (Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double) raise @Objc2Runtime.CocoaError
+pub fn ObjectAnchor::origin_from_anchor_transform_with_correction(Self, ArTransformCorrection) -> (Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double) raise @Objc2Runtime.CocoaError
+pub fn ObjectAnchor::reference_object(Self) -> ReferenceObject raise @Objc2Runtime.CocoaError
+pub fn ObjectAnchor::timestamp(Self) -> Double raise @Objc2Runtime.CocoaError
+
+pub struct ObjectAnchors(@Objc2Runtime.Object)
+pub fn ObjectAnchors::as_object(Self) -> @Objc2Runtime.Object
+pub fn ObjectAnchors::count(Self) -> UInt64 raise @Objc2Runtime.CocoaError
+pub fn ObjectAnchors::enumerate_anchors(Self, (ObjectAnchor) -> Bool) -> Unit raise @Objc2Runtime.CocoaError
+pub fn ObjectAnchors::from_object(@Objc2Runtime.Object) -> Self
+
+pub struct ObjectAxisAlignedBoundingBox(@Objc2Runtime.Object)
+pub fn ObjectAxisAlignedBoundingBox::as_object(Self) -> @Objc2Runtime.Object
+pub fn ObjectAxisAlignedBoundingBox::center(Self) -> (Double, Double, Double) raise @Objc2Runtime.CocoaError
+pub fn ObjectAxisAlignedBoundingBox::extent(Self) -> (Double, Double, Double) raise @Objc2Runtime.CocoaError
+pub fn ObjectAxisAlignedBoundingBox::from_object(@Objc2Runtime.Object) -> Self
+pub fn ObjectAxisAlignedBoundingBox::is_equal_to_bounding_box(bounding_box? : Self, other_bounding_box? : Self) -> Bool raise @Objc2Runtime.CocoaError
+pub fn ObjectAxisAlignedBoundingBox::max(Self) -> (Double, Double, Double) raise @Objc2Runtime.CocoaError
+pub fn ObjectAxisAlignedBoundingBox::min(Self) -> (Double, Double, Double) raise @Objc2Runtime.CocoaError
+
+pub struct ObjectTrackingConfiguration(@Objc2Runtime.Object)
+pub fn ObjectTrackingConfiguration::add_reference_objects(Self, ReferenceObjects) -> Unit raise @Objc2Runtime.CocoaError
+pub fn ObjectTrackingConfiguration::as_object(Self) -> @Objc2Runtime.Object
+pub fn ObjectTrackingConfiguration::detection_rate(Self) -> Double raise @Objc2Runtime.CocoaError
+pub fn ObjectTrackingConfiguration::from_object(@Objc2Runtime.Object) -> Self
+pub fn ObjectTrackingConfiguration::maximum_instances_per_reference_object(Self) -> Int32 raise @Objc2Runtime.CocoaError
+pub fn ObjectTrackingConfiguration::maximum_trackable_instances(Self) -> Int32 raise @Objc2Runtime.CocoaError
+pub fn ObjectTrackingConfiguration::moving_object_tracking_rate(Self) -> Double raise @Objc2Runtime.CocoaError
+pub fn ObjectTrackingConfiguration::new() -> Self raise @Objc2Runtime.CocoaError
+pub fn ObjectTrackingConfiguration::set_detection_rate(Self, Double) -> Unit raise @Objc2Runtime.CocoaError
+pub fn ObjectTrackingConfiguration::set_maximum_instances_per_reference_object(Self, Int32) -> Unit raise @Objc2Runtime.CocoaError
+pub fn ObjectTrackingConfiguration::set_maximum_trackable_instances(Self, Int32) -> Unit raise @Objc2Runtime.CocoaError
+pub fn ObjectTrackingConfiguration::set_moving_object_tracking_rate(Self, Double) -> Unit raise @Objc2Runtime.CocoaError
+pub fn ObjectTrackingConfiguration::set_stationary_object_tracking_rate(Self, Double) -> Unit raise @Objc2Runtime.CocoaError
+pub fn ObjectTrackingConfiguration::stationary_object_tracking_rate(Self) -> Double raise @Objc2Runtime.CocoaError
+
+pub struct ObjectTrackingProvider(@Objc2Runtime.Object)
+pub fn ObjectTrackingProvider::all_object_anchors(Self) -> ObjectAnchors raise @Objc2Runtime.CocoaError
+pub fn ObjectTrackingProvider::as_object(Self) -> @Objc2Runtime.Object
+pub fn ObjectTrackingProvider::from_object(@Objc2Runtime.Object) -> Self
+pub fn ObjectTrackingProvider::is_supported() -> Bool raise @Objc2Runtime.CocoaError
+pub fn ObjectTrackingProvider::new(ObjectTrackingConfiguration) -> Self raise @Objc2Runtime.CocoaError
+pub fn ObjectTrackingProvider::required_authorization_type() -> ArAuthorizationType raise @Objc2Runtime.CocoaError
+pub fn ObjectTrackingProvider::set_update_handler(Self, @Dispatch.DispatchQueue?, (ObjectAnchors, ObjectAnchors, ObjectAnchors) -> Unit) -> Unit raise @Objc2Runtime.CocoaError
+
+pub struct PlaneAnchor(@Objc2Runtime.Object)
+pub fn PlaneAnchor::alignment(Self) -> ArPlaneAlignment raise @Objc2Runtime.CocoaError
+pub fn PlaneAnchor::as_object(Self) -> @Objc2Runtime.Object
+pub fn PlaneAnchor::from_object(@Objc2Runtime.Object) -> Self
+pub fn PlaneAnchor::geometry(Self) -> PlaneGeometry raise @Objc2Runtime.CocoaError
+pub fn PlaneAnchor::identifier(Self, Bytes) -> Unit raise @Objc2Runtime.CocoaError
+pub fn PlaneAnchor::is_equal_to_plane_anchor(anchor? : Self, other_anchor? : Self) -> Bool raise @Objc2Runtime.CocoaError
+pub fn PlaneAnchor::origin_from_anchor_transform(Self) -> (Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double) raise @Objc2Runtime.CocoaError
+pub fn PlaneAnchor::origin_from_anchor_transform_with_correction(Self, ArTransformCorrection) -> (Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double) raise @Objc2Runtime.CocoaError
+pub fn PlaneAnchor::plane_classification(Self) -> ArPlaneClassification raise @Objc2Runtime.CocoaError
+pub fn PlaneAnchor::surface_classification(Self) -> ArSurfaceClassification raise @Objc2Runtime.CocoaError
+pub fn PlaneAnchor::timestamp(Self) -> Double raise @Objc2Runtime.CocoaError
+
+pub struct PlaneAnchors(@Objc2Runtime.Object)
+pub fn PlaneAnchors::as_object(Self) -> @Objc2Runtime.Object
+pub fn PlaneAnchors::count(Self) -> UInt64 raise @Objc2Runtime.CocoaError
+pub fn PlaneAnchors::enumerate_anchors(Self, (PlaneAnchor) -> Bool) -> Unit raise @Objc2Runtime.CocoaError
+pub fn PlaneAnchors::from_object(@Objc2Runtime.Object) -> Self
+
+pub struct PlaneDetectionConfiguration(@Objc2Runtime.Object)
+pub fn PlaneDetectionConfiguration::as_object(Self) -> @Objc2Runtime.Object
+pub fn PlaneDetectionConfiguration::from_object(@Objc2Runtime.Object) -> Self
+pub fn PlaneDetectionConfiguration::new() -> Self raise @Objc2Runtime.CocoaError
+pub fn PlaneDetectionConfiguration::set_alignment(Self, ArPlaneAlignment) -> Unit raise @Objc2Runtime.CocoaError
+
+pub struct PlaneDetectionProvider(@Objc2Runtime.Object)
+pub fn PlaneDetectionProvider::all_plane_anchors(Self) -> PlaneAnchors raise @Objc2Runtime.CocoaError
+pub fn PlaneDetectionProvider::as_object(Self) -> @Objc2Runtime.Object
+pub fn PlaneDetectionProvider::from_object(@Objc2Runtime.Object) -> Self
+pub fn PlaneDetectionProvider::is_supported() -> Bool
+pub fn PlaneDetectionProvider::new(PlaneDetectionConfiguration) -> Self raise @Objc2Runtime.CocoaError
+pub fn PlaneDetectionProvider::required_authorization_type() -> ArAuthorizationType raise @Objc2Runtime.CocoaError
+pub fn PlaneDetectionProvider::set_update_handler(Self, @Dispatch.DispatchQueue?, (PlaneAnchors, PlaneAnchors, PlaneAnchors) -> Unit) -> Unit raise @Objc2Runtime.CocoaError
+
+pub struct PlaneExtent(@Objc2Runtime.Object)
+pub fn PlaneExtent::as_object(Self) -> @Objc2Runtime.Object
+pub fn PlaneExtent::from_object(@Objc2Runtime.Object) -> Self
+pub fn PlaneExtent::height(Self) -> Double
+pub fn PlaneExtent::is_equal_to_plane_extent(plane_extent? : Self, other_plane_extent? : Self) -> Bool raise @Objc2Runtime.CocoaError
+pub fn PlaneExtent::plane_anchor_from_plane_extent_transform(Self) -> (Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double) raise @Objc2Runtime.CocoaError
+pub fn PlaneExtent::width(Self) -> Double
+
+pub struct PlaneGeometry(@Objc2Runtime.Object)
+pub fn PlaneGeometry::as_object(Self) -> @Objc2Runtime.Object
+pub fn PlaneGeometry::from_object(@Objc2Runtime.Object) -> Self
+pub fn PlaneGeometry::is_equal_to_plane_geometry(plane_geometry? : Self, other_plane_geometry? : Self) -> Bool raise @Objc2Runtime.CocoaError
+pub fn PlaneGeometry::mesh_faces(Self) -> GeometryElement raise @Objc2Runtime.CocoaError
+pub fn PlaneGeometry::mesh_vertices(Self) -> GeometrySource raise @Objc2Runtime.CocoaError
+pub fn PlaneGeometry::plane_extent(Self) -> PlaneExtent raise @Objc2Runtime.CocoaError
+
+pub struct PolygonPoints(@Objc2Runtime.Object)
+pub fn PolygonPoints::add_point(Self, (Double, Double)) -> Unit raise @Objc2Runtime.CocoaError
+pub fn PolygonPoints::add_points(Self, @Objc2Runtime.Ptr, UInt64) -> Unit raise @Objc2Runtime.CocoaError
+pub fn PolygonPoints::as_object(Self) -> @Objc2Runtime.Object
+pub fn PolygonPoints::count(Self) -> UInt64 raise @Objc2Runtime.CocoaError
+pub fn PolygonPoints::from_object(@Objc2Runtime.Object) -> Self
+pub fn PolygonPoints::is_equal_to_polygon_points(polygon_points? : Self, other_polygon_points? : Self) -> Bool raise @Objc2Runtime.CocoaError
+pub fn PolygonPoints::new() -> Self? raise @Objc2Runtime.CocoaError
+pub fn PolygonPoints::point_at_index(Self, UInt64) -> (Double, Double) raise @Objc2Runtime.CocoaError
+
+pub struct ReferenceImage(@Objc2Runtime.Object)
+pub fn ReferenceImage::as_object(Self) -> @Objc2Runtime.Object
+pub fn ReferenceImage::from_cgimage(@CoreGraphics.CGImage, @ImageIO.CGImagePropertyOrientation, Double) -> Self raise @Objc2Runtime.CocoaError
+pub fn ReferenceImage::from_object(@Objc2Runtime.Object) -> Self
+pub fn ReferenceImage::from_pixel_buffer(@CoreVideo.CVPixelBuffer, @ImageIO.CGImagePropertyOrientation, Double) -> Self raise @Objc2Runtime.CocoaError
+pub fn ReferenceImage::is_equal_to_reference_image(reference_image? : Self, other_reference_image? : Self) -> Bool raise @Objc2Runtime.CocoaError
+pub fn ReferenceImage::name(Self) -> Bytes
+pub fn ReferenceImage::physical_height(Self) -> Double
+pub fn ReferenceImage::physical_width(Self) -> Double
+pub fn ReferenceImage::resource_group_name(Self) -> Bytes raise @Objc2Runtime.CocoaError
+pub fn ReferenceImage::set_name(Self, Bytes) -> Unit
+
+pub struct ReferenceImages(@Objc2Runtime.Object)
+pub fn ReferenceImages::add_image(Self, ReferenceImage) -> Unit
+pub fn ReferenceImages::add_images(Self, Self) -> Unit
+pub fn ReferenceImages::as_object(Self) -> @Objc2Runtime.Object
+pub fn ReferenceImages::count(Self) -> UInt64 raise @Objc2Runtime.CocoaError
+pub fn ReferenceImages::enumerate_images(Self, (ReferenceImage) -> Bool) -> Unit raise @Objc2Runtime.CocoaError
+pub fn ReferenceImages::from_object(@Objc2Runtime.Object) -> Self
+pub fn ReferenceImages::load_reference_images_in_group(String, bundle? : @CoreFoundation.CFBundle) -> Self raise @Objc2Runtime.CocoaError
+pub fn ReferenceImages::new() -> Self raise @Objc2Runtime.CocoaError
+
+pub struct ReferenceObject(@Objc2Runtime.Object)
+pub fn ReferenceObject::as_object(Self) -> @Objc2Runtime.Object
+pub fn ReferenceObject::from_object(@Objc2Runtime.Object) -> Self
+pub fn ReferenceObject::identifier(Self, Bytes) -> Unit raise @Objc2Runtime.CocoaError
+pub fn ReferenceObject::input_file_path(Self) -> @CoreFoundation.CFURL? raise @Objc2Runtime.CocoaError
+pub fn ReferenceObject::is_equal_to_reference_object(reference_object? : Self, other_reference_object? : Self) -> Bool raise @Objc2Runtime.CocoaError
+pub fn ReferenceObject::load_from_url(@CoreFoundation.CFURL, (@CoreFoundation.CFURL, Bool, ARKitError?, Self?) -> Unit) -> Unit raise @Objc2Runtime.CocoaError
+pub fn ReferenceObject::load_from_url_with_configuration(@CoreFoundation.CFURL, ReferenceObjectConfiguration, (@CoreFoundation.CFURL, Bool, ARKitError?, Self?) -> Unit) -> Unit raise @Objc2Runtime.CocoaError
+pub fn ReferenceObject::load_with_name(String, @CoreFoundation.CFBundle?, (Bytes, @CoreFoundation.CFBundle, Bool, ARKitError?, Self?) -> Unit) -> Unit raise @Objc2Runtime.CocoaError
+pub fn ReferenceObject::load_with_name_and_configuration(String, @CoreFoundation.CFBundle?, ReferenceObjectConfiguration, (Bytes, @CoreFoundation.CFBundle, Bool, ARKitError?, Self?) -> Unit) -> Unit raise @Objc2Runtime.CocoaError
+pub fn ReferenceObject::name(Self) -> Bytes raise @Objc2Runtime.CocoaError
+pub fn ReferenceObject::usdz_file_path(Self) -> @CoreFoundation.CFURL? raise @Objc2Runtime.CocoaError
+
+pub struct ReferenceObjectConfiguration(@Objc2Runtime.Object)
+pub fn ReferenceObjectConfiguration::as_object(Self) -> @Objc2Runtime.Object
+pub fn ReferenceObjectConfiguration::enable_high_frame_rate_tracking(Self, Bool) -> Unit raise @Objc2Runtime.CocoaError
+pub fn ReferenceObjectConfiguration::from_object(@Objc2Runtime.Object) -> Self
+pub fn ReferenceObjectConfiguration::is_equal_to_reference_object_configuration(reference_object_configuration? : Self, other_reference_object_configuration? : Self) -> Bool raise @Objc2Runtime.CocoaError
+pub fn ReferenceObjectConfiguration::is_high_frame_rate_tracking_enabled(Self) -> Bool raise @Objc2Runtime.CocoaError
+pub fn ReferenceObjectConfiguration::new() -> Self raise @Objc2Runtime.CocoaError
+
+pub struct ReferenceObjects(@Objc2Runtime.Object)
+pub fn ReferenceObjects::add_object(Self, ReferenceObject) -> Unit raise @Objc2Runtime.CocoaError
+pub fn ReferenceObjects::add_objects(Self, Self) -> Unit raise @Objc2Runtime.CocoaError
+pub fn ReferenceObjects::as_object(Self) -> @Objc2Runtime.Object
+pub fn ReferenceObjects::count(Self) -> UInt64 raise @Objc2Runtime.CocoaError
+pub fn ReferenceObjects::enumerate_objects(Self, (ReferenceObject) -> Bool) -> Unit raise @Objc2Runtime.CocoaError
+pub fn ReferenceObjects::from_object(@Objc2Runtime.Object) -> Self
+pub fn ReferenceObjects::new() -> Self raise @Objc2Runtime.CocoaError
+
+pub struct RoomAnchor(@Objc2Runtime.Object)
+pub fn RoomAnchor::as_object(Self) -> @Objc2Runtime.Object
+pub fn RoomAnchor::contains_point(Self, (Double, Double, Double)) -> Bool raise @Objc2Runtime.CocoaError
+pub fn RoomAnchor::from_object(@Objc2Runtime.Object) -> Self
+pub fn RoomAnchor::geometry(Self) -> MeshGeometry raise @Objc2Runtime.CocoaError
+pub fn RoomAnchor::identifier(Self, Bytes) -> Unit raise @Objc2Runtime.CocoaError
+pub fn RoomAnchor::is_current_room(Self) -> Bool raise @Objc2Runtime.CocoaError
+pub fn RoomAnchor::is_equal_to_room_anchor(room_anchor? : Self, other_room_anchor? : Self) -> Bool raise @Objc2Runtime.CocoaError
+pub fn RoomAnchor::mesh_anchor_identifiers(Self) -> ARKitIdentifiers raise @Objc2Runtime.CocoaError
+pub fn RoomAnchor::mesh_geometries_for_classification(Self, ArMeshClassification) -> MeshGeometries raise @Objc2Runtime.CocoaError
+pub fn RoomAnchor::mesh_geometries_for_surface_classification(Self, ArSurfaceClassification) -> MeshGeometries raise @Objc2Runtime.CocoaError
+pub fn RoomAnchor::origin_from_anchor_transform(Self) -> (Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double) raise @Objc2Runtime.CocoaError
+pub fn RoomAnchor::origin_from_anchor_transform_with_correction(Self, ArTransformCorrection) -> (Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double) raise @Objc2Runtime.CocoaError
+pub fn RoomAnchor::plane_anchor_identifiers(Self) -> ARKitIdentifiers raise @Objc2Runtime.CocoaError
+pub fn RoomAnchor::timestamp(Self) -> Double raise @Objc2Runtime.CocoaError
+
+pub struct RoomAnchors(@Objc2Runtime.Object)
+pub fn RoomAnchors::as_object(Self) -> @Objc2Runtime.Object
+pub fn RoomAnchors::count(Self) -> UInt64 raise @Objc2Runtime.CocoaError
+pub fn RoomAnchors::enumerate_anchors(Self, (RoomAnchor) -> Bool) -> Unit raise @Objc2Runtime.CocoaError
+pub fn RoomAnchors::from_object(@Objc2Runtime.Object) -> Self
+
+pub struct RoomTrackingConfiguration(@Objc2Runtime.Object)
+pub fn RoomTrackingConfiguration::as_object(Self) -> @Objc2Runtime.Object
+pub fn RoomTrackingConfiguration::from_object(@Objc2Runtime.Object) -> Self
+pub fn RoomTrackingConfiguration::new() -> Self raise @Objc2Runtime.CocoaError
+
+pub struct RoomTrackingProvider(@Objc2Runtime.Object)
+pub fn RoomTrackingProvider::all_room_anchors(Self) -> RoomAnchors raise @Objc2Runtime.CocoaError
+pub fn RoomTrackingProvider::as_object(Self) -> @Objc2Runtime.Object
+pub fn RoomTrackingProvider::current_room_anchor(Self) -> RoomAnchor? raise @Objc2Runtime.CocoaError
+pub fn RoomTrackingProvider::from_object(@Objc2Runtime.Object) -> Self
+pub fn RoomTrackingProvider::is_supported() -> Bool raise @Objc2Runtime.CocoaError
+pub fn RoomTrackingProvider::new(RoomTrackingConfiguration) -> Self raise @Objc2Runtime.CocoaError
+pub fn RoomTrackingProvider::required_authorization_type() -> ArAuthorizationType raise @Objc2Runtime.CocoaError
+pub fn RoomTrackingProvider::set_update_handler(Self, @Dispatch.DispatchQueue?, (RoomAnchors, RoomAnchors, RoomAnchors) -> Unit) -> Unit raise @Objc2Runtime.CocoaError
+
+pub struct SceneReconstructionConfiguration(@Objc2Runtime.Object)
+pub fn SceneReconstructionConfiguration::as_object(Self) -> @Objc2Runtime.Object
+pub fn SceneReconstructionConfiguration::from_object(@Objc2Runtime.Object) -> Self
+pub fn SceneReconstructionConfiguration::new() -> Self raise @Objc2Runtime.CocoaError
+pub fn SceneReconstructionConfiguration::scene_reconstruction_mode(Self) -> ArSceneReconstructionMode raise @Objc2Runtime.CocoaError
+pub fn SceneReconstructionConfiguration::set_scene_reconstruction_mode(Self, ArSceneReconstructionMode) -> Unit raise @Objc2Runtime.CocoaError
+
+pub struct SceneReconstructionProvider(@Objc2Runtime.Object)
+pub fn SceneReconstructionProvider::all_mesh_anchors(Self) -> MeshAnchors raise @Objc2Runtime.CocoaError
+pub fn SceneReconstructionProvider::as_object(Self) -> @Objc2Runtime.Object
+pub fn SceneReconstructionProvider::from_object(@Objc2Runtime.Object) -> Self
+pub fn SceneReconstructionProvider::is_supported() -> Bool
+pub fn SceneReconstructionProvider::new(SceneReconstructionConfiguration) -> Self raise @Objc2Runtime.CocoaError
+pub fn SceneReconstructionProvider::required_authorization_type() -> ArAuthorizationType raise @Objc2Runtime.CocoaError
+pub fn SceneReconstructionProvider::set_update_handler(Self, @Dispatch.DispatchQueue?, (MeshAnchors, MeshAnchors, MeshAnchors) -> Unit) -> Unit raise @Objc2Runtime.CocoaError
+
+pub struct SharedCoordinateSpaceConfiguration(@Objc2Runtime.Object)
+pub fn SharedCoordinateSpaceConfiguration::as_object(Self) -> @Objc2Runtime.Object
+pub fn SharedCoordinateSpaceConfiguration::from_object(@Objc2Runtime.Object) -> Self
+pub fn SharedCoordinateSpaceConfiguration::new() -> Self raise @Objc2Runtime.CocoaError
+
+pub struct SharedCoordinateSpaceProvider(@Objc2Runtime.Object)
+pub fn SharedCoordinateSpaceProvider::as_object(Self) -> @Objc2Runtime.Object
+pub fn SharedCoordinateSpaceProvider::from_object(@Objc2Runtime.Object) -> Self
+pub fn SharedCoordinateSpaceProvider::is_sharing_enabled(Self) -> Bool raise @Objc2Runtime.CocoaError
+pub fn SharedCoordinateSpaceProvider::is_supported() -> Bool raise @Objc2Runtime.CocoaError
+pub fn SharedCoordinateSpaceProvider::new(SharedCoordinateSpaceConfiguration) -> Self raise @Objc2Runtime.CocoaError
+pub fn SharedCoordinateSpaceProvider::next_coordinate_space_data(Self) -> CoordinateSpaceData? raise @Objc2Runtime.CocoaError
+pub fn SharedCoordinateSpaceProvider::participant_identifier(Self, Bytes) -> Unit raise @Objc2Runtime.CocoaError
+pub fn SharedCoordinateSpaceProvider::push_data(Self, CoordinateSpaceData) -> Unit raise @Objc2Runtime.CocoaError
+pub fn SharedCoordinateSpaceProvider::required_authorization_type() -> ArAuthorizationType raise @Objc2Runtime.CocoaError
+pub fn SharedCoordinateSpaceProvider::set_connected_participants_update_handler(Self, @Dispatch.DispatchQueue?, (ARKitIdentifiers) -> Unit) -> Unit raise @Objc2Runtime.CocoaError
+pub fn SharedCoordinateSpaceProvider::set_sharing_status_update_handler(Self, @Dispatch.DispatchQueue?, (Bool) -> Unit) -> Unit raise @Objc2Runtime.CocoaError
+pub fn SharedCoordinateSpaceProvider::shared_coordinate_provider_set_connected_participants_update_handler_f(Self, @Dispatch.DispatchQueue?, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> Unit raise @Objc2Runtime.CocoaError
+
+pub struct SkeletonJoint(@Objc2Runtime.Object)
+pub fn SkeletonJoint::anchor_from_joint_transform(Self) -> (Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double) raise @Objc2Runtime.CocoaError
+pub fn SkeletonJoint::anchor_from_joint_transform_with_correction(Self, ArTransformCorrection) -> (Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double) raise @Objc2Runtime.CocoaError
+pub fn SkeletonJoint::as_object(Self) -> @Objc2Runtime.Object
+pub fn SkeletonJoint::from_object(@Objc2Runtime.Object) -> Self
+pub fn SkeletonJoint::index(Self) -> UInt64 raise @Objc2Runtime.CocoaError
+pub fn SkeletonJoint::is_equal_to_skeleton_joint(skeleton_joint? : Self, other_skeleton_joint? : Self) -> Bool raise @Objc2Runtime.CocoaError
+pub fn SkeletonJoint::is_tracked(Self) -> Bool
+pub fn SkeletonJoint::parent(Self) -> Self? raise @Objc2Runtime.CocoaError
+pub fn SkeletonJoint::parent_from_joint_transform(Self) -> (Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double) raise @Objc2Runtime.CocoaError
+pub fn SkeletonJoint::parent_from_joint_transform_with_correction(Self, ArTransformCorrection) -> (Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double) raise @Objc2Runtime.CocoaError
+
+pub struct StereoPropertiesConfiguration(@Objc2Runtime.Object)
+pub fn StereoPropertiesConfiguration::as_object(Self) -> @Objc2Runtime.Object
+pub fn StereoPropertiesConfiguration::from_object(@Objc2Runtime.Object) -> Self
+pub fn StereoPropertiesConfiguration::new() -> Self raise @Objc2Runtime.CocoaError
+
+pub struct StereoPropertiesProvider(@Objc2Runtime.Object)
+pub fn StereoPropertiesProvider::as_object(Self) -> @Objc2Runtime.Object
+pub fn StereoPropertiesProvider::from_object(@Objc2Runtime.Object) -> Self
+pub fn StereoPropertiesProvider::is_supported() -> Bool raise @Objc2Runtime.CocoaError
+pub fn StereoPropertiesProvider::new(StereoPropertiesConfiguration) -> Self raise @Objc2Runtime.CocoaError
+pub fn StereoPropertiesProvider::required_authorization_type() -> ArAuthorizationType raise @Objc2Runtime.CocoaError
+pub fn StereoPropertiesProvider::viewpoint_properties(Self, ViewpointProperties) -> Bool raise @Objc2Runtime.CocoaError
+
+pub struct Strings(@Objc2Runtime.Object)
+pub fn Strings::as_object(Self) -> @Objc2Runtime.Object
+pub fn Strings::count(Self) -> UInt64 raise @Objc2Runtime.CocoaError
+pub fn Strings::enumerate_strings(Self, (Bytes) -> Bool) -> Unit raise @Objc2Runtime.CocoaError
+pub fn Strings::from_object(@Objc2Runtime.Object) -> Self
+
+pub struct ViewpointProperties(@Objc2Runtime.Object)
+pub fn ViewpointProperties::as_object(Self) -> @Objc2Runtime.Object
+pub fn ViewpointProperties::device_from_left_viewpoint_transform(Self) -> (Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double) raise @Objc2Runtime.CocoaError
+pub fn ViewpointProperties::device_from_right_viewpoint_transform(Self) -> (Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double) raise @Objc2Runtime.CocoaError
+pub fn ViewpointProperties::from_object(@Objc2Runtime.Object) -> Self
+pub fn ViewpointProperties::new() -> Self raise @Objc2Runtime.CocoaError
+
+pub struct VisualFidelityConfiguration(@Objc2Runtime.Object)
+pub fn VisualFidelityConfiguration::as_object(Self) -> @Objc2Runtime.Object
+pub fn VisualFidelityConfiguration::from_object(@Objc2Runtime.Object) -> Self
+pub fn VisualFidelityConfiguration::new() -> Self raise @Objc2Runtime.CocoaError
+pub fn VisualFidelityConfiguration::set_field_of_view(Self, FieldOfView) -> Unit raise @Objc2Runtime.CocoaError
+pub fn VisualFidelityConfiguration::set_present_coaching_alerts(Self, Bool) -> Unit raise @Objc2Runtime.CocoaError
+pub fn VisualFidelityConfiguration::set_request_device_fit_updates(Self, Bool) -> Unit raise @Objc2Runtime.CocoaError
+
+pub struct VisualFidelityData(@Objc2Runtime.Object)
+pub fn VisualFidelityData::as_object(Self) -> @Objc2Runtime.Object
+pub fn VisualFidelityData::device_fit_status(Self) -> ArDeviceFitStatus raise @Objc2Runtime.CocoaError
+pub fn VisualFidelityData::from_object(@Objc2Runtime.Object) -> Self
+pub fn VisualFidelityData::is_equal_to_visual_fidelity_data(fidelity_data? : Self, other_fidelity_data? : Self) -> Bool raise @Objc2Runtime.CocoaError
+pub fn VisualFidelityData::is_field_of_view_valid(Self) -> Bool raise @Objc2Runtime.CocoaError
+pub fn VisualFidelityData::timestamp(Self) -> Double raise @Objc2Runtime.CocoaError
+
+pub struct VisualFidelityProvider(@Objc2Runtime.Object)
+pub fn VisualFidelityProvider::as_object(Self) -> @Objc2Runtime.Object
+pub fn VisualFidelityProvider::from_object(@Objc2Runtime.Object) -> Self
+pub fn VisualFidelityProvider::is_supported() -> Bool raise @Objc2Runtime.CocoaError
+pub fn VisualFidelityProvider::new(VisualFidelityConfiguration) -> Self raise @Objc2Runtime.CocoaError
+pub fn VisualFidelityProvider::required_authorization_type() -> ArAuthorizationType raise @Objc2Runtime.CocoaError
+pub fn VisualFidelityProvider::set_anchor_update_handler(Self, @Dispatch.DispatchQueue?, (FieldOfViewAnchor) -> Unit) -> Unit raise @Objc2Runtime.CocoaError
+pub fn VisualFidelityProvider::set_update_handler(Self, @Dispatch.DispatchQueue?, (VisualFidelityData) -> Unit) -> Unit raise @Objc2Runtime.CocoaError
+
+pub struct WorldAnchor(@Objc2Runtime.Object)
+pub fn WorldAnchor::as_object(Self) -> @Objc2Runtime.Object
+pub fn WorldAnchor::from_object(@Objc2Runtime.Object) -> Self
+pub fn WorldAnchor::identifier(Self, Bytes) -> Unit raise @Objc2Runtime.CocoaError
+pub fn WorldAnchor::is_equal_to_world_anchor(anchor? : Self, other_anchor? : Self) -> Bool raise @Objc2Runtime.CocoaError
+pub fn WorldAnchor::is_shared_with_nearby_participants(Self) -> Bool raise @Objc2Runtime.CocoaError
+pub fn WorldAnchor::is_tracked(Self) -> Bool raise @Objc2Runtime.CocoaError
+pub fn WorldAnchor::origin_from_anchor_transform(Self) -> (Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double) raise @Objc2Runtime.CocoaError
+pub fn WorldAnchor::origin_from_anchor_transform_with_correction(Self, ArTransformCorrection) -> (Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double) raise @Objc2Runtime.CocoaError
+pub fn WorldAnchor::shared_with_nearby_participants_create((Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double)) -> Self raise @Objc2Runtime.CocoaError
+pub fn WorldAnchor::timestamp(Self) -> Double raise @Objc2Runtime.CocoaError
+pub fn WorldAnchor::with_origin_from_anchor_transform((Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double)) -> Self raise @Objc2Runtime.CocoaError
+
+pub struct WorldAnchors(@Objc2Runtime.Object)
+pub fn WorldAnchors::as_object(Self) -> @Objc2Runtime.Object
+pub fn WorldAnchors::count(Self) -> UInt64 raise @Objc2Runtime.CocoaError
+pub fn WorldAnchors::enumerate_anchors(Self, (WorldAnchor) -> Bool) -> Unit raise @Objc2Runtime.CocoaError
+pub fn WorldAnchors::from_object(@Objc2Runtime.Object) -> Self
+
+pub struct WorldTrackingConfiguration(@Objc2Runtime.Object)
+pub fn WorldTrackingConfiguration::as_object(Self) -> @Objc2Runtime.Object
+pub fn WorldTrackingConfiguration::from_object(@Objc2Runtime.Object) -> Self
+pub fn WorldTrackingConfiguration::new() -> Self raise @Objc2Runtime.CocoaError
+
+pub struct WorldTrackingProvider(@Objc2Runtime.Object)
+pub fn WorldTrackingProvider::add_anchor(Self, WorldAnchor, (WorldAnchor, Bool, ARKitError?) -> Unit) -> Unit raise @Objc2Runtime.CocoaError
+pub fn WorldTrackingProvider::all_world_anchors(Self, (WorldAnchors?) -> Unit) -> Unit raise @Objc2Runtime.CocoaError
+pub fn WorldTrackingProvider::as_object(Self) -> @Objc2Runtime.Object
+pub fn WorldTrackingProvider::from_object(@Objc2Runtime.Object) -> Self
+pub fn WorldTrackingProvider::is_supported() -> Bool raise @Objc2Runtime.CocoaError
+pub fn WorldTrackingProvider::new(WorldTrackingConfiguration) -> Self raise @Objc2Runtime.CocoaError
+pub fn WorldTrackingProvider::query_device_anchor_at_timestamp(Self, Double, DeviceAnchor) -> ArDeviceAnchorQueryStatus raise @Objc2Runtime.CocoaError
+pub fn WorldTrackingProvider::remove_all_anchors(Self, (Bool, ARKitError?) -> Unit) -> Unit raise @Objc2Runtime.CocoaError
+pub fn WorldTrackingProvider::remove_anchor(Self, WorldAnchor, (WorldAnchor, Bool, ARKitError?) -> Unit) -> Unit raise @Objc2Runtime.CocoaError
+pub fn WorldTrackingProvider::remove_anchor_with_identifier(Self, Bytes, (WorldAnchor, Bool, ARKitError?) -> Unit) -> Unit raise @Objc2Runtime.CocoaError
+pub fn WorldTrackingProvider::required_authorization_type() -> ArAuthorizationType raise @Objc2Runtime.CocoaError
+pub fn WorldTrackingProvider::set_anchor_update_handler(Self, @Dispatch.DispatchQueue?, (WorldAnchors, WorldAnchors, WorldAnchors) -> Unit) -> Unit raise @Objc2Runtime.CocoaError
+pub fn WorldTrackingProvider::set_world_anchor_sharing_availability_update_handler(Self, @Dispatch.DispatchQueue?, (ArWorldAnchorSharingAvailability) -> Unit) -> Unit raise @Objc2Runtime.CocoaError
 
 // Type aliases
 pub using @Objc2Runtime {type CFType}

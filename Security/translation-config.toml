@@ -578,3 +578,10 @@ static.kSecRandomDefault.nullability = "nullable"
 
 # Docs say: call the CFRelease function to free the key’s memory
 fn.SecKeyUnwrapSymmetric.arguments.0.lifetime = "out-pointer-retained"
+
+# Network.framework TLS objects (sec_*_t; the CF SecTrust / SecIdentity / SecCertificate types keep their names): distinct handle types (+ receiver methods) for the C object API.
+typedef.sec_trust_t.renamed = "SecTrustObject"
+typedef.sec_identity_t.renamed = "SecIdentityObject"
+typedef.sec_certificate_t.renamed = "SecCertificateObject"
+typedef.sec_protocol_options_t.renamed = "SecProtocolOptions"
+typedef.sec_protocol_metadata_t.renamed = "SecProtocolMetadata"

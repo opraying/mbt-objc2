@@ -161,6 +161,10 @@ pub fn add_object_handles(
     return text
   }
   let taken : Map[String, Bool] = Map([])
+  // Free functions surfaced as a handle method / constructor: they stay as
+  // the methods' package-private implementation, so the public API only
+  // speaks in handles (`c.send(…)`, not `nw_connection_send(c.0, …)`).
+  let hidden : Map[String, Bool] = Map([])
   note_defined_methods(text, taken)
   note_defined_methods(handwritten, taken)
   let out = StringBuilder()
@@ -169,7 +173,7 @@ pub fn add_object_handles(
   for name in names {
     let td = types.iter().find_first(fn(kv) { kv.1.0 == name }).unwrap().0
     out.write_string(
-      "\n///|\n/// `\{td}`: a distinct handle over the Network / dispatch object\n/// (GC-retained like any `Object`).\npub struct \{name}(Object)\n\n///|\npub fn \{name}::as_object(self : \{name}) -> Object {\n  self.0\n}\n\n///|\n/// Unchecked: `obj` must be a `\{td}`.\npub fn \{name}::from_object(obj : Object) -> \{name} {\n  \{name}(obj)\n}\n",
+      "\n///|\n/// `\{td}`: a distinct handle over the C API object\n/// (GC-retained like any `Object`).\npub struct \{name}(Object)\n\n///|\npub fn \{name}::as_object(self : \{name}) -> Object {\n  self.0\n}\n\n///|\n/// Unchecked: `obj` must be a `\{td}`.\npub fn \{name}::from_object(obj : Object) -> \{name} {\n  \{name}(obj)\n}\n",
     )
     taken.set("\{name}::as_object", true)
     taken.set("\{name}::from_object", true)
@@ -202,6 +206,12 @@ pub fn add_object_handles(
     if h.name.has_suffix("_raw") {
       continue
     }
+    // `ar_…_f`: the C function-pointer twin of a block API; the closure
+    // method covers it.
+    if h.name.has_suffix("_f") &&
+      fns.contains(h.name[:h.name.length() - 2].to_owned()) {
+      continue
+    }
     let ir = match fns.get(h.name) {
       Some(f) if f.args.length() == h.params.length() => f
       _ => continue
@@ -229,33 +239,89 @@ pub fn add_object_handles(
             None => continue
           }
         }
+        // `nw_tcp_options_set_no_delay(nw_protocol_options_t, …)`: no handle
+        // prefix names it, so it is a method of its receiver's type with
+        // the library prefix dropped (`opts.tcp_options_set_no_delay(…)`).
+        Some((ty, _)) if encode_key(ir.args[0].ty.encode) == "@" &&
+          !types
+          .values()
+          .any(fn(v) {
+            h.name.has_prefix(v.1) && h.name.length() > v.1.length()
+          }) =>
+          match h.name.split_once("_") {
+            Some((_, rest)) if !rest.is_empty() => {
+              let m = mbt_safe_ident(rest.to_owned())
+              if taken.contains("\{ty}::\{m}") {
+                continue
+              }
+              recv = Some((ty, m))
+            }
+            _ => continue
+          }
         _ => ()
       }
     }
     let is_static = recv is None
     if is_static {
       // `nw_<x>_create[_y]` returning the handle: `NWX::new` / `NWX::y`.
-      match handle_of(ir.return_ty) {
+      let created = match handle_of(ir.return_ty) {
         Some(ty) => {
           let (_, pre) = types.values().find_first(fn(x) { x.0 == ty }).unwrap()
           let c = "\{pre}create"
-          if !h.name.has_prefix(c) {
-            continue
-          }
-          let rest = h.name[c.length():].to_owned()
-          let m = if rest.is_empty() {
-            "new"
-          } else if rest.has_prefix("_") {
-            mbt_safe_ident(rest[1:].to_owned())
+          let rest = if h.name.has_prefix(c) {
+            h.name[c.length():].to_owned()
           } else {
-            continue
+            "-"
           }
-          if taken.contains("\{ty}::\{m}") {
-            continue
+          let m = if rest.is_empty() {
+            Some("new")
+          } else if rest.has_prefix("_") {
+            Some(mbt_safe_ident(rest[1:].to_owned()))
+          } else {
+            None
           }
-          recv = Some((ty, m))
+          match m {
+            Some(m) if !taken.contains("\{ty}::\{m}") => Some((ty, m))
+            _ => None
+          }
         }
-        None => continue
+        None => None
+      }
+      // Otherwise a type-level function of the handle its name starts with
+      // (longest prefix): `ar_world_tracking_provider_is_supported()` →
+      // `WorldTrackingProvider::is_supported()`.
+      recv = match created {
+        Some(x) => Some(x)
+        None => {
+          let mut best : (String, String)? = None
+          for _, v in types {
+            let (ty, pre) = v
+            if h.name.has_prefix(pre) &&
+              h.name.length() > pre.length() &&
+              (best is None || pre.length() > best.unwrap().1.length()) {
+              best = Some((ty, pre))
+            }
+          }
+          match best {
+            Some((ty, pre)) => {
+              let rest = h.name[pre.length():].to_owned()
+              if rest.has_prefix("create") {
+                continue
+              }
+              let short = if rest.has_prefix("get_") && rest.length() > 4 {
+                rest[4:].to_owned()
+              } else {
+                rest
+              }
+              let m = mbt_safe_ident(short)
+              if taken.contains("\{ty}::\{m}") {
+                continue
+              }
+              Some((ty, m))
+            }
+            None => continue
+          }
+        }
       }
     }
     let (ty, m) = recv.unwrap()
@@ -340,10 +406,15 @@ pub fn add_object_handles(
     }
     // h.tail: ` -> R {` (or ` {`).
     let tail = h.tail
-    let ret = if tail.has_prefix(" -> ") && tail.has_suffix(" {") {
+    let ret_full = if tail.has_prefix(" -> ") && tail.has_suffix(" {") {
       tail[4:tail.length() - 2].to_owned()
     } else {
       ""
+    }
+    // `R raise E`: map R, keep the raise clause.
+    let (ret, raises) = match ret_full.split_once(" raise") {
+      Some((r, e)) => (r.to_owned(), " raise\{e}")
+      None => (ret_full, "")
     }
     let call = "\{h.name}(\{args.join(", ")})"
     let (ret2, body) = match handle_of(ir.return_ty) {
@@ -357,11 +428,50 @@ pub fn add_object_handles(
         (hty, "\{hty}(\{call}.as_object())")
       _ => (ret, call)
     }
-    let ret_s = if ret2.is_empty() { "" } else { " -> \{ret2}" }
+    let ret_s = if ret2.is_empty() { "" } else { " -> \{ret2}\{raises}" }
     taken.set("\{ty}::\{m}", true)
+    hidden.set(h.name, true)
     out.write_string(
       "\n///|\n/// `\{h.name}` as a method.\npub fn \{ty}::\{m}(\{params.join(", ")})\{ret_s} {\n  \{body}\n}\n",
     )
   }
-  "\{text}\{out.to_string()}"
+  "\{hide_free_fns(text, hidden)}\{out.to_string()}"
+}
+
+///|
+/// Drop `pub` from the definitions of `names` (`pub fn f(` /
+/// `pub extern "C" fn f(`).
+fn hide_free_fns(text : String, names : Map[String, Bool]) -> String {
+  if names.is_empty() {
+    return text
+  }
+  let out : Array[String] = []
+  for raw in text.split("\n") {
+    let line = raw.to_owned()
+    let hide = ["pub fn ", "pub extern \"C\" fn "]
+      .iter()
+      .find_first(fn(p) {
+        if !line.has_prefix(p) {
+          return false
+        }
+        let rest = line[p.length():].to_owned()
+        match rest.split_once("(") {
+          Some((n, _)) => {
+            let n = n.to_owned()
+            // The Block-taking `f_raw` twin goes with `f`.
+            names.contains(n) ||
+            (
+              n.has_suffix("_raw") &&
+              names.contains(n[:n.length() - 4].to_owned())
+            )
+          }
+          None => false
+        }
+      })
+    match hide {
+      Some(_) => out.push(line[4:].to_owned())
+      None => out.push(line)
+    }
+  }
+  out.join("\n")
 }

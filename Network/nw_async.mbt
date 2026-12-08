@@ -149,10 +149,10 @@ pub fn NWAsyncListener::udp_loopback(port~ : Int32 = 0) -> NWAsyncListener? {
 ///|
 /// Create an `NWAsyncListener` from custom `nw_parameters_t`.
 pub fn NWAsyncListener::from_parameters(
-  parameters : Object,
+  parameters : NWParameters,
   is_datagram~ : Bool = false,
 ) -> NWAsyncListener? {
-  match nw_listener_create(parameters).map(fn(o) { o.as_object() }) {
+  match nw_listener_create(parameters.0).map(fn(o) { o.as_object() }) {
     Some(raw) =>
       Some({
         raw,
@@ -170,6 +170,12 @@ pub fn NWAsyncListener::from_parameters(
 /// Underlying `nw_listener_t` Objective-C object.
 pub fn NWAsyncListener::as_object(self : NWAsyncListener) -> Object {
   self.raw
+}
+
+///|
+/// The underlying `nw_listener_t` handle.
+pub fn NWAsyncListener::listener(self : NWAsyncListener) -> NWListener {
+  NWListener(self.raw)
 }
 
 ///|
@@ -308,11 +314,11 @@ pub fn NWAsyncConnection::connect_udp(
 ///|
 /// Create an `NWAsyncConnection` from custom `nw_endpoint_t` and `nw_parameters_t`.
 pub fn NWAsyncConnection::from_endpoint(
-  endpoint : Object,
-  parameters : Object,
+  endpoint : NWEndpoint,
+  parameters : NWParameters,
   is_datagram~ : Bool = false,
 ) -> NWAsyncConnection? {
-  let raw = nw_connection_create(endpoint, parameters).as_object()
+  let raw = nw_connection_create(endpoint.0, parameters.0).as_object()
   Some({
     raw,
     waiting_stream: @Objc2Runtime.AsyncStream::new(),
@@ -327,6 +333,12 @@ pub fn NWAsyncConnection::from_endpoint(
 /// Underlying `nw_connection_t` Objective-C object.
 pub fn NWAsyncConnection::as_object(self : NWAsyncConnection) -> Object {
   self.raw
+}
+
+///|
+/// The underlying `nw_connection_t` handle.
+pub fn NWAsyncConnection::connection(self : NWAsyncConnection) -> NWConnection {
+  NWConnection(self.raw)
 }
 
 ///|

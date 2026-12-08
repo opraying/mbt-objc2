@@ -8842,8 +8842,6 @@ pub fn[S : @CoreFoundation.AsCFString] sec_certificate_copy_preferred(S, @CoreFo
 
 pub fn sec_certificate_copy_preferred_available() -> Bool
 
-pub fn sec_certificate_copy_ref(@Objc2Runtime.Object) -> @Objc2Runtime.CFRetained[SecCertificate]?
-
 pub fn sec_certificate_copy_serial_number_data(SecCertificate) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFData]? raise @Objc2Runtime.CocoaError
 
 pub fn sec_certificate_copy_short_description(allocator? : @CoreFoundation.CFAllocator, SecCertificate) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFString]? raise @Objc2Runtime.CocoaError
@@ -8855,8 +8853,6 @@ pub fn sec_certificate_copy_subject_summary(SecCertificate) -> @Objc2Runtime.CFR
 pub fn sec_certificate_copy_values(SecCertificate, @CoreFoundation.CFArray?) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFDictionary]? raise @Objc2Runtime.CocoaError
 
 pub fn sec_certificate_copy_values_available() -> Bool
-
-pub fn sec_certificate_create(SecCertificate) -> @Objc2Runtime.Object?
 
 #deprecated
 pub fn sec_certificate_create_from_data(@Objc2Runtime.Ptr, UInt32, CSSM_CERT_ENCODING) -> @Objc2Runtime.CFRetained[SecCertificate]? raise
@@ -9142,15 +9138,9 @@ pub fn sec_host_set_hosting_port_status(UInt32, @Objc2Runtime.Bitflags[SecCSFlag
 
 pub fn sec_host_set_hosting_port_status_available() -> Bool
 
-pub fn sec_identity_access_certificates(@Objc2Runtime.Object, (@Objc2Runtime.Object) -> Unit) -> Bool
-
-pub fn sec_identity_access_certificates_raw(@Objc2Runtime.Object, @Objc2Runtime.Block) -> Bool
-
 pub fn sec_identity_copy_certificate(SecIdentity) -> @Objc2Runtime.CFRetained[SecCertificate]? raise @Objc2Runtime.StatusError
 
 pub fn sec_identity_copy_certificate_status(SecIdentity) -> (Int32, @Objc2Runtime.CFRetained[SecCertificate]?)
-
-pub fn sec_identity_copy_certificates_ref(@Objc2Runtime.Object) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFArray]?
 
 #deprecated
 pub fn[S : @CoreFoundation.AsCFString] sec_identity_copy_preference(S, CSSM_KEYUSE, @CoreFoundation.CFArray?) -> @Objc2Runtime.CFRetained[SecIdentity]? raise
@@ -9169,8 +9159,6 @@ pub fn sec_identity_copy_private_key(SecIdentity) -> @Objc2Runtime.CFRetained[Se
 
 pub fn sec_identity_copy_private_key_status(SecIdentity) -> (Int32, @Objc2Runtime.CFRetained[SecKey]?)
 
-pub fn sec_identity_copy_ref(@Objc2Runtime.Object) -> @Objc2Runtime.CFRetained[SecIdentity]?
-
 pub fn[S : @CoreFoundation.AsCFString] sec_identity_copy_system_identity(S) -> (@Objc2Runtime.CFRetained[SecIdentity]?, @Objc2Runtime.CFRetained[@CoreFoundation.CFString]?) raise @Objc2Runtime.CocoaError
 
 pub fn sec_identity_copy_system_identity_available() -> Bool
@@ -9186,8 +9174,6 @@ pub fn sec_identity_create_with_certificate_available() -> Bool
 pub fn sec_identity_create_with_certificate_status(@Objc2Runtime.CFType?, SecCertificate) -> (Int32, @Objc2Runtime.CFRetained[SecIdentity]?) raise @Objc2Runtime.CocoaError
 
 pub fn sec_identity_create_with_certificate_status_available() -> Bool
-
-pub fn[S : @CoreFoundation.AsCFArray] sec_identity_create_with_certificates(SecIdentity, S) -> @Objc2Runtime.Object?
 
 pub fn sec_identity_get_type_id() -> UInt64
 
@@ -9992,104 +9978,6 @@ pub fn sec_policy_set_value_status(SecPolicy, @Objc2Runtime.Ptr) -> Int32
 
 pub fn sec_policy_ssl(Bool, hostname? : String) -> @Objc2Runtime.CFRetained[SecPolicy]?
 
-pub fn sec_protocol_metadata_access_peer_certificate_chain(@Objc2Runtime.Object, (@Objc2Runtime.Object) -> Unit) -> Bool
-
-pub fn sec_protocol_metadata_access_peer_certificate_chain_raw(@Objc2Runtime.Object, @Objc2Runtime.Block) -> Bool
-
-pub fn sec_protocol_metadata_access_supported_signature_algorithms(@Objc2Runtime.Object, (UInt16) -> Unit) -> Bool
-
-pub fn sec_protocol_metadata_access_supported_signature_algorithms_raw(@Objc2Runtime.Object, @Objc2Runtime.Block) -> Bool
-
-pub fn sec_protocol_metadata_challenge_parameters_are_equal(@Objc2Runtime.Object, @Objc2Runtime.Object) -> Bool
-
-pub fn sec_protocol_metadata_copy_negotiated_protocol(@Objc2Runtime.Object) -> Bytes raise @Objc2Runtime.CocoaError
-
-pub fn sec_protocol_metadata_copy_negotiated_protocol_available() -> Bool
-
-pub fn sec_protocol_metadata_copy_server_name(@Objc2Runtime.Object) -> Bytes raise @Objc2Runtime.CocoaError
-
-pub fn sec_protocol_metadata_copy_server_name_available() -> Bool
-
-pub fn sec_protocol_metadata_get_early_data_accepted(@Objc2Runtime.Object) -> Bool
-
-#deprecated
-pub fn sec_protocol_metadata_get_negotiated_ciphersuite(@Objc2Runtime.Object) -> UInt16
-
-pub fn sec_protocol_metadata_get_negotiated_protocol(@Objc2Runtime.Object) -> Bytes
-
-#deprecated
-pub fn sec_protocol_metadata_get_negotiated_protocol_version(@Objc2Runtime.Object) -> SSLProtocol
-
-pub fn sec_protocol_metadata_get_negotiated_tls_ciphersuite(@Objc2Runtime.Object) -> TlsCiphersuite
-
-pub fn sec_protocol_metadata_get_negotiated_tls_protocol_version(@Objc2Runtime.Object) -> TlsProtocolVersion
-
-pub fn sec_protocol_metadata_get_server_name(@Objc2Runtime.Object) -> Bytes
-
-pub fn sec_protocol_metadata_peers_are_equal(@Objc2Runtime.Object, @Objc2Runtime.Object) -> Bool
-
-pub fn sec_protocol_options_add_tls_application_protocol(@Objc2Runtime.Object, String) -> Unit
-
-#deprecated
-pub fn sec_protocol_options_add_tls_ciphersuite(@Objc2Runtime.Object, UInt16) -> Unit
-
-#deprecated
-pub fn sec_protocol_options_add_tls_ciphersuite_group(@Objc2Runtime.Object, SSLCiphersuiteGroup) -> Unit
-
-pub fn sec_protocol_options_append_tls_ciphersuite(@Objc2Runtime.Object, TlsCiphersuite) -> Unit
-
-pub fn sec_protocol_options_append_tls_ciphersuite_group(@Objc2Runtime.Object, TlsCiphersuiteGroup) -> Unit
-
-pub fn sec_protocol_options_are_equal(@Objc2Runtime.Object, @Objc2Runtime.Object) -> Bool
-
-pub fn sec_protocol_options_get_default_max_dtls_protocol_version() -> TlsProtocolVersion
-
-pub fn sec_protocol_options_get_default_max_tls_protocol_version() -> TlsProtocolVersion
-
-pub fn sec_protocol_options_get_default_min_dtls_protocol_version() -> TlsProtocolVersion
-
-pub fn sec_protocol_options_get_default_min_tls_protocol_version() -> TlsProtocolVersion
-
-pub fn sec_protocol_options_get_enable_encrypted_client_hello(@Objc2Runtime.Object) -> Bool
-
-pub fn sec_protocol_options_get_quic_use_legacy_codepoint(@Objc2Runtime.Object) -> Bool
-
-pub fn sec_protocol_options_set_enable_encrypted_client_hello(@Objc2Runtime.Object, Bool) -> Unit
-
-pub fn sec_protocol_options_set_local_identity(@Objc2Runtime.Object, @Objc2Runtime.Object) -> Unit
-
-pub fn sec_protocol_options_set_max_tls_protocol_version(@Objc2Runtime.Object, TlsProtocolVersion) -> Unit
-
-pub fn sec_protocol_options_set_min_tls_protocol_version(@Objc2Runtime.Object, TlsProtocolVersion) -> Unit
-
-pub fn sec_protocol_options_set_peer_authentication_optional(@Objc2Runtime.Object, Bool) -> Unit
-
-pub fn sec_protocol_options_set_peer_authentication_required(@Objc2Runtime.Object, Bool) -> Unit
-
-pub fn sec_protocol_options_set_quic_use_legacy_codepoint(@Objc2Runtime.Object, Bool) -> Unit
-
-pub fn sec_protocol_options_set_tls_false_start_enabled(@Objc2Runtime.Object, Bool) -> Unit
-
-pub fn sec_protocol_options_set_tls_is_fallback_attempt(@Objc2Runtime.Object, Bool) -> Unit
-
-#deprecated
-pub fn sec_protocol_options_set_tls_max_version(@Objc2Runtime.Object, SSLProtocol) -> Unit
-
-#deprecated
-pub fn sec_protocol_options_set_tls_min_version(@Objc2Runtime.Object, SSLProtocol) -> Unit
-
-pub fn sec_protocol_options_set_tls_ocsp_enabled(@Objc2Runtime.Object, Bool) -> Unit
-
-pub fn sec_protocol_options_set_tls_renegotiation_enabled(@Objc2Runtime.Object, Bool) -> Unit
-
-pub fn sec_protocol_options_set_tls_resumption_enabled(@Objc2Runtime.Object, Bool) -> Unit
-
-pub fn sec_protocol_options_set_tls_sct_enabled(@Objc2Runtime.Object, Bool) -> Unit
-
-pub fn sec_protocol_options_set_tls_server_name(@Objc2Runtime.Object, String) -> Unit
-
-pub fn sec_protocol_options_set_tls_tickets_enabled(@Objc2Runtime.Object, Bool) -> Unit
-
 pub fn sec_random_bytes(Int32) -> Result[Bytes, Int32]
 
 pub fn sec_random_copy_bytes(SecRandom?, UInt64, Bytes) -> Int32
@@ -10344,11 +10232,7 @@ pub fn sec_trust_copy_properties(SecTrust) -> @Objc2Runtime.CFRetained[@CoreFoun
 #deprecated
 pub fn sec_trust_copy_public_key(SecTrust) -> @Objc2Runtime.CFRetained[SecKey]?
 
-pub fn sec_trust_copy_ref(@Objc2Runtime.Object) -> @Objc2Runtime.CFRetained[SecTrust]?
-
 pub fn sec_trust_copy_result(SecTrust) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFDictionary]?
-
-pub fn sec_trust_create(SecTrust) -> @Objc2Runtime.Object?
 
 pub fn[S : @Objc2Runtime.IsCFType] sec_trust_create_with_certificates(S, @Objc2Runtime.CFType?) -> @Objc2Runtime.CFRetained[SecTrust]? raise @Objc2Runtime.StatusError
 
@@ -12156,7 +12040,6 @@ pub fn SecCertificate::copy_not_valid_before_date(Self) -> @Objc2Runtime.CFRetai
 pub fn SecCertificate::copy_serial_number_data(Self) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFData]? raise @Objc2Runtime.CocoaError
 pub fn SecCertificate::copy_subject_summary(Self) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFString]?
 pub fn SecCertificate::copy_values(Self, @CoreFoundation.CFArray?) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFDictionary]? raise @Objc2Runtime.CocoaError
-pub fn SecCertificate::create(Self) -> @Objc2Runtime.Object?
 pub fn SecCertificate::data(Self, @Objc2Runtime.Ptr) -> Unit raise
 pub fn SecCertificate::equal(Self, Self) -> Bool
 pub fn SecCertificate::from_cftype(@Objc2Runtime.CFType) -> Self
@@ -12172,6 +12055,12 @@ pub fn SecCertificate::subject(Self, @Objc2Runtime.Ptr) -> Unit raise
 pub fn SecCertificate::try_from_cftype(@Objc2Runtime.CFType) -> Self?
 pub impl Eq for SecCertificate
 pub impl @Objc2Runtime.IsCFType for SecCertificate
+
+pub struct SecCertificateObject(@Objc2Runtime.Object)
+pub fn SecCertificateObject::as_object(Self) -> @Objc2Runtime.Object
+pub fn SecCertificateObject::from_object(@Objc2Runtime.Object) -> Self
+pub fn SecCertificateObject::new(SecCertificate) -> Self?
+pub fn SecCertificateObject::ref_(Self) -> @Objc2Runtime.CFRetained[SecCertificate]?
 
 #external
 pub type SecCode
@@ -12311,7 +12200,6 @@ pub fn SecIdentity::as_ptr(Self) -> @Objc2Runtime.Ptr
 pub fn SecIdentity::copy_certificate(Self) -> @Objc2Runtime.CFRetained[SecCertificate]? raise @Objc2Runtime.StatusError
 pub fn SecIdentity::copy_private_key(Self) -> @Objc2Runtime.CFRetained[SecKey]? raise @Objc2Runtime.StatusError
 pub fn SecIdentity::create_2(Self) -> @Objc2Runtime.Object?
-pub fn[S : @CoreFoundation.AsCFArray] SecIdentity::create_with_certificates(Self, S) -> @Objc2Runtime.Object?
 pub fn SecIdentity::equal(Self, Self) -> Bool
 pub fn SecIdentity::from_cftype(@Objc2Runtime.CFType) -> Self
 pub fn SecIdentity::from_ptr(@Objc2Runtime.Ptr) -> Self
@@ -12322,6 +12210,14 @@ pub fn[S : @CoreFoundation.AsCFString] SecIdentity::set_preferred(Self, S, @Core
 pub fn SecIdentity::try_from_cftype(@Objc2Runtime.CFType) -> Self?
 pub impl Eq for SecIdentity
 pub impl @Objc2Runtime.IsCFType for SecIdentity
+
+pub struct SecIdentityObject(@Objc2Runtime.Object)
+pub fn SecIdentityObject::access_certificates(Self, (SecCertificateObject) -> Unit) -> Bool
+pub fn SecIdentityObject::as_object(Self) -> @Objc2Runtime.Object
+pub fn SecIdentityObject::certificates_ref(Self) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFArray]?
+pub fn SecIdentityObject::from_object(@Objc2Runtime.Object) -> Self
+pub fn SecIdentityObject::ref_(Self) -> @Objc2Runtime.CFRetained[SecIdentity]?
+pub fn[S : @CoreFoundation.AsCFArray] SecIdentityObject::with_certificates(SecIdentity, S) -> Self?
 
 #external
 pub type SecIdentitySearch
@@ -12751,6 +12647,56 @@ pub fn SecPreferencesDomain::user() -> Self
 pub impl Show for SecPreferencesDomain
 pub impl @Objc2Runtime.CEnum for SecPreferencesDomain
 
+pub struct SecProtocolMetadata(@Objc2Runtime.Object)
+pub fn SecProtocolMetadata::access_peer_certificate_chain(Self, (SecCertificateObject) -> Unit) -> Bool
+pub fn SecProtocolMetadata::access_supported_signature_algorithms(Self, (UInt16) -> Unit) -> Bool
+pub fn SecProtocolMetadata::as_object(Self) -> @Objc2Runtime.Object
+pub fn SecProtocolMetadata::challenge_parameters_are_equal(Self, Self) -> Bool
+pub fn SecProtocolMetadata::copy_negotiated_protocol(Self) -> Bytes raise @Objc2Runtime.CocoaError
+pub fn SecProtocolMetadata::copy_server_name(Self) -> Bytes raise @Objc2Runtime.CocoaError
+pub fn SecProtocolMetadata::early_data_accepted(Self) -> Bool
+pub fn SecProtocolMetadata::from_object(@Objc2Runtime.Object) -> Self
+pub fn SecProtocolMetadata::negotiated_ciphersuite(Self) -> UInt16
+pub fn SecProtocolMetadata::negotiated_protocol(Self) -> Bytes
+pub fn SecProtocolMetadata::negotiated_protocol_version(Self) -> SSLProtocol
+pub fn SecProtocolMetadata::negotiated_tls_ciphersuite(Self) -> TlsCiphersuite
+pub fn SecProtocolMetadata::negotiated_tls_protocol_version(Self) -> TlsProtocolVersion
+pub fn SecProtocolMetadata::peers_are_equal(Self, Self) -> Bool
+pub fn SecProtocolMetadata::server_name(Self) -> Bytes
+
+pub struct SecProtocolOptions(@Objc2Runtime.Object)
+pub fn SecProtocolOptions::add_tls_application_protocol(Self, String) -> Unit
+pub fn SecProtocolOptions::add_tls_ciphersuite(Self, UInt16) -> Unit
+pub fn SecProtocolOptions::add_tls_ciphersuite_group(Self, SSLCiphersuiteGroup) -> Unit
+pub fn SecProtocolOptions::append_tls_ciphersuite(Self, TlsCiphersuite) -> Unit
+pub fn SecProtocolOptions::append_tls_ciphersuite_group(Self, TlsCiphersuiteGroup) -> Unit
+pub fn SecProtocolOptions::are_equal(Self, Self) -> Bool
+pub fn SecProtocolOptions::as_object(Self) -> @Objc2Runtime.Object
+pub fn SecProtocolOptions::default_max_dtls_protocol_version() -> TlsProtocolVersion
+pub fn SecProtocolOptions::default_max_tls_protocol_version() -> TlsProtocolVersion
+pub fn SecProtocolOptions::default_min_dtls_protocol_version() -> TlsProtocolVersion
+pub fn SecProtocolOptions::default_min_tls_protocol_version() -> TlsProtocolVersion
+pub fn SecProtocolOptions::enable_encrypted_client_hello(Self) -> Bool
+pub fn SecProtocolOptions::from_object(@Objc2Runtime.Object) -> Self
+pub fn SecProtocolOptions::quic_use_legacy_codepoint(Self) -> Bool
+pub fn SecProtocolOptions::set_enable_encrypted_client_hello(Self, Bool) -> Unit
+pub fn SecProtocolOptions::set_local_identity(Self, SecIdentityObject) -> Unit
+pub fn SecProtocolOptions::set_max_tls_protocol_version(Self, TlsProtocolVersion) -> Unit
+pub fn SecProtocolOptions::set_min_tls_protocol_version(Self, TlsProtocolVersion) -> Unit
+pub fn SecProtocolOptions::set_peer_authentication_optional(Self, Bool) -> Unit
+pub fn SecProtocolOptions::set_peer_authentication_required(Self, Bool) -> Unit
+pub fn SecProtocolOptions::set_quic_use_legacy_codepoint(Self, Bool) -> Unit
+pub fn SecProtocolOptions::set_tls_false_start_enabled(Self, Bool) -> Unit
+pub fn SecProtocolOptions::set_tls_is_fallback_attempt(Self, Bool) -> Unit
+pub fn SecProtocolOptions::set_tls_max_version(Self, SSLProtocol) -> Unit
+pub fn SecProtocolOptions::set_tls_min_version(Self, SSLProtocol) -> Unit
+pub fn SecProtocolOptions::set_tls_ocsp_enabled(Self, Bool) -> Unit
+pub fn SecProtocolOptions::set_tls_renegotiation_enabled(Self, Bool) -> Unit
+pub fn SecProtocolOptions::set_tls_resumption_enabled(Self, Bool) -> Unit
+pub fn SecProtocolOptions::set_tls_sct_enabled(Self, Bool) -> Unit
+pub fn SecProtocolOptions::set_tls_server_name(Self, String) -> Unit
+pub fn SecProtocolOptions::set_tls_tickets_enabled(Self, Bool) -> Unit
+
 #derive(Compare, Eq, Hash, @debug.Debug)
 pub(all) struct SecProtocolType(UInt32)
 pub fn SecProtocolType::afp() -> Self
@@ -12975,7 +12921,6 @@ pub fn SecTrust::copy_properties(Self) -> @Objc2Runtime.CFRetained[@CoreFoundati
 #deprecated
 pub fn SecTrust::copy_public_key(Self) -> @Objc2Runtime.CFRetained[SecKey]?
 pub fn SecTrust::copy_result(Self) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFDictionary]?
-pub fn SecTrust::create(Self) -> @Objc2Runtime.Object?
 pub fn SecTrust::cssm_result(Self) -> @Objc2Runtime.CSSMTPVERIFYCONTEXTRESULTPTR raise
 #deprecated
 pub fn SecTrust::cssm_result_code(Self, @ref.Ref[Int32]) -> Unit raise
@@ -13009,6 +12954,12 @@ pub fn SecTrust::try_from_cftype(@Objc2Runtime.CFType) -> Self?
 pub fn SecTrust::verify_time(Self) -> Double
 pub impl Eq for SecTrust
 pub impl @Objc2Runtime.IsCFType for SecTrust
+
+pub struct SecTrustObject(@Objc2Runtime.Object)
+pub fn SecTrustObject::as_object(Self) -> @Objc2Runtime.Object
+pub fn SecTrustObject::from_object(@Objc2Runtime.Object) -> Self
+pub fn SecTrustObject::new(SecTrust) -> Self?
+pub fn SecTrustObject::ref_(Self) -> @Objc2Runtime.CFRetained[SecTrust]?
 
 pub enum SecTrustOptionFlags {
 }

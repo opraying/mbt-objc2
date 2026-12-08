@@ -776,7 +776,7 @@ arr.enumerate_objects_using_block(fn(obj, idx) { … ; false })   // true = stop
 
 ### Apple documentation links
 
-`python3 scripts/fetch-doc-links.py` writes the gitignored
+`node scripts/fetch-doc-links.mjs` writes the gitignored
 `Objc2Tools/doc-links.tsv` from developer.apple.com's public navigator
 index: symbol names and page paths only, no documentation text. With the
 file present, generation appends `/// Docs: <url>` as the last doc line to every
@@ -977,6 +977,16 @@ libSystem and C frameworks (`Network`, `EndpointSecurity`, `Hypervisor`,
   `translation-config.toml` (`BNNSClipByGlobalNorm` `dest`,
   `vDSP_biquadm` `__Y`). They stay `Ptr` parameters.
   (`TranslationConfig::mark_input_ptr_arrays`.)
+- **C object handles** (`typedef.nw_connection_t.renamed = "NWConnection"`;
+  Network, ARKit's C API, Security's `sec_*_t`, XPC sessions): a distinct
+  `pub struct T(Object)` per typedef; every C function over it becomes a
+  method (`c.send(…)`), a constructor (`nw_x_create_y` → `T::y`) or a
+  type-level function (`ar_world_tracking_provider_is_supported` →
+  `WorldTrackingProvider::is_supported`); a receiver whose name has no
+  handle prefix keeps it minus the library prefix
+  (`opts.tcp_options_set_no_delay`). The `Object` free functions (and
+  their `_raw` Block twins) then lose `pub`: the public API speaks only
+  in handles.
 - **Frameworks missing from a whole SDK slice** (IOSurface / Metal /
   MediaAccessibility on watchOS, SensorKit on visionOS): every C function of
   that unit goes through `objc2_weak_symbol` (`absent_fns`), so packages

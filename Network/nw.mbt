@@ -12,25 +12,6 @@
 /// and `NW_PARAMETERS_DEFAULT_CONFIGURATION` / `DISABLE_PROTOCOL` presets.
 
 ///|
-#borrow(host, port)
-extern "C" fn objc2_nw_cover_endpoint_create_host(
-  host : Bytes,
-  port : Bytes,
-) -> NullableObject = "objc2_nw_cover_endpoint_create_host"
-
-///|
-#borrow(url)
-extern "C" fn objc2_nw_cover_endpoint_create_url(url : Bytes) -> NullableObject = "objc2_nw_cover_endpoint_create_url"
-
-///|
-#borrow(name, type_, domain)
-extern "C" fn objc2_nw_cover_endpoint_create_bonjour(
-  name : Bytes,
-  type_ : Bytes,
-  domain : Bytes,
-) -> NullableObject = "objc2_nw_cover_endpoint_create_bonjour"
-
-///|
 extern "C" fn objc2_nw_cover_parameters_tcp_tls() -> NullableObject = "objc2_nw_cover_parameters_tcp_tls"
 
 ///|
@@ -76,162 +57,75 @@ fn nw_utf8_to_string(bytes : Bytes) -> String {
 }
 
 ///|
-/// Create a host network endpoint (`nw_endpoint_create_host`) from UTF-8 `Bytes`.
-pub fn nw_endpoint_host(host : Bytes, port : Bytes) -> Object? {
-  @Objc2Runtime.adopt_object(objc2_nw_cover_endpoint_create_host(host, port))
+/// The endpoint's hostname (`nw_endpoint_get_hostname`); `""` for
+/// non-host endpoints.
+pub fn NWEndpoint::hostname(self : NWEndpoint) -> String {
+  nw_utf8_to_string(nw_endpoint_get_hostname(self.0))
 }
 
 ///|
-/// Create a host network endpoint (`nw_endpoint_create_host`) from MoonBit `String`s.
-pub fn nw_endpoint_host_str(host : String, port : String) -> Object? {
-  nw_endpoint_host(nw_string_to_utf8(host), nw_string_to_utf8(port))
+/// The endpoint's port as a string (`nw_endpoint_copy_port_string`).
+pub fn NWEndpoint::port_string(self : NWEndpoint) -> String {
+  nw_utf8_to_string(nw_endpoint_copy_port_string(self.0))
 }
 
 ///|
-/// Create a URL network endpoint (`nw_endpoint_create_url`) from UTF-8 `Bytes`.
-pub fn nw_endpoint_url_of(url : Bytes) -> Object? {
-  @Objc2Runtime.adopt_object(objc2_nw_cover_endpoint_create_url(url))
+/// The endpoint's formatted IP address (`nw_endpoint_copy_address_string`);
+/// `""` for non-address endpoints.
+pub fn NWEndpoint::address_string(self : NWEndpoint) -> String {
+  nw_utf8_to_string(nw_endpoint_copy_address_string(self.0))
 }
 
 ///|
-/// Create a URL network endpoint (`nw_endpoint_create_url`) from a MoonBit `String`.
-pub fn nw_endpoint_url_str(url : String) -> Object? {
-  nw_endpoint_url_of(nw_string_to_utf8(url))
+/// The endpoint's URL (`nw_endpoint_get_url`); `""` for non-URL endpoints.
+pub fn NWEndpoint::url_string(self : NWEndpoint) -> String {
+  nw_utf8_to_string(nw_endpoint_get_url(self.0))
 }
 
 ///|
-/// Create a Bonjour service endpoint (`nw_endpoint_create_bonjour_service`).
-pub fn nw_endpoint_bonjour(
-  name : Bytes,
-  service_type : Bytes,
-  domain : Bytes,
-) -> Object? {
-  @Objc2Runtime.adopt_object(
-    objc2_nw_cover_endpoint_create_bonjour(name, service_type, domain),
-  )
+/// A Bonjour endpoint's service name (`nw_endpoint_get_bonjour_service_name`).
+pub fn NWEndpoint::bonjour_service_name(self : NWEndpoint) -> String {
+  nw_utf8_to_string(nw_endpoint_get_bonjour_service_name(self.0))
 }
 
 ///|
-/// Copy the endpoint's hostname (`nw_endpoint_get_hostname`) as MoonBit `Bytes`.
-pub fn nw_endpoint_hostname(endpoint : Object) -> Bytes {
-  nw_endpoint_get_hostname(endpoint)
+/// A Bonjour endpoint's service type (`nw_endpoint_get_bonjour_service_type`).
+pub fn NWEndpoint::bonjour_service_type(self : NWEndpoint) -> String {
+  nw_utf8_to_string(nw_endpoint_get_bonjour_service_type(self.0))
 }
 
 ///|
-/// Copy the endpoint's hostname (`nw_endpoint_get_hostname`) as a MoonBit `String`.
-pub fn nw_endpoint_hostname_str(endpoint : Object) -> String {
-  nw_utf8_to_string(nw_endpoint_get_hostname(endpoint))
+/// A Bonjour endpoint's domain (`nw_endpoint_get_bonjour_service_domain`).
+pub fn NWEndpoint::bonjour_service_domain(self : NWEndpoint) -> String {
+  nw_utf8_to_string(nw_endpoint_get_bonjour_service_domain(self.0))
 }
 
 ///|
-/// Copy the endpoint's port string (`nw_endpoint_copy_port_string`) as MoonBit `Bytes`.
-pub fn nw_endpoint_port_bytes(endpoint : Object) -> Bytes {
-  nw_endpoint_copy_port_string(endpoint)
+/// TCP parameters (`nw_parameters_create_secure_tcp`): TLS with the default
+/// configuration when `tls`, else plain TCP.
+pub fn NWParameters::tcp(tls~ : Bool = false) -> NWParameters {
+  let o = if tls {
+    objc2_nw_cover_parameters_tcp_tls()
+  } else {
+    objc2_nw_cover_parameters_tcp_plain()
+  }
+  NWParameters(@Objc2Runtime.adopt_object(o).unwrap())
 }
 
 ///|
-/// Copy the endpoint's port string (`nw_endpoint_copy_port_string`) as a MoonBit `String`.
-pub fn nw_endpoint_port_str(endpoint : Object) -> String {
-  nw_utf8_to_string(nw_endpoint_copy_port_string(endpoint))
-}
-
-///|
-/// Copy the endpoint's formatted IP address string (`nw_endpoint_copy_address_string`).
-pub fn nw_endpoint_address_bytes(endpoint : Object) -> Bytes {
-  nw_endpoint_copy_address_string(endpoint)
-}
-
-///|
-/// Copy the endpoint's URL (`nw_endpoint_get_url`) as MoonBit `Bytes`.
-pub fn nw_endpoint_url_bytes(endpoint : Object) -> Bytes {
-  nw_endpoint_get_url(endpoint)
-}
-
-///|
-/// Copy the endpoint's URL (`nw_endpoint_get_url`) as a MoonBit `String`.
-pub fn nw_endpoint_url_string(endpoint : Object) -> String {
-  nw_utf8_to_string(nw_endpoint_get_url(endpoint))
-}
-
-///|
-/// Copy a Bonjour endpoint's service name (`nw_endpoint_get_bonjour_service_name`).
-pub fn nw_endpoint_bonjour_name(endpoint : Object) -> Bytes {
-  nw_endpoint_get_bonjour_service_name(endpoint)
-}
-
-///|
-/// Copy a Bonjour endpoint's service type (`nw_endpoint_get_bonjour_service_type`).
-pub fn nw_endpoint_bonjour_type(endpoint : Object) -> Bytes {
-  nw_endpoint_get_bonjour_service_type(endpoint)
-}
-
-///|
-/// Copy a Bonjour endpoint's domain (`nw_endpoint_get_bonjour_service_domain`).
-pub fn nw_endpoint_bonjour_domain(endpoint : Object) -> Bytes {
-  nw_endpoint_get_bonjour_service_domain(endpoint)
-}
-
-///|
-/// Create default TLS-over-TCP `nw_parameters_t`
-/// (`nw_parameters_create_secure_tcp(NW_PARAMETERS_DEFAULT_CONFIGURATION, NW_PARAMETERS_DEFAULT_CONFIGURATION)`).
-pub fn nw_tcp_tls_parameters() -> Object? {
-  @Objc2Runtime.adopt_object(objc2_nw_cover_parameters_tcp_tls())
-}
-
-///|
-/// Create plain TCP `nw_parameters_t` with TLS disabled
-/// (`nw_parameters_create_secure_tcp(NW_PARAMETERS_DISABLE_PROTOCOL, NW_PARAMETERS_DEFAULT_CONFIGURATION)`).
-pub fn nw_tcp_plain_parameters() -> Object? {
-  @Objc2Runtime.adopt_object(objc2_nw_cover_parameters_tcp_plain())
-}
-
-///|
-/// Create default DTLS-over-UDP `nw_parameters_t`
-/// (`nw_parameters_create_secure_udp(NW_PARAMETERS_DEFAULT_CONFIGURATION, NW_PARAMETERS_DEFAULT_CONFIGURATION)`).
-pub fn nw_udp_dtls_parameters() -> Object? {
-  @Objc2Runtime.adopt_object(objc2_nw_cover_parameters_udp_dtls())
-}
-
-///|
-/// Create plain UDP `nw_parameters_t` with DTLS disabled
-/// (`nw_parameters_create_secure_udp(NW_PARAMETERS_DISABLE_PROTOCOL, NW_PARAMETERS_DEFAULT_CONFIGURATION)`).
-pub fn nw_udp_plain_parameters() -> Object? {
-  @Objc2Runtime.adopt_object(objc2_nw_cover_parameters_udp_plain())
-}
-
-///|
-/// Create empty `nw_parameters_t` (`nw_parameters_create`) with `+1` ownership.
-pub fn nw_default_parameters() -> Object {
-  nw_parameters_create().as_object()
-}
-
-///|
-/// Create an offline `nw_path_monitor_t` (`nw_path_monitor_create`) with `+1` ownership.
-pub fn nw_path_monitor() -> Object {
-  nw_path_monitor_create().as_object()
-}
-
-///|
-/// Create an offline `nw_path_monitor_t` restricted to `interface_type`
-/// (`nw_path_monitor_create_with_type`).
-pub fn nw_path_monitor_for_interface(
-  interface_type : NwInterfaceType,
-) -> Object {
-  nw_path_monitor_create_with_type(interface_type).as_object()
+/// UDP parameters (`nw_parameters_create_secure_udp`): DTLS with the
+/// default configuration when `dtls`, else plain UDP.
+pub fn NWParameters::udp(dtls~ : Bool = false) -> NWParameters {
+  let o = if dtls {
+    objc2_nw_cover_parameters_udp_dtls()
+  } else {
+    objc2_nw_cover_parameters_udp_plain()
+  }
+  NWParameters(@Objc2Runtime.adopt_object(o).unwrap())
 }
 
 ///|
 extern "C" fn objc2_nw_cover_context(which : Int32) -> NullableObject = "objc2_nw_cover_context"
-
-///|
-/// The main dispatch queue, for `set_queue`: the typed handlers
-/// (`NWConnection::set_state_changed_handler`, `receive`, `send`, …) then run
-/// on the main thread while it runs its loop (`NSApplication::run`,
-/// `@Objc2Runtime.pump_main_run_loop_ms`). MoonBit closures must not run on
-/// a background queue.
-pub fn main_queue() -> @Dispatch.DispatchQueue {
-  @Dispatch.DispatchQueue::main()
-}
 
 ///|
 /// `NW_CONNECTION_DEFAULT_MESSAGE_CONTEXT`: one complete message per send.
@@ -255,18 +149,4 @@ pub fn NWContentContext::default_stream() -> NWContentContext {
   NWContentContext(
     @Objc2Runtime.adopt_object(objc2_nw_cover_context(2)).unwrap(),
   )
-}
-
-///|
-/// A `dispatch_data_t` holding a copy of `bytes` (the `content` of
-/// `NWConnection::send`).
-pub fn nw_data_of_bytes(bytes : Bytes) -> @Dispatch.DispatchData {
-  @Dispatch.DispatchData::of_bytes(bytes)
-}
-
-///|
-/// The bytes of a `dispatch_data_t` (the `content` of an
-/// `NWConnection::receive` completion).
-pub fn nw_data_to_bytes(data : @Dispatch.DispatchData) -> Bytes {
-  data.to_bytes()
 }

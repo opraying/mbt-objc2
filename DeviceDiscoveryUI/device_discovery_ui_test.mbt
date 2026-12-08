@@ -46,10 +46,12 @@ fn on_tvos() -> Bool {
 test "DDDevicePickerViewController support query and construction (tvOS)" {
   guard on_tvos() else { return }
   let mtm = @Objc2Runtime.MainThreadMarker::assert_main()
-  let desc = @Network.nw_browse_descriptor_create_application_service(
-    "MoonService",
+  let desc = @Foundation.NSObject::from_object(
+    @Network.NWBrowseDescriptor::application_service("MoonService").as_object(),
   )
-  let params = @Network.nw_parameters_create_application_service()
+  let params = @Foundation.NSObject::from_object(
+    @Network.NWParameters::application_service().as_object(),
+  )
   let supported = @DeviceDiscoveryUI.DDDevicePickerViewController::is_supported_for_browse_descriptor(
     desc,
     parameters=params,

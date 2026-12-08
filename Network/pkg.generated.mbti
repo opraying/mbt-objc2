@@ -22,38 +22,6 @@ pub fn k_nw_error_domain_tls() -> @CoreFoundation.CFString?
 
 pub fn k_nw_error_domain_wi_fi_aware() -> @CoreFoundation.CFString?
 
-pub fn main_queue() -> @Dispatch.DispatchQueue
-
-pub fn nw_advertise_descriptor_copy_txt_record_object(@Objc2Runtime.Object) -> @Foundation.NSObject?
-
-pub fn nw_advertise_descriptor_create_application_service(String) -> @Foundation.NSObject
-
-pub fn nw_advertise_descriptor_create_bonjour_service(Bytes, String, Bytes) -> @Foundation.NSObject?
-
-pub fn nw_advertise_descriptor_get_application_service_name(@Objc2Runtime.Object) -> Bytes
-
-pub fn nw_advertise_descriptor_get_no_auto_rename(@Objc2Runtime.Object) -> Bool
-
-pub fn nw_advertise_descriptor_set_no_auto_rename(@Objc2Runtime.Object, Bool) -> Unit
-
-pub fn nw_advertise_descriptor_set_txt_record(@Objc2Runtime.Object, @Objc2Runtime.Ptr, UInt64) -> Unit
-
-pub fn nw_advertise_descriptor_set_txt_record_object(@Objc2Runtime.Object, @Objc2Runtime.Object?) -> Unit
-
-pub fn nw_browse_descriptor_create_application_service(String) -> @Foundation.NSObject
-
-pub fn nw_browse_descriptor_create_bonjour_service(String, Bytes) -> @Foundation.NSObject
-
-pub fn nw_browse_descriptor_get_application_service_name(@Objc2Runtime.Object) -> Bytes
-
-pub fn nw_browse_descriptor_get_bonjour_service_domain(@Objc2Runtime.Object) -> Bytes
-
-pub fn nw_browse_descriptor_get_bonjour_service_type(@Objc2Runtime.Object) -> Bytes
-
-pub fn nw_browse_descriptor_get_include_txt_record(@Objc2Runtime.Object) -> Bool
-
-pub fn nw_browse_descriptor_set_include_txt_record(@Objc2Runtime.Object, Bool) -> Unit
-
 pub let nw_browse_result_change_identical : UInt32
 
 pub let nw_browse_result_change_interface_added : UInt32
@@ -68,38 +36,6 @@ pub let nw_browse_result_change_result_removed : UInt32
 
 pub let nw_browse_result_change_txt_record_changed : UInt32
 
-pub fn nw_browse_result_copy_endpoint(@Objc2Runtime.Object) -> @Foundation.NSObject
-
-pub fn nw_browse_result_copy_txt_record_object(@Objc2Runtime.Object) -> @Foundation.NSObject?
-
-pub fn nw_browse_result_enumerate_interfaces(@Objc2Runtime.Object, (@Objc2Runtime.Object) -> Bool) -> Unit
-
-pub fn nw_browse_result_enumerate_interfaces_raw(@Objc2Runtime.Object, @Objc2Runtime.Block) -> Unit
-
-pub fn nw_browse_result_get_changes(@Objc2Runtime.Object?, @Objc2Runtime.Object?) -> UInt64
-
-pub fn nw_browse_result_get_interfaces_count(@Objc2Runtime.Object) -> UInt64
-
-pub fn nw_browser_cancel(@Objc2Runtime.Object) -> Unit
-
-pub fn nw_browser_copy_browse_descriptor(@Objc2Runtime.Object) -> @Foundation.NSObject
-
-pub fn nw_browser_copy_parameters(@Objc2Runtime.Object) -> @Foundation.NSObject
-
-pub fn nw_browser_create(@Objc2Runtime.Object, @Objc2Runtime.Object?) -> @Foundation.NSObject
-
-pub fn nw_browser_set_browse_results_changed_handler(@Objc2Runtime.Object, (@Objc2Runtime.Object, @Objc2Runtime.Object, Bool) -> Unit) -> Unit
-
-pub fn nw_browser_set_browse_results_changed_handler_raw(@Objc2Runtime.Object, @Objc2Runtime.Block) -> Unit
-
-pub fn nw_browser_set_queue(@Objc2Runtime.Object, @Dispatch.DispatchQueue) -> Unit
-
-pub fn nw_browser_set_state_changed_handler(@Objc2Runtime.Object, (NwBrowserState, @Objc2Runtime.Object?) -> Unit) -> Unit
-
-pub fn nw_browser_set_state_changed_handler_raw(@Objc2Runtime.Object, @Objc2Runtime.Block) -> Unit
-
-pub fn nw_browser_start(@Objc2Runtime.Object) -> Unit
-
 pub let nw_browser_state_cancelled : UInt32
 
 pub let nw_browser_state_failed : UInt32
@@ -110,82 +46,6 @@ pub let nw_browser_state_ready : UInt32
 
 pub let nw_browser_state_waiting : UInt32
 
-pub fn nw_connection_access_establishment_report(@Objc2Runtime.Object, @Dispatch.DispatchQueue, (@Objc2Runtime.Object?) -> Unit) -> Unit
-
-pub fn nw_connection_access_establishment_report_raw(@Objc2Runtime.Object, @Dispatch.DispatchQueue, @Objc2Runtime.Block) -> Unit
-
-pub fn nw_connection_batch(@Objc2Runtime.Object, () -> Unit) -> Unit
-
-pub fn nw_connection_batch_raw(@Objc2Runtime.Object, @Objc2Runtime.Block) -> Unit
-
-pub fn nw_connection_cancel(@Objc2Runtime.Object) -> Unit
-
-pub fn nw_connection_cancel_current_endpoint(@Objc2Runtime.Object) -> Unit
-
-pub fn nw_connection_copy_current_path(@Objc2Runtime.Object) -> @Foundation.NSObject?
-
-pub fn nw_connection_copy_description(@Objc2Runtime.Object) -> Bytes
-
-pub fn nw_connection_copy_endpoint(@Objc2Runtime.Object) -> @Foundation.NSObject
-
-pub fn nw_connection_copy_parameters(@Objc2Runtime.Object) -> @Foundation.NSObject
-
-pub fn nw_connection_copy_protocol_metadata(@Objc2Runtime.Object, @Objc2Runtime.Object) -> @Foundation.NSObject?
-
-pub fn nw_connection_create(@Objc2Runtime.Object, @Objc2Runtime.Object) -> @Foundation.NSObject
-
-pub fn nw_connection_create_new_data_transfer_report(@Objc2Runtime.Object) -> @Foundation.NSObject
-
-pub fn nw_connection_force_cancel(@Objc2Runtime.Object) -> Unit
-
-pub fn nw_connection_get_maximum_datagram_size(@Objc2Runtime.Object) -> UInt32
-
-pub fn nw_connection_group_cancel(@Objc2Runtime.Object) -> Unit
-
-pub fn nw_connection_group_copy_descriptor(@Objc2Runtime.Object) -> @Foundation.NSObject
-
-pub fn nw_connection_group_copy_local_endpoint_for_message(@Objc2Runtime.Object, @Objc2Runtime.Object) -> @Foundation.NSObject?
-
-pub fn nw_connection_group_copy_parameters(@Objc2Runtime.Object) -> @Foundation.NSObject
-
-pub fn nw_connection_group_copy_path_for_message(@Objc2Runtime.Object, @Objc2Runtime.Object) -> @Foundation.NSObject?
-
-pub fn nw_connection_group_copy_protocol_metadata(@Objc2Runtime.Object, @Objc2Runtime.Object) -> @Foundation.NSObject?
-
-pub fn nw_connection_group_copy_protocol_metadata_for_message(@Objc2Runtime.Object, @Objc2Runtime.Object, @Objc2Runtime.Object) -> @Foundation.NSObject?
-
-pub fn nw_connection_group_copy_remote_endpoint_for_message(@Objc2Runtime.Object, @Objc2Runtime.Object) -> @Foundation.NSObject?
-
-pub fn nw_connection_group_create(@Objc2Runtime.Object, @Objc2Runtime.Object) -> @Foundation.NSObject
-
-pub fn nw_connection_group_extract_connection(@Objc2Runtime.Object, @Objc2Runtime.Object?, @Objc2Runtime.Object?) -> @Foundation.NSObject?
-
-pub fn nw_connection_group_extract_connection_for_message(@Objc2Runtime.Object, @Objc2Runtime.Object) -> @Foundation.NSObject?
-
-pub fn nw_connection_group_reinsert_extracted_connection(@Objc2Runtime.Object, @Objc2Runtime.Object) -> Bool
-
-pub fn nw_connection_group_reply(@Objc2Runtime.Object, @Objc2Runtime.Object, @Objc2Runtime.Object, @Dispatch.DispatchData?) -> Unit
-
-pub fn nw_connection_group_send_message(@Objc2Runtime.Object, @Dispatch.DispatchData?, @Objc2Runtime.Object?, @Objc2Runtime.Object, (@Objc2Runtime.Object?) -> Unit) -> Unit
-
-pub fn nw_connection_group_send_message_raw(@Objc2Runtime.Object, @Dispatch.DispatchData?, @Objc2Runtime.Object?, @Objc2Runtime.Object, @Objc2Runtime.Block) -> Unit
-
-pub fn nw_connection_group_set_new_connection_handler(@Objc2Runtime.Object, (@Objc2Runtime.Object) -> Unit) -> Unit
-
-pub fn nw_connection_group_set_new_connection_handler_raw(@Objc2Runtime.Object, @Objc2Runtime.Block) -> Unit
-
-pub fn nw_connection_group_set_queue(@Objc2Runtime.Object, @Dispatch.DispatchQueue) -> Unit
-
-pub fn nw_connection_group_set_receive_handler(@Objc2Runtime.Object, UInt32, Bool, (@Dispatch.DispatchData?, @Objc2Runtime.Object, Bool) -> Unit) -> Unit
-
-pub fn nw_connection_group_set_receive_handler_raw(@Objc2Runtime.Object, UInt32, Bool, @Objc2Runtime.Block) -> Unit
-
-pub fn nw_connection_group_set_state_changed_handler(@Objc2Runtime.Object, (NwConnectionGroupState, @Objc2Runtime.Object?) -> Unit) -> Unit
-
-pub fn nw_connection_group_set_state_changed_handler_raw(@Objc2Runtime.Object, @Objc2Runtime.Block) -> Unit
-
-pub fn nw_connection_group_start(@Objc2Runtime.Object) -> Unit
-
 pub let nw_connection_group_state_cancelled : UInt32
 
 pub let nw_connection_group_state_failed : UInt32
@@ -195,40 +55,6 @@ pub let nw_connection_group_state_invalid : UInt32
 pub let nw_connection_group_state_ready : UInt32
 
 pub let nw_connection_group_state_waiting : UInt32
-
-pub fn nw_connection_receive(@Objc2Runtime.Object, UInt32, UInt32, (@Dispatch.DispatchData?, @Objc2Runtime.Object?, Bool, @Objc2Runtime.Object?) -> Unit) -> Unit
-
-pub fn nw_connection_receive_message(@Objc2Runtime.Object, (@Dispatch.DispatchData?, @Objc2Runtime.Object?, Bool, @Objc2Runtime.Object?) -> Unit) -> Unit
-
-pub fn nw_connection_receive_message_raw(@Objc2Runtime.Object, @Objc2Runtime.Block) -> Unit
-
-pub fn nw_connection_receive_raw(@Objc2Runtime.Object, UInt32, UInt32, @Objc2Runtime.Block) -> Unit
-
-pub fn nw_connection_restart(@Objc2Runtime.Object) -> Unit
-
-pub fn nw_connection_send(@Objc2Runtime.Object, @Dispatch.DispatchData?, @Objc2Runtime.Object, Bool, (@Objc2Runtime.Object?) -> Unit) -> Unit
-
-pub fn nw_connection_send_raw(@Objc2Runtime.Object, @Dispatch.DispatchData?, @Objc2Runtime.Object, Bool, @Objc2Runtime.Block) -> Unit
-
-pub fn nw_connection_set_better_path_available_handler(@Objc2Runtime.Object, (Bool) -> Unit) -> Unit
-
-pub fn nw_connection_set_better_path_available_handler_raw(@Objc2Runtime.Object, @Objc2Runtime.Block) -> Unit
-
-pub fn nw_connection_set_path_changed_handler(@Objc2Runtime.Object, (@Objc2Runtime.Object) -> Unit) -> Unit
-
-pub fn nw_connection_set_path_changed_handler_raw(@Objc2Runtime.Object, @Objc2Runtime.Block) -> Unit
-
-pub fn nw_connection_set_queue(@Objc2Runtime.Object, @Dispatch.DispatchQueue) -> Unit
-
-pub fn nw_connection_set_state_changed_handler(@Objc2Runtime.Object, (NwConnectionState, @Objc2Runtime.Object?) -> Unit) -> Unit
-
-pub fn nw_connection_set_state_changed_handler_raw(@Objc2Runtime.Object, @Objc2Runtime.Block) -> Unit
-
-pub fn nw_connection_set_viability_changed_handler(@Objc2Runtime.Object, (Bool) -> Unit) -> Unit
-
-pub fn nw_connection_set_viability_changed_handler_raw(@Objc2Runtime.Object, @Objc2Runtime.Block) -> Unit
-
-pub fn nw_connection_start(@Objc2Runtime.Object) -> Unit
 
 pub let nw_connection_state_cancelled : UInt32
 
@@ -242,135 +68,9 @@ pub let nw_connection_state_ready : UInt32
 
 pub let nw_connection_state_waiting : UInt32
 
-pub fn nw_content_context_copy_antecedent(@Objc2Runtime.Object) -> @Foundation.NSObject?
-
-pub fn nw_content_context_copy_protocol_metadata(@Objc2Runtime.Object, @Objc2Runtime.Object) -> @Foundation.NSObject?
-
-pub fn nw_content_context_create(String) -> @Foundation.NSObject
-
-pub fn nw_content_context_foreach_protocol_metadata(@Objc2Runtime.Object, (@Objc2Runtime.Object, @Objc2Runtime.Object) -> Unit) -> Unit
-
-pub fn nw_content_context_foreach_protocol_metadata_raw(@Objc2Runtime.Object, @Objc2Runtime.Block) -> Unit
-
-pub fn nw_content_context_get_expiration_milliseconds(@Objc2Runtime.Object) -> UInt64
-
-pub fn nw_content_context_get_identifier(@Objc2Runtime.Object) -> Bytes
-
-pub fn nw_content_context_get_is_final(@Objc2Runtime.Object) -> Bool
-
-pub fn nw_content_context_get_relative_priority(@Objc2Runtime.Object) -> Double
-
-pub fn nw_content_context_set_antecedent(@Objc2Runtime.Object, @Objc2Runtime.Object?) -> Unit
-
-pub fn nw_content_context_set_expiration_milliseconds(@Objc2Runtime.Object, UInt64) -> Unit
-
-pub fn nw_content_context_set_is_final(@Objc2Runtime.Object, Bool) -> Unit
-
-pub fn nw_content_context_set_metadata_for_protocol(@Objc2Runtime.Object, @Objc2Runtime.Object) -> Unit
-
-pub fn nw_content_context_set_relative_priority(@Objc2Runtime.Object, Double) -> Unit
-
-pub fn nw_data_of_bytes(Bytes) -> @Dispatch.DispatchData
-
-pub fn nw_data_to_bytes(@Dispatch.DispatchData) -> Bytes
-
-pub fn nw_data_transfer_report_collect(@Objc2Runtime.Object, @Dispatch.DispatchQueue, (@Objc2Runtime.Object) -> Unit) -> Unit
-
-pub fn nw_data_transfer_report_collect_raw(@Objc2Runtime.Object, @Dispatch.DispatchQueue, @Objc2Runtime.Block) -> Unit
-
-pub fn nw_data_transfer_report_copy_path_interface(@Objc2Runtime.Object, UInt32) -> @Foundation.NSObject
-
-pub fn nw_data_transfer_report_get_duration_milliseconds(@Objc2Runtime.Object) -> UInt64
-
-pub fn nw_data_transfer_report_get_path_count(@Objc2Runtime.Object) -> UInt32
-
-pub fn nw_data_transfer_report_get_path_radio_type(@Objc2Runtime.Object, UInt32) -> NwInterfaceRadioType
-
-pub fn nw_data_transfer_report_get_received_application_byte_count(@Objc2Runtime.Object, UInt32) -> UInt64
-
-pub fn nw_data_transfer_report_get_received_ip_packet_count(@Objc2Runtime.Object, UInt32) -> UInt64
-
-pub fn nw_data_transfer_report_get_received_transport_byte_count(@Objc2Runtime.Object, UInt32) -> UInt64
-
-pub fn nw_data_transfer_report_get_received_transport_duplicate_byte_count(@Objc2Runtime.Object, UInt32) -> UInt64
-
-pub fn nw_data_transfer_report_get_received_transport_out_of_order_byte_count(@Objc2Runtime.Object, UInt32) -> UInt64
-
-pub fn nw_data_transfer_report_get_sent_application_byte_count(@Objc2Runtime.Object, UInt32) -> UInt64
-
-pub fn nw_data_transfer_report_get_sent_ip_packet_count(@Objc2Runtime.Object, UInt32) -> UInt64
-
-pub fn nw_data_transfer_report_get_sent_transport_byte_count(@Objc2Runtime.Object, UInt32) -> UInt64
-
-pub fn nw_data_transfer_report_get_sent_transport_retransmitted_byte_count(@Objc2Runtime.Object, UInt32) -> UInt64
-
-pub fn nw_data_transfer_report_get_state(@Objc2Runtime.Object) -> NwDataTransferReportState
-
-pub fn nw_data_transfer_report_get_transport_minimum_rtt_milliseconds(@Objc2Runtime.Object, UInt32) -> UInt64
-
-pub fn nw_data_transfer_report_get_transport_rtt_variance(@Objc2Runtime.Object, UInt32) -> UInt64
-
-pub fn nw_data_transfer_report_get_transport_smoothed_rtt_milliseconds(@Objc2Runtime.Object, UInt32) -> UInt64
-
 pub let nw_data_transfer_report_state_collected : UInt32
 
 pub let nw_data_transfer_report_state_collecting : UInt32
-
-pub fn nw_default_parameters() -> @Objc2Runtime.Object
-
-pub fn nw_endpoint_address_bytes(@Objc2Runtime.Object) -> Bytes
-
-pub fn nw_endpoint_bonjour(Bytes, Bytes, Bytes) -> @Objc2Runtime.Object?
-
-pub fn nw_endpoint_bonjour_domain(@Objc2Runtime.Object) -> Bytes
-
-pub fn nw_endpoint_bonjour_name(@Objc2Runtime.Object) -> Bytes
-
-pub fn nw_endpoint_bonjour_type(@Objc2Runtime.Object) -> Bytes
-
-pub fn nw_endpoint_copy_address_string(@Objc2Runtime.Object) -> Bytes
-
-pub fn nw_endpoint_copy_port_string(@Objc2Runtime.Object) -> Bytes
-
-pub fn nw_endpoint_copy_txt_record(@Objc2Runtime.Object) -> @Foundation.NSObject?
-
-pub fn nw_endpoint_create_address((Byte, Byte, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Int32)) -> @Foundation.NSObject
-
-pub fn nw_endpoint_create_bonjour_service(String, String, String) -> @Foundation.NSObject
-
-pub fn nw_endpoint_create_host(String, String) -> @Foundation.NSObject
-
-pub fn nw_endpoint_create_url(String) -> @Foundation.NSObject
-
-pub fn nw_endpoint_get_address(@Objc2Runtime.Object) -> @Objc2Runtime.Ptr
-
-pub fn nw_endpoint_get_bonjour_service_domain(@Objc2Runtime.Object) -> Bytes
-
-pub fn nw_endpoint_get_bonjour_service_name(@Objc2Runtime.Object) -> Bytes
-
-pub fn nw_endpoint_get_bonjour_service_type(@Objc2Runtime.Object) -> Bytes
-
-pub fn nw_endpoint_get_hostname(@Objc2Runtime.Object) -> Bytes
-
-pub fn nw_endpoint_get_port(@Objc2Runtime.Object) -> UInt16
-
-pub fn nw_endpoint_get_signature(@Objc2Runtime.Object, @ref.Ref[UInt64]) -> @Objc2Runtime.Ptr
-
-pub fn nw_endpoint_get_type(@Objc2Runtime.Object) -> NwEndpointType
-
-pub fn nw_endpoint_get_url(@Objc2Runtime.Object) -> Bytes
-
-pub fn nw_endpoint_host(Bytes, Bytes) -> @Objc2Runtime.Object?
-
-pub fn nw_endpoint_host_str(String, String) -> @Objc2Runtime.Object?
-
-pub fn nw_endpoint_hostname(@Objc2Runtime.Object) -> Bytes
-
-pub fn nw_endpoint_hostname_str(@Objc2Runtime.Object) -> String
-
-pub fn nw_endpoint_port_bytes(@Objc2Runtime.Object) -> Bytes
-
-pub fn nw_endpoint_port_str(@Objc2Runtime.Object) -> String
 
 pub let nw_endpoint_type_address : UInt32
 
@@ -382,16 +82,6 @@ pub let nw_endpoint_type_invalid : UInt32
 
 pub let nw_endpoint_type_url : UInt32
 
-pub fn nw_endpoint_url_bytes(@Objc2Runtime.Object) -> Bytes
-
-pub fn nw_endpoint_url_of(Bytes) -> @Objc2Runtime.Object?
-
-pub fn nw_endpoint_url_str(String) -> @Objc2Runtime.Object?
-
-pub fn nw_endpoint_url_string(@Objc2Runtime.Object) -> String
-
-pub fn nw_error_copy_cf_error(@Objc2Runtime.Object) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFError]?
-
 pub let nw_error_domain_dns : UInt32
 
 pub let nw_error_domain_invalid : UInt32
@@ -401,70 +91,6 @@ pub let nw_error_domain_posix : UInt32
 pub let nw_error_domain_tls : UInt32
 
 pub let nw_error_domain_wifi_aware : UInt32
-
-pub fn nw_error_get_error_code(@Objc2Runtime.Object) -> Int32
-
-pub fn nw_error_get_error_domain(@Objc2Runtime.Object) -> NwErrorDomain
-
-pub fn nw_establishment_report_copy_proxy_endpoint(@Objc2Runtime.Object) -> @Foundation.NSObject?
-
-pub fn nw_establishment_report_enumerate_protocols(@Objc2Runtime.Object, (@Objc2Runtime.Object, UInt64, UInt64) -> Bool) -> Unit
-
-pub fn nw_establishment_report_enumerate_protocols_raw(@Objc2Runtime.Object, @Objc2Runtime.Block) -> Unit
-
-pub fn nw_establishment_report_enumerate_resolution_reports(@Objc2Runtime.Object, (@Objc2Runtime.Object) -> Bool) -> Unit
-
-pub fn nw_establishment_report_enumerate_resolution_reports_raw(@Objc2Runtime.Object, @Objc2Runtime.Block) -> Unit
-
-pub fn nw_establishment_report_enumerate_resolutions(@Objc2Runtime.Object, (NwReportResolutionSource, UInt64, UInt32, @Objc2Runtime.Object, @Objc2Runtime.Object) -> Bool) -> Unit
-
-pub fn nw_establishment_report_enumerate_resolutions_raw(@Objc2Runtime.Object, @Objc2Runtime.Block) -> Unit
-
-pub fn nw_establishment_report_get_attempt_started_after_milliseconds(@Objc2Runtime.Object) -> UInt64
-
-pub fn nw_establishment_report_get_duration_milliseconds(@Objc2Runtime.Object) -> UInt64
-
-pub fn nw_establishment_report_get_previous_attempt_count(@Objc2Runtime.Object) -> UInt32
-
-pub fn nw_establishment_report_get_proxy_configured(@Objc2Runtime.Object) -> Bool
-
-pub fn nw_establishment_report_get_used_proxy(@Objc2Runtime.Object) -> Bool
-
-pub fn nw_ethernet_channel_cancel(@Objc2Runtime.Object) -> Unit
-
-pub fn nw_ethernet_channel_create(UInt16, @Objc2Runtime.Object) -> @Foundation.NSObject raise @Objc2Runtime.CocoaError
-
-pub fn nw_ethernet_channel_create_available() -> Bool
-
-pub fn nw_ethernet_channel_create_with_parameters(UInt16, @Objc2Runtime.Object, @Objc2Runtime.Object) -> @Foundation.NSObject raise @Objc2Runtime.CocoaError
-
-pub fn nw_ethernet_channel_create_with_parameters_available() -> Bool
-
-pub fn nw_ethernet_channel_get_maximum_payload_size(@Objc2Runtime.Object) -> UInt32 raise @Objc2Runtime.CocoaError
-
-pub fn nw_ethernet_channel_get_maximum_payload_size_available() -> Bool
-
-pub fn nw_ethernet_channel_send(@Objc2Runtime.Object, @Dispatch.DispatchData, UInt16, Bytes, (@Objc2Runtime.Object?) -> Unit) -> Unit raise @Objc2Runtime.CocoaError
-
-pub fn nw_ethernet_channel_send_available() -> Bool
-
-pub fn nw_ethernet_channel_send_raw(@Objc2Runtime.Object, @Dispatch.DispatchData, UInt16, Bytes, @Objc2Runtime.Block) -> Unit raise @Objc2Runtime.CocoaError
-
-pub fn nw_ethernet_channel_send_raw_available() -> Bool
-
-pub fn nw_ethernet_channel_set_queue(@Objc2Runtime.Object, @Dispatch.DispatchQueue) -> Unit raise @Objc2Runtime.CocoaError
-
-pub fn nw_ethernet_channel_set_queue_available() -> Bool
-
-pub fn nw_ethernet_channel_set_receive_handler(@Objc2Runtime.Object, @Objc2Runtime.Block) -> Unit
-
-pub fn nw_ethernet_channel_set_state_changed_handler(@Objc2Runtime.Object, (NwEthernetChannelState, @Objc2Runtime.Object?) -> Unit) -> Unit raise @Objc2Runtime.CocoaError
-
-pub fn nw_ethernet_channel_set_state_changed_handler_available() -> Bool
-
-pub fn nw_ethernet_channel_set_state_changed_handler_raw(@Objc2Runtime.Object, @Objc2Runtime.Block) -> Unit
-
-pub fn nw_ethernet_channel_start(@Objc2Runtime.Object) -> Unit
 
 pub let nw_ethernet_channel_state_cancelled : UInt32
 
@@ -478,113 +104,15 @@ pub let nw_ethernet_channel_state_ready : UInt32
 
 pub let nw_ethernet_channel_state_waiting : UInt32
 
-pub fn nw_framer_async(@Objc2Runtime.Object, () -> Unit) -> Unit
-
-pub fn nw_framer_async_raw(@Objc2Runtime.Object, @Objc2Runtime.Block) -> Unit
-
-pub fn nw_framer_copy_local_endpoint(@Objc2Runtime.Object) -> @Foundation.NSObject
-
-pub fn nw_framer_copy_options(@Objc2Runtime.Object) -> @Foundation.NSObject
-
-pub fn nw_framer_copy_parameters(@Objc2Runtime.Object) -> @Foundation.NSObject
-
-pub fn nw_framer_copy_remote_endpoint(@Objc2Runtime.Object) -> @Foundation.NSObject
-
 pub fn nw_framer_create_definition(String, UInt32, (@Objc2Runtime.Object) -> Int32) -> @Foundation.NSObject
 
 pub fn nw_framer_create_definition_raw(String, UInt32, @Objc2Runtime.Block) -> @Foundation.NSObject
 
 pub fn nw_framer_create_options(@Objc2Runtime.Object) -> @Foundation.NSObject
 
-pub fn nw_framer_deliver_input(@Objc2Runtime.Object, Bytes, UInt64, @Objc2Runtime.Object, Bool) -> Unit
-
-pub fn nw_framer_deliver_input_no_copy(@Objc2Runtime.Object, UInt64, @Objc2Runtime.Object, Bool) -> Bool
-
-pub fn nw_framer_mark_failed_with_error(@Objc2Runtime.Object, Int32) -> Unit
-
-pub fn nw_framer_mark_ready(@Objc2Runtime.Object) -> Unit
-
-pub fn nw_framer_message_access_value(@Objc2Runtime.Object, String, (@Objc2Runtime.Ptr) -> Bool) -> Bool
-
-pub fn nw_framer_message_access_value_raw(@Objc2Runtime.Object, String, @Objc2Runtime.Block) -> Bool
-
-pub fn nw_framer_message_copy_object_value(@Objc2Runtime.Object, String) -> @Objc2Runtime.Object?
-
-pub fn nw_framer_message_create(@Objc2Runtime.Object) -> @Foundation.NSObject
-
-pub fn nw_framer_message_set_object_value(@Objc2Runtime.Object, String, @Objc2Runtime.Object?) -> Unit
-
-pub fn nw_framer_message_set_value(@Objc2Runtime.Object, String, Bytes, (@Objc2Runtime.Ptr) -> Unit) -> Unit
-
-pub fn nw_framer_message_set_value_raw(@Objc2Runtime.Object, String, Bytes, @Objc2Runtime.Block) -> Unit
-
-pub fn nw_framer_options_copy_object_value(@Objc2Runtime.Object, String) -> @Objc2Runtime.Object?
-
-pub fn nw_framer_options_set_object_value(@Objc2Runtime.Object, String, @Objc2Runtime.Object?) -> Unit
-
-pub fn nw_framer_parse_input(@Objc2Runtime.Object, UInt64, UInt64, Bytes, (@Objc2Runtime.Ptr, UInt64, Bool) -> UInt64) -> Bool
-
-pub fn nw_framer_parse_input_raw(@Objc2Runtime.Object, UInt64, UInt64, Bytes, @Objc2Runtime.Block) -> Bool
-
-pub fn nw_framer_parse_output(@Objc2Runtime.Object, UInt64, UInt64, Bytes, (@Objc2Runtime.Ptr, UInt64, Bool) -> UInt64) -> Bool
-
-pub fn nw_framer_parse_output_raw(@Objc2Runtime.Object, UInt64, UInt64, Bytes, @Objc2Runtime.Block) -> Bool
-
-pub fn nw_framer_pass_through_input(@Objc2Runtime.Object) -> Unit
-
-pub fn nw_framer_pass_through_output(@Objc2Runtime.Object) -> Unit
-
-pub fn nw_framer_prepend_application_protocol(@Objc2Runtime.Object, @Objc2Runtime.Object) -> Bool
-
-pub fn nw_framer_protocol_create_message(@Objc2Runtime.Object) -> @Foundation.NSObject
-
-pub fn nw_framer_schedule_wakeup(@Objc2Runtime.Object, UInt64) -> Unit
-
-pub fn nw_framer_set_cleanup_handler(@Objc2Runtime.Object, (@Objc2Runtime.Object) -> Unit) -> Unit
-
-pub fn nw_framer_set_cleanup_handler_raw(@Objc2Runtime.Object, @Objc2Runtime.Block) -> Unit
-
-pub fn nw_framer_set_input_handler(@Objc2Runtime.Object, (@Objc2Runtime.Object) -> UInt64) -> Unit
-
-pub fn nw_framer_set_input_handler_raw(@Objc2Runtime.Object, @Objc2Runtime.Block) -> Unit
-
-pub fn nw_framer_set_output_handler(@Objc2Runtime.Object, (@Objc2Runtime.Object, @Objc2Runtime.Object, UInt64, Bool) -> Unit) -> Unit
-
-pub fn nw_framer_set_output_handler_raw(@Objc2Runtime.Object, @Objc2Runtime.Block) -> Unit
-
-pub fn nw_framer_set_stop_handler(@Objc2Runtime.Object, (@Objc2Runtime.Object) -> Bool) -> Unit
-
-pub fn nw_framer_set_stop_handler_raw(@Objc2Runtime.Object, @Objc2Runtime.Block) -> Unit
-
-pub fn nw_framer_set_wakeup_handler(@Objc2Runtime.Object, (@Objc2Runtime.Object) -> Unit) -> Unit
-
-pub fn nw_framer_set_wakeup_handler_raw(@Objc2Runtime.Object, @Objc2Runtime.Block) -> Unit
-
 pub let nw_framer_start_result_ready : UInt32
 
 pub let nw_framer_start_result_will_mark_ready : UInt32
-
-pub fn nw_framer_write_output(@Objc2Runtime.Object, Bytes, UInt64) -> Unit
-
-pub fn nw_framer_write_output_data(@Objc2Runtime.Object, @Dispatch.DispatchData) -> Unit
-
-pub fn nw_framer_write_output_no_copy(@Objc2Runtime.Object, UInt64) -> Bool
-
-pub fn nw_group_descriptor_add_endpoint(@Objc2Runtime.Object, @Objc2Runtime.Object) -> Bool
-
-pub fn nw_group_descriptor_create_multicast(@Objc2Runtime.Object) -> @Foundation.NSObject
-
-pub fn nw_group_descriptor_create_multiplex(@Objc2Runtime.Object) -> @Foundation.NSObject
-
-pub fn nw_group_descriptor_enumerate_endpoints(@Objc2Runtime.Object, (@Objc2Runtime.Object) -> Bool) -> Unit
-
-pub fn nw_group_descriptor_enumerate_endpoints_raw(@Objc2Runtime.Object, @Objc2Runtime.Block) -> Unit
-
-pub fn nw_interface_get_index(@Objc2Runtime.Object) -> UInt32
-
-pub fn nw_interface_get_name(@Objc2Runtime.Object) -> Bytes
-
-pub fn nw_interface_get_type(@Objc2Runtime.Object) -> NwInterfaceType
 
 pub let nw_interface_radio_type_cell_cdma : UInt32
 
@@ -644,30 +172,6 @@ pub let nw_ip_local_address_preference_stable : UInt32
 
 pub let nw_ip_local_address_preference_temporary : UInt32
 
-pub fn nw_ip_metadata_get_ecn_flag(@Objc2Runtime.Object) -> NwIpEcnFlag
-
-pub fn nw_ip_metadata_get_receive_time(@Objc2Runtime.Object) -> UInt64
-
-pub fn nw_ip_metadata_get_service_class(@Objc2Runtime.Object) -> NwServiceClass
-
-pub fn nw_ip_metadata_set_ecn_flag(@Objc2Runtime.Object, NwIpEcnFlag) -> Unit
-
-pub fn nw_ip_metadata_set_service_class(@Objc2Runtime.Object, NwServiceClass) -> Unit
-
-pub fn nw_ip_options_set_calculate_receive_time(@Objc2Runtime.Object, Bool) -> Unit
-
-pub fn nw_ip_options_set_disable_fragmentation(@Objc2Runtime.Object, Bool) -> Unit
-
-pub fn nw_ip_options_set_disable_multicast_loopback(@Objc2Runtime.Object, Bool) -> Unit
-
-pub fn nw_ip_options_set_hop_limit(@Objc2Runtime.Object, Int32) -> Unit
-
-pub fn nw_ip_options_set_local_address_preference(@Objc2Runtime.Object, NwIpLocalAddressPreference) -> Unit
-
-pub fn nw_ip_options_set_use_minimum_mtu(@Objc2Runtime.Object, Bool) -> Unit
-
-pub fn nw_ip_options_set_version(@Objc2Runtime.Object, NwIpVersion) -> Unit
-
 pub let nw_ip_version_4 : UInt32
 
 pub let nw_ip_version_6 : UInt32
@@ -682,46 +186,6 @@ pub let nw_link_quality_moderate : Int32
 
 pub let nw_link_quality_unknown : Int32
 
-pub fn nw_listener_cancel(@Objc2Runtime.Object) -> Unit
-
-pub fn nw_listener_create(@Objc2Runtime.Object) -> @Foundation.NSObject?
-
-pub fn nw_listener_create_with_connection(@Objc2Runtime.Object, @Objc2Runtime.Object) -> @Foundation.NSObject?
-
-pub fn nw_listener_create_with_launchd_key(@Objc2Runtime.Object, String) -> @Foundation.NSObject raise @Objc2Runtime.CocoaError
-
-pub fn nw_listener_create_with_launchd_key_available() -> Bool
-
-pub fn nw_listener_create_with_port(String, @Objc2Runtime.Object) -> @Foundation.NSObject?
-
-pub fn nw_listener_get_new_connection_limit(@Objc2Runtime.Object) -> UInt32
-
-pub fn nw_listener_get_port(@Objc2Runtime.Object) -> UInt16
-
-pub fn nw_listener_set_advertise_descriptor(@Objc2Runtime.Object, @Objc2Runtime.Object?) -> Unit
-
-pub fn nw_listener_set_advertised_endpoint_changed_handler(@Objc2Runtime.Object, (@Objc2Runtime.Object, Bool) -> Unit) -> Unit
-
-pub fn nw_listener_set_advertised_endpoint_changed_handler_raw(@Objc2Runtime.Object, @Objc2Runtime.Block) -> Unit
-
-pub fn nw_listener_set_new_connection_group_handler(@Objc2Runtime.Object, (@Objc2Runtime.Object) -> Unit) -> Unit
-
-pub fn nw_listener_set_new_connection_group_handler_raw(@Objc2Runtime.Object, @Objc2Runtime.Block) -> Unit
-
-pub fn nw_listener_set_new_connection_handler(@Objc2Runtime.Object, (@Objc2Runtime.Object) -> Unit) -> Unit
-
-pub fn nw_listener_set_new_connection_handler_raw(@Objc2Runtime.Object, @Objc2Runtime.Block) -> Unit
-
-pub fn nw_listener_set_new_connection_limit(@Objc2Runtime.Object, UInt32) -> Unit
-
-pub fn nw_listener_set_queue(@Objc2Runtime.Object, @Dispatch.DispatchQueue) -> Unit
-
-pub fn nw_listener_set_state_changed_handler(@Objc2Runtime.Object, (NwListenerState, @Objc2Runtime.Object?) -> Unit) -> Unit
-
-pub fn nw_listener_set_state_changed_handler_raw(@Objc2Runtime.Object, @Objc2Runtime.Block) -> Unit
-
-pub fn nw_listener_start(@Objc2Runtime.Object) -> Unit
-
 pub let nw_listener_state_cancelled : UInt32
 
 pub let nw_listener_state_failed : UInt32
@@ -731,12 +195,6 @@ pub let nw_listener_state_invalid : UInt32
 pub let nw_listener_state_ready : UInt32
 
 pub let nw_listener_state_waiting : UInt32
-
-pub fn nw_multicast_group_descriptor_get_disable_unicast_traffic(@Objc2Runtime.Object) -> Bool
-
-pub fn nw_multicast_group_descriptor_set_disable_unicast_traffic(@Objc2Runtime.Object, Bool) -> Unit
-
-pub fn nw_multicast_group_descriptor_set_specific_source(@Objc2Runtime.Object, @Objc2Runtime.Object) -> Unit
 
 pub let nw_multipath_service_aggregate : UInt32
 
@@ -756,42 +214,6 @@ pub let nw_parameters_attribution_developer : Int32
 
 pub let nw_parameters_attribution_user : Int32
 
-pub fn nw_parameters_clear_prohibited_interface_types(@Objc2Runtime.Object) -> Unit
-
-pub fn nw_parameters_clear_prohibited_interfaces(@Objc2Runtime.Object) -> Unit
-
-pub fn nw_parameters_copy(@Objc2Runtime.Object) -> @Foundation.NSObject
-
-pub fn nw_parameters_copy_default_protocol_stack(@Objc2Runtime.Object) -> @Foundation.NSObject
-
-pub fn nw_parameters_copy_local_endpoint(@Objc2Runtime.Object) -> @Foundation.NSObject?
-
-pub fn nw_parameters_copy_required_interface(@Objc2Runtime.Object) -> @Foundation.NSObject?
-
-pub fn nw_parameters_create() -> @Foundation.NSObject
-
-pub fn nw_parameters_create_application_service() -> @Foundation.NSObject
-
-pub fn nw_parameters_create_custom_ip(Int32, (@Objc2Runtime.Object) -> Unit) -> @Foundation.NSObject raise @Objc2Runtime.CocoaError
-
-pub fn nw_parameters_create_custom_ip_available() -> Bool
-
-pub fn nw_parameters_create_custom_ip_raw(Int32, @Objc2Runtime.Block) -> @Foundation.NSObject raise @Objc2Runtime.CocoaError
-
-pub fn nw_parameters_create_custom_ip_raw_available() -> Bool
-
-pub fn nw_parameters_create_quic((@Objc2Runtime.Object) -> Unit) -> @Foundation.NSObject
-
-pub fn nw_parameters_create_quic_raw(@Objc2Runtime.Block) -> @Foundation.NSObject
-
-pub fn nw_parameters_create_secure_tcp((@Objc2Runtime.Object) -> Unit, (@Objc2Runtime.Object) -> Unit) -> @Foundation.NSObject
-
-pub fn nw_parameters_create_secure_tcp_raw(@Objc2Runtime.Block, @Objc2Runtime.Block) -> @Foundation.NSObject
-
-pub fn nw_parameters_create_secure_udp((@Objc2Runtime.Object) -> Unit, (@Objc2Runtime.Object) -> Unit) -> @Foundation.NSObject
-
-pub fn nw_parameters_create_secure_udp_raw(@Objc2Runtime.Block, @Objc2Runtime.Block) -> @Foundation.NSObject
-
 pub let nw_parameters_expired_dns_behavior_allow : UInt32
 
 pub let nw_parameters_expired_dns_behavior_default : UInt32
@@ -799,148 +221,6 @@ pub let nw_parameters_expired_dns_behavior_default : UInt32
 pub let nw_parameters_expired_dns_behavior_persistent : UInt32
 
 pub let nw_parameters_expired_dns_behavior_prohibit : UInt32
-
-pub fn nw_parameters_get_allow_ultra_constrained(@Objc2Runtime.Object) -> Bool raise @Objc2Runtime.CocoaError
-
-pub fn nw_parameters_get_allow_ultra_constrained_available() -> Bool
-
-pub fn nw_parameters_get_attribution(@Objc2Runtime.Object) -> Int32
-
-pub fn nw_parameters_get_expired_dns_behavior(@Objc2Runtime.Object) -> NwParametersExpiredDnsBehavior
-
-pub fn nw_parameters_get_fast_open_enabled(@Objc2Runtime.Object) -> Bool
-
-pub fn nw_parameters_get_include_peer_to_peer(@Objc2Runtime.Object) -> Bool
-
-pub fn nw_parameters_get_local_only(@Objc2Runtime.Object) -> Bool
-
-pub fn nw_parameters_get_multipath_service(@Objc2Runtime.Object) -> NwMultipathService
-
-pub fn nw_parameters_get_prefer_no_proxy(@Objc2Runtime.Object) -> Bool
-
-pub fn nw_parameters_get_prohibit_constrained(@Objc2Runtime.Object) -> Bool
-
-pub fn nw_parameters_get_prohibit_expensive(@Objc2Runtime.Object) -> Bool
-
-pub fn nw_parameters_get_required_interface_type(@Objc2Runtime.Object) -> NwInterfaceType
-
-pub fn nw_parameters_get_reuse_local_address(@Objc2Runtime.Object) -> Bool
-
-pub fn nw_parameters_get_service_class(@Objc2Runtime.Object) -> NwServiceClass
-
-pub fn nw_parameters_iterate_prohibited_interface_types(@Objc2Runtime.Object, (NwInterfaceType) -> Bool) -> Unit
-
-pub fn nw_parameters_iterate_prohibited_interface_types_raw(@Objc2Runtime.Object, @Objc2Runtime.Block) -> Unit
-
-pub fn nw_parameters_iterate_prohibited_interfaces(@Objc2Runtime.Object, (@Objc2Runtime.Object) -> Bool) -> Unit
-
-pub fn nw_parameters_iterate_prohibited_interfaces_raw(@Objc2Runtime.Object, @Objc2Runtime.Block) -> Unit
-
-pub fn nw_parameters_prohibit_interface(@Objc2Runtime.Object, @Objc2Runtime.Object) -> Unit
-
-pub fn nw_parameters_prohibit_interface_type(@Objc2Runtime.Object, NwInterfaceType) -> Unit
-
-pub fn nw_parameters_require_interface(@Objc2Runtime.Object, @Objc2Runtime.Object?) -> Unit
-
-pub fn nw_parameters_requires_dnssec_validation(@Objc2Runtime.Object) -> Bool
-
-pub fn nw_parameters_set_allow_ultra_constrained(@Objc2Runtime.Object, Bool) -> Unit raise @Objc2Runtime.CocoaError
-
-pub fn nw_parameters_set_allow_ultra_constrained_available() -> Bool
-
-pub fn nw_parameters_set_attribution(@Objc2Runtime.Object, Int32) -> Unit
-
-pub fn nw_parameters_set_expired_dns_behavior(@Objc2Runtime.Object, NwParametersExpiredDnsBehavior) -> Unit
-
-pub fn nw_parameters_set_fast_open_enabled(@Objc2Runtime.Object, Bool) -> Unit
-
-pub fn nw_parameters_set_include_peer_to_peer(@Objc2Runtime.Object, Bool) -> Unit
-
-pub fn nw_parameters_set_local_endpoint(@Objc2Runtime.Object, @Objc2Runtime.Object?) -> Unit
-
-pub fn nw_parameters_set_local_only(@Objc2Runtime.Object, Bool) -> Unit
-
-pub fn nw_parameters_set_multipath_service(@Objc2Runtime.Object, NwMultipathService) -> Unit
-
-pub fn nw_parameters_set_prefer_no_proxy(@Objc2Runtime.Object, Bool) -> Unit
-
-pub fn nw_parameters_set_privacy_context(@Objc2Runtime.Object, @Objc2Runtime.Object) -> Unit
-
-pub fn nw_parameters_set_prohibit_constrained(@Objc2Runtime.Object, Bool) -> Unit
-
-pub fn nw_parameters_set_prohibit_expensive(@Objc2Runtime.Object, Bool) -> Unit
-
-pub fn nw_parameters_set_required_interface_type(@Objc2Runtime.Object, NwInterfaceType) -> Unit
-
-pub fn nw_parameters_set_requires_dnssec_validation(@Objc2Runtime.Object, Bool) -> Unit
-
-pub fn nw_parameters_set_reuse_local_address(@Objc2Runtime.Object, Bool) -> Unit
-
-pub fn nw_parameters_set_service_class(@Objc2Runtime.Object, NwServiceClass) -> Unit
-
-pub fn nw_path_copy_effective_local_endpoint(@Objc2Runtime.Object) -> @Foundation.NSObject?
-
-pub fn nw_path_copy_effective_remote_endpoint(@Objc2Runtime.Object) -> @Foundation.NSObject?
-
-pub fn nw_path_enumerate_gateways(@Objc2Runtime.Object, (@Objc2Runtime.Object) -> Bool) -> Unit
-
-pub fn nw_path_enumerate_gateways_raw(@Objc2Runtime.Object, @Objc2Runtime.Block) -> Unit
-
-pub fn nw_path_enumerate_interfaces(@Objc2Runtime.Object, (@Objc2Runtime.Object) -> Bool) -> Unit
-
-pub fn nw_path_enumerate_interfaces_raw(@Objc2Runtime.Object, @Objc2Runtime.Block) -> Unit
-
-pub fn nw_path_get_link_quality(@Objc2Runtime.Object) -> Int32 raise @Objc2Runtime.CocoaError
-
-pub fn nw_path_get_link_quality_available() -> Bool
-
-pub fn nw_path_get_status(@Objc2Runtime.Object) -> NwPathStatus
-
-pub fn nw_path_get_unsatisfied_reason(@Objc2Runtime.Object) -> NwPathUnsatisfiedReason
-
-pub fn nw_path_has_dns(@Objc2Runtime.Object) -> Bool
-
-pub fn nw_path_has_ipv4(@Objc2Runtime.Object) -> Bool
-
-pub fn nw_path_has_ipv6(@Objc2Runtime.Object) -> Bool
-
-pub fn nw_path_is_constrained(@Objc2Runtime.Object) -> Bool
-
-pub fn nw_path_is_equal(@Objc2Runtime.Object, @Objc2Runtime.Object) -> Bool
-
-pub fn nw_path_is_expensive(@Objc2Runtime.Object) -> Bool
-
-pub fn nw_path_is_ultra_constrained(@Objc2Runtime.Object) -> Bool raise @Objc2Runtime.CocoaError
-
-pub fn nw_path_is_ultra_constrained_available() -> Bool
-
-pub fn nw_path_monitor() -> @Objc2Runtime.Object
-
-pub fn nw_path_monitor_cancel(@Objc2Runtime.Object) -> Unit
-
-pub fn nw_path_monitor_create() -> @Foundation.NSObject
-
-pub fn nw_path_monitor_create_for_ethernet_channel() -> @Foundation.NSObject raise @Objc2Runtime.CocoaError
-
-pub fn nw_path_monitor_create_for_ethernet_channel_available() -> Bool
-
-pub fn nw_path_monitor_create_with_type(NwInterfaceType) -> @Foundation.NSObject
-
-pub fn nw_path_monitor_for_interface(NwInterfaceType) -> @Objc2Runtime.Object
-
-pub fn nw_path_monitor_prohibit_interface_type(@Objc2Runtime.Object, NwInterfaceType) -> Unit
-
-pub fn nw_path_monitor_set_cancel_handler(@Objc2Runtime.Object, () -> Unit) -> Unit
-
-pub fn nw_path_monitor_set_cancel_handler_raw(@Objc2Runtime.Object, @Objc2Runtime.Block) -> Unit
-
-pub fn nw_path_monitor_set_queue(@Objc2Runtime.Object, @Dispatch.DispatchQueue) -> Unit
-
-pub fn nw_path_monitor_set_update_handler(@Objc2Runtime.Object, (@Objc2Runtime.Object) -> Unit) -> Unit
-
-pub fn nw_path_monitor_set_update_handler_raw(@Objc2Runtime.Object, @Objc2Runtime.Block) -> Unit
-
-pub fn nw_path_monitor_start(@Objc2Runtime.Object) -> Unit
 
 pub let nw_path_status_invalid : UInt32
 
@@ -960,20 +240,6 @@ pub let nw_path_unsatisfied_reason_vpn_inactive : UInt32
 
 pub let nw_path_unsatisfied_reason_wifi_denied : UInt32
 
-pub fn nw_path_uses_interface_type(@Objc2Runtime.Object, NwInterfaceType) -> Bool
-
-pub fn nw_privacy_context_add_proxy(@Objc2Runtime.Object, @Objc2Runtime.Object) -> Unit
-
-pub fn nw_privacy_context_clear_proxies(@Objc2Runtime.Object) -> Unit
-
-pub fn nw_privacy_context_create(String) -> @Foundation.NSObject
-
-pub fn nw_privacy_context_disable_logging(@Objc2Runtime.Object) -> Unit
-
-pub fn nw_privacy_context_flush_cache(@Objc2Runtime.Object) -> Unit
-
-pub fn nw_privacy_context_require_encrypted_name_resolution(@Objc2Runtime.Object, Bool, @Objc2Runtime.Object?) -> Unit
-
 pub fn nw_protocol_copy_ip_definition() -> @Foundation.NSObject
 
 pub fn nw_protocol_copy_quic_definition() -> @Foundation.NSObject
@@ -986,153 +252,7 @@ pub fn nw_protocol_copy_udp_definition() -> @Foundation.NSObject
 
 pub fn nw_protocol_copy_ws_definition() -> @Foundation.NSObject
 
-pub fn nw_protocol_definition_is_equal(@Objc2Runtime.Object, @Objc2Runtime.Object) -> Bool
-
-pub fn nw_protocol_metadata_copy_definition(@Objc2Runtime.Object) -> @Foundation.NSObject
-
-pub fn nw_protocol_metadata_is_framer_message(@Objc2Runtime.Object) -> Bool
-
-pub fn nw_protocol_metadata_is_ip(@Objc2Runtime.Object) -> Bool
-
-pub fn nw_protocol_metadata_is_quic(@Objc2Runtime.Object) -> Bool
-
-pub fn nw_protocol_metadata_is_tcp(@Objc2Runtime.Object) -> Bool
-
-pub fn nw_protocol_metadata_is_tls(@Objc2Runtime.Object) -> Bool
-
-pub fn nw_protocol_metadata_is_udp(@Objc2Runtime.Object) -> Bool
-
-pub fn nw_protocol_metadata_is_ws(@Objc2Runtime.Object) -> Bool
-
-pub fn nw_protocol_options_copy_definition(@Objc2Runtime.Object) -> @Foundation.NSObject
-
-pub fn nw_protocol_options_is_quic(@Objc2Runtime.Object) -> Bool
-
-pub fn nw_protocol_stack_clear_application_protocols(@Objc2Runtime.Object) -> Unit
-
-pub fn nw_protocol_stack_copy_internet_protocol(@Objc2Runtime.Object) -> @Foundation.NSObject?
-
-pub fn nw_protocol_stack_copy_transport_protocol(@Objc2Runtime.Object) -> @Foundation.NSObject?
-
-pub fn nw_protocol_stack_iterate_application_protocols(@Objc2Runtime.Object, (@Objc2Runtime.Object) -> Unit) -> Unit
-
-pub fn nw_protocol_stack_iterate_application_protocols_raw(@Objc2Runtime.Object, @Objc2Runtime.Block) -> Unit
-
-pub fn nw_protocol_stack_prepend_application_protocol(@Objc2Runtime.Object, @Objc2Runtime.Object) -> Unit
-
-pub fn nw_protocol_stack_set_transport_protocol(@Objc2Runtime.Object, @Objc2Runtime.Object) -> Unit
-
-pub fn nw_proxy_config_add_excluded_domain(@Objc2Runtime.Object, String) -> Unit
-
-pub fn nw_proxy_config_add_match_domain(@Objc2Runtime.Object, String) -> Unit
-
-pub fn nw_proxy_config_clear_excluded_domains(@Objc2Runtime.Object) -> Unit
-
-pub fn nw_proxy_config_clear_match_domains(@Objc2Runtime.Object) -> Unit
-
-pub fn nw_proxy_config_create_http_connect(@Objc2Runtime.Object, @Objc2Runtime.Object?) -> @Foundation.NSObject
-
-pub fn nw_proxy_config_create_oblivious_http(@Objc2Runtime.Object, String, Bytes, UInt64) -> @Foundation.NSObject
-
-pub fn nw_proxy_config_create_relay(@Objc2Runtime.Object, @Objc2Runtime.Object?) -> @Foundation.NSObject
-
-pub fn nw_proxy_config_create_socksv5(@Objc2Runtime.Object) -> @Foundation.NSObject
-
-pub fn nw_proxy_config_enumerate_excluded_domains(@Objc2Runtime.Object, (Bytes) -> Unit) -> Unit
-
-pub fn nw_proxy_config_enumerate_excluded_domains_raw(@Objc2Runtime.Object, @Objc2Runtime.Block) -> Unit
-
-pub fn nw_proxy_config_enumerate_match_domains(@Objc2Runtime.Object, (Bytes) -> Unit) -> Unit
-
-pub fn nw_proxy_config_enumerate_match_domains_raw(@Objc2Runtime.Object, @Objc2Runtime.Block) -> Unit
-
-pub fn nw_proxy_config_get_failover_allowed(@Objc2Runtime.Object) -> Bool
-
-pub fn nw_proxy_config_set_failover_allowed(@Objc2Runtime.Object, Bool) -> Unit
-
-pub fn nw_proxy_config_set_username_and_password(@Objc2Runtime.Object, String, Bytes) -> Unit
-
-pub fn nw_quic_add_tls_application_protocol(@Objc2Runtime.Object, String) -> Unit
-
 pub fn nw_quic_create_options() -> @Foundation.NSObject
-
-pub fn nw_quic_get_application_error(@Objc2Runtime.Object) -> UInt64
-
-pub fn nw_quic_get_application_error_reason(@Objc2Runtime.Object) -> Bytes
-
-pub fn nw_quic_get_idle_timeout(@Objc2Runtime.Object) -> UInt32
-
-pub fn nw_quic_get_initial_max_data(@Objc2Runtime.Object) -> UInt64
-
-pub fn nw_quic_get_initial_max_stream_data_bidirectional_local(@Objc2Runtime.Object) -> UInt64
-
-pub fn nw_quic_get_initial_max_stream_data_bidirectional_remote(@Objc2Runtime.Object) -> UInt64
-
-pub fn nw_quic_get_initial_max_stream_data_unidirectional(@Objc2Runtime.Object) -> UInt64
-
-pub fn nw_quic_get_initial_max_streams_bidirectional(@Objc2Runtime.Object) -> UInt64
-
-pub fn nw_quic_get_initial_max_streams_unidirectional(@Objc2Runtime.Object) -> UInt64
-
-pub fn nw_quic_get_keepalive_interval(@Objc2Runtime.Object) -> UInt16
-
-pub fn nw_quic_get_local_max_streams_bidirectional(@Objc2Runtime.Object) -> UInt64
-
-pub fn nw_quic_get_local_max_streams_unidirectional(@Objc2Runtime.Object) -> UInt64
-
-pub fn nw_quic_get_max_datagram_frame_size(@Objc2Runtime.Object) -> UInt16
-
-pub fn nw_quic_get_max_udp_payload_size(@Objc2Runtime.Object) -> UInt16
-
-pub fn nw_quic_get_remote_idle_timeout(@Objc2Runtime.Object) -> UInt64
-
-pub fn nw_quic_get_remote_max_streams_bidirectional(@Objc2Runtime.Object) -> UInt64
-
-pub fn nw_quic_get_remote_max_streams_unidirectional(@Objc2Runtime.Object) -> UInt64
-
-pub fn nw_quic_get_stream_application_error(@Objc2Runtime.Object) -> UInt64
-
-pub fn nw_quic_get_stream_id(@Objc2Runtime.Object) -> UInt64
-
-pub fn nw_quic_get_stream_is_datagram(@Objc2Runtime.Object) -> Bool
-
-pub fn nw_quic_get_stream_is_unidirectional(@Objc2Runtime.Object) -> Bool
-
-pub fn nw_quic_get_stream_type(@Objc2Runtime.Object) -> Int32
-
-pub fn nw_quic_get_stream_usable_datagram_frame_size(@Objc2Runtime.Object) -> UInt16
-
-pub fn nw_quic_set_application_error(@Objc2Runtime.Object, UInt64, Bytes) -> Unit
-
-pub fn nw_quic_set_idle_timeout(@Objc2Runtime.Object, UInt32) -> Unit
-
-pub fn nw_quic_set_initial_max_data(@Objc2Runtime.Object, UInt64) -> Unit
-
-pub fn nw_quic_set_initial_max_stream_data_bidirectional_local(@Objc2Runtime.Object, UInt64) -> Unit
-
-pub fn nw_quic_set_initial_max_stream_data_bidirectional_remote(@Objc2Runtime.Object, UInt64) -> Unit
-
-pub fn nw_quic_set_initial_max_stream_data_unidirectional(@Objc2Runtime.Object, UInt64) -> Unit
-
-pub fn nw_quic_set_initial_max_streams_bidirectional(@Objc2Runtime.Object, UInt64) -> Unit
-
-pub fn nw_quic_set_initial_max_streams_unidirectional(@Objc2Runtime.Object, UInt64) -> Unit
-
-pub fn nw_quic_set_keepalive_interval(@Objc2Runtime.Object, UInt16) -> Unit
-
-pub fn nw_quic_set_local_max_streams_bidirectional(@Objc2Runtime.Object, UInt64) -> Unit
-
-pub fn nw_quic_set_local_max_streams_unidirectional(@Objc2Runtime.Object, UInt64) -> Unit
-
-pub fn nw_quic_set_max_datagram_frame_size(@Objc2Runtime.Object, UInt16) -> Unit
-
-pub fn nw_quic_set_max_udp_payload_size(@Objc2Runtime.Object, UInt16) -> Unit
-
-pub fn nw_quic_set_stream_application_error(@Objc2Runtime.Object, UInt64) -> Unit
-
-pub fn nw_quic_set_stream_is_datagram(@Objc2Runtime.Object, Bool) -> Unit
-
-pub fn nw_quic_set_stream_is_unidirectional(@Objc2Runtime.Object, Bool) -> Unit
 
 pub let nw_quic_stream_type_bidirectional : UInt32
 
@@ -1141,10 +261,6 @@ pub let nw_quic_stream_type_datagram : UInt32
 pub let nw_quic_stream_type_unidirectional : UInt32
 
 pub let nw_quic_stream_type_unknown : UInt32
-
-pub fn nw_relay_hop_add_additional_http_header_field(@Objc2Runtime.Object, String, String) -> Unit
-
-pub fn nw_relay_hop_create(@Objc2Runtime.Object?, @Objc2Runtime.Object?, @Objc2Runtime.Object?) -> @Foundation.NSObject
 
 pub let nw_report_resolution_protocol_https : UInt32
 
@@ -1162,24 +278,6 @@ pub let nw_report_resolution_source_expired_cache : UInt32
 
 pub let nw_report_resolution_source_query : UInt32
 
-pub fn nw_resolution_report_copy_preferred_endpoint(@Objc2Runtime.Object) -> @Foundation.NSObject
-
-pub fn nw_resolution_report_copy_successful_endpoint(@Objc2Runtime.Object) -> @Foundation.NSObject
-
-pub fn nw_resolution_report_get_endpoint_count(@Objc2Runtime.Object) -> UInt32
-
-pub fn nw_resolution_report_get_milliseconds(@Objc2Runtime.Object) -> UInt64
-
-pub fn nw_resolution_report_get_protocol(@Objc2Runtime.Object) -> NwReportResolutionProtocol
-
-pub fn nw_resolution_report_get_source(@Objc2Runtime.Object) -> NwReportResolutionSource
-
-pub fn nw_resolver_config_add_server_address(@Objc2Runtime.Object, @Objc2Runtime.Object) -> Unit
-
-pub fn nw_resolver_config_create_https(@Objc2Runtime.Object) -> @Foundation.NSObject
-
-pub fn nw_resolver_config_create_tls(@Objc2Runtime.Object) -> @Foundation.NSObject
-
 pub let nw_service_class_background : UInt32
 
 pub let nw_service_class_best_effort : UInt32
@@ -1194,69 +292,7 @@ pub let nw_service_class_signaling : UInt32
 
 pub fn nw_tcp_create_options() -> @Foundation.NSObject
 
-pub fn nw_tcp_get_available_receive_buffer(@Objc2Runtime.Object) -> UInt32
-
-pub fn nw_tcp_get_available_send_buffer(@Objc2Runtime.Object) -> UInt32
-
-pub fn nw_tcp_options_set_connection_timeout(@Objc2Runtime.Object, UInt32) -> Unit
-
-pub fn nw_tcp_options_set_disable_ack_stretching(@Objc2Runtime.Object, Bool) -> Unit
-
-pub fn nw_tcp_options_set_disable_ecn(@Objc2Runtime.Object, Bool) -> Unit
-
-pub fn nw_tcp_options_set_enable_fast_open(@Objc2Runtime.Object, Bool) -> Unit
-
-pub fn nw_tcp_options_set_enable_keepalive(@Objc2Runtime.Object, Bool) -> Unit
-
-pub fn nw_tcp_options_set_keepalive_count(@Objc2Runtime.Object, UInt32) -> Unit
-
-pub fn nw_tcp_options_set_keepalive_idle_time(@Objc2Runtime.Object, UInt32) -> Unit
-
-pub fn nw_tcp_options_set_keepalive_interval(@Objc2Runtime.Object, UInt32) -> Unit
-
-pub fn nw_tcp_options_set_maximum_segment_size(@Objc2Runtime.Object, UInt32) -> Unit
-
-pub fn nw_tcp_options_set_multipath_force_version(@Objc2Runtime.Object, NwMultipathVersion) -> Unit
-
-pub fn nw_tcp_options_set_no_delay(@Objc2Runtime.Object, Bool) -> Unit
-
-pub fn nw_tcp_options_set_no_options(@Objc2Runtime.Object, Bool) -> Unit
-
-pub fn nw_tcp_options_set_no_push(@Objc2Runtime.Object, Bool) -> Unit
-
-pub fn nw_tcp_options_set_persist_timeout(@Objc2Runtime.Object, UInt32) -> Unit
-
-pub fn nw_tcp_options_set_retransmit_connection_drop_time(@Objc2Runtime.Object, UInt32) -> Unit
-
-pub fn nw_tcp_options_set_retransmit_fin_drop(@Objc2Runtime.Object, Bool) -> Unit
-
-pub fn nw_tcp_plain_parameters() -> @Objc2Runtime.Object?
-
-pub fn nw_tcp_set_max_pacing_rate(@Objc2Runtime.Object, UInt64) -> Int32
-
-pub fn nw_tcp_tls_parameters() -> @Objc2Runtime.Object?
-
 pub fn nw_tls_create_options() -> @Foundation.NSObject
-
-pub fn nw_txt_record_access_bytes(@Objc2Runtime.Object, (@Objc2Runtime.Ptr, UInt64) -> Bool) -> Bool
-
-pub fn nw_txt_record_access_bytes_raw(@Objc2Runtime.Object, @Objc2Runtime.Block) -> Bool
-
-pub fn nw_txt_record_access_key(@Objc2Runtime.Object, String, (Bytes, NwTxtRecordFindKey, @Objc2Runtime.Ptr, UInt64) -> Bool) -> Bool
-
-pub fn nw_txt_record_access_key_raw(@Objc2Runtime.Object, String, @Objc2Runtime.Block) -> Bool
-
-pub fn nw_txt_record_apply(@Objc2Runtime.Object, (Bytes, NwTxtRecordFindKey, @Objc2Runtime.Ptr, UInt64) -> Bool) -> Bool
-
-pub fn nw_txt_record_apply_raw(@Objc2Runtime.Object, @Objc2Runtime.Block) -> Bool
-
-pub fn nw_txt_record_copy(@Objc2Runtime.Object?) -> @Foundation.NSObject?
-
-pub fn nw_txt_record_create_dictionary() -> @Foundation.NSObject
-
-pub fn nw_txt_record_create_with_bytes(Bytes, UInt64) -> @Foundation.NSObject
-
-pub fn nw_txt_record_find_key(@Objc2Runtime.Object, String) -> NwTxtRecordFindKey
 
 pub let nw_txt_record_find_key_empty_value : UInt32
 
@@ -1268,25 +304,9 @@ pub let nw_txt_record_find_key_non_empty_value : UInt32
 
 pub let nw_txt_record_find_key_not_present : UInt32
 
-pub fn nw_txt_record_get_key_count(@Objc2Runtime.Object?) -> UInt64
-
-pub fn nw_txt_record_is_dictionary(@Objc2Runtime.Object) -> Bool
-
-pub fn nw_txt_record_is_equal(@Objc2Runtime.Object?, @Objc2Runtime.Object?) -> Bool
-
-pub fn nw_txt_record_remove_key(@Objc2Runtime.Object, String) -> Bool
-
-pub fn nw_txt_record_set_key(@Objc2Runtime.Object, String, Bytes, UInt64) -> Bool
-
 pub fn nw_udp_create_metadata() -> @Foundation.NSObject
 
 pub fn nw_udp_create_options() -> @Foundation.NSObject
-
-pub fn nw_udp_dtls_parameters() -> @Objc2Runtime.Object?
-
-pub fn nw_udp_options_set_prefer_no_checksum(@Objc2Runtime.Object, Bool) -> Unit
-
-pub fn nw_udp_plain_parameters() -> @Objc2Runtime.Object?
 
 pub let nw_ws_close_code_abnormal_closure : UInt32
 
@@ -1316,18 +336,6 @@ pub fn nw_ws_create_metadata(NwWsOpcode) -> @Foundation.NSObject
 
 pub fn nw_ws_create_options(NwWsVersion) -> @Foundation.NSObject
 
-pub fn nw_ws_metadata_copy_server_response(@Objc2Runtime.Object) -> @Foundation.NSObject
-
-pub fn nw_ws_metadata_get_close_code(@Objc2Runtime.Object) -> NwWsCloseCode
-
-pub fn nw_ws_metadata_get_opcode(@Objc2Runtime.Object) -> NwWsOpcode
-
-pub fn nw_ws_metadata_set_close_code(@Objc2Runtime.Object, NwWsCloseCode) -> Unit
-
-pub fn nw_ws_metadata_set_pong_handler(@Objc2Runtime.Object, @Dispatch.DispatchQueue, (@Objc2Runtime.Object?) -> Unit) -> Unit
-
-pub fn nw_ws_metadata_set_pong_handler_raw(@Objc2Runtime.Object, @Dispatch.DispatchQueue, @Objc2Runtime.Block) -> Unit
-
 pub let nw_ws_opcode_binary : Int32
 
 pub let nw_ws_opcode_close : Int32
@@ -1341,40 +349,6 @@ pub let nw_ws_opcode_ping : Int32
 pub let nw_ws_opcode_pong : Int32
 
 pub let nw_ws_opcode_text : Int32
-
-pub fn nw_ws_options_add_additional_header(@Objc2Runtime.Object, String, String) -> Unit
-
-pub fn nw_ws_options_add_subprotocol(@Objc2Runtime.Object, String) -> Unit
-
-pub fn nw_ws_options_set_auto_reply_ping(@Objc2Runtime.Object, Bool) -> Unit
-
-pub fn nw_ws_options_set_client_request_handler(@Objc2Runtime.Object, @Dispatch.DispatchQueue, (@Objc2Runtime.Object) -> @Objc2Runtime.Object?) -> Unit
-
-pub fn nw_ws_options_set_client_request_handler_raw(@Objc2Runtime.Object, @Dispatch.DispatchQueue, @Objc2Runtime.Block) -> Unit
-
-pub fn nw_ws_options_set_maximum_message_size(@Objc2Runtime.Object, UInt64) -> Unit
-
-pub fn nw_ws_options_set_skip_handshake(@Objc2Runtime.Object, Bool) -> Unit
-
-pub fn nw_ws_request_enumerate_additional_headers(@Objc2Runtime.Object, (Bytes, Bytes) -> Bool) -> Bool
-
-pub fn nw_ws_request_enumerate_additional_headers_raw(@Objc2Runtime.Object, @Objc2Runtime.Block) -> Bool
-
-pub fn nw_ws_request_enumerate_subprotocols(@Objc2Runtime.Object, (Bytes) -> Bool) -> Bool
-
-pub fn nw_ws_request_enumerate_subprotocols_raw(@Objc2Runtime.Object, @Objc2Runtime.Block) -> Bool
-
-pub fn nw_ws_response_add_additional_header(@Objc2Runtime.Object, String, String) -> Unit
-
-pub fn nw_ws_response_create(NwWsResponseStatus, Bytes) -> @Foundation.NSObject
-
-pub fn nw_ws_response_enumerate_additional_headers(@Objc2Runtime.Object, (Bytes, Bytes) -> Bool) -> Bool
-
-pub fn nw_ws_response_enumerate_additional_headers_raw(@Objc2Runtime.Object, @Objc2Runtime.Block) -> Bool
-
-pub fn nw_ws_response_get_selected_subprotocol(@Objc2Runtime.Object) -> Bytes
-
-pub fn nw_ws_response_get_status(@Objc2Runtime.Object?) -> NwWsResponseStatus
 
 pub let nw_ws_response_status_accept : UInt32
 
@@ -1414,7 +388,8 @@ pub fn NWAsyncConnection::as_object(Self) -> @Objc2Runtime.Object
 pub fn NWAsyncConnection::cancel(Self) -> Unit
 pub fn NWAsyncConnection::connect_tcp(String, Int32) -> Self?
 pub fn NWAsyncConnection::connect_udp(String, Int32) -> Self?
-pub fn NWAsyncConnection::from_endpoint(@Objc2Runtime.Object, @Objc2Runtime.Object, is_datagram? : Bool) -> Self?
+pub fn NWAsyncConnection::connection(Self) -> NWConnection
+pub fn NWAsyncConnection::from_endpoint(NWEndpoint, NWParameters, is_datagram? : Bool) -> Self?
 pub async fn NWAsyncConnection::next_waiting_error_async(Self) -> Int32?
 pub async fn NWAsyncConnection::receive_async(Self, min_len? : Int32, max_len? : Int32) -> Result[(Bytes, Bool), Int32]
 pub async fn NWAsyncConnection::receive_message_async(Self) -> Result[(Bytes, Bool), Int32]
@@ -1428,7 +403,8 @@ pub struct NWAsyncListener {
 pub async fn NWAsyncListener::accept_async(Self) -> NWAsyncConnection?
 pub fn NWAsyncListener::as_object(Self) -> @Objc2Runtime.Object
 pub fn NWAsyncListener::cancel(Self) -> Unit
-pub fn NWAsyncListener::from_parameters(@Objc2Runtime.Object, is_datagram? : Bool) -> Self?
+pub fn NWAsyncListener::from_parameters(NWParameters, is_datagram? : Bool) -> Self?
+pub fn NWAsyncListener::listener(Self) -> NWListener
 pub fn NWAsyncListener::port(Self) -> Int32
 pub async fn NWAsyncListener::start_async(Self) -> Result[Int32, Int32]
 pub fn NWAsyncListener::tcp_loopback(port? : Int32) -> Self?
@@ -1447,6 +423,7 @@ pub fn NWBrowseDescriptor::set_include_txt_record(Self, Bool) -> Unit
 
 pub struct NWBrowseResult(@Objc2Runtime.Object)
 pub fn NWBrowseResult::as_object(Self) -> @Objc2Runtime.Object
+pub fn NWBrowseResult::changes(old_result? : Self, new_result? : Self) -> UInt64
 pub fn NWBrowseResult::endpoint(Self) -> NWEndpoint
 pub fn NWBrowseResult::enumerate_interfaces(Self, (NWInterface) -> Bool) -> Unit
 pub fn NWBrowseResult::from_object(@Objc2Runtime.Object) -> Self
@@ -1581,23 +558,30 @@ pub fn NWDataTransferReport::transport_smoothed_rtt_milliseconds(Self, UInt32) -
 
 pub struct NWEndpoint(@Objc2Runtime.Object)
 pub fn NWEndpoint::address((Byte, Byte, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Int32)) -> Self
-pub fn NWEndpoint::address_string(Self) -> Bytes
+pub fn NWEndpoint::address_string(Self) -> String
 pub fn NWEndpoint::as_object(Self) -> @Objc2Runtime.Object
 pub fn NWEndpoint::bonjour_service(String, String, String) -> Self
-pub fn NWEndpoint::bonjour_service_domain(Self) -> Bytes
-pub fn NWEndpoint::bonjour_service_name(Self) -> Bytes
-pub fn NWEndpoint::bonjour_service_type(Self) -> Bytes
+pub fn NWEndpoint::bonjour_service_domain(Self) -> String
+pub fn NWEndpoint::bonjour_service_name(Self) -> String
+pub fn NWEndpoint::bonjour_service_type(Self) -> String
+pub fn NWEndpoint::copy_address_string(Self) -> Bytes
+pub fn NWEndpoint::copy_port_string(Self) -> Bytes
 pub fn NWEndpoint::from_object(@Objc2Runtime.Object) -> Self
 pub fn NWEndpoint::get_address(Self) -> @Objc2Runtime.Ptr
+pub fn NWEndpoint::get_bonjour_service_domain(Self) -> Bytes
+pub fn NWEndpoint::get_bonjour_service_name(Self) -> Bytes
+pub fn NWEndpoint::get_bonjour_service_type(Self) -> Bytes
+pub fn NWEndpoint::get_hostname(Self) -> Bytes
 pub fn NWEndpoint::get_url(Self) -> Bytes
 pub fn NWEndpoint::host(String, String) -> Self
-pub fn NWEndpoint::hostname(Self) -> Bytes
+pub fn NWEndpoint::hostname(Self) -> String
 pub fn NWEndpoint::port(Self) -> UInt16
-pub fn NWEndpoint::port_string(Self) -> Bytes
+pub fn NWEndpoint::port_string(Self) -> String
 pub fn NWEndpoint::signature(Self, @ref.Ref[UInt64]) -> @Objc2Runtime.Ptr
 pub fn NWEndpoint::txt_record(Self) -> NWTxtRecord?
 pub fn NWEndpoint::type_(Self) -> NwEndpointType
 pub fn NWEndpoint::url(String) -> Self
+pub fn NWEndpoint::url_string(Self) -> String
 
 pub struct NWError(@Objc2Runtime.Object)
 pub fn NWError::as_object(Self) -> @Objc2Runtime.Object
@@ -1624,13 +608,13 @@ pub fn NWEthernetChannel::as_object(Self) -> @Objc2Runtime.Object
 pub fn NWEthernetChannel::cancel(Self) -> Unit
 pub fn NWEthernetChannel::from_object(@Objc2Runtime.Object) -> Self
 pub fn NWEthernetChannel::maximum_payload_size(Self) -> UInt32 raise @Objc2Runtime.CocoaError
-pub fn NWEthernetChannel::new(UInt16, NWInterface) -> @Foundation.NSObject raise @Objc2Runtime.CocoaError
+pub fn NWEthernetChannel::new(UInt16, NWInterface) -> Self raise @Objc2Runtime.CocoaError
 pub fn NWEthernetChannel::send(Self, @Dispatch.DispatchData, UInt16, Bytes, (NWError?) -> Unit) -> Unit raise @Objc2Runtime.CocoaError
 pub fn NWEthernetChannel::set_queue(Self, @Dispatch.DispatchQueue) -> Unit raise @Objc2Runtime.CocoaError
 pub fn NWEthernetChannel::set_receive_handler(Self, @Objc2Runtime.Block) -> Unit
 pub fn NWEthernetChannel::set_state_changed_handler(Self, (NwEthernetChannelState, NWError?) -> Unit) -> Unit raise @Objc2Runtime.CocoaError
 pub fn NWEthernetChannel::start(Self) -> Unit
-pub fn NWEthernetChannel::with_parameters(UInt16, NWInterface, NWParameters) -> @Foundation.NSObject raise @Objc2Runtime.CocoaError
+pub fn NWEthernetChannel::with_parameters(UInt16, NWInterface, NWParameters) -> Self raise @Objc2Runtime.CocoaError
 
 pub struct NWFramer(@Objc2Runtime.Object)
 pub fn NWFramer::as_object(Self) -> @Objc2Runtime.Object
@@ -1643,12 +627,15 @@ pub fn NWFramer::mark_failed_with_error(Self, Int32) -> Unit
 pub fn NWFramer::mark_ready(Self) -> Unit
 pub fn NWFramer::message_create(Self) -> NWProtocolMetadata
 pub fn NWFramer::options(Self) -> NWProtocolOptions
+pub fn NWFramer::options_copy_object_value(NWProtocolOptions, String) -> @Objc2Runtime.Object?
+pub fn NWFramer::options_set_object_value(NWProtocolOptions, String, value? : @Objc2Runtime.Object) -> Unit
 pub fn NWFramer::parameters(Self) -> NWParameters
 pub fn NWFramer::parse_input(Self, UInt64, UInt64, Bytes, (@Objc2Runtime.Ptr, UInt64, Bool) -> UInt64) -> Bool
 pub fn NWFramer::parse_output(Self, UInt64, UInt64, Bytes, (@Objc2Runtime.Ptr, UInt64, Bool) -> UInt64) -> Bool
 pub fn NWFramer::pass_through_input(Self) -> Unit
 pub fn NWFramer::pass_through_output(Self) -> Unit
 pub fn NWFramer::prepend_application_protocol(Self, NWProtocolOptions) -> Bool
+pub fn NWFramer::protocol_create_message(NWProtocolDefinition) -> NWProtocolMetadata
 pub fn NWFramer::remote_endpoint(Self) -> NWEndpoint
 pub fn NWFramer::schedule_wakeup(Self, UInt64) -> Unit
 pub fn NWFramer::set_cleanup_handler(Self, (Self) -> Unit) -> Unit
@@ -1661,8 +648,12 @@ pub fn NWFramer::write_output_data(Self, @Dispatch.DispatchData) -> Unit
 pub fn NWFramer::write_output_no_copy(Self, UInt64) -> Bool
 
 pub struct NWFramerMessage(@Objc2Runtime.Object)
+pub fn NWFramerMessage::access_value(NWProtocolMetadata, String, (@Objc2Runtime.Ptr) -> Bool) -> Bool
 pub fn NWFramerMessage::as_object(Self) -> @Objc2Runtime.Object
+pub fn NWFramerMessage::copy_object_value(NWProtocolMetadata, String) -> @Objc2Runtime.Object?
 pub fn NWFramerMessage::from_object(@Objc2Runtime.Object) -> Self
+pub fn NWFramerMessage::set_object_value(NWProtocolMetadata, String, value? : @Objc2Runtime.Object) -> Unit
+pub fn NWFramerMessage::set_value(NWProtocolMetadata, String, Bytes, (@Objc2Runtime.Ptr) -> Unit) -> Unit
 
 pub struct NWGroupDescriptor(@Objc2Runtime.Object)
 pub fn NWGroupDescriptor::add_endpoint(Self, NWEndpoint) -> Bool
@@ -1670,6 +661,9 @@ pub fn NWGroupDescriptor::as_object(Self) -> @Objc2Runtime.Object
 pub fn NWGroupDescriptor::enumerate_endpoints(Self, (NWEndpoint) -> Bool) -> Unit
 pub fn NWGroupDescriptor::from_object(@Objc2Runtime.Object) -> Self
 pub fn NWGroupDescriptor::multicast(NWEndpoint) -> Self
+pub fn NWGroupDescriptor::multicast_group_descriptor_get_disable_unicast_traffic(Self) -> Bool
+pub fn NWGroupDescriptor::multicast_group_descriptor_set_disable_unicast_traffic(Self, Bool) -> Unit
+pub fn NWGroupDescriptor::multicast_group_descriptor_set_specific_source(Self, NWEndpoint) -> Unit
 pub fn NWGroupDescriptor::multiplex(NWEndpoint) -> Self
 
 pub struct NWInterface(@Objc2Runtime.Object)
@@ -1695,7 +689,7 @@ pub fn NWListener::set_queue(Self, @Dispatch.DispatchQueue) -> Unit
 pub fn NWListener::set_state_changed_handler(Self, (NwListenerState, NWError?) -> Unit) -> Unit
 pub fn NWListener::start(Self) -> Unit
 pub fn NWListener::with_connection(NWConnection, NWParameters) -> Self?
-pub fn NWListener::with_launchd_key(NWParameters, String) -> @Foundation.NSObject raise @Objc2Runtime.CocoaError
+pub fn NWListener::with_launchd_key(NWParameters, String) -> Self raise @Objc2Runtime.CocoaError
 pub fn NWListener::with_port(String, NWParameters) -> Self?
 
 pub struct NWParameters(@Objc2Runtime.Object)
@@ -1706,7 +700,7 @@ pub fn NWParameters::attribution(Self) -> Int32
 pub fn NWParameters::clear_prohibited_interface_types(Self) -> Unit
 pub fn NWParameters::clear_prohibited_interfaces(Self) -> Unit
 pub fn NWParameters::copy(Self) -> Self
-pub fn NWParameters::custom_ip(Int32, (NWProtocolOptions) -> Unit) -> @Foundation.NSObject raise @Objc2Runtime.CocoaError
+pub fn NWParameters::custom_ip(Int32, (NWProtocolOptions) -> Unit) -> Self raise @Objc2Runtime.CocoaError
 pub fn NWParameters::default_protocol_stack(Self) -> NWProtocolStack
 pub fn NWParameters::expired_dns_behavior(Self) -> NwParametersExpiredDnsBehavior
 pub fn NWParameters::fast_open_enabled(Self) -> Bool
@@ -1748,6 +742,8 @@ pub fn NWParameters::set_required_interface_type(Self, NwInterfaceType) -> Unit
 pub fn NWParameters::set_requires_dnssec_validation(Self, Bool) -> Unit
 pub fn NWParameters::set_reuse_local_address(Self, Bool) -> Unit
 pub fn NWParameters::set_service_class(Self, NwServiceClass) -> Unit
+pub fn NWParameters::tcp(tls? : Bool) -> Self
+pub fn NWParameters::udp(dtls? : Bool) -> Self
 
 pub struct NWPath(@Objc2Runtime.Object)
 pub fn NWPath::as_object(Self) -> @Objc2Runtime.Object
@@ -1771,7 +767,7 @@ pub fn NWPath::uses_interface_type(Self, NwInterfaceType) -> Bool
 pub struct NWPathMonitor(@Objc2Runtime.Object)
 pub fn NWPathMonitor::as_object(Self) -> @Objc2Runtime.Object
 pub fn NWPathMonitor::cancel(Self) -> Unit
-pub fn NWPathMonitor::for_ethernet_channel() -> @Foundation.NSObject raise @Objc2Runtime.CocoaError
+pub fn NWPathMonitor::for_ethernet_channel() -> Self raise @Objc2Runtime.CocoaError
 pub fn NWPathMonitor::from_object(@Objc2Runtime.Object) -> Self
 pub fn NWPathMonitor::new() -> Self
 pub fn NWPathMonitor::prohibit_interface_type(Self, NwInterfaceType) -> Unit
@@ -1800,6 +796,11 @@ pub struct NWProtocolMetadata(@Objc2Runtime.Object)
 pub fn NWProtocolMetadata::as_object(Self) -> @Objc2Runtime.Object
 pub fn NWProtocolMetadata::definition(Self) -> NWProtocolDefinition
 pub fn NWProtocolMetadata::from_object(@Objc2Runtime.Object) -> Self
+pub fn NWProtocolMetadata::ip_metadata_get_ecn_flag(Self) -> NwIpEcnFlag
+pub fn NWProtocolMetadata::ip_metadata_get_receive_time(Self) -> UInt64
+pub fn NWProtocolMetadata::ip_metadata_get_service_class(Self) -> NwServiceClass
+pub fn NWProtocolMetadata::ip_metadata_set_ecn_flag(Self, NwIpEcnFlag) -> Unit
+pub fn NWProtocolMetadata::ip_metadata_set_service_class(Self, NwServiceClass) -> Unit
 pub fn NWProtocolMetadata::is_framer_message(Self) -> Bool
 pub fn NWProtocolMetadata::is_ip(Self) -> Bool
 pub fn NWProtocolMetadata::is_quic(Self) -> Bool
@@ -1807,12 +808,90 @@ pub fn NWProtocolMetadata::is_tcp(Self) -> Bool
 pub fn NWProtocolMetadata::is_tls(Self) -> Bool
 pub fn NWProtocolMetadata::is_udp(Self) -> Bool
 pub fn NWProtocolMetadata::is_ws(Self) -> Bool
+pub fn NWProtocolMetadata::quic_get_application_error(Self) -> UInt64
+pub fn NWProtocolMetadata::quic_get_application_error_reason(Self) -> Bytes
+pub fn NWProtocolMetadata::quic_get_keepalive_interval(Self) -> UInt16
+pub fn NWProtocolMetadata::quic_get_local_max_streams_bidirectional(Self) -> UInt64
+pub fn NWProtocolMetadata::quic_get_local_max_streams_unidirectional(Self) -> UInt64
+pub fn NWProtocolMetadata::quic_get_remote_idle_timeout(Self) -> UInt64
+pub fn NWProtocolMetadata::quic_get_remote_max_streams_bidirectional(Self) -> UInt64
+pub fn NWProtocolMetadata::quic_get_remote_max_streams_unidirectional(Self) -> UInt64
+pub fn NWProtocolMetadata::quic_get_stream_application_error(Self) -> UInt64
+pub fn NWProtocolMetadata::quic_get_stream_id(Self) -> UInt64
+pub fn NWProtocolMetadata::quic_get_stream_type(Self) -> Int32
+pub fn NWProtocolMetadata::quic_get_stream_usable_datagram_frame_size(Self) -> UInt16
+pub fn NWProtocolMetadata::quic_set_application_error(Self, UInt64, Bytes) -> Unit
+pub fn NWProtocolMetadata::quic_set_keepalive_interval(Self, UInt16) -> Unit
+pub fn NWProtocolMetadata::quic_set_local_max_streams_bidirectional(Self, UInt64) -> Unit
+pub fn NWProtocolMetadata::quic_set_local_max_streams_unidirectional(Self, UInt64) -> Unit
+pub fn NWProtocolMetadata::quic_set_stream_application_error(Self, UInt64) -> Unit
+pub fn NWProtocolMetadata::tcp_get_available_receive_buffer(Self) -> UInt32
+pub fn NWProtocolMetadata::tcp_get_available_send_buffer(Self) -> UInt32
+pub fn NWProtocolMetadata::tcp_set_max_pacing_rate(Self, UInt64) -> Int32
+pub fn NWProtocolMetadata::ws_metadata_copy_server_response(Self) -> NWWsResponse
+pub fn NWProtocolMetadata::ws_metadata_get_close_code(Self) -> NwWsCloseCode
+pub fn NWProtocolMetadata::ws_metadata_get_opcode(Self) -> NwWsOpcode
+pub fn NWProtocolMetadata::ws_metadata_set_close_code(Self, NwWsCloseCode) -> Unit
+pub fn NWProtocolMetadata::ws_metadata_set_pong_handler(Self, @Dispatch.DispatchQueue, (NWError?) -> Unit) -> Unit
 
 pub struct NWProtocolOptions(@Objc2Runtime.Object)
 pub fn NWProtocolOptions::as_object(Self) -> @Objc2Runtime.Object
 pub fn NWProtocolOptions::definition(Self) -> NWProtocolDefinition
 pub fn NWProtocolOptions::from_object(@Objc2Runtime.Object) -> Self
+pub fn NWProtocolOptions::ip_options_set_calculate_receive_time(Self, Bool) -> Unit
+pub fn NWProtocolOptions::ip_options_set_disable_fragmentation(Self, Bool) -> Unit
+pub fn NWProtocolOptions::ip_options_set_disable_multicast_loopback(Self, Bool) -> Unit
+pub fn NWProtocolOptions::ip_options_set_hop_limit(Self, Int32) -> Unit
+pub fn NWProtocolOptions::ip_options_set_local_address_preference(Self, NwIpLocalAddressPreference) -> Unit
+pub fn NWProtocolOptions::ip_options_set_use_minimum_mtu(Self, Bool) -> Unit
+pub fn NWProtocolOptions::ip_options_set_version(Self, NwIpVersion) -> Unit
 pub fn NWProtocolOptions::is_quic(Self) -> Bool
+pub fn NWProtocolOptions::quic_add_tls_application_protocol(Self, String) -> Unit
+pub fn NWProtocolOptions::quic_get_idle_timeout(Self) -> UInt32
+pub fn NWProtocolOptions::quic_get_initial_max_data(Self) -> UInt64
+pub fn NWProtocolOptions::quic_get_initial_max_stream_data_bidirectional_local(Self) -> UInt64
+pub fn NWProtocolOptions::quic_get_initial_max_stream_data_bidirectional_remote(Self) -> UInt64
+pub fn NWProtocolOptions::quic_get_initial_max_stream_data_unidirectional(Self) -> UInt64
+pub fn NWProtocolOptions::quic_get_initial_max_streams_bidirectional(Self) -> UInt64
+pub fn NWProtocolOptions::quic_get_initial_max_streams_unidirectional(Self) -> UInt64
+pub fn NWProtocolOptions::quic_get_max_datagram_frame_size(Self) -> UInt16
+pub fn NWProtocolOptions::quic_get_max_udp_payload_size(Self) -> UInt16
+pub fn NWProtocolOptions::quic_get_stream_is_datagram(Self) -> Bool
+pub fn NWProtocolOptions::quic_get_stream_is_unidirectional(Self) -> Bool
+pub fn NWProtocolOptions::quic_set_idle_timeout(Self, UInt32) -> Unit
+pub fn NWProtocolOptions::quic_set_initial_max_data(Self, UInt64) -> Unit
+pub fn NWProtocolOptions::quic_set_initial_max_stream_data_bidirectional_local(Self, UInt64) -> Unit
+pub fn NWProtocolOptions::quic_set_initial_max_stream_data_bidirectional_remote(Self, UInt64) -> Unit
+pub fn NWProtocolOptions::quic_set_initial_max_stream_data_unidirectional(Self, UInt64) -> Unit
+pub fn NWProtocolOptions::quic_set_initial_max_streams_bidirectional(Self, UInt64) -> Unit
+pub fn NWProtocolOptions::quic_set_initial_max_streams_unidirectional(Self, UInt64) -> Unit
+pub fn NWProtocolOptions::quic_set_max_datagram_frame_size(Self, UInt16) -> Unit
+pub fn NWProtocolOptions::quic_set_max_udp_payload_size(Self, UInt16) -> Unit
+pub fn NWProtocolOptions::quic_set_stream_is_datagram(Self, Bool) -> Unit
+pub fn NWProtocolOptions::quic_set_stream_is_unidirectional(Self, Bool) -> Unit
+pub fn NWProtocolOptions::tcp_options_set_connection_timeout(Self, UInt32) -> Unit
+pub fn NWProtocolOptions::tcp_options_set_disable_ack_stretching(Self, Bool) -> Unit
+pub fn NWProtocolOptions::tcp_options_set_disable_ecn(Self, Bool) -> Unit
+pub fn NWProtocolOptions::tcp_options_set_enable_fast_open(Self, Bool) -> Unit
+pub fn NWProtocolOptions::tcp_options_set_enable_keepalive(Self, Bool) -> Unit
+pub fn NWProtocolOptions::tcp_options_set_keepalive_count(Self, UInt32) -> Unit
+pub fn NWProtocolOptions::tcp_options_set_keepalive_idle_time(Self, UInt32) -> Unit
+pub fn NWProtocolOptions::tcp_options_set_keepalive_interval(Self, UInt32) -> Unit
+pub fn NWProtocolOptions::tcp_options_set_maximum_segment_size(Self, UInt32) -> Unit
+pub fn NWProtocolOptions::tcp_options_set_multipath_force_version(Self, NwMultipathVersion) -> Unit
+pub fn NWProtocolOptions::tcp_options_set_no_delay(Self, Bool) -> Unit
+pub fn NWProtocolOptions::tcp_options_set_no_options(Self, Bool) -> Unit
+pub fn NWProtocolOptions::tcp_options_set_no_push(Self, Bool) -> Unit
+pub fn NWProtocolOptions::tcp_options_set_persist_timeout(Self, UInt32) -> Unit
+pub fn NWProtocolOptions::tcp_options_set_retransmit_connection_drop_time(Self, UInt32) -> Unit
+pub fn NWProtocolOptions::tcp_options_set_retransmit_fin_drop(Self, Bool) -> Unit
+pub fn NWProtocolOptions::udp_options_set_prefer_no_checksum(Self, Bool) -> Unit
+pub fn NWProtocolOptions::ws_options_add_additional_header(Self, String, String) -> Unit
+pub fn NWProtocolOptions::ws_options_add_subprotocol(Self, String) -> Unit
+pub fn NWProtocolOptions::ws_options_set_auto_reply_ping(Self, Bool) -> Unit
+pub fn NWProtocolOptions::ws_options_set_client_request_handler(Self, @Dispatch.DispatchQueue, (NWWsRequest) -> @Objc2Runtime.Object?) -> Unit
+pub fn NWProtocolOptions::ws_options_set_maximum_message_size(Self, UInt64) -> Unit
+pub fn NWProtocolOptions::ws_options_set_skip_handshake(Self, Bool) -> Unit
 
 pub struct NWProtocolStack(@Objc2Runtime.Object)
 pub fn NWProtocolStack::as_object(Self) -> @Objc2Runtime.Object
@@ -1869,10 +948,13 @@ pub fn NWTxtRecord::access_bytes(Self, (@Objc2Runtime.Ptr, UInt64) -> Bool) -> B
 pub fn NWTxtRecord::access_key(Self, String, (Bytes, NwTxtRecordFindKey, @Objc2Runtime.Ptr, UInt64) -> Bool) -> Bool
 pub fn NWTxtRecord::apply(Self, (Bytes, NwTxtRecordFindKey, @Objc2Runtime.Ptr, UInt64) -> Bool) -> Bool
 pub fn NWTxtRecord::as_object(Self) -> @Objc2Runtime.Object
+pub fn NWTxtRecord::copy(txt_record? : Self) -> Self?
 pub fn NWTxtRecord::dictionary() -> Self
 pub fn NWTxtRecord::find_key(Self, String) -> NwTxtRecordFindKey
 pub fn NWTxtRecord::from_object(@Objc2Runtime.Object) -> Self
 pub fn NWTxtRecord::is_dictionary(Self) -> Bool
+pub fn NWTxtRecord::is_equal(left? : Self, right? : Self) -> Bool
+pub fn NWTxtRecord::key_count(txt_record? : Self) -> UInt64
 pub fn NWTxtRecord::remove_key(Self, String) -> Bool
 pub fn NWTxtRecord::set_key(Self, String, Bytes, UInt64) -> Bool
 pub fn NWTxtRecord::with_bytes(Bytes, UInt64) -> Self
@@ -1890,6 +972,7 @@ pub fn NWWsResponse::enumerate_additional_headers(Self, (Bytes, Bytes) -> Bool) 
 pub fn NWWsResponse::from_object(@Objc2Runtime.Object) -> Self
 pub fn NWWsResponse::new(NwWsResponseStatus, Bytes) -> Self
 pub fn NWWsResponse::selected_subprotocol(Self) -> Bytes
+pub fn NWWsResponse::status(response? : Self) -> NwWsResponseStatus
 
 #derive(Compare, Eq, Hash, @debug.Debug)
 pub(all) struct NwBrowserState(UInt32)

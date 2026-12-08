@@ -11,3 +11,12 @@ ios = "17.0"
 tvos = "17.0"
 watchos = "10.0"
 visionos = "1.0"
+
+# XPC objects: distinct handle types (+ receiver methods) for the C object API.
+# xpc_connection_t / xpc_endpoint_t are `typedef xpc_object_t` (XPC_DECL):
+# indistinguishable from any xpc_object_t, so they stay `Object`.
+typedef.xpc_activity_t.renamed = "XPCActivity"
+typedef.xpc_session_t.renamed = "XPCSession"
+typedef.xpc_listener_t.renamed = "XPCListener"
+typedef.xpc_peer_requirement_t.renamed = "XPCPeerRequirement"
+typedef.xpc_rich_error_t.renamed = "XPCRichError"

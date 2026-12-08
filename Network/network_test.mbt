@@ -12,123 +12,79 @@ fn[T] need(value : T?, what : String) -> T {
 }
 
 ///|
-test "nw_endpoint_create_host" {
-  let ep = need(
-    @Network.nw_endpoint_host(b"127.0.0.1", b"80"),
-    "nw_endpoint_host",
-  )
-  assert_eq(@Network.nw_endpoint_get_port(ep), 80)
-  assert_eq(@Network.nw_endpoint_port_bytes(ep), b"80")
+test "NWEndpoint::host" {
+  let ep = @Network.NWEndpoint::host("127.0.0.1", "80")
+  assert_eq(ep.port(), 80)
+  assert_eq(ep.port_string(), "80")
 }
 
 ///|
-test "nw_endpoint_host DNS hostname, port, and type inspection" {
-  let ep = need(
-    @Network.nw_endpoint_host(b"example.com", b"443"),
-    "nw_endpoint_host example.com:443",
-  )
-  assert_eq(@Network.nw_endpoint_get_type(ep), @Network.NwEndpointType::host())
-  assert_eq(@Network.nw_endpoint_get_port(ep), 443)
-  assert_eq(@Network.nw_endpoint_hostname(ep), b"example.com")
-  assert_eq(@Network.nw_endpoint_hostname_str(ep), "example.com")
-  assert_eq(@Network.nw_endpoint_port_bytes(ep), b"443")
-  assert_eq(@Network.nw_endpoint_port_str(ep), "443")
-
-  let ep_str = need(
-    @Network.nw_endpoint_host_str("api.example.org", "8080"),
-    "nw_endpoint_host_str",
-  )
-  assert_eq(@Network.nw_endpoint_get_port(ep_str), 8080)
-  assert_eq(@Network.nw_endpoint_hostname_str(ep_str), "api.example.org")
+test "NWEndpoint host DNS hostname, port, and type inspection" {
+  let ep = @Network.NWEndpoint::host("example.com", "443")
+  assert_eq(ep.type_(), @Network.NwEndpointType::host())
+  assert_eq(ep.port(), 443)
+  assert_eq(ep.hostname(), "example.com")
+  assert_eq(ep.port_string(), "443")
+  assert_eq(ep.address_string(), "")
+  let ep2 = @Network.NWEndpoint::host("api.example.org", "8080")
+  assert_eq(ep2.port(), 8080)
+  assert_eq(ep2.hostname(), "api.example.org")
 }
 
 ///|
-test "nw_endpoint_url_of URL parsing, port, and hostname" {
-  let url_bytes = b"https://example.com:8443/path"
-  let ep = need(@Network.nw_endpoint_url_of(url_bytes), "nw_endpoint_url_of")
-  assert_eq(@Network.nw_endpoint_get_type(ep), @Network.NwEndpointType::url())
-  assert_eq(@Network.nw_endpoint_get_port(ep), 8443)
-  assert_eq(@Network.nw_endpoint_hostname(ep), b"example.com")
-  assert_eq(@Network.nw_endpoint_hostname_str(ep), "example.com")
-  assert_eq(@Network.nw_endpoint_url_bytes(ep), url_bytes)
-  assert_eq(
-    @Network.nw_endpoint_url_string(ep),
-    "https://example.com:8443/path",
+test "NWEndpoint::url parsing, port, and hostname" {
+  let ep = @Network.NWEndpoint::url("https://example.com:8443/path")
+  assert_eq(ep.type_(), @Network.NwEndpointType::url())
+  assert_eq(ep.port(), 8443)
+  assert_eq(ep.hostname(), "example.com")
+  assert_eq(ep.url_string(), "https://example.com:8443/path")
+  let ep_default_https = @Network.NWEndpoint::url(
+    "https://example.com/resource",
   )
-
-  let ep_default_https = need(
-    @Network.nw_endpoint_url_str("https://example.com/resource"),
-    "nw_endpoint_url_str default https port",
-  )
-  assert_eq(@Network.nw_endpoint_get_port(ep_default_https), 443)
-  assert_eq(@Network.nw_endpoint_hostname_str(ep_default_https), "example.com")
+  assert_eq(ep_default_https.port(), 443)
+  assert_eq(ep_default_https.hostname(), "example.com")
 }
 
 ///|
-test "nw_endpoint_bonjour service fields" {
-  let ep = need(
-    @Network.nw_endpoint_bonjour(b"MyService", b"_http._tcp", b"local."),
-    "nw_endpoint_bonjour",
+test "NWEndpoint::bonjour_service fields" {
+  let ep = @Network.NWEndpoint::bonjour_service(
+    "MyService", "_http._tcp", "local.",
   )
-  assert_eq(
-    @Network.nw_endpoint_get_type(ep),
-    @Network.NwEndpointType::bonjour_service(),
-  )
-  assert_eq(@Network.nw_endpoint_bonjour_name(ep), b"MyService")
-  assert_eq(@Network.nw_endpoint_bonjour_type(ep), b"_http._tcp")
-  assert_eq(@Network.nw_endpoint_bonjour_domain(ep), b"local.")
+  assert_eq(ep.type_(), @Network.NwEndpointType::bonjour_service())
+  assert_eq(ep.bonjour_service_name(), "MyService")
+  assert_eq(ep.bonjour_service_type(), "_http._tcp")
+  assert_eq(ep.bonjour_service_domain(), "local.")
 }
 
 ///|
-test "nw_parameters_create and TCP/UDP parameter covers offline" {
-  let params = @Network.nw_default_parameters()
-  assert_false(@Network.nw_parameters_get_prohibit_expensive(params))
-  @Network.nw_parameters_set_prohibit_expensive(params, true)
-  assert_true(@Network.nw_parameters_get_prohibit_expensive(params))
-  @Network.nw_parameters_set_local_only(params, true)
-  assert_true(@Network.nw_parameters_get_local_only(params))
-
-  let tls_params = need(
-    @Network.nw_tcp_tls_parameters(),
-    "nw_tcp_tls_parameters",
+test "NWParameters new / tcp / udp offline" {
+  let params = @Network.NWParameters::new()
+  assert_false(params.prohibit_expensive())
+  params.set_prohibit_expensive(true)
+  assert_true(params.prohibit_expensive())
+  params.set_local_only(true)
+  assert_true(params.local_only())
+  let tls_params = @Network.NWParameters::tcp(tls=true)
+  tls_params.set_reuse_local_address(true)
+  assert_true(tls_params.reuse_local_address())
+  let tcp_params = @Network.NWParameters::tcp()
+  tcp_params.set_local_endpoint(
+    Some(@Network.NWEndpoint::host("127.0.0.1", "0")),
   )
-  @Network.nw_parameters_set_reuse_local_address(tls_params, true)
-  assert_true(@Network.nw_parameters_get_reuse_local_address(tls_params))
-
-  let tcp_params = need(
-    @Network.nw_tcp_plain_parameters(),
-    "nw_tcp_plain_parameters",
-  )
-  let local_ep = need(
-    @Network.nw_endpoint_host(b"127.0.0.1", b"0"),
-    "local endpoint",
-  )
-  @Network.nw_parameters_set_local_endpoint(tcp_params, Some(local_ep))
-
-  let udp_dtls = need(
-    @Network.nw_udp_dtls_parameters(),
-    "nw_udp_dtls_parameters",
-  )
-  let udp_plain = need(
-    @Network.nw_udp_plain_parameters(),
-    "nw_udp_plain_parameters",
-  )
-  ignore(udp_dtls)
-  ignore(udp_plain)
+  assert_true(tcp_params.local_endpoint() is Some(_))
+  ignore(@Network.NWParameters::udp(dtls=true))
+  ignore(@Network.NWParameters::udp())
 }
 
 ///|
-test "nw_path_monitor offline creation and interface filter" {
-  let monitor = @Network.nw_path_monitor()
-  @Network.nw_path_monitor_prohibit_interface_type(
-    monitor,
-    @Network.NwInterfaceType::cellular(),
-  )
-
-  let wifi_monitor = @Network.nw_path_monitor_for_interface(
+test "NWPathMonitor offline creation and interface filter" {
+  let monitor = @Network.NWPathMonitor::new()
+  monitor.prohibit_interface_type(@Network.NwInterfaceType::cellular())
+  let wifi_monitor = @Network.NWPathMonitor::with_type(
     @Network.NwInterfaceType::wifi(),
   )
-  ignore(wifi_monitor)
+  monitor.cancel()
+  wifi_monitor.cancel()
 }
 
 ///|
@@ -319,7 +275,7 @@ test "typed NWEndpoint / NWParameters / NWConnection handles offline" {
   let ep = @Network.NWEndpoint::host("example.com", "443")
   assert_eq(ep.type_(), @Network.NwEndpointType::host())
   assert_eq(ep.port(), 443)
-  assert_eq(ep.hostname(), b"example.com")
+  assert_eq(ep.hostname(), "example.com")
   let url = @Network.NWEndpoint::url("https://example.com:8443/p")
   assert_eq(url.port(), 8443)
   let params = @Network.NWParameters::new()
@@ -329,17 +285,12 @@ test "typed NWEndpoint / NWParameters / NWConnection handles offline" {
   assert_true(copy.prohibit_expensive())
   let conn = @Network.NWConnection::new(ep, params)
   let back = conn.endpoint()
-  assert_eq(back.hostname(), b"example.com")
+  assert_eq(back.hostname(), "example.com")
   assert_true(conn.parameters().prohibit_expensive())
-  // The handle is the same object as the Object-typed free functions take.
-  assert_eq(@Network.nw_endpoint_get_port(ep.as_object()), 443)
   let monitor = @Network.NWPathMonitor::new()
   monitor.cancel()
-  assert_eq(
-    @Network.nw_data_to_bytes(@Network.nw_data_of_bytes(b"abc")),
-    b"abc",
-  )
-  assert_eq(@Network.nw_data_to_bytes(@Network.nw_data_of_bytes(b"")), b"")
+  assert_eq(@Dispatch.DispatchData::of_bytes(b"abc").to_bytes(), b"abc")
+  assert_eq(@Dispatch.DispatchData::of_bytes(b"").to_bytes(), b"")
 }
 
 ///|
@@ -355,10 +306,8 @@ fn pump_until(done : () -> Bool, what : String) -> Unit {
 
 ///|
 test "typed NWListener / NWConnection: send and receive with main-queue callbacks" {
-  let q = @Network.main_queue()
-  let params = @Network.NWParameters::from_object(
-    need(@Network.nw_tcp_plain_parameters(), "tcp params"),
-  )
+  let q = @Dispatch.DispatchQueue::main()
+  let params = @Network.NWParameters::tcp()
   let local_ep = @Network.NWEndpoint::host("127.0.0.1", "0")
   params.set_local_endpoint(Some(local_ep))
   let listener = need(@Network.NWListener::new(params), "NWListener::new")
@@ -383,7 +332,7 @@ test "typed NWListener / NWConnection: send and receive with main-queue callback
         _ => abort("receive error")
       }
       match content {
-        Some(d) => received.val = @Network.nw_data_to_bytes(d)
+        Some(d) => received.val = d.to_bytes()
         None => ()
       }
     })
@@ -406,7 +355,7 @@ test "typed NWListener / NWConnection: send and receive with main-queue callback
   client.start()
   pump_until(fn() { client_ready.val }, "client ready")
   client.send(
-    Some(@Network.nw_data_of_bytes(b"hello typed nw")),
+    Some(@Dispatch.DispatchData::of_bytes(b"hello typed nw")),
     @Network.NWContentContext::default_message(),
     true,
     fn(err) { sent.val = err is None },

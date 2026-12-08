@@ -48,53 +48,6 @@ static char *nw_bytes_to_cstr(moonbit_bytes_t bytes) {
   return out;
 }
 
-MOONBIT_FFI_EXPORT
-void *objc2_nw_cover_endpoint_create_host(moonbit_bytes_t host,
-                                          moonbit_bytes_t port) {
-  char *h = nw_bytes_to_cstr(host);
-  char *p = nw_bytes_to_cstr(port);
-  if (h == NULL || p == NULL) {
-    free(h);
-    free(p);
-    return NULL;
-  }
-  nw_endpoint_t ep = nw_endpoint_create_host(h, p);
-  free(h);
-  free(p);
-  return objc2_wrap_returned((void *)ep, NW_STUB_FAMILY_NEW);
-}
-
-MOONBIT_FFI_EXPORT
-void *objc2_nw_cover_endpoint_create_url(moonbit_bytes_t url) {
-  char *u = nw_bytes_to_cstr(url);
-  if (u == NULL) {
-    return NULL;
-  }
-  nw_endpoint_t ep = nw_endpoint_create_url(u);
-  free(u);
-  return objc2_wrap_returned((void *)ep, NW_STUB_FAMILY_NEW);
-}
-
-MOONBIT_FFI_EXPORT
-void *objc2_nw_cover_endpoint_create_bonjour(moonbit_bytes_t name,
-                                             moonbit_bytes_t type_,
-                                             moonbit_bytes_t domain) {
-  char *n = nw_bytes_to_cstr(name);
-  char *t = nw_bytes_to_cstr(type_);
-  char *d = nw_bytes_to_cstr(domain);
-  if (n == NULL || t == NULL || d == NULL) {
-    free(n);
-    free(t);
-    free(d);
-    return NULL;
-  }
-  nw_endpoint_t ep = nw_endpoint_create_bonjour_service(n, t, d);
-  free(n);
-  free(t);
-  free(d);
-  return objc2_wrap_returned((void *)ep, NW_STUB_FAMILY_NEW);
-}
-
 /* Header block macros NW_PARAMETERS_DEFAULT_CONFIGURATION / DISABLE_PROTOCOL. */
 MOONBIT_FFI_EXPORT
 void *objc2_nw_cover_parameters_tcp_tls(void) {

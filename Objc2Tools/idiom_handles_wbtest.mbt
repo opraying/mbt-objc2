@@ -47,6 +47,17 @@ test "object handles: distinct types, receiver methods, typed closures" {
         returns_not_retained: false,
       },
     ),
+    (
+      "nw_thing_is_supported",
+      {
+        name: "nw_thing_is_supported",
+        framework: "Network",
+        return_ty: { spelling: "bool", encode: "B", nullability: None, },
+        args: [],
+        returns_retained: false,
+        returns_not_retained: false,
+      },
+    ),
   ])
   let src =
     #|pub fn nw_thing_create(peer : Object) -> @Foundation.NSObject? {
@@ -56,6 +67,9 @@ test "object handles: distinct types, receiver methods, typed closures" {
     #|  x
     #|}
     #|pub extern "C" fn nw_thing_get_peer(thing : Object) -> Object? = "objc2_nw_thing_get_peer"
+    #|pub fn nw_thing_is_supported() -> Bool {
+    #|  x
+    #|}
   let out = add_object_handles(
     src,
     "",
@@ -66,7 +80,23 @@ test "object handles: distinct types, receiver methods, typed closures" {
     ]),
   )
   reset_method_selectors()
-  let added = out[src.length():].to_owned()
+  let k = out.find("\n///|\n/// `nw_").unwrap()
+  // The free functions now behind methods lose `pub`.
+  inspect(
+    out[:k]
+    .split("\n")
+    .filter(fn(l) { l.contains("fn nw_") })
+    .map(fn(l) { l.to_owned() })
+    .to_array()
+    .join("\n"),
+    content=(
+      #|fn nw_thing_create(peer : Object) -> @Foundation.NSObject? {
+      #|fn nw_thing_send(thing : Object, completion : (Object?) -> Unit) -> Unit {
+      #|extern "C" fn nw_thing_get_peer(thing : Object) -> Object? = "objc2_nw_thing_get_peer"
+      #|fn nw_thing_is_supported() -> Bool {
+    ),
+  )
+  let added = out[k:].to_owned()
   let lines = added
     .split("\n")
     .filter(fn(l) { l.has_prefix("pub ") || l.has_prefix("  ") })
@@ -96,6 +126,8 @@ test "object handles: distinct types, receiver methods, typed closures" {
       #|  nw_thing_send(self.0, fn(a0) { completion(a0.map(fn(x) { NWError(x) })) })
       #|pub fn NWThing::peer(self : NWThing) -> NWPeer? {
       #|  nw_thing_get_peer(self.0).map(fn(o) { NWPeer(o) })
+      #|pub fn NWThing::is_supported() -> Bool {
+      #|  nw_thing_is_supported()
     ),
   )
 }
