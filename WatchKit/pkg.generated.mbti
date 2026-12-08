@@ -739,50 +739,82 @@ pub impl Show for WKApplicationState
 pub impl @Objc2Runtime.CEnum for WKApplicationState
 
 pub struct WKAudioFileAsset(@Objc2Runtime.Object)
+#deprecated
 pub fn WKAudioFileAsset::access_instance_variables_directly() -> Bool
 pub fn WKAudioFileAsset::adopt(@Objc2Runtime.NullableObject) -> Self?
+#deprecated
 pub fn WKAudioFileAsset::album_title(Self) -> String?
+#deprecated
 pub fn WKAudioFileAsset::alloc() -> Self
+#deprecated
 pub fn WKAudioFileAsset::artist(Self) -> String?
 pub fn WKAudioFileAsset::as_nsobject(Self) -> @Foundation.NSObject
 pub fn WKAudioFileAsset::as_object(Self) -> @Objc2Runtime.Object
 pub fn WKAudioFileAsset::as_wkaudiofileasset(Self) -> Self
+#deprecated
 pub fn WKAudioFileAsset::asset_with_url(@Foundation.NSURL) -> Self
+#deprecated
 pub fn WKAudioFileAsset::asset_with_url_title(@Foundation.NSURL, title? : @Foundation.NSString, album_title? : @Foundation.NSString, artist? : @Foundation.NSString) -> Self
+#deprecated
 pub fn[S : @Foundation.ToNSString] WKAudioFileAsset::automatically_notifies_observers_for_key(S) -> Bool
+#deprecated
 pub fn WKAudioFileAsset::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+#deprecated
 pub fn WKAudioFileAsset::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
 pub fn[S : @Objc2Runtime.ObjCObject] WKAudioFileAsset::cast(S) -> Self?
+#deprecated
 pub fn WKAudioFileAsset::class() -> @Objc2Runtime.Class
+#deprecated
 pub fn WKAudioFileAsset::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+#deprecated
 pub fn WKAudioFileAsset::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+#deprecated
 pub fn WKAudioFileAsset::conforms_to_protocol(@Foundation.NSObject) -> Bool
+#deprecated
 pub fn WKAudioFileAsset::debug_description() -> String?
+#deprecated
 pub fn WKAudioFileAsset::description() -> String?
+#deprecated
 pub fn WKAudioFileAsset::duration(Self) -> Double
 pub fn WKAudioFileAsset::equal(Self, Self) -> Bool
 pub fn WKAudioFileAsset::from_object(@Objc2Runtime.Object) -> Self
+#deprecated
 pub fn WKAudioFileAsset::hash() -> UInt64
 pub fn WKAudioFileAsset::hash_combine(Self, Hasher) -> Unit
+#deprecated
 pub fn WKAudioFileAsset::initialize() -> Unit
+#deprecated
 pub fn WKAudioFileAsset::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+#deprecated
 pub fn WKAudioFileAsset::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+#deprecated
 pub fn WKAudioFileAsset::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+#deprecated
 pub fn[S : @Foundation.ToNSString] WKAudioFileAsset::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+#deprecated
 pub fn WKAudioFileAsset::load() -> Unit
+#deprecated
 pub fn WKAudioFileAsset::new() -> Self
 pub fn WKAudioFileAsset::not_equal(Self, Self) -> Bool
 pub fn WKAudioFileAsset::output(Self, &Logger) -> Unit
+#deprecated
 pub fn WKAudioFileAsset::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+#deprecated
 pub fn WKAudioFileAsset::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+#deprecated
 pub fn WKAudioFileAsset::set_version(Int64) -> Unit
 pub fn WKAudioFileAsset::static_class() -> @Objc2Runtime.Class?
+#deprecated
 pub fn WKAudioFileAsset::superclass() -> @Objc2Runtime.Class
 pub fn WKAudioFileAsset::tap(Self, (Self) -> Unit) -> Self
+#deprecated
 pub fn WKAudioFileAsset::title(Self) -> String?
 pub fn WKAudioFileAsset::to_string(Self) -> String
+#deprecated
 pub fn WKAudioFileAsset::url(Self) -> @Foundation.NSURL
+#deprecated
 pub fn WKAudioFileAsset::use_stored_accessor() -> Bool
+#deprecated
 pub fn WKAudioFileAsset::version() -> Int64
 pub impl Eq for WKAudioFileAsset
 pub impl Hash for WKAudioFileAsset
@@ -792,53 +824,88 @@ pub impl @Objc2Runtime.ObjCObject for WKAudioFileAsset
 pub impl IsWKAudioFileAsset for WKAudioFileAsset
 
 pub struct WKAudioFilePlayer(@Objc2Runtime.Object)
+#deprecated
 pub fn WKAudioFilePlayer::access_instance_variables_directly() -> Bool
 pub fn WKAudioFilePlayer::adopt(@Objc2Runtime.NullableObject) -> Self?
+#deprecated
 pub fn WKAudioFilePlayer::alloc() -> Self
 pub fn WKAudioFilePlayer::as_nsobject(Self) -> @Foundation.NSObject
 pub fn WKAudioFilePlayer::as_object(Self) -> @Objc2Runtime.Object
 pub fn WKAudioFilePlayer::as_wkaudiofileplayer(Self) -> Self
+#deprecated
 pub fn[S : @Foundation.ToNSString] WKAudioFilePlayer::automatically_notifies_observers_for_key(S) -> Bool
+#deprecated
 pub fn WKAudioFilePlayer::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+#deprecated
 pub fn WKAudioFilePlayer::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
 pub fn[S : @Objc2Runtime.ObjCObject] WKAudioFilePlayer::cast(S) -> Self?
+#deprecated
 pub fn WKAudioFilePlayer::class() -> @Objc2Runtime.Class
+#deprecated
 pub fn WKAudioFilePlayer::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+#deprecated
 pub fn WKAudioFilePlayer::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+#deprecated
 pub fn WKAudioFilePlayer::conforms_to_protocol(@Foundation.NSObject) -> Bool
+#deprecated
 pub fn WKAudioFilePlayer::current_item(Self) -> WKAudioFilePlayerItem?
+#deprecated
 pub fn WKAudioFilePlayer::current_time(Self) -> Double
+#deprecated
 pub fn WKAudioFilePlayer::debug_description() -> String?
+#deprecated
 pub fn WKAudioFilePlayer::description() -> String?
 pub fn WKAudioFilePlayer::equal(Self, Self) -> Bool
+#deprecated
 pub fn WKAudioFilePlayer::error(Self) -> @Foundation.NSError?
 pub fn WKAudioFilePlayer::from_object(@Objc2Runtime.Object) -> Self
+#deprecated
 pub fn WKAudioFilePlayer::hash() -> UInt64
 pub fn WKAudioFilePlayer::hash_combine(Self, Hasher) -> Unit
+#deprecated
 pub fn WKAudioFilePlayer::initialize() -> Unit
+#deprecated
 pub fn WKAudioFilePlayer::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+#deprecated
 pub fn WKAudioFilePlayer::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+#deprecated
 pub fn WKAudioFilePlayer::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+#deprecated
 pub fn[S : @Foundation.ToNSString] WKAudioFilePlayer::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+#deprecated
 pub fn WKAudioFilePlayer::load() -> Unit
+#deprecated
 pub fn WKAudioFilePlayer::new() -> Self
 pub fn WKAudioFilePlayer::not_equal(Self, Self) -> Bool
 pub fn WKAudioFilePlayer::output(Self, &Logger) -> Unit
+#deprecated
 pub fn WKAudioFilePlayer::pause(Self) -> Unit
+#deprecated
 pub fn WKAudioFilePlayer::play(Self) -> Unit
+#deprecated
 pub fn WKAudioFilePlayer::player_with_player_item(WKAudioFilePlayerItem) -> Self
+#deprecated
 pub fn WKAudioFilePlayer::rate(Self) -> Double
+#deprecated
 pub fn WKAudioFilePlayer::replace_current_item_with_player_item(Self, WKAudioFilePlayerItem?) -> Unit
+#deprecated
 pub fn WKAudioFilePlayer::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+#deprecated
 pub fn WKAudioFilePlayer::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+#deprecated
 pub fn WKAudioFilePlayer::set_rate(Self, Double) -> Unit
+#deprecated
 pub fn WKAudioFilePlayer::set_version(Int64) -> Unit
 pub fn WKAudioFilePlayer::static_class() -> @Objc2Runtime.Class?
+#deprecated
 pub fn WKAudioFilePlayer::status(Self) -> WKAudioFilePlayerStatus
+#deprecated
 pub fn WKAudioFilePlayer::superclass() -> @Objc2Runtime.Class
 pub fn WKAudioFilePlayer::tap(Self, (Self) -> Unit) -> Self
 pub fn WKAudioFilePlayer::to_string(Self) -> String
+#deprecated
 pub fn WKAudioFilePlayer::use_stored_accessor() -> Bool
+#deprecated
 pub fn WKAudioFilePlayer::version() -> Int64
 pub impl Eq for WKAudioFilePlayer
 pub impl Hash for WKAudioFilePlayer
@@ -848,49 +915,80 @@ pub impl @Objc2Runtime.ObjCObject for WKAudioFilePlayer
 pub impl IsWKAudioFilePlayer for WKAudioFilePlayer
 
 pub struct WKAudioFilePlayerItem(@Objc2Runtime.Object)
+#deprecated
 pub fn WKAudioFilePlayerItem::access_instance_variables_directly() -> Bool
 pub fn WKAudioFilePlayerItem::adopt(@Objc2Runtime.NullableObject) -> Self?
+#deprecated
 pub fn WKAudioFilePlayerItem::alloc() -> Self
 pub fn WKAudioFilePlayerItem::as_nsobject(Self) -> @Foundation.NSObject
 pub fn WKAudioFilePlayerItem::as_object(Self) -> @Objc2Runtime.Object
 pub fn WKAudioFilePlayerItem::as_wkaudiofileplayeritem(Self) -> Self
+#deprecated
 pub fn WKAudioFilePlayerItem::asset(Self) -> WKAudioFileAsset
+#deprecated
 pub fn[S : @Foundation.ToNSString] WKAudioFilePlayerItem::automatically_notifies_observers_for_key(S) -> Bool
+#deprecated
 pub fn WKAudioFilePlayerItem::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+#deprecated
 pub fn WKAudioFilePlayerItem::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
 pub fn[S : @Objc2Runtime.ObjCObject] WKAudioFilePlayerItem::cast(S) -> Self?
+#deprecated
 pub fn WKAudioFilePlayerItem::class() -> @Objc2Runtime.Class
+#deprecated
 pub fn WKAudioFilePlayerItem::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+#deprecated
 pub fn WKAudioFilePlayerItem::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+#deprecated
 pub fn WKAudioFilePlayerItem::conforms_to_protocol(@Foundation.NSObject) -> Bool
+#deprecated
 pub fn WKAudioFilePlayerItem::current_time(Self) -> Double
+#deprecated
 pub fn WKAudioFilePlayerItem::debug_description() -> String?
+#deprecated
 pub fn WKAudioFilePlayerItem::description() -> String?
 pub fn WKAudioFilePlayerItem::equal(Self, Self) -> Bool
+#deprecated
 pub fn WKAudioFilePlayerItem::error(Self) -> @Foundation.NSError?
 pub fn WKAudioFilePlayerItem::from_object(@Objc2Runtime.Object) -> Self
+#deprecated
 pub fn WKAudioFilePlayerItem::hash() -> UInt64
 pub fn WKAudioFilePlayerItem::hash_combine(Self, Hasher) -> Unit
+#deprecated
 pub fn WKAudioFilePlayerItem::initialize() -> Unit
+#deprecated
 pub fn WKAudioFilePlayerItem::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+#deprecated
 pub fn WKAudioFilePlayerItem::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+#deprecated
 pub fn WKAudioFilePlayerItem::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+#deprecated
 pub fn[S : @Foundation.ToNSString] WKAudioFilePlayerItem::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+#deprecated
 pub fn WKAudioFilePlayerItem::load() -> Unit
+#deprecated
 pub fn WKAudioFilePlayerItem::new() -> Self
 pub fn WKAudioFilePlayerItem::not_equal(Self, Self) -> Bool
 pub fn WKAudioFilePlayerItem::output(Self, &Logger) -> Unit
+#deprecated
 pub fn WKAudioFilePlayerItem::player_item_with_asset(WKAudioFileAsset) -> Self
+#deprecated
 pub fn WKAudioFilePlayerItem::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+#deprecated
 pub fn WKAudioFilePlayerItem::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+#deprecated
 pub fn WKAudioFilePlayerItem::set_current_time(Self, Double) -> Unit
+#deprecated
 pub fn WKAudioFilePlayerItem::set_version(Int64) -> Unit
 pub fn WKAudioFilePlayerItem::static_class() -> @Objc2Runtime.Class?
+#deprecated
 pub fn WKAudioFilePlayerItem::status(Self) -> WKAudioFilePlayerItemStatus
+#deprecated
 pub fn WKAudioFilePlayerItem::superclass() -> @Objc2Runtime.Class
 pub fn WKAudioFilePlayerItem::tap(Self, (Self) -> Unit) -> Self
 pub fn WKAudioFilePlayerItem::to_string(Self) -> String
+#deprecated
 pub fn WKAudioFilePlayerItem::use_stored_accessor() -> Bool
+#deprecated
 pub fn WKAudioFilePlayerItem::version() -> Int64
 pub impl Eq for WKAudioFilePlayerItem
 pub impl Hash for WKAudioFilePlayerItem
@@ -944,52 +1042,85 @@ pub impl Show for WKAudioFilePlayerStatus
 pub impl @Objc2Runtime.CEnum for WKAudioFilePlayerStatus
 
 pub struct WKAudioFileQueuePlayer(@Objc2Runtime.Object)
+#deprecated
 pub fn WKAudioFileQueuePlayer::access_instance_variables_directly() -> Bool
 pub fn WKAudioFileQueuePlayer::adopt(@Objc2Runtime.NullableObject) -> Self?
+#deprecated
 pub fn WKAudioFileQueuePlayer::advance_to_next_item(Self) -> Unit
+#deprecated
 pub fn WKAudioFileQueuePlayer::alloc() -> Self
+#deprecated
 pub fn WKAudioFileQueuePlayer::append_item(Self, WKAudioFilePlayerItem) -> Unit
 pub fn WKAudioFileQueuePlayer::as_nsobject(Self) -> @Foundation.NSObject
 pub fn WKAudioFileQueuePlayer::as_object(Self) -> @Objc2Runtime.Object
 pub fn WKAudioFileQueuePlayer::as_wkaudiofileplayer(Self) -> WKAudioFilePlayer
 pub fn WKAudioFileQueuePlayer::as_wkaudiofilequeueplayer(Self) -> Self
+#deprecated
 pub fn[S : @Foundation.ToNSString] WKAudioFileQueuePlayer::automatically_notifies_observers_for_key(S) -> Bool
+#deprecated
 pub fn WKAudioFileQueuePlayer::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+#deprecated
 pub fn WKAudioFileQueuePlayer::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
 pub fn[S : @Objc2Runtime.ObjCObject] WKAudioFileQueuePlayer::cast(S) -> Self?
+#deprecated
 pub fn WKAudioFileQueuePlayer::class() -> @Objc2Runtime.Class
+#deprecated
 pub fn WKAudioFileQueuePlayer::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+#deprecated
 pub fn WKAudioFileQueuePlayer::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+#deprecated
 pub fn WKAudioFileQueuePlayer::conforms_to_protocol(@Foundation.NSObject) -> Bool
+#deprecated
 pub fn WKAudioFileQueuePlayer::debug_description() -> String?
+#deprecated
 pub fn WKAudioFileQueuePlayer::description() -> String?
 pub fn WKAudioFileQueuePlayer::equal(Self, Self) -> Bool
 pub fn WKAudioFileQueuePlayer::from_object(@Objc2Runtime.Object) -> Self
+#deprecated
 pub fn WKAudioFileQueuePlayer::hash() -> UInt64
 pub fn WKAudioFileQueuePlayer::hash_combine(Self, Hasher) -> Unit
+#deprecated
 pub fn WKAudioFileQueuePlayer::init(Self) -> Self
+#deprecated
 pub fn WKAudioFileQueuePlayer::initialize() -> Unit
+#deprecated
 pub fn WKAudioFileQueuePlayer::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+#deprecated
 pub fn WKAudioFileQueuePlayer::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+#deprecated
 pub fn WKAudioFileQueuePlayer::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+#deprecated
 pub fn WKAudioFileQueuePlayer::items(Self) -> @Foundation.NSArrayOf[WKAudioFilePlayerItem]
+#deprecated
 pub fn[S : @Foundation.ToNSString] WKAudioFileQueuePlayer::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+#deprecated
 pub fn WKAudioFileQueuePlayer::load() -> Unit
+#deprecated
 pub fn WKAudioFileQueuePlayer::new() -> Self
 pub fn WKAudioFileQueuePlayer::not_equal(Self, Self) -> Bool
 pub fn WKAudioFileQueuePlayer::output(Self, &Logger) -> Unit
+#deprecated
 pub fn WKAudioFileQueuePlayer::player_with_player_item(WKAudioFilePlayerItem) -> Self
+#deprecated
 pub fn WKAudioFileQueuePlayer::queue_player_with_items(@Foundation.NSArrayOf[WKAudioFilePlayerItem]) -> Self
+#deprecated
 pub fn WKAudioFileQueuePlayer::remove_all_items(Self) -> Unit
+#deprecated
 pub fn WKAudioFileQueuePlayer::remove_item(Self, WKAudioFilePlayerItem) -> Unit
+#deprecated
 pub fn WKAudioFileQueuePlayer::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+#deprecated
 pub fn WKAudioFileQueuePlayer::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+#deprecated
 pub fn WKAudioFileQueuePlayer::set_version(Int64) -> Unit
 pub fn WKAudioFileQueuePlayer::static_class() -> @Objc2Runtime.Class?
+#deprecated
 pub fn WKAudioFileQueuePlayer::superclass() -> @Objc2Runtime.Class
 pub fn WKAudioFileQueuePlayer::tap(Self, (Self) -> Unit) -> Self
 pub fn WKAudioFileQueuePlayer::to_string(Self) -> String
+#deprecated
 pub fn WKAudioFileQueuePlayer::use_stored_accessor() -> Bool
+#deprecated
 pub fn WKAudioFileQueuePlayer::version() -> Int64
 pub impl Eq for WKAudioFileQueuePlayer
 pub impl Hash for WKAudioFileQueuePlayer
@@ -1358,65 +1489,110 @@ pub impl Show for WKExtendedRuntimeSessionState
 pub impl @Objc2Runtime.CEnum for WKExtendedRuntimeSessionState
 
 pub struct WKExtension(@Objc2Runtime.Object)
+#deprecated
 pub fn WKExtension::access_instance_variables_directly() -> Bool
 pub fn WKExtension::adopt(@Objc2Runtime.NullableObject) -> Self?
+#deprecated
 pub fn WKExtension::alloc() -> Self
+#deprecated
 pub fn WKExtension::application_state(Self) -> WKApplicationState
 pub fn WKExtension::as_nsobject(Self) -> @Foundation.NSObject
 pub fn WKExtension::as_object(Self) -> @Objc2Runtime.Object
 pub fn WKExtension::as_wkextension(Self) -> Self
+#deprecated
 pub fn[S : @Foundation.ToNSString] WKExtension::automatically_notifies_observers_for_key(S) -> Bool
+#deprecated
 pub fn WKExtension::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+#deprecated
 pub fn WKExtension::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
 pub fn[S : @Objc2Runtime.ObjCObject] WKExtension::cast(S) -> Self?
+#deprecated
 pub fn WKExtension::class() -> @Objc2Runtime.Class
+#deprecated
 pub fn WKExtension::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+#deprecated
 pub fn WKExtension::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+#deprecated
 pub fn WKExtension::conforms_to_protocol(@Foundation.NSObject) -> Bool
+#deprecated
 pub fn WKExtension::debug_description() -> String?
+#deprecated
 pub fn WKExtension::delegate(Self) -> WKExtensionDelegate?
+#deprecated
 pub fn WKExtension::description() -> String?
+#deprecated
 pub fn WKExtension::enable_water_lock(Self) -> Unit
 pub fn WKExtension::equal(Self, Self) -> Bool
 pub fn WKExtension::from_object(@Objc2Runtime.Object) -> Self
+#deprecated
 pub fn WKExtension::global_tint_color(Self) -> @UIKit.UIColor
+#deprecated
 pub fn WKExtension::hash() -> UInt64
 pub fn WKExtension::hash_combine(Self, Hasher) -> Unit
+#deprecated
 pub fn WKExtension::initialize() -> Unit
+#deprecated
 pub fn WKExtension::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+#deprecated
 pub fn WKExtension::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+#deprecated
 pub fn WKExtension::is_application_running_in_dock(Self) -> Bool
+#deprecated
 pub fn WKExtension::is_autorotated(Self) -> Bool
+#deprecated
 pub fn WKExtension::is_autorotating(Self) -> Bool
+#deprecated
 pub fn WKExtension::is_frontmost_timeout_extended(Self) -> Bool
+#deprecated
 pub fn WKExtension::is_registered_for_remote_notifications(Self) -> Bool
+#deprecated
 pub fn WKExtension::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+#deprecated
 pub fn[S : @Foundation.ToNSString] WKExtension::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+#deprecated
 pub fn WKExtension::load() -> Unit
 pub fn WKExtension::not_equal(Self, Self) -> Bool
+#deprecated
 pub fn WKExtension::open_system_url(Self, @Foundation.NSURL) -> Unit
 pub fn WKExtension::output(Self, &Logger) -> Unit
+#deprecated
 pub fn WKExtension::register_for_remote_notifications(Self) -> Unit
+#deprecated
 pub fn WKExtension::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+#deprecated
 pub fn WKExtension::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+#deprecated
 pub fn WKExtension::root_interface_controller(Self) -> WKInterfaceController?
+#deprecated
 pub fn WKExtension::schedule_background_refresh_with_preferred_date(Self, @Foundation.NSDate, user_info~ : @Foundation.NSObject?, scheduled_completion~ : (@Objc2Runtime.CocoaError?) -> Unit) -> Unit
+#deprecated
 pub async fn WKExtension::schedule_background_refresh_with_preferred_date_async(Self, @Foundation.NSDate, user_info? : @Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
 pub fn WKExtension::schedule_background_refresh_with_preferred_date_raw(Self, @Foundation.NSDate, user_info~ : @Foundation.NSObject?, scheduled_completion~ : @Objc2Runtime.Block) -> Unit
+#deprecated
 pub fn WKExtension::schedule_snapshot_refresh_with_preferred_date(Self, @Foundation.NSDate, user_info~ : @Foundation.NSObject?, scheduled_completion~ : (@Objc2Runtime.CocoaError?) -> Unit) -> Unit
+#deprecated
 pub async fn WKExtension::schedule_snapshot_refresh_with_preferred_date_async(Self, @Foundation.NSDate, user_info? : @Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError
 pub fn WKExtension::schedule_snapshot_refresh_with_preferred_date_raw(Self, @Foundation.NSDate, user_info~ : @Foundation.NSObject?, scheduled_completion~ : @Objc2Runtime.Block) -> Unit
+#deprecated
 pub fn WKExtension::set_autorotating(Self, Bool) -> Unit
+#deprecated
 pub fn WKExtension::set_frontmost_timeout_extended(Self, Bool) -> Unit
+#deprecated
 pub fn WKExtension::set_version(Int64) -> Unit
+#deprecated
 pub fn WKExtension::shared_extension() -> Self
 pub fn WKExtension::static_class() -> @Objc2Runtime.Class?
+#deprecated
 pub fn WKExtension::superclass() -> @Objc2Runtime.Class
 pub fn WKExtension::tap(Self, (Self) -> Unit) -> Self
 pub fn WKExtension::to_string(Self) -> String
+#deprecated
 pub fn WKExtension::unregister_for_remote_notifications(Self) -> Unit
+#deprecated
 pub fn WKExtension::use_stored_accessor() -> Bool
+#deprecated
 pub fn WKExtension::version() -> Int64
+#deprecated
 pub fn WKExtension::visible_interface_controller(Self) -> WKInterfaceController?
 pub impl Eq for WKExtension
 pub impl Hash for WKExtension
@@ -1427,37 +1603,62 @@ pub impl IsWKExtension for WKExtension
 
 pub struct WKExtensionDelegate(@Objc2Runtime.Object)
 pub fn WKExtensionDelegate::adopt(@Objc2Runtime.NullableObject) -> Self?
+#deprecated
 pub fn WKExtensionDelegate::application_did_become_active(Self) -> Unit
+#deprecated
 pub fn WKExtensionDelegate::application_did_enter_background(Self) -> Unit
+#deprecated
 pub fn WKExtensionDelegate::application_did_finish_launching(Self) -> Unit
+#deprecated
 pub fn WKExtensionDelegate::application_will_enter_foreground(Self) -> Unit
+#deprecated
 pub fn WKExtensionDelegate::application_will_resign_active(Self) -> Unit
 pub fn WKExtensionDelegate::as_object(Self) -> @Objc2Runtime.Object
 pub fn WKExtensionDelegate::as_wkextensiondelegate(Self) -> Self
 pub fn[S : @Objc2Runtime.ObjCObject] WKExtensionDelegate::cast(S) -> Self?
+#deprecated
 pub fn WKExtensionDelegate::device_orientation_did_change(Self) -> Unit
+#deprecated
 pub fn WKExtensionDelegate::did_fail_to_register_for_remote_notifications_with_error(Self, @Foundation.NSError) -> Unit
+#deprecated
 pub fn WKExtensionDelegate::did_receive_local_notification(Self, @UIKit.UILocalNotification) -> Unit
+#deprecated
 pub fn WKExtensionDelegate::did_receive_remote_notification(Self, @Foundation.NSDictionary) -> Unit
+#deprecated
 pub fn WKExtensionDelegate::did_receive_remote_notification_fetch(Self, @Foundation.NSDictionary, (WKBackgroundFetchResult) -> Unit) -> Unit
+#deprecated
 pub async fn WKExtensionDelegate::did_receive_remote_notification_fetch_async(Self, @Foundation.NSDictionary) -> UInt64 raise @Objc2Runtime.CocoaError
 pub fn WKExtensionDelegate::did_receive_remote_notification_fetch_raw(Self, @Foundation.NSDictionary, @Objc2Runtime.Block) -> Unit
+#deprecated
 pub fn WKExtensionDelegate::did_register_for_remote_notifications_with_device_token(Self, @Foundation.NSData) -> Unit
 pub fn WKExtensionDelegate::equal(Self, Self) -> Bool
 pub fn WKExtensionDelegate::from_object(@Objc2Runtime.Object) -> Self
+#deprecated
 pub fn WKExtensionDelegate::handle_action_with_identifier_for_local_notification(Self, @Foundation.NSString?, @UIKit.UILocalNotification) -> Unit
+#deprecated
 pub fn WKExtensionDelegate::handle_action_with_identifier_for_local_notification_with_response_info(Self, @Foundation.NSString?, @UIKit.UILocalNotification, @Foundation.NSDictionary) -> Unit
+#deprecated
 pub fn WKExtensionDelegate::handle_action_with_identifier_for_remote_notification(Self, @Foundation.NSString?, @Foundation.NSDictionary) -> Unit
+#deprecated
 pub fn WKExtensionDelegate::handle_action_with_identifier_for_remote_notification_with_response_info(Self, @Foundation.NSString?, @Foundation.NSDictionary, @Foundation.NSDictionary) -> Unit
+#deprecated
 pub fn WKExtensionDelegate::handle_active_workout_recovery(Self) -> Unit
+#deprecated
 pub fn WKExtensionDelegate::handle_activity(Self, @Foundation.NSUserActivity) -> Unit
+#deprecated
 pub fn WKExtensionDelegate::handle_background_tasks(Self, @Foundation.NSSetOf[WKRefreshBackgroundTask]) -> Unit
+#deprecated
 pub fn WKExtensionDelegate::handle_extended_runtime_session(Self, WKExtendedRuntimeSession) -> Unit
+#deprecated
 pub fn WKExtensionDelegate::handle_intent(Self, @Intents.INIntent, (@Intents.INIntentResponse) -> Unit) -> Unit
+#deprecated
 pub async fn WKExtensionDelegate::handle_intent_async(Self, @Intents.INIntent) -> @Intents.INIntentResponse? raise @Objc2Runtime.CocoaError
 pub fn WKExtensionDelegate::handle_intent_raw(Self, @Intents.INIntent, @Objc2Runtime.Block) -> Unit
+#deprecated
 pub fn WKExtensionDelegate::handle_remote_now_playing_activity(Self) -> Unit
+#deprecated
 pub fn WKExtensionDelegate::handle_user_activity(Self, user_info? : @Foundation.NSDictionary) -> Unit
+#deprecated
 pub fn WKExtensionDelegate::handle_workout_configuration(Self, @HealthKit.HKWorkoutConfiguration) -> Unit
 pub fn WKExtensionDelegate::hash(Self) -> Int32
 pub fn WKExtensionDelegate::hash_combine(Self, Hasher) -> Unit
@@ -1491,6 +1692,7 @@ pub fn WKExtensionDelegate::output(Self, &Logger) -> Unit
 pub fn WKExtensionDelegate::static_class() -> @Objc2Runtime.Class?
 pub fn WKExtensionDelegate::tap(Self, (Self) -> Unit) -> Self
 pub fn WKExtensionDelegate::to_string(Self) -> String
+#deprecated
 pub fn WKExtensionDelegate::user_did_accept_cloud_kit_share_with_metadata(Self, @CloudKit.CKShareMetadata) -> Unit
 pub impl Eq for WKExtensionDelegate
 pub impl Hash for WKExtensionDelegate
@@ -1813,6 +2015,7 @@ pub fn WKInterfaceAuthorizationAppleIDButton::hash() -> UInt64
 pub fn WKInterfaceAuthorizationAppleIDButton::hash_combine(Self, Hasher) -> Unit
 pub fn WKInterfaceAuthorizationAppleIDButton::init(Self) -> Self
 pub fn WKInterfaceAuthorizationAppleIDButton::init_with_style(Self, WKInterfaceAuthorizationAppleIDButtonStyle, target~ : @Foundation.NSObject?, action~ : @Objc2Runtime.Sel) -> Self
+#deprecated
 pub fn WKInterfaceAuthorizationAppleIDButton::init_with_target(Self, @Foundation.NSObject?, action~ : @Objc2Runtime.Sel) -> Self
 pub fn WKInterfaceAuthorizationAppleIDButton::initialize() -> Unit
 pub fn WKInterfaceAuthorizationAppleIDButton::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
@@ -1921,8 +2124,11 @@ pub impl IsWKInterfaceObject for WKInterfaceButton
 
 pub struct WKInterfaceController(@Objc2Runtime.Object)
 pub fn WKInterfaceController::access_instance_variables_directly() -> Bool
+#deprecated
 pub fn[S : @Foundation.ToNSString] WKInterfaceController::add_menu_item_with_image(Self, @UIKit.UIImage, title~ : S, action~ : @Objc2Runtime.Sel) -> Unit
+#deprecated
 pub fn[S : @Foundation.ToNSString, S2 : @Foundation.ToNSString] WKInterfaceController::add_menu_item_with_image_named(Self, S, title~ : S2, action~ : @Objc2Runtime.Sel) -> Unit
+#deprecated
 pub fn[S : @Foundation.ToNSString] WKInterfaceController::add_menu_item_with_item_icon(Self, WKMenuItemIcon, title~ : S, action~ : @Objc2Runtime.Sel) -> Unit
 pub fn WKInterfaceController::adopt(@Objc2Runtime.NullableObject) -> Self?
 pub fn WKInterfaceController::alloc() -> Self
@@ -1934,6 +2140,7 @@ pub fn WKInterfaceController::as_wkinterfacecontroller(Self) -> Self
 pub fn[S : @Foundation.ToNSString] WKInterfaceController::automatically_notifies_observers_for_key(S) -> Bool
 pub fn WKInterfaceController::awake_with_context(Self, @Foundation.NSObject?) -> Unit
 pub fn WKInterfaceController::become_current_page(Self) -> Unit
+#deprecated
 pub fn WKInterfaceController::begin_glance_updates(Self) -> Unit
 pub fn WKInterfaceController::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
 pub fn WKInterfaceController::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
@@ -1941,6 +2148,7 @@ pub fn[S : @Objc2Runtime.ObjCObject] WKInterfaceController::cast(S) -> Self?
 pub fn WKInterfaceController::class() -> @Objc2Runtime.Class
 pub fn WKInterfaceController::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
 pub fn WKInterfaceController::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+#deprecated
 pub fn WKInterfaceController::clear_all_menu_items(Self) -> Unit
 pub fn WKInterfaceController::conforms_to_protocol(@Foundation.NSObject) -> Bool
 pub fn WKInterfaceController::content_frame(Self) -> @CoreFoundation.CGRect
@@ -1959,9 +2167,11 @@ pub fn WKInterfaceController::dismiss_audio_recorder_controller(Self) -> Unit
 pub fn WKInterfaceController::dismiss_controller(Self) -> Unit
 pub fn WKInterfaceController::dismiss_media_player_controller(Self) -> Unit
 pub fn WKInterfaceController::dismiss_text_input_controller(Self) -> Unit
+#deprecated
 pub fn WKInterfaceController::end_glance_updates(Self) -> Unit
 pub fn WKInterfaceController::equal(Self, Self) -> Bool
 pub fn WKInterfaceController::from_object(@Objc2Runtime.Object) -> Self
+#deprecated
 pub fn WKInterfaceController::handle_user_activity(Self, user_info? : @Foundation.NSDictionary) -> Unit
 pub fn WKInterfaceController::hash() -> UInt64
 pub fn WKInterfaceController::hash_combine(Self, Hasher) -> Unit
@@ -2000,6 +2210,7 @@ pub async fn WKInterfaceController::present_text_input_controller_with_suggestio
 pub fn WKInterfaceController::present_text_input_controller_with_suggestions_for_language_raw(Self, @Objc2Runtime.Block, allowed_input_mode~ : WKTextInputMode, completion~ : @Objc2Runtime.Block) -> Unit
 pub fn WKInterfaceController::present_text_input_controller_with_suggestions_raw(Self, @Foundation.NSArrayOf[@Foundation.NSString]?, allowed_input_mode~ : WKTextInputMode, completion~ : @Objc2Runtime.Block) -> Unit
 pub fn[S : @Foundation.ToNSString] WKInterfaceController::push_controller_with_name(Self, S, context? : @Foundation.NSObject) -> Unit
+#deprecated
 pub fn WKInterfaceController::reload_root_controllers_with_names(@Foundation.NSArrayOf[@Foundation.NSString], contexts? : @Foundation.NSArray) -> Unit
 pub fn WKInterfaceController::reload_root_page_controllers_with_names(@Foundation.NSArrayOf[@Foundation.NSString], contexts~ : @Foundation.NSArray?, orientation~ : WKPageOrientation, page_index~ : Int64) -> Unit
 pub fn WKInterfaceController::resolve_class_method(@Objc2Runtime.Sel) -> Bool
@@ -2015,6 +2226,7 @@ pub fn WKInterfaceController::table(Self, WKInterfaceTable, did_select_row_at_in
 pub fn WKInterfaceController::tap(Self, (Self) -> Unit) -> Self
 pub fn WKInterfaceController::to_string(Self) -> String
 pub fn WKInterfaceController::update_user_activity(Self, @Foundation.NSUserActivity) -> Unit
+#deprecated
 pub fn[S : @Foundation.ToNSString] WKInterfaceController::update_user_activity_user_info(Self, S, user_info? : @Foundation.NSDictionary, webpage_url? : @Foundation.NSURL) -> Unit
 pub fn WKInterfaceController::use_stored_accessor() -> Bool
 pub fn WKInterfaceController::version() -> Int64
@@ -2292,6 +2504,7 @@ pub fn WKInterfaceHMCamera::equal(Self, Self) -> Bool
 pub fn WKInterfaceHMCamera::from_object(@Objc2Runtime.Object) -> Self
 pub fn WKInterfaceHMCamera::hash() -> UInt64
 pub fn WKInterfaceHMCamera::hash_combine(Self, Hasher) -> Unit
+#deprecated
 pub fn WKInterfaceHMCamera::init(Self) -> Self
 pub fn WKInterfaceHMCamera::initialize() -> Unit
 pub fn WKInterfaceHMCamera::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
@@ -2529,6 +2742,7 @@ pub fn WKInterfaceMap::equal(Self, Self) -> Bool
 pub fn WKInterfaceMap::from_object(@Objc2Runtime.Object) -> Self
 pub fn WKInterfaceMap::hash() -> UInt64
 pub fn WKInterfaceMap::hash_combine(Self, Hasher) -> Unit
+#deprecated
 pub fn WKInterfaceMap::init(Self) -> Self
 pub fn WKInterfaceMap::initialize() -> Unit
 pub fn WKInterfaceMap::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
@@ -2627,6 +2841,7 @@ pub fn WKInterfaceMovie::equal(Self, Self) -> Bool
 pub fn WKInterfaceMovie::from_object(@Objc2Runtime.Object) -> Self
 pub fn WKInterfaceMovie::hash() -> UInt64
 pub fn WKInterfaceMovie::hash_combine(Self, Hasher) -> Unit
+#deprecated
 pub fn WKInterfaceMovie::init(Self) -> Self
 pub fn WKInterfaceMovie::initialize() -> Unit
 pub fn WKInterfaceMovie::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
@@ -2897,6 +3112,7 @@ pub fn WKInterfaceSCNScene::equal(Self, Self) -> Bool
 pub fn WKInterfaceSCNScene::from_object(@Objc2Runtime.Object) -> Self
 pub fn WKInterfaceSCNScene::hash() -> UInt64
 pub fn WKInterfaceSCNScene::hash_combine(Self, Hasher) -> Unit
+#deprecated
 pub fn WKInterfaceSCNScene::init(Self) -> Self
 pub fn WKInterfaceSCNScene::initialize() -> Unit
 pub fn WKInterfaceSCNScene::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
@@ -2952,6 +3168,7 @@ pub fn WKInterfaceSKScene::equal(Self, Self) -> Bool
 pub fn WKInterfaceSKScene::from_object(@Objc2Runtime.Object) -> Self
 pub fn WKInterfaceSKScene::hash() -> UInt64
 pub fn WKInterfaceSKScene::hash_combine(Self, Hasher) -> Unit
+#deprecated
 pub fn WKInterfaceSKScene::init(Self) -> Self
 pub fn WKInterfaceSKScene::initialize() -> Unit
 pub fn WKInterfaceSKScene::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
@@ -3687,6 +3904,7 @@ pub fn WKRefreshBackgroundTask::resolve_class_method(@Objc2Runtime.Sel) -> Bool
 pub fn WKRefreshBackgroundTask::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
 pub fn WKRefreshBackgroundTask::set_expiration_handler(Self, () -> Unit) -> Unit
 pub fn WKRefreshBackgroundTask::set_expiration_handler_raw(Self, @Objc2Runtime.Block) -> Unit
+#deprecated
 pub fn WKRefreshBackgroundTask::set_task_completed(Self) -> Unit
 pub fn WKRefreshBackgroundTask::set_task_completed_with_snapshot(Self, Bool) -> Unit
 pub fn WKRefreshBackgroundTask::set_version(Int64) -> Unit
@@ -3812,6 +4030,7 @@ pub fn WKSnapshotRefreshBackgroundTask::output(Self, &Logger) -> Unit
 pub fn WKSnapshotRefreshBackgroundTask::reason_for_snapshot(Self) -> WKSnapshotReason
 pub fn WKSnapshotRefreshBackgroundTask::resolve_class_method(@Objc2Runtime.Sel) -> Bool
 pub fn WKSnapshotRefreshBackgroundTask::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+#deprecated
 pub fn WKSnapshotRefreshBackgroundTask::return_to_default_state(Self) -> Bool
 pub fn WKSnapshotRefreshBackgroundTask::set_task_completed_with_default_state_restored(Self, Bool, estimated_snapshot_expiration? : @Foundation.NSDate, user_info? : @Foundation.NSObject) -> Unit
 pub fn WKSnapshotRefreshBackgroundTask::set_version(Int64) -> Unit
@@ -4029,9 +4248,12 @@ pub fn WKUserNotificationInterfaceController::conforms_to_protocol(@Foundation.N
 pub fn WKUserNotificationInterfaceController::debug_description() -> String?
 pub fn WKUserNotificationInterfaceController::description() -> String?
 pub fn WKUserNotificationInterfaceController::did_receive_notification(Self, @UserNotifications.UNNotification) -> Unit
+#deprecated
 pub async fn WKUserNotificationInterfaceController::did_receive_notification_async(Self, @UserNotifications.UNNotification) -> Int64 raise @Objc2Runtime.CocoaError
+#deprecated
 pub fn WKUserNotificationInterfaceController::did_receive_notification_with_completion(Self, @UserNotifications.UNNotification, (WKUserNotificationInterfaceType) -> Unit) -> Unit
 pub fn WKUserNotificationInterfaceController::did_receive_notification_with_completion_raw(Self, @UserNotifications.UNNotification, @Objc2Runtime.Block) -> Unit
+#deprecated
 pub fn WKUserNotificationInterfaceController::dismiss_controller(Self) -> Unit
 pub fn WKUserNotificationInterfaceController::equal(Self, Self) -> Bool
 pub fn WKUserNotificationInterfaceController::from_object(@Objc2Runtime.Object) -> Self

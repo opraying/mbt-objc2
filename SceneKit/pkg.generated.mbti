@@ -14,7 +14,6 @@ import {
   "opraying/objc2/JavaScriptCore",
   "opraying/objc2/Metal",
   "opraying/objc2/Objc2Runtime",
-  "opraying/objc2/OpenGLES",
   "opraying/objc2/QuartzCore",
   "opraying/objc2/UIKit",
 }
@@ -804,6 +803,7 @@ pub struct SCNAnimatable(@Objc2Runtime.Object)
 pub fn SCNAnimatable::add_animation(Self, SCNAnimation, for_key? : @Foundation.NSString) -> Unit
 pub fn SCNAnimatable::add_animation_player(Self, SCNAnimationPlayer, for_key? : @Foundation.NSString) -> Unit
 pub fn SCNAnimatable::adopt(@Objc2Runtime.NullableObject) -> Self?
+#deprecated
 pub fn[S : @Foundation.ToNSString] SCNAnimatable::animation_for_key(Self, S) -> @QuartzCore.CAAnimation?
 pub fn SCNAnimatable::animation_keys(Self) -> @Foundation.NSArrayOf[@Foundation.NSString]
 pub fn[S : @Foundation.ToNSString] SCNAnimatable::animation_player_for_key(Self, S) -> SCNAnimationPlayer?
@@ -815,6 +815,7 @@ pub fn SCNAnimatable::from_object(@Objc2Runtime.Object) -> Self
 pub fn SCNAnimatable::hash(Self) -> Int32
 pub fn SCNAnimatable::hash_combine(Self, Hasher) -> Unit
 pub fn SCNAnimatable::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
+#deprecated
 pub fn[S : @Foundation.ToNSString] SCNAnimatable::is_animation_for_key_paused(Self, S) -> Bool
 pub fn SCNAnimatable::not_equal(Self, Self) -> Bool
 pub fn SCNAnimatable::on_add_animation(@Objc2Runtime.ClassDecl, (Self, SCNAnimation, @Foundation.NSString?) -> Unit) -> @Objc2Runtime.ClassDecl
@@ -832,13 +833,17 @@ pub fn SCNAnimatable::on_remove_animation_for_key_fade_out_duration(@Objc2Runtim
 pub fn SCNAnimatable::on_resume_animation_for_key(@Objc2Runtime.ClassDecl, (Self, @Foundation.NSString) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn SCNAnimatable::on_set_speed(@Objc2Runtime.ClassDecl, (Self, Double, @Foundation.NSString) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn SCNAnimatable::output(Self, &Logger) -> Unit
+#deprecated
 pub fn[S : @Foundation.ToNSString] SCNAnimatable::pause_animation_for_key(Self, S) -> Unit
 pub fn SCNAnimatable::remove_all_animations(Self) -> Unit
 pub fn SCNAnimatable::remove_all_animations_with_blend_out_duration(Self, Double) -> Unit
 pub fn[S : @Foundation.ToNSString] SCNAnimatable::remove_animation_for_key(Self, S) -> Unit
 pub fn[S : @Foundation.ToNSString] SCNAnimatable::remove_animation_for_key_blend_out_duration(Self, S, Double) -> Unit
+#deprecated
 pub fn[S : @Foundation.ToNSString] SCNAnimatable::remove_animation_for_key_fade_out_duration(Self, S, Double) -> Unit
+#deprecated
 pub fn[S : @Foundation.ToNSString] SCNAnimatable::resume_animation_for_key(Self, S) -> Unit
+#deprecated
 pub fn[S : @Foundation.ToNSString] SCNAnimatable::set_speed(Self, Double, for_animation_key~ : S) -> Unit
 pub fn SCNAnimatable::static_class() -> @Objc2Runtime.Class?
 pub fn SCNAnimatable::tap(Self, (Self) -> Unit) -> Self
@@ -1534,6 +1539,7 @@ pub struct SCNCamera(@Objc2Runtime.Object)
 pub fn SCNCamera::access_instance_variables_directly() -> Bool
 pub fn SCNCamera::adopt(@Objc2Runtime.NullableObject) -> Self?
 pub fn SCNCamera::alloc() -> Self
+#deprecated
 pub fn SCNCamera::aperture(Self) -> Double
 pub fn SCNCamera::aperture_blade_count(Self) -> Int64
 pub fn SCNCamera::as_nsobject(Self) -> @Foundation.NSObject
@@ -1571,10 +1577,13 @@ pub fn SCNCamera::exposure_adaptation_darkening_speed_factor(Self) -> Double
 pub fn SCNCamera::exposure_offset(Self) -> Double
 pub fn SCNCamera::f_stop(Self) -> Double
 pub fn SCNCamera::field_of_view(Self) -> Double
+#deprecated
 pub fn SCNCamera::focal_blur_radius(Self) -> Double
 pub fn SCNCamera::focal_blur_sample_count(Self) -> Int64
+#deprecated
 pub fn SCNCamera::focal_distance(Self) -> Double
 pub fn SCNCamera::focal_length(Self) -> Double
+#deprecated
 pub fn SCNCamera::focal_size(Self) -> Double
 pub fn SCNCamera::focus_distance(Self) -> Double
 pub fn SCNCamera::from_object(@Objc2Runtime.Object) -> Self
@@ -1610,6 +1619,7 @@ pub fn SCNCamera::screen_space_ambient_occlusion_intensity(Self) -> Double
 pub fn SCNCamera::screen_space_ambient_occlusion_normal_threshold(Self) -> Double
 pub fn SCNCamera::screen_space_ambient_occlusion_radius(Self) -> Double
 pub fn SCNCamera::sensor_height(Self) -> Double
+#deprecated
 pub fn SCNCamera::set_aperture(Self, Double) -> Unit
 pub fn SCNCamera::set_aperture_blade_count(Self, Int64) -> Unit
 pub fn SCNCamera::set_automatically_adjusts_z_range(Self, Bool) -> Unit
@@ -1628,10 +1638,13 @@ pub fn SCNCamera::set_exposure_adaptation_darkening_speed_factor(Self, Double) -
 pub fn SCNCamera::set_exposure_offset(Self, Double) -> Unit
 pub fn SCNCamera::set_f_stop(Self, Double) -> Unit
 pub fn SCNCamera::set_field_of_view(Self, Double) -> Unit
+#deprecated
 pub fn SCNCamera::set_focal_blur_radius(Self, Double) -> Unit
 pub fn SCNCamera::set_focal_blur_sample_count(Self, Int64) -> Unit
+#deprecated
 pub fn SCNCamera::set_focal_distance(Self, Double) -> Unit
 pub fn SCNCamera::set_focal_length(Self, Double) -> Unit
+#deprecated
 pub fn SCNCamera::set_focal_size(Self, Double) -> Unit
 pub fn SCNCamera::set_focus_distance(Self, Double) -> Unit
 pub fn SCNCamera::set_grain_intensity(Self, Double) -> Unit
@@ -1662,7 +1675,9 @@ pub fn SCNCamera::set_wants_hdr(Self, Bool) -> Unit
 pub fn SCNCamera::set_white_balance_temperature(Self, Double) -> Unit
 pub fn SCNCamera::set_white_balance_tint(Self, Double) -> Unit
 pub fn SCNCamera::set_white_point(Self, Double) -> Unit
+#deprecated
 pub fn SCNCamera::set_x_fov(Self, Double) -> Unit
+#deprecated
 pub fn SCNCamera::set_y_fov(Self, Double) -> Unit
 pub fn SCNCamera::set_z_far(Self, Double) -> Unit
 pub fn SCNCamera::set_z_near(Self, Double) -> Unit
@@ -1682,7 +1697,9 @@ pub fn SCNCamera::wants_hdr(Self) -> Bool
 pub fn SCNCamera::white_balance_temperature(Self) -> Double
 pub fn SCNCamera::white_balance_tint(Self) -> Double
 pub fn SCNCamera::white_point(Self) -> Double
+#deprecated
 pub fn SCNCamera::x_fov(Self) -> Double
+#deprecated
 pub fn SCNCamera::y_fov(Self) -> Double
 pub fn SCNCamera::z_far(Self) -> Double
 pub fn SCNCamera::z_near(Self) -> Double
@@ -2852,8 +2869,10 @@ pub impl Show for SCNInteractionMode
 pub impl @Objc2Runtime.CEnum for SCNInteractionMode
 
 pub struct SCNLayer(@Objc2Runtime.Object)
+#deprecated
 pub fn SCNLayer::access_instance_variables_directly() -> Bool
 pub fn SCNLayer::adopt(@Objc2Runtime.NullableObject) -> Self?
+#deprecated
 pub fn SCNLayer::alloc() -> Self
 pub fn SCNLayer::as_calayer(Self) -> @QuartzCore.CALayer
 pub fn SCNLayer::as_caopengllayer(Self) -> @QuartzCore.CAOpenGLLayer
@@ -2862,50 +2881,86 @@ pub fn SCNLayer::as_object(Self) -> @Objc2Runtime.Object
 pub fn SCNLayer::as_scnlayer(Self) -> Self
 pub fn SCNLayer::as_scnscenerenderer(Self) -> SCNSceneRenderer
 pub fn SCNLayer::as_scntechniquesupport(Self) -> SCNTechniqueSupport
+#deprecated
 pub fn[S : @Foundation.ToNSString] SCNLayer::automatically_notifies_observers_for_key(S) -> Bool
+#deprecated
 pub fn SCNLayer::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+#deprecated
 pub fn SCNLayer::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
 pub fn[S : @Objc2Runtime.ObjCObject] SCNLayer::cast(S) -> Self?
+#deprecated
 pub fn SCNLayer::class() -> @Objc2Runtime.Class
+#deprecated
 pub fn SCNLayer::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+#deprecated
 pub fn SCNLayer::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+#deprecated
 pub fn SCNLayer::conforms_to_protocol(@Foundation.NSObject) -> Bool
+#deprecated
 pub fn[S : @Foundation.ToNSString] SCNLayer::corner_curve_expansion_factor(S) -> Double
+#deprecated
 pub fn SCNLayer::debug_description() -> String?
+#deprecated
 pub fn[S : @Foundation.ToNSString] SCNLayer::default_action_for_key(S) -> @QuartzCore.CAAction?
+#deprecated
 pub fn[S : @Foundation.ToNSString] SCNLayer::default_value_for_key(S) -> @Foundation.NSObject?
+#deprecated
 pub fn SCNLayer::description() -> String?
 pub fn SCNLayer::equal(Self, Self) -> Bool
 pub fn SCNLayer::from_object(@Objc2Runtime.Object) -> Self
+#deprecated
 pub fn SCNLayer::hash() -> UInt64
 pub fn SCNLayer::hash_combine(Self, Hasher) -> Unit
+#deprecated
 pub fn SCNLayer::init(Self) -> Self
+#deprecated
 pub fn SCNLayer::init_with_layer(Self, @Foundation.NSObject) -> Self
+#deprecated
 pub fn SCNLayer::initialize() -> Unit
+#deprecated
 pub fn SCNLayer::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+#deprecated
 pub fn SCNLayer::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+#deprecated
 pub fn SCNLayer::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+#deprecated
 pub fn[S : @Foundation.ToNSString] SCNLayer::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+#deprecated
 pub fn SCNLayer::layer() -> Self
+#deprecated
 pub fn SCNLayer::layer_with_remote_client_id(UInt32) -> @QuartzCore.CALayer
+#deprecated
 pub fn SCNLayer::load() -> Unit
+#deprecated
 pub fn[S : @Foundation.ToNSString] SCNLayer::needs_display_for_key(S) -> Bool
+#deprecated
 pub fn SCNLayer::new() -> Self
+#deprecated
 pub fn SCNLayer::new_with_layer(@Foundation.NSObject) -> Self
 pub fn SCNLayer::not_equal(Self, Self) -> Bool
 pub fn SCNLayer::output(Self, &Logger) -> Unit
+#deprecated
 pub fn SCNLayer::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+#deprecated
 pub fn SCNLayer::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+#deprecated
 pub fn SCNLayer::scene(Self) -> SCNScene?
+#deprecated
 pub fn[S : @Foundation.ToNSString] SCNLayer::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+#deprecated
 pub fn SCNLayer::set_scene(Self, SCNScene?) -> Unit
+#deprecated
 pub fn SCNLayer::set_version(Int64) -> Unit
 pub fn SCNLayer::static_class() -> @Objc2Runtime.Class?
+#deprecated
 pub fn SCNLayer::superclass() -> @Objc2Runtime.Class
+#deprecated
 pub fn SCNLayer::supports_secure_coding() -> Bool
 pub fn SCNLayer::tap(Self, (Self) -> Unit) -> Self
 pub fn SCNLayer::to_string(Self) -> String
+#deprecated
 pub fn SCNLayer::use_stored_accessor() -> Bool
+#deprecated
 pub fn SCNLayer::version() -> Int64
 pub impl Eq for SCNLayer
 pub impl Hash for SCNLayer
@@ -2987,6 +3042,7 @@ pub fn SCNLight::as_scntechniquesupport(Self) -> SCNTechniqueSupport
 pub fn SCNLight::attenuation_end_distance(Self) -> Double
 pub fn SCNLight::attenuation_falloff_exponent(Self) -> Double
 pub fn SCNLight::attenuation_start_distance(Self) -> Double
+#deprecated
 pub fn[S : @Foundation.ToNSString] SCNLight::attribute_for_key(Self, S) -> @Foundation.NSObject?
 pub fn SCNLight::automatically_adjusts_shadow_projection(Self) -> Bool
 pub fn[S : @Foundation.ToNSString] SCNLight::automatically_notifies_observers_for_key(S) -> Bool
@@ -3043,6 +3099,7 @@ pub fn SCNLight::set_area_type(Self, SCNLightAreaType) -> Unit
 pub fn SCNLight::set_attenuation_end_distance(Self, Double) -> Unit
 pub fn SCNLight::set_attenuation_falloff_exponent(Self, Double) -> Unit
 pub fn SCNLight::set_attenuation_start_distance(Self, Double) -> Unit
+#deprecated
 pub fn[S : @Foundation.ToNSString] SCNLight::set_attribute(Self, @Foundation.NSObject?, for_key~ : S) -> Unit
 pub fn SCNLight::set_automatically_adjusts_shadow_projection(Self, Bool) -> Unit
 pub fn SCNLight::set_casts_shadow(Self, Bool) -> Unit
@@ -3345,6 +3402,7 @@ pub fn SCNMaterialProperty::as_object(Self) -> @Objc2Runtime.Object
 pub fn SCNMaterialProperty::as_scnanimatable(Self) -> SCNAnimatable
 pub fn SCNMaterialProperty::as_scnmaterialproperty(Self) -> Self
 pub fn[S : @Foundation.ToNSString] SCNMaterialProperty::automatically_notifies_observers_for_key(S) -> Bool
+#deprecated
 pub fn SCNMaterialProperty::border_color(Self) -> @Foundation.NSObject?
 pub fn SCNMaterialProperty::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
 pub fn SCNMaterialProperty::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
@@ -3383,6 +3441,7 @@ pub fn SCNMaterialProperty::precomputed_lighting_environment_contents_with_url(@
 pub fn SCNMaterialProperty::precomputed_lighting_environment_data_for_contents(@Foundation.NSObject, device? : @Metal.MTLDevice) -> @Foundation.NSData raise @Objc2Runtime.CocoaError
 pub fn SCNMaterialProperty::resolve_class_method(@Objc2Runtime.Sel) -> Bool
 pub fn SCNMaterialProperty::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+#deprecated
 pub fn SCNMaterialProperty::set_border_color(Self, @Foundation.NSObject?) -> Unit
 pub fn SCNMaterialProperty::set_contents(Self, @Foundation.NSObject?) -> Unit
 pub fn SCNMaterialProperty::set_contents_transform(Self, @QuartzCore.CATransform3D) -> Unit
@@ -5277,8 +5336,11 @@ pub fn SCNProgramDelegate::on_program_is_opaque(@Objc2Runtime.ClassDecl, (Self, 
 pub fn SCNProgramDelegate::on_unbind_value_for_symbol(@Objc2Runtime.ClassDecl, (Self, SCNProgram, @Foundation.NSString, UInt32, UInt32, SCNRenderer) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn SCNProgramDelegate::output(Self, &Logger) -> Unit
 pub fn SCNProgramDelegate::program(Self, SCNProgram, handle_error~ : @Foundation.NSError) -> Unit
+#deprecated
 pub fn[S : @Foundation.ToNSString] SCNProgramDelegate::program_bind_value_for_symbol(Self, SCNProgram, S, at_location~ : UInt32, program_id~ : UInt32, renderer~ : SCNRenderer) -> Bool
+#deprecated
 pub fn SCNProgramDelegate::program_is_opaque(Self, SCNProgram) -> Bool
+#deprecated
 pub fn[S : @Foundation.ToNSString] SCNProgramDelegate::program_unbind_value_for_symbol(Self, SCNProgram, S, at_location~ : UInt32, program_id~ : UInt32, renderer~ : SCNRenderer) -> Unit
 pub fn SCNProgramDelegate::static_class() -> @Objc2Runtime.Class?
 pub fn SCNProgramDelegate::tap(Self, (Self) -> Unit) -> Self
@@ -5490,6 +5552,7 @@ pub fn SCNRenderer::new() -> Self
 pub fn SCNRenderer::next_frame_time(Self) -> Double
 pub fn SCNRenderer::not_equal(Self, Self) -> Bool
 pub fn SCNRenderer::output(Self, &Logger) -> Unit
+#deprecated
 pub fn SCNRenderer::render(Self) -> Unit
 pub fn SCNRenderer::render_at_time(Self, Double) -> Unit
 pub fn SCNRenderer::render_at_time_viewport(Self, Double, @CoreFoundation.CGRect, command_buffer~ : @Metal.MTLCommandBuffer, pass_descriptor~ : @Metal.MTLRenderPassDescriptor) -> Unit
@@ -5730,6 +5793,7 @@ pub fn SCNSceneRenderer::command_queue(Self) -> @Metal.MTLCommandQueue?
 pub fn SCNSceneRenderer::context(Self) -> @Objc2Runtime.Ptr
 pub fn SCNSceneRenderer::current_render_command_encoder(Self) -> @Metal.MTLRenderCommandEncoder?
 pub fn SCNSceneRenderer::current_render_pass_descriptor(Self) -> @Metal.MTLRenderPassDescriptor
+#deprecated
 pub fn SCNSceneRenderer::current_time(Self) -> Double
 pub fn SCNSceneRenderer::current_viewport(Self) -> @CoreFoundation.CGRect
 pub fn SCNSceneRenderer::debug_options(Self) -> @Objc2Runtime.Bitflags[SCNDebugOptions]
@@ -5808,6 +5872,7 @@ pub fn SCNSceneRenderer::scene(Self) -> SCNScene?
 pub fn SCNSceneRenderer::scene_time(Self) -> Double
 pub fn SCNSceneRenderer::set_audio_listener(Self, SCNNode?) -> Unit
 pub fn SCNSceneRenderer::set_autoenables_default_lighting(Self, Bool) -> Unit
+#deprecated
 pub fn SCNSceneRenderer::set_current_time(Self, Double) -> Unit
 pub fn SCNSceneRenderer::set_debug_options(Self, @Objc2Runtime.Bitflags[SCNDebugOptions]) -> Unit
 pub fn SCNSceneRenderer::set_delegate(Self, SCNSceneRendererDelegate?) -> Unit
@@ -6397,6 +6462,7 @@ pub fn SCNText::cancel_previous_perform_requests_with_target_selector(@Foundatio
 pub fn[S : @Objc2Runtime.ObjCObject] SCNText::cast(S) -> Self?
 pub fn SCNText::chamfer_profile(Self) -> @Foundation.NSObject?
 pub fn SCNText::chamfer_radius(Self) -> Double
+#deprecated
 pub fn SCNText::chamfer_segment_count(Self) -> Int64
 pub fn SCNText::class() -> @Objc2Runtime.Class
 pub fn SCNText::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
@@ -6431,6 +6497,7 @@ pub fn SCNText::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
 pub fn[S : @Foundation.ToNSString] SCNText::set_alignment_mode(Self, S) -> Unit
 pub fn SCNText::set_chamfer_profile(Self, @Foundation.NSObject?) -> Unit
 pub fn SCNText::set_chamfer_radius(Self, Double) -> Unit
+#deprecated
 pub fn SCNText::set_chamfer_segment_count(Self, Int64) -> Unit
 pub fn SCNText::set_container_frame(Self, @CoreFoundation.CGRect) -> Unit
 pub fn SCNText::set_extrusion_depth(Self, Double) -> Unit
@@ -6830,7 +6897,8 @@ pub fn SCNView::default_focus_ring_type() -> @AppKit.NSFocusRingType
 pub fn SCNView::default_menu() -> @AppKit.NSMenu?
 pub fn SCNView::description() -> String?
 pub fn SCNView::drawable_resizes_asynchronously(Self) -> Bool
-pub fn SCNView::eagl_context(Self) -> @OpenGLES.EAGLContext?
+#deprecated
+pub fn SCNView::eagl_context(Self) -> @Foundation.NSObject?
 pub fn SCNView::equal(Self, Self) -> Bool
 pub fn SCNView::focus_view() -> @AppKit.NSView?
 pub fn SCNView::from_object(@Objc2Runtime.Object) -> Self
@@ -6854,9 +6922,11 @@ pub fn SCNView::new_with_coder(@Foundation.NSCoder) -> Self?
 pub fn SCNView::new_with_frame(@CoreFoundation.CGRect) -> Self
 pub fn SCNView::new_with_frame_options(@CoreFoundation.CGRect, options? : @Foundation.NSDictionary) -> Self
 pub fn SCNView::not_equal(Self, Self) -> Bool
+#deprecated
 pub fn SCNView::open_gl_context(Self) -> @AppKit.NSOpenGLContext?
 pub fn SCNView::output(Self, &Logger) -> Unit
 pub fn SCNView::pause(Self, sender? : @Foundation.NSObject) -> Unit
+#deprecated
 pub fn SCNView::pixel_format(Self) -> @AppKit.NSOpenGLPixelFormat?
 pub fn SCNView::play(Self, sender? : @Foundation.NSObject) -> Unit
 pub fn SCNView::preferred_frames_per_second(Self) -> Int64
@@ -6870,9 +6940,12 @@ pub fn SCNView::set_allows_camera_control(Self, Bool) -> Unit
 pub fn SCNView::set_antialiasing_mode(Self, SCNAntialiasingMode) -> Unit
 pub fn SCNView::set_background_color(Self, @AppKit.NSColor) -> Unit
 pub fn SCNView::set_drawable_resizes_asynchronously(Self, Bool) -> Unit
-pub fn SCNView::set_eagl_context(Self, @OpenGLES.EAGLContext?) -> Unit
+#deprecated
+pub fn SCNView::set_eagl_context(Self, @Foundation.NSObject?) -> Unit
 pub fn[S : @Foundation.ToNSString] SCNView::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+#deprecated
 pub fn SCNView::set_open_gl_context(Self, @AppKit.NSOpenGLContext?) -> Unit
+#deprecated
 pub fn SCNView::set_pixel_format(Self, @AppKit.NSOpenGLPixelFormat?) -> Unit
 pub fn SCNView::set_preferred_frames_per_second(Self, Int64) -> Unit
 pub fn SCNView::set_renders_continuously(Self, Bool) -> Unit

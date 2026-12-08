@@ -509,68 +509,115 @@ pub fn mps_supports_mtl_device(@Metal.MTLDevice?) -> Bool
 
 // Types and methods
 pub struct MPSAccelerationStructure(@Objc2Runtime.Object)
+#deprecated
 pub fn MPSAccelerationStructure::access_instance_variables_directly() -> Bool
 pub fn MPSAccelerationStructure::adopt(@Objc2Runtime.NullableObject) -> Self?
+#deprecated
 pub fn MPSAccelerationStructure::alloc() -> Self
 pub fn MPSAccelerationStructure::as_mpsaccelerationstructure(Self) -> Self
 pub fn MPSAccelerationStructure::as_mpskernel(Self) -> MPSKernel
 pub fn MPSAccelerationStructure::as_nsobject(Self) -> @Foundation.NSObject
 pub fn MPSAccelerationStructure::as_nssecurecoding(Self) -> @Foundation.NSSecureCoding
 pub fn MPSAccelerationStructure::as_object(Self) -> @Objc2Runtime.Object
+#deprecated
 pub fn[S : @Foundation.ToNSString] MPSAccelerationStructure::automatically_notifies_observers_for_key(S) -> Bool
+#deprecated
 pub fn MPSAccelerationStructure::bounding_box(Self) -> (Double, Double, Double, Double, Double, Double)
+#deprecated
 pub fn MPSAccelerationStructure::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+#deprecated
 pub fn MPSAccelerationStructure::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
 pub fn[S : @Objc2Runtime.ObjCObject] MPSAccelerationStructure::cast(S) -> Self?
+#deprecated
 pub fn MPSAccelerationStructure::class() -> @Objc2Runtime.Class
+#deprecated
 pub fn MPSAccelerationStructure::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+#deprecated
 pub fn MPSAccelerationStructure::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+#deprecated
 pub fn MPSAccelerationStructure::conforms_to_protocol(@Foundation.NSObject) -> Bool
+#deprecated
 pub fn MPSAccelerationStructure::debug_description() -> String?
+#deprecated
 pub fn MPSAccelerationStructure::description() -> String?
+#deprecated
 pub fn MPSAccelerationStructure::encode_refit_to_command_buffer(Self, @Metal.MTLCommandBuffer) -> Unit
+#deprecated
 pub fn MPSAccelerationStructure::encode_with_coder(Self, @Foundation.NSCoder) -> Unit
 pub fn MPSAccelerationStructure::equal(Self, Self) -> Bool
 pub fn MPSAccelerationStructure::from_object(@Objc2Runtime.Object) -> Self
+#deprecated
 pub fn MPSAccelerationStructure::group(Self) -> MPSAccelerationStructureGroup
+#deprecated
 pub fn MPSAccelerationStructure::hash() -> UInt64
 pub fn MPSAccelerationStructure::hash_combine(Self, Hasher) -> Unit
+#deprecated
 pub fn MPSAccelerationStructure::init_with_coder(Self, @Foundation.NSCoder) -> Self?
+#deprecated
 pub fn MPSAccelerationStructure::init_with_coder_device(Self, @Foundation.NSCoder, @Metal.MTLDevice) -> Self?
+#deprecated
 pub fn MPSAccelerationStructure::init_with_coder_group(Self, @Foundation.NSCoder, MPSAccelerationStructureGroup) -> Self?
+#deprecated
 pub fn MPSAccelerationStructure::init_with_device(Self, @Metal.MTLDevice) -> Self
+#deprecated
 pub fn MPSAccelerationStructure::init_with_group(Self, MPSAccelerationStructureGroup) -> Self
+#deprecated
 pub fn MPSAccelerationStructure::initialize() -> Unit
+#deprecated
 pub fn MPSAccelerationStructure::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+#deprecated
 pub fn MPSAccelerationStructure::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+#deprecated
 pub fn MPSAccelerationStructure::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+#deprecated
 pub fn[S : @Foundation.ToNSString] MPSAccelerationStructure::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+#deprecated
 pub fn MPSAccelerationStructure::load() -> Unit
+#deprecated
 pub fn MPSAccelerationStructure::new() -> Self
+#deprecated
 pub fn MPSAccelerationStructure::new_with_coder(@Foundation.NSCoder) -> Self?
+#deprecated
 pub fn MPSAccelerationStructure::new_with_coder_device(@Foundation.NSCoder, @Metal.MTLDevice) -> Self?
+#deprecated
 pub fn MPSAccelerationStructure::new_with_coder_group(@Foundation.NSCoder, MPSAccelerationStructureGroup) -> Self?
+#deprecated
 pub fn MPSAccelerationStructure::new_with_device(@Metal.MTLDevice) -> Self
+#deprecated
 pub fn MPSAccelerationStructure::new_with_group(MPSAccelerationStructureGroup) -> Self
 pub fn MPSAccelerationStructure::not_equal(Self, Self) -> Bool
 pub fn MPSAccelerationStructure::output(Self, &Logger) -> Unit
+#deprecated
 pub fn MPSAccelerationStructure::rebuild(Self) -> Unit
+#deprecated
 pub async fn MPSAccelerationStructure::rebuild_async(Self) -> Self? raise @Objc2Runtime.CocoaError
+#deprecated
 pub fn MPSAccelerationStructure::rebuild_with_completion_handler(Self, (Self?) -> Unit) -> Unit
 pub fn MPSAccelerationStructure::rebuild_with_completion_handler_raw(Self, @Objc2Runtime.Block) -> Unit
+#deprecated
 pub fn MPSAccelerationStructure::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+#deprecated
 pub fn MPSAccelerationStructure::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+#deprecated
 pub fn[S : @Foundation.ToNSString] MPSAccelerationStructure::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+#deprecated
 pub fn MPSAccelerationStructure::set_usage(Self, @Objc2Runtime.Bitflags[MPSAccelerationStructureUsage]) -> Unit
+#deprecated
 pub fn MPSAccelerationStructure::set_version(Int64) -> Unit
 pub fn MPSAccelerationStructure::static_class() -> @Objc2Runtime.Class?
+#deprecated
 pub fn MPSAccelerationStructure::status(Self) -> MPSAccelerationStructureStatus
+#deprecated
 pub fn MPSAccelerationStructure::superclass() -> @Objc2Runtime.Class
+#deprecated
 pub fn MPSAccelerationStructure::supports_secure_coding() -> Bool
 pub fn MPSAccelerationStructure::tap(Self, (Self) -> Unit) -> Self
 pub fn MPSAccelerationStructure::to_string(Self) -> String
+#deprecated
 pub fn MPSAccelerationStructure::usage(Self) -> @Objc2Runtime.Bitflags[MPSAccelerationStructureUsage]
+#deprecated
 pub fn MPSAccelerationStructure::use_stored_accessor() -> Bool
+#deprecated
 pub fn MPSAccelerationStructure::version() -> Int64
 pub impl Eq for MPSAccelerationStructure
 pub impl Hash for MPSAccelerationStructure
@@ -581,47 +628,76 @@ pub impl IsMPSKernel for MPSAccelerationStructure
 pub impl @Objc2Runtime.ObjCObject for MPSAccelerationStructure
 
 pub struct MPSAccelerationStructureGroup(@Objc2Runtime.Object)
+#deprecated
 pub fn MPSAccelerationStructureGroup::access_instance_variables_directly() -> Bool
 pub fn MPSAccelerationStructureGroup::adopt(@Objc2Runtime.NullableObject) -> Self?
+#deprecated
 pub fn MPSAccelerationStructureGroup::alloc() -> Self
 pub fn MPSAccelerationStructureGroup::as_mpsaccelerationstructuregroup(Self) -> Self
 pub fn MPSAccelerationStructureGroup::as_nsobject(Self) -> @Foundation.NSObject
 pub fn MPSAccelerationStructureGroup::as_object(Self) -> @Objc2Runtime.Object
+#deprecated
 pub fn[S : @Foundation.ToNSString] MPSAccelerationStructureGroup::automatically_notifies_observers_for_key(S) -> Bool
+#deprecated
 pub fn MPSAccelerationStructureGroup::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+#deprecated
 pub fn MPSAccelerationStructureGroup::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
 pub fn[S : @Objc2Runtime.ObjCObject] MPSAccelerationStructureGroup::cast(S) -> Self?
+#deprecated
 pub fn MPSAccelerationStructureGroup::class() -> @Objc2Runtime.Class
+#deprecated
 pub fn MPSAccelerationStructureGroup::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+#deprecated
 pub fn MPSAccelerationStructureGroup::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+#deprecated
 pub fn MPSAccelerationStructureGroup::conforms_to_protocol(@Foundation.NSObject) -> Bool
+#deprecated
 pub fn MPSAccelerationStructureGroup::debug_description() -> String?
+#deprecated
 pub fn MPSAccelerationStructureGroup::description() -> String?
+#deprecated
 pub fn MPSAccelerationStructureGroup::device(Self) -> @Metal.MTLDevice
 pub fn MPSAccelerationStructureGroup::equal(Self, Self) -> Bool
 pub fn MPSAccelerationStructureGroup::from_object(@Objc2Runtime.Object) -> Self
+#deprecated
 pub fn MPSAccelerationStructureGroup::hash() -> UInt64
 pub fn MPSAccelerationStructureGroup::hash_combine(Self, Hasher) -> Unit
+#deprecated
 pub fn MPSAccelerationStructureGroup::init_with_device(Self, @Metal.MTLDevice) -> Self
+#deprecated
 pub fn MPSAccelerationStructureGroup::initialize() -> Unit
+#deprecated
 pub fn MPSAccelerationStructureGroup::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+#deprecated
 pub fn MPSAccelerationStructureGroup::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+#deprecated
 pub fn MPSAccelerationStructureGroup::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+#deprecated
 pub fn[S : @Foundation.ToNSString] MPSAccelerationStructureGroup::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+#deprecated
 pub fn MPSAccelerationStructureGroup::load() -> Unit
+#deprecated
 pub fn MPSAccelerationStructureGroup::new() -> Self
+#deprecated
 pub fn MPSAccelerationStructureGroup::new_with_device(@Metal.MTLDevice) -> Self
 pub fn MPSAccelerationStructureGroup::not_equal(Self, Self) -> Bool
 pub fn MPSAccelerationStructureGroup::output(Self, &Logger) -> Unit
+#deprecated
 pub fn MPSAccelerationStructureGroup::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+#deprecated
 pub fn MPSAccelerationStructureGroup::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+#deprecated
 pub fn[S : @Foundation.ToNSString] MPSAccelerationStructureGroup::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+#deprecated
 pub fn MPSAccelerationStructureGroup::set_version(Int64) -> Unit
 pub fn MPSAccelerationStructureGroup::static_class() -> @Objc2Runtime.Class?
+#deprecated
 pub fn MPSAccelerationStructureGroup::superclass() -> @Objc2Runtime.Class
 pub fn MPSAccelerationStructureGroup::tap(Self, (Self) -> Unit) -> Self
 pub fn MPSAccelerationStructureGroup::to_string(Self) -> String
+#deprecated
 pub fn MPSAccelerationStructureGroup::use_stored_accessor() -> Bool
+#deprecated
 pub fn MPSAccelerationStructureGroup::version() -> Int64
 pub impl Eq for MPSAccelerationStructureGroup
 pub impl Hash for MPSAccelerationStructureGroup
@@ -1176,6 +1252,7 @@ pub fn MPSCNNBatchNormalization::new_with_device_data_source(@Metal.MTLDevice, M
 pub fn MPSCNNBatchNormalization::not_equal(Self, Self) -> Bool
 pub fn MPSCNNBatchNormalization::number_of_feature_channels(Self) -> UInt64
 pub fn MPSCNNBatchNormalization::output(Self, &Logger) -> Unit
+#deprecated
 pub fn MPSCNNBatchNormalization::reload_data_source(Self, MPSCNNBatchNormalizationDataSource) -> Unit
 pub fn MPSCNNBatchNormalization::reload_gamma_and_beta_from_data_source(Self) -> Unit
 pub fn MPSCNNBatchNormalization::reload_gamma_and_beta_with_command_buffer(Self, @Metal.MTLCommandBuffer, gamma_and_beta_state~ : MPSCNNNormalizationGammaAndBetaState) -> Unit
@@ -2096,9 +2173,13 @@ pub fn MPSCNNConvolution::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
 pub fn[S : @Foundation.ToNSString] MPSCNNConvolution::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
 pub fn MPSCNNConvolution::load() -> Unit
 pub fn MPSCNNConvolution::neuron(Self) -> MPSCNNNeuron?
+#deprecated
 pub fn MPSCNNConvolution::neuron_parameter_a(Self) -> Double
+#deprecated
 pub fn MPSCNNConvolution::neuron_parameter_b(Self) -> Double
+#deprecated
 pub fn MPSCNNConvolution::neuron_parameter_c(Self) -> Double
+#deprecated
 pub fn MPSCNNConvolution::neuron_type(Self) -> MPSCNNNeuronType
 pub fn MPSCNNConvolution::new() -> Self
 pub fn MPSCNNConvolution::new_with_coder(@Foundation.NSCoder) -> Self?
@@ -2110,6 +2191,7 @@ pub fn MPSCNNConvolution::output(Self, &Logger) -> Unit
 pub fn MPSCNNConvolution::output_feature_channels(Self) -> UInt64
 pub fn MPSCNNConvolution::reload_weights_and_biases_from_data_source(Self) -> Unit
 pub fn MPSCNNConvolution::reload_weights_and_biases_with_command_buffer(Self, @Metal.MTLCommandBuffer, state~ : MPSCNNConvolutionWeightsAndBiasesState) -> Unit
+#deprecated
 pub fn MPSCNNConvolution::reload_weights_and_biases_with_data_source(Self, MPSCNNConvolutionDataSource) -> Unit
 pub fn MPSCNNConvolution::resolve_class_method(@Objc2Runtime.Sel) -> Bool
 pub fn MPSCNNConvolution::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
@@ -2227,8 +2309,11 @@ pub fn MPSCNNConvolutionDescriptor::kernel_width(Self) -> UInt64
 pub fn[S : @Foundation.ToNSString] MPSCNNConvolutionDescriptor::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
 pub fn MPSCNNConvolutionDescriptor::load() -> Unit
 pub fn MPSCNNConvolutionDescriptor::neuron(Self) -> MPSCNNNeuron?
+#deprecated
 pub fn MPSCNNConvolutionDescriptor::neuron_parameter_a(Self) -> Double
+#deprecated
 pub fn MPSCNNConvolutionDescriptor::neuron_parameter_b(Self) -> Double
+#deprecated
 pub fn MPSCNNConvolutionDescriptor::neuron_type(Self) -> MPSCNNNeuronType
 pub fn MPSCNNConvolutionDescriptor::new() -> Self
 pub fn MPSCNNConvolutionDescriptor::new_with_coder(@Foundation.NSCoder) -> Self?
@@ -2247,7 +2332,9 @@ pub fn MPSCNNConvolutionDescriptor::set_kernel_height(Self, UInt64) -> Unit
 pub fn MPSCNNConvolutionDescriptor::set_kernel_width(Self, UInt64) -> Unit
 pub fn[S : @Foundation.ToNSString] MPSCNNConvolutionDescriptor::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
 pub fn MPSCNNConvolutionDescriptor::set_neuron(Self, MPSCNNNeuron?) -> Unit
+#deprecated
 pub fn MPSCNNConvolutionDescriptor::set_neuron_to_p_re_lu_with_parameters_a(Self, @Foundation.NSData) -> Unit
+#deprecated
 pub fn MPSCNNConvolutionDescriptor::set_neuron_type(Self, MPSCNNNeuronType, parameter_a~ : Double, parameter_b~ : Double) -> Unit
 pub fn MPSCNNConvolutionDescriptor::set_output_feature_channels(Self, UInt64) -> Unit
 pub fn MPSCNNConvolutionDescriptor::set_stride_in_pixels_x(Self, UInt64) -> Unit
@@ -2338,9 +2425,11 @@ pub fn MPSCNNConvolutionGradient::reload_weights_and_biases_from_data_source(Sel
 pub fn MPSCNNConvolutionGradient::reload_weights_and_biases_with_command_buffer(Self, @Metal.MTLCommandBuffer, state~ : MPSCNNConvolutionWeightsAndBiasesState) -> Unit
 pub fn MPSCNNConvolutionGradient::resolve_class_method(@Objc2Runtime.Sel) -> Bool
 pub fn MPSCNNConvolutionGradient::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+#deprecated
 pub fn MPSCNNConvolutionGradient::serialize_weights_and_biases(Self) -> Bool
 pub fn MPSCNNConvolutionGradient::set_gradient_option(Self, @Objc2Runtime.Bitflags[MPSCNNConvolutionGradientOption]) -> Unit
 pub fn[S : @Foundation.ToNSString] MPSCNNConvolutionGradient::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+#deprecated
 pub fn MPSCNNConvolutionGradient::set_serialize_weights_and_biases(Self, Bool) -> Unit
 pub fn MPSCNNConvolutionGradient::set_version(Int64) -> Unit
 pub fn MPSCNNConvolutionGradient::source_gradient_feature_channels(Self) -> UInt64
@@ -4078,6 +4167,7 @@ pub fn MPSCNNFullyConnected::init(Self) -> Self
 pub fn MPSCNNFullyConnected::init_with_coder(Self, @Foundation.NSCoder) -> Self?
 pub fn MPSCNNFullyConnected::init_with_coder_device(Self, @Foundation.NSCoder, @Metal.MTLDevice) -> Self?
 pub fn MPSCNNFullyConnected::init_with_device(Self, @Metal.MTLDevice, weights~ : MPSCNNConvolutionDataSource) -> Self
+#deprecated
 pub fn MPSCNNFullyConnected::init_with_device_convolution_descriptor(Self, @Metal.MTLDevice, MPSCNNConvolutionDescriptor, kernel_weights~ : ArrayView[Double], bias_terms~ : ArrayView[Double]?, flags~ : MPSCNNConvolutionFlags) -> Self
 pub fn MPSCNNFullyConnected::initialize() -> Unit
 pub fn MPSCNNFullyConnected::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
@@ -4747,6 +4837,7 @@ pub fn MPSCNNInstanceNormalization::new_with_coder_device(@Foundation.NSCoder, @
 pub fn MPSCNNInstanceNormalization::new_with_device(@Metal.MTLDevice, data_source~ : MPSCNNInstanceNormalizationDataSource) -> Self
 pub fn MPSCNNInstanceNormalization::not_equal(Self, Self) -> Bool
 pub fn MPSCNNInstanceNormalization::output(Self, &Logger) -> Unit
+#deprecated
 pub fn MPSCNNInstanceNormalization::reload_data_source(Self, MPSCNNInstanceNormalizationDataSource) -> Unit
 pub fn MPSCNNInstanceNormalization::reload_gamma_and_beta_from_data_source(Self) -> Unit
 pub fn MPSCNNInstanceNormalization::reload_gamma_and_beta_with_command_buffer(Self, @Metal.MTLCommandBuffer, gamma_and_beta_state~ : MPSCNNNormalizationGammaAndBetaState) -> Unit
@@ -6335,6 +6426,7 @@ pub fn MPSCNNNeuronAbsolute::hash_combine(Self, Hasher) -> Unit
 pub fn MPSCNNNeuronAbsolute::init(Self) -> Self
 pub fn MPSCNNNeuronAbsolute::init_with_coder(Self, @Foundation.NSCoder) -> Self?
 pub fn MPSCNNNeuronAbsolute::init_with_coder_device(Self, @Foundation.NSCoder, @Metal.MTLDevice) -> Self?
+#deprecated
 pub fn MPSCNNNeuronAbsolute::init_with_device(Self, @Metal.MTLDevice) -> Self
 pub fn MPSCNNNeuronAbsolute::init_with_device_neuron_descriptor(Self, @Metal.MTLDevice, MPSNNNeuronDescriptor) -> Self
 pub fn MPSCNNNeuronAbsolute::initialize() -> Unit
@@ -6346,6 +6438,7 @@ pub fn MPSCNNNeuronAbsolute::load() -> Unit
 pub fn MPSCNNNeuronAbsolute::new() -> Self
 pub fn MPSCNNNeuronAbsolute::new_with_coder(@Foundation.NSCoder) -> Self?
 pub fn MPSCNNNeuronAbsolute::new_with_coder_device(@Foundation.NSCoder, @Metal.MTLDevice) -> Self?
+#deprecated
 pub fn MPSCNNNeuronAbsolute::new_with_device(@Metal.MTLDevice) -> Self
 pub fn MPSCNNNeuronAbsolute::new_with_device_neuron_descriptor(@Metal.MTLDevice, MPSNNNeuronDescriptor) -> Self
 pub fn MPSCNNNeuronAbsolute::not_equal(Self, Self) -> Bool
@@ -6455,6 +6548,7 @@ pub fn MPSCNNNeuronELU::hash_combine(Self, Hasher) -> Unit
 pub fn MPSCNNNeuronELU::init(Self) -> Self
 pub fn MPSCNNNeuronELU::init_with_coder(Self, @Foundation.NSCoder) -> Self?
 pub fn MPSCNNNeuronELU::init_with_coder_device(Self, @Foundation.NSCoder, @Metal.MTLDevice) -> Self?
+#deprecated
 pub fn MPSCNNNeuronELU::init_with_device_a(Self, @Metal.MTLDevice, Double) -> Self
 pub fn MPSCNNNeuronELU::init_with_device_neuron_descriptor(Self, @Metal.MTLDevice, MPSNNNeuronDescriptor) -> Self
 pub fn MPSCNNNeuronELU::initialize() -> Unit
@@ -6466,6 +6560,7 @@ pub fn MPSCNNNeuronELU::load() -> Unit
 pub fn MPSCNNNeuronELU::new() -> Self
 pub fn MPSCNNNeuronELU::new_with_coder(@Foundation.NSCoder) -> Self?
 pub fn MPSCNNNeuronELU::new_with_coder_device(@Foundation.NSCoder, @Metal.MTLDevice) -> Self?
+#deprecated
 pub fn MPSCNNNeuronELU::new_with_device_a(@Metal.MTLDevice, Double) -> Self
 pub fn MPSCNNNeuronELU::new_with_device_neuron_descriptor(@Metal.MTLDevice, MPSNNNeuronDescriptor) -> Self
 pub fn MPSCNNNeuronELU::not_equal(Self, Self) -> Bool
@@ -6579,6 +6674,7 @@ pub fn MPSCNNNeuronExponential::init(Self) -> Self
 pub fn MPSCNNNeuronExponential::init_with_coder(Self, @Foundation.NSCoder) -> Self?
 pub fn MPSCNNNeuronExponential::init_with_coder_device(Self, @Foundation.NSCoder, @Metal.MTLDevice) -> Self?
 pub fn MPSCNNNeuronExponential::init_with_device(Self, @Metal.MTLDevice, neuron_descriptor~ : MPSNNNeuronDescriptor) -> Self
+#deprecated
 pub fn MPSCNNNeuronExponential::init_with_device_a(Self, @Metal.MTLDevice, Double, b~ : Double, c~ : Double) -> Self
 pub fn MPSCNNNeuronExponential::initialize() -> Unit
 pub fn MPSCNNNeuronExponential::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
@@ -6880,6 +6976,7 @@ pub fn MPSCNNNeuronHardSigmoid::init(Self) -> Self
 pub fn MPSCNNNeuronHardSigmoid::init_with_coder(Self, @Foundation.NSCoder) -> Self?
 pub fn MPSCNNNeuronHardSigmoid::init_with_coder_device(Self, @Foundation.NSCoder, @Metal.MTLDevice) -> Self?
 pub fn MPSCNNNeuronHardSigmoid::init_with_device(Self, @Metal.MTLDevice, neuron_descriptor~ : MPSNNNeuronDescriptor) -> Self
+#deprecated
 pub fn MPSCNNNeuronHardSigmoid::init_with_device_a(Self, @Metal.MTLDevice, Double, b~ : Double) -> Self
 pub fn MPSCNNNeuronHardSigmoid::initialize() -> Unit
 pub fn MPSCNNNeuronHardSigmoid::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
@@ -7003,6 +7100,7 @@ pub fn MPSCNNNeuronLinear::init(Self) -> Self
 pub fn MPSCNNNeuronLinear::init_with_coder(Self, @Foundation.NSCoder) -> Self?
 pub fn MPSCNNNeuronLinear::init_with_coder_device(Self, @Foundation.NSCoder, @Metal.MTLDevice) -> Self?
 pub fn MPSCNNNeuronLinear::init_with_device(Self, @Metal.MTLDevice, neuron_descriptor~ : MPSNNNeuronDescriptor) -> Self
+#deprecated
 pub fn MPSCNNNeuronLinear::init_with_device_a(Self, @Metal.MTLDevice, Double, b~ : Double) -> Self
 pub fn MPSCNNNeuronLinear::initialize() -> Unit
 pub fn MPSCNNNeuronLinear::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
@@ -7126,6 +7224,7 @@ pub fn MPSCNNNeuronLogarithm::init(Self) -> Self
 pub fn MPSCNNNeuronLogarithm::init_with_coder(Self, @Foundation.NSCoder) -> Self?
 pub fn MPSCNNNeuronLogarithm::init_with_coder_device(Self, @Foundation.NSCoder, @Metal.MTLDevice) -> Self?
 pub fn MPSCNNNeuronLogarithm::init_with_device(Self, @Metal.MTLDevice, neuron_descriptor~ : MPSNNNeuronDescriptor) -> Self
+#deprecated
 pub fn MPSCNNNeuronLogarithm::init_with_device_a(Self, @Metal.MTLDevice, Double, b~ : Double, c~ : Double) -> Self
 pub fn MPSCNNNeuronLogarithm::initialize() -> Unit
 pub fn MPSCNNNeuronLogarithm::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
@@ -7302,6 +7401,7 @@ pub fn MPSCNNNeuronPReLU::init(Self) -> Self
 pub fn MPSCNNNeuronPReLU::init_with_coder(Self, @Foundation.NSCoder) -> Self?
 pub fn MPSCNNNeuronPReLU::init_with_coder_device(Self, @Foundation.NSCoder, @Metal.MTLDevice) -> Self?
 pub fn MPSCNNNeuronPReLU::init_with_device(Self, @Metal.MTLDevice, neuron_descriptor~ : MPSNNNeuronDescriptor) -> Self
+#deprecated
 pub fn MPSCNNNeuronPReLU::init_with_device_a_count(Self, @Metal.MTLDevice, ArrayView[Double]) -> Self
 pub fn MPSCNNNeuronPReLU::initialize() -> Unit
 pub fn MPSCNNNeuronPReLU::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
@@ -7313,6 +7413,7 @@ pub fn MPSCNNNeuronPReLU::new() -> Self
 pub fn MPSCNNNeuronPReLU::new_with_coder(@Foundation.NSCoder) -> Self?
 pub fn MPSCNNNeuronPReLU::new_with_coder_device(@Foundation.NSCoder, @Metal.MTLDevice) -> Self?
 pub fn MPSCNNNeuronPReLU::new_with_device(@Metal.MTLDevice, neuron_descriptor~ : MPSNNNeuronDescriptor) -> Self
+#deprecated
 pub fn MPSCNNNeuronPReLU::new_with_device_a_count(@Metal.MTLDevice, ArrayView[Double]) -> Self
 pub fn MPSCNNNeuronPReLU::not_equal(Self, Self) -> Bool
 pub fn MPSCNNNeuronPReLU::output(Self, &Logger) -> Unit
@@ -7422,6 +7523,7 @@ pub fn MPSCNNNeuronPower::init(Self) -> Self
 pub fn MPSCNNNeuronPower::init_with_coder(Self, @Foundation.NSCoder) -> Self?
 pub fn MPSCNNNeuronPower::init_with_coder_device(Self, @Foundation.NSCoder, @Metal.MTLDevice) -> Self?
 pub fn MPSCNNNeuronPower::init_with_device(Self, @Metal.MTLDevice, neuron_descriptor~ : MPSNNNeuronDescriptor) -> Self
+#deprecated
 pub fn MPSCNNNeuronPower::init_with_device_a(Self, @Metal.MTLDevice, Double, b~ : Double, c~ : Double) -> Self
 pub fn MPSCNNNeuronPower::initialize() -> Unit
 pub fn MPSCNNNeuronPower::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
@@ -7544,6 +7646,7 @@ pub fn MPSCNNNeuronReLU::hash_combine(Self, Hasher) -> Unit
 pub fn MPSCNNNeuronReLU::init(Self) -> Self
 pub fn MPSCNNNeuronReLU::init_with_coder(Self, @Foundation.NSCoder) -> Self?
 pub fn MPSCNNNeuronReLU::init_with_coder_device(Self, @Foundation.NSCoder, @Metal.MTLDevice) -> Self?
+#deprecated
 pub fn MPSCNNNeuronReLU::init_with_device_a(Self, @Metal.MTLDevice, Double) -> Self
 pub fn MPSCNNNeuronReLU::init_with_device_neuron_descriptor(Self, @Metal.MTLDevice, MPSNNNeuronDescriptor) -> Self
 pub fn MPSCNNNeuronReLU::initialize() -> Unit
@@ -7555,6 +7658,7 @@ pub fn MPSCNNNeuronReLU::load() -> Unit
 pub fn MPSCNNNeuronReLU::new() -> Self
 pub fn MPSCNNNeuronReLU::new_with_coder(@Foundation.NSCoder) -> Self?
 pub fn MPSCNNNeuronReLU::new_with_coder_device(@Foundation.NSCoder, @Metal.MTLDevice) -> Self?
+#deprecated
 pub fn MPSCNNNeuronReLU::new_with_device_a(@Metal.MTLDevice, Double) -> Self
 pub fn MPSCNNNeuronReLU::new_with_device_neuron_descriptor(@Metal.MTLDevice, MPSNNNeuronDescriptor) -> Self
 pub fn MPSCNNNeuronReLU::not_equal(Self, Self) -> Bool
@@ -7609,6 +7713,7 @@ pub fn MPSCNNNeuronReLUN::init(Self) -> Self
 pub fn MPSCNNNeuronReLUN::init_with_coder(Self, @Foundation.NSCoder) -> Self?
 pub fn MPSCNNNeuronReLUN::init_with_coder_device(Self, @Foundation.NSCoder, @Metal.MTLDevice) -> Self?
 pub fn MPSCNNNeuronReLUN::init_with_device(Self, @Metal.MTLDevice, neuron_descriptor~ : MPSNNNeuronDescriptor) -> Self
+#deprecated
 pub fn MPSCNNNeuronReLUN::init_with_device_a(Self, @Metal.MTLDevice, Double, b~ : Double) -> Self
 pub fn MPSCNNNeuronReLUN::initialize() -> Unit
 pub fn MPSCNNNeuronReLUN::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
@@ -7790,6 +7895,7 @@ pub fn MPSCNNNeuronSigmoid::hash_combine(Self, Hasher) -> Unit
 pub fn MPSCNNNeuronSigmoid::init(Self) -> Self
 pub fn MPSCNNNeuronSigmoid::init_with_coder(Self, @Foundation.NSCoder) -> Self?
 pub fn MPSCNNNeuronSigmoid::init_with_coder_device(Self, @Foundation.NSCoder, @Metal.MTLDevice) -> Self?
+#deprecated
 pub fn MPSCNNNeuronSigmoid::init_with_device(Self, @Metal.MTLDevice) -> Self
 pub fn MPSCNNNeuronSigmoid::init_with_device_neuron_descriptor(Self, @Metal.MTLDevice, MPSNNNeuronDescriptor) -> Self
 pub fn MPSCNNNeuronSigmoid::initialize() -> Unit
@@ -7801,6 +7907,7 @@ pub fn MPSCNNNeuronSigmoid::load() -> Unit
 pub fn MPSCNNNeuronSigmoid::new() -> Self
 pub fn MPSCNNNeuronSigmoid::new_with_coder(@Foundation.NSCoder) -> Self?
 pub fn MPSCNNNeuronSigmoid::new_with_coder_device(@Foundation.NSCoder, @Metal.MTLDevice) -> Self?
+#deprecated
 pub fn MPSCNNNeuronSigmoid::new_with_device(@Metal.MTLDevice) -> Self
 pub fn MPSCNNNeuronSigmoid::new_with_device_neuron_descriptor(@Metal.MTLDevice, MPSNNNeuronDescriptor) -> Self
 pub fn MPSCNNNeuronSigmoid::not_equal(Self, Self) -> Bool
@@ -7911,6 +8018,7 @@ pub fn MPSCNNNeuronSoftPlus::init(Self) -> Self
 pub fn MPSCNNNeuronSoftPlus::init_with_coder(Self, @Foundation.NSCoder) -> Self?
 pub fn MPSCNNNeuronSoftPlus::init_with_coder_device(Self, @Foundation.NSCoder, @Metal.MTLDevice) -> Self?
 pub fn MPSCNNNeuronSoftPlus::init_with_device(Self, @Metal.MTLDevice, neuron_descriptor~ : MPSNNNeuronDescriptor) -> Self
+#deprecated
 pub fn MPSCNNNeuronSoftPlus::init_with_device_a(Self, @Metal.MTLDevice, Double, b~ : Double) -> Self
 pub fn MPSCNNNeuronSoftPlus::initialize() -> Unit
 pub fn MPSCNNNeuronSoftPlus::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
@@ -8033,6 +8141,7 @@ pub fn MPSCNNNeuronSoftSign::hash_combine(Self, Hasher) -> Unit
 pub fn MPSCNNNeuronSoftSign::init(Self) -> Self
 pub fn MPSCNNNeuronSoftSign::init_with_coder(Self, @Foundation.NSCoder) -> Self?
 pub fn MPSCNNNeuronSoftSign::init_with_coder_device(Self, @Foundation.NSCoder, @Metal.MTLDevice) -> Self?
+#deprecated
 pub fn MPSCNNNeuronSoftSign::init_with_device(Self, @Metal.MTLDevice) -> Self
 pub fn MPSCNNNeuronSoftSign::init_with_device_neuron_descriptor(Self, @Metal.MTLDevice, MPSNNNeuronDescriptor) -> Self
 pub fn MPSCNNNeuronSoftSign::initialize() -> Unit
@@ -8044,6 +8153,7 @@ pub fn MPSCNNNeuronSoftSign::load() -> Unit
 pub fn MPSCNNNeuronSoftSign::new() -> Self
 pub fn MPSCNNNeuronSoftSign::new_with_coder(@Foundation.NSCoder) -> Self?
 pub fn MPSCNNNeuronSoftSign::new_with_coder_device(@Foundation.NSCoder, @Metal.MTLDevice) -> Self?
+#deprecated
 pub fn MPSCNNNeuronSoftSign::new_with_device(@Metal.MTLDevice) -> Self
 pub fn MPSCNNNeuronSoftSign::new_with_device_neuron_descriptor(@Metal.MTLDevice, MPSNNNeuronDescriptor) -> Self
 pub fn MPSCNNNeuronSoftSign::not_equal(Self, Self) -> Bool
@@ -8154,6 +8264,7 @@ pub fn MPSCNNNeuronTanH::init(Self) -> Self
 pub fn MPSCNNNeuronTanH::init_with_coder(Self, @Foundation.NSCoder) -> Self?
 pub fn MPSCNNNeuronTanH::init_with_coder_device(Self, @Foundation.NSCoder, @Metal.MTLDevice) -> Self?
 pub fn MPSCNNNeuronTanH::init_with_device(Self, @Metal.MTLDevice, neuron_descriptor~ : MPSNNNeuronDescriptor) -> Self
+#deprecated
 pub fn MPSCNNNeuronTanH::init_with_device_a(Self, @Metal.MTLDevice, Double, b~ : Double) -> Self
 pub fn MPSCNNNeuronTanH::initialize() -> Unit
 pub fn MPSCNNNeuronTanH::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
@@ -15451,9 +15562,12 @@ pub impl Show for MPSImageType
 pub impl @Objc2Runtime.CEnum for MPSImageType
 
 pub struct MPSInstanceAccelerationStructure(@Objc2Runtime.Object)
+#deprecated
 pub fn MPSInstanceAccelerationStructure::acceleration_structures(Self) -> @Foundation.NSArrayOf[MPSPolygonAccelerationStructure]?
+#deprecated
 pub fn MPSInstanceAccelerationStructure::access_instance_variables_directly() -> Bool
 pub fn MPSInstanceAccelerationStructure::adopt(@Objc2Runtime.NullableObject) -> Self?
+#deprecated
 pub fn MPSInstanceAccelerationStructure::alloc() -> Self
 pub fn MPSInstanceAccelerationStructure::as_mpsaccelerationstructure(Self) -> MPSAccelerationStructure
 pub fn MPSInstanceAccelerationStructure::as_mpsinstanceaccelerationstructure(Self) -> Self
@@ -15461,67 +15575,120 @@ pub fn MPSInstanceAccelerationStructure::as_mpskernel(Self) -> MPSKernel
 pub fn MPSInstanceAccelerationStructure::as_nsobject(Self) -> @Foundation.NSObject
 pub fn MPSInstanceAccelerationStructure::as_nssecurecoding(Self) -> @Foundation.NSSecureCoding
 pub fn MPSInstanceAccelerationStructure::as_object(Self) -> @Objc2Runtime.Object
+#deprecated
 pub fn[S : @Foundation.ToNSString] MPSInstanceAccelerationStructure::automatically_notifies_observers_for_key(S) -> Bool
+#deprecated
 pub fn MPSInstanceAccelerationStructure::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+#deprecated
 pub fn MPSInstanceAccelerationStructure::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
 pub fn[S : @Objc2Runtime.ObjCObject] MPSInstanceAccelerationStructure::cast(S) -> Self?
+#deprecated
 pub fn MPSInstanceAccelerationStructure::class() -> @Objc2Runtime.Class
+#deprecated
 pub fn MPSInstanceAccelerationStructure::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+#deprecated
 pub fn MPSInstanceAccelerationStructure::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+#deprecated
 pub fn MPSInstanceAccelerationStructure::conforms_to_protocol(@Foundation.NSObject) -> Bool
+#deprecated
 pub fn MPSInstanceAccelerationStructure::debug_description() -> String?
+#deprecated
 pub fn MPSInstanceAccelerationStructure::description() -> String?
 pub fn MPSInstanceAccelerationStructure::equal(Self, Self) -> Bool
 pub fn MPSInstanceAccelerationStructure::from_object(@Objc2Runtime.Object) -> Self
+#deprecated
 pub fn MPSInstanceAccelerationStructure::hash() -> UInt64
 pub fn MPSInstanceAccelerationStructure::hash_combine(Self, Hasher) -> Unit
+#deprecated
 pub fn MPSInstanceAccelerationStructure::init(Self) -> Self
+#deprecated
 pub fn MPSInstanceAccelerationStructure::init_with_coder(Self, @Foundation.NSCoder) -> Self?
+#deprecated
 pub fn MPSInstanceAccelerationStructure::init_with_coder_device(Self, @Foundation.NSCoder, @Metal.MTLDevice) -> Self?
+#deprecated
 pub fn MPSInstanceAccelerationStructure::init_with_coder_group(Self, @Foundation.NSCoder, MPSAccelerationStructureGroup) -> Self?
+#deprecated
 pub fn MPSInstanceAccelerationStructure::init_with_device(Self, @Metal.MTLDevice) -> Self
+#deprecated
 pub fn MPSInstanceAccelerationStructure::init_with_group(Self, MPSAccelerationStructureGroup) -> Self
+#deprecated
 pub fn MPSInstanceAccelerationStructure::initialize() -> Unit
+#deprecated
 pub fn MPSInstanceAccelerationStructure::instance_buffer(Self) -> @Metal.MTLBuffer?
+#deprecated
 pub fn MPSInstanceAccelerationStructure::instance_buffer_offset(Self) -> UInt64
+#deprecated
 pub fn MPSInstanceAccelerationStructure::instance_count(Self) -> UInt64
+#deprecated
 pub fn MPSInstanceAccelerationStructure::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+#deprecated
 pub fn MPSInstanceAccelerationStructure::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+#deprecated
 pub fn MPSInstanceAccelerationStructure::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+#deprecated
 pub fn[S : @Foundation.ToNSString] MPSInstanceAccelerationStructure::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+#deprecated
 pub fn MPSInstanceAccelerationStructure::load() -> Unit
+#deprecated
 pub fn MPSInstanceAccelerationStructure::mask_buffer(Self) -> @Metal.MTLBuffer?
+#deprecated
 pub fn MPSInstanceAccelerationStructure::mask_buffer_offset(Self) -> UInt64
+#deprecated
 pub fn MPSInstanceAccelerationStructure::new() -> Self
+#deprecated
 pub fn MPSInstanceAccelerationStructure::new_with_coder(@Foundation.NSCoder) -> Self?
+#deprecated
 pub fn MPSInstanceAccelerationStructure::new_with_coder_device(@Foundation.NSCoder, @Metal.MTLDevice) -> Self?
+#deprecated
 pub fn MPSInstanceAccelerationStructure::new_with_coder_group(@Foundation.NSCoder, MPSAccelerationStructureGroup) -> Self?
+#deprecated
 pub fn MPSInstanceAccelerationStructure::new_with_device(@Metal.MTLDevice) -> Self
+#deprecated
 pub fn MPSInstanceAccelerationStructure::new_with_group(MPSAccelerationStructureGroup) -> Self
 pub fn MPSInstanceAccelerationStructure::not_equal(Self, Self) -> Bool
 pub fn MPSInstanceAccelerationStructure::output(Self, &Logger) -> Unit
+#deprecated
 pub fn MPSInstanceAccelerationStructure::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+#deprecated
 pub fn MPSInstanceAccelerationStructure::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+#deprecated
 pub fn MPSInstanceAccelerationStructure::set_acceleration_structures(Self, @Foundation.NSArrayOf[MPSPolygonAccelerationStructure]?) -> Unit
+#deprecated
 pub fn MPSInstanceAccelerationStructure::set_instance_buffer(Self, @Metal.MTLBuffer?) -> Unit
+#deprecated
 pub fn MPSInstanceAccelerationStructure::set_instance_buffer_offset(Self, UInt64) -> Unit
+#deprecated
 pub fn MPSInstanceAccelerationStructure::set_instance_count(Self, UInt64) -> Unit
+#deprecated
 pub fn[S : @Foundation.ToNSString] MPSInstanceAccelerationStructure::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+#deprecated
 pub fn MPSInstanceAccelerationStructure::set_mask_buffer(Self, @Metal.MTLBuffer?) -> Unit
+#deprecated
 pub fn MPSInstanceAccelerationStructure::set_mask_buffer_offset(Self, UInt64) -> Unit
+#deprecated
 pub fn MPSInstanceAccelerationStructure::set_transform_buffer(Self, @Metal.MTLBuffer?) -> Unit
+#deprecated
 pub fn MPSInstanceAccelerationStructure::set_transform_buffer_offset(Self, UInt64) -> Unit
+#deprecated
 pub fn MPSInstanceAccelerationStructure::set_transform_type(Self, MPSTransformType) -> Unit
+#deprecated
 pub fn MPSInstanceAccelerationStructure::set_version(Int64) -> Unit
 pub fn MPSInstanceAccelerationStructure::static_class() -> @Objc2Runtime.Class?
+#deprecated
 pub fn MPSInstanceAccelerationStructure::superclass() -> @Objc2Runtime.Class
+#deprecated
 pub fn MPSInstanceAccelerationStructure::supports_secure_coding() -> Bool
 pub fn MPSInstanceAccelerationStructure::tap(Self, (Self) -> Unit) -> Self
 pub fn MPSInstanceAccelerationStructure::to_string(Self) -> String
+#deprecated
 pub fn MPSInstanceAccelerationStructure::transform_buffer(Self) -> @Metal.MTLBuffer?
+#deprecated
 pub fn MPSInstanceAccelerationStructure::transform_buffer_offset(Self) -> UInt64
+#deprecated
 pub fn MPSInstanceAccelerationStructure::transform_type(Self) -> MPSTransformType
+#deprecated
 pub fn MPSInstanceAccelerationStructure::use_stored_accessor() -> Bool
+#deprecated
 pub fn MPSInstanceAccelerationStructure::version() -> Int64
 pub impl Eq for MPSInstanceAccelerationStructure
 pub impl Hash for MPSInstanceAccelerationStructure
@@ -15677,7 +15844,9 @@ pub fn MPSKeyedUnarchiver::from_object(@Objc2Runtime.Object) -> Self
 pub fn MPSKeyedUnarchiver::hash() -> UInt64
 pub fn MPSKeyedUnarchiver::hash_combine(Self, Hasher) -> Unit
 pub fn MPSKeyedUnarchiver::init_for_reading_from_data(Self, @Foundation.NSData, device~ : @Metal.MTLDevice) -> Self raise @Objc2Runtime.CocoaError
+#deprecated
 pub fn MPSKeyedUnarchiver::init_for_reading_with_data(Self, @Foundation.NSData, device~ : @Metal.MTLDevice) -> Self
+#deprecated
 pub fn MPSKeyedUnarchiver::init_with_device(Self, @Metal.MTLDevice) -> Self?
 pub fn MPSKeyedUnarchiver::initialize() -> Unit
 pub fn MPSKeyedUnarchiver::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
@@ -15689,6 +15858,7 @@ pub fn MPSKeyedUnarchiver::mps_mtl_device(Self) -> @Metal.MTLDevice
 pub fn MPSKeyedUnarchiver::new() -> Self
 pub fn MPSKeyedUnarchiver::new_for_reading_from_data_device(@Foundation.NSData, @Metal.MTLDevice) -> Self raise @Objc2Runtime.CocoaError
 pub fn MPSKeyedUnarchiver::new_for_reading_with_data_device(@Foundation.NSData, @Metal.MTLDevice) -> Self
+#deprecated
 pub fn MPSKeyedUnarchiver::new_with_device(@Metal.MTLDevice) -> Self?
 pub fn MPSKeyedUnarchiver::not_equal(Self, Self) -> Bool
 pub fn MPSKeyedUnarchiver::output(Self, &Logger) -> Unit
@@ -15701,8 +15871,11 @@ pub fn MPSKeyedUnarchiver::static_class() -> @Objc2Runtime.Class?
 pub fn MPSKeyedUnarchiver::superclass() -> @Objc2Runtime.Class
 pub fn MPSKeyedUnarchiver::tap(Self, (Self) -> Unit) -> Self
 pub fn MPSKeyedUnarchiver::to_string(Self) -> String
+#deprecated
 pub fn MPSKeyedUnarchiver::unarchive_object_with_data(@Foundation.NSData, device~ : @Metal.MTLDevice) -> @Foundation.NSObject?
+#deprecated
 pub fn[S : @Foundation.ToNSString] MPSKeyedUnarchiver::unarchive_object_with_file(S, device~ : @Metal.MTLDevice) -> @Foundation.NSObject?
+#deprecated
 pub fn MPSKeyedUnarchiver::unarchive_top_level_object_with_data(@Foundation.NSData, device~ : @Metal.MTLDevice) -> @Foundation.NSObject raise @Objc2Runtime.CocoaError
 pub fn MPSKeyedUnarchiver::unarchived_array_of_objects_of_class(@Objc2Runtime.Class, from_data~ : @Foundation.NSData) -> @Foundation.NSArray raise @Objc2Runtime.CocoaError
 pub fn MPSKeyedUnarchiver::unarchived_array_of_objects_of_classes(@Foundation.NSSet, from_data~ : @Foundation.NSData) -> @Foundation.NSArray raise @Objc2Runtime.CocoaError
@@ -18146,17 +18319,27 @@ pub fn MPSNDArrayBinaryKernel::new_with_coder_device(@Foundation.NSCoder, @Metal
 pub fn MPSNDArrayBinaryKernel::new_with_device(@Metal.MTLDevice) -> Self
 pub fn MPSNDArrayBinaryKernel::not_equal(Self, Self) -> Bool
 pub fn MPSNDArrayBinaryKernel::output(Self, &Logger) -> Unit
+#deprecated
 pub fn MPSNDArrayBinaryKernel::primary_dilation_rates(Self) -> (UInt64, UInt64, UInt64, UInt64, UInt64, UInt64, UInt64, UInt64, UInt64, UInt64, UInt64, UInt64, UInt64, UInt64, UInt64, UInt64)
+#deprecated
 pub fn MPSNDArrayBinaryKernel::primary_edge_mode(Self) -> MPSImageEdgeMode
+#deprecated
 pub fn MPSNDArrayBinaryKernel::primary_kernel_sizes(Self) -> (UInt64, UInt64, UInt64, UInt64, UInt64, UInt64, UInt64, UInt64, UInt64, UInt64, UInt64, UInt64, UInt64, UInt64, UInt64, UInt64)
+#deprecated
 pub fn MPSNDArrayBinaryKernel::primary_offsets(Self) -> (Int64, Int64, Int64, Int64, Int64, Int64, Int64, Int64, Int64, Int64, Int64, Int64, Int64, Int64, Int64, Int64)
+#deprecated
 pub fn MPSNDArrayBinaryKernel::primary_strides(Self) -> (Int64, Int64, Int64, Int64, Int64, Int64, Int64, Int64, Int64, Int64, Int64, Int64, Int64, Int64, Int64, Int64)
 pub fn MPSNDArrayBinaryKernel::resolve_class_method(@Objc2Runtime.Sel) -> Bool
 pub fn MPSNDArrayBinaryKernel::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+#deprecated
 pub fn MPSNDArrayBinaryKernel::secondary_dilation_rates(Self) -> (UInt64, UInt64, UInt64, UInt64, UInt64, UInt64, UInt64, UInt64, UInt64, UInt64, UInt64, UInt64, UInt64, UInt64, UInt64, UInt64)
+#deprecated
 pub fn MPSNDArrayBinaryKernel::secondary_edge_mode(Self) -> MPSImageEdgeMode
+#deprecated
 pub fn MPSNDArrayBinaryKernel::secondary_kernel_sizes(Self) -> (UInt64, UInt64, UInt64, UInt64, UInt64, UInt64, UInt64, UInt64, UInt64, UInt64, UInt64, UInt64, UInt64, UInt64, UInt64, UInt64)
+#deprecated
 pub fn MPSNDArrayBinaryKernel::secondary_offsets(Self) -> (Int64, Int64, Int64, Int64, Int64, Int64, Int64, Int64, Int64, Int64, Int64, Int64, Int64, Int64, Int64, Int64)
+#deprecated
 pub fn MPSNDArrayBinaryKernel::secondary_strides(Self) -> (Int64, Int64, Int64, Int64, Int64, Int64, Int64, Int64, Int64, Int64, Int64, Int64, Int64, Int64, Int64, Int64)
 pub fn[S : @Foundation.ToNSString] MPSNDArrayBinaryKernel::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
 pub fn MPSNDArrayBinaryKernel::set_version(Int64) -> Unit
@@ -19011,7 +19194,9 @@ pub fn MPSNDArrayMultiaryBase::debug_description() -> String?
 pub fn MPSNDArrayMultiaryBase::description() -> String?
 pub fn MPSNDArrayMultiaryBase::destination_array_allocator(Self) -> MPSNDArrayAllocator
 pub fn MPSNDArrayMultiaryBase::destination_array_descriptor_for_source_arrays(Self, @Foundation.NSArrayOf[MPSNDArray], source_state? : MPSState) -> MPSNDArrayDescriptor
+#deprecated
 pub fn MPSNDArrayMultiaryBase::dilation_rates_for_source_index(Self, UInt64) -> (UInt64, UInt64, UInt64, UInt64, UInt64, UInt64, UInt64, UInt64, UInt64, UInt64, UInt64, UInt64, UInt64, UInt64, UInt64, UInt64)
+#deprecated
 pub fn MPSNDArrayMultiaryBase::edge_mode_at_source_index(Self, UInt64) -> MPSImageEdgeMode
 pub fn MPSNDArrayMultiaryBase::encode_with_coder(Self, @Foundation.NSCoder) -> Unit
 pub fn MPSNDArrayMultiaryBase::equal(Self, Self) -> Bool
@@ -19026,6 +19211,7 @@ pub fn MPSNDArrayMultiaryBase::initialize() -> Unit
 pub fn MPSNDArrayMultiaryBase::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
 pub fn MPSNDArrayMultiaryBase::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
 pub fn MPSNDArrayMultiaryBase::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+#deprecated
 pub fn MPSNDArrayMultiaryBase::kernel_sizes_for_source_index(Self, UInt64) -> (UInt64, UInt64, UInt64, UInt64, UInt64, UInt64, UInt64, UInt64, UInt64, UInt64, UInt64, UInt64, UInt64, UInt64, UInt64, UInt64)
 pub fn[S : @Foundation.ToNSString] MPSNDArrayMultiaryBase::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
 pub fn MPSNDArrayMultiaryBase::load() -> Unit
@@ -19034,6 +19220,7 @@ pub fn MPSNDArrayMultiaryBase::new_with_coder(@Foundation.NSCoder) -> Self?
 pub fn MPSNDArrayMultiaryBase::new_with_coder_device(@Foundation.NSCoder, @Metal.MTLDevice) -> Self
 pub fn MPSNDArrayMultiaryBase::new_with_device(@Metal.MTLDevice, source_count~ : UInt64) -> Self
 pub fn MPSNDArrayMultiaryBase::not_equal(Self, Self) -> Bool
+#deprecated
 pub fn MPSNDArrayMultiaryBase::offsets_at_source_index(Self, UInt64) -> (Int64, Int64, Int64, Int64, Int64, Int64, Int64, Int64, Int64, Int64, Int64, Int64, Int64, Int64, Int64, Int64)
 pub fn MPSNDArrayMultiaryBase::output(Self, &Logger) -> Unit
 pub fn MPSNDArrayMultiaryBase::resolve_class_method(@Objc2Runtime.Sel) -> Bool
@@ -19043,6 +19230,7 @@ pub fn MPSNDArrayMultiaryBase::set_destination_array_allocator(Self, MPSNDArrayA
 pub fn[S : @Foundation.ToNSString] MPSNDArrayMultiaryBase::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
 pub fn MPSNDArrayMultiaryBase::set_version(Int64) -> Unit
 pub fn MPSNDArrayMultiaryBase::static_class() -> @Objc2Runtime.Class?
+#deprecated
 pub fn MPSNDArrayMultiaryBase::strides_for_source_index(Self, UInt64) -> (Int64, Int64, Int64, Int64, Int64, Int64, Int64, Int64, Int64, Int64, Int64, Int64, Int64, Int64, Int64, Int64)
 pub fn MPSNDArrayMultiaryBase::superclass() -> @Objc2Runtime.Class
 pub fn MPSNDArrayMultiaryBase::supports_secure_coding() -> Bool
@@ -19594,7 +19782,9 @@ pub fn MPSNDArrayUnaryKernel::class_for_keyed_unarchiver() -> @Objc2Runtime.Clas
 pub fn MPSNDArrayUnaryKernel::conforms_to_protocol(@Foundation.NSObject) -> Bool
 pub fn MPSNDArrayUnaryKernel::debug_description() -> String?
 pub fn MPSNDArrayUnaryKernel::description() -> String?
+#deprecated
 pub fn MPSNDArrayUnaryKernel::dilation_rates(Self) -> (UInt64, UInt64, UInt64, UInt64, UInt64, UInt64, UInt64, UInt64, UInt64, UInt64, UInt64, UInt64, UInt64, UInt64, UInt64, UInt64)
+#deprecated
 pub fn MPSNDArrayUnaryKernel::edge_mode(Self) -> MPSImageEdgeMode
 pub fn MPSNDArrayUnaryKernel::encode_to_command_buffer(Self, @Metal.MTLCommandBuffer, source_array~ : MPSNDArray) -> MPSNDArray
 pub fn MPSNDArrayUnaryKernel::encode_to_command_buffer_source_array_destination_array(Self, @Metal.MTLCommandBuffer, MPSNDArray, MPSNDArray) -> Unit
@@ -19614,6 +19804,7 @@ pub fn MPSNDArrayUnaryKernel::initialize() -> Unit
 pub fn MPSNDArrayUnaryKernel::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
 pub fn MPSNDArrayUnaryKernel::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
 pub fn MPSNDArrayUnaryKernel::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+#deprecated
 pub fn MPSNDArrayUnaryKernel::kernel_sizes(Self) -> (UInt64, UInt64, UInt64, UInt64, UInt64, UInt64, UInt64, UInt64, UInt64, UInt64, UInt64, UInt64, UInt64, UInt64, UInt64, UInt64)
 pub fn[S : @Foundation.ToNSString] MPSNDArrayUnaryKernel::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
 pub fn MPSNDArrayUnaryKernel::load() -> Unit
@@ -19622,6 +19813,7 @@ pub fn MPSNDArrayUnaryKernel::new_with_coder(@Foundation.NSCoder) -> Self?
 pub fn MPSNDArrayUnaryKernel::new_with_coder_device(@Foundation.NSCoder, @Metal.MTLDevice) -> Self
 pub fn MPSNDArrayUnaryKernel::new_with_device(@Metal.MTLDevice) -> Self
 pub fn MPSNDArrayUnaryKernel::not_equal(Self, Self) -> Bool
+#deprecated
 pub fn MPSNDArrayUnaryKernel::offsets(Self) -> (Int64, Int64, Int64, Int64, Int64, Int64, Int64, Int64, Int64, Int64, Int64, Int64, Int64, Int64, Int64, Int64)
 pub fn MPSNDArrayUnaryKernel::output(Self, &Logger) -> Unit
 pub fn MPSNDArrayUnaryKernel::resolve_class_method(@Objc2Runtime.Sel) -> Bool
@@ -19629,6 +19821,7 @@ pub fn MPSNDArrayUnaryKernel::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
 pub fn[S : @Foundation.ToNSString] MPSNDArrayUnaryKernel::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
 pub fn MPSNDArrayUnaryKernel::set_version(Int64) -> Unit
 pub fn MPSNDArrayUnaryKernel::static_class() -> @Objc2Runtime.Class?
+#deprecated
 pub fn MPSNDArrayUnaryKernel::strides(Self) -> (Int64, Int64, Int64, Int64, Int64, Int64, Int64, Int64, Int64, Int64, Int64, Int64, Int64, Int64, Int64, Int64)
 pub fn MPSNDArrayUnaryKernel::superclass() -> @Objc2Runtime.Class
 pub fn MPSNDArrayUnaryKernel::supports_secure_coding() -> Bool
@@ -21334,6 +21527,7 @@ pub fn MPSNNGraph::execute_async_with_source_images(Self, @Foundation.NSArrayOf[
 pub fn MPSNNGraph::execute_async_with_source_images_raw(Self, @Foundation.NSArrayOf[MPSImage], @Objc2Runtime.Block) -> MPSImage
 pub fn MPSNNGraph::format(Self) -> MPSImageFeatureChannelFormat
 pub fn MPSNNGraph::from_object(@Objc2Runtime.Object) -> Self
+#deprecated
 pub fn MPSNNGraph::graph_with_device(@Metal.MTLDevice, result_image~ : MPSNNImageNode) -> Self?
 pub fn MPSNNGraph::graph_with_device_result_image_result_image_is_needed(@Metal.MTLDevice, MPSNNImageNode, Bool) -> Self?
 pub fn MPSNNGraph::graph_with_device_result_images_results_are_needed(@Metal.MTLDevice, @Foundation.NSArrayOf[MPSNNImageNode]) -> (Self?, Bool)
@@ -21342,6 +21536,7 @@ pub fn MPSNNGraph::hash_combine(Self, Hasher) -> Unit
 pub fn MPSNNGraph::init(Self) -> Self
 pub fn MPSNNGraph::init_with_coder(Self, @Foundation.NSCoder) -> Self?
 pub fn MPSNNGraph::init_with_coder_device(Self, @Foundation.NSCoder, @Metal.MTLDevice) -> Self?
+#deprecated
 pub fn MPSNNGraph::init_with_device(Self, @Metal.MTLDevice, result_image~ : MPSNNImageNode) -> Self?
 pub fn MPSNNGraph::init_with_device_result_image_result_image_is_needed(Self, @Metal.MTLDevice, MPSNNImageNode, Bool) -> Self?
 pub fn MPSNNGraph::init_with_device_result_images_results_are_needed(Self, @Metal.MTLDevice, @Foundation.NSArrayOf[MPSNNImageNode]) -> (Self?, Bool)
@@ -22960,15 +23155,19 @@ pub fn MPSNNReduceBinary::new_with_coder(@Foundation.NSCoder) -> Self?
 pub fn MPSNNReduceBinary::new_with_coder_device(@Foundation.NSCoder, @Metal.MTLDevice) -> Self?
 pub fn MPSNNReduceBinary::not_equal(Self, Self) -> Bool
 pub fn MPSNNReduceBinary::output(Self, &Logger) -> Unit
+#deprecated
 pub fn MPSNNReduceBinary::primary_offset(Self) -> (Int64, Int64, Int64)
 pub fn MPSNNReduceBinary::primary_source_clip_rect(Self) -> @Metal.MTLRegion
 pub fn MPSNNReduceBinary::resolve_class_method(@Objc2Runtime.Sel) -> Bool
 pub fn MPSNNReduceBinary::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+#deprecated
 pub fn MPSNNReduceBinary::secondary_offset(Self) -> (Int64, Int64, Int64)
 pub fn MPSNNReduceBinary::secondary_source_clip_rect(Self) -> @Metal.MTLRegion
 pub fn[S : @Foundation.ToNSString] MPSNNReduceBinary::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+#deprecated
 pub fn MPSNNReduceBinary::set_primary_offset(Self, (Int64, Int64, Int64)) -> Unit
 pub fn MPSNNReduceBinary::set_primary_source_clip_rect(Self, @Metal.MTLRegion) -> Unit
+#deprecated
 pub fn MPSNNReduceBinary::set_secondary_offset(Self, (Int64, Int64, Int64)) -> Unit
 pub fn MPSNNReduceBinary::set_secondary_source_clip_rect(Self, @Metal.MTLRegion) -> Unit
 pub fn MPSNNReduceBinary::set_version(Int64) -> Unit
@@ -24023,12 +24222,14 @@ pub fn MPSNNReduceUnary::new() -> Self
 pub fn MPSNNReduceUnary::new_with_coder(@Foundation.NSCoder) -> Self?
 pub fn MPSNNReduceUnary::new_with_coder_device(@Foundation.NSCoder, @Metal.MTLDevice) -> Self?
 pub fn MPSNNReduceUnary::not_equal(Self, Self) -> Bool
+#deprecated
 pub fn MPSNNReduceUnary::offset(Self) -> (Int64, Int64, Int64)
 pub fn MPSNNReduceUnary::output(Self, &Logger) -> Unit
 pub fn MPSNNReduceUnary::resolve_class_method(@Objc2Runtime.Sel) -> Bool
 pub fn MPSNNReduceUnary::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
 pub fn MPSNNReduceUnary::set_clip_rect_source(Self, @Metal.MTLRegion) -> Unit
 pub fn[S : @Foundation.ToNSString] MPSNNReduceUnary::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+#deprecated
 pub fn MPSNNReduceUnary::set_offset(Self, (Int64, Int64, Int64)) -> Unit
 pub fn MPSNNReduceUnary::set_version(Int64) -> Unit
 pub fn MPSNNReduceUnary::static_class() -> @Objc2Runtime.Class?
@@ -25621,8 +25822,10 @@ pub impl IsMPSNNUnaryReductionNode for MPSNNUnaryReductionNode
 pub impl @Objc2Runtime.ObjCObject for MPSNNUnaryReductionNode
 
 pub struct MPSPolygonAccelerationStructure(@Objc2Runtime.Object)
+#deprecated
 pub fn MPSPolygonAccelerationStructure::access_instance_variables_directly() -> Bool
 pub fn MPSPolygonAccelerationStructure::adopt(@Objc2Runtime.NullableObject) -> Self?
+#deprecated
 pub fn MPSPolygonAccelerationStructure::alloc() -> Self
 pub fn MPSPolygonAccelerationStructure::as_mpsaccelerationstructure(Self) -> MPSAccelerationStructure
 pub fn MPSPolygonAccelerationStructure::as_mpskernel(Self) -> MPSKernel
@@ -25630,72 +25833,130 @@ pub fn MPSPolygonAccelerationStructure::as_mpspolygonaccelerationstructure(Self)
 pub fn MPSPolygonAccelerationStructure::as_nsobject(Self) -> @Foundation.NSObject
 pub fn MPSPolygonAccelerationStructure::as_nssecurecoding(Self) -> @Foundation.NSSecureCoding
 pub fn MPSPolygonAccelerationStructure::as_object(Self) -> @Objc2Runtime.Object
+#deprecated
 pub fn[S : @Foundation.ToNSString] MPSPolygonAccelerationStructure::automatically_notifies_observers_for_key(S) -> Bool
+#deprecated
 pub fn MPSPolygonAccelerationStructure::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+#deprecated
 pub fn MPSPolygonAccelerationStructure::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
 pub fn[S : @Objc2Runtime.ObjCObject] MPSPolygonAccelerationStructure::cast(S) -> Self?
+#deprecated
 pub fn MPSPolygonAccelerationStructure::class() -> @Objc2Runtime.Class
+#deprecated
 pub fn MPSPolygonAccelerationStructure::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+#deprecated
 pub fn MPSPolygonAccelerationStructure::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+#deprecated
 pub fn MPSPolygonAccelerationStructure::conforms_to_protocol(@Foundation.NSObject) -> Bool
+#deprecated
 pub fn MPSPolygonAccelerationStructure::debug_description() -> String?
+#deprecated
 pub fn MPSPolygonAccelerationStructure::description() -> String?
 pub fn MPSPolygonAccelerationStructure::equal(Self, Self) -> Bool
 pub fn MPSPolygonAccelerationStructure::from_object(@Objc2Runtime.Object) -> Self
+#deprecated
 pub fn MPSPolygonAccelerationStructure::hash() -> UInt64
 pub fn MPSPolygonAccelerationStructure::hash_combine(Self, Hasher) -> Unit
+#deprecated
 pub fn MPSPolygonAccelerationStructure::index_buffer(Self) -> @Metal.MTLBuffer?
+#deprecated
 pub fn MPSPolygonAccelerationStructure::index_buffer_offset(Self) -> UInt64
+#deprecated
 pub fn MPSPolygonAccelerationStructure::index_type(Self) -> MPSDataType
+#deprecated
 pub fn MPSPolygonAccelerationStructure::init(Self) -> Self
+#deprecated
 pub fn MPSPolygonAccelerationStructure::init_with_coder(Self, @Foundation.NSCoder) -> Self?
+#deprecated
 pub fn MPSPolygonAccelerationStructure::init_with_coder_device(Self, @Foundation.NSCoder, @Metal.MTLDevice) -> Self?
+#deprecated
 pub fn MPSPolygonAccelerationStructure::init_with_coder_group(Self, @Foundation.NSCoder, MPSAccelerationStructureGroup) -> Self?
+#deprecated
 pub fn MPSPolygonAccelerationStructure::init_with_device(Self, @Metal.MTLDevice) -> Self
+#deprecated
 pub fn MPSPolygonAccelerationStructure::init_with_group(Self, MPSAccelerationStructureGroup) -> Self
+#deprecated
 pub fn MPSPolygonAccelerationStructure::initialize() -> Unit
+#deprecated
 pub fn MPSPolygonAccelerationStructure::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+#deprecated
 pub fn MPSPolygonAccelerationStructure::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+#deprecated
 pub fn MPSPolygonAccelerationStructure::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+#deprecated
 pub fn[S : @Foundation.ToNSString] MPSPolygonAccelerationStructure::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+#deprecated
 pub fn MPSPolygonAccelerationStructure::load() -> Unit
+#deprecated
 pub fn MPSPolygonAccelerationStructure::mask_buffer(Self) -> @Metal.MTLBuffer?
+#deprecated
 pub fn MPSPolygonAccelerationStructure::mask_buffer_offset(Self) -> UInt64
+#deprecated
 pub fn MPSPolygonAccelerationStructure::new() -> Self
+#deprecated
 pub fn MPSPolygonAccelerationStructure::new_with_coder(@Foundation.NSCoder) -> Self?
+#deprecated
 pub fn MPSPolygonAccelerationStructure::new_with_coder_device(@Foundation.NSCoder, @Metal.MTLDevice) -> Self?
+#deprecated
 pub fn MPSPolygonAccelerationStructure::new_with_coder_group(@Foundation.NSCoder, MPSAccelerationStructureGroup) -> Self?
+#deprecated
 pub fn MPSPolygonAccelerationStructure::new_with_device(@Metal.MTLDevice) -> Self
+#deprecated
 pub fn MPSPolygonAccelerationStructure::new_with_group(MPSAccelerationStructureGroup) -> Self
 pub fn MPSPolygonAccelerationStructure::not_equal(Self, Self) -> Bool
 pub fn MPSPolygonAccelerationStructure::output(Self, &Logger) -> Unit
+#deprecated
 pub fn MPSPolygonAccelerationStructure::polygon_buffers(Self) -> @Foundation.NSArrayOf[MPSPolygonBuffer]?
+#deprecated
 pub fn MPSPolygonAccelerationStructure::polygon_count(Self) -> UInt64
+#deprecated
 pub fn MPSPolygonAccelerationStructure::polygon_type(Self) -> MPSPolygonType
+#deprecated
 pub fn MPSPolygonAccelerationStructure::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+#deprecated
 pub fn MPSPolygonAccelerationStructure::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+#deprecated
 pub fn MPSPolygonAccelerationStructure::set_index_buffer(Self, @Metal.MTLBuffer?) -> Unit
+#deprecated
 pub fn MPSPolygonAccelerationStructure::set_index_buffer_offset(Self, UInt64) -> Unit
+#deprecated
 pub fn MPSPolygonAccelerationStructure::set_index_type(Self, MPSDataType) -> Unit
+#deprecated
 pub fn[S : @Foundation.ToNSString] MPSPolygonAccelerationStructure::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+#deprecated
 pub fn MPSPolygonAccelerationStructure::set_mask_buffer(Self, @Metal.MTLBuffer?) -> Unit
+#deprecated
 pub fn MPSPolygonAccelerationStructure::set_mask_buffer_offset(Self, UInt64) -> Unit
+#deprecated
 pub fn MPSPolygonAccelerationStructure::set_polygon_buffers(Self, @Foundation.NSArrayOf[MPSPolygonBuffer]?) -> Unit
+#deprecated
 pub fn MPSPolygonAccelerationStructure::set_polygon_count(Self, UInt64) -> Unit
+#deprecated
 pub fn MPSPolygonAccelerationStructure::set_polygon_type(Self, MPSPolygonType) -> Unit
+#deprecated
 pub fn MPSPolygonAccelerationStructure::set_version(Int64) -> Unit
+#deprecated
 pub fn MPSPolygonAccelerationStructure::set_vertex_buffer(Self, @Metal.MTLBuffer?) -> Unit
+#deprecated
 pub fn MPSPolygonAccelerationStructure::set_vertex_buffer_offset(Self, UInt64) -> Unit
+#deprecated
 pub fn MPSPolygonAccelerationStructure::set_vertex_stride(Self, UInt64) -> Unit
 pub fn MPSPolygonAccelerationStructure::static_class() -> @Objc2Runtime.Class?
+#deprecated
 pub fn MPSPolygonAccelerationStructure::superclass() -> @Objc2Runtime.Class
+#deprecated
 pub fn MPSPolygonAccelerationStructure::supports_secure_coding() -> Bool
 pub fn MPSPolygonAccelerationStructure::tap(Self, (Self) -> Unit) -> Self
 pub fn MPSPolygonAccelerationStructure::to_string(Self) -> String
+#deprecated
 pub fn MPSPolygonAccelerationStructure::use_stored_accessor() -> Bool
+#deprecated
 pub fn MPSPolygonAccelerationStructure::version() -> Int64
+#deprecated
 pub fn MPSPolygonAccelerationStructure::vertex_buffer(Self) -> @Metal.MTLBuffer?
+#deprecated
 pub fn MPSPolygonAccelerationStructure::vertex_buffer_offset(Self) -> UInt64
+#deprecated
 pub fn MPSPolygonAccelerationStructure::vertex_stride(Self) -> UInt64
 pub impl Eq for MPSPolygonAccelerationStructure
 pub impl Hash for MPSPolygonAccelerationStructure
@@ -25707,64 +25968,109 @@ pub impl IsMPSPolygonAccelerationStructure for MPSPolygonAccelerationStructure
 pub impl @Objc2Runtime.ObjCObject for MPSPolygonAccelerationStructure
 
 pub struct MPSPolygonBuffer(@Objc2Runtime.Object)
+#deprecated
 pub fn MPSPolygonBuffer::access_instance_variables_directly() -> Bool
 pub fn MPSPolygonBuffer::adopt(@Objc2Runtime.NullableObject) -> Self?
+#deprecated
 pub fn MPSPolygonBuffer::alloc() -> Self
 pub fn MPSPolygonBuffer::as_mpspolygonbuffer(Self) -> Self
 pub fn MPSPolygonBuffer::as_nsobject(Self) -> @Foundation.NSObject
 pub fn MPSPolygonBuffer::as_nssecurecoding(Self) -> @Foundation.NSSecureCoding
 pub fn MPSPolygonBuffer::as_object(Self) -> @Objc2Runtime.Object
+#deprecated
 pub fn[S : @Foundation.ToNSString] MPSPolygonBuffer::automatically_notifies_observers_for_key(S) -> Bool
+#deprecated
 pub fn MPSPolygonBuffer::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+#deprecated
 pub fn MPSPolygonBuffer::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
 pub fn[S : @Objc2Runtime.ObjCObject] MPSPolygonBuffer::cast(S) -> Self?
+#deprecated
 pub fn MPSPolygonBuffer::class() -> @Objc2Runtime.Class
+#deprecated
 pub fn MPSPolygonBuffer::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+#deprecated
 pub fn MPSPolygonBuffer::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+#deprecated
 pub fn MPSPolygonBuffer::conforms_to_protocol(@Foundation.NSObject) -> Bool
+#deprecated
 pub fn MPSPolygonBuffer::debug_description() -> String?
+#deprecated
 pub fn MPSPolygonBuffer::description() -> String?
 pub fn MPSPolygonBuffer::equal(Self, Self) -> Bool
 pub fn MPSPolygonBuffer::from_object(@Objc2Runtime.Object) -> Self
+#deprecated
 pub fn MPSPolygonBuffer::hash() -> UInt64
 pub fn MPSPolygonBuffer::hash_combine(Self, Hasher) -> Unit
+#deprecated
 pub fn MPSPolygonBuffer::index_buffer(Self) -> @Metal.MTLBuffer?
+#deprecated
 pub fn MPSPolygonBuffer::index_buffer_offset(Self) -> UInt64
+#deprecated
 pub fn MPSPolygonBuffer::init(Self) -> Self
+#deprecated
 pub fn MPSPolygonBuffer::init_with_coder(Self, @Foundation.NSCoder) -> Self?
+#deprecated
 pub fn MPSPolygonBuffer::initialize() -> Unit
+#deprecated
 pub fn MPSPolygonBuffer::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+#deprecated
 pub fn MPSPolygonBuffer::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+#deprecated
 pub fn MPSPolygonBuffer::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+#deprecated
 pub fn[S : @Foundation.ToNSString] MPSPolygonBuffer::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+#deprecated
 pub fn MPSPolygonBuffer::load() -> Unit
+#deprecated
 pub fn MPSPolygonBuffer::mask_buffer(Self) -> @Metal.MTLBuffer?
+#deprecated
 pub fn MPSPolygonBuffer::mask_buffer_offset(Self) -> UInt64
+#deprecated
 pub fn MPSPolygonBuffer::new() -> Self
+#deprecated
 pub fn MPSPolygonBuffer::new_with_coder(@Foundation.NSCoder) -> Self?
 pub fn MPSPolygonBuffer::not_equal(Self, Self) -> Bool
 pub fn MPSPolygonBuffer::output(Self, &Logger) -> Unit
+#deprecated
 pub fn MPSPolygonBuffer::polygon_buffer() -> Self
+#deprecated
 pub fn MPSPolygonBuffer::polygon_count(Self) -> UInt64
+#deprecated
 pub fn MPSPolygonBuffer::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+#deprecated
 pub fn MPSPolygonBuffer::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+#deprecated
 pub fn MPSPolygonBuffer::set_index_buffer(Self, @Metal.MTLBuffer?) -> Unit
+#deprecated
 pub fn MPSPolygonBuffer::set_index_buffer_offset(Self, UInt64) -> Unit
+#deprecated
 pub fn[S : @Foundation.ToNSString] MPSPolygonBuffer::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+#deprecated
 pub fn MPSPolygonBuffer::set_mask_buffer(Self, @Metal.MTLBuffer?) -> Unit
+#deprecated
 pub fn MPSPolygonBuffer::set_mask_buffer_offset(Self, UInt64) -> Unit
+#deprecated
 pub fn MPSPolygonBuffer::set_polygon_count(Self, UInt64) -> Unit
+#deprecated
 pub fn MPSPolygonBuffer::set_version(Int64) -> Unit
+#deprecated
 pub fn MPSPolygonBuffer::set_vertex_buffer(Self, @Metal.MTLBuffer?) -> Unit
+#deprecated
 pub fn MPSPolygonBuffer::set_vertex_buffer_offset(Self, UInt64) -> Unit
 pub fn MPSPolygonBuffer::static_class() -> @Objc2Runtime.Class?
+#deprecated
 pub fn MPSPolygonBuffer::superclass() -> @Objc2Runtime.Class
+#deprecated
 pub fn MPSPolygonBuffer::supports_secure_coding() -> Bool
 pub fn MPSPolygonBuffer::tap(Self, (Self) -> Unit) -> Self
 pub fn MPSPolygonBuffer::to_string(Self) -> String
+#deprecated
 pub fn MPSPolygonBuffer::use_stored_accessor() -> Bool
+#deprecated
 pub fn MPSPolygonBuffer::version() -> Int64
+#deprecated
 pub fn MPSPolygonBuffer::vertex_buffer(Self) -> @Metal.MTLBuffer?
+#deprecated
 pub fn MPSPolygonBuffer::vertex_buffer_offset(Self) -> UInt64
 pub impl Eq for MPSPolygonBuffer
 pub impl Hash for MPSPolygonBuffer
@@ -25874,8 +26180,10 @@ pub impl Show for MPSPurgeableState
 pub impl @Objc2Runtime.CEnum for MPSPurgeableState
 
 pub struct MPSQuadrilateralAccelerationStructure(@Objc2Runtime.Object)
+#deprecated
 pub fn MPSQuadrilateralAccelerationStructure::access_instance_variables_directly() -> Bool
 pub fn MPSQuadrilateralAccelerationStructure::adopt(@Objc2Runtime.NullableObject) -> Self?
+#deprecated
 pub fn MPSQuadrilateralAccelerationStructure::alloc() -> Self
 pub fn MPSQuadrilateralAccelerationStructure::as_mpsaccelerationstructure(Self) -> MPSAccelerationStructure
 pub fn MPSQuadrilateralAccelerationStructure::as_mpskernel(Self) -> MPSKernel
@@ -25884,52 +26192,90 @@ pub fn MPSQuadrilateralAccelerationStructure::as_mpsquadrilateralaccelerationstr
 pub fn MPSQuadrilateralAccelerationStructure::as_nsobject(Self) -> @Foundation.NSObject
 pub fn MPSQuadrilateralAccelerationStructure::as_nssecurecoding(Self) -> @Foundation.NSSecureCoding
 pub fn MPSQuadrilateralAccelerationStructure::as_object(Self) -> @Objc2Runtime.Object
+#deprecated
 pub fn[S : @Foundation.ToNSString] MPSQuadrilateralAccelerationStructure::automatically_notifies_observers_for_key(S) -> Bool
+#deprecated
 pub fn MPSQuadrilateralAccelerationStructure::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+#deprecated
 pub fn MPSQuadrilateralAccelerationStructure::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
 pub fn[S : @Objc2Runtime.ObjCObject] MPSQuadrilateralAccelerationStructure::cast(S) -> Self?
+#deprecated
 pub fn MPSQuadrilateralAccelerationStructure::class() -> @Objc2Runtime.Class
+#deprecated
 pub fn MPSQuadrilateralAccelerationStructure::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+#deprecated
 pub fn MPSQuadrilateralAccelerationStructure::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+#deprecated
 pub fn MPSQuadrilateralAccelerationStructure::conforms_to_protocol(@Foundation.NSObject) -> Bool
+#deprecated
 pub fn MPSQuadrilateralAccelerationStructure::debug_description() -> String?
+#deprecated
 pub fn MPSQuadrilateralAccelerationStructure::description() -> String?
 pub fn MPSQuadrilateralAccelerationStructure::equal(Self, Self) -> Bool
 pub fn MPSQuadrilateralAccelerationStructure::from_object(@Objc2Runtime.Object) -> Self
+#deprecated
 pub fn MPSQuadrilateralAccelerationStructure::hash() -> UInt64
 pub fn MPSQuadrilateralAccelerationStructure::hash_combine(Self, Hasher) -> Unit
+#deprecated
 pub fn MPSQuadrilateralAccelerationStructure::init(Self) -> Self
+#deprecated
 pub fn MPSQuadrilateralAccelerationStructure::init_with_coder(Self, @Foundation.NSCoder) -> Self?
+#deprecated
 pub fn MPSQuadrilateralAccelerationStructure::init_with_coder_device(Self, @Foundation.NSCoder, @Metal.MTLDevice) -> Self?
+#deprecated
 pub fn MPSQuadrilateralAccelerationStructure::init_with_coder_group(Self, @Foundation.NSCoder, MPSAccelerationStructureGroup) -> Self?
+#deprecated
 pub fn MPSQuadrilateralAccelerationStructure::init_with_device(Self, @Metal.MTLDevice) -> Self
+#deprecated
 pub fn MPSQuadrilateralAccelerationStructure::init_with_group(Self, MPSAccelerationStructureGroup) -> Self
+#deprecated
 pub fn MPSQuadrilateralAccelerationStructure::initialize() -> Unit
+#deprecated
 pub fn MPSQuadrilateralAccelerationStructure::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+#deprecated
 pub fn MPSQuadrilateralAccelerationStructure::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+#deprecated
 pub fn MPSQuadrilateralAccelerationStructure::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+#deprecated
 pub fn[S : @Foundation.ToNSString] MPSQuadrilateralAccelerationStructure::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+#deprecated
 pub fn MPSQuadrilateralAccelerationStructure::load() -> Unit
+#deprecated
 pub fn MPSQuadrilateralAccelerationStructure::new() -> Self
+#deprecated
 pub fn MPSQuadrilateralAccelerationStructure::new_with_coder(@Foundation.NSCoder) -> Self?
+#deprecated
 pub fn MPSQuadrilateralAccelerationStructure::new_with_coder_device(@Foundation.NSCoder, @Metal.MTLDevice) -> Self?
+#deprecated
 pub fn MPSQuadrilateralAccelerationStructure::new_with_coder_group(@Foundation.NSCoder, MPSAccelerationStructureGroup) -> Self?
+#deprecated
 pub fn MPSQuadrilateralAccelerationStructure::new_with_device(@Metal.MTLDevice) -> Self
+#deprecated
 pub fn MPSQuadrilateralAccelerationStructure::new_with_group(MPSAccelerationStructureGroup) -> Self
 pub fn MPSQuadrilateralAccelerationStructure::not_equal(Self, Self) -> Bool
 pub fn MPSQuadrilateralAccelerationStructure::output(Self, &Logger) -> Unit
+#deprecated
 pub fn MPSQuadrilateralAccelerationStructure::quadrilateral_count(Self) -> UInt64
+#deprecated
 pub fn MPSQuadrilateralAccelerationStructure::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+#deprecated
 pub fn MPSQuadrilateralAccelerationStructure::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+#deprecated
 pub fn[S : @Foundation.ToNSString] MPSQuadrilateralAccelerationStructure::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+#deprecated
 pub fn MPSQuadrilateralAccelerationStructure::set_quadrilateral_count(Self, UInt64) -> Unit
+#deprecated
 pub fn MPSQuadrilateralAccelerationStructure::set_version(Int64) -> Unit
 pub fn MPSQuadrilateralAccelerationStructure::static_class() -> @Objc2Runtime.Class?
+#deprecated
 pub fn MPSQuadrilateralAccelerationStructure::superclass() -> @Objc2Runtime.Class
+#deprecated
 pub fn MPSQuadrilateralAccelerationStructure::supports_secure_coding() -> Bool
 pub fn MPSQuadrilateralAccelerationStructure::tap(Self, (Self) -> Unit) -> Self
 pub fn MPSQuadrilateralAccelerationStructure::to_string(Self) -> String
+#deprecated
 pub fn MPSQuadrilateralAccelerationStructure::use_stored_accessor() -> Bool
+#deprecated
 pub fn MPSQuadrilateralAccelerationStructure::version() -> Int64
 pub impl Eq for MPSQuadrilateralAccelerationStructure
 pub impl Hash for MPSQuadrilateralAccelerationStructure
@@ -26587,84 +26933,148 @@ pub impl Show for MPSRayDataType
 pub impl @Objc2Runtime.CEnum for MPSRayDataType
 
 pub struct MPSRayIntersector(@Objc2Runtime.Object)
+#deprecated
 pub fn MPSRayIntersector::access_instance_variables_directly() -> Bool
 pub fn MPSRayIntersector::adopt(@Objc2Runtime.NullableObject) -> Self?
+#deprecated
 pub fn MPSRayIntersector::alloc() -> Self
 pub fn MPSRayIntersector::as_mpskernel(Self) -> MPSKernel
 pub fn MPSRayIntersector::as_mpsrayintersector(Self) -> Self
 pub fn MPSRayIntersector::as_nsobject(Self) -> @Foundation.NSObject
 pub fn MPSRayIntersector::as_nssecurecoding(Self) -> @Foundation.NSSecureCoding
 pub fn MPSRayIntersector::as_object(Self) -> @Objc2Runtime.Object
+#deprecated
 pub fn[S : @Foundation.ToNSString] MPSRayIntersector::automatically_notifies_observers_for_key(S) -> Bool
+#deprecated
 pub fn MPSRayIntersector::bounding_box_intersection_test_type(Self) -> MPSBoundingBoxIntersectionTestType
+#deprecated
 pub fn MPSRayIntersector::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+#deprecated
 pub fn MPSRayIntersector::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
 pub fn[S : @Objc2Runtime.ObjCObject] MPSRayIntersector::cast(S) -> Self?
+#deprecated
 pub fn MPSRayIntersector::class() -> @Objc2Runtime.Class
+#deprecated
 pub fn MPSRayIntersector::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+#deprecated
 pub fn MPSRayIntersector::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+#deprecated
 pub fn MPSRayIntersector::conforms_to_protocol(@Foundation.NSObject) -> Bool
+#deprecated
 pub fn MPSRayIntersector::cull_mode(Self) -> @Metal.MTLCullMode
+#deprecated
 pub fn MPSRayIntersector::debug_description() -> String?
+#deprecated
 pub fn MPSRayIntersector::description() -> String?
+#deprecated
 pub fn MPSRayIntersector::encode_intersection_to_command_buffer(Self, @Metal.MTLCommandBuffer, intersection_type~ : MPSIntersectionType, ray_texture~ : @Metal.MTLTexture, intersection_texture~ : @Metal.MTLTexture, acceleration_structure~ : MPSAccelerationStructure) -> Unit
+#deprecated
 pub fn MPSRayIntersector::encode_intersection_to_command_buffer_intersection_type(Self, @Metal.MTLCommandBuffer, MPSIntersectionType, ray_buffer~ : @Metal.MTLBuffer, ray_buffer_offset~ : UInt64, intersection_buffer~ : @Metal.MTLBuffer, intersection_buffer_offset~ : UInt64, ray_count~ : UInt64, acceleration_structure~ : MPSAccelerationStructure) -> Unit
+#deprecated
 pub fn MPSRayIntersector::encode_intersection_to_command_buffer_intersection_type_ray_buffer(Self, @Metal.MTLCommandBuffer, MPSIntersectionType, @Metal.MTLBuffer, ray_buffer_offset~ : UInt64, intersection_buffer~ : @Metal.MTLBuffer, intersection_buffer_offset~ : UInt64, ray_count_buffer~ : @Metal.MTLBuffer, ray_count_buffer_offset~ : UInt64, acceleration_structure~ : MPSAccelerationStructure) -> Unit
+#deprecated
 pub fn MPSRayIntersector::encode_intersection_to_command_buffer_intersection_type_ray_buffer_ray_buffer_offset_ray_index_buffer_ray_index_buffer_offset_intersection_buffer_intersection_buffer_offset_ray_index_count_acceleration_structure(Self, @Metal.MTLCommandBuffer, MPSIntersectionType, @Metal.MTLBuffer, UInt64, @Metal.MTLBuffer, UInt64, @Metal.MTLBuffer, UInt64, UInt64, MPSAccelerationStructure) -> Unit
+#deprecated
 pub fn MPSRayIntersector::encode_intersection_to_command_buffer_intersection_type_ray_buffer_ray_buffer_offset_ray_index_buffer_ray_index_buffer_offset_intersection_buffer_intersection_buffer_offset_ray_index_count_buffer_ray_index_count_buffer_offset_acceleration_structure(Self, @Metal.MTLCommandBuffer, MPSIntersectionType, @Metal.MTLBuffer, UInt64, @Metal.MTLBuffer, UInt64, @Metal.MTLBuffer, UInt64, @Metal.MTLBuffer, UInt64, MPSAccelerationStructure) -> Unit
+#deprecated
 pub fn MPSRayIntersector::encode_with_coder(Self, @Foundation.NSCoder) -> Unit
 pub fn MPSRayIntersector::equal(Self, Self) -> Bool
 pub fn MPSRayIntersector::from_object(@Objc2Runtime.Object) -> Self
+#deprecated
 pub fn MPSRayIntersector::front_facing_winding(Self) -> @Metal.MTLWinding
+#deprecated
 pub fn MPSRayIntersector::hash() -> UInt64
 pub fn MPSRayIntersector::hash_combine(Self, Hasher) -> Unit
+#deprecated
 pub fn MPSRayIntersector::init_with_coder(Self, @Foundation.NSCoder) -> Self?
+#deprecated
 pub fn MPSRayIntersector::init_with_coder_device(Self, @Foundation.NSCoder, @Metal.MTLDevice) -> Self?
+#deprecated
 pub fn MPSRayIntersector::init_with_device(Self, @Metal.MTLDevice) -> Self
+#deprecated
 pub fn MPSRayIntersector::initialize() -> Unit
+#deprecated
 pub fn MPSRayIntersector::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+#deprecated
 pub fn MPSRayIntersector::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+#deprecated
 pub fn MPSRayIntersector::intersection_data_type(Self) -> MPSIntersectionDataType
+#deprecated
 pub fn MPSRayIntersector::intersection_stride(Self) -> UInt64
+#deprecated
 pub fn MPSRayIntersector::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+#deprecated
 pub fn[S : @Foundation.ToNSString] MPSRayIntersector::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+#deprecated
 pub fn MPSRayIntersector::load() -> Unit
+#deprecated
 pub fn MPSRayIntersector::new() -> Self
+#deprecated
 pub fn MPSRayIntersector::new_with_coder(@Foundation.NSCoder) -> Self?
+#deprecated
 pub fn MPSRayIntersector::new_with_coder_device(@Foundation.NSCoder, @Metal.MTLDevice) -> Self?
+#deprecated
 pub fn MPSRayIntersector::new_with_device(@Metal.MTLDevice) -> Self
 pub fn MPSRayIntersector::not_equal(Self, Self) -> Bool
 pub fn MPSRayIntersector::output(Self, &Logger) -> Unit
+#deprecated
 pub fn MPSRayIntersector::ray_data_type(Self) -> MPSRayDataType
+#deprecated
 pub fn MPSRayIntersector::ray_index_data_type(Self) -> MPSDataType
+#deprecated
 pub fn MPSRayIntersector::ray_mask(Self) -> UInt32
+#deprecated
 pub fn MPSRayIntersector::ray_mask_operator(Self) -> MPSRayMaskOperator
+#deprecated
 pub fn MPSRayIntersector::ray_mask_options(Self) -> @Objc2Runtime.Bitflags[MPSRayMaskOptions]
+#deprecated
 pub fn MPSRayIntersector::ray_stride(Self) -> UInt64
+#deprecated
 pub fn MPSRayIntersector::recommended_minimum_ray_batch_size_for_ray_count(Self, UInt64) -> UInt64
+#deprecated
 pub fn MPSRayIntersector::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+#deprecated
 pub fn MPSRayIntersector::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+#deprecated
 pub fn MPSRayIntersector::set_bounding_box_intersection_test_type(Self, MPSBoundingBoxIntersectionTestType) -> Unit
+#deprecated
 pub fn MPSRayIntersector::set_cull_mode(Self, @Metal.MTLCullMode) -> Unit
+#deprecated
 pub fn MPSRayIntersector::set_front_facing_winding(Self, @Metal.MTLWinding) -> Unit
+#deprecated
 pub fn MPSRayIntersector::set_intersection_data_type(Self, MPSIntersectionDataType) -> Unit
+#deprecated
 pub fn MPSRayIntersector::set_intersection_stride(Self, UInt64) -> Unit
+#deprecated
 pub fn[S : @Foundation.ToNSString] MPSRayIntersector::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+#deprecated
 pub fn MPSRayIntersector::set_ray_data_type(Self, MPSRayDataType) -> Unit
+#deprecated
 pub fn MPSRayIntersector::set_ray_index_data_type(Self, MPSDataType) -> Unit
+#deprecated
 pub fn MPSRayIntersector::set_ray_mask(Self, UInt32) -> Unit
+#deprecated
 pub fn MPSRayIntersector::set_ray_mask_operator(Self, MPSRayMaskOperator) -> Unit
+#deprecated
 pub fn MPSRayIntersector::set_ray_mask_options(Self, @Objc2Runtime.Bitflags[MPSRayMaskOptions]) -> Unit
+#deprecated
 pub fn MPSRayIntersector::set_ray_stride(Self, UInt64) -> Unit
+#deprecated
 pub fn MPSRayIntersector::set_triangle_intersection_test_type(Self, MPSTriangleIntersectionTestType) -> Unit
+#deprecated
 pub fn MPSRayIntersector::set_version(Int64) -> Unit
 pub fn MPSRayIntersector::static_class() -> @Objc2Runtime.Class?
+#deprecated
 pub fn MPSRayIntersector::superclass() -> @Objc2Runtime.Class
+#deprecated
 pub fn MPSRayIntersector::supports_secure_coding() -> Bool
 pub fn MPSRayIntersector::tap(Self, (Self) -> Unit) -> Self
 pub fn MPSRayIntersector::to_string(Self) -> String
+#deprecated
 pub fn MPSRayIntersector::triangle_intersection_test_type(Self) -> MPSTriangleIntersectionTestType
+#deprecated
 pub fn MPSRayIntersector::use_stored_accessor() -> Bool
+#deprecated
 pub fn MPSRayIntersector::version() -> Int64
 pub impl Eq for MPSRayIntersector
 pub impl Hash for MPSRayIntersector
@@ -26994,6 +27404,7 @@ pub fn MPSState::output(Self, &Logger) -> Unit
 pub fn MPSState::read_count(Self) -> UInt64
 pub fn MPSState::resolve_class_method(@Objc2Runtime.Sel) -> Bool
 pub fn MPSState::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+#deprecated
 pub fn MPSState::resource(Self) -> @Metal.MTLResource?
 pub fn MPSState::resource_at_index(Self, UInt64, allocate_memory~ : Bool) -> @Metal.MTLResource?
 pub fn MPSState::resource_count(Self) -> UInt64
@@ -27433,8 +27844,10 @@ pub impl Show for MPSTransformType
 pub impl @Objc2Runtime.CEnum for MPSTransformType
 
 pub struct MPSTriangleAccelerationStructure(@Objc2Runtime.Object)
+#deprecated
 pub fn MPSTriangleAccelerationStructure::access_instance_variables_directly() -> Bool
 pub fn MPSTriangleAccelerationStructure::adopt(@Objc2Runtime.NullableObject) -> Self?
+#deprecated
 pub fn MPSTriangleAccelerationStructure::alloc() -> Self
 pub fn MPSTriangleAccelerationStructure::as_mpsaccelerationstructure(Self) -> MPSAccelerationStructure
 pub fn MPSTriangleAccelerationStructure::as_mpskernel(Self) -> MPSKernel
@@ -27443,52 +27856,90 @@ pub fn MPSTriangleAccelerationStructure::as_mpstriangleaccelerationstructure(Sel
 pub fn MPSTriangleAccelerationStructure::as_nsobject(Self) -> @Foundation.NSObject
 pub fn MPSTriangleAccelerationStructure::as_nssecurecoding(Self) -> @Foundation.NSSecureCoding
 pub fn MPSTriangleAccelerationStructure::as_object(Self) -> @Objc2Runtime.Object
+#deprecated
 pub fn[S : @Foundation.ToNSString] MPSTriangleAccelerationStructure::automatically_notifies_observers_for_key(S) -> Bool
+#deprecated
 pub fn MPSTriangleAccelerationStructure::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+#deprecated
 pub fn MPSTriangleAccelerationStructure::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
 pub fn[S : @Objc2Runtime.ObjCObject] MPSTriangleAccelerationStructure::cast(S) -> Self?
+#deprecated
 pub fn MPSTriangleAccelerationStructure::class() -> @Objc2Runtime.Class
+#deprecated
 pub fn MPSTriangleAccelerationStructure::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+#deprecated
 pub fn MPSTriangleAccelerationStructure::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+#deprecated
 pub fn MPSTriangleAccelerationStructure::conforms_to_protocol(@Foundation.NSObject) -> Bool
+#deprecated
 pub fn MPSTriangleAccelerationStructure::debug_description() -> String?
+#deprecated
 pub fn MPSTriangleAccelerationStructure::description() -> String?
 pub fn MPSTriangleAccelerationStructure::equal(Self, Self) -> Bool
 pub fn MPSTriangleAccelerationStructure::from_object(@Objc2Runtime.Object) -> Self
+#deprecated
 pub fn MPSTriangleAccelerationStructure::hash() -> UInt64
 pub fn MPSTriangleAccelerationStructure::hash_combine(Self, Hasher) -> Unit
+#deprecated
 pub fn MPSTriangleAccelerationStructure::init(Self) -> Self
+#deprecated
 pub fn MPSTriangleAccelerationStructure::init_with_coder(Self, @Foundation.NSCoder) -> Self?
+#deprecated
 pub fn MPSTriangleAccelerationStructure::init_with_coder_device(Self, @Foundation.NSCoder, @Metal.MTLDevice) -> Self?
+#deprecated
 pub fn MPSTriangleAccelerationStructure::init_with_coder_group(Self, @Foundation.NSCoder, MPSAccelerationStructureGroup) -> Self?
+#deprecated
 pub fn MPSTriangleAccelerationStructure::init_with_device(Self, @Metal.MTLDevice) -> Self
+#deprecated
 pub fn MPSTriangleAccelerationStructure::init_with_group(Self, MPSAccelerationStructureGroup) -> Self
+#deprecated
 pub fn MPSTriangleAccelerationStructure::initialize() -> Unit
+#deprecated
 pub fn MPSTriangleAccelerationStructure::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+#deprecated
 pub fn MPSTriangleAccelerationStructure::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+#deprecated
 pub fn MPSTriangleAccelerationStructure::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+#deprecated
 pub fn[S : @Foundation.ToNSString] MPSTriangleAccelerationStructure::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+#deprecated
 pub fn MPSTriangleAccelerationStructure::load() -> Unit
+#deprecated
 pub fn MPSTriangleAccelerationStructure::new() -> Self
+#deprecated
 pub fn MPSTriangleAccelerationStructure::new_with_coder(@Foundation.NSCoder) -> Self?
+#deprecated
 pub fn MPSTriangleAccelerationStructure::new_with_coder_device(@Foundation.NSCoder, @Metal.MTLDevice) -> Self?
+#deprecated
 pub fn MPSTriangleAccelerationStructure::new_with_coder_group(@Foundation.NSCoder, MPSAccelerationStructureGroup) -> Self?
+#deprecated
 pub fn MPSTriangleAccelerationStructure::new_with_device(@Metal.MTLDevice) -> Self
+#deprecated
 pub fn MPSTriangleAccelerationStructure::new_with_group(MPSAccelerationStructureGroup) -> Self
 pub fn MPSTriangleAccelerationStructure::not_equal(Self, Self) -> Bool
 pub fn MPSTriangleAccelerationStructure::output(Self, &Logger) -> Unit
+#deprecated
 pub fn MPSTriangleAccelerationStructure::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+#deprecated
 pub fn MPSTriangleAccelerationStructure::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+#deprecated
 pub fn[S : @Foundation.ToNSString] MPSTriangleAccelerationStructure::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+#deprecated
 pub fn MPSTriangleAccelerationStructure::set_triangle_count(Self, UInt64) -> Unit
+#deprecated
 pub fn MPSTriangleAccelerationStructure::set_version(Int64) -> Unit
 pub fn MPSTriangleAccelerationStructure::static_class() -> @Objc2Runtime.Class?
+#deprecated
 pub fn MPSTriangleAccelerationStructure::superclass() -> @Objc2Runtime.Class
+#deprecated
 pub fn MPSTriangleAccelerationStructure::supports_secure_coding() -> Bool
 pub fn MPSTriangleAccelerationStructure::tap(Self, (Self) -> Unit) -> Self
 pub fn MPSTriangleAccelerationStructure::to_string(Self) -> String
+#deprecated
 pub fn MPSTriangleAccelerationStructure::triangle_count(Self) -> UInt64
+#deprecated
 pub fn MPSTriangleAccelerationStructure::use_stored_accessor() -> Bool
+#deprecated
 pub fn MPSTriangleAccelerationStructure::version() -> Int64
 pub impl Eq for MPSTriangleAccelerationStructure
 pub impl Hash for MPSTriangleAccelerationStructure

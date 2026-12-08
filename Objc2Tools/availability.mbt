@@ -181,6 +181,75 @@ fn avail_doc_key(key : String) -> String {
 }
 
 ///|
+/// Set when the declaration carries a platform-less `deprecated` attribute
+/// (`DEPRECATED_ATTRIBUTE`, `__deprecated_msg(…)`).
+fn depall_doc_key(key : String) -> String {
+  "depall:\{key}"
+}
+
+///|
+/// First `API_DEPRECATED("…", …)` / `deprecated("…")` message.
+fn depmsg_doc_key(key : String) -> String {
+  "depmsg:\{key}"
+}
+
+///|
+/// `translation-config.toml` platforms of the package being emitted
+/// (`macos`, `ios`, …). A declaration is deprecated outright only when it
+/// is deprecated on each of these that it is available on.
+let active_pkg_platforms : Ref[Array[String]] = { val: [], }
+
+///|
+pub fn set_avail_pkg_platforms(platforms : Array[String]) -> Unit {
+  active_pkg_platforms.val = platforms
+}
+
+///|
+/// Doc key (`class:…`, `method:…`, `fn:…`) → platforms whose slice
+/// declares it, and the platforms that have a slice at all. A declaration a
+/// parsed slice lacks (`#if TARGET_OS_OSX`, a macOS-only header) is not
+/// available there, whatever its attributes leave unsaid.
+let active_presence : Ref[Map[String, Array[String]]] = { val: Map([]), }
+
+///|
+let active_presence_platforms : Ref[Array[String]] = { val: [], }
+
+///|
+pub fn set_avail_presence(slices : Array[SliceIr]) -> Unit {
+  let m : Map[String, Array[String]] = Map([])
+  let plats : Array[String] = []
+  fn add(k : String, p : String) {
+    match m.get(k) {
+      Some(a) => if !a.contains(p) { a.push(p) }
+      None => m.set(k, [p])
+    }
+  }
+  for s in slices {
+    let p = s.target.config_key()
+    if !plats.contains(p) {
+      plats.push(p)
+    }
+    for c in s.ir.classes {
+      add(doc_key_class(c.name), p)
+      for meth in c.methods {
+        add(doc_key_method(c.name, meth.class_method, meth.selector), p)
+      }
+    }
+    for f in s.ir.functions {
+      if doc_key_fn_entry(f.name) is Some(k) {
+        add(k, p)
+      }
+    }
+  }
+  active_presence.val = m
+  active_presence_platforms.val = plats
+}
+
+///|
+/// `API_TO_BE_DEPRECATED` is version 100000: announced, not yet deprecated.
+const AVAIL_TO_BE_DEPRECATED : Int32 = 10000000
+
+///|
 /// `macos=150000,0,0;ios=…` → per-platform entries.
 fn parse_avail(text : String) -> Map[String, AvailEntry] {
   let out : Map[String, AvailEntry] = Map([])
@@ -225,8 +294,11 @@ fn merge_avail(a : String, b : String) -> String {
   let ma = parse_avail(a)
   let mb = parse_avail(b)
   for p, e in mb {
-    if !ma.contains(p) {
-      ma.set(p, e)
+    match ma.get(p) {
+      None => ma.set(p, e)
+      // A slice whose target clang reports the declaration deprecated on
+      // carries the deprecation the other slice's attribute lost.
+      Some(o) => if o.dep == 0 && e.dep != 0 { ma.set(p, { ..o, dep: e.dep, }) }
     }
   }
   avail_text(ma)
@@ -268,6 +340,19 @@ struct AvailReq {
   need : Array[Int32]
   /// Deprecated at the floor on every platform that has it.
   deprecated : String?
+  /// Deprecated in the SDK (any version), from `API_DEPRECATED` & co.
+  sdk_dep : SdkDep?
+}
+
+///|
+/// SDK deprecation of one declaration.
+struct SdkDep {
+  /// Deprecated on every package platform the declaration is available
+  /// on: the binding gets `#deprecated`. Otherwise doc text only.
+  full : Bool
+  /// `macOS 10.14`, … (empty for a platform-less `deprecated`).
+  platforms : Array[String]
+  message : String?
 }
 
 ///|
@@ -282,31 +367,143 @@ fn avail_req(
     Some(t) => parse_avail(t)
     None => Map([])
   }
+  let mut depall = docs.contains(depall_doc_key(key))
+  let mut depmsg = docs.get(depmsg_doc_key(key))
   match container {
-    Some(ck) =>
-      match docs.get(avail_doc_key(ck)) {
-        Some(t) =>
-          for p, e in parse_avail(t) {
-            match own.get(p) {
-              None => own.set(p, e)
-              Some(o) =>
-                if e.intro > o.intro {
-                  own.set(p, { ..o, intro: e.intro, })
-                }
-            }
-          }
-        None => ()
+    Some(ck) => {
+      // A member of a deprecated class is deprecated with it.
+      let cls = match docs.get(avail_doc_key(ck)) {
+        Some(t) => parse_avail(t)
+        None => Map([])
       }
+      for p, e in cls {
+        match own.get(p) {
+          None => own.set(p, e)
+          Some(o) => {
+            let intro = if e.intro > o.intro { e.intro } else { o.intro }
+            let dep = if o.dep == 0 { e.dep } else { o.dep }
+            own.set(p, { ..o, intro, dep, })
+          }
+        }
+      }
+      if docs.contains(depall_doc_key(ck)) {
+        depall = true
+      }
+      if depmsg is None {
+        depmsg = docs.get(depmsg_doc_key(ck))
+      }
+    }
     None => ()
   }
-  if own.is_empty() {
+  if own.is_empty() && !depall {
     return None
   }
-  avail_req_of(own)
+  // Members the emitter adds to a class (inherited `+load`, `-init`) have no
+  // slice entry of their own: they live where the class does.
+  let present = match active_presence.val.get(key) {
+    Some(p) => Some(p)
+    None =>
+      match container {
+        Some(ck) => active_presence.val.get(ck)
+        None => None
+      }
+  }
+  avail_req_of(own, depall~, depmsg~, present~)
 }
 
 ///|
-fn avail_req_of(own : Map[String, AvailEntry]) -> AvailReq? {
+/// SDK deprecation against the package platforms (`active_pkg_platforms`;
+/// the declaration's own platforms when unset). Mac Catalyst follows iOS.
+fn sdk_dep_of(
+  own : Map[String, AvailEntry],
+  depall : Bool,
+  depmsg : String?,
+  present : Array[String]?,
+) -> SdkDep? {
+  let pkg = active_pkg_platforms.val
+  let plats : Array[String] = []
+  let mut dep_n = 0
+  let mut live_n = 0
+  for i, p in avail_platforms {
+    if p == "maccatalyst" {
+      continue
+    }
+    let in_pkg = if pkg.is_empty() { own.contains(p) } else { pkg.contains(p) }
+    if !in_pkg {
+      continue
+    }
+    // Absent from this platform's slice: not available there.
+    if present is Some(ps) &&
+      !ps.contains(p) &&
+      active_presence_platforms.val.contains(p) {
+      continue
+    }
+    match own.get(p) {
+      Some(e) if e.unavail => continue
+      Some(e) if e.dep > 0 && e.dep < AVAIL_TO_BE_DEPRECATED => {
+        dep_n = dep_n + 1
+        // Version 1: clang reports it deprecated, the attribute has no version.
+        plats.push(
+          if e.dep == 1 {
+            avail_display[i]
+          } else {
+            "\{avail_display[i]} \{version_text(e.dep)}"
+          },
+        )
+      }
+      _ => if depall { dep_n = dep_n + 1 } else { live_n = live_n + 1 }
+    }
+  }
+  if dep_n == 0 {
+    return None
+  }
+  let message = match depmsg {
+    Some(m) => {
+      let m = m.replace_all(old="\n", new=" ").trim().to_owned()
+      if m.is_empty() {
+        None
+      } else {
+        Some(m)
+      }
+    }
+    None => None
+  }
+  Some({ full: live_n == 0, platforms: plats, message, })
+}
+
+///|
+/// `Deprecated (SDK): macOS 10.14, iOS 12.0. Use Metal.` — the doc line
+/// `apply_sdk_deprecations` turns into `#deprecated`; a partial
+/// deprecation reads `Deprecated on …` and stays doc-only.
+fn SdkDep::doc(self : SdkDep) -> String {
+  let msg = match self.message {
+    Some(m) => if m.has_suffix(".") { " \{m}" } else { " \{m}." }
+    None => ""
+  }
+  let plats = self.platforms.join(", ")
+  if self.full {
+    if plats.is_empty() && msg.is_empty() {
+      "\{SDK_DEPRECATED_DOC}."
+    } else if plats.is_empty() {
+      "\{SDK_DEPRECATED_DOC}:\{msg}"
+    } else {
+      "\{SDK_DEPRECATED_DOC}: \{plats}.\{msg}"
+    }
+  } else {
+    "Deprecated on \{plats}; still current on the other platforms.\{msg}"
+  }
+}
+
+///|
+const SDK_DEPRECATED_DOC : String = "Deprecated (SDK)"
+
+///|
+fn avail_req_of(
+  own : Map[String, AvailEntry],
+  depall~ : Bool = false,
+  depmsg~ : String? = None,
+  present~ : Array[String]? = None,
+) -> AvailReq? {
   let floor = min_os()
   // Clang's implicit platforms: an `ios(…)` attribute with no tvOS /
   // watchOS / visionOS one also governs those (tvOS same version, watchOS
@@ -372,10 +569,11 @@ fn avail_req_of(own : Map[String, AvailEntry]) -> AvailReq? {
   } else {
     None
   }
-  if !any && deprecated is None {
+  let sdk_dep = sdk_dep_of(own, depall, depmsg, present)
+  if !any && deprecated is None && sdk_dep is None {
     return None
   }
-  Some({ need, deprecated, })
+  Some({ need, deprecated, sdk_dep, })
 }
 
 ///|
@@ -386,10 +584,19 @@ fn AvailReq::guarded(self : AvailReq) -> Bool {
 ///|
 /// `Since macOS 15.0, iOS 18.0 (floor macOS 14.0, iOS 17.0) …` doc text.
 fn AvailReq::doc(self : AvailReq) -> String? {
+  match self.sdk_dep {
+    Some(d) => join_doc(self.since_doc(), Some(d.doc()))
+    None => self.since_doc()
+  }
+}
+
+///|
+fn AvailReq::since_doc(self : AvailReq) -> String? {
   if !self.guarded() {
     return match self.deprecated {
-      Some(d) => Some("Deprecated: \{d} (at or below the minimum OS).")
-      None => None
+      Some(d) if self.sdk_dep is None =>
+        Some("Deprecated: \{d} (at or below the minimum OS).")
+      _ => None
     }
   }
   let floor = min_os()
@@ -408,8 +615,8 @@ fn AvailReq::doc(self : AvailReq) -> String? {
   }
   let line = "Since: \{since.join(", ")} (floor \{floors.join(", ")}); older systems raise CocoaError (is_unavailable())."
   match self.deprecated {
-    Some(d) => Some("\{line}\nDeprecated: \{d}.")
-    None => Some(line)
+    Some(d) if self.sdk_dep is None => Some("\{line}\nDeprecated: \{d}.")
+    _ => Some(line)
   }
 }
 
@@ -576,12 +783,179 @@ fn guard_status_forms(
 }
 
 ///|
-/// `Since:` line for a class type introduced above the floor: no guard
-/// (its members need an instance); on older systems the class is absent.
+/// Turn each `/// Deprecated (SDK): …` doc line (`SdkDep::doc`, full
+/// deprecations only) into a `#deprecated("Apple SDK: …")` attribute on the
+/// public function it documents. Runs last, after the idiom passes that
+/// look for their own `#deprecated` forwarding wrappers.
+pub fn apply_sdk_deprecations(text : String) -> String {
+  if !text.contains(SDK_DEPRECATED_DOC) {
+    return text
+  }
+  inherit_new_with_deprecations(mark_sdk_deprecations(text))
+}
+
+///|
+/// `T::new_with_x` (`emit_new_with`: "`T::alloc()` then `T::init_with_x`")
+/// carries its initializer's `#deprecated("Apple SDK: …")`.
+fn inherit_new_with_deprecations(text : String) -> String {
+  let lines = text.split("\n").map(fn(l) { l.to_owned() }).to_array()
+  let dep : Map[String, String] = Map([])
+  for i, l in lines {
+    guard is_pub_fn_header(l) && parse_fn_header(l) is Some(h) else { continue }
+    let mut j = i - 1
+    while j >= 0 && lines[j].has_prefix("#") && !lines[j].has_prefix("#|") {
+      if lines[j].has_prefix("#deprecated(\"Apple SDK: ") {
+        dep.set(h.name, lines[j])
+      }
+      j = j - 1
+    }
+  }
+  if dep.is_empty() {
+    return text
+  }
+  let out : Array[String] = []
+  let mut target : String? = None
+  for l in lines {
+    if l.has_prefix("/// `") && l.contains("::alloc()` then `") {
+      match l.rev_find(" then `") {
+        Some(k) => {
+          let rest = l[k + 7:].to_owned()
+          target = match rest.find("`") {
+            Some(e) => Some(rest[:e].to_owned())
+            None => None
+          }
+        }
+        None => ()
+      }
+    } else if l == "///|" {
+      target = None
+    } else if is_pub_fn_header(l) {
+      let prev_dep = match out.last() {
+        Some(p) => p.has_prefix("#deprecated(")
+        None => false
+      }
+      if !prev_dep && target is Some(t) && dep.get(t) is Some(attr) {
+        out.push(attr)
+      }
+      target = None
+    }
+    out.push(l)
+  }
+  out.join("\n")
+}
+
+///|
+fn mark_sdk_deprecations(text : String) -> String {
+  let out = StringBuilder()
+  let mut pending : String? = None
+  let mut has_dep = false
+  let mut first = true
+  for line in text.split("\n") {
+    let l = line.to_owned()
+    if !first {
+      out.write_char('\n')
+    }
+    first = false
+    if l == "///|" {
+      pending = None
+      has_dep = false
+    } else if l.has_prefix("///") {
+      let t = l[3:].trim().to_owned()
+      if t.has_prefix(SDK_DEPRECATED_DOC) {
+        let rest = t[SDK_DEPRECATED_DOC.length():].to_owned()
+        let rest = if rest.has_prefix(":") { rest[1:].to_owned() } else { rest }
+        let rest = rest.trim().to_owned()
+        pending = Some(
+          if rest.is_empty() || rest == "." {
+            "deprecated."
+          } else {
+            rest
+          },
+        )
+      }
+    } else if l.has_prefix("#deprecated(") {
+      has_dep = true
+    } else if l.has_prefix("#") {
+      ()
+    } else {
+      if is_pub_fn_header(l) && !has_dep && pending is Some(m) {
+        out.write_string(
+          "#deprecated(\"\{mbt_string_escape("Apple SDK: \{m}")}\")\n",
+        )
+      }
+      pending = None
+      has_dep = false
+    }
+    out.write_string(l)
+  }
+  out.to_string()
+}
+
+///|
+/// `deprecated = "…"` in `translation-config.toml`: Apple deprecated the
+/// whole framework but clang does not report it (`API_AVAILABLE(ios(16))
+/// API_DEPRECATED(…, ios(16, 27))` keeps only the first attribute). Every
+/// public function without its own `#deprecated` gets one.
+pub fn apply_pkg_deprecation(text : String, message : String) -> String {
+  let attr = "#deprecated(\"\{mbt_string_escape("Apple SDK: \{message}")}\")"
+  let lines = text.split("\n").map(fn(l) { l.to_owned() }).to_array()
+  let out : Array[String] = []
+  for i, l in lines {
+    if is_pub_fn_header(l) {
+      let mut j = i - 1
+      let mut has = false
+      while j >= 0 && lines[j].has_prefix("#") && !lines[j].has_prefix("#|") {
+        if lines[j].has_prefix("#deprecated(") {
+          has = true
+        }
+        j = j - 1
+      }
+      if !has {
+        out.push(attr)
+      }
+    }
+    out.push(l)
+  }
+  out.join("\n")
+}
+
+///|
+fn is_pub_fn_header(l : String) -> Bool {
+  l.has_prefix("pub fn ") ||
+  l.has_prefix("pub fn[") ||
+  l.has_prefix("pub async fn ") ||
+  l.has_prefix("pub extern \"C\" fn ")
+}
+
+///|
+fn mbt_string_escape(s : String) -> String {
+  let buf = StringBuilder()
+  for c in s {
+    match c {
+      '\\' => buf.write_string("\\\\")
+      '"' => buf.write_string("\\\"")
+      '\n' | '\r' | '\t' => buf.write_char(' ')
+      _ => buf.write_char(c)
+    }
+  }
+  buf.to_string()
+}
+
+///|
+/// `Since:` line for a class type introduced above the floor (no guard:
+/// its members need an instance; on older systems the class is absent),
+/// plus its SDK deprecation. The type itself gets no `#deprecated` (every
+/// signature naming it would warn); its members inherit the deprecation.
 fn class_avail_doc(docs : Map[String, String], name : String) -> String? {
-  guard avail_req(docs, doc_key_class(name), None) is Some(r) && r.guarded() else {
+  guard avail_req(docs, doc_key_class(name), None) is Some(r) else {
     return None
   }
+  let dep_doc = match r.sdk_dep {
+    Some(d) =>
+      Some(d.doc().replace(old=SDK_DEPRECATED_DOC, new="Deprecated in the SDK"))
+    None => None
+  }
+  guard r.guarded() else { return dep_doc }
   let floor = min_os()
   let since : Array[String] = []
   let floors : Array[String] = []
@@ -592,8 +966,11 @@ fn class_avail_doc(docs : Map[String, String], name : String) -> String? {
     since.push("\{avail_display[i]} \{version_text(v)}")
     floors.push("\{avail_display[i]} \{version_text(floor[i])}")
   }
-  Some(
-    "Since: \{since.join(", ")} (floor \{floors.join(", ")}); absent on older systems (`static_class()` is `None`).",
+  join_doc(
+    Some(
+      "Since: \{since.join(", ")} (floor \{floors.join(", ")}); absent on older systems (`static_class()` is `None`).",
+    ),
+    dep_doc,
   )
 }
 

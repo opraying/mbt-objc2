@@ -332,6 +332,7 @@ pub fn[S : @CoreFoundation.AsCFArray] ct_font_manager_register_font_urls_raw(S, 
 
 pub fn ct_font_manager_register_fonts_for_url(@CoreFoundation.CFURL, CTFontManagerScope) -> Bool raise @Objc2Runtime.CocoaError
 
+#deprecated
 pub fn[S : @CoreFoundation.AsCFArray] ct_font_manager_register_fonts_for_urls(S, CTFontManagerScope) -> Bool
 
 pub fn[S : @CoreFoundation.AsCFArray] ct_font_manager_register_fonts_with_asset_names(S, @CoreFoundation.CFBundle?, CTFontManagerScope, Bool, (@CoreFoundation.CFArray, Bool) -> Bool) -> Unit raise @Objc2Runtime.CocoaError
@@ -364,6 +365,7 @@ pub fn[S : @CoreFoundation.AsCFArray] ct_font_manager_unregister_font_urls_raw(S
 
 pub fn ct_font_manager_unregister_fonts_for_url(@CoreFoundation.CFURL, CTFontManagerScope) -> Bool raise @Objc2Runtime.CocoaError
 
+#deprecated
 pub fn[S : @CoreFoundation.AsCFArray] ct_font_manager_unregister_fonts_for_urls(S, CTFontManagerScope) -> Bool
 
 pub fn ct_font_manager_unregister_graphics_font(@CoreGraphics.CGFont) -> Bool raise @Objc2Runtime.CocoaError
@@ -400,6 +402,7 @@ pub fn ct_framesetter_suggest_frame_size_with_constraints(CTFramesetter, @CoreFo
 
 pub fn[S : @CoreFoundation.AsCFAttributedString] ct_framesetter_with_attributed_string(S) -> @Objc2Runtime.CFRetained[CTFramesetter]?
 
+#deprecated
 pub fn ct_get_core_text_version() -> UInt32
 
 pub fn[S : @CoreFoundation.AsCFString] ct_glyph_info_create_with_character_identifier(UInt16, CTCharacterCollection, S) -> @Objc2Runtime.CFRetained[CTGlyphInfo]?

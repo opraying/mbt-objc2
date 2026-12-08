@@ -838,7 +838,10 @@ fn wire(chrome : Chrome, controller : @Foundation.NSObject) -> Unit {
   chrome.animate.as_nscontrol().set_target(target)
   chrome.reset.as_nscontrol().set_target(target)
   chrome.demo.table.reload_data()
-  chrome.demo.table.select_row(0L, by_extending_selection=false)
+  chrome.demo.table.select_row_indexes(
+    @Foundation.NSIndexSet::index_set_with_index(0UL),
+    by_extending_selection=false,
+  )
   chrome.demo.window.set_initial_first_responder(
     Some(chrome.demo.table.as_nsview()),
   )

@@ -564,6 +564,7 @@ pub fn[S : @Foundation.ToNSString] NSFileProviderExtension::delete_item_with_ide
 pub async fn[S : @Foundation.ToNSString] NSFileProviderExtension::delete_item_with_identifier_async(Self, S) -> Unit raise @Objc2Runtime.CocoaError
 pub fn[S : @Foundation.ToNSString] NSFileProviderExtension::delete_item_with_identifier_raw(Self, S, @Objc2Runtime.Block) -> Unit
 pub fn NSFileProviderExtension::description() -> String?
+#deprecated
 pub fn NSFileProviderExtension::document_storage_url(Self) -> @Foundation.NSURL
 pub fn NSFileProviderExtension::domain(Self) -> NSFileProviderDomain?
 pub fn[S : @Foundation.ToNSString] NSFileProviderExtension::enumerator_for_container_item_identifier(Self, S) -> NSFileProviderEnumerator raise @Objc2Runtime.CocoaError
@@ -590,10 +591,12 @@ pub fn NSFileProviderExtension::new() -> Self
 pub fn NSFileProviderExtension::not_equal(Self, Self) -> Bool
 pub fn NSFileProviderExtension::output(Self, &Logger) -> Unit
 pub fn NSFileProviderExtension::persistent_identifier_for_item_at_url(Self, @Foundation.NSURL) -> String?
+#deprecated
 pub fn NSFileProviderExtension::placeholder_url_for_url(@Foundation.NSURL) -> @Foundation.NSURL
 pub fn NSFileProviderExtension::provide_placeholder_at_url(Self, @Foundation.NSURL, (@Objc2Runtime.CocoaError?) -> Unit) -> Unit
 pub async fn NSFileProviderExtension::provide_placeholder_at_url_async(Self, @Foundation.NSURL) -> Unit raise @Objc2Runtime.CocoaError
 pub fn NSFileProviderExtension::provide_placeholder_at_url_raw(Self, @Foundation.NSURL, @Objc2Runtime.Block) -> Unit
+#deprecated
 pub fn NSFileProviderExtension::provider_identifier(Self) -> String
 pub fn[S : @Foundation.ToNSString, S2 : @Foundation.ToNSString] NSFileProviderExtension::rename_item_with_identifier(Self, S, to_name~ : S2, completion_handler~ : (NSFileProviderItem?, @Objc2Runtime.CocoaError?) -> Unit) -> Unit
 pub async fn[S : @Foundation.ToNSString, S2 : @Foundation.ToNSString] NSFileProviderExtension::rename_item_with_identifier_async(Self, S, to_name~ : S2) -> NSFileProviderItem? raise @Objc2Runtime.CocoaError
@@ -632,6 +635,7 @@ pub fn[S : @Foundation.ToNSString] NSFileProviderExtension::untrash_item_with_id
 pub fn[S : @Foundation.ToNSString] NSFileProviderExtension::url_for_item_with_persistent_identifier(Self, S) -> @Foundation.NSURL?
 pub fn NSFileProviderExtension::use_stored_accessor() -> Bool
 pub fn NSFileProviderExtension::version() -> Int64
+#deprecated
 pub fn NSFileProviderExtension::write_placeholder_at_url(@Foundation.NSURL, with_metadata~ : @Foundation.NSDictionary) -> Unit raise @Objc2Runtime.CocoaError
 pub impl Eq for NSFileProviderExtension
 pub impl Hash for NSFileProviderExtension
@@ -783,6 +787,7 @@ pub fn NSFileProviderItem::tag_data(Self) -> @Foundation.NSData?
 pub fn NSFileProviderItem::tap(Self, (Self) -> Unit) -> Self
 pub fn NSFileProviderItem::to_string(Self) -> String
 pub fn NSFileProviderItem::type_and_creator(Self) -> (UInt32, UInt32)
+#deprecated
 pub fn NSFileProviderItem::type_identifier(Self) -> String
 pub fn NSFileProviderItem::uploading_error(Self) -> @Foundation.NSError?
 pub fn NSFileProviderItem::user_info(Self) -> @Foundation.NSDictionary?

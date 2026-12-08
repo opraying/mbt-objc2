@@ -95,6 +95,7 @@ pub fn xct_expect_failure_with_options_in_block_raw(@Foundation.NSString?, XCTEx
 
 pub fn xct_performance_metric_wall_clock_time() -> String?
 
+#deprecated
 pub fn xct_self_test_main() -> Int32
 
 pub fn xctest_case_class() -> @Objc2Runtime.Class?
@@ -1180,6 +1181,7 @@ pub struct XCTOSSignpostMetric(@Objc2Runtime.Object)
 pub fn XCTOSSignpostMetric::access_instance_variables_directly() -> Bool
 pub fn XCTOSSignpostMetric::adopt(@Objc2Runtime.NullableObject) -> Self?
 pub fn XCTOSSignpostMetric::alloc() -> Self
+#deprecated
 pub fn XCTOSSignpostMetric::application_launch_metric() -> Self
 pub fn XCTOSSignpostMetric::as_nsobject(Self) -> @Foundation.NSObject
 pub fn XCTOSSignpostMetric::as_object(Self) -> @Objc2Runtime.Object
@@ -1886,6 +1888,7 @@ pub fn XCTestCase::new_with_invocation(@Foundation.NSInvocation?) -> Self
 pub fn XCTestCase::new_with_selector(@Objc2Runtime.Sel) -> Self
 pub fn XCTestCase::not_equal(Self, Self) -> Bool
 pub fn XCTestCase::output(Self, &Logger) -> Unit
+#deprecated
 pub fn[S : @Foundation.ToNSString, S2 : @Foundation.ToNSString] XCTestCase::record_failure_with_description(Self, S, in_file~ : S2, at_line~ : UInt64, expected~ : Bool) -> Unit
 pub fn XCTestCase::record_issue(Self, XCTIssue) -> Unit
 pub fn XCTestCase::remove_ui_interruption_monitor(Self, @Foundation.NSObject) -> Unit
@@ -1958,6 +1961,7 @@ pub fn XCTestCaseRun::new() -> Self
 pub fn XCTestCaseRun::new_with_test(XCTest) -> Self
 pub fn XCTestCaseRun::not_equal(Self, Self) -> Bool
 pub fn XCTestCaseRun::output(Self, &Logger) -> Unit
+#deprecated
 pub fn[S : @Foundation.ToNSString, S2 : @Foundation.ToNSString] XCTestCaseRun::record_failure_in_test(Self, XCTestCase, with_description~ : S, in_file~ : S2, at_line~ : UInt64, expected~ : Bool) -> Unit
 pub fn XCTestCaseRun::resolve_class_method(@Objc2Runtime.Sel) -> Bool
 pub fn XCTestCaseRun::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
@@ -2059,47 +2063,75 @@ pub impl @Objc2Runtime.ObjCObject for XCTestExpectation
 pub impl IsXCTestExpectation for XCTestExpectation
 
 pub struct XCTestLog(@Objc2Runtime.Object)
+#deprecated
 pub fn XCTestLog::access_instance_variables_directly() -> Bool
 pub fn XCTestLog::adopt(@Objc2Runtime.NullableObject) -> Self?
+#deprecated
 pub fn XCTestLog::alloc() -> Self
 pub fn XCTestLog::as_nsobject(Self) -> @Foundation.NSObject
 pub fn XCTestLog::as_object(Self) -> @Objc2Runtime.Object
 pub fn XCTestLog::as_xctestlog(Self) -> Self
 pub fn XCTestLog::as_xctestobserver(Self) -> XCTestObserver
+#deprecated
 pub fn[S : @Foundation.ToNSString] XCTestLog::automatically_notifies_observers_for_key(S) -> Bool
+#deprecated
 pub fn XCTestLog::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+#deprecated
 pub fn XCTestLog::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
 pub fn[S : @Objc2Runtime.ObjCObject] XCTestLog::cast(S) -> Self?
+#deprecated
 pub fn XCTestLog::class() -> @Objc2Runtime.Class
+#deprecated
 pub fn XCTestLog::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+#deprecated
 pub fn XCTestLog::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+#deprecated
 pub fn XCTestLog::conforms_to_protocol(@Foundation.NSObject) -> Bool
+#deprecated
 pub fn XCTestLog::debug_description() -> String?
+#deprecated
 pub fn XCTestLog::description() -> String?
 pub fn XCTestLog::equal(Self, Self) -> Bool
 pub fn XCTestLog::from_object(@Objc2Runtime.Object) -> Self
+#deprecated
 pub fn XCTestLog::hash() -> UInt64
 pub fn XCTestLog::hash_combine(Self, Hasher) -> Unit
+#deprecated
 pub fn XCTestLog::init(Self) -> Self
+#deprecated
 pub fn XCTestLog::initialize() -> Unit
+#deprecated
 pub fn XCTestLog::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+#deprecated
 pub fn XCTestLog::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+#deprecated
 pub fn XCTestLog::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+#deprecated
 pub fn[S : @Foundation.ToNSString] XCTestLog::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+#deprecated
 pub fn XCTestLog::load() -> Unit
+#deprecated
 pub fn XCTestLog::log_file_handle(Self) -> @Foundation.NSFileHandle?
+#deprecated
 pub fn XCTestLog::new() -> Self
 pub fn XCTestLog::not_equal(Self, Self) -> Bool
 pub fn XCTestLog::output(Self, &Logger) -> Unit
+#deprecated
 pub fn XCTestLog::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+#deprecated
 pub fn XCTestLog::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+#deprecated
 pub fn[S : @Foundation.ToNSString] XCTestLog::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+#deprecated
 pub fn XCTestLog::set_version(Int64) -> Unit
 pub fn XCTestLog::static_class() -> @Objc2Runtime.Class?
+#deprecated
 pub fn XCTestLog::superclass() -> @Objc2Runtime.Class
 pub fn XCTestLog::tap(Self, (Self) -> Unit) -> Self
 pub fn XCTestLog::to_string(Self) -> String
+#deprecated
 pub fn XCTestLog::use_stored_accessor() -> Bool
+#deprecated
 pub fn XCTestLog::version() -> Int64
 pub impl Eq for XCTestLog
 pub impl Hash for XCTestLog
@@ -2137,11 +2169,13 @@ pub fn XCTestObservation::static_class() -> @Objc2Runtime.Class?
 pub fn XCTestObservation::tap(Self, (Self) -> Unit) -> Self
 pub fn XCTestObservation::test_bundle_did_finish(Self, @Foundation.NSBundle) -> Unit
 pub fn XCTestObservation::test_bundle_will_start(Self, @Foundation.NSBundle) -> Unit
+#deprecated
 pub fn[S : @Foundation.ToNSString] XCTestObservation::test_case_did_fail_with_description(Self, XCTestCase, S, in_file~ : @Foundation.NSString?, at_line~ : UInt64) -> Unit
 pub fn XCTestObservation::test_case_did_finish(Self, XCTestCase) -> Unit
 pub fn XCTestObservation::test_case_did_record_expected_failure(Self, XCTestCase, XCTExpectedFailure) -> Unit
 pub fn XCTestObservation::test_case_did_record_issue(Self, XCTestCase, XCTIssue) -> Unit
 pub fn XCTestObservation::test_case_will_start(Self, XCTestCase) -> Unit
+#deprecated
 pub fn[S : @Foundation.ToNSString] XCTestObservation::test_suite_did_fail_with_description(Self, XCTestSuite, S, in_file~ : @Foundation.NSString?, at_line~ : UInt64) -> Unit
 pub fn XCTestObservation::test_suite_did_finish(Self, XCTestSuite) -> Unit
 pub fn XCTestObservation::test_suite_did_record_expected_failure(Self, XCTestSuite, XCTExpectedFailure) -> Unit
@@ -2206,52 +2240,86 @@ pub impl @Objc2Runtime.ObjCObject for XCTestObservationCenter
 pub impl IsXCTestObservationCenter for XCTestObservationCenter
 
 pub struct XCTestObserver(@Objc2Runtime.Object)
+#deprecated
 pub fn XCTestObserver::access_instance_variables_directly() -> Bool
 pub fn XCTestObserver::adopt(@Objc2Runtime.NullableObject) -> Self?
+#deprecated
 pub fn XCTestObserver::alloc() -> Self
 pub fn XCTestObserver::as_nsobject(Self) -> @Foundation.NSObject
 pub fn XCTestObserver::as_object(Self) -> @Objc2Runtime.Object
 pub fn XCTestObserver::as_xctestobserver(Self) -> Self
+#deprecated
 pub fn[S : @Foundation.ToNSString] XCTestObserver::automatically_notifies_observers_for_key(S) -> Bool
+#deprecated
 pub fn XCTestObserver::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+#deprecated
 pub fn XCTestObserver::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
 pub fn[S : @Objc2Runtime.ObjCObject] XCTestObserver::cast(S) -> Self?
+#deprecated
 pub fn XCTestObserver::class() -> @Objc2Runtime.Class
+#deprecated
 pub fn XCTestObserver::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+#deprecated
 pub fn XCTestObserver::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+#deprecated
 pub fn XCTestObserver::conforms_to_protocol(@Foundation.NSObject) -> Bool
+#deprecated
 pub fn XCTestObserver::debug_description() -> String?
+#deprecated
 pub fn XCTestObserver::description() -> String?
 pub fn XCTestObserver::equal(Self, Self) -> Bool
 pub fn XCTestObserver::from_object(@Objc2Runtime.Object) -> Self
+#deprecated
 pub fn XCTestObserver::hash() -> UInt64
 pub fn XCTestObserver::hash_combine(Self, Hasher) -> Unit
+#deprecated
 pub fn XCTestObserver::init(Self) -> Self
+#deprecated
 pub fn XCTestObserver::initialize() -> Unit
+#deprecated
 pub fn XCTestObserver::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+#deprecated
 pub fn XCTestObserver::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+#deprecated
 pub fn XCTestObserver::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+#deprecated
 pub fn[S : @Foundation.ToNSString] XCTestObserver::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+#deprecated
 pub fn XCTestObserver::load() -> Unit
+#deprecated
 pub fn XCTestObserver::new() -> Self
 pub fn XCTestObserver::not_equal(Self, Self) -> Bool
 pub fn XCTestObserver::output(Self, &Logger) -> Unit
+#deprecated
 pub fn XCTestObserver::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+#deprecated
 pub fn XCTestObserver::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+#deprecated
 pub fn[S : @Foundation.ToNSString] XCTestObserver::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+#deprecated
 pub fn XCTestObserver::set_version(Int64) -> Unit
+#deprecated
 pub fn XCTestObserver::start_observing(Self) -> Unit
 pub fn XCTestObserver::static_class() -> @Objc2Runtime.Class?
+#deprecated
 pub fn XCTestObserver::stop_observing(Self) -> Unit
+#deprecated
 pub fn XCTestObserver::superclass() -> @Objc2Runtime.Class
 pub fn XCTestObserver::tap(Self, (Self) -> Unit) -> Self
+#deprecated
 pub fn[S : @Foundation.ToNSString, S2 : @Foundation.ToNSString] XCTestObserver::test_case_did_fail(Self, XCTestRun, with_description~ : S, in_file~ : S2, at_line~ : UInt64) -> Unit
+#deprecated
 pub fn XCTestObserver::test_case_did_start(Self, XCTestRun) -> Unit
+#deprecated
 pub fn XCTestObserver::test_case_did_stop(Self, XCTestRun) -> Unit
+#deprecated
 pub fn XCTestObserver::test_suite_did_start(Self, XCTestRun) -> Unit
+#deprecated
 pub fn XCTestObserver::test_suite_did_stop(Self, XCTestRun) -> Unit
 pub fn XCTestObserver::to_string(Self) -> String
+#deprecated
 pub fn XCTestObserver::use_stored_accessor() -> Bool
+#deprecated
 pub fn XCTestObserver::version() -> Int64
 pub impl Eq for XCTestObserver
 pub impl Hash for XCTestObserver
@@ -2261,46 +2329,74 @@ pub impl @Objc2Runtime.ObjCObject for XCTestObserver
 pub impl IsXCTestObserver for XCTestObserver
 
 pub struct XCTestProbe(@Objc2Runtime.Object)
+#deprecated
 pub fn XCTestProbe::access_instance_variables_directly() -> Bool
 pub fn XCTestProbe::adopt(@Objc2Runtime.NullableObject) -> Self?
+#deprecated
 pub fn XCTestProbe::alloc() -> Self
 pub fn XCTestProbe::as_nsobject(Self) -> @Foundation.NSObject
 pub fn XCTestProbe::as_object(Self) -> @Objc2Runtime.Object
 pub fn XCTestProbe::as_xctestprobe(Self) -> Self
+#deprecated
 pub fn[S : @Foundation.ToNSString] XCTestProbe::automatically_notifies_observers_for_key(S) -> Bool
+#deprecated
 pub fn XCTestProbe::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+#deprecated
 pub fn XCTestProbe::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
 pub fn[S : @Objc2Runtime.ObjCObject] XCTestProbe::cast(S) -> Self?
+#deprecated
 pub fn XCTestProbe::class() -> @Objc2Runtime.Class
+#deprecated
 pub fn XCTestProbe::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+#deprecated
 pub fn XCTestProbe::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+#deprecated
 pub fn XCTestProbe::conforms_to_protocol(@Foundation.NSObject) -> Bool
+#deprecated
 pub fn XCTestProbe::debug_description() -> String?
+#deprecated
 pub fn XCTestProbe::description() -> String?
 pub fn XCTestProbe::equal(Self, Self) -> Bool
 pub fn XCTestProbe::from_object(@Objc2Runtime.Object) -> Self
+#deprecated
 pub fn XCTestProbe::hash() -> UInt64
 pub fn XCTestProbe::hash_combine(Self, Hasher) -> Unit
+#deprecated
 pub fn XCTestProbe::init(Self) -> Self
+#deprecated
 pub fn XCTestProbe::initialize() -> Unit
+#deprecated
 pub fn XCTestProbe::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+#deprecated
 pub fn XCTestProbe::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+#deprecated
 pub fn XCTestProbe::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+#deprecated
 pub fn XCTestProbe::is_testing() -> Bool
+#deprecated
 pub fn[S : @Foundation.ToNSString] XCTestProbe::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+#deprecated
 pub fn XCTestProbe::load() -> Unit
+#deprecated
 pub fn XCTestProbe::new() -> Self
 pub fn XCTestProbe::not_equal(Self, Self) -> Bool
 pub fn XCTestProbe::output(Self, &Logger) -> Unit
+#deprecated
 pub fn XCTestProbe::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+#deprecated
 pub fn XCTestProbe::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+#deprecated
 pub fn[S : @Foundation.ToNSString] XCTestProbe::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+#deprecated
 pub fn XCTestProbe::set_version(Int64) -> Unit
 pub fn XCTestProbe::static_class() -> @Objc2Runtime.Class?
+#deprecated
 pub fn XCTestProbe::superclass() -> @Objc2Runtime.Class
 pub fn XCTestProbe::tap(Self, (Self) -> Unit) -> Self
 pub fn XCTestProbe::to_string(Self) -> String
+#deprecated
 pub fn XCTestProbe::use_stored_accessor() -> Bool
+#deprecated
 pub fn XCTestProbe::version() -> Int64
 pub impl Eq for XCTestProbe
 pub impl Hash for XCTestProbe
@@ -2344,6 +2440,7 @@ pub fn XCTestRun::load() -> Unit
 pub fn XCTestRun::new_with_test(XCTest) -> Self
 pub fn XCTestRun::not_equal(Self, Self) -> Bool
 pub fn XCTestRun::output(Self, &Logger) -> Unit
+#deprecated
 pub fn[S : @Foundation.ToNSString] XCTestRun::record_failure_with_description(Self, S, in_file~ : @Foundation.NSString?, at_line~ : UInt64, expected~ : Bool) -> Unit
 pub fn XCTestRun::record_issue(Self, XCTIssue) -> Unit
 pub fn XCTestRun::resolve_class_method(@Objc2Runtime.Sel) -> Bool

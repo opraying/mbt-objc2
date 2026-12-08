@@ -1215,6 +1215,7 @@ pub fn CXProviderConfiguration::hash_combine(Self, Hasher) -> Unit
 pub fn CXProviderConfiguration::icon_template_image_data(Self) -> @Foundation.NSData?
 pub fn CXProviderConfiguration::includes_calls_in_recents(Self) -> Bool
 pub fn CXProviderConfiguration::init(Self) -> Self
+#deprecated
 pub fn[S : @Foundation.ToNSString] CXProviderConfiguration::init_with_localized_name(Self, S) -> Self
 pub fn CXProviderConfiguration::initialize() -> Unit
 pub fn CXProviderConfiguration::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
@@ -1222,10 +1223,12 @@ pub fn CXProviderConfiguration::instances_respond_to_selector(@Objc2Runtime.Sel)
 pub fn CXProviderConfiguration::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
 pub fn[S : @Foundation.ToNSString] CXProviderConfiguration::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
 pub fn CXProviderConfiguration::load() -> Unit
+#deprecated
 pub fn CXProviderConfiguration::localized_name(Self) -> String?
 pub fn CXProviderConfiguration::maximum_call_groups(Self) -> UInt64
 pub fn CXProviderConfiguration::maximum_calls_per_call_group(Self) -> UInt64
 pub fn CXProviderConfiguration::new() -> Self
+#deprecated
 pub fn[S : @Foundation.ToNSString] CXProviderConfiguration::new_with_localized_name(S) -> Self
 pub fn CXProviderConfiguration::not_equal(Self, Self) -> Bool
 pub fn CXProviderConfiguration::output(Self, &Logger) -> Unit

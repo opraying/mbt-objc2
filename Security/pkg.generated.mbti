@@ -4195,6 +4195,7 @@ pub fn authorization_copy_info_status(Authorization, Bytes) -> (Int32, @Objc2Run
 
 pub fn authorization_copy_info_status_available() -> Bool
 
+#deprecated
 pub fn authorization_copy_privileged_reference(@Objc2Runtime.Bitflags[AuthorizationFlags]) -> Authorization raise
 
 pub fn authorization_copy_privileged_reference_available() -> Bool
@@ -4413,6 +4414,7 @@ pub fn[S : @Objc2Runtime.IsCFType] cms_decoder_set_search_keychain(CMSDecoder, S
 
 pub fn cms_decoder_set_search_keychain_available() -> Bool
 
+#deprecated
 pub fn[S : @Objc2Runtime.IsCFType] cms_decoder_set_search_keychain_status(CMSDecoder, S) -> Int32
 
 pub fn cms_decoder_update_message(CMSDecoder, Bytes, UInt64) -> Unit raise
@@ -4423,6 +4425,7 @@ pub fn cms_decoder_update_message_status(CMSDecoder, Bytes, UInt64) -> Int32 rai
 
 pub fn cms_decoder_update_message_status_available() -> Bool
 
+#deprecated
 pub fn cms_encode(@Objc2Runtime.CFType?, @Objc2Runtime.CFType?, @Objc2Runtime.Ptr, Bool, @Objc2Runtime.Bitflags[CMSSignedAttributes], @Objc2Runtime.Ptr, UInt64) -> @CoreFoundation.CFData raise
 
 pub fn cms_encode_available() -> Bool
@@ -4567,6 +4570,7 @@ pub fn cms_encoder_set_encapsulated_content_type_oid_available() -> Bool
 
 pub fn[S : @Objc2Runtime.IsCFType] cms_encoder_set_encapsulated_content_type_oid_status(CMSEncoder, S) -> Int32
 
+#deprecated
 pub fn cms_encoder_set_encapsulated_content_type_status(CMSEncoder, @Objc2Runtime.Ptr) -> Int32
 
 pub fn cms_encoder_set_has_detached_content(CMSEncoder, Bool) -> Unit raise
@@ -4589,10 +4593,12 @@ pub fn cms_encoder_update_content_status(CMSEncoder, @Objc2Runtime.Ptr, UInt64) 
 
 pub fn cms_encoder_update_content_status_available() -> Bool
 
+#deprecated
 pub fn cssm_ac_auth_compute(Int64, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr, UInt32, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> Int32 raise @Objc2Runtime.CocoaError
 
 pub fn cssm_ac_auth_compute_available() -> Bool
 
+#deprecated
 pub fn cssm_ac_pass_through(Int64, Int64, Int64, UInt64, @Objc2Runtime.Ptr, UInt32, @Objc2Runtime.Ptr) -> @Objc2Runtime.Ptr raise @Objc2Runtime.CocoaError
 
 pub fn cssm_ac_pass_through_available() -> Bool
@@ -4601,464 +4607,594 @@ pub fn cssm_alg_to_oid(UInt32) -> @Objc2Runtime.Ptr raise @Objc2Runtime.CocoaErr
 
 pub fn cssm_alg_to_oid_available() -> Bool
 
+#deprecated
 pub fn cssm_change_key_acl(Int64, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> Int32
 
+#deprecated
 pub fn cssm_change_key_owner(Int64, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> Int32
 
+#deprecated
 pub fn cssm_cl_cert_abort_cache(Int64, Int64) -> Int32
 
+#deprecated
 pub fn cssm_cl_cert_abort_query(Int64, Int64) -> Int32
 
+#deprecated
 pub fn cssm_cl_cert_cache(Int64, @Objc2Runtime.Ptr, @ref.Ref[Int64]) -> Int32 raise @Objc2Runtime.CocoaError
 
 pub fn cssm_cl_cert_cache_available() -> Bool
 
+#deprecated
 pub fn cssm_cl_cert_create_template(Int64, UInt32, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> Int32 raise @Objc2Runtime.CocoaError
 
 pub fn cssm_cl_cert_create_template_available() -> Bool
 
+#deprecated
 pub fn cssm_cl_cert_describe_format(Int64, @ref.Ref[UInt32]) -> @Objc2Runtime.CSSMOIDPTR raise @Objc2Runtime.CocoaError
 
 pub fn cssm_cl_cert_describe_format_available() -> Bool
 
+#deprecated
 pub fn cssm_cl_cert_get_all_fields(Int64, @Objc2Runtime.Ptr, @ref.Ref[UInt32]) -> @Objc2Runtime.CSSMFIELDPTR raise @Objc2Runtime.CocoaError
 
 pub fn cssm_cl_cert_get_all_fields_available() -> Bool
 
+#deprecated
 pub fn cssm_cl_cert_get_all_template_fields(Int64, @Objc2Runtime.Ptr, @ref.Ref[UInt32]) -> @Objc2Runtime.CSSMFIELDPTR raise @Objc2Runtime.CocoaError
 
 pub fn cssm_cl_cert_get_all_template_fields_available() -> Bool
 
+#deprecated
 pub fn cssm_cl_cert_get_first_cached_field_value(Int64, Int64, @Objc2Runtime.Ptr, @ref.Ref[Int64], @ref.Ref[UInt32]) -> @Objc2Runtime.CSSMDATAPTR raise @Objc2Runtime.CocoaError
 
 pub fn cssm_cl_cert_get_first_cached_field_value_available() -> Bool
 
+#deprecated
 pub fn cssm_cl_cert_get_first_field_value(Int64, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr, @ref.Ref[Int64], @ref.Ref[UInt32]) -> @Objc2Runtime.CSSMDATAPTR raise @Objc2Runtime.CocoaError
 
 pub fn cssm_cl_cert_get_first_field_value_available() -> Bool
 
+#deprecated
 pub fn cssm_cl_cert_get_key_info(Int64, @Objc2Runtime.Ptr) -> @Objc2Runtime.CSSMKEYPTR
 
+#deprecated
 pub fn cssm_cl_cert_get_next_cached_field_value(Int64, Int64) -> @Objc2Runtime.CSSMDATAPTR
 
+#deprecated
 pub fn cssm_cl_cert_get_next_field_value(Int64, Int64) -> @Objc2Runtime.CSSMDATAPTR
 
+#deprecated
 pub fn cssm_cl_cert_group_from_verified_bundle(Int64, UInt64, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> @Objc2Runtime.CSSMCERTGROUPPTR raise @Objc2Runtime.CocoaError
 
 pub fn cssm_cl_cert_group_from_verified_bundle_available() -> Bool
 
+#deprecated
 pub fn cssm_cl_cert_group_to_signed_bundle(Int64, UInt64, @Objc2Runtime.Ptr, (UInt32, UInt32), @Objc2Runtime.Ptr) -> Int32 raise @Objc2Runtime.CocoaError
 
 pub fn cssm_cl_cert_group_to_signed_bundle_available() -> Bool
 
+#deprecated
 pub fn cssm_cl_cert_sign(Int64, UInt64, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr, UInt32, @Objc2Runtime.Ptr) -> Int32 raise @Objc2Runtime.CocoaError
 
 pub fn cssm_cl_cert_sign_available() -> Bool
 
+#deprecated
 pub fn cssm_cl_cert_verify(Int64, UInt64, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr, UInt32) -> Int32 raise @Objc2Runtime.CocoaError
 
 pub fn cssm_cl_cert_verify_available() -> Bool
 
+#deprecated
 pub fn cssm_cl_cert_verify_with_key(Int64, UInt64, @Objc2Runtime.Ptr) -> Int32 raise @Objc2Runtime.CocoaError
 
 pub fn cssm_cl_cert_verify_with_key_available() -> Bool
 
+#deprecated
 pub fn cssm_cl_crl_abort_cache(Int64, Int64) -> Int32
 
+#deprecated
 pub fn cssm_cl_crl_abort_query(Int64, Int64) -> Int32
 
+#deprecated
 pub fn cssm_cl_crl_add_cert(Int64, UInt64, @Objc2Runtime.Ptr, UInt32, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> Int32 raise @Objc2Runtime.CocoaError
 
 pub fn cssm_cl_crl_add_cert_available() -> Bool
 
+#deprecated
 pub fn cssm_cl_crl_cache(Int64, @Objc2Runtime.Ptr, @ref.Ref[Int64]) -> Int32 raise @Objc2Runtime.CocoaError
 
 pub fn cssm_cl_crl_cache_available() -> Bool
 
+#deprecated
 pub fn cssm_cl_crl_create_template(Int64, UInt32, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> Int32 raise @Objc2Runtime.CocoaError
 
 pub fn cssm_cl_crl_create_template_available() -> Bool
 
+#deprecated
 pub fn cssm_cl_crl_describe_format(Int64, @ref.Ref[UInt32]) -> @Objc2Runtime.CSSMOIDPTR raise @Objc2Runtime.CocoaError
 
 pub fn cssm_cl_crl_describe_format_available() -> Bool
 
+#deprecated
 pub fn cssm_cl_crl_get_all_cached_record_fields(Int64, Int64, @Objc2Runtime.Ptr, @ref.Ref[UInt32]) -> @Objc2Runtime.CSSMFIELDPTR raise @Objc2Runtime.CocoaError
 
 pub fn cssm_cl_crl_get_all_cached_record_fields_available() -> Bool
 
+#deprecated
 pub fn cssm_cl_crl_get_all_fields(Int64, @Objc2Runtime.Ptr, @ref.Ref[UInt32]) -> @Objc2Runtime.CSSMFIELDPTR raise @Objc2Runtime.CocoaError
 
 pub fn cssm_cl_crl_get_all_fields_available() -> Bool
 
+#deprecated
 pub fn cssm_cl_crl_get_first_cached_field_value(Int64, Int64, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr, @ref.Ref[Int64], @ref.Ref[UInt32]) -> @Objc2Runtime.CSSMDATAPTR raise @Objc2Runtime.CocoaError
 
 pub fn cssm_cl_crl_get_first_cached_field_value_available() -> Bool
 
+#deprecated
 pub fn cssm_cl_crl_get_first_field_value(Int64, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr, @ref.Ref[Int64], @ref.Ref[UInt32]) -> @Objc2Runtime.CSSMDATAPTR raise @Objc2Runtime.CocoaError
 
 pub fn cssm_cl_crl_get_first_field_value_available() -> Bool
 
+#deprecated
 pub fn cssm_cl_crl_get_next_cached_field_value(Int64, Int64) -> @Objc2Runtime.CSSMDATAPTR
 
+#deprecated
 pub fn cssm_cl_crl_get_next_field_value(Int64, Int64) -> @Objc2Runtime.CSSMDATAPTR
 
+#deprecated
 pub fn cssm_cl_crl_remove_cert(Int64, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> Int32
 
+#deprecated
 pub fn cssm_cl_crl_set_fields(Int64, UInt32, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> Int32 raise @Objc2Runtime.CocoaError
 
 pub fn cssm_cl_crl_set_fields_available() -> Bool
 
+#deprecated
 pub fn cssm_cl_crl_sign(Int64, UInt64, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr, UInt32, @Objc2Runtime.Ptr) -> Int32 raise @Objc2Runtime.CocoaError
 
 pub fn cssm_cl_crl_sign_available() -> Bool
 
+#deprecated
 pub fn cssm_cl_crl_verify(Int64, UInt64, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr, UInt32) -> Int32 raise @Objc2Runtime.CocoaError
 
 pub fn cssm_cl_crl_verify_available() -> Bool
 
+#deprecated
 pub fn cssm_cl_crl_verify_with_key(Int64, UInt64, @Objc2Runtime.Ptr) -> Int32 raise @Objc2Runtime.CocoaError
 
 pub fn cssm_cl_crl_verify_with_key_available() -> Bool
 
+#deprecated
 pub fn cssm_cl_free_field_value(Int64, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> Int32
 
+#deprecated
 pub fn cssm_cl_free_fields(Int64, UInt32) -> @Objc2Runtime.CSSMFIELDPTR raise @Objc2Runtime.CocoaError
 
 pub fn cssm_cl_free_fields_available() -> Bool
 
+#deprecated
 pub fn cssm_cl_is_cert_in_cached_crl(Int64, @Objc2Runtime.Ptr, Int64, @ref.Ref[Int32], @Objc2Runtime.Ptr) -> Int32 raise @Objc2Runtime.CocoaError
 
 pub fn cssm_cl_is_cert_in_cached_crl_available() -> Bool
 
+#deprecated
 pub fn cssm_cl_is_cert_in_crl(Int64, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr, @ref.Ref[Int32]) -> Int32 raise @Objc2Runtime.CocoaError
 
 pub fn cssm_cl_is_cert_in_crl_available() -> Bool
 
+#deprecated
 pub fn cssm_cl_pass_through(Int64, UInt64, UInt32, @Objc2Runtime.Ptr) -> @Objc2Runtime.Ptr raise @Objc2Runtime.CocoaError
 
 pub fn cssm_cl_pass_through_available() -> Bool
 
+#deprecated
 pub fn cssm_csp_change_login_acl(Int64, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> Int32
 
+#deprecated
 pub fn cssm_csp_change_login_owner(Int64, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> Int32
 
+#deprecated
 pub fn cssm_csp_create_asymmetric_context(Int64, UInt32, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr, CSSM_PADDING, @ref.Ref[UInt64]) -> Int32 raise @Objc2Runtime.CocoaError
 
 pub fn cssm_csp_create_asymmetric_context_available() -> Bool
 
+#deprecated
 pub fn cssm_csp_create_derive_key_context(Int64, UInt32, UInt32, UInt32, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr, UInt32, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr, @ref.Ref[UInt64]) -> Int32 raise @Objc2Runtime.CocoaError
 
 pub fn cssm_csp_create_derive_key_context_available() -> Bool
 
+#deprecated
 pub fn cssm_csp_create_digest_context(Int64, UInt32, @ref.Ref[UInt64]) -> Int32 raise @Objc2Runtime.CocoaError
 
 pub fn cssm_csp_create_digest_context_available() -> Bool
 
+#deprecated
 pub fn cssm_csp_create_key_gen_context(Int64, UInt32, UInt32, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr, (Byte, Byte, Byte, Byte, Byte, Byte, Byte, Byte), (Byte, Byte, Byte, Byte, Byte, Byte, Byte, Byte), @Objc2Runtime.Ptr, @ref.Ref[UInt64]) -> Int32 raise @Objc2Runtime.CocoaError
 
 pub fn cssm_csp_create_key_gen_context_available() -> Bool
 
+#deprecated
 pub fn cssm_csp_create_mac_context(Int64, UInt32, @Objc2Runtime.Ptr, @ref.Ref[UInt64]) -> Int32 raise @Objc2Runtime.CocoaError
 
 pub fn cssm_csp_create_mac_context_available() -> Bool
 
+#deprecated
 pub fn cssm_csp_create_pass_through_context(Int64, @Objc2Runtime.Ptr, @ref.Ref[UInt64]) -> Int32 raise @Objc2Runtime.CocoaError
 
 pub fn cssm_csp_create_pass_through_context_available() -> Bool
 
+#deprecated
 pub fn cssm_csp_create_random_gen_context(Int64, UInt32, @Objc2Runtime.Ptr, UInt64, Bytes) -> Int32 raise @Objc2Runtime.CocoaError
 
 pub fn cssm_csp_create_random_gen_context_available() -> Bool
 
+#deprecated
 pub fn cssm_csp_create_signature_context(Int64, UInt32, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr, @ref.Ref[UInt64]) -> Int32 raise @Objc2Runtime.CocoaError
 
 pub fn cssm_csp_create_signature_context_available() -> Bool
 
+#deprecated
 pub fn cssm_csp_create_symmetric_context(Int64, UInt32, UInt32, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr, CSSM_PADDING, @Objc2Runtime.Ptr, @ref.Ref[UInt64]) -> Int32 raise @Objc2Runtime.CocoaError
 
 pub fn cssm_csp_create_symmetric_context_available() -> Bool
 
+#deprecated
 pub fn cssm_csp_get_login_acl(Int64, @Objc2Runtime.Ptr, @ref.Ref[UInt32]) -> @Objc2Runtime.CSSMACLENTRYINFOPTR raise @Objc2Runtime.CocoaError
 
 pub fn cssm_csp_get_login_acl_available() -> Bool
 
+#deprecated
 pub fn cssm_csp_get_login_owner(Int64, @Objc2Runtime.Ptr) -> Int32
 
+#deprecated
 pub fn cssm_csp_get_operational_statistics(Int64, @Objc2Runtime.Ptr) -> Int32
 
+#deprecated
 pub fn cssm_csp_login(Int64, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> Int32
 
+#deprecated
 pub fn cssm_csp_logout(Int64) -> Int32
 
+#deprecated
 pub fn cssm_csp_obtain_private_key_from_public_key(Int64, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> Int32
 
+#deprecated
 pub fn cssm_csp_pass_through(UInt64, UInt32, Bytes) -> @Objc2Runtime.Ptr raise @Objc2Runtime.CocoaError
 
 pub fn cssm_csp_pass_through_available() -> Bool
 
+#deprecated
 pub fn cssm_decrypt_data(UInt64, @Objc2Runtime.Ptr, UInt32, @Objc2Runtime.Ptr, UInt32, Bytes, @Objc2Runtime.Ptr) -> Int32 raise @Objc2Runtime.CocoaError
 
 pub fn cssm_decrypt_data_available() -> Bool
 
+#deprecated
 pub fn cssm_decrypt_data_final(UInt64, @Objc2Runtime.Ptr) -> Int32 raise @Objc2Runtime.CocoaError
 
 pub fn cssm_decrypt_data_final_available() -> Bool
 
+#deprecated
 pub fn cssm_decrypt_data_init(UInt64) -> Int32 raise @Objc2Runtime.CocoaError
 
 pub fn cssm_decrypt_data_init_available() -> Bool
 
+#deprecated
 pub fn cssm_decrypt_data_init_p(UInt64, UInt64) -> Int32 raise @Objc2Runtime.CocoaError
 
 pub fn cssm_decrypt_data_init_p_available() -> Bool
 
+#deprecated
 pub fn cssm_decrypt_data_p(UInt64, @Objc2Runtime.Ptr, UInt32, @Objc2Runtime.Ptr, UInt32, Bytes, @Objc2Runtime.Ptr, UInt64) -> Int32 raise @Objc2Runtime.CocoaError
 
 pub fn cssm_decrypt_data_p_available() -> Bool
 
+#deprecated
 pub fn cssm_decrypt_data_update(UInt64, @Objc2Runtime.Ptr, UInt32, @Objc2Runtime.Ptr, UInt32, Bytes) -> Int32 raise @Objc2Runtime.CocoaError
 
 pub fn cssm_decrypt_data_update_available() -> Bool
 
+#deprecated
 pub fn cssm_delete_context(UInt64) -> Int32 raise @Objc2Runtime.CocoaError
 
+#deprecated
 pub fn cssm_delete_context_attributes(UInt64, UInt32, @Objc2Runtime.Ptr) -> Int32 raise @Objc2Runtime.CocoaError
 
 pub fn cssm_delete_context_attributes_available() -> Bool
 
 pub fn cssm_delete_context_available() -> Bool
 
+#deprecated
 pub fn cssm_derive_key(UInt64, @Objc2Runtime.Ptr, UInt32, UInt32, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> Int32 raise @Objc2Runtime.CocoaError
 
 pub fn cssm_derive_key_available() -> Bool
 
+#deprecated
 pub fn cssm_digest_data(UInt64, @Objc2Runtime.Ptr, UInt32, @Objc2Runtime.Ptr) -> Int32 raise @Objc2Runtime.CocoaError
 
 pub fn cssm_digest_data_available() -> Bool
 
+#deprecated
 pub fn cssm_digest_data_clone(UInt64, @ref.Ref[UInt64]) -> Int32 raise @Objc2Runtime.CocoaError
 
 pub fn cssm_digest_data_clone_available() -> Bool
 
+#deprecated
 pub fn cssm_digest_data_final(UInt64, @Objc2Runtime.Ptr) -> Int32 raise @Objc2Runtime.CocoaError
 
 pub fn cssm_digest_data_final_available() -> Bool
 
+#deprecated
 pub fn cssm_digest_data_init(UInt64) -> Int32 raise @Objc2Runtime.CocoaError
 
 pub fn cssm_digest_data_init_available() -> Bool
 
+#deprecated
 pub fn cssm_digest_data_update(UInt64, @Objc2Runtime.Ptr, UInt32) -> Int32 raise @Objc2Runtime.CocoaError
 
 pub fn cssm_digest_data_update_available() -> Bool
 
+#deprecated
 pub fn cssm_dl_authenticate((Int64, Int64), UInt32, @Objc2Runtime.Ptr) -> Int32 raise @Objc2Runtime.CocoaError
 
 pub fn cssm_dl_authenticate_available() -> Bool
 
+#deprecated
 pub fn cssm_dl_change_db_acl((Int64, Int64), @Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> Int32 raise @Objc2Runtime.CocoaError
 
 pub fn cssm_dl_change_db_acl_available() -> Bool
 
+#deprecated
 pub fn cssm_dl_change_db_owner((Int64, Int64), @Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> Int32 raise @Objc2Runtime.CocoaError
 
 pub fn cssm_dl_change_db_owner_available() -> Bool
 
+#deprecated
 pub fn cssm_dl_create_relation((Int64, Int64), CSSM_DB_RECORDTYPE, Bytes, UInt32, @Objc2Runtime.Ptr, UInt32, (UInt32, UInt32, UInt32, UInt32)) -> Int32 raise @Objc2Runtime.CocoaError
 
 pub fn cssm_dl_create_relation_available() -> Bool
 
+#deprecated
 pub fn cssm_dl_data_abort_query((Int64, Int64), Int64) -> Int32 raise @Objc2Runtime.CocoaError
 
 pub fn cssm_dl_data_abort_query_available() -> Bool
 
+#deprecated
 pub fn cssm_dl_data_delete((Int64, Int64), @Objc2Runtime.Ptr) -> Int32 raise @Objc2Runtime.CocoaError
 
 pub fn cssm_dl_data_delete_available() -> Bool
 
+#deprecated
 pub fn cssm_dl_data_get_first((Int64, Int64), @Objc2Runtime.Ptr, @ref.Ref[Int64], @Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> @Objc2Runtime.CSSMDBUNIQUERECORDPTR raise @Objc2Runtime.CocoaError
 
 pub fn cssm_dl_data_get_first_available() -> Bool
 
+#deprecated
 pub fn cssm_dl_data_get_from_unique_record_id((Int64, Int64), @Objc2Runtime.Ptr, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> Int32 raise @Objc2Runtime.CocoaError
 
 pub fn cssm_dl_data_get_from_unique_record_id_available() -> Bool
 
+#deprecated
 pub fn cssm_dl_data_get_next((Int64, Int64), Int64, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> @Objc2Runtime.CSSMDBUNIQUERECORDPTR raise @Objc2Runtime.CocoaError
 
 pub fn cssm_dl_data_get_next_available() -> Bool
 
+#deprecated
 pub fn cssm_dl_data_insert((Int64, Int64), CSSM_DB_RECORDTYPE, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> @Objc2Runtime.CSSMDBUNIQUERECORDPTR raise @Objc2Runtime.CocoaError
 
 pub fn cssm_dl_data_insert_available() -> Bool
 
+#deprecated
 pub fn cssm_dl_data_modify((Int64, Int64), CSSM_DB_RECORDTYPE, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr, UInt32) -> Int32 raise @Objc2Runtime.CocoaError
 
 pub fn cssm_dl_data_modify_available() -> Bool
 
+#deprecated
 pub fn cssm_dl_db_close((Int64, Int64)) -> Int32 raise @Objc2Runtime.CocoaError
 
 pub fn cssm_dl_db_close_available() -> Bool
 
+#deprecated
 pub fn cssm_dl_db_create(Int64, String, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr, UInt32, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr, @ref.Ref[Int64]) -> Int32 raise @Objc2Runtime.CocoaError
 
 pub fn cssm_dl_db_create_available() -> Bool
 
+#deprecated
 pub fn cssm_dl_db_delete(Int64, String, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> Int32 raise @Objc2Runtime.CocoaError
 
 pub fn cssm_dl_db_delete_available() -> Bool
 
+#deprecated
 pub fn cssm_dl_db_open(Int64, String, @Objc2Runtime.Ptr, UInt32, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr, @ref.Ref[Int64]) -> Int32 raise @Objc2Runtime.CocoaError
 
 pub fn cssm_dl_db_open_available() -> Bool
 
+#deprecated
 pub fn cssm_dl_destroy_relation((Int64, Int64), CSSM_DB_RECORDTYPE) -> Int32 raise @Objc2Runtime.CocoaError
 
 pub fn cssm_dl_destroy_relation_available() -> Bool
 
+#deprecated
 pub fn cssm_dl_free_name_list(Int64, @Objc2Runtime.Ptr) -> Int32
 
+#deprecated
 pub fn cssm_dl_free_unique_record((Int64, Int64), @Objc2Runtime.Ptr) -> Int32 raise @Objc2Runtime.CocoaError
 
 pub fn cssm_dl_free_unique_record_available() -> Bool
 
+#deprecated
 pub fn cssm_dl_get_db_acl((Int64, Int64), @Objc2Runtime.Ptr, @ref.Ref[UInt32]) -> @Objc2Runtime.CSSMACLENTRYINFOPTR raise @Objc2Runtime.CocoaError
 
 pub fn cssm_dl_get_db_acl_available() -> Bool
 
+#deprecated
 pub fn cssm_dl_get_db_name_from_handle((Int64, Int64), @Objc2Runtime.Ptr) -> Int32 raise @Objc2Runtime.CocoaError
 
 pub fn cssm_dl_get_db_name_from_handle_available() -> Bool
 
+#deprecated
 pub fn cssm_dl_get_db_names(Int64) -> @Objc2Runtime.CSSMNAMELISTPTR
 
+#deprecated
 pub fn cssm_dl_get_db_owner((Int64, Int64), @Objc2Runtime.Ptr) -> Int32 raise @Objc2Runtime.CocoaError
 
 pub fn cssm_dl_get_db_owner_available() -> Bool
 
+#deprecated
 pub fn cssm_dl_pass_through((Int64, Int64), UInt32, @Objc2Runtime.Ptr) -> @Objc2Runtime.Ptr raise @Objc2Runtime.CocoaError
 
 pub fn cssm_dl_pass_through_available() -> Bool
 
+#deprecated
 pub fn cssm_encrypt_data(UInt64, @Objc2Runtime.Ptr, UInt32, @Objc2Runtime.Ptr, UInt32, Bytes, @Objc2Runtime.Ptr) -> Int32 raise @Objc2Runtime.CocoaError
 
 pub fn cssm_encrypt_data_available() -> Bool
 
+#deprecated
 pub fn cssm_encrypt_data_final(UInt64, @Objc2Runtime.Ptr) -> Int32 raise @Objc2Runtime.CocoaError
 
 pub fn cssm_encrypt_data_final_available() -> Bool
 
+#deprecated
 pub fn cssm_encrypt_data_init(UInt64) -> Int32 raise @Objc2Runtime.CocoaError
 
 pub fn cssm_encrypt_data_init_available() -> Bool
 
+#deprecated
 pub fn cssm_encrypt_data_init_p(UInt64, UInt64) -> Int32 raise @Objc2Runtime.CocoaError
 
 pub fn cssm_encrypt_data_init_p_available() -> Bool
 
+#deprecated
 pub fn cssm_encrypt_data_p(UInt64, @Objc2Runtime.Ptr, UInt32, @Objc2Runtime.Ptr, UInt32, Bytes, @Objc2Runtime.Ptr, UInt64) -> Int32 raise @Objc2Runtime.CocoaError
 
 pub fn cssm_encrypt_data_p_available() -> Bool
 
+#deprecated
 pub fn cssm_encrypt_data_update(UInt64, @Objc2Runtime.Ptr, UInt32, @Objc2Runtime.Ptr, UInt32, Bytes) -> Int32 raise @Objc2Runtime.CocoaError
 
 pub fn cssm_encrypt_data_update_available() -> Bool
 
+#deprecated
 pub fn cssm_free_context(@Objc2Runtime.Ptr) -> Int32
 
+#deprecated
 pub fn cssm_free_key(Int64, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr, Int32) -> Int32
 
+#deprecated
 pub fn cssm_generate_algorithm_params(UInt64, UInt32, @Objc2Runtime.Ptr) -> Int32 raise @Objc2Runtime.CocoaError
 
 pub fn cssm_generate_algorithm_params_available() -> Bool
 
+#deprecated
 pub fn cssm_generate_key(UInt64, UInt32, UInt32, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> Int32 raise @Objc2Runtime.CocoaError
 
 pub fn cssm_generate_key_available() -> Bool
 
+#deprecated
 pub fn cssm_generate_key_p(UInt64, UInt32, UInt32, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr, UInt64) -> Int32 raise @Objc2Runtime.CocoaError
 
 pub fn cssm_generate_key_p_available() -> Bool
 
+#deprecated
 pub fn cssm_generate_key_pair(UInt64, UInt32, UInt32, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr, UInt32, UInt32, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> Int32 raise @Objc2Runtime.CocoaError
 
 pub fn cssm_generate_key_pair_available() -> Bool
 
+#deprecated
 pub fn cssm_generate_key_pair_p(UInt64, UInt32, UInt32, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr, UInt32, UInt32, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr, UInt64) -> Int32 raise @Objc2Runtime.CocoaError
 
 pub fn cssm_generate_key_pair_p_available() -> Bool
 
+#deprecated
 pub fn cssm_generate_mac(UInt64, @Objc2Runtime.Ptr, UInt32, @Objc2Runtime.Ptr) -> Int32 raise @Objc2Runtime.CocoaError
 
 pub fn cssm_generate_mac_available() -> Bool
 
+#deprecated
 pub fn cssm_generate_mac_final(UInt64, @Objc2Runtime.Ptr) -> Int32 raise @Objc2Runtime.CocoaError
 
 pub fn cssm_generate_mac_final_available() -> Bool
 
+#deprecated
 pub fn cssm_generate_mac_init(UInt64) -> Int32 raise @Objc2Runtime.CocoaError
 
 pub fn cssm_generate_mac_init_available() -> Bool
 
+#deprecated
 pub fn cssm_generate_mac_update(UInt64, @Objc2Runtime.Ptr, UInt32) -> Int32 raise @Objc2Runtime.CocoaError
 
 pub fn cssm_generate_mac_update_available() -> Bool
 
+#deprecated
 pub fn cssm_generate_random(UInt64, @Objc2Runtime.Ptr) -> Int32 raise @Objc2Runtime.CocoaError
 
 pub fn cssm_generate_random_available() -> Bool
 
+#deprecated
 pub fn cssm_get_api_memory_functions(Int64, @Objc2Runtime.Ptr) -> Int32
 
+#deprecated
 pub fn cssm_get_context(UInt64) -> @Objc2Runtime.CSSMCONTEXTPTR raise @Objc2Runtime.CocoaError
 
+#deprecated
 pub fn cssm_get_context_attribute(@Objc2Runtime.Ptr, UInt32) -> @Objc2Runtime.CSSMCONTEXTATTRIBUTEPTR raise @Objc2Runtime.CocoaError
 
 pub fn cssm_get_context_attribute_available() -> Bool
 
 pub fn cssm_get_context_available() -> Bool
 
+#deprecated
 pub fn cssm_get_key_acl(Int64, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr, @ref.Ref[UInt32]) -> @Objc2Runtime.CSSMACLENTRYINFOPTR raise @Objc2Runtime.CocoaError
 
 pub fn cssm_get_key_acl_available() -> Bool
 
+#deprecated
 pub fn cssm_get_key_owner(Int64, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> Int32
 
+#deprecated
 pub fn cssm_get_module_guid_from_handle(Int64, @Objc2Runtime.Ptr) -> Int32
 
+#deprecated
 pub fn cssm_get_privilege(@ref.Ref[UInt64]) -> Int32 raise @Objc2Runtime.CocoaError
 
 pub fn cssm_get_privilege_available() -> Bool
 
+#deprecated
 pub fn cssm_get_subservice_uid_from_handle(Int64, @Objc2Runtime.Ptr) -> Int32
 
+#deprecated
 pub fn cssm_get_time_value(Int64, UInt32, @Objc2Runtime.Ptr) -> Int32 raise @Objc2Runtime.CocoaError
 
 pub fn cssm_get_time_value_available() -> Bool
 
+#deprecated
 pub fn cssm_init((UInt32, UInt32), CSSM_PRIVILEGE_SCOPE, (UInt32, UInt16, UInt16, Byte, Byte, Byte, Byte, Byte, Byte, Byte, Byte), CSSM_KEY_HIERARCHY, @ref.Ref[UInt32], @Objc2Runtime.Ptr) -> Int32 raise @Objc2Runtime.CocoaError
 
 pub fn cssm_init_available() -> Bool
 
+#deprecated
 pub fn cssm_introduce((UInt32, UInt16, UInt16, Byte, Byte, Byte, Byte, Byte, Byte, Byte, Byte), CSSM_KEY_HIERARCHY) -> Int32 raise @Objc2Runtime.CocoaError
 
 pub fn cssm_introduce_available() -> Bool
 
+#deprecated
 pub fn cssm_list_attached_module_managers(@ref.Ref[UInt32], @Objc2Runtime.Ptr) -> Int32 raise @Objc2Runtime.CocoaError
 
 pub fn cssm_list_attached_module_managers_available() -> Bool
 
+#deprecated
 pub fn cssm_module_attach((UInt32, UInt16, UInt16, Byte, Byte, Byte, Byte, Byte, Byte, Byte, Byte), (UInt32, UInt32), @Objc2Runtime.Ptr, UInt32, UInt32, UInt32, CSSM_KEY_HIERARCHY, @Objc2Runtime.Ptr, UInt32, @Objc2Runtime.Ptr, @ref.Ref[Int64]) -> Int32 raise @Objc2Runtime.CocoaError
 
 pub fn cssm_module_attach_available() -> Bool
 
+#deprecated
 pub fn cssm_module_detach(Int64) -> Int32
 
+#deprecated
 pub fn cssm_module_load((UInt32, UInt16, UInt16, Byte, Byte, Byte, Byte, Byte, Byte, Byte, Byte), CSSM_KEY_HIERARCHY, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> Int32 raise @Objc2Runtime.CocoaError
 
 pub fn cssm_module_load_available() -> Bool
 
+#deprecated
 pub fn cssm_module_unload(Int32, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Int32, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> Int32
 
 pub fn cssm_oid_to_alg(@Objc2Runtime.Ptr, @ref.Ref[UInt32]) -> Bool raise @Objc2Runtime.CocoaError
@@ -5069,170 +5205,219 @@ pub fn cssm_perror(String, Int32) -> Unit raise @Objc2Runtime.CocoaError
 
 pub fn cssm_perror_available() -> Bool
 
+#deprecated
 pub fn cssm_query_key_size_in_bits(Int64, UInt64, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> Int32 raise @Objc2Runtime.CocoaError
 
 pub fn cssm_query_key_size_in_bits_available() -> Bool
 
+#deprecated
 pub fn cssm_query_size(UInt64, Int32, UInt32, @Objc2Runtime.Ptr) -> Int32 raise @Objc2Runtime.CocoaError
 
 pub fn cssm_query_size_available() -> Bool
 
+#deprecated
 pub fn cssm_retrieve_counter(Int64, @Objc2Runtime.Ptr) -> Int32
 
+#deprecated
 pub fn cssm_retrieve_unique_id(Int64, @Objc2Runtime.Ptr) -> Int32
 
+#deprecated
 pub fn cssm_set_context(UInt64, @Objc2Runtime.Ptr) -> Int32 raise @Objc2Runtime.CocoaError
 
 pub fn cssm_set_context_available() -> Bool
 
+#deprecated
 pub fn cssm_set_privilege(UInt64) -> Int32 raise @Objc2Runtime.CocoaError
 
 pub fn cssm_set_privilege_available() -> Bool
 
+#deprecated
 pub fn cssm_sign_data(UInt64, @Objc2Runtime.Ptr, UInt32, UInt32, @Objc2Runtime.Ptr) -> Int32 raise @Objc2Runtime.CocoaError
 
 pub fn cssm_sign_data_available() -> Bool
 
+#deprecated
 pub fn cssm_sign_data_final(UInt64, @Objc2Runtime.Ptr) -> Int32 raise @Objc2Runtime.CocoaError
 
 pub fn cssm_sign_data_final_available() -> Bool
 
+#deprecated
 pub fn cssm_sign_data_init(UInt64) -> Int32 raise @Objc2Runtime.CocoaError
 
 pub fn cssm_sign_data_init_available() -> Bool
 
+#deprecated
 pub fn cssm_sign_data_update(UInt64, @Objc2Runtime.Ptr, UInt32) -> Int32 raise @Objc2Runtime.CocoaError
 
 pub fn cssm_sign_data_update_available() -> Bool
 
+#deprecated
 pub fn cssm_terminate() -> Int32
 
+#deprecated
 pub fn cssm_tp_apply_crl_to_db(Int64, Int64, Int64, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> Int32
 
+#deprecated
 pub fn cssm_tp_cert_create_template(Int64, Int64, UInt32, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> Int32 raise @Objc2Runtime.CocoaError
 
 pub fn cssm_tp_cert_create_template_available() -> Bool
 
+#deprecated
 pub fn cssm_tp_cert_get_all_template_fields(Int64, Int64, @Objc2Runtime.Ptr, @ref.Ref[UInt32]) -> @Objc2Runtime.CSSMFIELDPTR raise @Objc2Runtime.CocoaError
 
 pub fn cssm_tp_cert_get_all_template_fields_available() -> Bool
 
+#deprecated
 pub fn cssm_tp_cert_group_construct(Int64, Int64, Int64, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> @Objc2Runtime.CSSMCERTGROUPPTR
 
+#deprecated
 pub fn cssm_tp_cert_group_prune(Int64, Int64, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> @Objc2Runtime.CSSMCERTGROUPPTR
 
+#deprecated
 pub fn cssm_tp_cert_group_to_tuple_group(Int64, Int64, @Objc2Runtime.Ptr) -> @Objc2Runtime.CSSMTUPLEGROUPPTR
 
+#deprecated
 pub fn cssm_tp_cert_group_verify(Int64, Int64, Int64, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> Int32
 
+#deprecated
 pub fn cssm_tp_cert_reclaim_abort(Int64, UInt64) -> Int32 raise @Objc2Runtime.CocoaError
 
 pub fn cssm_tp_cert_reclaim_abort_available() -> Bool
 
+#deprecated
 pub fn cssm_tp_cert_reclaim_key(Int64, @Objc2Runtime.Ptr, UInt32, UInt64, Int64, @Objc2Runtime.Ptr) -> Int32 raise @Objc2Runtime.CocoaError
 
 pub fn cssm_tp_cert_reclaim_key_available() -> Bool
 
+#deprecated
 pub fn cssm_tp_cert_remove_from_crl_template(Int64, Int64, Int64, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> Int32
 
+#deprecated
 pub fn cssm_tp_cert_revoke(Int64, Int64, Int64, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr, CSSM_TP_CERTCHANGE_REASON, @Objc2Runtime.Ptr) -> Int32 raise @Objc2Runtime.CocoaError
 
 pub fn cssm_tp_cert_revoke_available() -> Bool
 
+#deprecated
 pub fn cssm_tp_cert_sign(Int64, Int64, UInt64, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> Int32 raise @Objc2Runtime.CocoaError
 
 pub fn cssm_tp_cert_sign_available() -> Bool
 
+#deprecated
 pub fn cssm_tp_confirm_cred_result(Int64, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> Int32
 
+#deprecated
 pub fn cssm_tp_crl_create_template(Int64, Int64, UInt32, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> Int32 raise @Objc2Runtime.CocoaError
 
 pub fn cssm_tp_crl_create_template_available() -> Bool
 
+#deprecated
 pub fn cssm_tp_crl_sign(Int64, Int64, UInt64, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> Int32 raise @Objc2Runtime.CocoaError
 
 pub fn cssm_tp_crl_sign_available() -> Bool
 
+#deprecated
 pub fn cssm_tp_crl_verify(Int64, Int64, Int64, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> Int32
 
+#deprecated
 pub fn cssm_tp_form_request(Int64, @Objc2Runtime.Ptr, CSSM_TP_FORM_TYPE, @Objc2Runtime.Ptr) -> Int32 raise @Objc2Runtime.CocoaError
 
 pub fn cssm_tp_form_request_available() -> Bool
 
+#deprecated
 pub fn cssm_tp_form_submit(Int64, CSSM_TP_FORM_TYPE, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> Int32 raise @Objc2Runtime.CocoaError
 
 pub fn cssm_tp_form_submit_available() -> Bool
 
+#deprecated
 pub fn cssm_tp_pass_through(Int64, Int64, UInt64, @Objc2Runtime.Ptr, UInt32, @Objc2Runtime.Ptr) -> @Objc2Runtime.Ptr raise @Objc2Runtime.CocoaError
 
 pub fn cssm_tp_pass_through_available() -> Bool
 
+#deprecated
 pub fn cssm_tp_receive_confirmation(Int64, @Objc2Runtime.Ptr, @ref.Ref[Int32]) -> @Objc2Runtime.CSSMTPCONFIRMRESPONSEPTR raise @Objc2Runtime.CocoaError
 
 pub fn cssm_tp_receive_confirmation_available() -> Bool
 
+#deprecated
 pub fn cssm_tp_retrieve_cred_result(Int64, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> (@Objc2Runtime.CSSMTPRESULTSETPTR, Int32, Int32) raise @Objc2Runtime.CocoaError
 
 pub fn cssm_tp_retrieve_cred_result_available() -> Bool
 
+#deprecated
 pub fn cssm_tp_submit_cred_request(Int64, @Objc2Runtime.Ptr, UInt32, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr, @ref.Ref[Int32], @Objc2Runtime.Ptr) -> Int32 raise @Objc2Runtime.CocoaError
 
 pub fn cssm_tp_submit_cred_request_available() -> Bool
 
+#deprecated
 pub fn cssm_tp_tuple_group_to_cert_group(Int64, Int64, @Objc2Runtime.Ptr) -> @Objc2Runtime.CSSMCERTGROUPPTR
 
+#deprecated
 pub fn cssm_unintroduce(Int32, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Int32) -> Int32
 
+#deprecated
 pub fn cssm_unwrap_key(UInt64, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr, UInt32, UInt32, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> Int32 raise @Objc2Runtime.CocoaError
 
 pub fn cssm_unwrap_key_available() -> Bool
 
+#deprecated
 pub fn cssm_unwrap_key_p(UInt64, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr, UInt32, UInt32, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr, UInt64) -> Int32 raise @Objc2Runtime.CocoaError
 
 pub fn cssm_unwrap_key_p_available() -> Bool
 
+#deprecated
 pub fn cssm_update_context_attributes(UInt64, UInt32, @Objc2Runtime.Ptr) -> Int32 raise @Objc2Runtime.CocoaError
 
 pub fn cssm_update_context_attributes_available() -> Bool
 
+#deprecated
 pub fn cssm_verify_data(UInt64, @Objc2Runtime.Ptr, UInt32, UInt32, @Objc2Runtime.Ptr) -> Int32 raise @Objc2Runtime.CocoaError
 
 pub fn cssm_verify_data_available() -> Bool
 
+#deprecated
 pub fn cssm_verify_data_final(UInt64, @Objc2Runtime.Ptr) -> Int32 raise @Objc2Runtime.CocoaError
 
 pub fn cssm_verify_data_final_available() -> Bool
 
+#deprecated
 pub fn cssm_verify_data_init(UInt64) -> Int32 raise @Objc2Runtime.CocoaError
 
 pub fn cssm_verify_data_init_available() -> Bool
 
+#deprecated
 pub fn cssm_verify_data_update(UInt64, @Objc2Runtime.Ptr, UInt32) -> Int32 raise @Objc2Runtime.CocoaError
 
 pub fn cssm_verify_data_update_available() -> Bool
 
+#deprecated
 pub fn cssm_verify_device(Int64, @Objc2Runtime.Ptr) -> Int32
 
+#deprecated
 pub fn cssm_verify_mac(UInt64, @Objc2Runtime.Ptr, UInt32, @Objc2Runtime.Ptr) -> Int32 raise @Objc2Runtime.CocoaError
 
 pub fn cssm_verify_mac_available() -> Bool
 
+#deprecated
 pub fn cssm_verify_mac_final(UInt64, @Objc2Runtime.Ptr) -> Int32 raise @Objc2Runtime.CocoaError
 
 pub fn cssm_verify_mac_final_available() -> Bool
 
+#deprecated
 pub fn cssm_verify_mac_init(UInt64) -> Int32 raise @Objc2Runtime.CocoaError
 
 pub fn cssm_verify_mac_init_available() -> Bool
 
+#deprecated
 pub fn cssm_verify_mac_update(UInt64, @Objc2Runtime.Ptr, UInt32) -> Int32 raise @Objc2Runtime.CocoaError
 
 pub fn cssm_verify_mac_update_available() -> Bool
 
+#deprecated
 pub fn cssm_wrap_key(UInt64, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> Int32 raise @Objc2Runtime.CocoaError
 
 pub fn cssm_wrap_key_available() -> Bool
 
+#deprecated
 pub fn cssm_wrap_key_p(UInt64, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr, UInt64) -> Int32 raise @Objc2Runtime.CocoaError
 
 pub fn cssm_wrap_key_p_available() -> Bool
@@ -8293,12 +8478,16 @@ pub fn keychain_get(String, String, access_group? : String, use_data_protection?
 
 pub fn keychain_set(String, String, Bytes, accessibility? : KeychainAccessibility, access_group? : String, use_data_protection? : Bool) -> Unit raise @Objc2Runtime.CocoaError
 
+#deprecated
 pub fn mds_initialize(Int32, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Int32, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr, Bytes) -> Int32
 
+#deprecated
 pub fn mds_install(Int64) -> Int32
 
+#deprecated
 pub fn mds_terminate(Int64) -> Int32
 
+#deprecated
 pub fn mds_uninstall(Int64) -> Int32
 
 pub let noSecuritySession : UInt32
@@ -8421,6 +8610,7 @@ pub fn[S : @Objc2Runtime.IsCFType] sec_access_control_create_with_flags(allocato
 
 pub fn sec_access_control_get_type_id() -> UInt64
 
+#deprecated
 pub fn sec_access_copy_acl_list(SecAccess) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFArray]? raise
 
 pub fn sec_access_copy_acl_list_available() -> Bool
@@ -8429,10 +8619,12 @@ pub fn sec_access_copy_acl_list_status(SecAccess) -> (Int32, @Objc2Runtime.CFRet
 
 pub fn sec_access_copy_acl_list_status_available() -> Bool
 
+#deprecated
 pub fn[S : @Objc2Runtime.IsCFType] sec_access_copy_matching_acl_list(SecAccess, S) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFArray]? raise @Objc2Runtime.CocoaError
 
 pub fn sec_access_copy_matching_acl_list_available() -> Bool
 
+#deprecated
 pub fn sec_access_copy_owner_and_acl(SecAccess) -> (@CoreFoundation.CFArray, UInt32, UInt32, UInt32) raise
 
 pub fn sec_access_copy_owner_and_acl_available() -> Bool
@@ -8441,6 +8633,7 @@ pub fn sec_access_copy_owner_and_acl_status(SecAccess) -> (Int32, (@CoreFoundati
 
 pub fn sec_access_copy_owner_and_acl_status_available() -> Bool
 
+#deprecated
 pub fn sec_access_copy_selected_acl_list(SecAccess, Int32) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFArray]? raise
 
 pub fn sec_access_copy_selected_acl_list_available() -> Bool
@@ -8449,10 +8642,12 @@ pub fn sec_access_copy_selected_acl_list_status(SecAccess, Int32) -> (Int32, @Ob
 
 pub fn sec_access_copy_selected_acl_list_status_available() -> Bool
 
+#deprecated
 pub fn[S : @CoreFoundation.AsCFString] sec_access_create(S, @CoreFoundation.CFArray?) -> @Objc2Runtime.CFRetained[SecAccess]? raise
 
 pub fn sec_access_create_available() -> Bool
 
+#deprecated
 pub fn sec_access_create_from_owner_and_acl(@Objc2Runtime.Ptr, UInt32, @Objc2Runtime.Ptr) -> @Objc2Runtime.CFRetained[SecAccess]? raise
 
 pub fn sec_access_create_from_owner_and_acl_available() -> Bool
@@ -8465,22 +8660,27 @@ pub fn[S : @CoreFoundation.AsCFString] sec_access_create_status(S, @CoreFoundati
 
 pub fn sec_access_create_status_available() -> Bool
 
+#deprecated
 pub fn sec_access_create_with_owner_and_acl(UInt32, UInt32, UInt32, @CoreFoundation.CFArray?) -> @Objc2Runtime.CFRetained[SecAccess]? raise @Objc2Runtime.CocoaError
 
 pub fn sec_access_create_with_owner_and_acl_available() -> Bool
 
+#deprecated
 pub fn sec_access_get_owner_and_acl(SecAccess, @ref.Ref[UInt32]) -> (@Objc2Runtime.CSSMACLOWNERPROTOTYPEPTR, @Objc2Runtime.CSSMACLENTRYINFOPTR) raise @Objc2Runtime.CocoaError
 
 pub fn sec_access_get_owner_and_acl_available() -> Bool
 
+#deprecated
 pub fn sec_access_get_type_id() -> UInt64 raise @Objc2Runtime.CocoaError
 
 pub fn sec_access_get_type_id_available() -> Bool
 
+#deprecated
 pub fn sec_acl_copy_authorizations(SecACL) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFArray]? raise @Objc2Runtime.CocoaError
 
 pub fn sec_acl_copy_authorizations_available() -> Bool
 
+#deprecated
 pub fn sec_acl_copy_contents(SecACL, @ref.Ref[@Objc2Runtime.Bitflags[SecKeychainPromptSelector]]) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFArray]? raise
 
 pub fn sec_acl_copy_contents_available() -> Bool
@@ -8489,6 +8689,7 @@ pub fn sec_acl_copy_contents_status(SecACL, @ref.Ref[@Objc2Runtime.Bitflags[SecK
 
 pub fn sec_acl_copy_contents_status_available() -> Bool
 
+#deprecated
 pub fn sec_acl_copy_simple_contents(SecACL) -> (@CoreFoundation.CFArray, (UInt16, UInt16)) raise
 
 pub fn sec_acl_copy_simple_contents_available() -> Bool
@@ -8497,6 +8698,7 @@ pub fn sec_acl_copy_simple_contents_status(SecACL) -> (Int32, (@CoreFoundation.C
 
 pub fn sec_acl_copy_simple_contents_status_available() -> Bool
 
+#deprecated
 pub fn[S : @CoreFoundation.AsCFString] sec_acl_create_from_simple_contents(SecAccess, @CoreFoundation.CFArray?, S, (UInt16, UInt16)) -> @Objc2Runtime.CFRetained[SecACL]? raise
 
 pub fn sec_acl_create_from_simple_contents_available() -> Bool
@@ -8505,6 +8707,7 @@ pub fn[S : @CoreFoundation.AsCFString] sec_acl_create_from_simple_contents_statu
 
 pub fn sec_acl_create_from_simple_contents_status_available() -> Bool
 
+#deprecated
 pub fn[S : @CoreFoundation.AsCFString] sec_acl_create_with_simple_contents(SecAccess, @CoreFoundation.CFArray?, S, @Objc2Runtime.Bitflags[SecKeychainPromptSelector]) -> @Objc2Runtime.CFRetained[SecACL]? raise
 
 pub fn sec_acl_create_with_simple_contents_available() -> Bool
@@ -8513,14 +8716,17 @@ pub fn[S : @CoreFoundation.AsCFString] sec_acl_create_with_simple_contents_statu
 
 pub fn sec_acl_create_with_simple_contents_status_available() -> Bool
 
+#deprecated
 pub fn sec_acl_get_authorizations(SecACL, Bytes, @ref.Ref[UInt32]) -> Unit raise
 
 pub fn sec_acl_get_authorizations_available() -> Bool
 
+#deprecated
 pub fn sec_acl_get_authorizations_status(SecACL, Bytes, @ref.Ref[UInt32]) -> Int32 raise @Objc2Runtime.CocoaError
 
 pub fn sec_acl_get_authorizations_status_available() -> Bool
 
+#deprecated
 pub fn sec_acl_get_type_id() -> UInt64 raise @Objc2Runtime.CocoaError
 
 pub fn sec_acl_get_type_id_available() -> Bool
@@ -8529,28 +8735,35 @@ pub fn sec_acl_remove(SecACL) -> Unit raise
 
 pub fn sec_acl_remove_available() -> Bool
 
+#deprecated
 pub fn sec_acl_remove_status(SecACL) -> Int32
 
+#deprecated
 pub fn sec_acl_set_authorizations(SecACL, Bytes, UInt32) -> Unit raise
 
 pub fn sec_acl_set_authorizations_available() -> Bool
 
+#deprecated
 pub fn sec_acl_set_authorizations_status(SecACL, Bytes, UInt32) -> Int32 raise @Objc2Runtime.CocoaError
 
 pub fn sec_acl_set_authorizations_status_available() -> Bool
 
+#deprecated
 pub fn[S : @CoreFoundation.AsCFString] sec_acl_set_contents(SecACL, @CoreFoundation.CFArray?, S, @Objc2Runtime.Bitflags[SecKeychainPromptSelector]) -> Unit raise
 
 pub fn sec_acl_set_contents_available() -> Bool
 
+#deprecated
 pub fn[S : @CoreFoundation.AsCFString] sec_acl_set_contents_status(SecACL, @CoreFoundation.CFArray?, S, @Objc2Runtime.Bitflags[SecKeychainPromptSelector]) -> Int32 raise @Objc2Runtime.CocoaError
 
 pub fn sec_acl_set_contents_status_available() -> Bool
 
+#deprecated
 pub fn[S : @CoreFoundation.AsCFString] sec_acl_set_simple_contents(SecACL, @CoreFoundation.CFArray?, S, (UInt16, UInt16)) -> Unit raise
 
 pub fn sec_acl_set_simple_contents_available() -> Bool
 
+#deprecated
 pub fn[S : @CoreFoundation.AsCFString] sec_acl_set_simple_contents_status(SecACL, @CoreFoundation.CFArray?, S, (UInt16, UInt16)) -> Int32 raise @Objc2Runtime.CocoaError
 
 pub fn sec_acl_set_simple_contents_status_available() -> Bool
@@ -8559,8 +8772,10 @@ pub fn[S : @CoreFoundation.AsCFArray] sec_acl_update_authorizations(SecACL, S) -
 
 pub fn sec_acl_update_authorizations_available() -> Bool
 
+#deprecated
 pub fn[S : @CoreFoundation.AsCFArray] sec_acl_update_authorizations_status(SecACL, S) -> Int32
 
+#deprecated
 pub fn[S : @CoreFoundation.AsCFString, S2 : @CoreFoundation.AsCFString] sec_add_shared_web_credential(S, S2, @CoreFoundation.CFString?, (@CoreFoundation.CFError) -> Unit) -> Unit raise @Objc2Runtime.CocoaError
 
 pub fn sec_add_shared_web_credential_available() -> Bool
@@ -8593,12 +8808,14 @@ pub fn sec_certificate_copy_long_description(allocator? : @CoreFoundation.CFAllo
 
 pub fn sec_certificate_copy_long_description_available() -> Bool
 
+#deprecated
 pub fn sec_certificate_copy_normalized_issuer_content(SecCertificate) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFData]? raise @Objc2Runtime.CocoaError
 
 pub fn sec_certificate_copy_normalized_issuer_content_available() -> Bool
 
 pub fn sec_certificate_copy_normalized_issuer_sequence(SecCertificate) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFData]?
 
+#deprecated
 pub fn sec_certificate_copy_normalized_subject_content(SecCertificate) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFData]? raise @Objc2Runtime.CocoaError
 
 pub fn sec_certificate_copy_normalized_subject_content_available() -> Bool
@@ -8613,6 +8830,7 @@ pub fn sec_certificate_copy_not_valid_before_date(SecCertificate) -> @Objc2Runti
 
 pub fn sec_certificate_copy_not_valid_before_date_available() -> Bool
 
+#deprecated
 pub fn[S : @CoreFoundation.AsCFString] sec_certificate_copy_preference(S, UInt32) -> @Objc2Runtime.CFRetained[SecCertificate]? raise
 
 pub fn sec_certificate_copy_preference_available() -> Bool
@@ -8641,6 +8859,7 @@ pub fn sec_certificate_copy_values_available() -> Bool
 
 pub fn sec_certificate_create(SecCertificate) -> @Objc2Runtime.Object?
 
+#deprecated
 pub fn sec_certificate_create_from_data(@Objc2Runtime.Ptr, UInt32, CSSM_CERT_ENCODING) -> @Objc2Runtime.CFRetained[SecCertificate]? raise
 
 pub fn sec_certificate_create_from_data_available() -> Bool
@@ -8655,12 +8874,15 @@ pub fn sec_certificate_get_algorithm_id(SecCertificate, @Objc2Runtime.Ptr) -> Un
 
 pub fn sec_certificate_get_algorithm_id_available() -> Bool
 
+#deprecated
 pub fn sec_certificate_get_algorithm_id_status(SecCertificate, @Objc2Runtime.Ptr) -> Int32
 
+#deprecated
 pub fn sec_certificate_get_cl_handle(SecCertificate, @ref.Ref[Int64]) -> Unit raise
 
 pub fn sec_certificate_get_cl_handle_available() -> Bool
 
+#deprecated
 pub fn sec_certificate_get_cl_handle_status(SecCertificate, @ref.Ref[Int64]) -> Int32 raise @Objc2Runtime.CocoaError
 
 pub fn sec_certificate_get_cl_handle_status_available() -> Bool
@@ -8669,34 +8891,41 @@ pub fn sec_certificate_get_data(SecCertificate, @Objc2Runtime.Ptr) -> Unit raise
 
 pub fn sec_certificate_get_data_available() -> Bool
 
+#deprecated
 pub fn sec_certificate_get_data_status(SecCertificate, @Objc2Runtime.Ptr) -> Int32
 
 pub fn sec_certificate_get_issuer(SecCertificate, @Objc2Runtime.Ptr) -> Unit raise
 
 pub fn sec_certificate_get_issuer_available() -> Bool
 
+#deprecated
 pub fn sec_certificate_get_issuer_status(SecCertificate, @Objc2Runtime.Ptr) -> Int32
 
 pub fn sec_certificate_get_subject(SecCertificate, @Objc2Runtime.Ptr) -> Unit raise
 
 pub fn sec_certificate_get_subject_available() -> Bool
 
+#deprecated
 pub fn sec_certificate_get_subject_status(SecCertificate, @Objc2Runtime.Ptr) -> Int32
 
+#deprecated
 pub fn sec_certificate_get_type(SecCertificate, @ref.Ref[UInt32]) -> Unit raise
 
 pub fn sec_certificate_get_type_available() -> Bool
 
 pub fn sec_certificate_get_type_id() -> UInt64
 
+#deprecated
 pub fn sec_certificate_get_type_status(SecCertificate, @ref.Ref[UInt32]) -> Int32 raise @Objc2Runtime.CocoaError
 
 pub fn sec_certificate_get_type_status_available() -> Bool
 
+#deprecated
 pub fn[S : @CoreFoundation.AsCFString] sec_certificate_set_preference(SecCertificate, S, UInt32, @CoreFoundation.CFDate?) -> Unit raise
 
 pub fn sec_certificate_set_preference_available() -> Bool
 
+#deprecated
 pub fn[S : @CoreFoundation.AsCFString] sec_certificate_set_preference_status(SecCertificate, S, UInt32, @CoreFoundation.CFDate?) -> Int32 raise @Objc2Runtime.CocoaError
 
 pub fn sec_certificate_set_preference_status_available() -> Bool
@@ -8807,88 +9036,109 @@ pub fn sec_create_shared_web_credential_password() -> @Objc2Runtime.CFRetained[@
 
 pub fn sec_create_shared_web_credential_password_available() -> Bool
 
+#deprecated
 pub fn[S : @Objc2Runtime.IsCFType] sec_decode_transform_create(S) -> @Objc2Runtime.CFRetained[SecTransform]? raise @Objc2Runtime.CocoaError
 
 pub fn sec_decode_transform_create_available() -> Bool
 
+#deprecated
 pub fn sec_decrypt_transform_create(SecKey) -> @Objc2Runtime.CFRetained[SecTransform]? raise @Objc2Runtime.CocoaError
 
 pub fn sec_decrypt_transform_create_available() -> Bool
 
+#deprecated
 pub fn sec_decrypt_transform_get_type_id() -> UInt64 raise @Objc2Runtime.CocoaError
 
 pub fn sec_decrypt_transform_get_type_id_available() -> Bool
 
+#deprecated
 pub fn sec_digest_transform_create(@Objc2Runtime.CFType?, Int64) -> @Objc2Runtime.CFRetained[SecTransform]? raise @Objc2Runtime.CocoaError
 
 pub fn sec_digest_transform_create_available() -> Bool
 
+#deprecated
 pub fn sec_digest_transform_get_type_id() -> UInt64 raise @Objc2Runtime.CocoaError
 
 pub fn sec_digest_transform_get_type_id_available() -> Bool
 
+#deprecated
 pub fn[S : @Objc2Runtime.IsCFType] sec_encode_transform_create(S) -> @Objc2Runtime.CFRetained[SecTransform]? raise @Objc2Runtime.CocoaError
 
 pub fn sec_encode_transform_create_available() -> Bool
 
+#deprecated
 pub fn sec_encrypt_transform_create(SecKey) -> @Objc2Runtime.CFRetained[SecTransform]? raise @Objc2Runtime.CocoaError
 
 pub fn sec_encrypt_transform_create_available() -> Bool
 
+#deprecated
 pub fn sec_encrypt_transform_get_type_id() -> UInt64 raise @Objc2Runtime.CocoaError
 
 pub fn sec_encrypt_transform_get_type_id_available() -> Bool
 
 pub fn sec_error_message(Int32) -> String?
 
+#deprecated
 pub fn sec_group_transform_get_type_id() -> UInt64 raise @Objc2Runtime.CocoaError
 
 pub fn sec_group_transform_get_type_id_available() -> Bool
 
+#deprecated
 pub fn sec_host_create_guest(UInt32, UInt32, @CoreFoundation.CFURL, @CoreFoundation.CFDictionary?, @Objc2Runtime.Bitflags[SecCSFlags], @ref.Ref[UInt32]) -> Unit raise
 
 pub fn sec_host_create_guest_available() -> Bool
 
+#deprecated
 pub fn sec_host_create_guest_status(UInt32, UInt32, @CoreFoundation.CFURL, @CoreFoundation.CFDictionary?, @Objc2Runtime.Bitflags[SecCSFlags], @ref.Ref[UInt32]) -> Int32 raise @Objc2Runtime.CocoaError
 
 pub fn sec_host_create_guest_status_available() -> Bool
 
+#deprecated
 pub fn sec_host_remove_guest(UInt32, UInt32, @Objc2Runtime.Bitflags[SecCSFlags]) -> Unit raise
 
 pub fn sec_host_remove_guest_available() -> Bool
 
+#deprecated
 pub fn sec_host_remove_guest_status(UInt32, UInt32, @Objc2Runtime.Bitflags[SecCSFlags]) -> Int32 raise @Objc2Runtime.CocoaError
 
 pub fn sec_host_remove_guest_status_available() -> Bool
 
+#deprecated
 pub fn sec_host_select_guest(UInt32, @Objc2Runtime.Bitflags[SecCSFlags]) -> Unit raise
 
 pub fn sec_host_select_guest_available() -> Bool
 
+#deprecated
 pub fn sec_host_select_guest_status(UInt32, @Objc2Runtime.Bitflags[SecCSFlags]) -> Int32 raise @Objc2Runtime.CocoaError
 
 pub fn sec_host_select_guest_status_available() -> Bool
 
+#deprecated
 pub fn sec_host_selected_guest(@Objc2Runtime.Bitflags[SecCSFlags], Bytes) -> Unit raise
 
 pub fn sec_host_selected_guest_available() -> Bool
 
+#deprecated
 pub fn sec_host_selected_guest_status(@Objc2Runtime.Bitflags[SecCSFlags], Bytes) -> Int32 raise @Objc2Runtime.CocoaError
 
 pub fn sec_host_selected_guest_status_available() -> Bool
 
+#deprecated
 pub fn sec_host_set_guest_status(UInt32, UInt32, @CoreFoundation.CFDictionary?, @Objc2Runtime.Bitflags[SecCSFlags]) -> Unit raise
 
 pub fn sec_host_set_guest_status_available() -> Bool
 
+#deprecated
 pub fn sec_host_set_guest_status_status(UInt32, UInt32, @CoreFoundation.CFDictionary?, @Objc2Runtime.Bitflags[SecCSFlags]) -> Int32 raise @Objc2Runtime.CocoaError
 
 pub fn sec_host_set_guest_status_status_available() -> Bool
 
+#deprecated
 pub fn sec_host_set_hosting_port(UInt32, @Objc2Runtime.Bitflags[SecCSFlags]) -> Unit raise
 
 pub fn sec_host_set_hosting_port_available() -> Bool
 
+#deprecated
 pub fn sec_host_set_hosting_port_status(UInt32, @Objc2Runtime.Bitflags[SecCSFlags]) -> Int32 raise @Objc2Runtime.CocoaError
 
 pub fn sec_host_set_hosting_port_status_available() -> Bool
@@ -8903,6 +9153,7 @@ pub fn sec_identity_copy_certificate_status(SecIdentity) -> (Int32, @Objc2Runtim
 
 pub fn sec_identity_copy_certificates_ref(@Objc2Runtime.Object) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFArray]?
 
+#deprecated
 pub fn[S : @CoreFoundation.AsCFString] sec_identity_copy_preference(S, CSSM_KEYUSE, @CoreFoundation.CFArray?) -> @Objc2Runtime.CFRetained[SecIdentity]? raise
 
 pub fn sec_identity_copy_preference_available() -> Bool
@@ -8941,6 +9192,7 @@ pub fn[S : @CoreFoundation.AsCFArray] sec_identity_create_with_certificates(SecI
 
 pub fn sec_identity_get_type_id() -> UInt64
 
+#deprecated
 pub fn sec_identity_search_copy_next(SecIdentitySearch) -> @Objc2Runtime.CFRetained[SecIdentity]? raise
 
 pub fn sec_identity_search_copy_next_available() -> Bool
@@ -8949,6 +9201,7 @@ pub fn sec_identity_search_copy_next_status(SecIdentitySearch) -> (Int32, @Objc2
 
 pub fn sec_identity_search_copy_next_status_available() -> Bool
 
+#deprecated
 pub fn sec_identity_search_create(@Objc2Runtime.CFType?, CSSM_KEYUSE) -> @Objc2Runtime.CFRetained[SecIdentitySearch]? raise
 
 pub fn sec_identity_search_create_available() -> Bool
@@ -8957,14 +9210,17 @@ pub fn sec_identity_search_create_status(@Objc2Runtime.CFType?, CSSM_KEYUSE) -> 
 
 pub fn sec_identity_search_create_status_available() -> Bool
 
+#deprecated
 pub fn sec_identity_search_get_type_id() -> UInt64 raise @Objc2Runtime.CocoaError
 
 pub fn sec_identity_search_get_type_id_available() -> Bool
 
+#deprecated
 pub fn[S : @CoreFoundation.AsCFString] sec_identity_set_preference(SecIdentity, S, CSSM_KEYUSE) -> Unit raise
 
 pub fn sec_identity_set_preference_available() -> Bool
 
+#deprecated
 pub fn[S : @CoreFoundation.AsCFString] sec_identity_set_preference_status(SecIdentity, S, CSSM_KEYUSE) -> Int32 raise @Objc2Runtime.CocoaError
 
 pub fn sec_identity_set_preference_status_available() -> Bool
@@ -9029,10 +9285,12 @@ pub fn[S : @CoreFoundation.AsCFData] sec_key_create_decrypted_data(SecKey, SecKe
 
 pub fn[S : @CoreFoundation.AsCFData] sec_key_create_encrypted_data(SecKey, SecKeyAlgorithm, S) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFData]? raise @Objc2Runtime.CocoaError
 
+#deprecated
 pub fn[S : @CoreFoundation.AsCFDictionary, S2 : @CoreFoundation.AsCFData] sec_key_create_from_data(S, S2) -> @Objc2Runtime.CFRetained[SecKey]? raise @Objc2Runtime.CocoaError
 
 pub fn sec_key_create_from_data_available() -> Bool
 
+#deprecated
 pub fn sec_key_create_pair(SecKeychain?, UInt32, UInt32, UInt64, CSSM_KEYUSE, UInt32, CSSM_KEYUSE, UInt32, SecAccess?) -> (@Objc2Runtime.CFRetained[SecKey]?, @Objc2Runtime.CFRetained[SecKey]?) raise @Objc2Runtime.CocoaError
 
 pub fn sec_key_create_pair_available() -> Bool
@@ -9043,54 +9301,66 @@ pub fn[S : @CoreFoundation.AsCFData] sec_key_create_signature(SecKey, SecKeyAlgo
 
 pub fn[S : @CoreFoundation.AsCFData, S2 : @CoreFoundation.AsCFDictionary] sec_key_create_with_data(S, S2) -> @Objc2Runtime.CFRetained[SecKey]? raise @Objc2Runtime.CocoaError
 
+#deprecated
 pub fn sec_key_decrypt(SecKey, @Objc2Runtime.Bitflags[SecPadding], Bytes, UInt64, Bytes, @ref.Ref[UInt64]) -> Unit raise
 
 pub fn sec_key_decrypt_available() -> Bool
 
+#deprecated
 pub fn sec_key_decrypt_status(SecKey, @Objc2Runtime.Bitflags[SecPadding], Bytes, UInt64, Bytes, @ref.Ref[UInt64]) -> Int32 raise @Objc2Runtime.CocoaError
 
 pub fn sec_key_decrypt_status_available() -> Bool
 
+#deprecated
 pub fn[S : @CoreFoundation.AsCFString, S2 : @CoreFoundation.AsCFDictionary] sec_key_derive_from_password(S, S2) -> @Objc2Runtime.CFRetained[SecKey]? raise @Objc2Runtime.CocoaError
 
 pub fn sec_key_derive_from_password_available() -> Bool
 
+#deprecated
 pub fn sec_key_encrypt(SecKey, @Objc2Runtime.Bitflags[SecPadding], Bytes, UInt64, Bytes, @ref.Ref[UInt64]) -> Unit raise
 
 pub fn sec_key_encrypt_available() -> Bool
 
+#deprecated
 pub fn sec_key_encrypt_status(SecKey, @Objc2Runtime.Bitflags[SecPadding], Bytes, UInt64, Bytes, @ref.Ref[UInt64]) -> Int32 raise @Objc2Runtime.CocoaError
 
 pub fn sec_key_encrypt_status_available() -> Bool
 
+#deprecated
 pub fn sec_key_generate(SecKeychain?, UInt32, UInt32, UInt64, CSSM_KEYUSE, UInt32, SecAccess?) -> SecKey raise
 
 pub fn sec_key_generate_available() -> Bool
 
+#deprecated
 pub fn[S : @CoreFoundation.AsCFDictionary] sec_key_generate_pair(S) -> (SecKey, SecKey)
 
 pub fn sec_key_generate_status(SecKeychain?, UInt32, UInt32, UInt64, CSSM_KEYUSE, UInt32, SecAccess?) -> (Int32, SecKey) raise @Objc2Runtime.CocoaError
 
 pub fn sec_key_generate_status_available() -> Bool
 
+#deprecated
 pub fn[S : @CoreFoundation.AsCFDictionary] sec_key_generate_symmetric(S) -> @Objc2Runtime.CFRetained[SecKey]? raise @Objc2Runtime.CocoaError
 
 pub fn sec_key_generate_symmetric_available() -> Bool
 
 pub fn sec_key_get_block_size(SecKey) -> UInt64
 
+#deprecated
 pub fn sec_key_get_credentials(SecKey, Int32, SecCredentialType, @Objc2Runtime.Ptr) -> Unit raise
 
 pub fn sec_key_get_credentials_available() -> Bool
 
+#deprecated
 pub fn sec_key_get_credentials_status(SecKey, Int32, SecCredentialType, @Objc2Runtime.Ptr) -> Int32 raise @Objc2Runtime.CocoaError
 
 pub fn sec_key_get_credentials_status_available() -> Bool
 
+#deprecated
 pub fn sec_key_get_csp_handle(SecKey, @ref.Ref[Int64]) -> Unit raise
 
 pub fn sec_key_get_csp_handle_available() -> Bool
 
+#deprecated
 pub fn sec_key_get_csp_handle_status(SecKey, @ref.Ref[Int64]) -> Int32 raise @Objc2Runtime.CocoaError
 
 pub fn sec_key_get_csp_handle_status_available() -> Bool
@@ -9099,24 +9369,29 @@ pub fn sec_key_get_cssm_key(SecKey, @Objc2Runtime.Ptr) -> Unit raise
 
 pub fn sec_key_get_cssm_key_available() -> Bool
 
+#deprecated
 pub fn sec_key_get_cssm_key_status(SecKey, @Objc2Runtime.Ptr) -> Int32
 
 pub fn sec_key_get_type_id() -> UInt64
 
 pub fn sec_key_is_algorithm_supported(SecKey, SecKeyOperationType, SecKeyAlgorithm) -> Bool
 
+#deprecated
 pub fn sec_key_raw_sign(SecKey, @Objc2Runtime.Bitflags[SecPadding], Bytes, UInt64, Bytes, @ref.Ref[UInt64]) -> Unit raise
 
 pub fn sec_key_raw_sign_available() -> Bool
 
+#deprecated
 pub fn sec_key_raw_sign_status(SecKey, @Objc2Runtime.Bitflags[SecPadding], Bytes, UInt64, Bytes, @ref.Ref[UInt64]) -> Int32 raise @Objc2Runtime.CocoaError
 
 pub fn sec_key_raw_sign_status_available() -> Bool
 
+#deprecated
 pub fn sec_key_raw_verify(SecKey, @Objc2Runtime.Bitflags[SecPadding], Bytes, UInt64, Bytes, UInt64) -> Unit raise
 
 pub fn sec_key_raw_verify_available() -> Bool
 
+#deprecated
 pub fn sec_key_raw_verify_status(SecKey, @Objc2Runtime.Bitflags[SecPadding], Bytes, UInt64, Bytes, UInt64) -> Int32 raise @Objc2Runtime.CocoaError
 
 pub fn sec_key_raw_verify_status_available() -> Bool
@@ -9127,18 +9402,22 @@ pub fn sec_key_unwrap_symmetric_available() -> Bool
 
 pub fn[S : @CoreFoundation.AsCFData, S2 : @CoreFoundation.AsCFData] sec_key_verify_signature(SecKey, SecKeyAlgorithm, S, S2) -> Bool raise @Objc2Runtime.CocoaError
 
+#deprecated
 pub fn[S : @CoreFoundation.AsCFDictionary] sec_key_wrap_symmetric(SecKey, SecKey, S) -> @CoreFoundation.CFData? raise @Objc2Runtime.CocoaError
 
 pub fn sec_key_wrap_symmetric_available() -> Bool
 
+#deprecated
 pub fn sec_keychain_add_callback(@Objc2Runtime.Ptr, @Objc2Runtime.Bitflags[SecKeychainEventMask], @Objc2Runtime.Ptr) -> Unit raise
 
 pub fn sec_keychain_add_callback_available() -> Bool
 
+#deprecated
 pub fn sec_keychain_add_callback_status(@Objc2Runtime.Ptr, @Objc2Runtime.Bitflags[SecKeychainEventMask], @Objc2Runtime.Ptr) -> Int32 raise @Objc2Runtime.CocoaError
 
 pub fn sec_keychain_add_callback_status_available() -> Bool
 
+#deprecated
 pub fn sec_keychain_add_generic_password(SecKeychain?, UInt32, Bytes, UInt32, Bytes, UInt32, Bytes) -> SecKeychainItem raise
 
 pub fn sec_keychain_add_generic_password_available() -> Bool
@@ -9147,6 +9426,7 @@ pub fn sec_keychain_add_generic_password_status(SecKeychain?, UInt32, Bytes, UIn
 
 pub fn sec_keychain_add_generic_password_status_available() -> Bool
 
+#deprecated
 pub fn sec_keychain_add_internet_password(SecKeychain?, UInt32, Bytes, UInt32, Bytes, UInt32, Bytes, UInt32, Bytes, UInt16, SecProtocolType, SecAuthenticationType, UInt32, Bytes) -> SecKeychainItem raise
 
 pub fn sec_keychain_add_internet_password_available() -> Bool
@@ -9155,6 +9435,7 @@ pub fn sec_keychain_add_internet_password_status(SecKeychain?, UInt32, Bytes, UI
 
 pub fn sec_keychain_add_internet_password_status_available() -> Bool
 
+#deprecated
 pub fn sec_keychain_attribute_info_for_item_id(SecKeychain?, UInt32) -> @Objc2Runtime.CFType raise
 
 pub fn sec_keychain_attribute_info_for_item_id_available() -> Bool
@@ -9163,6 +9444,7 @@ pub fn sec_keychain_attribute_info_for_item_id_status(SecKeychain?, UInt32) -> (
 
 pub fn sec_keychain_attribute_info_for_item_id_status_available() -> Bool
 
+#deprecated
 pub fn sec_keychain_copy_access(SecKeychain?) -> @Objc2Runtime.CFRetained[SecAccess]? raise
 
 pub fn sec_keychain_copy_access_available() -> Bool
@@ -9171,6 +9453,7 @@ pub fn sec_keychain_copy_access_status(SecKeychain?) -> (Int32, @Objc2Runtime.CF
 
 pub fn sec_keychain_copy_access_status_available() -> Bool
 
+#deprecated
 pub fn sec_keychain_copy_default() -> @Objc2Runtime.CFRetained[SecKeychain]? raise
 
 pub fn sec_keychain_copy_default_available() -> Bool
@@ -9179,6 +9462,7 @@ pub fn sec_keychain_copy_default_status() -> (Int32, @Objc2Runtime.CFRetained[Se
 
 pub fn sec_keychain_copy_default_status_available() -> Bool
 
+#deprecated
 pub fn sec_keychain_copy_domain_default(SecPreferencesDomain) -> @Objc2Runtime.CFRetained[SecKeychain]? raise
 
 pub fn sec_keychain_copy_domain_default_available() -> Bool
@@ -9187,6 +9471,7 @@ pub fn sec_keychain_copy_domain_default_status(SecPreferencesDomain) -> (Int32, 
 
 pub fn sec_keychain_copy_domain_default_status_available() -> Bool
 
+#deprecated
 pub fn sec_keychain_copy_domain_search_list(SecPreferencesDomain) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFArray]? raise
 
 pub fn sec_keychain_copy_domain_search_list_available() -> Bool
@@ -9195,6 +9480,7 @@ pub fn sec_keychain_copy_domain_search_list_status(SecPreferencesDomain) -> (Int
 
 pub fn sec_keychain_copy_domain_search_list_status_available() -> Bool
 
+#deprecated
 pub fn sec_keychain_copy_search_list() -> @Objc2Runtime.CFRetained[@CoreFoundation.CFArray]? raise
 
 pub fn sec_keychain_copy_search_list_available() -> Bool
@@ -9203,14 +9489,17 @@ pub fn sec_keychain_copy_search_list_status() -> (Int32, @Objc2Runtime.CFRetaine
 
 pub fn sec_keychain_copy_search_list_status_available() -> Bool
 
+#deprecated
 pub fn sec_keychain_copy_settings(SecKeychain?, @Objc2Runtime.Ptr) -> Unit raise
 
 pub fn sec_keychain_copy_settings_available() -> Bool
 
+#deprecated
 pub fn sec_keychain_copy_settings_status(SecKeychain?, @Objc2Runtime.Ptr) -> Int32 raise @Objc2Runtime.CocoaError
 
 pub fn sec_keychain_copy_settings_status_available() -> Bool
 
+#deprecated
 pub fn sec_keychain_create(Bytes, UInt32, @Objc2Runtime.Ptr, Bool, SecAccess?) -> @Objc2Runtime.CFRetained[SecKeychain]? raise
 
 pub fn sec_keychain_create_available() -> Bool
@@ -9219,18 +9508,22 @@ pub fn sec_keychain_create_status(Bytes, UInt32, @Objc2Runtime.Ptr, Bool, SecAcc
 
 pub fn sec_keychain_create_status_available() -> Bool
 
+#deprecated
 pub fn sec_keychain_delete(SecKeychain?) -> Unit raise
 
 pub fn sec_keychain_delete_available() -> Bool
 
+#deprecated
 pub fn sec_keychain_delete_status(SecKeychain?) -> Int32 raise @Objc2Runtime.CocoaError
 
 pub fn sec_keychain_delete_status_available() -> Bool
 
+#deprecated
 pub fn sec_keychain_find_generic_password(@Objc2Runtime.CFType?, UInt32, Bytes, UInt32, Bytes, @ref.Ref[UInt32]?) -> (@Objc2Runtime.Ptr, SecKeychainItem) raise @Objc2Runtime.CocoaError
 
 pub fn sec_keychain_find_generic_password_available() -> Bool
 
+#deprecated
 pub fn sec_keychain_find_internet_password(@Objc2Runtime.CFType?, UInt32, Bytes, UInt32, Bytes, UInt32, Bytes, UInt32, Bytes, UInt16, SecProtocolType, SecAuthenticationType, @ref.Ref[UInt32]?) -> (@Objc2Runtime.Ptr, SecKeychainItem) raise @Objc2Runtime.CocoaError
 
 pub fn sec_keychain_find_internet_password_available() -> Bool
@@ -9239,56 +9532,70 @@ pub fn sec_keychain_free_attribute_info(@Objc2Runtime.Ptr) -> Unit raise
 
 pub fn sec_keychain_free_attribute_info_available() -> Bool
 
+#deprecated
 pub fn sec_keychain_free_attribute_info_status(@Objc2Runtime.Ptr) -> Int32
 
+#deprecated
 pub fn sec_keychain_get_csp_handle(SecKeychain?, @ref.Ref[Int64]) -> Unit raise
 
 pub fn sec_keychain_get_csp_handle_available() -> Bool
 
+#deprecated
 pub fn sec_keychain_get_csp_handle_status(SecKeychain?, @ref.Ref[Int64]) -> Int32 raise @Objc2Runtime.CocoaError
 
 pub fn sec_keychain_get_csp_handle_status_available() -> Bool
 
+#deprecated
 pub fn sec_keychain_get_dldb_handle(SecKeychain?) -> (Int64, Int64) raise
 
 pub fn sec_keychain_get_dldb_handle_available() -> Bool
 
+#deprecated
 pub fn sec_keychain_get_dldb_handle_status(SecKeychain?) -> (Int32, (Int64, Int64)) raise @Objc2Runtime.CocoaError
 
 pub fn sec_keychain_get_dldb_handle_status_available() -> Bool
 
+#deprecated
 pub fn sec_keychain_get_path(SecKeychain?, @ref.Ref[UInt32], Bytes) -> Unit raise
 
 pub fn sec_keychain_get_path_available() -> Bool
 
+#deprecated
 pub fn sec_keychain_get_path_status(SecKeychain?, @ref.Ref[UInt32], Bytes) -> Int32 raise @Objc2Runtime.CocoaError
 
 pub fn sec_keychain_get_path_status_available() -> Bool
 
+#deprecated
 pub fn sec_keychain_get_preference_domain(@ref.Ref[SecPreferencesDomain]) -> Unit raise
 
 pub fn sec_keychain_get_preference_domain_available() -> Bool
 
+#deprecated
 pub fn sec_keychain_get_preference_domain_status(@ref.Ref[SecPreferencesDomain]) -> Int32 raise @Objc2Runtime.CocoaError
 
 pub fn sec_keychain_get_preference_domain_status_available() -> Bool
 
+#deprecated
 pub fn sec_keychain_get_status(SecKeychain?, @ref.Ref[UInt32]) -> Unit raise
 
 pub fn sec_keychain_get_status_available() -> Bool
 
+#deprecated
 pub fn sec_keychain_get_status_status(SecKeychain?, @ref.Ref[UInt32]) -> Int32 raise @Objc2Runtime.CocoaError
 
 pub fn sec_keychain_get_status_status_available() -> Bool
 
+#deprecated
 pub fn sec_keychain_get_type_id() -> UInt64 raise @Objc2Runtime.CocoaError
 
 pub fn sec_keychain_get_type_id_available() -> Bool
 
+#deprecated
 pub fn sec_keychain_get_user_interaction_allowed() -> Bool raise
 
 pub fn sec_keychain_get_user_interaction_allowed_available() -> Bool
 
+#deprecated
 pub fn sec_keychain_get_user_interaction_allowed_status() -> (Int32, Bool) raise @Objc2Runtime.CocoaError
 
 pub fn sec_keychain_get_user_interaction_allowed_status_available() -> Bool
@@ -9297,8 +9604,10 @@ pub fn sec_keychain_get_version(Bytes) -> Unit raise
 
 pub fn sec_keychain_get_version_available() -> Bool
 
+#deprecated
 pub fn sec_keychain_get_version_status(Bytes) -> Int32
 
+#deprecated
 pub fn sec_keychain_item_copy_access(SecKeychainItem) -> @Objc2Runtime.CFRetained[SecAccess]? raise
 
 pub fn sec_keychain_item_copy_access_available() -> Bool
@@ -9307,10 +9616,12 @@ pub fn sec_keychain_item_copy_access_status(SecKeychainItem) -> (Int32, @Objc2Ru
 
 pub fn sec_keychain_item_copy_access_status_available() -> Bool
 
+#deprecated
 pub fn sec_keychain_item_copy_attributes_and_data(SecKeychainItem, @Objc2Runtime.Ptr, @ref.Ref[SecItemClass]?, @ref.Ref[UInt32]?) -> (@Objc2Runtime.CFType, @Objc2Runtime.Ptr) raise @Objc2Runtime.CocoaError
 
 pub fn sec_keychain_item_copy_attributes_and_data_available() -> Bool
 
+#deprecated
 pub fn sec_keychain_item_copy_content(SecKeychainItem, @ref.Ref[SecItemClass]?, @Objc2Runtime.Ptr, @ref.Ref[UInt32]?) -> @Objc2Runtime.Ptr raise
 
 pub fn sec_keychain_item_copy_content_available() -> Bool
@@ -9319,6 +9630,7 @@ pub fn sec_keychain_item_copy_content_status(SecKeychainItem, @ref.Ref[SecItemCl
 
 pub fn sec_keychain_item_copy_content_status_available() -> Bool
 
+#deprecated
 pub fn[S : @CoreFoundation.AsCFData] sec_keychain_item_copy_from_persistent_reference(S) -> @Objc2Runtime.CFRetained[SecKeychainItem]? raise
 
 pub fn sec_keychain_item_copy_from_persistent_reference_available() -> Bool
@@ -9327,6 +9639,7 @@ pub fn[S : @CoreFoundation.AsCFData] sec_keychain_item_copy_from_persistent_refe
 
 pub fn sec_keychain_item_copy_from_persistent_reference_status_available() -> Bool
 
+#deprecated
 pub fn sec_keychain_item_copy_keychain(SecKeychainItem) -> @Objc2Runtime.CFRetained[SecKeychain]? raise
 
 pub fn sec_keychain_item_copy_keychain_available() -> Bool
@@ -9335,6 +9648,7 @@ pub fn sec_keychain_item_copy_keychain_status(SecKeychainItem) -> (Int32, @Objc2
 
 pub fn sec_keychain_item_copy_keychain_status_available() -> Bool
 
+#deprecated
 pub fn sec_keychain_item_create_copy(SecKeychainItem, SecKeychain?, SecAccess?) -> @Objc2Runtime.CFRetained[SecKeychainItem]? raise
 
 pub fn sec_keychain_item_create_copy_available() -> Bool
@@ -9343,6 +9657,7 @@ pub fn sec_keychain_item_create_copy_status(SecKeychainItem, SecKeychain?, SecAc
 
 pub fn sec_keychain_item_create_copy_status_available() -> Bool
 
+#deprecated
 pub fn sec_keychain_item_create_from_content(SecItemClass, @Objc2Runtime.Ptr, UInt32, Bytes, SecKeychain?, SecAccess?) -> @Objc2Runtime.CFRetained[SecKeychainItem]? raise
 
 pub fn sec_keychain_item_create_from_content_available() -> Bool
@@ -9351,6 +9666,7 @@ pub fn sec_keychain_item_create_from_content_status(SecItemClass, @Objc2Runtime.
 
 pub fn sec_keychain_item_create_from_content_status_available() -> Bool
 
+#deprecated
 pub fn sec_keychain_item_create_persistent_reference(SecKeychainItem) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFData]? raise
 
 pub fn sec_keychain_item_create_persistent_reference_available() -> Bool
@@ -9363,8 +9679,10 @@ pub fn sec_keychain_item_delete(SecKeychainItem) -> Unit raise
 
 pub fn sec_keychain_item_delete_available() -> Bool
 
+#deprecated
 pub fn sec_keychain_item_delete_status(SecKeychainItem) -> Int32
 
+#deprecated
 pub fn[S : @Objc2Runtime.IsCFType] sec_keychain_item_export(S, SecExternalFormat, @Objc2Runtime.Bitflags[SecItemImportExportFlags], @Objc2Runtime.Ptr) -> @CoreFoundation.CFData raise
 
 pub fn sec_keychain_item_export_available() -> Bool
@@ -9377,22 +9695,27 @@ pub fn sec_keychain_item_free_attributes_and_data(@Objc2Runtime.Ptr, Bytes) -> U
 
 pub fn sec_keychain_item_free_attributes_and_data_available() -> Bool
 
+#deprecated
 pub fn sec_keychain_item_free_attributes_and_data_status(@Objc2Runtime.Ptr, Bytes) -> Int32
 
 pub fn sec_keychain_item_free_content(@Objc2Runtime.Ptr, Bytes) -> Unit raise
 
 pub fn sec_keychain_item_free_content_available() -> Bool
 
+#deprecated
 pub fn sec_keychain_item_free_content_status(@Objc2Runtime.Ptr, Bytes) -> Int32
 
+#deprecated
 pub fn sec_keychain_item_get_dldb_handle(SecKeychainItem) -> (Int64, Int64) raise
 
 pub fn sec_keychain_item_get_dldb_handle_available() -> Bool
 
+#deprecated
 pub fn sec_keychain_item_get_dldb_handle_status(SecKeychainItem) -> (Int32, (Int64, Int64)) raise @Objc2Runtime.CocoaError
 
 pub fn sec_keychain_item_get_dldb_handle_status_available() -> Bool
 
+#deprecated
 pub fn sec_keychain_item_get_type_id() -> UInt64 raise @Objc2Runtime.CocoaError
 
 pub fn sec_keychain_item_get_type_id_available() -> Bool
@@ -9401,8 +9724,10 @@ pub fn sec_keychain_item_get_unique_record_id(SecKeychainItem, @Objc2Runtime.Ptr
 
 pub fn sec_keychain_item_get_unique_record_id_available() -> Bool
 
+#deprecated
 pub fn sec_keychain_item_get_unique_record_id_status(SecKeychainItem, @Objc2Runtime.Ptr) -> Int32
 
+#deprecated
 pub fn[S : @CoreFoundation.AsCFData] sec_keychain_item_import(S, @CoreFoundation.CFString?, @ref.Ref[SecExternalFormat]?, @ref.Ref[SecExternalItemType]?, @Objc2Runtime.Bitflags[SecItemImportExportFlags], @Objc2Runtime.Ptr, SecKeychain?) -> @CoreFoundation.CFArray raise
 
 pub fn sec_keychain_item_import_available() -> Bool
@@ -9411,18 +9736,22 @@ pub fn[S : @CoreFoundation.AsCFData] sec_keychain_item_import_status(S, @CoreFou
 
 pub fn sec_keychain_item_import_status_available() -> Bool
 
+#deprecated
 pub fn sec_keychain_item_modify_attributes_and_data(SecKeychainItem, @Objc2Runtime.Ptr, UInt32, Bytes) -> Unit raise
 
 pub fn sec_keychain_item_modify_attributes_and_data_available() -> Bool
 
+#deprecated
 pub fn sec_keychain_item_modify_attributes_and_data_status(SecKeychainItem, @Objc2Runtime.Ptr, UInt32, Bytes) -> Int32 raise @Objc2Runtime.CocoaError
 
 pub fn sec_keychain_item_modify_attributes_and_data_status_available() -> Bool
 
+#deprecated
 pub fn sec_keychain_item_modify_content(SecKeychainItem, @Objc2Runtime.Ptr, UInt32, Bytes) -> Unit raise
 
 pub fn sec_keychain_item_modify_content_available() -> Bool
 
+#deprecated
 pub fn sec_keychain_item_modify_content_status(SecKeychainItem, @Objc2Runtime.Ptr, UInt32, Bytes) -> Int32 raise @Objc2Runtime.CocoaError
 
 pub fn sec_keychain_item_modify_content_status_available() -> Bool
@@ -9431,22 +9760,28 @@ pub fn sec_keychain_item_set_access(SecKeychainItem, SecAccess) -> Unit raise
 
 pub fn sec_keychain_item_set_access_available() -> Bool
 
+#deprecated
 pub fn sec_keychain_item_set_access_status(SecKeychainItem, SecAccess) -> Int32
 
+#deprecated
 pub fn sec_keychain_lock(SecKeychain?) -> Unit raise
 
+#deprecated
 pub fn sec_keychain_lock_all() -> Unit raise
 
 pub fn sec_keychain_lock_all_available() -> Bool
 
+#deprecated
 pub fn sec_keychain_lock_all_status() -> Int32
 
 pub fn sec_keychain_lock_available() -> Bool
 
+#deprecated
 pub fn sec_keychain_lock_status(SecKeychain?) -> Int32 raise @Objc2Runtime.CocoaError
 
 pub fn sec_keychain_lock_status_available() -> Bool
 
+#deprecated
 pub fn sec_keychain_open(String) -> SecKeychain raise
 
 pub fn sec_keychain_open_available() -> Bool
@@ -9459,8 +9794,10 @@ pub fn sec_keychain_remove_callback(@Objc2Runtime.Ptr) -> Unit raise
 
 pub fn sec_keychain_remove_callback_available() -> Bool
 
+#deprecated
 pub fn sec_keychain_remove_callback_status(@Objc2Runtime.Ptr) -> Int32
 
+#deprecated
 pub fn sec_keychain_search_copy_next(SecKeychainSearch) -> @Objc2Runtime.CFRetained[SecKeychainItem]? raise
 
 pub fn sec_keychain_search_copy_next_available() -> Bool
@@ -9469,6 +9806,7 @@ pub fn sec_keychain_search_copy_next_status(SecKeychainSearch) -> (Int32, @Objc2
 
 pub fn sec_keychain_search_copy_next_status_available() -> Bool
 
+#deprecated
 pub fn sec_keychain_search_create_from_attributes(@Objc2Runtime.CFType?, SecItemClass, @Objc2Runtime.Ptr) -> @Objc2Runtime.CFRetained[SecKeychainSearch]? raise
 
 pub fn sec_keychain_search_create_from_attributes_available() -> Bool
@@ -9477,46 +9815,57 @@ pub fn sec_keychain_search_create_from_attributes_status(@Objc2Runtime.CFType?, 
 
 pub fn sec_keychain_search_create_from_attributes_status_available() -> Bool
 
+#deprecated
 pub fn sec_keychain_search_get_type_id() -> UInt64 raise @Objc2Runtime.CocoaError
 
 pub fn sec_keychain_search_get_type_id_available() -> Bool
 
+#deprecated
 pub fn sec_keychain_set_access(SecKeychain?, SecAccess) -> Unit raise
 
 pub fn sec_keychain_set_access_available() -> Bool
 
+#deprecated
 pub fn sec_keychain_set_access_status(SecKeychain?, SecAccess) -> Int32 raise @Objc2Runtime.CocoaError
 
 pub fn sec_keychain_set_access_status_available() -> Bool
 
+#deprecated
 pub fn sec_keychain_set_default(SecKeychain?) -> Unit raise
 
 pub fn sec_keychain_set_default_available() -> Bool
 
+#deprecated
 pub fn sec_keychain_set_default_status(SecKeychain?) -> Int32 raise @Objc2Runtime.CocoaError
 
 pub fn sec_keychain_set_default_status_available() -> Bool
 
+#deprecated
 pub fn sec_keychain_set_domain_default(SecPreferencesDomain, SecKeychain?) -> Unit raise
 
 pub fn sec_keychain_set_domain_default_available() -> Bool
 
+#deprecated
 pub fn sec_keychain_set_domain_default_status(SecPreferencesDomain, SecKeychain?) -> Int32 raise @Objc2Runtime.CocoaError
 
 pub fn sec_keychain_set_domain_default_status_available() -> Bool
 
+#deprecated
 pub fn[S : @CoreFoundation.AsCFArray] sec_keychain_set_domain_search_list(SecPreferencesDomain, S) -> Unit raise
 
 pub fn sec_keychain_set_domain_search_list_available() -> Bool
 
+#deprecated
 pub fn[S : @CoreFoundation.AsCFArray] sec_keychain_set_domain_search_list_status(SecPreferencesDomain, S) -> Int32 raise @Objc2Runtime.CocoaError
 
 pub fn sec_keychain_set_domain_search_list_status_available() -> Bool
 
+#deprecated
 pub fn sec_keychain_set_preference_domain(SecPreferencesDomain) -> Unit raise
 
 pub fn sec_keychain_set_preference_domain_available() -> Bool
 
+#deprecated
 pub fn sec_keychain_set_preference_domain_status(SecPreferencesDomain) -> Int32 raise @Objc2Runtime.CocoaError
 
 pub fn sec_keychain_set_preference_domain_status_available() -> Bool
@@ -9525,26 +9874,33 @@ pub fn[S : @CoreFoundation.AsCFArray] sec_keychain_set_search_list(S) -> Unit ra
 
 pub fn sec_keychain_set_search_list_available() -> Bool
 
+#deprecated
 pub fn[S : @CoreFoundation.AsCFArray] sec_keychain_set_search_list_status(S) -> Int32
 
+#deprecated
 pub fn sec_keychain_set_settings(SecKeychain?, @Objc2Runtime.Ptr) -> Unit raise
 
 pub fn sec_keychain_set_settings_available() -> Bool
 
+#deprecated
 pub fn sec_keychain_set_settings_status(SecKeychain?, @Objc2Runtime.Ptr) -> Int32 raise @Objc2Runtime.CocoaError
 
 pub fn sec_keychain_set_settings_status_available() -> Bool
 
+#deprecated
 pub fn sec_keychain_set_user_interaction_allowed(Bool) -> Unit raise
 
 pub fn sec_keychain_set_user_interaction_allowed_available() -> Bool
 
+#deprecated
 pub fn sec_keychain_set_user_interaction_allowed_status(Bool) -> Int32
 
+#deprecated
 pub fn sec_keychain_unlock(SecKeychain?, UInt32, @Objc2Runtime.Ptr, Bool) -> Unit raise
 
 pub fn sec_keychain_unlock_available() -> Bool
 
+#deprecated
 pub fn sec_keychain_unlock_status(SecKeychain?, UInt32, @Objc2Runtime.Ptr, Bool) -> Int32 raise @Objc2Runtime.CocoaError
 
 pub fn sec_keychain_unlock_status_available() -> Bool
@@ -9563,6 +9919,7 @@ pub fn sec_policy_create_revocation(UInt64) -> @Objc2Runtime.CFRetained[SecPolic
 
 pub fn sec_policy_create_ssl(Bool, @CoreFoundation.CFString?) -> @Objc2Runtime.CFRetained[SecPolicy]?
 
+#deprecated
 pub fn[S : @Objc2Runtime.IsCFType] sec_policy_create_with_oid(S) -> @Objc2Runtime.CFRetained[SecPolicy]? raise @Objc2Runtime.CocoaError
 
 pub fn sec_policy_create_with_oid_available() -> Bool
@@ -9573,12 +9930,15 @@ pub fn sec_policy_get_oid(SecPolicy, @Objc2Runtime.Ptr) -> Unit raise
 
 pub fn sec_policy_get_oid_available() -> Bool
 
+#deprecated
 pub fn sec_policy_get_oid_status(SecPolicy, @Objc2Runtime.Ptr) -> Int32
 
+#deprecated
 pub fn sec_policy_get_tp_handle(SecPolicy, @ref.Ref[Int64]) -> Unit raise
 
 pub fn sec_policy_get_tp_handle_available() -> Bool
 
+#deprecated
 pub fn sec_policy_get_tp_handle_status(SecPolicy, @ref.Ref[Int64]) -> Int32 raise @Objc2Runtime.CocoaError
 
 pub fn sec_policy_get_tp_handle_status_available() -> Bool
@@ -9589,10 +9949,12 @@ pub fn sec_policy_get_value(SecPolicy, @Objc2Runtime.Ptr) -> Unit raise
 
 pub fn sec_policy_get_value_available() -> Bool
 
+#deprecated
 pub fn sec_policy_get_value_status(SecPolicy, @Objc2Runtime.Ptr) -> Int32
 
 pub fn sec_policy_properties(SecPolicy) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFDictionary]?
 
+#deprecated
 pub fn sec_policy_search_copy_next(SecPolicySearch) -> @Objc2Runtime.CFRetained[SecPolicy]? raise
 
 pub fn sec_policy_search_copy_next_available() -> Bool
@@ -9601,6 +9963,7 @@ pub fn sec_policy_search_copy_next_status(SecPolicySearch) -> (Int32, @Objc2Runt
 
 pub fn sec_policy_search_copy_next_status_available() -> Bool
 
+#deprecated
 pub fn sec_policy_search_create(UInt32, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> @Objc2Runtime.CFRetained[SecPolicySearch]? raise
 
 pub fn sec_policy_search_create_available() -> Bool
@@ -9609,6 +9972,7 @@ pub fn sec_policy_search_create_status(UInt32, @Objc2Runtime.Ptr, @Objc2Runtime.
 
 pub fn sec_policy_search_create_status_available() -> Bool
 
+#deprecated
 pub fn sec_policy_search_get_type_id() -> UInt64 raise @Objc2Runtime.CocoaError
 
 pub fn sec_policy_search_get_type_id_available() -> Bool
@@ -9617,12 +9981,14 @@ pub fn[S : @CoreFoundation.AsCFDictionary] sec_policy_set_properties(SecPolicy, 
 
 pub fn sec_policy_set_properties_available() -> Bool
 
+#deprecated
 pub fn[S : @CoreFoundation.AsCFDictionary] sec_policy_set_properties_status(SecPolicy, S) -> Int32
 
 pub fn sec_policy_set_value(SecPolicy, @Objc2Runtime.Ptr) -> Unit raise
 
 pub fn sec_policy_set_value_available() -> Bool
 
+#deprecated
 pub fn sec_policy_set_value_status(SecPolicy, @Objc2Runtime.Ptr) -> Int32
 
 pub fn sec_policy_ssl(Bool, hostname? : String) -> @Objc2Runtime.CFRetained[SecPolicy]?
@@ -9647,24 +10013,30 @@ pub fn sec_protocol_metadata_copy_server_name_available() -> Bool
 
 pub fn sec_protocol_metadata_get_early_data_accepted(@Objc2Runtime.Object) -> Bool
 
+#deprecated
 pub fn sec_protocol_metadata_get_negotiated_ciphersuite(@Objc2Runtime.Object) -> UInt16
 
+#deprecated
 pub fn sec_protocol_metadata_get_negotiated_protocol(@Objc2Runtime.Object) -> Bytes
 
+#deprecated
 pub fn sec_protocol_metadata_get_negotiated_protocol_version(@Objc2Runtime.Object) -> SSLProtocol
 
 pub fn sec_protocol_metadata_get_negotiated_tls_ciphersuite(@Objc2Runtime.Object) -> UInt16
 
 pub fn sec_protocol_metadata_get_negotiated_tls_protocol_version(@Objc2Runtime.Object) -> UInt16
 
+#deprecated
 pub fn sec_protocol_metadata_get_server_name(@Objc2Runtime.Object) -> Bytes
 
 pub fn sec_protocol_metadata_peers_are_equal(@Objc2Runtime.Object, @Objc2Runtime.Object) -> Bool
 
 pub fn sec_protocol_options_add_tls_application_protocol(@Objc2Runtime.Object, String) -> Unit
 
+#deprecated
 pub fn sec_protocol_options_add_tls_ciphersuite(@Objc2Runtime.Object, UInt16) -> Unit
 
+#deprecated
 pub fn sec_protocol_options_add_tls_ciphersuite_group(@Objc2Runtime.Object, SSLCiphersuiteGroup) -> Unit
 
 pub fn sec_protocol_options_append_tls_ciphersuite(@Objc2Runtime.Object, UInt16) -> Unit
@@ -9703,8 +10075,10 @@ pub fn sec_protocol_options_set_tls_false_start_enabled(@Objc2Runtime.Object, Bo
 
 pub fn sec_protocol_options_set_tls_is_fallback_attempt(@Objc2Runtime.Object, Bool) -> Unit
 
+#deprecated
 pub fn sec_protocol_options_set_tls_max_version(@Objc2Runtime.Object, SSLProtocol) -> Unit
 
+#deprecated
 pub fn sec_protocol_options_set_tls_min_version(@Objc2Runtime.Object, SSLProtocol) -> Unit
 
 pub fn sec_protocol_options_set_tls_ocsp_enabled(@Objc2Runtime.Object, Bool) -> Unit
@@ -9725,6 +10099,7 @@ pub fn sec_random_copy_bytes(SecRandom?, UInt64, Bytes) -> Int32
 
 pub fn sec_release(@Objc2Runtime.Ptr) -> Unit
 
+#deprecated
 pub fn sec_request_shared_web_credential(@CoreFoundation.CFString?, @CoreFoundation.CFString?, (@CoreFoundation.CFArray, @CoreFoundation.CFError) -> Unit) -> Unit raise @Objc2Runtime.CocoaError
 
 pub fn sec_request_shared_web_credential_available() -> Bool
@@ -9779,6 +10154,7 @@ pub fn sec_requirement_get_type_id_available() -> Bool
 
 pub fn sec_retain(@Objc2Runtime.Ptr) -> @Objc2Runtime.Ptr
 
+#deprecated
 pub fn sec_sign_transform_create(SecKey) -> @Objc2Runtime.CFRetained[SecTransform]? raise @Objc2Runtime.CocoaError
 
 pub fn sec_sign_transform_create_available() -> Bool
@@ -9847,50 +10223,63 @@ pub fn[S : @CoreFoundation.AsCFString, S2 : @CoreFoundation.AsCFString] sec_tran
 
 pub fn sec_transform_connect_transforms_available() -> Bool
 
+#deprecated
 pub fn sec_transform_copy_external_representation(SecTransform) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFDictionary]? raise @Objc2Runtime.CocoaError
 
 pub fn sec_transform_copy_external_representation_available() -> Bool
 
+#deprecated
 pub fn[S : @CoreFoundation.AsCFString] sec_transform_create(S) -> @Objc2Runtime.CFRetained[SecTransform]? raise @Objc2Runtime.CocoaError
 
 pub fn sec_transform_create_available() -> Bool
 
+#deprecated
 pub fn[S : @CoreFoundation.AsCFDictionary] sec_transform_create_from_external_representation(S) -> @Objc2Runtime.CFRetained[SecTransform]? raise @Objc2Runtime.CocoaError
 
 pub fn sec_transform_create_from_external_representation_available() -> Bool
 
+#deprecated
 pub fn sec_transform_create_group_transform() -> @Objc2Runtime.CFRetained[SecGroupTransform]? raise @Objc2Runtime.CocoaError
 
 pub fn sec_transform_create_group_transform_available() -> Bool
 
+#deprecated
 pub fn sec_transform_create_read_transform_with_read_stream(@CoreFoundation.CFReadStream) -> @Objc2Runtime.CFRetained[SecTransform]? raise @Objc2Runtime.CocoaError
 
 pub fn sec_transform_create_read_transform_with_read_stream_available() -> Bool
 
+#deprecated
 pub fn sec_transform_custom_get_attribute(SecTransformImplementation, SecTransformStringOrAttribute, SecTransformMetaAttributeType) -> @Objc2Runtime.CFType? raise @Objc2Runtime.CocoaError
 
 pub fn sec_transform_custom_get_attribute_available() -> Bool
 
+#deprecated
 pub fn sec_transform_custom_set_attribute(SecTransformImplementation, SecTransformStringOrAttribute, SecTransformMetaAttributeType, @Objc2Runtime.CFType?) -> @Objc2Runtime.CFType? raise @Objc2Runtime.CocoaError
 
 pub fn sec_transform_custom_set_attribute_available() -> Bool
 
+#deprecated
 pub fn sec_transform_execute(SecTransform) -> @Objc2Runtime.CFRetained[@Objc2Runtime.CFType]? raise @Objc2Runtime.CocoaError
 
 pub fn sec_transform_execute_available() -> Bool
 
+#deprecated
 pub fn[S : @CoreFoundation.AsCFString] sec_transform_find_by_name(SecGroupTransform, S) -> SecTransform
 
+#deprecated
 pub fn[S : @CoreFoundation.AsCFString] sec_transform_get_attribute(SecTransform, S) -> @Objc2Runtime.CFType? raise @Objc2Runtime.CocoaError
 
 pub fn sec_transform_get_attribute_available() -> Bool
 
+#deprecated
 pub fn sec_transform_get_type_id() -> UInt64 raise @Objc2Runtime.CocoaError
 
 pub fn sec_transform_get_type_id_available() -> Bool
 
+#deprecated
 pub fn sec_transform_no_data() -> @Objc2Runtime.CFType
 
+#deprecated
 pub fn[S : @Objc2Runtime.IsCFType] sec_transform_pushback_attribute(SecTransformImplementation, SecTransformStringOrAttribute, S) -> @Objc2Runtime.CFType? raise @Objc2Runtime.CocoaError
 
 pub fn sec_transform_pushback_attribute_available() -> Bool
@@ -9901,6 +10290,7 @@ pub fn sec_transform_register_available() -> Bool
 
 pub fn[S : @CoreFoundation.AsCFString, S2 : @Objc2Runtime.IsCFType] sec_transform_set_attribute(SecTransform, S, S2) -> Bool raise @Objc2Runtime.CocoaError
 
+#deprecated
 pub fn[S : @CoreFoundation.AsCFString] sec_transform_set_attribute_action(SecTransformImplementation, S, SecTransformStringOrAttribute?, (@Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> @Objc2Runtime.Ptr) -> @CoreFoundation.CFError? raise @Objc2Runtime.CocoaError
 
 pub fn sec_transform_set_attribute_action_available() -> Bool
@@ -9911,6 +10301,7 @@ pub fn sec_transform_set_attribute_action_raw_available() -> Bool
 
 pub fn sec_transform_set_attribute_available() -> Bool
 
+#deprecated
 pub fn[S : @CoreFoundation.AsCFString] sec_transform_set_data_action(SecTransformImplementation, S, (@Objc2Runtime.Ptr) -> @Objc2Runtime.Ptr) -> @CoreFoundation.CFError? raise @Objc2Runtime.CocoaError
 
 pub fn sec_transform_set_data_action_available() -> Bool
@@ -9919,6 +10310,7 @@ pub fn[S : @CoreFoundation.AsCFString] sec_transform_set_data_action_raw(SecTran
 
 pub fn sec_transform_set_data_action_raw_available() -> Bool
 
+#deprecated
 pub fn[S : @CoreFoundation.AsCFString] sec_transform_set_transform_action(SecTransformImplementation, S, () -> @Objc2Runtime.Ptr) -> @CoreFoundation.CFError? raise @Objc2Runtime.CocoaError
 
 pub fn sec_transform_set_transform_action_available() -> Bool
@@ -9949,8 +10341,10 @@ pub fn sec_trust_copy_policies(SecTrust) -> @Objc2Runtime.CFRetained[@CoreFounda
 
 pub fn sec_trust_copy_policies_status(SecTrust) -> (Int32, @Objc2Runtime.CFRetained[@CoreFoundation.CFArray]?)
 
+#deprecated
 pub fn sec_trust_copy_properties(SecTrust) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFArray]?
 
+#deprecated
 pub fn sec_trust_copy_public_key(SecTrust) -> @Objc2Runtime.CFRetained[SecKey]?
 
 pub fn sec_trust_copy_ref(@Objc2Runtime.Object) -> @Objc2Runtime.CFRetained[SecTrust]?
@@ -9963,12 +10357,15 @@ pub fn[S : @Objc2Runtime.IsCFType] sec_trust_create_with_certificates(S, @Objc2R
 
 pub fn[S : @Objc2Runtime.IsCFType] sec_trust_create_with_certificates_status(S, @Objc2Runtime.CFType?) -> (Int32, @Objc2Runtime.CFRetained[SecTrust]?)
 
+#deprecated
 pub fn sec_trust_evaluate(SecTrust, @ref.Ref[SecTrustResultType]) -> Unit raise @Objc2Runtime.StatusError
 
+#deprecated
 pub fn sec_trust_evaluate_status(SecTrust, @ref.Ref[SecTrustResultType]) -> Int32
 
 pub fn sec_trust_evaluate_with_error(SecTrust) -> Bool raise @Objc2Runtime.CocoaError
 
+#deprecated
 pub fn sec_trust_get_certificate_at_index(SecTrust, Int64) -> SecCertificate
 
 pub fn sec_trust_get_certificate_count(SecTrust) -> Int64
@@ -9977,10 +10374,12 @@ pub fn sec_trust_get_cssm_result(SecTrust) -> @Objc2Runtime.CSSMTPVERIFYCONTEXTR
 
 pub fn sec_trust_get_cssm_result_available() -> Bool
 
+#deprecated
 pub fn sec_trust_get_cssm_result_code(SecTrust, @ref.Ref[Int32]) -> Unit raise
 
 pub fn sec_trust_get_cssm_result_code_available() -> Bool
 
+#deprecated
 pub fn sec_trust_get_cssm_result_code_status(SecTrust, @ref.Ref[Int32]) -> Int32 raise @Objc2Runtime.CocoaError
 
 pub fn sec_trust_get_cssm_result_code_status_available() -> Bool
@@ -9993,14 +10392,17 @@ pub fn sec_trust_get_network_fetch_allowed(SecTrust) -> Bool raise @Objc2Runtime
 
 pub fn sec_trust_get_network_fetch_allowed_status(SecTrust) -> (Int32, Bool)
 
+#deprecated
 pub fn sec_trust_get_result(SecTrust, @ref.Ref[SecTrustResultType]?) -> (@CoreFoundation.CFArray, @Objc2Runtime.CFType) raise @Objc2Runtime.CocoaError
 
 pub fn sec_trust_get_result_available() -> Bool
 
+#deprecated
 pub fn sec_trust_get_tp_handle(SecTrust, @ref.Ref[Int64]) -> Unit raise
 
 pub fn sec_trust_get_tp_handle_available() -> Bool
 
+#deprecated
 pub fn sec_trust_get_tp_handle_status(SecTrust, @ref.Ref[Int64]) -> Int32 raise @Objc2Runtime.CocoaError
 
 pub fn sec_trust_get_tp_handle_status_available() -> Bool
@@ -10023,10 +10425,12 @@ pub fn sec_trust_set_anchor_certificates_status(SecTrust, @CoreFoundation.CFArra
 
 pub fn sec_trust_set_exceptions(SecTrust, @CoreFoundation.CFData?) -> Bool
 
+#deprecated
 pub fn sec_trust_set_keychains(SecTrust, @Objc2Runtime.CFType?) -> Unit raise
 
 pub fn sec_trust_set_keychains_available() -> Bool
 
+#deprecated
 pub fn sec_trust_set_keychains_status(SecTrust, @Objc2Runtime.CFType?) -> Int32 raise @Objc2Runtime.CocoaError
 
 pub fn sec_trust_set_keychains_status_available() -> Bool
@@ -10047,10 +10451,12 @@ pub fn sec_trust_set_options_status(SecTrust, @Objc2Runtime.Bitflags[SecTrustOpt
 
 pub fn sec_trust_set_options_status_available() -> Bool
 
+#deprecated
 pub fn[S : @CoreFoundation.AsCFData] sec_trust_set_parameters(SecTrust, CSSM_TP_ACTION, S) -> Unit raise
 
 pub fn sec_trust_set_parameters_available() -> Bool
 
+#deprecated
 pub fn[S : @CoreFoundation.AsCFData] sec_trust_set_parameters_status(SecTrust, CSSM_TP_ACTION, S) -> Int32 raise @Objc2Runtime.CocoaError
 
 pub fn sec_trust_set_parameters_status_available() -> Bool
@@ -10123,6 +10529,7 @@ pub fn sec_trust_settings_set_trust_settings_status(SecCertificate, SecTrustSett
 
 pub fn sec_trust_settings_set_trust_settings_status_available() -> Bool
 
+#deprecated
 pub fn sec_trusted_application_copy_data(SecTrustedApplication) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFData]? raise
 
 pub fn sec_trusted_application_copy_data_available() -> Bool
@@ -10131,6 +10538,7 @@ pub fn sec_trusted_application_copy_data_status(SecTrustedApplication) -> (Int32
 
 pub fn sec_trusted_application_copy_data_status_available() -> Bool
 
+#deprecated
 pub fn sec_trusted_application_create_from_path(Bytes) -> @Objc2Runtime.CFRetained[SecTrustedApplication]? raise
 
 pub fn sec_trusted_application_create_from_path_available() -> Bool
@@ -10139,6 +10547,7 @@ pub fn sec_trusted_application_create_from_path_status(Bytes) -> (Int32, @Objc2R
 
 pub fn sec_trusted_application_create_from_path_status_available() -> Bool
 
+#deprecated
 pub fn sec_trusted_application_get_type_id() -> UInt64 raise @Objc2Runtime.CocoaError
 
 pub fn sec_trusted_application_get_type_id_available() -> Bool
@@ -10147,8 +10556,10 @@ pub fn[S : @CoreFoundation.AsCFData] sec_trusted_application_set_data(SecTrusted
 
 pub fn sec_trusted_application_set_data_available() -> Bool
 
+#deprecated
 pub fn[S : @CoreFoundation.AsCFData] sec_trusted_application_set_data_status(SecTrustedApplication, S) -> Int32
 
+#deprecated
 pub fn sec_verify_transform_create(SecKey, @CoreFoundation.CFData?) -> @Objc2Runtime.CFRetained[SecTransform]? raise @Objc2Runtime.CocoaError
 
 pub fn sec_verify_transform_create_available() -> Bool
@@ -10177,10 +10588,12 @@ pub fn sha384(Bytes) -> Bytes
 
 pub fn sha512(Bytes) -> Bytes
 
+#deprecated
 pub fn ssl_add_distinguished_name(SSLContext, @Objc2Runtime.Ptr, UInt64) -> Unit raise
 
 pub fn ssl_add_distinguished_name_available() -> Bool
 
+#deprecated
 pub fn ssl_add_distinguished_name_status(SSLContext, @Objc2Runtime.Ptr, UInt64) -> Int32 raise @Objc2Runtime.CocoaError
 
 pub fn ssl_add_distinguished_name_status_available() -> Bool
@@ -10189,12 +10602,15 @@ pub fn ssl_close(SSLContext) -> Unit raise
 
 pub fn ssl_close_available() -> Bool
 
+#deprecated
 pub fn ssl_close_status(SSLContext) -> Int32
 
+#deprecated
 pub fn ssl_context_get_type_id() -> UInt64 raise @Objc2Runtime.CocoaError
 
 pub fn ssl_context_get_type_id_available() -> Bool
 
+#deprecated
 pub fn ssl_copy_alpn_protocols(SSLContext) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFArray]? raise
 
 pub fn ssl_copy_alpn_protocols_available() -> Bool
@@ -10203,6 +10619,7 @@ pub fn ssl_copy_alpn_protocols_status(SSLContext) -> (Int32, @Objc2Runtime.CFRet
 
 pub fn ssl_copy_alpn_protocols_status_available() -> Bool
 
+#deprecated
 pub fn ssl_copy_certificate_authorities(SSLContext) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFArray]? raise
 
 pub fn ssl_copy_certificate_authorities_available() -> Bool
@@ -10211,6 +10628,7 @@ pub fn ssl_copy_certificate_authorities_status(SSLContext) -> (Int32, @Objc2Runt
 
 pub fn ssl_copy_certificate_authorities_status_available() -> Bool
 
+#deprecated
 pub fn ssl_copy_distinguished_names(SSLContext) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFArray]? raise
 
 pub fn ssl_copy_distinguished_names_available() -> Bool
@@ -10219,6 +10637,7 @@ pub fn ssl_copy_distinguished_names_status(SSLContext) -> (Int32, @Objc2Runtime.
 
 pub fn ssl_copy_distinguished_names_status_available() -> Bool
 
+#deprecated
 pub fn ssl_copy_peer_certificates(SSLContext) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFArray]? raise
 
 pub fn ssl_copy_peer_certificates_available() -> Bool
@@ -10227,6 +10646,7 @@ pub fn ssl_copy_peer_certificates_status(SSLContext) -> (Int32, @Objc2Runtime.CF
 
 pub fn ssl_copy_peer_certificates_status_available() -> Bool
 
+#deprecated
 pub fn ssl_copy_peer_trust(SSLContext) -> @Objc2Runtime.CFRetained[SecTrust]? raise
 
 pub fn ssl_copy_peer_trust_available() -> Bool
@@ -10235,22 +10655,27 @@ pub fn ssl_copy_peer_trust_status(SSLContext) -> (Int32, @Objc2Runtime.CFRetaine
 
 pub fn ssl_copy_peer_trust_status_available() -> Bool
 
+#deprecated
 pub fn ssl_copy_requested_peer_name(SSLContext, Bytes, @ref.Ref[UInt64]) -> Unit raise
 
 pub fn ssl_copy_requested_peer_name_available() -> Bool
 
+#deprecated
 pub fn ssl_copy_requested_peer_name_length(SSLContext, @ref.Ref[UInt64]) -> Unit raise
 
 pub fn ssl_copy_requested_peer_name_length_available() -> Bool
 
+#deprecated
 pub fn ssl_copy_requested_peer_name_length_status(SSLContext, @ref.Ref[UInt64]) -> Int32 raise @Objc2Runtime.CocoaError
 
 pub fn ssl_copy_requested_peer_name_length_status_available() -> Bool
 
+#deprecated
 pub fn ssl_copy_requested_peer_name_status(SSLContext, Bytes, @ref.Ref[UInt64]) -> Int32 raise @Objc2Runtime.CocoaError
 
 pub fn ssl_copy_requested_peer_name_status_available() -> Bool
 
+#deprecated
 pub fn ssl_copy_trusted_roots(SSLContext) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFArray]? raise
 
 pub fn ssl_copy_trusted_roots_available() -> Bool
@@ -10259,6 +10684,7 @@ pub fn ssl_copy_trusted_roots_status(SSLContext) -> (Int32, @Objc2Runtime.CFReta
 
 pub fn ssl_copy_trusted_roots_status_available() -> Bool
 
+#deprecated
 pub fn ssl_create_context(allocator? : @CoreFoundation.CFAllocator, SSLProtocolSide, SSLConnectionType) -> @Objc2Runtime.CFRetained[SSLContext]? raise @Objc2Runtime.CocoaError
 
 pub fn ssl_create_context_available() -> Bool
@@ -10267,44 +10693,55 @@ pub fn ssl_dispose_context(SSLContext) -> Unit raise
 
 pub fn ssl_dispose_context_available() -> Bool
 
+#deprecated
 pub fn ssl_dispose_context_status(SSLContext) -> Int32
 
+#deprecated
 pub fn ssl_get_allows_any_root(SSLContext) -> Bool raise
 
 pub fn ssl_get_allows_any_root_available() -> Bool
 
+#deprecated
 pub fn ssl_get_allows_any_root_status(SSLContext) -> (Int32, Bool) raise @Objc2Runtime.CocoaError
 
 pub fn ssl_get_allows_any_root_status_available() -> Bool
 
+#deprecated
 pub fn ssl_get_allows_expired_certs(SSLContext) -> Bool raise
 
 pub fn ssl_get_allows_expired_certs_available() -> Bool
 
+#deprecated
 pub fn ssl_get_allows_expired_certs_status(SSLContext) -> (Int32, Bool) raise @Objc2Runtime.CocoaError
 
 pub fn ssl_get_allows_expired_certs_status_available() -> Bool
 
+#deprecated
 pub fn ssl_get_allows_expired_roots(SSLContext) -> Bool raise
 
 pub fn ssl_get_allows_expired_roots_available() -> Bool
 
+#deprecated
 pub fn ssl_get_allows_expired_roots_status(SSLContext) -> (Int32, Bool) raise @Objc2Runtime.CocoaError
 
 pub fn ssl_get_allows_expired_roots_status_available() -> Bool
 
+#deprecated
 pub fn ssl_get_buffered_read_size(SSLContext, @ref.Ref[UInt64]) -> Unit raise
 
 pub fn ssl_get_buffered_read_size_available() -> Bool
 
+#deprecated
 pub fn ssl_get_buffered_read_size_status(SSLContext, @ref.Ref[UInt64]) -> Int32 raise @Objc2Runtime.CocoaError
 
 pub fn ssl_get_buffered_read_size_status_available() -> Bool
 
+#deprecated
 pub fn ssl_get_client_certificate_state(SSLContext, @ref.Ref[SSLClientCertificateState]) -> Unit raise
 
 pub fn ssl_get_client_certificate_state_available() -> Bool
 
+#deprecated
 pub fn ssl_get_client_certificate_state_status(SSLContext, @ref.Ref[SSLClientCertificateState]) -> Int32 raise @Objc2Runtime.CocoaError
 
 pub fn ssl_get_client_certificate_state_status_available() -> Bool
@@ -10317,162 +10754,202 @@ pub fn ssl_get_connection_status(SSLContext) -> (Int32, SSLConnection) raise @Ob
 
 pub fn ssl_get_connection_status_available() -> Bool
 
+#deprecated
 pub fn ssl_get_datagram_write_size(SSLContext, @ref.Ref[UInt64]) -> Unit raise
 
 pub fn ssl_get_datagram_write_size_available() -> Bool
 
+#deprecated
 pub fn ssl_get_datagram_write_size_status(SSLContext, @ref.Ref[UInt64]) -> Int32 raise @Objc2Runtime.CocoaError
 
 pub fn ssl_get_datagram_write_size_status_available() -> Bool
 
+#deprecated
 pub fn ssl_get_diffie_hellman_params(SSLContext, @Objc2Runtime.Ptr, @ref.Ref[UInt64]) -> Unit raise
 
 pub fn ssl_get_diffie_hellman_params_available() -> Bool
 
+#deprecated
 pub fn ssl_get_diffie_hellman_params_status(SSLContext, @Objc2Runtime.Ptr, @ref.Ref[UInt64]) -> Int32 raise @Objc2Runtime.CocoaError
 
 pub fn ssl_get_diffie_hellman_params_status_available() -> Bool
 
+#deprecated
 pub fn ssl_get_enable_cert_verify(SSLContext) -> Bool raise
 
 pub fn ssl_get_enable_cert_verify_available() -> Bool
 
+#deprecated
 pub fn ssl_get_enable_cert_verify_status(SSLContext) -> (Int32, Bool) raise @Objc2Runtime.CocoaError
 
 pub fn ssl_get_enable_cert_verify_status_available() -> Bool
 
+#deprecated
 pub fn ssl_get_enabled_ciphers(SSLContext, Bytes, @ref.Ref[UInt64]) -> Unit raise
 
 pub fn ssl_get_enabled_ciphers_available() -> Bool
 
+#deprecated
 pub fn ssl_get_enabled_ciphers_status(SSLContext, Bytes, @ref.Ref[UInt64]) -> Int32 raise @Objc2Runtime.CocoaError
 
 pub fn ssl_get_enabled_ciphers_status_available() -> Bool
 
+#deprecated
 pub fn ssl_get_max_datagram_record_size(SSLContext, @ref.Ref[UInt64]) -> Unit raise
 
 pub fn ssl_get_max_datagram_record_size_available() -> Bool
 
+#deprecated
 pub fn ssl_get_max_datagram_record_size_status(SSLContext, @ref.Ref[UInt64]) -> Int32 raise @Objc2Runtime.CocoaError
 
 pub fn ssl_get_max_datagram_record_size_status_available() -> Bool
 
+#deprecated
 pub fn ssl_get_negotiated_cipher(SSLContext, @ref.Ref[UInt16]) -> Unit raise
 
 pub fn ssl_get_negotiated_cipher_available() -> Bool
 
+#deprecated
 pub fn ssl_get_negotiated_cipher_status(SSLContext, @ref.Ref[UInt16]) -> Int32 raise @Objc2Runtime.CocoaError
 
 pub fn ssl_get_negotiated_cipher_status_available() -> Bool
 
+#deprecated
 pub fn ssl_get_negotiated_protocol_version(SSLContext, @ref.Ref[SSLProtocol]) -> Unit raise
 
 pub fn ssl_get_negotiated_protocol_version_available() -> Bool
 
+#deprecated
 pub fn ssl_get_negotiated_protocol_version_status(SSLContext, @ref.Ref[SSLProtocol]) -> Int32 raise @Objc2Runtime.CocoaError
 
 pub fn ssl_get_negotiated_protocol_version_status_available() -> Bool
 
+#deprecated
 pub fn ssl_get_number_enabled_ciphers(SSLContext, @ref.Ref[UInt64]) -> Unit raise
 
 pub fn ssl_get_number_enabled_ciphers_available() -> Bool
 
+#deprecated
 pub fn ssl_get_number_enabled_ciphers_status(SSLContext, @ref.Ref[UInt64]) -> Int32 raise @Objc2Runtime.CocoaError
 
 pub fn ssl_get_number_enabled_ciphers_status_available() -> Bool
 
+#deprecated
 pub fn ssl_get_number_supported_ciphers(SSLContext, @ref.Ref[UInt64]) -> Unit raise
 
 pub fn ssl_get_number_supported_ciphers_available() -> Bool
 
+#deprecated
 pub fn ssl_get_number_supported_ciphers_status(SSLContext, @ref.Ref[UInt64]) -> Int32 raise @Objc2Runtime.CocoaError
 
 pub fn ssl_get_number_supported_ciphers_status_available() -> Bool
 
+#deprecated
 pub fn ssl_get_peer_domain_name(SSLContext, Bytes, @ref.Ref[UInt64]) -> Unit raise
 
 pub fn ssl_get_peer_domain_name_available() -> Bool
 
+#deprecated
 pub fn ssl_get_peer_domain_name_length(SSLContext, @ref.Ref[UInt64]) -> Unit raise
 
 pub fn ssl_get_peer_domain_name_length_available() -> Bool
 
+#deprecated
 pub fn ssl_get_peer_domain_name_length_status(SSLContext, @ref.Ref[UInt64]) -> Int32 raise @Objc2Runtime.CocoaError
 
 pub fn ssl_get_peer_domain_name_length_status_available() -> Bool
 
+#deprecated
 pub fn ssl_get_peer_domain_name_status(SSLContext, Bytes, @ref.Ref[UInt64]) -> Int32 raise @Objc2Runtime.CocoaError
 
 pub fn ssl_get_peer_domain_name_status_available() -> Bool
 
+#deprecated
 pub fn ssl_get_peer_id(SSLContext, @Objc2Runtime.Ptr, @ref.Ref[UInt64]) -> Unit raise
 
 pub fn ssl_get_peer_id_available() -> Bool
 
+#deprecated
 pub fn ssl_get_peer_id_status(SSLContext, @Objc2Runtime.Ptr, @ref.Ref[UInt64]) -> Int32 raise @Objc2Runtime.CocoaError
 
 pub fn ssl_get_peer_id_status_available() -> Bool
 
+#deprecated
 pub fn ssl_get_protocol_version(SSLContext, @ref.Ref[SSLProtocol]) -> Unit raise
 
 pub fn ssl_get_protocol_version_available() -> Bool
 
+#deprecated
 pub fn ssl_get_protocol_version_enabled(SSLContext, SSLProtocol) -> Bool raise
 
 pub fn ssl_get_protocol_version_enabled_available() -> Bool
 
+#deprecated
 pub fn ssl_get_protocol_version_enabled_status(SSLContext, SSLProtocol) -> (Int32, Bool) raise @Objc2Runtime.CocoaError
 
 pub fn ssl_get_protocol_version_enabled_status_available() -> Bool
 
+#deprecated
 pub fn ssl_get_protocol_version_max(SSLContext, @ref.Ref[SSLProtocol]) -> Unit raise
 
 pub fn ssl_get_protocol_version_max_available() -> Bool
 
+#deprecated
 pub fn ssl_get_protocol_version_max_status(SSLContext, @ref.Ref[SSLProtocol]) -> Int32 raise @Objc2Runtime.CocoaError
 
 pub fn ssl_get_protocol_version_max_status_available() -> Bool
 
+#deprecated
 pub fn ssl_get_protocol_version_min(SSLContext, @ref.Ref[SSLProtocol]) -> Unit raise
 
 pub fn ssl_get_protocol_version_min_available() -> Bool
 
+#deprecated
 pub fn ssl_get_protocol_version_min_status(SSLContext, @ref.Ref[SSLProtocol]) -> Int32 raise @Objc2Runtime.CocoaError
 
 pub fn ssl_get_protocol_version_min_status_available() -> Bool
 
+#deprecated
 pub fn ssl_get_protocol_version_status(SSLContext, @ref.Ref[SSLProtocol]) -> Int32 raise @Objc2Runtime.CocoaError
 
 pub fn ssl_get_protocol_version_status_available() -> Bool
 
+#deprecated
 pub fn ssl_get_rsa_blinding(SSLContext) -> Bool raise
 
 pub fn ssl_get_rsa_blinding_available() -> Bool
 
+#deprecated
 pub fn ssl_get_rsa_blinding_status(SSLContext) -> (Int32, Bool) raise @Objc2Runtime.CocoaError
 
 pub fn ssl_get_rsa_blinding_status_available() -> Bool
 
+#deprecated
 pub fn ssl_get_session_option(SSLContext, SSLSessionOption) -> Bool raise
 
 pub fn ssl_get_session_option_available() -> Bool
 
+#deprecated
 pub fn ssl_get_session_option_status(SSLContext, SSLSessionOption) -> (Int32, Bool) raise @Objc2Runtime.CocoaError
 
 pub fn ssl_get_session_option_status_available() -> Bool
 
+#deprecated
 pub fn ssl_get_session_state(SSLContext, @ref.Ref[SSLSessionState]) -> Unit raise
 
 pub fn ssl_get_session_state_available() -> Bool
 
+#deprecated
 pub fn ssl_get_session_state_status(SSLContext, @ref.Ref[SSLSessionState]) -> Int32 raise @Objc2Runtime.CocoaError
 
 pub fn ssl_get_session_state_status_available() -> Bool
 
+#deprecated
 pub fn ssl_get_supported_ciphers(SSLContext, Bytes, @ref.Ref[UInt64]) -> Unit raise
 
 pub fn ssl_get_supported_ciphers_available() -> Bool
 
+#deprecated
 pub fn ssl_get_supported_ciphers_status(SSLContext, Bytes, @ref.Ref[UInt64]) -> Int32 raise @Objc2Runtime.CocoaError
 
 pub fn ssl_get_supported_ciphers_status_available() -> Bool
@@ -10481,8 +10958,10 @@ pub fn ssl_handshake(SSLContext) -> Unit raise
 
 pub fn ssl_handshake_available() -> Bool
 
+#deprecated
 pub fn ssl_handshake_status(SSLContext) -> Int32
 
+#deprecated
 pub fn ssl_new_context(Bool) -> SSLContext raise
 
 pub fn ssl_new_context_available() -> Bool
@@ -10495,12 +10974,15 @@ pub fn ssl_re_handshake(SSLContext) -> Unit raise
 
 pub fn ssl_re_handshake_available() -> Bool
 
+#deprecated
 pub fn ssl_re_handshake_status(SSLContext) -> Int32
 
+#deprecated
 pub fn ssl_read(SSLContext, Bytes, UInt64, Bytes) -> Unit raise
 
 pub fn ssl_read_available() -> Bool
 
+#deprecated
 pub fn ssl_read_status(SSLContext, Bytes, UInt64, Bytes) -> Int32 raise @Objc2Runtime.CocoaError
 
 pub fn ssl_read_status_available() -> Bool
@@ -10509,68 +10991,83 @@ pub fn ssl_set_allows_any_root(SSLContext, Bool) -> Unit raise
 
 pub fn ssl_set_allows_any_root_available() -> Bool
 
+#deprecated
 pub fn ssl_set_allows_any_root_status(SSLContext, Bool) -> Int32
 
 pub fn ssl_set_allows_expired_certs(SSLContext, Bool) -> Unit raise
 
 pub fn ssl_set_allows_expired_certs_available() -> Bool
 
+#deprecated
 pub fn ssl_set_allows_expired_certs_status(SSLContext, Bool) -> Int32
 
 pub fn ssl_set_allows_expired_roots(SSLContext, Bool) -> Unit raise
 
 pub fn ssl_set_allows_expired_roots_available() -> Bool
 
+#deprecated
 pub fn ssl_set_allows_expired_roots_status(SSLContext, Bool) -> Int32
 
 pub fn[S : @CoreFoundation.AsCFArray] ssl_set_alpn_protocols(SSLContext, S) -> Unit raise
 
 pub fn ssl_set_alpn_protocols_available() -> Bool
 
+#deprecated
 pub fn[S : @CoreFoundation.AsCFArray] ssl_set_alpn_protocols_status(SSLContext, S) -> Int32
 
+#deprecated
 pub fn ssl_set_certificate(SSLContext, @CoreFoundation.CFArray?) -> Unit raise
 
 pub fn[S : @Objc2Runtime.IsCFType] ssl_set_certificate_authorities(SSLContext, S, Bool) -> Unit raise
 
 pub fn ssl_set_certificate_authorities_available() -> Bool
 
+#deprecated
 pub fn[S : @Objc2Runtime.IsCFType] ssl_set_certificate_authorities_status(SSLContext, S, Bool) -> Int32
 
 pub fn ssl_set_certificate_available() -> Bool
 
+#deprecated
 pub fn ssl_set_certificate_status(SSLContext, @CoreFoundation.CFArray?) -> Int32 raise @Objc2Runtime.CocoaError
 
 pub fn ssl_set_certificate_status_available() -> Bool
 
+#deprecated
 pub fn ssl_set_client_side_authenticate(SSLContext, SSLAuthenticate) -> Unit raise
 
 pub fn ssl_set_client_side_authenticate_available() -> Bool
 
+#deprecated
 pub fn ssl_set_client_side_authenticate_status(SSLContext, SSLAuthenticate) -> Int32 raise @Objc2Runtime.CocoaError
 
 pub fn ssl_set_client_side_authenticate_status_available() -> Bool
 
+#deprecated
 pub fn ssl_set_connection(SSLContext, SSLConnection?) -> Unit raise
 
 pub fn ssl_set_connection_available() -> Bool
 
+#deprecated
 pub fn ssl_set_connection_status(SSLContext, SSLConnection?) -> Int32 raise @Objc2Runtime.CocoaError
 
 pub fn ssl_set_connection_status_available() -> Bool
 
+#deprecated
 pub fn ssl_set_datagram_hello_cookie(SSLContext, @Objc2Runtime.Ptr, UInt64) -> Unit raise
 
 pub fn ssl_set_datagram_hello_cookie_available() -> Bool
 
+#deprecated
 pub fn ssl_set_datagram_hello_cookie_status(SSLContext, @Objc2Runtime.Ptr, UInt64) -> Int32 raise @Objc2Runtime.CocoaError
 
 pub fn ssl_set_datagram_hello_cookie_status_available() -> Bool
 
+#deprecated
 pub fn ssl_set_diffie_hellman_params(SSLContext, @Objc2Runtime.Ptr, UInt64) -> Unit raise
 
 pub fn ssl_set_diffie_hellman_params_available() -> Bool
 
+#deprecated
 pub fn ssl_set_diffie_hellman_params_status(SSLContext, @Objc2Runtime.Ptr, UInt64) -> Int32 raise @Objc2Runtime.CocoaError
 
 pub fn ssl_set_diffie_hellman_params_status_available() -> Bool
@@ -10579,12 +11076,15 @@ pub fn ssl_set_enable_cert_verify(SSLContext, Bool) -> Unit raise
 
 pub fn ssl_set_enable_cert_verify_available() -> Bool
 
+#deprecated
 pub fn ssl_set_enable_cert_verify_status(SSLContext, Bool) -> Int32
 
+#deprecated
 pub fn ssl_set_enabled_ciphers(SSLContext, ArrayView[Int32]) -> Unit raise
 
 pub fn ssl_set_enabled_ciphers_available() -> Bool
 
+#deprecated
 pub fn ssl_set_enabled_ciphers_status(SSLContext, ArrayView[Int32]) -> Int32 raise @Objc2Runtime.CocoaError
 
 pub fn ssl_set_enabled_ciphers_status_available() -> Bool
@@ -10593,24 +11093,29 @@ pub fn[S : @CoreFoundation.AsCFArray] ssl_set_encryption_certificate(SSLContext,
 
 pub fn ssl_set_encryption_certificate_available() -> Bool
 
+#deprecated
 pub fn[S : @CoreFoundation.AsCFArray] ssl_set_encryption_certificate_status(SSLContext, S) -> Int32
 
 pub fn ssl_set_error(SSLContext, Int32) -> Unit raise
 
 pub fn ssl_set_error_available() -> Bool
 
+#deprecated
 pub fn ssl_set_error_status(SSLContext, Int32) -> Int32
 
 pub fn ssl_set_io_funcs(SSLContext, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> Unit raise
 
 pub fn ssl_set_io_funcs_available() -> Bool
 
+#deprecated
 pub fn ssl_set_io_funcs_status(SSLContext, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> Int32
 
+#deprecated
 pub fn ssl_set_max_datagram_record_size(SSLContext, UInt64) -> Unit raise
 
 pub fn ssl_set_max_datagram_record_size_available() -> Bool
 
+#deprecated
 pub fn ssl_set_max_datagram_record_size_status(SSLContext, UInt64) -> Int32 raise @Objc2Runtime.CocoaError
 
 pub fn ssl_set_max_datagram_record_size_status_available() -> Bool
@@ -10619,52 +11124,65 @@ pub fn[S : @CoreFoundation.AsCFData] ssl_set_ocsp_response(SSLContext, S) -> Uni
 
 pub fn ssl_set_ocsp_response_available() -> Bool
 
+#deprecated
 pub fn[S : @CoreFoundation.AsCFData] ssl_set_ocsp_response_status(SSLContext, S) -> Int32
 
+#deprecated
 pub fn ssl_set_peer_domain_name(SSLContext, Bytes, UInt64) -> Unit raise
 
 pub fn ssl_set_peer_domain_name_available() -> Bool
 
+#deprecated
 pub fn ssl_set_peer_domain_name_status(SSLContext, Bytes, UInt64) -> Int32 raise @Objc2Runtime.CocoaError
 
 pub fn ssl_set_peer_domain_name_status_available() -> Bool
 
+#deprecated
 pub fn ssl_set_peer_id(SSLContext, @Objc2Runtime.Ptr, UInt64) -> Unit raise
 
 pub fn ssl_set_peer_id_available() -> Bool
 
+#deprecated
 pub fn ssl_set_peer_id_status(SSLContext, @Objc2Runtime.Ptr, UInt64) -> Int32 raise @Objc2Runtime.CocoaError
 
 pub fn ssl_set_peer_id_status_available() -> Bool
 
+#deprecated
 pub fn ssl_set_protocol_version(SSLContext, SSLProtocol) -> Unit raise
 
 pub fn ssl_set_protocol_version_available() -> Bool
 
+#deprecated
 pub fn ssl_set_protocol_version_enabled(SSLContext, SSLProtocol, Bool) -> Unit raise
 
 pub fn ssl_set_protocol_version_enabled_available() -> Bool
 
+#deprecated
 pub fn ssl_set_protocol_version_enabled_status(SSLContext, SSLProtocol, Bool) -> Int32 raise @Objc2Runtime.CocoaError
 
 pub fn ssl_set_protocol_version_enabled_status_available() -> Bool
 
+#deprecated
 pub fn ssl_set_protocol_version_max(SSLContext, SSLProtocol) -> Unit raise
 
 pub fn ssl_set_protocol_version_max_available() -> Bool
 
+#deprecated
 pub fn ssl_set_protocol_version_max_status(SSLContext, SSLProtocol) -> Int32 raise @Objc2Runtime.CocoaError
 
 pub fn ssl_set_protocol_version_max_status_available() -> Bool
 
+#deprecated
 pub fn ssl_set_protocol_version_min(SSLContext, SSLProtocol) -> Unit raise
 
 pub fn ssl_set_protocol_version_min_available() -> Bool
 
+#deprecated
 pub fn ssl_set_protocol_version_min_status(SSLContext, SSLProtocol) -> Int32 raise @Objc2Runtime.CocoaError
 
 pub fn ssl_set_protocol_version_min_status_available() -> Bool
 
+#deprecated
 pub fn ssl_set_protocol_version_status(SSLContext, SSLProtocol) -> Int32 raise @Objc2Runtime.CocoaError
 
 pub fn ssl_set_protocol_version_status_available() -> Bool
@@ -10673,18 +11191,22 @@ pub fn ssl_set_rsa_blinding(SSLContext, Bool) -> Unit raise
 
 pub fn ssl_set_rsa_blinding_available() -> Bool
 
+#deprecated
 pub fn ssl_set_rsa_blinding_status(SSLContext, Bool) -> Int32
 
 pub fn[S : @CoreFoundation.AsCFString] ssl_set_session_config(SSLContext, S) -> Unit raise
 
 pub fn ssl_set_session_config_available() -> Bool
 
+#deprecated
 pub fn[S : @CoreFoundation.AsCFString] ssl_set_session_config_status(SSLContext, S) -> Int32
 
+#deprecated
 pub fn ssl_set_session_option(SSLContext, SSLSessionOption, Bool) -> Unit raise
 
 pub fn ssl_set_session_option_available() -> Bool
 
+#deprecated
 pub fn ssl_set_session_option_status(SSLContext, SSLSessionOption, Bool) -> Int32 raise @Objc2Runtime.CocoaError
 
 pub fn ssl_set_session_option_status_available() -> Bool
@@ -10693,18 +11215,22 @@ pub fn ssl_set_session_tickets_enabled(SSLContext, Bool) -> Unit raise
 
 pub fn ssl_set_session_tickets_enabled_available() -> Bool
 
+#deprecated
 pub fn ssl_set_session_tickets_enabled_status(SSLContext, Bool) -> Int32
 
 pub fn[S : @CoreFoundation.AsCFArray] ssl_set_trusted_roots(SSLContext, S, Bool) -> Unit raise
 
 pub fn ssl_set_trusted_roots_available() -> Bool
 
+#deprecated
 pub fn[S : @CoreFoundation.AsCFArray] ssl_set_trusted_roots_status(SSLContext, S, Bool) -> Int32
 
+#deprecated
 pub fn ssl_write(SSLContext, Bytes, UInt64, Bytes) -> Unit raise
 
 pub fn ssl_write_available() -> Bool
 
+#deprecated
 pub fn ssl_write_status(SSLContext, Bytes, UInt64, Bytes) -> Int32 raise @Objc2Runtime.CocoaError
 
 pub fn ssl_write_status_available() -> Bool
@@ -11425,17 +11951,24 @@ pub impl @Objc2Runtime.CEnum for SSLSessionState
 pub type SecACL
 pub fn SecACL::as_cftype(Self) -> @Objc2Runtime.CFType
 pub fn SecACL::as_ptr(Self) -> @Objc2Runtime.Ptr
+#deprecated
 pub fn SecACL::authorizations(Self, Bytes, @ref.Ref[UInt32]) -> Unit raise
+#deprecated
 pub fn SecACL::copy_authorizations(Self) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFArray]? raise @Objc2Runtime.CocoaError
+#deprecated
 pub fn SecACL::copy_contents(Self, @ref.Ref[@Objc2Runtime.Bitflags[SecKeychainPromptSelector]]) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFArray]? raise
+#deprecated
 pub fn SecACL::copy_simple_contents(Self) -> (@CoreFoundation.CFArray, (UInt16, UInt16)) raise
 pub fn SecACL::equal(Self, Self) -> Bool
 pub fn SecACL::from_cftype(@Objc2Runtime.CFType) -> Self
 pub fn SecACL::from_ptr(@Objc2Runtime.Ptr) -> Self
 pub fn SecACL::not_equal(Self, Self) -> Bool
 pub fn SecACL::remove(Self) -> Unit raise
+#deprecated
 pub fn SecACL::set_authorizations(Self, Bytes, UInt32) -> Unit raise
+#deprecated
 pub fn[S : @CoreFoundation.AsCFString] SecACL::set_contents(Self, @CoreFoundation.CFArray?, S, @Objc2Runtime.Bitflags[SecKeychainPromptSelector]) -> Unit raise
+#deprecated
 pub fn[S : @CoreFoundation.AsCFString] SecACL::set_simple_contents(Self, @CoreFoundation.CFArray?, S, (UInt16, UInt16)) -> Unit raise
 pub fn SecACL::try_from_cftype(@Objc2Runtime.CFType) -> Self?
 pub fn[S : @CoreFoundation.AsCFArray] SecACL::update_authorizations(Self, S) -> Unit raise
@@ -11446,14 +11979,19 @@ pub impl @Objc2Runtime.IsCFType for SecACL
 pub type SecAccess
 pub fn SecAccess::as_cftype(Self) -> @Objc2Runtime.CFType
 pub fn SecAccess::as_ptr(Self) -> @Objc2Runtime.Ptr
+#deprecated
 pub fn SecAccess::copy_acl_list(Self) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFArray]? raise
+#deprecated
 pub fn[S : @Objc2Runtime.IsCFType] SecAccess::copy_matching_acl_list(Self, S) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFArray]? raise @Objc2Runtime.CocoaError
+#deprecated
 pub fn SecAccess::copy_owner_and_acl(Self) -> (@CoreFoundation.CFArray, UInt32, UInt32, UInt32) raise
+#deprecated
 pub fn SecAccess::copy_selected_acl_list(Self, Int32) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFArray]? raise
 pub fn SecAccess::equal(Self, Self) -> Bool
 pub fn SecAccess::from_cftype(@Objc2Runtime.CFType) -> Self
 pub fn SecAccess::from_ptr(@Objc2Runtime.Ptr) -> Self
 pub fn SecAccess::not_equal(Self, Self) -> Bool
+#deprecated
 pub fn SecAccess::owner_and_acl(Self, @ref.Ref[UInt32]) -> (@Objc2Runtime.CSSMACLOWNERPROTOTYPEPTR, @Objc2Runtime.CSSMACLENTRYINFOPTR) raise @Objc2Runtime.CocoaError
 pub fn SecAccess::try_from_cftype(@Objc2Runtime.CFType) -> Self?
 pub impl Eq for SecAccess
@@ -11562,13 +12100,16 @@ pub fn SecCertificate::add_to_keychain(Self, SecKeychain?) -> Unit raise
 pub fn SecCertificate::algorithm_id(Self, @Objc2Runtime.Ptr) -> Unit raise
 pub fn SecCertificate::as_cftype(Self) -> @Objc2Runtime.CFType
 pub fn SecCertificate::as_ptr(Self) -> @Objc2Runtime.Ptr
+#deprecated
 pub fn SecCertificate::cl_handle(Self, @ref.Ref[Int64]) -> Unit raise
 pub fn SecCertificate::copy_common_name(Self) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFString]? raise @Objc2Runtime.StatusError
 pub fn SecCertificate::copy_data(Self) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFData]?
 pub fn SecCertificate::copy_email_addresses(Self) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFArray]? raise @Objc2Runtime.StatusError
 pub fn SecCertificate::copy_key(Self) -> @Objc2Runtime.CFRetained[SecKey]?
+#deprecated
 pub fn SecCertificate::copy_normalized_issuer_content(Self) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFData]? raise @Objc2Runtime.CocoaError
 pub fn SecCertificate::copy_normalized_issuer_sequence(Self) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFData]?
+#deprecated
 pub fn SecCertificate::copy_normalized_subject_content(Self) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFData]? raise @Objc2Runtime.CocoaError
 pub fn SecCertificate::copy_normalized_subject_sequence(Self) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFData]?
 pub fn SecCertificate::copy_not_valid_after_date(Self) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFDate]? raise @Objc2Runtime.CocoaError
@@ -11581,9 +12122,11 @@ pub fn SecCertificate::data(Self, @Objc2Runtime.Ptr) -> Unit raise
 pub fn SecCertificate::equal(Self, Self) -> Bool
 pub fn SecCertificate::from_cftype(@Objc2Runtime.CFType) -> Self
 pub fn SecCertificate::from_ptr(@Objc2Runtime.Ptr) -> Self
+#deprecated
 pub fn SecCertificate::get_type(Self, @ref.Ref[UInt32]) -> Unit raise
 pub fn SecCertificate::issuer(Self, @Objc2Runtime.Ptr) -> Unit raise
 pub fn SecCertificate::not_equal(Self, Self) -> Bool
+#deprecated
 pub fn[S : @CoreFoundation.AsCFString] SecCertificate::set_preference(Self, S, UInt32, @CoreFoundation.CFDate?) -> Unit raise
 pub fn[S : @CoreFoundation.AsCFString] SecCertificate::set_preferred(Self, S, @CoreFoundation.CFArray?) -> Unit raise
 pub fn SecCertificate::subject(Self, @Objc2Runtime.Ptr) -> Unit raise
@@ -11734,6 +12277,7 @@ pub fn SecIdentity::equal(Self, Self) -> Bool
 pub fn SecIdentity::from_cftype(@Objc2Runtime.CFType) -> Self
 pub fn SecIdentity::from_ptr(@Objc2Runtime.Ptr) -> Self
 pub fn SecIdentity::not_equal(Self, Self) -> Bool
+#deprecated
 pub fn[S : @CoreFoundation.AsCFString] SecIdentity::set_preference(Self, S, CSSM_KEYUSE) -> Unit raise
 pub fn[S : @CoreFoundation.AsCFString] SecIdentity::set_preferred(Self, S, @CoreFoundation.CFArray?) -> Unit raise
 pub fn SecIdentity::try_from_cftype(@Objc2Runtime.CFType) -> Self?
@@ -11744,6 +12288,7 @@ pub impl @Objc2Runtime.IsCFType for SecIdentity
 pub type SecIdentitySearch
 pub fn SecIdentitySearch::as_cftype(Self) -> @Objc2Runtime.CFType
 pub fn SecIdentitySearch::as_ptr(Self) -> @Objc2Runtime.Ptr
+#deprecated
 pub fn SecIdentitySearch::copy_next(Self) -> @Objc2Runtime.CFRetained[SecIdentity]? raise
 pub fn SecIdentitySearch::equal(Self, Self) -> Bool
 pub fn SecIdentitySearch::from_cftype(@Objc2Runtime.CFType) -> Self
@@ -11842,21 +12387,28 @@ pub fn SecKey::copy_public_key(Self) -> @Objc2Runtime.CFRetained[Self]?
 pub fn[S : @CoreFoundation.AsCFData] SecKey::create_decrypted_data(Self, SecKeyAlgorithm, S) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFData]? raise @Objc2Runtime.CocoaError
 pub fn[S : @CoreFoundation.AsCFData] SecKey::create_encrypted_data(Self, SecKeyAlgorithm, S) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFData]? raise @Objc2Runtime.CocoaError
 pub fn[S : @CoreFoundation.AsCFData] SecKey::create_signature(Self, SecKeyAlgorithm, S) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFData]? raise @Objc2Runtime.CocoaError
+#deprecated
 pub fn SecKey::credentials(Self, Int32, SecCredentialType, @Objc2Runtime.Ptr) -> Unit raise
+#deprecated
 pub fn SecKey::csp_handle(Self, @ref.Ref[Int64]) -> Unit raise
 pub fn SecKey::cssm_key(Self, @Objc2Runtime.Ptr) -> Unit raise
+#deprecated
 pub fn SecKey::decrypt(Self, @Objc2Runtime.Bitflags[SecPadding], Bytes, UInt64, Bytes, @ref.Ref[UInt64]) -> Unit raise
+#deprecated
 pub fn SecKey::encrypt(Self, @Objc2Runtime.Bitflags[SecPadding], Bytes, UInt64, Bytes, @ref.Ref[UInt64]) -> Unit raise
 pub fn SecKey::equal(Self, Self) -> Bool
 pub fn SecKey::from_cftype(@Objc2Runtime.CFType) -> Self
 pub fn SecKey::from_ptr(@Objc2Runtime.Ptr) -> Self
 pub fn SecKey::is_algorithm_supported(Self, SecKeyOperationType, SecKeyAlgorithm) -> Bool
 pub fn SecKey::not_equal(Self, Self) -> Bool
+#deprecated
 pub fn SecKey::raw_sign(Self, @Objc2Runtime.Bitflags[SecPadding], Bytes, UInt64, Bytes, @ref.Ref[UInt64]) -> Unit raise
+#deprecated
 pub fn SecKey::raw_verify(Self, @Objc2Runtime.Bitflags[SecPadding], Bytes, UInt64, Bytes, UInt64) -> Unit raise
 pub fn SecKey::try_from_cftype(@Objc2Runtime.CFType) -> Self?
 pub fn[S : @CoreFoundation.AsCFDictionary] SecKey::unwrap_symmetric(Self, S) -> Self raise @Objc2Runtime.CocoaError
 pub fn[S : @CoreFoundation.AsCFData, S2 : @CoreFoundation.AsCFData] SecKey::verify_signature(Self, SecKeyAlgorithm, S, S2) -> Bool raise @Objc2Runtime.CocoaError
+#deprecated
 pub fn[S : @CoreFoundation.AsCFDictionary] SecKey::wrap_symmetric(Self, Self, S) -> @CoreFoundation.CFData? raise @Objc2Runtime.CocoaError
 pub impl Eq for SecKey
 pub impl @Objc2Runtime.IsCFType for SecKey
@@ -11952,27 +12504,42 @@ pub fn SecKeyUsage::unspecified() -> @Objc2Runtime.Bitflags[Self]
 
 #external
 pub type SecKeychain
+#deprecated
 pub fn SecKeychain::add_generic_password(Self, UInt32, Bytes, UInt32, Bytes, UInt32, Bytes) -> SecKeychainItem raise
+#deprecated
 pub fn SecKeychain::add_internet_password(Self, UInt32, Bytes, UInt32, Bytes, UInt32, Bytes, UInt32, Bytes, UInt16, SecProtocolType, SecAuthenticationType, UInt32, Bytes) -> SecKeychainItem raise
 pub fn SecKeychain::as_cftype(Self) -> @Objc2Runtime.CFType
 pub fn SecKeychain::as_ptr(Self) -> @Objc2Runtime.Ptr
+#deprecated
 pub fn SecKeychain::attribute_info_for_item_id(Self, UInt32) -> @Objc2Runtime.CFType raise
+#deprecated
 pub fn SecKeychain::copy_access(Self) -> @Objc2Runtime.CFRetained[SecAccess]? raise
+#deprecated
 pub fn SecKeychain::copy_settings(Self, @Objc2Runtime.Ptr) -> Unit raise
+#deprecated
 pub fn SecKeychain::csp_handle(Self, @ref.Ref[Int64]) -> Unit raise
+#deprecated
 pub fn SecKeychain::delete(Self) -> Unit raise
+#deprecated
 pub fn SecKeychain::dldb_handle(Self) -> (Int64, Int64) raise
 pub fn SecKeychain::equal(Self, Self) -> Bool
 pub fn SecKeychain::from_cftype(@Objc2Runtime.CFType) -> Self
 pub fn SecKeychain::from_ptr(@Objc2Runtime.Ptr) -> Self
+#deprecated
 pub fn SecKeychain::lock(Self) -> Unit raise
 pub fn SecKeychain::not_equal(Self, Self) -> Bool
+#deprecated
 pub fn SecKeychain::path(Self, @ref.Ref[UInt32], Bytes) -> Unit raise
+#deprecated
 pub fn SecKeychain::set_access(Self, SecAccess) -> Unit raise
+#deprecated
 pub fn SecKeychain::set_default(Self) -> Unit raise
+#deprecated
 pub fn SecKeychain::set_settings(Self, @Objc2Runtime.Ptr) -> Unit raise
+#deprecated
 pub fn SecKeychain::status(Self, @ref.Ref[UInt32]) -> Unit raise
 pub fn SecKeychain::try_from_cftype(@Objc2Runtime.CFType) -> Self?
+#deprecated
 pub fn SecKeychain::unlock(Self, UInt32, @Objc2Runtime.Ptr, Bool) -> Unit raise
 pub impl Eq for SecKeychain
 pub impl @Objc2Runtime.IsCFType for SecKeychain
@@ -12024,18 +12591,27 @@ pub fn SecKeychainEventMask::update_event_mask() -> @Objc2Runtime.Bitflags[Self]
 pub type SecKeychainItem
 pub fn SecKeychainItem::as_cftype(Self) -> @Objc2Runtime.CFType
 pub fn SecKeychainItem::as_ptr(Self) -> @Objc2Runtime.Ptr
+#deprecated
 pub fn SecKeychainItem::copy_access(Self) -> @Objc2Runtime.CFRetained[SecAccess]? raise
+#deprecated
 pub fn SecKeychainItem::copy_attributes_and_data(Self, @Objc2Runtime.Ptr, @ref.Ref[SecItemClass]?, @ref.Ref[UInt32]?) -> (@Objc2Runtime.CFType, @Objc2Runtime.Ptr) raise @Objc2Runtime.CocoaError
+#deprecated
 pub fn SecKeychainItem::copy_content(Self, @ref.Ref[SecItemClass]?, @Objc2Runtime.Ptr, @ref.Ref[UInt32]?) -> @Objc2Runtime.Ptr raise
+#deprecated
 pub fn SecKeychainItem::copy_keychain(Self) -> @Objc2Runtime.CFRetained[SecKeychain]? raise
+#deprecated
 pub fn SecKeychainItem::create_copy(Self, SecKeychain?, SecAccess?) -> @Objc2Runtime.CFRetained[Self]? raise
+#deprecated
 pub fn SecKeychainItem::create_persistent_reference(Self) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFData]? raise
 pub fn SecKeychainItem::delete(Self) -> Unit raise
+#deprecated
 pub fn SecKeychainItem::dldb_handle(Self) -> (Int64, Int64) raise
 pub fn SecKeychainItem::equal(Self, Self) -> Bool
 pub fn SecKeychainItem::from_cftype(@Objc2Runtime.CFType) -> Self
 pub fn SecKeychainItem::from_ptr(@Objc2Runtime.Ptr) -> Self
+#deprecated
 pub fn SecKeychainItem::modify_attributes_and_data(Self, @Objc2Runtime.Ptr, UInt32, Bytes) -> Unit raise
+#deprecated
 pub fn SecKeychainItem::modify_content(Self, @Objc2Runtime.Ptr, UInt32, Bytes) -> Unit raise
 pub fn SecKeychainItem::not_equal(Self, Self) -> Bool
 pub fn SecKeychainItem::set_access(Self, SecAccess) -> Unit raise
@@ -12056,6 +12632,7 @@ pub fn SecKeychainPromptSelector::unsigned_act() -> @Objc2Runtime.Bitflags[Self]
 pub type SecKeychainSearch
 pub fn SecKeychainSearch::as_cftype(Self) -> @Objc2Runtime.CFType
 pub fn SecKeychainSearch::as_ptr(Self) -> @Objc2Runtime.Ptr
+#deprecated
 pub fn SecKeychainSearch::copy_next(Self) -> @Objc2Runtime.CFRetained[SecKeychainItem]? raise
 pub fn SecKeychainSearch::equal(Self, Self) -> Bool
 pub fn SecKeychainSearch::from_cftype(@Objc2Runtime.CFType) -> Self
@@ -12091,6 +12668,7 @@ pub fn SecPolicy::not_equal(Self, Self) -> Bool
 pub fn SecPolicy::oid(Self, @Objc2Runtime.Ptr) -> Unit raise
 pub fn[S : @CoreFoundation.AsCFDictionary] SecPolicy::set_properties(Self, S) -> Unit raise
 pub fn SecPolicy::set_value(Self, @Objc2Runtime.Ptr) -> Unit raise
+#deprecated
 pub fn SecPolicy::tp_handle(Self, @ref.Ref[Int64]) -> Unit raise
 pub fn SecPolicy::try_from_cftype(@Objc2Runtime.CFType) -> Self?
 pub fn SecPolicy::value(Self, @Objc2Runtime.Ptr) -> Unit raise
@@ -12101,6 +12679,7 @@ pub impl @Objc2Runtime.IsCFType for SecPolicy
 pub type SecPolicySearch
 pub fn SecPolicySearch::as_cftype(Self) -> @Objc2Runtime.CFType
 pub fn SecPolicySearch::as_ptr(Self) -> @Objc2Runtime.Ptr
+#deprecated
 pub fn SecPolicySearch::copy_next(Self) -> @Objc2Runtime.CFRetained[SecPolicy]? raise
 pub fn SecPolicySearch::equal(Self, Self) -> Bool
 pub fn SecPolicySearch::from_cftype(@Objc2Runtime.CFType) -> Self
@@ -12271,10 +12850,13 @@ pub impl @Objc2Runtime.IsCFType for SecTask
 pub type SecTransform
 pub fn SecTransform::as_cftype(Self) -> @Objc2Runtime.CFType
 pub fn SecTransform::as_ptr(Self) -> @Objc2Runtime.Ptr
+#deprecated
 pub fn[S : @CoreFoundation.AsCFString] SecTransform::attribute(Self, S) -> @Objc2Runtime.CFType? raise @Objc2Runtime.CocoaError
 pub fn[S : @CoreFoundation.AsCFString, S2 : @CoreFoundation.AsCFString] SecTransform::connect_transforms(Self, S, Self, S2, SecGroupTransform) -> SecGroupTransform raise @Objc2Runtime.CocoaError
+#deprecated
 pub fn SecTransform::copy_external_representation(Self) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFDictionary]? raise @Objc2Runtime.CocoaError
 pub fn SecTransform::equal(Self, Self) -> Bool
+#deprecated
 pub fn SecTransform::execute(Self) -> @Objc2Runtime.CFRetained[@Objc2Runtime.CFType]? raise @Objc2Runtime.CocoaError
 pub fn SecTransform::from_cftype(@Objc2Runtime.CFType) -> Self
 pub fn SecTransform::from_ptr(@Objc2Runtime.Ptr) -> Self
@@ -12349,31 +12931,39 @@ pub fn SecTrust::copy_custom_anchor_certificates(Self) -> @Objc2Runtime.CFRetain
 pub fn SecTrust::copy_exceptions(Self) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFData]?
 pub fn SecTrust::copy_key(Self) -> @Objc2Runtime.CFRetained[SecKey]?
 pub fn SecTrust::copy_policies(Self) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFArray]? raise @Objc2Runtime.StatusError
+#deprecated
 pub fn SecTrust::copy_properties(Self) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFArray]?
+#deprecated
 pub fn SecTrust::copy_public_key(Self) -> @Objc2Runtime.CFRetained[SecKey]?
 pub fn SecTrust::copy_result(Self) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFDictionary]?
 pub fn SecTrust::create(Self) -> @Objc2Runtime.Object?
 pub fn SecTrust::cssm_result(Self) -> @Objc2Runtime.CSSMTPVERIFYCONTEXTRESULTPTR raise
+#deprecated
 pub fn SecTrust::cssm_result_code(Self, @ref.Ref[Int32]) -> Unit raise
 pub fn SecTrust::equal(Self, Self) -> Bool
+#deprecated
 pub fn SecTrust::evaluate(Self, @ref.Ref[SecTrustResultType]) -> Unit raise @Objc2Runtime.StatusError
 pub fn SecTrust::evaluate_with_error(Self) -> Bool raise @Objc2Runtime.CocoaError
 pub fn SecTrust::from_cftype(@Objc2Runtime.CFType) -> Self
 pub fn SecTrust::from_ptr(@Objc2Runtime.Ptr) -> Self
 pub fn SecTrust::network_fetch_allowed(Self) -> Bool raise @Objc2Runtime.StatusError
 pub fn SecTrust::not_equal(Self, Self) -> Bool
+#deprecated
 pub fn SecTrust::result(Self, @ref.Ref[SecTrustResultType]?) -> (@CoreFoundation.CFArray, @Objc2Runtime.CFType) raise @Objc2Runtime.CocoaError
 pub fn SecTrust::set_anchor_certificates(Self, @CoreFoundation.CFArray?) -> Unit raise @Objc2Runtime.StatusError
 pub fn SecTrust::set_anchor_certificates_only(Self, Bool) -> Unit raise @Objc2Runtime.StatusError
 pub fn SecTrust::set_exceptions(Self, @CoreFoundation.CFData?) -> Bool
+#deprecated
 pub fn SecTrust::set_keychains(Self, @Objc2Runtime.CFType?) -> Unit raise
 pub fn SecTrust::set_network_fetch_allowed(Self, Bool) -> Unit raise @Objc2Runtime.StatusError
 pub fn SecTrust::set_ocsp_response(Self, @Objc2Runtime.CFType?) -> Unit raise @Objc2Runtime.StatusError
 pub fn SecTrust::set_options(Self, @Objc2Runtime.Bitflags[SecTrustOptionFlags]) -> Unit raise
+#deprecated
 pub fn[S : @CoreFoundation.AsCFData] SecTrust::set_parameters(Self, CSSM_TP_ACTION, S) -> Unit raise
 pub fn[S : @Objc2Runtime.IsCFType] SecTrust::set_policies(Self, S) -> Unit raise @Objc2Runtime.StatusError
 pub fn SecTrust::set_signed_certificate_timestamps(Self, @CoreFoundation.CFArray?) -> Unit raise @Objc2Runtime.StatusError
 pub fn SecTrust::set_verify_date(Self, @CoreFoundation.CFDate) -> Unit raise @Objc2Runtime.StatusError
+#deprecated
 pub fn SecTrust::tp_handle(Self, @ref.Ref[Int64]) -> Unit raise
 pub fn SecTrust::trust_result(Self, @ref.Ref[SecTrustResultType]) -> Unit raise @Objc2Runtime.StatusError
 pub fn SecTrust::try_from_cftype(@Objc2Runtime.CFType) -> Self?
@@ -12478,6 +13068,7 @@ pub impl @Objc2Runtime.CEnum for SecTrustSettingsResult
 pub type SecTrustedApplication
 pub fn SecTrustedApplication::as_cftype(Self) -> @Objc2Runtime.CFType
 pub fn SecTrustedApplication::as_ptr(Self) -> @Objc2Runtime.Ptr
+#deprecated
 pub fn SecTrustedApplication::copy_data(Self) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFData]? raise
 pub fn SecTrustedApplication::equal(Self, Self) -> Bool
 pub fn SecTrustedApplication::from_cftype(@Objc2Runtime.CFType) -> Self

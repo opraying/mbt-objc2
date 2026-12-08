@@ -11,8 +11,6 @@ import {
   "opraying/objc2/ImageIO",
   "opraying/objc2/Metal",
   "opraying/objc2/Objc2Runtime",
-  "opraying/objc2/OpenGL",
-  "opraying/objc2/OpenGLES",
 }
 
 // Values
@@ -765,6 +763,7 @@ pub fn CIBlendKernel::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
 pub fn CIBlendKernel::kernel_names_from_metal_library_data(@Foundation.NSData) -> @Foundation.NSArrayOf[@Foundation.NSString]
 pub fn[S : @Foundation.ToNSString] CIBlendKernel::kernel_with_function_name(S, from_metal_library_data~ : @Foundation.NSData) -> Self raise @Objc2Runtime.CocoaError
 pub fn[S : @Foundation.ToNSString] CIBlendKernel::kernel_with_function_name_from_metal_library_data_output_pixel_format(S, @Foundation.NSData, Int32) -> Self raise @Objc2Runtime.CocoaError
+#deprecated
 pub fn[S : @Foundation.ToNSString] CIBlendKernel::kernel_with_string(S) -> Self?
 pub fn[S : @Foundation.ToNSString] CIBlendKernel::kernels_with_metal_string(S) -> @Foundation.NSArrayOf[CIKernel] raise @Objc2Runtime.CocoaError
 pub fn[S : @Foundation.ToNSString] CIBlendKernel::kernels_with_string(S) -> @Foundation.NSArrayOf[CIKernel]?
@@ -926,6 +925,7 @@ pub fn CIColorKernel::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
 pub fn CIColorKernel::kernel_names_from_metal_library_data(@Foundation.NSData) -> @Foundation.NSArrayOf[@Foundation.NSString]
 pub fn[S : @Foundation.ToNSString] CIColorKernel::kernel_with_function_name(S, from_metal_library_data~ : @Foundation.NSData) -> Self raise @Objc2Runtime.CocoaError
 pub fn[S : @Foundation.ToNSString] CIColorKernel::kernel_with_function_name_from_metal_library_data_output_pixel_format(S, @Foundation.NSData, Int32) -> Self raise @Objc2Runtime.CocoaError
+#deprecated
 pub fn[S : @Foundation.ToNSString] CIColorKernel::kernel_with_string(S) -> Self?
 pub fn[S : @Foundation.ToNSString] CIColorKernel::kernels_with_metal_string(S) -> @Foundation.NSArrayOf[CIKernel] raise @Objc2Runtime.CocoaError
 pub fn[S : @Foundation.ToNSString] CIColorKernel::kernels_with_string(S) -> @Foundation.NSArrayOf[CIKernel]?
@@ -977,13 +977,19 @@ pub fn CIContext::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
 pub fn CIContext::clear_caches(Self) -> Unit
 pub fn CIContext::conforms_to_protocol(@Foundation.NSObject) -> Bool
 pub fn CIContext::context() -> Self
+#deprecated
 pub fn CIContext::context_for_offline_gpu_at_index(UInt32) -> Self?
-pub fn CIContext::context_for_offline_gpu_at_index_color_space(UInt32, color_space? : @CoreGraphics.CGColorSpace, options? : @Foundation.NSDictionary, shared_context? : @OpenGL.CGLContextObj) -> Self?
+#deprecated
+pub fn CIContext::context_for_offline_gpu_at_index_color_space(UInt32, color_space? : @CoreGraphics.CGColorSpace, options? : @Foundation.NSDictionary, shared_context? : @Objc2Runtime.CGLContextObj) -> Self?
 pub fn CIContext::context_with_cg_context(@CoreGraphics.CGContext, options? : @Foundation.NSDictionary) -> Self
-pub fn CIContext::context_with_cgl_context(@OpenGL.CGLContextObj, pixel_format? : @OpenGL.CGLPixelFormatObj, options? : @Foundation.NSDictionary) -> Self
-pub fn CIContext::context_with_cgl_context_pixel_format(@OpenGL.CGLContextObj, pixel_format? : @OpenGL.CGLPixelFormatObj, color_space? : @CoreGraphics.CGColorSpace, options? : @Foundation.NSDictionary) -> Self
-pub fn CIContext::context_with_eagl_context(@OpenGLES.EAGLContext) -> Self
-pub fn CIContext::context_with_eagl_context_options(@OpenGLES.EAGLContext, options? : @Foundation.NSDictionary) -> Self
+#deprecated
+pub fn CIContext::context_with_cgl_context(@Objc2Runtime.CGLContextObj, pixel_format? : @Objc2Runtime.CGLPixelFormatObj, options? : @Foundation.NSDictionary) -> Self
+#deprecated
+pub fn CIContext::context_with_cgl_context_pixel_format(@Objc2Runtime.CGLContextObj, pixel_format? : @Objc2Runtime.CGLPixelFormatObj, color_space? : @CoreGraphics.CGColorSpace, options? : @Foundation.NSDictionary) -> Self
+#deprecated
+pub fn CIContext::context_with_eagl_context(@Foundation.NSObject) -> Self
+#deprecated
+pub fn CIContext::context_with_eagl_context_options(@Foundation.NSObject, options? : @Foundation.NSDictionary) -> Self
 pub fn CIContext::context_with_mtl_command_queue(@Metal.MTLCommandQueue) -> Self
 pub fn CIContext::context_with_mtl_command_queue_options(@Metal.MTLCommandQueue, options? : @Foundation.NSDictionary) -> Self
 pub fn CIContext::context_with_mtl_device(@Metal.MTLDevice) -> Self
@@ -1340,6 +1346,7 @@ pub fn CIFilter::custom_attributes() -> @Foundation.NSDictionaryOf[@Foundation.N
 pub fn CIFilter::debug_description() -> String?
 pub fn CIFilter::description() -> String?
 pub fn CIFilter::equal(Self, Self) -> Bool
+#deprecated
 pub fn CIFilter::filter_array_from_serialized_xmp(@Foundation.NSData, input_image_extent~ : @CoreFoundation.CGRect) -> @Foundation.NSArrayOf[Self] raise @Objc2Runtime.CocoaError
 pub fn CIFilter::filter_names_in_categories(@Foundation.NSArrayOf[@Foundation.NSString]?) -> @Foundation.NSArrayOf[@Foundation.NSString]
 pub fn CIFilter::filter_names_in_category(@Foundation.NSString?) -> @Foundation.NSArrayOf[@Foundation.NSString]
@@ -1374,6 +1381,7 @@ pub fn CIFilter::output_keys(Self) -> @Foundation.NSArrayOf[@Foundation.NSString
 pub fn[S : @Foundation.ToNSString] CIFilter::register_filter_name(S, constructor_~ : CIFilterConstructor, class_attributes~ : @Foundation.NSDictionary) -> Unit
 pub fn CIFilter::resolve_class_method(@Objc2Runtime.Sel) -> Bool
 pub fn CIFilter::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+#deprecated
 pub fn CIFilter::serialized_xmp_from_filters(@Foundation.NSArrayOf[Self], input_image_extent~ : @CoreFoundation.CGRect) -> @Foundation.NSData?
 pub fn CIFilter::set_defaults(Self) -> Unit
 pub fn CIFilter::set_enabled(Self, Bool) -> Unit
@@ -1643,6 +1651,7 @@ pub fn CIImage::image_with_portait_effects_matte(@Foundation.NSObject) -> Self?
 pub fn CIImage::image_with_portait_effects_matte_options(@Foundation.NSObject, options? : @Foundation.NSDictionary) -> Self?
 pub fn CIImage::image_with_semantic_segmentation_matte(@Foundation.NSObject) -> Self?
 pub fn CIImage::image_with_semantic_segmentation_matte_options(@Foundation.NSObject, options? : @Foundation.NSDictionary) -> Self?
+#deprecated
 pub fn CIImage::image_with_texture_size_flipped_color_space(UInt32, @CoreFoundation.CGSize, Bool, color_space? : @CoreGraphics.CGColorSpace) -> Self
 pub fn CIImage::image_with_texture_size_flipped_options(UInt32, @CoreFoundation.CGSize, Bool, options? : @Foundation.NSDictionary) -> Self
 pub fn CIImage::init(Self) -> Self
@@ -1666,12 +1675,14 @@ pub fn CIImage::init_with_depth_data_options(Self, @Foundation.NSObject, options
 pub fn CIImage::init_with_image_provider_size__format_color_space_options(Self, @Foundation.NSObject, UInt64, UInt64, Int32, color_space? : @CoreGraphics.CGColorSpace, options? : @Foundation.NSDictionary) -> Self
 pub fn CIImage::init_with_io_surface(Self, @IOSurface.IOSurface) -> Self
 pub fn CIImage::init_with_io_surface_options(Self, @IOSurface.IOSurface, options? : @Foundation.NSDictionary) -> Self
+#deprecated
 pub fn CIImage::init_with_io_surface_plane(Self, @IOSurface.IOSurface, UInt64, format~ : Int32, options? : @Foundation.NSDictionary) -> Self
 pub fn CIImage::init_with_mtl_texture(Self, @Metal.MTLTexture, options? : @Foundation.NSDictionary) -> Self?
 pub fn CIImage::init_with_portait_effects_matte(Self, @Foundation.NSObject) -> Self?
 pub fn CIImage::init_with_portait_effects_matte_options(Self, @Foundation.NSObject, options? : @Foundation.NSDictionary) -> Self?
 pub fn CIImage::init_with_semantic_segmentation_matte(Self, @Foundation.NSObject) -> Self?
 pub fn CIImage::init_with_semantic_segmentation_matte_options(Self, @Foundation.NSObject, options? : @Foundation.NSDictionary) -> Self?
+#deprecated
 pub fn CIImage::init_with_texture_size_flipped_color_space(Self, UInt32, @CoreFoundation.CGSize, Bool, color_space? : @CoreGraphics.CGColorSpace) -> Self
 pub fn CIImage::init_with_texture_size_flipped_options(Self, UInt32, @CoreFoundation.CGSize, Bool, options? : @Foundation.NSDictionary) -> Self
 pub fn CIImage::initialize() -> Unit
@@ -1711,6 +1722,7 @@ pub fn CIImage::new_with_portait_effects_matte(@Foundation.NSObject) -> Self?
 pub fn CIImage::new_with_portait_effects_matte_options(@Foundation.NSObject, options? : @Foundation.NSDictionary) -> Self?
 pub fn CIImage::new_with_semantic_segmentation_matte(@Foundation.NSObject) -> Self?
 pub fn CIImage::new_with_semantic_segmentation_matte_options(@Foundation.NSObject, options? : @Foundation.NSDictionary) -> Self?
+#deprecated
 pub fn CIImage::new_with_texture_size_flipped_color_space(UInt32, @CoreFoundation.CGSize, Bool, color_space? : @CoreGraphics.CGColorSpace) -> Self
 pub fn CIImage::new_with_texture_size_flipped_options(UInt32, @CoreFoundation.CGSize, Bool, options? : @Foundation.NSDictionary) -> Self
 pub fn CIImage::not_equal(Self, Self) -> Bool
@@ -1983,8 +1995,10 @@ pub fn CIKernel::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
 pub fn CIKernel::kernel_names_from_metal_library_data(@Foundation.NSData) -> @Foundation.NSArrayOf[@Foundation.NSString]
 pub fn[S : @Foundation.ToNSString] CIKernel::kernel_with_function_name(S, from_metal_library_data~ : @Foundation.NSData) -> Self raise @Objc2Runtime.CocoaError
 pub fn[S : @Foundation.ToNSString] CIKernel::kernel_with_function_name_from_metal_library_data_output_pixel_format(S, @Foundation.NSData, Int32) -> Self raise @Objc2Runtime.CocoaError
+#deprecated
 pub fn[S : @Foundation.ToNSString] CIKernel::kernel_with_string(S) -> Self?
 pub fn[S : @Foundation.ToNSString] CIKernel::kernels_with_metal_string(S) -> @Foundation.NSArrayOf[Self] raise @Objc2Runtime.CocoaError
+#deprecated
 pub fn[S : @Foundation.ToNSString] CIKernel::kernels_with_string(S) -> @Foundation.NSArrayOf[Self]?
 pub fn[S : @Foundation.ToNSString] CIKernel::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
 pub fn CIKernel::load() -> Unit
@@ -2097,10 +2111,13 @@ pub fn CIPlugIn::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
 pub fn CIPlugIn::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
 pub fn[S : @Foundation.ToNSString] CIPlugIn::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
 pub fn CIPlugIn::load() -> Unit
+#deprecated
 pub fn CIPlugIn::load_all_plug_ins() -> Unit
 pub fn CIPlugIn::load_non_executable_plug_in(@Foundation.NSURL) -> Unit
 pub fn CIPlugIn::load_non_executable_plug_ins() -> Unit
+#deprecated
 pub fn CIPlugIn::load_plug_in_allow_executable_code(@Foundation.NSURL, Bool) -> Unit
+#deprecated
 pub fn CIPlugIn::load_plug_in_allow_non_executable(@Foundation.NSURL, Bool) -> Unit
 pub fn CIPlugIn::new() -> Self
 pub fn CIPlugIn::not_equal(Self, Self) -> Bool
@@ -2944,6 +2961,7 @@ pub fn CIWarpKernel::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
 pub fn CIWarpKernel::kernel_names_from_metal_library_data(@Foundation.NSData) -> @Foundation.NSArrayOf[@Foundation.NSString]
 pub fn[S : @Foundation.ToNSString] CIWarpKernel::kernel_with_function_name(S, from_metal_library_data~ : @Foundation.NSData) -> Self raise @Objc2Runtime.CocoaError
 pub fn[S : @Foundation.ToNSString] CIWarpKernel::kernel_with_function_name_from_metal_library_data_output_pixel_format(S, @Foundation.NSData, Int32) -> Self raise @Objc2Runtime.CocoaError
+#deprecated
 pub fn[S : @Foundation.ToNSString] CIWarpKernel::kernel_with_string(S) -> Self?
 pub fn[S : @Foundation.ToNSString] CIWarpKernel::kernels_with_metal_string(S) -> @Foundation.NSArrayOf[CIKernel] raise @Objc2Runtime.CocoaError
 pub fn[S : @Foundation.ToNSString] CIWarpKernel::kernels_with_string(S) -> @Foundation.NSArrayOf[CIKernel]?

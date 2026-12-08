@@ -5828,7 +5828,9 @@ pub impl @Objc2Runtime.ObjCObject for HKHealthConceptIdentifier
 pub struct HKHealthStore(@Objc2Runtime.Object)
 pub fn HKHealthStore::access_instance_variables_directly() -> Bool
 pub fn HKHealthStore::activity_move_mode_with(Self) -> HKActivityMoveModeObject raise @Objc2Runtime.CocoaError
+#deprecated
 pub fn HKHealthStore::add_samples(Self, @Foundation.NSArrayOf[HKSample], to_workout~ : HKWorkout, completion~ : (Bool, @Objc2Runtime.CocoaError?) -> Unit) -> Unit
+#deprecated
 pub async fn HKHealthStore::add_samples_async(Self, @Foundation.NSArrayOf[HKSample], to_workout~ : HKWorkout) -> Bool raise @Objc2Runtime.CocoaError
 pub fn HKHealthStore::add_samples_raw(Self, @Foundation.NSArrayOf[HKSample], to_workout~ : HKWorkout, completion~ : @Objc2Runtime.Block) -> Unit
 pub fn HKHealthStore::adopt(@Objc2Runtime.NullableObject) -> Self?
@@ -7955,8 +7957,11 @@ pub fn HKQuery::predicate_for_workouts_with_operator_type_quantity_type_maximum_
 pub fn HKQuery::predicate_for_workouts_with_operator_type_quantity_type_minimum_quantity(@Foundation.NSPredicateOperatorType, HKQuantityType, HKQuantity) -> @Foundation.NSPredicate
 pub fn HKQuery::predicate_for_workouts_with_operator_type_quantity_type_sum_quantity(@Foundation.NSPredicateOperatorType, HKQuantityType, HKQuantity) -> @Foundation.NSPredicate
 pub fn HKQuery::predicate_for_workouts_with_operator_type_total_distance(@Foundation.NSPredicateOperatorType, HKQuantity) -> @Foundation.NSPredicate
+#deprecated
 pub fn HKQuery::predicate_for_workouts_with_operator_type_total_energy_burned(@Foundation.NSPredicateOperatorType, HKQuantity) -> @Foundation.NSPredicate
+#deprecated
 pub fn HKQuery::predicate_for_workouts_with_operator_type_total_flights_climbed(@Foundation.NSPredicateOperatorType, HKQuantity) -> @Foundation.NSPredicate
+#deprecated
 pub fn HKQuery::predicate_for_workouts_with_operator_type_total_swimming_stroke_count(@Foundation.NSPredicateOperatorType, HKQuantity) -> @Foundation.NSPredicate
 pub fn HKQuery::predicate_for_workouts_with_workout_activity_type(HKWorkoutActivityType) -> @Foundation.NSPredicate
 pub fn HKQuery::resolve_class_method(@Objc2Runtime.Sel) -> Bool
@@ -10804,20 +10809,30 @@ pub fn HKWorkout::supports_secure_coding() -> Bool
 pub fn HKWorkout::tap(Self, (Self) -> Unit) -> Self
 pub fn HKWorkout::to_string(Self) -> String
 pub fn HKWorkout::total_distance(Self) -> HKQuantity?
+#deprecated
 pub fn HKWorkout::total_energy_burned(Self) -> HKQuantity?
+#deprecated
 pub fn HKWorkout::total_flights_climbed(Self) -> HKQuantity?
+#deprecated
 pub fn HKWorkout::total_swimming_stroke_count(Self) -> HKQuantity?
 pub fn HKWorkout::use_stored_accessor() -> Bool
 pub fn HKWorkout::version() -> Int64
 pub fn HKWorkout::workout_activities(Self) -> @Foundation.NSArrayOf[HKWorkoutActivity]
 pub fn HKWorkout::workout_activity_type(Self) -> HKWorkoutActivityType
 pub fn HKWorkout::workout_events(Self) -> @Foundation.NSArrayOf[HKWorkoutEvent]?
+#deprecated
 pub fn HKWorkout::workout_with_activity_type(HKWorkoutActivityType, start_date~ : @Foundation.NSDate, end_date~ : @Foundation.NSDate) -> Self
+#deprecated
 pub fn HKWorkout::workout_with_activity_type_start_date_end_date_duration_total_energy_burned_total_distance_device_metadata(HKWorkoutActivityType, @Foundation.NSDate, @Foundation.NSDate, Double, total_energy_burned? : HKQuantity, total_distance? : HKQuantity, device? : HKDevice, metadata? : @Foundation.NSDictionary) -> Self
+#deprecated
 pub fn HKWorkout::workout_with_activity_type_start_date_end_date_duration_total_energy_burned_total_distance_metadata(HKWorkoutActivityType, @Foundation.NSDate, @Foundation.NSDate, Double, total_energy_burned? : HKQuantity, total_distance? : HKQuantity, metadata? : @Foundation.NSDictionary) -> Self
+#deprecated
 pub fn HKWorkout::workout_with_activity_type_start_date_end_date_workout_events_total_energy_burned_total_distance_device_metadata(HKWorkoutActivityType, @Foundation.NSDate, @Foundation.NSDate, workout_events? : @Foundation.NSArrayOf[HKWorkoutEvent], total_energy_burned? : HKQuantity, total_distance? : HKQuantity, device? : HKDevice, metadata? : @Foundation.NSDictionary) -> Self
+#deprecated
 pub fn HKWorkout::workout_with_activity_type_start_date_end_date_workout_events_total_energy_burned_total_distance_metadata(HKWorkoutActivityType, @Foundation.NSDate, @Foundation.NSDate, workout_events? : @Foundation.NSArrayOf[HKWorkoutEvent], total_energy_burned? : HKQuantity, total_distance? : HKQuantity, metadata? : @Foundation.NSDictionary) -> Self
+#deprecated
 pub fn HKWorkout::workout_with_activity_type_start_date_end_date_workout_events_total_energy_burned_total_distance_total_flights_climbed_device_metadata(HKWorkoutActivityType, @Foundation.NSDate, @Foundation.NSDate, workout_events? : @Foundation.NSArrayOf[HKWorkoutEvent], total_energy_burned? : HKQuantity, total_distance? : HKQuantity, total_flights_climbed? : HKQuantity, device? : HKDevice, metadata? : @Foundation.NSDictionary) -> Self
+#deprecated
 pub fn HKWorkout::workout_with_activity_type_start_date_end_date_workout_events_total_energy_burned_total_distance_total_swimming_stroke_count_device_metadata(HKWorkoutActivityType, @Foundation.NSDate, @Foundation.NSDate, workout_events? : @Foundation.NSArrayOf[HKWorkoutEvent], total_energy_burned? : HKQuantity, total_distance? : HKQuantity, total_swimming_stroke_count? : HKQuantity, device? : HKDevice, metadata? : @Foundation.NSDictionary) -> Self
 pub impl Eq for HKWorkout
 pub impl Hash for HKWorkout
@@ -11780,7 +11795,9 @@ pub fn HKWorkoutSession::equal(Self, Self) -> Bool
 pub fn HKWorkoutSession::from_object(@Objc2Runtime.Object) -> Self
 pub fn HKWorkoutSession::hash() -> UInt64
 pub fn HKWorkoutSession::hash_combine(Self, Hasher) -> Unit
+#deprecated
 pub fn HKWorkoutSession::init_with_activity_type(Self, HKWorkoutActivityType, location_type~ : HKWorkoutSessionLocationType) -> Self
+#deprecated
 pub fn HKWorkoutSession::init_with_configuration(Self, HKWorkoutConfiguration) -> Self raise @Objc2Runtime.CocoaError
 pub fn HKWorkoutSession::init_with_health_store(Self, HKHealthStore, configuration~ : HKWorkoutConfiguration) -> Self raise @Objc2Runtime.CocoaError
 pub fn HKWorkoutSession::init_with_health_store_available() -> Bool
@@ -11793,6 +11810,7 @@ pub fn HKWorkoutSession::load() -> Unit
 pub fn HKWorkoutSession::location_type(Self) -> HKWorkoutSessionLocationType
 pub fn HKWorkoutSession::new() -> Self
 pub fn HKWorkoutSession::new_with_activity_type(HKWorkoutActivityType, location_type~ : HKWorkoutSessionLocationType) -> Self
+#deprecated
 pub fn HKWorkoutSession::new_with_configuration(HKWorkoutConfiguration) -> Self raise @Objc2Runtime.CocoaError
 pub fn HKWorkoutSession::new_with_health_store(HKHealthStore, configuration~ : HKWorkoutConfiguration) -> Self raise @Objc2Runtime.CocoaError
 pub fn HKWorkoutSession::not_equal(Self, Self) -> Bool

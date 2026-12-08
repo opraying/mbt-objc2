@@ -429,10 +429,13 @@ pub fn mp_now_playing_info_property_playback_rate() -> String?
 
 pub fn mp_now_playing_info_property_service_identifier() -> String?
 
+#deprecated
 pub fn mp_volume_settings_alert_hide() -> Unit
 
+#deprecated
 pub fn mp_volume_settings_alert_is_visible() -> Bool
 
+#deprecated
 pub fn mp_volume_settings_alert_show() -> Unit
 
 pub fn mp_volume_view_wireless_route_active_did_change_notification() -> String?
@@ -443,8 +446,10 @@ pub fn ns_user_activity_external_media_content_identifier(@Foundation.NSUserActi
 
 pub fn ns_user_activity_set_external_media_content_identifier(@Foundation.NSUserActivity, @Foundation.NSString?) -> Unit
 
+#deprecated
 pub fn ui_view_controller_dismiss_movie_player_view_controller_animated(@UIKit.UIViewController) -> Unit
 
+#deprecated
 pub fn ui_view_controller_present_movie_player_view_controller_animated(@UIKit.UIViewController, MPMoviePlayerViewController) -> Unit
 
 // Errors
@@ -1463,6 +1468,7 @@ pub fn MPMediaItemArtwork::image_crop_rect(Self) -> @CoreFoundation.CGRect
 pub fn MPMediaItemArtwork::image_with_size(Self, @CoreFoundation.CGSize) -> @Foundation.NSObject?
 pub fn MPMediaItemArtwork::init_with_bounds_size(Self, @CoreFoundation.CGSize, request_handler~ : (@CoreFoundation.CGSize) -> @AppKit.NSImage) -> Self
 pub fn MPMediaItemArtwork::init_with_bounds_size_raw(Self, @CoreFoundation.CGSize, request_handler~ : @Objc2Runtime.Block) -> Self
+#deprecated
 pub fn MPMediaItemArtwork::init_with_image(Self, @UIKit.UIImage) -> Self
 pub fn MPMediaItemArtwork::initialize() -> Unit
 pub fn MPMediaItemArtwork::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
@@ -1472,6 +1478,7 @@ pub fn[S : @Foundation.ToNSString] MPMediaItemArtwork::key_paths_for_values_affe
 pub fn MPMediaItemArtwork::load() -> Unit
 pub fn MPMediaItemArtwork::new_with_bounds_size(@CoreFoundation.CGSize, request_handler~ : (@CoreFoundation.CGSize) -> @AppKit.NSImage) -> Self
 pub fn MPMediaItemArtwork::new_with_bounds_size_request_handler_raw(@CoreFoundation.CGSize, @Objc2Runtime.Block) -> Self
+#deprecated
 pub fn MPMediaItemArtwork::new_with_image(@UIKit.UIImage) -> Self
 pub fn MPMediaItemArtwork::not_equal(Self, Self) -> Bool
 pub fn MPMediaItemArtwork::output(Self, &Logger) -> Unit
@@ -2183,48 +2190,78 @@ pub fn MPMediaType::video_i_tunes_u() -> @Objc2Runtime.Bitflags[Self]
 pub fn MPMediaType::video_podcast() -> @Objc2Runtime.Bitflags[Self]
 
 pub struct MPMovieAccessLog(@Objc2Runtime.Object)
+#deprecated
 pub fn MPMovieAccessLog::access_instance_variables_directly() -> Bool
 pub fn MPMovieAccessLog::adopt(@Objc2Runtime.NullableObject) -> Self?
+#deprecated
 pub fn MPMovieAccessLog::alloc() -> Self
 pub fn MPMovieAccessLog::as_mpmovieaccesslog(Self) -> Self
 pub fn MPMovieAccessLog::as_nsobject(Self) -> @Foundation.NSObject
 pub fn MPMovieAccessLog::as_object(Self) -> @Objc2Runtime.Object
+#deprecated
 pub fn[S : @Foundation.ToNSString] MPMovieAccessLog::automatically_notifies_observers_for_key(S) -> Bool
+#deprecated
 pub fn MPMovieAccessLog::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+#deprecated
 pub fn MPMovieAccessLog::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
 pub fn[S : @Objc2Runtime.ObjCObject] MPMovieAccessLog::cast(S) -> Self?
+#deprecated
 pub fn MPMovieAccessLog::class() -> @Objc2Runtime.Class
+#deprecated
 pub fn MPMovieAccessLog::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+#deprecated
 pub fn MPMovieAccessLog::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+#deprecated
 pub fn MPMovieAccessLog::conforms_to_protocol(@Foundation.NSObject) -> Bool
+#deprecated
 pub fn MPMovieAccessLog::debug_description() -> String?
+#deprecated
 pub fn MPMovieAccessLog::description() -> String?
 pub fn MPMovieAccessLog::equal(Self, Self) -> Bool
+#deprecated
 pub fn MPMovieAccessLog::events(Self) -> @Foundation.NSArray?
+#deprecated
 pub fn MPMovieAccessLog::extended_log_data(Self) -> @Foundation.NSData?
+#deprecated
 pub fn MPMovieAccessLog::extended_log_data_string_encoding(Self) -> UInt64
 pub fn MPMovieAccessLog::from_object(@Objc2Runtime.Object) -> Self
+#deprecated
 pub fn MPMovieAccessLog::hash() -> UInt64
 pub fn MPMovieAccessLog::hash_combine(Self, Hasher) -> Unit
+#deprecated
 pub fn MPMovieAccessLog::init(Self) -> Self
+#deprecated
 pub fn MPMovieAccessLog::initialize() -> Unit
+#deprecated
 pub fn MPMovieAccessLog::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+#deprecated
 pub fn MPMovieAccessLog::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+#deprecated
 pub fn MPMovieAccessLog::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+#deprecated
 pub fn[S : @Foundation.ToNSString] MPMovieAccessLog::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+#deprecated
 pub fn MPMovieAccessLog::load() -> Unit
+#deprecated
 pub fn MPMovieAccessLog::new() -> Self
 pub fn MPMovieAccessLog::not_equal(Self, Self) -> Bool
 pub fn MPMovieAccessLog::output(Self, &Logger) -> Unit
+#deprecated
 pub fn MPMovieAccessLog::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+#deprecated
 pub fn MPMovieAccessLog::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+#deprecated
 pub fn[S : @Foundation.ToNSString] MPMovieAccessLog::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+#deprecated
 pub fn MPMovieAccessLog::set_version(Int64) -> Unit
 pub fn MPMovieAccessLog::static_class() -> @Objc2Runtime.Class?
+#deprecated
 pub fn MPMovieAccessLog::superclass() -> @Objc2Runtime.Class
 pub fn MPMovieAccessLog::tap(Self, (Self) -> Unit) -> Self
 pub fn MPMovieAccessLog::to_string(Self) -> String
+#deprecated
 pub fn MPMovieAccessLog::use_stored_accessor() -> Bool
+#deprecated
 pub fn MPMovieAccessLog::version() -> Int64
 pub impl Eq for MPMovieAccessLog
 pub impl Hash for MPMovieAccessLog
@@ -2234,59 +2271,100 @@ pub impl IsMPMovieAccessLog for MPMovieAccessLog
 pub impl @Objc2Runtime.ObjCObject for MPMovieAccessLog
 
 pub struct MPMovieAccessLogEvent(@Objc2Runtime.Object)
+#deprecated
 pub fn MPMovieAccessLogEvent::access_instance_variables_directly() -> Bool
 pub fn MPMovieAccessLogEvent::adopt(@Objc2Runtime.NullableObject) -> Self?
+#deprecated
 pub fn MPMovieAccessLogEvent::alloc() -> Self
 pub fn MPMovieAccessLogEvent::as_mpmovieaccesslogevent(Self) -> Self
 pub fn MPMovieAccessLogEvent::as_nsobject(Self) -> @Foundation.NSObject
 pub fn MPMovieAccessLogEvent::as_object(Self) -> @Objc2Runtime.Object
+#deprecated
 pub fn[S : @Foundation.ToNSString] MPMovieAccessLogEvent::automatically_notifies_observers_for_key(S) -> Bool
+#deprecated
 pub fn MPMovieAccessLogEvent::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+#deprecated
 pub fn MPMovieAccessLogEvent::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
 pub fn[S : @Objc2Runtime.ObjCObject] MPMovieAccessLogEvent::cast(S) -> Self?
+#deprecated
 pub fn MPMovieAccessLogEvent::class() -> @Objc2Runtime.Class
+#deprecated
 pub fn MPMovieAccessLogEvent::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+#deprecated
 pub fn MPMovieAccessLogEvent::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+#deprecated
 pub fn MPMovieAccessLogEvent::conforms_to_protocol(@Foundation.NSObject) -> Bool
+#deprecated
 pub fn MPMovieAccessLogEvent::debug_description() -> String?
+#deprecated
 pub fn MPMovieAccessLogEvent::description() -> String?
+#deprecated
 pub fn MPMovieAccessLogEvent::duration_watched(Self) -> Double
 pub fn MPMovieAccessLogEvent::equal(Self, Self) -> Bool
 pub fn MPMovieAccessLogEvent::from_object(@Objc2Runtime.Object) -> Self
+#deprecated
 pub fn MPMovieAccessLogEvent::hash() -> UInt64
 pub fn MPMovieAccessLogEvent::hash_combine(Self, Hasher) -> Unit
+#deprecated
 pub fn MPMovieAccessLogEvent::indicated_bitrate(Self) -> Double
+#deprecated
 pub fn MPMovieAccessLogEvent::init(Self) -> Self
+#deprecated
 pub fn MPMovieAccessLogEvent::initialize() -> Unit
+#deprecated
 pub fn MPMovieAccessLogEvent::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+#deprecated
 pub fn MPMovieAccessLogEvent::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+#deprecated
 pub fn MPMovieAccessLogEvent::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+#deprecated
 pub fn[S : @Foundation.ToNSString] MPMovieAccessLogEvent::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+#deprecated
 pub fn MPMovieAccessLogEvent::load() -> Unit
+#deprecated
 pub fn MPMovieAccessLogEvent::new() -> Self
 pub fn MPMovieAccessLogEvent::not_equal(Self, Self) -> Bool
+#deprecated
 pub fn MPMovieAccessLogEvent::number_of_bytes_transferred(Self) -> Int64
+#deprecated
 pub fn MPMovieAccessLogEvent::number_of_dropped_video_frames(Self) -> Int64
+#deprecated
 pub fn MPMovieAccessLogEvent::number_of_segments_downloaded(Self) -> UInt64
+#deprecated
 pub fn MPMovieAccessLogEvent::number_of_server_address_changes(Self) -> UInt64
+#deprecated
 pub fn MPMovieAccessLogEvent::number_of_stalls(Self) -> Int64
+#deprecated
 pub fn MPMovieAccessLogEvent::observed_bitrate(Self) -> Double
 pub fn MPMovieAccessLogEvent::output(Self, &Logger) -> Unit
+#deprecated
 pub fn MPMovieAccessLogEvent::playback_session_id(Self) -> String?
+#deprecated
 pub fn MPMovieAccessLogEvent::playback_start_date(Self) -> @Foundation.NSDate?
+#deprecated
 pub fn MPMovieAccessLogEvent::playback_start_offset(Self) -> Double
+#deprecated
 pub fn MPMovieAccessLogEvent::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+#deprecated
 pub fn MPMovieAccessLogEvent::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+#deprecated
 pub fn MPMovieAccessLogEvent::segments_downloaded_duration(Self) -> Double
+#deprecated
 pub fn MPMovieAccessLogEvent::server_address(Self) -> String?
+#deprecated
 pub fn[S : @Foundation.ToNSString] MPMovieAccessLogEvent::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+#deprecated
 pub fn MPMovieAccessLogEvent::set_version(Int64) -> Unit
 pub fn MPMovieAccessLogEvent::static_class() -> @Objc2Runtime.Class?
+#deprecated
 pub fn MPMovieAccessLogEvent::superclass() -> @Objc2Runtime.Class
 pub fn MPMovieAccessLogEvent::tap(Self, (Self) -> Unit) -> Self
 pub fn MPMovieAccessLogEvent::to_string(Self) -> String
+#deprecated
 pub fn MPMovieAccessLogEvent::uri(Self) -> String?
+#deprecated
 pub fn MPMovieAccessLogEvent::use_stored_accessor() -> Bool
+#deprecated
 pub fn MPMovieAccessLogEvent::version() -> Int64
 pub impl Eq for MPMovieAccessLogEvent
 pub impl Hash for MPMovieAccessLogEvent
@@ -2319,48 +2397,78 @@ pub impl Show for MPMovieControlStyle
 pub impl @Objc2Runtime.CEnum for MPMovieControlStyle
 
 pub struct MPMovieErrorLog(@Objc2Runtime.Object)
+#deprecated
 pub fn MPMovieErrorLog::access_instance_variables_directly() -> Bool
 pub fn MPMovieErrorLog::adopt(@Objc2Runtime.NullableObject) -> Self?
+#deprecated
 pub fn MPMovieErrorLog::alloc() -> Self
 pub fn MPMovieErrorLog::as_mpmovieerrorlog(Self) -> Self
 pub fn MPMovieErrorLog::as_nsobject(Self) -> @Foundation.NSObject
 pub fn MPMovieErrorLog::as_object(Self) -> @Objc2Runtime.Object
+#deprecated
 pub fn[S : @Foundation.ToNSString] MPMovieErrorLog::automatically_notifies_observers_for_key(S) -> Bool
+#deprecated
 pub fn MPMovieErrorLog::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+#deprecated
 pub fn MPMovieErrorLog::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
 pub fn[S : @Objc2Runtime.ObjCObject] MPMovieErrorLog::cast(S) -> Self?
+#deprecated
 pub fn MPMovieErrorLog::class() -> @Objc2Runtime.Class
+#deprecated
 pub fn MPMovieErrorLog::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+#deprecated
 pub fn MPMovieErrorLog::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+#deprecated
 pub fn MPMovieErrorLog::conforms_to_protocol(@Foundation.NSObject) -> Bool
+#deprecated
 pub fn MPMovieErrorLog::debug_description() -> String?
+#deprecated
 pub fn MPMovieErrorLog::description() -> String?
 pub fn MPMovieErrorLog::equal(Self, Self) -> Bool
+#deprecated
 pub fn MPMovieErrorLog::events(Self) -> @Foundation.NSArray?
+#deprecated
 pub fn MPMovieErrorLog::extended_log_data(Self) -> @Foundation.NSData?
+#deprecated
 pub fn MPMovieErrorLog::extended_log_data_string_encoding(Self) -> UInt64
 pub fn MPMovieErrorLog::from_object(@Objc2Runtime.Object) -> Self
+#deprecated
 pub fn MPMovieErrorLog::hash() -> UInt64
 pub fn MPMovieErrorLog::hash_combine(Self, Hasher) -> Unit
+#deprecated
 pub fn MPMovieErrorLog::init(Self) -> Self
+#deprecated
 pub fn MPMovieErrorLog::initialize() -> Unit
+#deprecated
 pub fn MPMovieErrorLog::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+#deprecated
 pub fn MPMovieErrorLog::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+#deprecated
 pub fn MPMovieErrorLog::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+#deprecated
 pub fn[S : @Foundation.ToNSString] MPMovieErrorLog::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+#deprecated
 pub fn MPMovieErrorLog::load() -> Unit
+#deprecated
 pub fn MPMovieErrorLog::new() -> Self
 pub fn MPMovieErrorLog::not_equal(Self, Self) -> Bool
 pub fn MPMovieErrorLog::output(Self, &Logger) -> Unit
+#deprecated
 pub fn MPMovieErrorLog::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+#deprecated
 pub fn MPMovieErrorLog::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+#deprecated
 pub fn[S : @Foundation.ToNSString] MPMovieErrorLog::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+#deprecated
 pub fn MPMovieErrorLog::set_version(Int64) -> Unit
 pub fn MPMovieErrorLog::static_class() -> @Objc2Runtime.Class?
+#deprecated
 pub fn MPMovieErrorLog::superclass() -> @Objc2Runtime.Class
 pub fn MPMovieErrorLog::tap(Self, (Self) -> Unit) -> Self
 pub fn MPMovieErrorLog::to_string(Self) -> String
+#deprecated
 pub fn MPMovieErrorLog::use_stored_accessor() -> Bool
+#deprecated
 pub fn MPMovieErrorLog::version() -> Int64
 pub impl Eq for MPMovieErrorLog
 pub impl Hash for MPMovieErrorLog
@@ -2370,52 +2478,86 @@ pub impl IsMPMovieErrorLog for MPMovieErrorLog
 pub impl @Objc2Runtime.ObjCObject for MPMovieErrorLog
 
 pub struct MPMovieErrorLogEvent(@Objc2Runtime.Object)
+#deprecated
 pub fn MPMovieErrorLogEvent::access_instance_variables_directly() -> Bool
 pub fn MPMovieErrorLogEvent::adopt(@Objc2Runtime.NullableObject) -> Self?
+#deprecated
 pub fn MPMovieErrorLogEvent::alloc() -> Self
 pub fn MPMovieErrorLogEvent::as_mpmovieerrorlogevent(Self) -> Self
 pub fn MPMovieErrorLogEvent::as_nsobject(Self) -> @Foundation.NSObject
 pub fn MPMovieErrorLogEvent::as_object(Self) -> @Objc2Runtime.Object
+#deprecated
 pub fn[S : @Foundation.ToNSString] MPMovieErrorLogEvent::automatically_notifies_observers_for_key(S) -> Bool
+#deprecated
 pub fn MPMovieErrorLogEvent::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+#deprecated
 pub fn MPMovieErrorLogEvent::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
 pub fn[S : @Objc2Runtime.ObjCObject] MPMovieErrorLogEvent::cast(S) -> Self?
+#deprecated
 pub fn MPMovieErrorLogEvent::class() -> @Objc2Runtime.Class
+#deprecated
 pub fn MPMovieErrorLogEvent::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+#deprecated
 pub fn MPMovieErrorLogEvent::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+#deprecated
 pub fn MPMovieErrorLogEvent::conforms_to_protocol(@Foundation.NSObject) -> Bool
+#deprecated
 pub fn MPMovieErrorLogEvent::date(Self) -> @Foundation.NSDate?
+#deprecated
 pub fn MPMovieErrorLogEvent::debug_description() -> String?
+#deprecated
 pub fn MPMovieErrorLogEvent::description() -> String?
 pub fn MPMovieErrorLogEvent::equal(Self, Self) -> Bool
+#deprecated
 pub fn MPMovieErrorLogEvent::error_comment(Self) -> String?
+#deprecated
 pub fn MPMovieErrorLogEvent::error_domain(Self) -> String?
+#deprecated
 pub fn MPMovieErrorLogEvent::error_status_code(Self) -> Int64
 pub fn MPMovieErrorLogEvent::from_object(@Objc2Runtime.Object) -> Self
+#deprecated
 pub fn MPMovieErrorLogEvent::hash() -> UInt64
 pub fn MPMovieErrorLogEvent::hash_combine(Self, Hasher) -> Unit
+#deprecated
 pub fn MPMovieErrorLogEvent::init(Self) -> Self
+#deprecated
 pub fn MPMovieErrorLogEvent::initialize() -> Unit
+#deprecated
 pub fn MPMovieErrorLogEvent::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+#deprecated
 pub fn MPMovieErrorLogEvent::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+#deprecated
 pub fn MPMovieErrorLogEvent::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+#deprecated
 pub fn[S : @Foundation.ToNSString] MPMovieErrorLogEvent::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+#deprecated
 pub fn MPMovieErrorLogEvent::load() -> Unit
+#deprecated
 pub fn MPMovieErrorLogEvent::new() -> Self
 pub fn MPMovieErrorLogEvent::not_equal(Self, Self) -> Bool
 pub fn MPMovieErrorLogEvent::output(Self, &Logger) -> Unit
+#deprecated
 pub fn MPMovieErrorLogEvent::playback_session_id(Self) -> String?
+#deprecated
 pub fn MPMovieErrorLogEvent::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+#deprecated
 pub fn MPMovieErrorLogEvent::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+#deprecated
 pub fn MPMovieErrorLogEvent::server_address(Self) -> String?
+#deprecated
 pub fn[S : @Foundation.ToNSString] MPMovieErrorLogEvent::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+#deprecated
 pub fn MPMovieErrorLogEvent::set_version(Int64) -> Unit
 pub fn MPMovieErrorLogEvent::static_class() -> @Objc2Runtime.Class?
+#deprecated
 pub fn MPMovieErrorLogEvent::superclass() -> @Objc2Runtime.Class
 pub fn MPMovieErrorLogEvent::tap(Self, (Self) -> Unit) -> Self
 pub fn MPMovieErrorLogEvent::to_string(Self) -> String
+#deprecated
 pub fn MPMovieErrorLogEvent::uri(Self) -> String?
+#deprecated
 pub fn MPMovieErrorLogEvent::use_stored_accessor() -> Bool
+#deprecated
 pub fn MPMovieErrorLogEvent::version() -> Int64
 pub impl Eq for MPMovieErrorLogEvent
 pub impl Hash for MPMovieErrorLogEvent
@@ -2485,87 +2627,154 @@ pub impl Show for MPMoviePlaybackState
 pub impl @Objc2Runtime.CEnum for MPMoviePlaybackState
 
 pub struct MPMoviePlayerController(@Objc2Runtime.Object)
+#deprecated
 pub fn MPMoviePlayerController::access_instance_variables_directly() -> Bool
+#deprecated
 pub fn MPMoviePlayerController::access_log(Self) -> MPMovieAccessLog?
 pub fn MPMoviePlayerController::adopt(@Objc2Runtime.NullableObject) -> Self?
+#deprecated
 pub fn MPMoviePlayerController::alloc() -> Self
+#deprecated
 pub fn MPMoviePlayerController::allows_air_play(Self) -> Bool
 pub fn MPMoviePlayerController::as_mpmediaplayback(Self) -> MPMediaPlayback
 pub fn MPMoviePlayerController::as_mpmovieplayercontroller(Self) -> Self
 pub fn MPMoviePlayerController::as_nsobject(Self) -> @Foundation.NSObject
 pub fn MPMoviePlayerController::as_object(Self) -> @Objc2Runtime.Object
+#deprecated
 pub fn[S : @Foundation.ToNSString] MPMoviePlayerController::automatically_notifies_observers_for_key(S) -> Bool
+#deprecated
 pub fn MPMoviePlayerController::background_view(Self) -> @UIKit.UIView?
+#deprecated
 pub fn MPMoviePlayerController::cancel_all_thumbnail_image_requests(Self) -> Unit
+#deprecated
 pub fn MPMoviePlayerController::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+#deprecated
 pub fn MPMoviePlayerController::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
 pub fn[S : @Objc2Runtime.ObjCObject] MPMoviePlayerController::cast(S) -> Self?
+#deprecated
 pub fn MPMoviePlayerController::class() -> @Objc2Runtime.Class
+#deprecated
 pub fn MPMoviePlayerController::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+#deprecated
 pub fn MPMoviePlayerController::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+#deprecated
 pub fn MPMoviePlayerController::conforms_to_protocol(@Foundation.NSObject) -> Bool
+#deprecated
 pub fn MPMoviePlayerController::content_url(Self) -> @Foundation.NSURL?
+#deprecated
 pub fn MPMoviePlayerController::control_style(Self) -> MPMovieControlStyle
+#deprecated
 pub fn MPMoviePlayerController::debug_description() -> String?
+#deprecated
 pub fn MPMoviePlayerController::description() -> String?
+#deprecated
 pub fn MPMoviePlayerController::duration(Self) -> Double
+#deprecated
 pub fn MPMoviePlayerController::end_playback_time(Self) -> Double
 pub fn MPMoviePlayerController::equal(Self, Self) -> Bool
+#deprecated
 pub fn MPMoviePlayerController::error_log(Self) -> MPMovieErrorLog?
 pub fn MPMoviePlayerController::from_object(@Objc2Runtime.Object) -> Self
+#deprecated
 pub fn MPMoviePlayerController::hash() -> UInt64
 pub fn MPMoviePlayerController::hash_combine(Self, Hasher) -> Unit
+#deprecated
 pub fn MPMoviePlayerController::init(Self) -> Self
+#deprecated
 pub fn MPMoviePlayerController::init_with_content_url(Self, @Foundation.NSURL) -> Self
+#deprecated
 pub fn MPMoviePlayerController::initial_playback_time(Self) -> Double
+#deprecated
 pub fn MPMoviePlayerController::initialize() -> Unit
+#deprecated
 pub fn MPMoviePlayerController::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+#deprecated
 pub fn MPMoviePlayerController::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+#deprecated
 pub fn MPMoviePlayerController::is_air_play_video_active(Self) -> Bool
+#deprecated
 pub fn MPMoviePlayerController::is_fullscreen(Self) -> Bool
+#deprecated
 pub fn MPMoviePlayerController::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+#deprecated
 pub fn[S : @Foundation.ToNSString] MPMoviePlayerController::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+#deprecated
 pub fn MPMoviePlayerController::load() -> Unit
+#deprecated
 pub fn MPMoviePlayerController::load_state(Self) -> @Objc2Runtime.Bitflags[MPMovieLoadState]
+#deprecated
 pub fn MPMoviePlayerController::movie_media_types(Self) -> @Objc2Runtime.Bitflags[MPMovieMediaTypeMask]
+#deprecated
 pub fn MPMoviePlayerController::movie_source_type(Self) -> MPMovieSourceType
+#deprecated
 pub fn MPMoviePlayerController::natural_size(Self) -> @CoreFoundation.CGSize
+#deprecated
 pub fn MPMoviePlayerController::new() -> Self
+#deprecated
 pub fn MPMoviePlayerController::new_with_content_url(@Foundation.NSURL) -> Self
 pub fn MPMoviePlayerController::not_equal(Self, Self) -> Bool
 pub fn MPMoviePlayerController::output(Self, &Logger) -> Unit
+#deprecated
 pub fn MPMoviePlayerController::playable_duration(Self) -> Double
+#deprecated
 pub fn MPMoviePlayerController::playback_state(Self) -> MPMoviePlaybackState
 pub fn MPMoviePlayerController::ready_for_display(Self) -> Bool
+#deprecated
 pub fn MPMoviePlayerController::repeat_mode(Self) -> MPMovieRepeatMode
+#deprecated
 pub fn MPMoviePlayerController::request_thumbnail_images_at_times(Self, @Foundation.NSArray, time_option~ : MPMovieTimeOption) -> Unit
+#deprecated
 pub fn MPMoviePlayerController::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+#deprecated
 pub fn MPMoviePlayerController::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+#deprecated
 pub fn MPMoviePlayerController::scaling_mode(Self) -> MPMovieScalingMode
+#deprecated
 pub fn MPMoviePlayerController::set_allows_air_play(Self, Bool) -> Unit
+#deprecated
 pub fn MPMoviePlayerController::set_content_url(Self, @Foundation.NSURL) -> Unit
+#deprecated
 pub fn MPMoviePlayerController::set_control_style(Self, MPMovieControlStyle) -> Unit
+#deprecated
 pub fn MPMoviePlayerController::set_end_playback_time(Self, Double) -> Unit
+#deprecated
 pub fn MPMoviePlayerController::set_fullscreen(Self, Bool) -> Unit
+#deprecated
 pub fn MPMoviePlayerController::set_fullscreen_animated(Self, Bool, Bool) -> Unit
+#deprecated
 pub fn MPMoviePlayerController::set_initial_playback_time(Self, Double) -> Unit
+#deprecated
 pub fn[S : @Foundation.ToNSString] MPMoviePlayerController::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+#deprecated
 pub fn MPMoviePlayerController::set_movie_source_type(Self, MPMovieSourceType) -> Unit
+#deprecated
 pub fn MPMoviePlayerController::set_repeat_mode(Self, MPMovieRepeatMode) -> Unit
+#deprecated
 pub fn MPMoviePlayerController::set_scaling_mode(Self, MPMovieScalingMode) -> Unit
+#deprecated
 pub fn MPMoviePlayerController::set_should_autoplay(Self, Bool) -> Unit
+#deprecated
 pub fn MPMoviePlayerController::set_use_application_audio_session(Self, Bool) -> Unit
+#deprecated
 pub fn MPMoviePlayerController::set_version(Int64) -> Unit
+#deprecated
 pub fn MPMoviePlayerController::should_autoplay(Self) -> Bool
 pub fn MPMoviePlayerController::static_class() -> @Objc2Runtime.Class?
+#deprecated
 pub fn MPMoviePlayerController::superclass() -> @Objc2Runtime.Class
 pub fn MPMoviePlayerController::tap(Self, (Self) -> Unit) -> Self
+#deprecated
 pub fn MPMoviePlayerController::thumbnail_image_at_time(Self, Double, time_option~ : MPMovieTimeOption) -> @UIKit.UIImage?
+#deprecated
 pub fn MPMoviePlayerController::timed_metadata(Self) -> @Foundation.NSArray?
 pub fn MPMoviePlayerController::to_string(Self) -> String
+#deprecated
 pub fn MPMoviePlayerController::use_application_audio_session(Self) -> Bool
+#deprecated
 pub fn MPMoviePlayerController::use_stored_accessor() -> Bool
+#deprecated
 pub fn MPMoviePlayerController::version() -> Int64
+#deprecated
 pub fn MPMoviePlayerController::view(Self) -> @UIKit.UIView?
 pub impl Eq for MPMoviePlayerController
 pub impl Hash for MPMoviePlayerController
@@ -2575,8 +2784,10 @@ pub impl IsMPMoviePlayerController for MPMoviePlayerController
 pub impl @Objc2Runtime.ObjCObject for MPMoviePlayerController
 
 pub struct MPMoviePlayerViewController(@Objc2Runtime.Object)
+#deprecated
 pub fn MPMoviePlayerViewController::access_instance_variables_directly() -> Bool
 pub fn MPMoviePlayerViewController::adopt(@Objc2Runtime.NullableObject) -> Self?
+#deprecated
 pub fn MPMoviePlayerViewController::alloc() -> Self
 pub fn MPMoviePlayerViewController::alloc_on_main(@Objc2Runtime.MainThreadMarker) -> Self
 pub fn MPMoviePlayerViewController::as_mpmovieplayerviewcontroller(Self) -> Self
@@ -2584,50 +2795,83 @@ pub fn MPMoviePlayerViewController::as_nsobject(Self) -> @Foundation.NSObject
 pub fn MPMoviePlayerViewController::as_object(Self) -> @Objc2Runtime.Object
 pub fn MPMoviePlayerViewController::as_uiresponder(Self) -> @UIKit.UIResponder
 pub fn MPMoviePlayerViewController::as_uiviewcontroller(Self) -> @UIKit.UIViewController
+#deprecated
 pub fn MPMoviePlayerViewController::attempt_rotation_to_device_orientation() -> Unit
+#deprecated
 pub fn[S : @Foundation.ToNSString] MPMoviePlayerViewController::automatically_notifies_observers_for_key(S) -> Bool
+#deprecated
 pub fn MPMoviePlayerViewController::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+#deprecated
 pub fn MPMoviePlayerViewController::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
 pub fn[S : @Objc2Runtime.ObjCObject] MPMoviePlayerViewController::cast(S) -> Self?
+#deprecated
 pub fn MPMoviePlayerViewController::class() -> @Objc2Runtime.Class
+#deprecated
 pub fn MPMoviePlayerViewController::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+#deprecated
 pub fn MPMoviePlayerViewController::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+#deprecated
 pub fn[S : @Foundation.ToNSString] MPMoviePlayerViewController::clear_text_input_context_identifier(S) -> Unit
+#deprecated
 pub fn MPMoviePlayerViewController::conforms_to_protocol(@Foundation.NSObject) -> Bool
+#deprecated
 pub fn MPMoviePlayerViewController::debug_description() -> String?
+#deprecated
 pub fn MPMoviePlayerViewController::description() -> String?
 pub fn MPMoviePlayerViewController::equal(Self, Self) -> Bool
 pub fn MPMoviePlayerViewController::from_object(@Objc2Runtime.Object) -> Self
+#deprecated
 pub fn MPMoviePlayerViewController::hash() -> UInt64
 pub fn MPMoviePlayerViewController::hash_combine(Self, Hasher) -> Unit
+#deprecated
 pub fn MPMoviePlayerViewController::init(Self) -> Self
+#deprecated
 pub fn MPMoviePlayerViewController::init_with_coder(Self, @Foundation.NSCoder) -> Self?
+#deprecated
 pub fn MPMoviePlayerViewController::init_with_content_url(Self, @Foundation.NSURL) -> Self
+#deprecated
 pub fn MPMoviePlayerViewController::init_with_nib_name(Self, nib_name_or_nil? : @Foundation.NSString, bundle? : @Foundation.NSBundle) -> Self
+#deprecated
 pub fn MPMoviePlayerViewController::initialize() -> Unit
+#deprecated
 pub fn MPMoviePlayerViewController::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+#deprecated
 pub fn MPMoviePlayerViewController::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+#deprecated
 pub fn MPMoviePlayerViewController::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+#deprecated
 pub fn[S : @Foundation.ToNSString] MPMoviePlayerViewController::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+#deprecated
 pub fn MPMoviePlayerViewController::load() -> Unit
+#deprecated
 pub fn MPMoviePlayerViewController::movie_player(Self) -> MPMoviePlayerController?
 pub fn MPMoviePlayerViewController::mtm(Self) -> @Objc2Runtime.MainThreadMarker
+#deprecated
 pub fn MPMoviePlayerViewController::new() -> Self
 pub fn MPMoviePlayerViewController::new_on_main(@Objc2Runtime.MainThreadMarker) -> Self
+#deprecated
 pub fn MPMoviePlayerViewController::new_with_coder(@Foundation.NSCoder) -> Self?
+#deprecated
 pub fn MPMoviePlayerViewController::new_with_content_url(@Foundation.NSURL) -> Self
 pub fn MPMoviePlayerViewController::new_with_nib_name(nib_name_or_nil? : @Foundation.NSString, bundle? : @Foundation.NSBundle) -> Self
 pub fn MPMoviePlayerViewController::not_equal(Self, Self) -> Bool
 pub fn MPMoviePlayerViewController::output(Self, &Logger) -> Unit
+#deprecated
 pub fn MPMoviePlayerViewController::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+#deprecated
 pub fn MPMoviePlayerViewController::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+#deprecated
 pub fn[S : @Foundation.ToNSString] MPMoviePlayerViewController::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+#deprecated
 pub fn MPMoviePlayerViewController::set_version(Int64) -> Unit
 pub fn MPMoviePlayerViewController::static_class() -> @Objc2Runtime.Class?
+#deprecated
 pub fn MPMoviePlayerViewController::superclass() -> @Objc2Runtime.Class
 pub fn MPMoviePlayerViewController::tap(Self, (Self) -> Unit) -> Self
 pub fn MPMoviePlayerViewController::to_string(Self) -> String
+#deprecated
 pub fn MPMoviePlayerViewController::use_stored_accessor() -> Bool
+#deprecated
 pub fn MPMoviePlayerViewController::version() -> Int64
 pub impl Eq for MPMoviePlayerViewController
 pub impl Hash for MPMoviePlayerViewController
@@ -2836,6 +3080,7 @@ pub fn MPMusicPlayerController::equal(Self, Self) -> Bool
 pub fn MPMusicPlayerController::from_object(@Objc2Runtime.Object) -> Self
 pub fn MPMusicPlayerController::hash() -> UInt64
 pub fn MPMusicPlayerController::hash_combine(Self, Hasher) -> Unit
+#deprecated
 pub fn MPMusicPlayerController::i_pod_music_player() -> Self
 pub fn MPMusicPlayerController::index_of_now_playing_item(Self) -> UInt64
 pub fn MPMusicPlayerController::initialize() -> Unit
@@ -2864,6 +3109,7 @@ pub fn MPMusicPlayerController::set_queue_with_store_ids(Self, @Foundation.NSArr
 pub fn MPMusicPlayerController::set_repeat_mode(Self, MPMusicRepeatMode) -> Unit
 pub fn MPMusicPlayerController::set_shuffle_mode(Self, MPMusicShuffleMode) -> Unit
 pub fn MPMusicPlayerController::set_version(Int64) -> Unit
+#deprecated
 pub fn MPMusicPlayerController::set_volume(Self, Double) -> Unit
 pub fn MPMusicPlayerController::shuffle_mode(Self) -> MPMusicShuffleMode
 pub fn MPMusicPlayerController::skip_to_beginning(Self) -> Unit
@@ -2876,6 +3122,7 @@ pub fn MPMusicPlayerController::tap(Self, (Self) -> Unit) -> Self
 pub fn MPMusicPlayerController::to_string(Self) -> String
 pub fn MPMusicPlayerController::use_stored_accessor() -> Bool
 pub fn MPMusicPlayerController::version() -> Int64
+#deprecated
 pub fn MPMusicPlayerController::volume(Self) -> Double
 pub impl Eq for MPMusicPlayerController
 pub impl Hash for MPMusicPlayerController
@@ -3623,12 +3870,17 @@ pub struct MPPlayableContentDataSource(@Objc2Runtime.Object)
 pub fn MPPlayableContentDataSource::adopt(@Objc2Runtime.NullableObject) -> Self?
 pub fn MPPlayableContentDataSource::as_mpplayablecontentdatasource(Self) -> Self
 pub fn MPPlayableContentDataSource::as_object(Self) -> @Objc2Runtime.Object
+#deprecated
 pub fn MPPlayableContentDataSource::begin_loading_child_items_at_index_path(Self, @Foundation.NSIndexPath, (@Objc2Runtime.CocoaError?) -> Unit) -> Unit
+#deprecated
 pub async fn MPPlayableContentDataSource::begin_loading_child_items_at_index_path_async(Self, @Foundation.NSIndexPath) -> Unit raise @Objc2Runtime.CocoaError
 pub fn MPPlayableContentDataSource::begin_loading_child_items_at_index_path_raw(Self, @Foundation.NSIndexPath, @Objc2Runtime.Block) -> Unit
 pub fn[S : @Objc2Runtime.ObjCObject] MPPlayableContentDataSource::cast(S) -> Self?
+#deprecated
 pub fn MPPlayableContentDataSource::child_items_display_playback_progress_at_index_path(Self, @Foundation.NSIndexPath) -> Bool
+#deprecated
 pub fn MPPlayableContentDataSource::content_item_at_index_path(Self, @Foundation.NSIndexPath) -> MPContentItem?
+#deprecated
 pub fn[S : @Foundation.ToNSString] MPPlayableContentDataSource::content_item_for_identifier(Self, S, (MPContentItem?, @Objc2Runtime.CocoaError?) -> Unit) -> Unit
 pub async fn[S : @Foundation.ToNSString] MPPlayableContentDataSource::content_item_for_identifier_async(Self, S) -> MPContentItem? raise @Objc2Runtime.CocoaError
 pub fn[S : @Foundation.ToNSString] MPPlayableContentDataSource::content_item_for_identifier_raw(Self, S, @Objc2Runtime.Block) -> Unit
@@ -3638,6 +3890,7 @@ pub fn MPPlayableContentDataSource::hash(Self) -> Int32
 pub fn MPPlayableContentDataSource::hash_combine(Self, Hasher) -> Unit
 pub fn MPPlayableContentDataSource::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn MPPlayableContentDataSource::not_equal(Self, Self) -> Bool
+#deprecated
 pub fn MPPlayableContentDataSource::number_of_child_items_at_index_path(Self, @Foundation.NSIndexPath) -> Int64
 pub fn MPPlayableContentDataSource::on_begin_loading_child_items_at_index_path(@Objc2Runtime.ClassDecl, (Self, @Foundation.NSIndexPath, (@Foundation.NSError?) -> Unit) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn MPPlayableContentDataSource::on_child_items_display_playback_progress_at_index_path(@Objc2Runtime.ClassDecl, (Self, @Foundation.NSIndexPath) -> Bool) -> @Objc2Runtime.ClassDecl
@@ -3670,14 +3923,21 @@ pub fn MPPlayableContentDelegate::on_initialize_playback_queue_with(@Objc2Runtim
 pub fn MPPlayableContentDelegate::on_initialize_playback_queue_with_content_items(@Objc2Runtime.ClassDecl, (Self, MPPlayableContentManager, @Foundation.NSArray?, (@Foundation.NSError?) -> Unit) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn MPPlayableContentDelegate::on_initiate_playback_of_content_item_at_index_path(@Objc2Runtime.ClassDecl, (Self, MPPlayableContentManager, @Foundation.NSIndexPath, (@Foundation.NSError?) -> Unit) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn MPPlayableContentDelegate::output(Self, &Logger) -> Unit
+#deprecated
 pub fn MPPlayableContentDelegate::playable_content_manager_did_update_context(Self, MPPlayableContentManager, MPPlayableContentManagerContext) -> Unit
+#deprecated
 pub fn MPPlayableContentDelegate::playable_content_manager_initialize_playback_queue(Self, MPPlayableContentManager, (@Objc2Runtime.CocoaError?) -> Unit) -> Unit
+#deprecated
 pub async fn MPPlayableContentDelegate::playable_content_manager_initialize_playback_queue_async(Self, MPPlayableContentManager) -> Unit raise @Objc2Runtime.CocoaError
 pub fn MPPlayableContentDelegate::playable_content_manager_initialize_playback_queue_raw(Self, MPPlayableContentManager, @Objc2Runtime.Block) -> Unit
+#deprecated
 pub fn MPPlayableContentDelegate::playable_content_manager_initialize_playback_queue_with_content_items(Self, MPPlayableContentManager, @Foundation.NSArray?, (@Objc2Runtime.CocoaError?) -> Unit) -> Unit
+#deprecated
 pub async fn MPPlayableContentDelegate::playable_content_manager_initialize_playback_queue_with_content_items_async(Self, MPPlayableContentManager, content_items? : @Foundation.NSArray) -> Unit raise @Objc2Runtime.CocoaError
 pub fn MPPlayableContentDelegate::playable_content_manager_initialize_playback_queue_with_content_items_raw(Self, MPPlayableContentManager, @Foundation.NSArray?, @Objc2Runtime.Block) -> Unit
+#deprecated
 pub fn MPPlayableContentDelegate::playable_content_manager_initiate_playback_of_content_item_at_index_path(Self, MPPlayableContentManager, @Foundation.NSIndexPath, (@Objc2Runtime.CocoaError?) -> Unit) -> Unit
+#deprecated
 pub async fn MPPlayableContentDelegate::playable_content_manager_initiate_playback_of_content_item_at_index_path_async(Self, MPPlayableContentManager, @Foundation.NSIndexPath) -> Unit raise @Objc2Runtime.CocoaError
 pub fn MPPlayableContentDelegate::playable_content_manager_initiate_playback_of_content_item_at_index_path_raw(Self, MPPlayableContentManager, @Foundation.NSIndexPath, @Objc2Runtime.Block) -> Unit
 pub fn MPPlayableContentDelegate::static_class() -> @Objc2Runtime.Class?
@@ -3690,56 +3950,94 @@ pub impl IsMPPlayableContentDelegate for MPPlayableContentDelegate
 pub impl @Objc2Runtime.ObjCObject for MPPlayableContentDelegate
 
 pub struct MPPlayableContentManager(@Objc2Runtime.Object)
+#deprecated
 pub fn MPPlayableContentManager::access_instance_variables_directly() -> Bool
 pub fn MPPlayableContentManager::adopt(@Objc2Runtime.NullableObject) -> Self?
+#deprecated
 pub fn MPPlayableContentManager::alloc() -> Self
 pub fn MPPlayableContentManager::as_mpplayablecontentmanager(Self) -> Self
 pub fn MPPlayableContentManager::as_nsobject(Self) -> @Foundation.NSObject
 pub fn MPPlayableContentManager::as_object(Self) -> @Objc2Runtime.Object
+#deprecated
 pub fn[S : @Foundation.ToNSString] MPPlayableContentManager::automatically_notifies_observers_for_key(S) -> Bool
+#deprecated
 pub fn MPPlayableContentManager::begin_updates(Self) -> Unit
+#deprecated
 pub fn MPPlayableContentManager::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+#deprecated
 pub fn MPPlayableContentManager::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
 pub fn[S : @Objc2Runtime.ObjCObject] MPPlayableContentManager::cast(S) -> Self?
+#deprecated
 pub fn MPPlayableContentManager::class() -> @Objc2Runtime.Class
+#deprecated
 pub fn MPPlayableContentManager::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+#deprecated
 pub fn MPPlayableContentManager::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+#deprecated
 pub fn MPPlayableContentManager::conforms_to_protocol(@Foundation.NSObject) -> Bool
+#deprecated
 pub fn MPPlayableContentManager::context(Self) -> MPPlayableContentManagerContext
+#deprecated
 pub fn MPPlayableContentManager::data_source(Self) -> MPPlayableContentDataSource?
+#deprecated
 pub fn MPPlayableContentManager::debug_description() -> String?
+#deprecated
 pub fn MPPlayableContentManager::delegate(Self) -> MPPlayableContentDelegate?
+#deprecated
 pub fn MPPlayableContentManager::description() -> String?
+#deprecated
 pub fn MPPlayableContentManager::end_updates(Self) -> Unit
 pub fn MPPlayableContentManager::equal(Self, Self) -> Bool
 pub fn MPPlayableContentManager::from_object(@Objc2Runtime.Object) -> Self
+#deprecated
 pub fn MPPlayableContentManager::hash() -> UInt64
 pub fn MPPlayableContentManager::hash_combine(Self, Hasher) -> Unit
+#deprecated
 pub fn MPPlayableContentManager::init(Self) -> Self
+#deprecated
 pub fn MPPlayableContentManager::initialize() -> Unit
+#deprecated
 pub fn MPPlayableContentManager::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+#deprecated
 pub fn MPPlayableContentManager::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+#deprecated
 pub fn MPPlayableContentManager::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+#deprecated
 pub fn[S : @Foundation.ToNSString] MPPlayableContentManager::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+#deprecated
 pub fn MPPlayableContentManager::load() -> Unit
+#deprecated
 pub fn MPPlayableContentManager::new() -> Self
 pub fn MPPlayableContentManager::not_equal(Self, Self) -> Bool
+#deprecated
 pub fn MPPlayableContentManager::now_playing_identifiers(Self) -> @Foundation.NSArrayOf[@Foundation.NSString]
 pub fn MPPlayableContentManager::output(Self, &Logger) -> Unit
+#deprecated
 pub fn MPPlayableContentManager::reload_data(Self) -> Unit
+#deprecated
 pub fn MPPlayableContentManager::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+#deprecated
 pub fn MPPlayableContentManager::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+#deprecated
 pub fn MPPlayableContentManager::set_data_source(Self, MPPlayableContentDataSource?) -> Unit
+#deprecated
 pub fn MPPlayableContentManager::set_delegate(Self, MPPlayableContentDelegate?) -> Unit
+#deprecated
 pub fn[S : @Foundation.ToNSString] MPPlayableContentManager::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+#deprecated
 pub fn MPPlayableContentManager::set_now_playing_identifiers(Self, @Foundation.NSArrayOf[@Foundation.NSString]) -> Unit
+#deprecated
 pub fn MPPlayableContentManager::set_version(Int64) -> Unit
+#deprecated
 pub fn MPPlayableContentManager::shared_content_manager() -> Self
 pub fn MPPlayableContentManager::static_class() -> @Objc2Runtime.Class?
+#deprecated
 pub fn MPPlayableContentManager::superclass() -> @Objc2Runtime.Class
 pub fn MPPlayableContentManager::tap(Self, (Self) -> Unit) -> Self
 pub fn MPPlayableContentManager::to_string(Self) -> String
+#deprecated
 pub fn MPPlayableContentManager::use_stored_accessor() -> Bool
+#deprecated
 pub fn MPPlayableContentManager::version() -> Int64
 pub impl Eq for MPPlayableContentManager
 pub impl Hash for MPPlayableContentManager
@@ -3749,50 +4047,82 @@ pub impl IsMPPlayableContentManager for MPPlayableContentManager
 pub impl @Objc2Runtime.ObjCObject for MPPlayableContentManager
 
 pub struct MPPlayableContentManagerContext(@Objc2Runtime.Object)
+#deprecated
 pub fn MPPlayableContentManagerContext::access_instance_variables_directly() -> Bool
 pub fn MPPlayableContentManagerContext::adopt(@Objc2Runtime.NullableObject) -> Self?
+#deprecated
 pub fn MPPlayableContentManagerContext::alloc() -> Self
 pub fn MPPlayableContentManagerContext::as_mpplayablecontentmanagercontext(Self) -> Self
 pub fn MPPlayableContentManagerContext::as_nsobject(Self) -> @Foundation.NSObject
 pub fn MPPlayableContentManagerContext::as_object(Self) -> @Objc2Runtime.Object
+#deprecated
 pub fn[S : @Foundation.ToNSString] MPPlayableContentManagerContext::automatically_notifies_observers_for_key(S) -> Bool
+#deprecated
 pub fn MPPlayableContentManagerContext::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+#deprecated
 pub fn MPPlayableContentManagerContext::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
 pub fn[S : @Objc2Runtime.ObjCObject] MPPlayableContentManagerContext::cast(S) -> Self?
+#deprecated
 pub fn MPPlayableContentManagerContext::class() -> @Objc2Runtime.Class
+#deprecated
 pub fn MPPlayableContentManagerContext::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+#deprecated
 pub fn MPPlayableContentManagerContext::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+#deprecated
 pub fn MPPlayableContentManagerContext::conforms_to_protocol(@Foundation.NSObject) -> Bool
+#deprecated
 pub fn MPPlayableContentManagerContext::content_limits_enabled(Self) -> Bool
+#deprecated
 pub fn MPPlayableContentManagerContext::content_limits_enforced(Self) -> Bool
+#deprecated
 pub fn MPPlayableContentManagerContext::debug_description() -> String?
+#deprecated
 pub fn MPPlayableContentManagerContext::description() -> String?
+#deprecated
 pub fn MPPlayableContentManagerContext::endpoint_available(Self) -> Bool
+#deprecated
 pub fn MPPlayableContentManagerContext::enforced_content_items_count(Self) -> Int64
+#deprecated
 pub fn MPPlayableContentManagerContext::enforced_content_tree_depth(Self) -> Int64
 pub fn MPPlayableContentManagerContext::equal(Self, Self) -> Bool
 pub fn MPPlayableContentManagerContext::from_object(@Objc2Runtime.Object) -> Self
+#deprecated
 pub fn MPPlayableContentManagerContext::hash() -> UInt64
 pub fn MPPlayableContentManagerContext::hash_combine(Self, Hasher) -> Unit
+#deprecated
 pub fn MPPlayableContentManagerContext::init(Self) -> Self
+#deprecated
 pub fn MPPlayableContentManagerContext::initialize() -> Unit
+#deprecated
 pub fn MPPlayableContentManagerContext::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+#deprecated
 pub fn MPPlayableContentManagerContext::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+#deprecated
 pub fn MPPlayableContentManagerContext::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+#deprecated
 pub fn[S : @Foundation.ToNSString] MPPlayableContentManagerContext::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+#deprecated
 pub fn MPPlayableContentManagerContext::load() -> Unit
+#deprecated
 pub fn MPPlayableContentManagerContext::new() -> Self
 pub fn MPPlayableContentManagerContext::not_equal(Self, Self) -> Bool
 pub fn MPPlayableContentManagerContext::output(Self, &Logger) -> Unit
+#deprecated
 pub fn MPPlayableContentManagerContext::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+#deprecated
 pub fn MPPlayableContentManagerContext::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+#deprecated
 pub fn[S : @Foundation.ToNSString] MPPlayableContentManagerContext::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+#deprecated
 pub fn MPPlayableContentManagerContext::set_version(Int64) -> Unit
 pub fn MPPlayableContentManagerContext::static_class() -> @Objc2Runtime.Class?
+#deprecated
 pub fn MPPlayableContentManagerContext::superclass() -> @Objc2Runtime.Class
 pub fn MPPlayableContentManagerContext::tap(Self, (Self) -> Unit) -> Self
 pub fn MPPlayableContentManagerContext::to_string(Self) -> String
+#deprecated
 pub fn MPPlayableContentManagerContext::use_stored_accessor() -> Bool
+#deprecated
 pub fn MPPlayableContentManagerContext::version() -> Int64
 pub impl Eq for MPPlayableContentManagerContext
 pub impl Hash for MPPlayableContentManagerContext
@@ -4343,50 +4673,82 @@ pub impl IsMPSystemMusicPlayerController for MPSystemMusicPlayerController
 pub impl @Objc2Runtime.ObjCObject for MPSystemMusicPlayerController
 
 pub struct MPTimedMetadata(@Objc2Runtime.Object)
+#deprecated
 pub fn MPTimedMetadata::access_instance_variables_directly() -> Bool
 pub fn MPTimedMetadata::adopt(@Objc2Runtime.NullableObject) -> Self?
+#deprecated
 pub fn MPTimedMetadata::all_metadata(Self) -> @Foundation.NSDictionary?
+#deprecated
 pub fn MPTimedMetadata::alloc() -> Self
 pub fn MPTimedMetadata::as_mptimedmetadata(Self) -> Self
 pub fn MPTimedMetadata::as_nsobject(Self) -> @Foundation.NSObject
 pub fn MPTimedMetadata::as_object(Self) -> @Objc2Runtime.Object
+#deprecated
 pub fn[S : @Foundation.ToNSString] MPTimedMetadata::automatically_notifies_observers_for_key(S) -> Bool
+#deprecated
 pub fn MPTimedMetadata::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+#deprecated
 pub fn MPTimedMetadata::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
 pub fn[S : @Objc2Runtime.ObjCObject] MPTimedMetadata::cast(S) -> Self?
+#deprecated
 pub fn MPTimedMetadata::class() -> @Objc2Runtime.Class
+#deprecated
 pub fn MPTimedMetadata::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+#deprecated
 pub fn MPTimedMetadata::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+#deprecated
 pub fn MPTimedMetadata::conforms_to_protocol(@Foundation.NSObject) -> Bool
+#deprecated
 pub fn MPTimedMetadata::debug_description() -> String?
+#deprecated
 pub fn MPTimedMetadata::description() -> String?
 pub fn MPTimedMetadata::equal(Self, Self) -> Bool
 pub fn MPTimedMetadata::from_object(@Objc2Runtime.Object) -> Self
+#deprecated
 pub fn MPTimedMetadata::hash() -> UInt64
 pub fn MPTimedMetadata::hash_combine(Self, Hasher) -> Unit
+#deprecated
 pub fn MPTimedMetadata::init(Self) -> Self
+#deprecated
 pub fn MPTimedMetadata::initialize() -> Unit
+#deprecated
 pub fn MPTimedMetadata::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+#deprecated
 pub fn MPTimedMetadata::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+#deprecated
 pub fn MPTimedMetadata::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+#deprecated
 pub fn MPTimedMetadata::key(Self) -> String?
+#deprecated
 pub fn[S : @Foundation.ToNSString] MPTimedMetadata::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+#deprecated
 pub fn MPTimedMetadata::keyspace(Self) -> String?
+#deprecated
 pub fn MPTimedMetadata::load() -> Unit
+#deprecated
 pub fn MPTimedMetadata::new() -> Self
 pub fn MPTimedMetadata::not_equal(Self, Self) -> Bool
 pub fn MPTimedMetadata::output(Self, &Logger) -> Unit
+#deprecated
 pub fn MPTimedMetadata::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+#deprecated
 pub fn MPTimedMetadata::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+#deprecated
 pub fn[S : @Foundation.ToNSString] MPTimedMetadata::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+#deprecated
 pub fn MPTimedMetadata::set_version(Int64) -> Unit
 pub fn MPTimedMetadata::static_class() -> @Objc2Runtime.Class?
+#deprecated
 pub fn MPTimedMetadata::superclass() -> @Objc2Runtime.Class
 pub fn MPTimedMetadata::tap(Self, (Self) -> Unit) -> Self
+#deprecated
 pub fn MPTimedMetadata::timestamp(Self) -> Double
 pub fn MPTimedMetadata::to_string(Self) -> String
+#deprecated
 pub fn MPTimedMetadata::use_stored_accessor() -> Bool
+#deprecated
 pub fn MPTimedMetadata::value(Self) -> @Foundation.NSObject?
+#deprecated
 pub fn MPTimedMetadata::version() -> Int64
 pub impl Eq for MPTimedMetadata
 pub impl Hash for MPTimedMetadata
@@ -4424,6 +4786,7 @@ pub fn MPVolumeView::appearance_for_trait_collection(@UIKit.UITraitCollection) -
 pub fn MPVolumeView::appearance_for_trait_collection_when_contained_in_instances_of_classes(@UIKit.UITraitCollection, @Foundation.NSArray) -> Self
 pub fn MPVolumeView::appearance_when_contained_in_instances_of_classes(@Foundation.NSArray) -> Self
 pub fn MPVolumeView::are_animations_enabled() -> Bool
+#deprecated
 pub fn MPVolumeView::are_wireless_routes_available(Self) -> Bool
 pub fn MPVolumeView::as_mpvolumeview(Self) -> Self
 pub fn MPVolumeView::as_nscoding(Self) -> @Foundation.NSCoding
@@ -4456,6 +4819,7 @@ pub fn MPVolumeView::initialize() -> Unit
 pub fn MPVolumeView::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
 pub fn MPVolumeView::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
 pub fn MPVolumeView::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+#deprecated
 pub fn MPVolumeView::is_wireless_route_active(Self) -> Bool
 pub fn[S : @Foundation.ToNSString] MPVolumeView::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
 pub fn MPVolumeView::layer_class() -> @Objc2Runtime.Class
@@ -4479,7 +4843,9 @@ pub fn MPVolumeView::perform_without_animation_raw(@Objc2Runtime.Block) -> Unit
 pub fn MPVolumeView::requires_constraint_based_layout() -> Bool
 pub fn MPVolumeView::resolve_class_method(@Objc2Runtime.Sel) -> Bool
 pub fn MPVolumeView::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+#deprecated
 pub fn MPVolumeView::route_button_image_for_state(Self, @Objc2Runtime.Bitflags[@UIKit.UIControlState]) -> @UIKit.UIImage?
+#deprecated
 pub fn MPVolumeView::route_button_rect_for_bounds(Self, @CoreFoundation.CGRect) -> @CoreFoundation.CGRect
 pub fn MPVolumeView::set_animation_begins_from_current_state(Bool) -> Unit
 pub fn MPVolumeView::set_animation_curve(@UIKit.UIViewAnimationCurve) -> Unit
@@ -4496,12 +4862,16 @@ pub fn MPVolumeView::set_animations_enabled(Bool) -> Unit
 pub fn[S : @Foundation.ToNSString] MPVolumeView::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
 pub fn MPVolumeView::set_maximum_volume_slider_image(Self, image? : @UIKit.UIImage, for_state? : @Objc2Runtime.Bitflags[@UIKit.UIControlState]) -> Unit
 pub fn MPVolumeView::set_minimum_volume_slider_image(Self, image? : @UIKit.UIImage, for_state? : @Objc2Runtime.Bitflags[@UIKit.UIControlState]) -> Unit
+#deprecated
 pub fn MPVolumeView::set_route_button_image(Self, image? : @UIKit.UIImage, for_state? : @Objc2Runtime.Bitflags[@UIKit.UIControlState]) -> Unit
+#deprecated
 pub fn MPVolumeView::set_shows_route_button(Self, Bool) -> Unit
 pub fn MPVolumeView::set_shows_volume_slider(Self, Bool) -> Unit
 pub fn MPVolumeView::set_version(Int64) -> Unit
 pub fn MPVolumeView::set_volume_thumb_image(Self, image? : @UIKit.UIImage, for_state? : @Objc2Runtime.Bitflags[@UIKit.UIControlState]) -> Unit
+#deprecated
 pub fn MPVolumeView::set_volume_warning_slider_image(Self, @UIKit.UIImage?) -> Unit
+#deprecated
 pub fn MPVolumeView::shows_route_button(Self) -> Bool
 pub fn MPVolumeView::shows_volume_slider(Self) -> Bool
 pub fn MPVolumeView::static_class() -> @Objc2Runtime.Class?
@@ -4521,6 +4891,7 @@ pub fn MPVolumeView::version() -> Int64
 pub fn MPVolumeView::volume_slider_rect_for_bounds(Self, @CoreFoundation.CGRect) -> @CoreFoundation.CGRect
 pub fn MPVolumeView::volume_thumb_image_for_state(Self, @Objc2Runtime.Bitflags[@UIKit.UIControlState]) -> @UIKit.UIImage?
 pub fn MPVolumeView::volume_thumb_rect_for_bounds(Self, @CoreFoundation.CGRect, volume_slider_rect~ : @CoreFoundation.CGRect, value~ : Double) -> @CoreFoundation.CGRect
+#deprecated
 pub fn MPVolumeView::volume_warning_slider_image(Self) -> @UIKit.UIImage?
 pub impl Eq for MPVolumeView
 pub impl Hash for MPVolumeView

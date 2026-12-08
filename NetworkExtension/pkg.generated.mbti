@@ -611,7 +611,9 @@ pub fn NEAppProxyFlow::meta_data(Self) -> NEFlowMetaData
 pub fn NEAppProxyFlow::network_interface(Self) -> @Foundation.NSObject?
 pub fn NEAppProxyFlow::new() -> Self
 pub fn NEAppProxyFlow::not_equal(Self, Self) -> Bool
+#deprecated
 pub fn NEAppProxyFlow::open_with_local_endpoint(Self, NWHostEndpoint?, (@Objc2Runtime.CocoaError?) -> Unit) -> Unit
+#deprecated
 pub async fn NEAppProxyFlow::open_with_local_endpoint_async(Self, NWHostEndpoint?) -> Unit raise @Objc2Runtime.CocoaError
 pub fn NEAppProxyFlow::open_with_local_endpoint_raw(Self, NWHostEndpoint?, @Objc2Runtime.Block) -> Unit
 pub fn NEAppProxyFlow::open_with_local_flow_endpoint(Self, @Foundation.NSObject?, (@Objc2Runtime.CocoaError?) -> Unit) -> Unit raise @Objc2Runtime.CocoaError
@@ -692,6 +694,7 @@ pub fn NEAppProxyProvider::description() -> String?
 pub fn NEAppProxyProvider::equal(Self, Self) -> Bool
 pub fn NEAppProxyProvider::from_object(@Objc2Runtime.Object) -> Self
 pub fn NEAppProxyProvider::handle_new_flow(Self, NEAppProxyFlow) -> Bool
+#deprecated
 pub fn NEAppProxyProvider::handle_new_udp_flow_initial_remote_endpoint(Self, NEAppProxyUDPFlow, NWEndpoint) -> Bool
 pub fn NEAppProxyProvider::handle_new_udp_flow_initial_remote_flow_endpoint(Self, NEAppProxyUDPFlow, @Foundation.NSObject) -> Bool raise @Objc2Runtime.CocoaError
 pub fn NEAppProxyProvider::handle_new_udp_flow_initial_remote_flow_endpoint_available() -> Bool
@@ -825,6 +828,7 @@ pub fn NEAppProxyTCPFlow::output(Self, &Logger) -> Unit
 pub fn NEAppProxyTCPFlow::read_data(Self, (@Foundation.NSData?, @Objc2Runtime.CocoaError?) -> Unit) -> Unit
 pub async fn NEAppProxyTCPFlow::read_data_async(Self) -> @Foundation.NSData? raise @Objc2Runtime.CocoaError
 pub fn NEAppProxyTCPFlow::read_data_raw(Self, @Objc2Runtime.Block) -> Unit
+#deprecated
 pub fn NEAppProxyTCPFlow::remote_endpoint(Self) -> NWEndpoint
 pub fn NEAppProxyTCPFlow::remote_flow_endpoint(Self) -> @Foundation.NSObject raise @Objc2Runtime.CocoaError
 pub fn NEAppProxyTCPFlow::remote_flow_endpoint_available() -> Bool
@@ -878,18 +882,21 @@ pub fn NEAppProxyUDPFlow::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bo
 pub fn NEAppProxyUDPFlow::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
 pub fn[S : @Foundation.ToNSString] NEAppProxyUDPFlow::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
 pub fn NEAppProxyUDPFlow::load() -> Unit
+#deprecated
 pub fn NEAppProxyUDPFlow::local_endpoint(Self) -> NWEndpoint?
 pub fn NEAppProxyUDPFlow::local_flow_endpoint(Self) -> @Foundation.NSObject? raise @Objc2Runtime.CocoaError
 pub fn NEAppProxyUDPFlow::local_flow_endpoint_available() -> Bool
 pub fn NEAppProxyUDPFlow::new() -> Self
 pub fn NEAppProxyUDPFlow::not_equal(Self, Self) -> Bool
 pub fn NEAppProxyUDPFlow::output(Self, &Logger) -> Unit
+#deprecated
 pub fn NEAppProxyUDPFlow::read_datagrams(Self, (@Foundation.NSArray?, @Foundation.NSArray?, @Objc2Runtime.CocoaError?) -> Unit) -> Unit
 pub fn NEAppProxyUDPFlow::read_datagrams_and_flow_endpoints(Self, (@Foundation.NSArray?, @Objc2Runtime.Object?, @Objc2Runtime.CocoaError?) -> Unit) -> Unit raise @Objc2Runtime.CocoaError
 pub async fn NEAppProxyUDPFlow::read_datagrams_and_flow_endpoints_async(Self) -> (@Foundation.NSArray?, @Foundation.NSObject?) raise @Objc2Runtime.CocoaError
 pub fn NEAppProxyUDPFlow::read_datagrams_and_flow_endpoints_async_available() -> Bool
 pub fn NEAppProxyUDPFlow::read_datagrams_and_flow_endpoints_raw(Self, @Objc2Runtime.Block) -> Unit raise @Objc2Runtime.CocoaError
 pub fn NEAppProxyUDPFlow::read_datagrams_and_flow_endpoints_raw_available() -> Bool
+#deprecated
 pub async fn NEAppProxyUDPFlow::read_datagrams_async(Self) -> (@Foundation.NSArray?, @Foundation.NSArray?) raise @Objc2Runtime.CocoaError
 pub fn NEAppProxyUDPFlow::read_datagrams_raw(Self, @Objc2Runtime.Block) -> Unit
 pub fn NEAppProxyUDPFlow::resolve_class_method(@Objc2Runtime.Sel) -> Bool
@@ -902,7 +909,9 @@ pub fn NEAppProxyUDPFlow::tap(Self, (Self) -> Unit) -> Self
 pub fn NEAppProxyUDPFlow::to_string(Self) -> String
 pub fn NEAppProxyUDPFlow::use_stored_accessor() -> Bool
 pub fn NEAppProxyUDPFlow::version() -> Int64
+#deprecated
 pub fn NEAppProxyUDPFlow::write_datagrams_sent_by_endpoints(Self, @Foundation.NSArrayOf[@Foundation.NSData], @Foundation.NSArrayOf[NWEndpoint], (@Objc2Runtime.CocoaError?) -> Unit) -> Unit
+#deprecated
 pub async fn NEAppProxyUDPFlow::write_datagrams_sent_by_endpoints_async(Self, @Foundation.NSArrayOf[@Foundation.NSData], @Foundation.NSArrayOf[NWEndpoint]) -> Unit raise @Objc2Runtime.CocoaError
 pub fn NEAppProxyUDPFlow::write_datagrams_sent_by_endpoints_raw(Self, @Foundation.NSArrayOf[@Foundation.NSData], @Foundation.NSArrayOf[NWEndpoint], @Objc2Runtime.Block) -> Unit
 pub fn NEAppProxyUDPFlow::write_datagrams_sent_by_flow_endpoints(Self, @Foundation.NSArrayOf[@Foundation.NSData], @Foundation.NSObject, (@Objc2Runtime.CocoaError?) -> Unit) -> Unit raise @Objc2Runtime.CocoaError
@@ -1420,6 +1429,7 @@ pub fn NEDNSProxyProvider::description() -> String?
 pub fn NEDNSProxyProvider::equal(Self, Self) -> Bool
 pub fn NEDNSProxyProvider::from_object(@Objc2Runtime.Object) -> Self
 pub fn NEDNSProxyProvider::handle_new_flow(Self, NEAppProxyFlow) -> Bool
+#deprecated
 pub fn NEDNSProxyProvider::handle_new_udp_flow_initial_remote_endpoint(Self, NEAppProxyUDPFlow, NWEndpoint) -> Bool
 pub fn NEDNSProxyProvider::handle_new_udp_flow_initial_remote_flow_endpoint(Self, NEAppProxyUDPFlow, @Foundation.NSObject) -> Bool raise @Objc2Runtime.CocoaError
 pub fn NEDNSProxyProvider::handle_new_udp_flow_initial_remote_flow_endpoint_available() -> Bool
@@ -3004,12 +3014,14 @@ pub fn NEFilterSocketFlow::instances_respond_to_selector(@Objc2Runtime.Sel) -> B
 pub fn NEFilterSocketFlow::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
 pub fn[S : @Foundation.ToNSString] NEFilterSocketFlow::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
 pub fn NEFilterSocketFlow::load() -> Unit
+#deprecated
 pub fn NEFilterSocketFlow::local_endpoint(Self) -> NWEndpoint?
 pub fn NEFilterSocketFlow::local_flow_endpoint(Self) -> @Foundation.NSObject? raise @Objc2Runtime.CocoaError
 pub fn NEFilterSocketFlow::local_flow_endpoint_available() -> Bool
 pub fn NEFilterSocketFlow::new() -> Self
 pub fn NEFilterSocketFlow::not_equal(Self, Self) -> Bool
 pub fn NEFilterSocketFlow::output(Self, &Logger) -> Unit
+#deprecated
 pub fn NEFilterSocketFlow::remote_endpoint(Self) -> NWEndpoint?
 pub fn NEFilterSocketFlow::remote_flow_endpoint(Self) -> @Foundation.NSObject? raise @Objc2Runtime.CocoaError
 pub fn NEFilterSocketFlow::remote_flow_endpoint_available() -> Bool
@@ -3515,49 +3527,79 @@ pub impl IsNEHotspotHS20Settings for NEHotspotHS20Settings
 pub impl @Objc2Runtime.ObjCObject for NEHotspotHS20Settings
 
 pub struct NEHotspotHelper(@Objc2Runtime.Object)
+#deprecated
 pub fn NEHotspotHelper::access_instance_variables_directly() -> Bool
 pub fn NEHotspotHelper::adopt(@Objc2Runtime.NullableObject) -> Self?
+#deprecated
 pub fn NEHotspotHelper::alloc() -> Self
 pub fn NEHotspotHelper::as_nehotspothelper(Self) -> Self
 pub fn NEHotspotHelper::as_nsobject(Self) -> @Foundation.NSObject
 pub fn NEHotspotHelper::as_object(Self) -> @Objc2Runtime.Object
+#deprecated
 pub fn[S : @Foundation.ToNSString] NEHotspotHelper::automatically_notifies_observers_for_key(S) -> Bool
+#deprecated
 pub fn NEHotspotHelper::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+#deprecated
 pub fn NEHotspotHelper::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
 pub fn[S : @Objc2Runtime.ObjCObject] NEHotspotHelper::cast(S) -> Self?
+#deprecated
 pub fn NEHotspotHelper::class() -> @Objc2Runtime.Class
+#deprecated
 pub fn NEHotspotHelper::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+#deprecated
 pub fn NEHotspotHelper::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+#deprecated
 pub fn NEHotspotHelper::conforms_to_protocol(@Foundation.NSObject) -> Bool
+#deprecated
 pub fn NEHotspotHelper::debug_description() -> String?
+#deprecated
 pub fn NEHotspotHelper::description() -> String?
 pub fn NEHotspotHelper::equal(Self, Self) -> Bool
 pub fn NEHotspotHelper::from_object(@Objc2Runtime.Object) -> Self
+#deprecated
 pub fn NEHotspotHelper::hash() -> UInt64
 pub fn NEHotspotHelper::hash_combine(Self, Hasher) -> Unit
+#deprecated
 pub fn NEHotspotHelper::init(Self) -> Self
+#deprecated
 pub fn NEHotspotHelper::initialize() -> Unit
+#deprecated
 pub fn NEHotspotHelper::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+#deprecated
 pub fn NEHotspotHelper::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+#deprecated
 pub fn NEHotspotHelper::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+#deprecated
 pub fn[S : @Foundation.ToNSString] NEHotspotHelper::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+#deprecated
 pub fn NEHotspotHelper::load() -> Unit
+#deprecated
 pub fn NEHotspotHelper::logoff(NEHotspotNetwork) -> Bool
+#deprecated
 pub fn NEHotspotHelper::new() -> Self
 pub fn NEHotspotHelper::not_equal(Self, Self) -> Bool
 pub fn NEHotspotHelper::output(Self, &Logger) -> Unit
+#deprecated
 pub fn NEHotspotHelper::register_with_options(@Foundation.NSDictionaryOf[@Foundation.NSString, @Foundation.NSObject]?, queue~ : @Dispatch.DispatchQueue, handler~ : (NEHotspotHelperCommand) -> Unit) -> Bool
 pub fn NEHotspotHelper::register_with_options_raw(@Foundation.NSDictionaryOf[@Foundation.NSString, @Foundation.NSObject]?, queue~ : @Dispatch.DispatchQueue, handler~ : @Objc2Runtime.Block) -> Bool
+#deprecated
 pub fn NEHotspotHelper::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+#deprecated
 pub fn NEHotspotHelper::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+#deprecated
 pub fn[S : @Foundation.ToNSString] NEHotspotHelper::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+#deprecated
 pub fn NEHotspotHelper::set_version(Int64) -> Unit
 pub fn NEHotspotHelper::static_class() -> @Objc2Runtime.Class?
+#deprecated
 pub fn NEHotspotHelper::superclass() -> @Objc2Runtime.Class
+#deprecated
 pub fn NEHotspotHelper::supported_network_interfaces() -> @Foundation.NSArray?
 pub fn NEHotspotHelper::tap(Self, (Self) -> Unit) -> Self
 pub fn NEHotspotHelper::to_string(Self) -> String
+#deprecated
 pub fn NEHotspotHelper::use_stored_accessor() -> Bool
+#deprecated
 pub fn NEHotspotHelper::version() -> Int64
 pub impl Eq for NEHotspotHelper
 pub impl Hash for NEHotspotHelper
@@ -3583,7 +3625,9 @@ pub fn NEHotspotHelperCommand::class_for_keyed_unarchiver() -> @Objc2Runtime.Cla
 pub fn NEHotspotHelperCommand::command_type(Self) -> NEHotspotHelperCommandType
 pub fn NEHotspotHelperCommand::conforms_to_protocol(@Foundation.NSObject) -> Bool
 pub fn NEHotspotHelperCommand::create_response(Self, NEHotspotHelperResult) -> NEHotspotHelperResponse
+#deprecated
 pub fn NEHotspotHelperCommand::create_tcp_connection(Self, NWEndpoint) -> NWTCPConnection
+#deprecated
 pub fn NEHotspotHelperCommand::create_udp_session(Self, NWEndpoint) -> NWUDPSession
 pub fn NEHotspotHelperCommand::debug_description() -> String?
 pub fn NEHotspotHelperCommand::description() -> String?
@@ -3686,6 +3730,7 @@ pub fn NEHotspotHelperResponse::class_fallbacks_for_keyed_archiver() -> @Foundat
 pub fn NEHotspotHelperResponse::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
 pub fn NEHotspotHelperResponse::conforms_to_protocol(@Foundation.NSObject) -> Bool
 pub fn NEHotspotHelperResponse::debug_description() -> String?
+#deprecated
 pub fn NEHotspotHelperResponse::deliver(Self) -> Unit
 pub fn NEHotspotHelperResponse::description() -> String?
 pub fn NEHotspotHelperResponse::equal(Self, Self) -> Bool
@@ -4090,12 +4135,15 @@ pub fn NENetworkRule::from_object(@Objc2Runtime.Object) -> Self
 pub fn NENetworkRule::hash() -> UInt64
 pub fn NENetworkRule::hash_combine(Self, Hasher) -> Unit
 pub fn NENetworkRule::init(Self) -> Self
+#deprecated
 pub fn NENetworkRule::init_with_destination_host(Self, NWHostEndpoint, protocol~ : NENetworkRuleProtocol) -> Self
 pub fn NENetworkRule::init_with_destination_host_endpoint(Self, @Foundation.NSObject, protocol~ : NENetworkRuleProtocol) -> Self raise @Objc2Runtime.CocoaError
 pub fn NENetworkRule::init_with_destination_host_endpoint_available() -> Bool
+#deprecated
 pub fn NENetworkRule::init_with_destination_network(Self, NWHostEndpoint, prefix~ : UInt64, protocol~ : NENetworkRuleProtocol) -> Self
 pub fn NENetworkRule::init_with_destination_network_endpoint(Self, @Foundation.NSObject, prefix~ : UInt64, protocol~ : NENetworkRuleProtocol) -> Self raise @Objc2Runtime.CocoaError
 pub fn NENetworkRule::init_with_destination_network_endpoint_available() -> Bool
+#deprecated
 pub fn NENetworkRule::init_with_remote_network(Self, NWHostEndpoint?, remote_prefix~ : UInt64, local_network~ : NWHostEndpoint?, local_prefix~ : UInt64, protocol~ : NENetworkRuleProtocol, direction~ : NETrafficDirection) -> Self
 pub fn NENetworkRule::init_with_remote_network_endpoint(Self, @Foundation.NSObject?, remote_prefix~ : UInt64, local_network_endpoint~ : @Foundation.NSObject?, local_prefix~ : UInt64, protocol~ : NENetworkRuleProtocol, direction~ : NETrafficDirection) -> Self raise @Objc2Runtime.CocoaError
 pub fn NENetworkRule::init_with_remote_network_endpoint_available() -> Bool
@@ -4106,11 +4154,13 @@ pub fn NENetworkRule::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
 pub fn[S : @Foundation.ToNSString] NENetworkRule::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
 pub fn NENetworkRule::load() -> Unit
 pub fn NENetworkRule::match_direction(Self) -> NETrafficDirection
+#deprecated
 pub fn NENetworkRule::match_local_network(Self) -> NWHostEndpoint?
 pub fn NENetworkRule::match_local_network_endpoint(Self) -> @Foundation.NSObject? raise @Objc2Runtime.CocoaError
 pub fn NENetworkRule::match_local_network_endpoint_available() -> Bool
 pub fn NENetworkRule::match_local_prefix(Self) -> UInt64
 pub fn NENetworkRule::match_protocol(Self) -> NENetworkRuleProtocol
+#deprecated
 pub fn NENetworkRule::match_remote_endpoint(Self) -> NWHostEndpoint?
 pub fn NENetworkRule::match_remote_host_or_network_endpoint(Self) -> @Foundation.NSObject? raise @Objc2Runtime.CocoaError
 pub fn NENetworkRule::match_remote_host_or_network_endpoint_available() -> Bool
@@ -4709,7 +4759,9 @@ pub fn NEPacketTunnelProvider::class() -> @Objc2Runtime.Class
 pub fn NEPacketTunnelProvider::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
 pub fn NEPacketTunnelProvider::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
 pub fn NEPacketTunnelProvider::conforms_to_protocol(@Foundation.NSObject) -> Bool
+#deprecated
 pub fn NEPacketTunnelProvider::create_tcp_connection_through_tunnel_to_endpoint(Self, NWEndpoint, enable_tls~ : Bool, tls_parameters? : NWTLSParameters, delegate? : @Foundation.NSObject) -> NWTCPConnection
+#deprecated
 pub fn NEPacketTunnelProvider::create_udp_session_through_tunnel_to_endpoint(Self, NWEndpoint, from_endpoint? : NWHostEndpoint) -> NWUDPSession
 pub fn NEPacketTunnelProvider::debug_description() -> String?
 pub fn NEPacketTunnelProvider::description() -> String?
@@ -4827,11 +4879,15 @@ pub fn NEProvider::class() -> @Objc2Runtime.Class
 pub fn NEProvider::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
 pub fn NEProvider::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
 pub fn NEProvider::conforms_to_protocol(@Foundation.NSObject) -> Bool
+#deprecated
 pub fn NEProvider::create_tcp_connection_to_endpoint(Self, NWEndpoint, enable_tls~ : Bool, tls_parameters? : NWTLSParameters, delegate? : @Foundation.NSObject) -> NWTCPConnection
+#deprecated
 pub fn NEProvider::create_udp_session_to_endpoint(Self, NWEndpoint, from_endpoint? : NWHostEndpoint) -> NWUDPSession
 pub fn NEProvider::debug_description() -> String?
+#deprecated
 pub fn NEProvider::default_path(Self) -> NWPath?
 pub fn NEProvider::description() -> String?
+#deprecated
 pub fn[S : @Foundation.ToNSString] NEProvider::display_message(Self, S, (Bool) -> Unit) -> Unit
 pub async fn[S : @Foundation.ToNSString] NEProvider::display_message_async(Self, S) -> Bool raise @Objc2Runtime.CocoaError
 pub fn[S : @Foundation.ToNSString] NEProvider::display_message_raw(Self, S, @Objc2Runtime.Block) -> Unit
@@ -6359,6 +6415,7 @@ pub fn NEVPNManager::new() -> Self
 pub fn NEVPNManager::not_equal(Self, Self) -> Bool
 pub fn NEVPNManager::on_demand_rules(Self) -> @Foundation.NSArrayOf[NEOnDemandRule]?
 pub fn NEVPNManager::output(Self, &Logger) -> Unit
+#deprecated
 pub fn NEVPNManager::protocol(Self) -> NEVPNProtocol?
 pub fn NEVPNManager::protocol_configuration(Self) -> NEVPNProtocol?
 pub fn NEVPNManager::remove_from_preferences(Self, (@Objc2Runtime.CocoaError?) -> Unit) -> Unit
@@ -6375,6 +6432,7 @@ pub fn[S : @Foundation.ToNSString] NEVPNManager::set_keys(@Foundation.NSArray, t
 pub fn NEVPNManager::set_localized_description(Self, @Foundation.NSString?) -> Unit
 pub fn NEVPNManager::set_on_demand_enabled(Self, Bool) -> Unit
 pub fn NEVPNManager::set_on_demand_rules(Self, @Foundation.NSArrayOf[NEOnDemandRule]?) -> Unit
+#deprecated
 pub fn NEVPNManager::set_protocol(Self, NEVPNProtocol?) -> Unit
 pub fn NEVPNManager::set_protocol_configuration(Self, NEVPNProtocol?) -> Unit
 pub fn NEVPNManager::set_version(Int64) -> Unit
@@ -6656,52 +6714,84 @@ pub impl Show for NEVPNStatus
 pub impl @Objc2Runtime.CEnum for NEVPNStatus
 
 pub struct NWBonjourServiceEndpoint(@Objc2Runtime.Object)
+#deprecated
 pub fn NWBonjourServiceEndpoint::access_instance_variables_directly() -> Bool
 pub fn NWBonjourServiceEndpoint::adopt(@Objc2Runtime.NullableObject) -> Self?
+#deprecated
 pub fn NWBonjourServiceEndpoint::alloc() -> Self
 pub fn NWBonjourServiceEndpoint::as_nsobject(Self) -> @Foundation.NSObject
 pub fn NWBonjourServiceEndpoint::as_nssecurecoding(Self) -> @Foundation.NSSecureCoding
 pub fn NWBonjourServiceEndpoint::as_nwbonjourserviceendpoint(Self) -> Self
 pub fn NWBonjourServiceEndpoint::as_nwendpoint(Self) -> NWEndpoint
 pub fn NWBonjourServiceEndpoint::as_object(Self) -> @Objc2Runtime.Object
+#deprecated
 pub fn[S : @Foundation.ToNSString] NWBonjourServiceEndpoint::automatically_notifies_observers_for_key(S) -> Bool
+#deprecated
 pub fn NWBonjourServiceEndpoint::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+#deprecated
 pub fn NWBonjourServiceEndpoint::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
 pub fn[S : @Objc2Runtime.ObjCObject] NWBonjourServiceEndpoint::cast(S) -> Self?
+#deprecated
 pub fn NWBonjourServiceEndpoint::class() -> @Objc2Runtime.Class
+#deprecated
 pub fn NWBonjourServiceEndpoint::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+#deprecated
 pub fn NWBonjourServiceEndpoint::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+#deprecated
 pub fn NWBonjourServiceEndpoint::conforms_to_protocol(@Foundation.NSObject) -> Bool
+#deprecated
 pub fn NWBonjourServiceEndpoint::debug_description() -> String?
+#deprecated
 pub fn NWBonjourServiceEndpoint::description() -> String?
+#deprecated
 pub fn NWBonjourServiceEndpoint::domain(Self) -> String
+#deprecated
 pub fn[S : @Foundation.ToNSString, S2 : @Foundation.ToNSString, S3 : @Foundation.ToNSString] NWBonjourServiceEndpoint::endpoint_with_name(S, type_~ : S2, domain~ : S3) -> Self
 pub fn NWBonjourServiceEndpoint::equal(Self, Self) -> Bool
 pub fn NWBonjourServiceEndpoint::from_object(@Objc2Runtime.Object) -> Self
+#deprecated
 pub fn NWBonjourServiceEndpoint::hash() -> UInt64
 pub fn NWBonjourServiceEndpoint::hash_combine(Self, Hasher) -> Unit
+#deprecated
 pub fn NWBonjourServiceEndpoint::init(Self) -> Self
+#deprecated
 pub fn NWBonjourServiceEndpoint::initialize() -> Unit
+#deprecated
 pub fn NWBonjourServiceEndpoint::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+#deprecated
 pub fn NWBonjourServiceEndpoint::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+#deprecated
 pub fn NWBonjourServiceEndpoint::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+#deprecated
 pub fn[S : @Foundation.ToNSString] NWBonjourServiceEndpoint::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+#deprecated
 pub fn NWBonjourServiceEndpoint::load() -> Unit
+#deprecated
 pub fn NWBonjourServiceEndpoint::name(Self) -> String
+#deprecated
 pub fn NWBonjourServiceEndpoint::new() -> Self
 pub fn NWBonjourServiceEndpoint::not_equal(Self, Self) -> Bool
 pub fn NWBonjourServiceEndpoint::output(Self, &Logger) -> Unit
+#deprecated
 pub fn NWBonjourServiceEndpoint::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+#deprecated
 pub fn NWBonjourServiceEndpoint::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+#deprecated
 pub fn[S : @Foundation.ToNSString] NWBonjourServiceEndpoint::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+#deprecated
 pub fn NWBonjourServiceEndpoint::set_version(Int64) -> Unit
 pub fn NWBonjourServiceEndpoint::static_class() -> @Objc2Runtime.Class?
+#deprecated
 pub fn NWBonjourServiceEndpoint::superclass() -> @Objc2Runtime.Class
+#deprecated
 pub fn NWBonjourServiceEndpoint::supports_secure_coding() -> Bool
 pub fn NWBonjourServiceEndpoint::tap(Self, (Self) -> Unit) -> Self
 pub fn NWBonjourServiceEndpoint::to_string(Self) -> String
+#deprecated
 pub fn NWBonjourServiceEndpoint::type_(Self) -> String
+#deprecated
 pub fn NWBonjourServiceEndpoint::use_stored_accessor() -> Bool
+#deprecated
 pub fn NWBonjourServiceEndpoint::version() -> Int64
 pub impl Eq for NWBonjourServiceEndpoint
 pub impl Hash for NWBonjourServiceEndpoint
@@ -6712,47 +6802,75 @@ pub impl IsNWEndpoint for NWBonjourServiceEndpoint
 pub impl @Objc2Runtime.ObjCObject for NWBonjourServiceEndpoint
 
 pub struct NWEndpoint(@Objc2Runtime.Object)
+#deprecated
 pub fn NWEndpoint::access_instance_variables_directly() -> Bool
 pub fn NWEndpoint::adopt(@Objc2Runtime.NullableObject) -> Self?
+#deprecated
 pub fn NWEndpoint::alloc() -> Self
 pub fn NWEndpoint::as_nsobject(Self) -> @Foundation.NSObject
 pub fn NWEndpoint::as_nssecurecoding(Self) -> @Foundation.NSSecureCoding
 pub fn NWEndpoint::as_nwendpoint(Self) -> Self
 pub fn NWEndpoint::as_object(Self) -> @Objc2Runtime.Object
+#deprecated
 pub fn[S : @Foundation.ToNSString] NWEndpoint::automatically_notifies_observers_for_key(S) -> Bool
+#deprecated
 pub fn NWEndpoint::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+#deprecated
 pub fn NWEndpoint::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
 pub fn[S : @Objc2Runtime.ObjCObject] NWEndpoint::cast(S) -> Self?
+#deprecated
 pub fn NWEndpoint::class() -> @Objc2Runtime.Class
+#deprecated
 pub fn NWEndpoint::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+#deprecated
 pub fn NWEndpoint::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+#deprecated
 pub fn NWEndpoint::conforms_to_protocol(@Foundation.NSObject) -> Bool
+#deprecated
 pub fn NWEndpoint::debug_description() -> String?
+#deprecated
 pub fn NWEndpoint::description() -> String?
 pub fn NWEndpoint::equal(Self, Self) -> Bool
 pub fn NWEndpoint::from_object(@Objc2Runtime.Object) -> Self
+#deprecated
 pub fn NWEndpoint::hash() -> UInt64
 pub fn NWEndpoint::hash_combine(Self, Hasher) -> Unit
+#deprecated
 pub fn NWEndpoint::init(Self) -> Self
+#deprecated
 pub fn NWEndpoint::initialize() -> Unit
+#deprecated
 pub fn NWEndpoint::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+#deprecated
 pub fn NWEndpoint::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+#deprecated
 pub fn NWEndpoint::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+#deprecated
 pub fn[S : @Foundation.ToNSString] NWEndpoint::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+#deprecated
 pub fn NWEndpoint::load() -> Unit
+#deprecated
 pub fn NWEndpoint::new() -> Self
 pub fn NWEndpoint::not_equal(Self, Self) -> Bool
 pub fn NWEndpoint::output(Self, &Logger) -> Unit
+#deprecated
 pub fn NWEndpoint::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+#deprecated
 pub fn NWEndpoint::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+#deprecated
 pub fn[S : @Foundation.ToNSString] NWEndpoint::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+#deprecated
 pub fn NWEndpoint::set_version(Int64) -> Unit
 pub fn NWEndpoint::static_class() -> @Objc2Runtime.Class?
+#deprecated
 pub fn NWEndpoint::superclass() -> @Objc2Runtime.Class
+#deprecated
 pub fn NWEndpoint::supports_secure_coding() -> Bool
 pub fn NWEndpoint::tap(Self, (Self) -> Unit) -> Self
 pub fn NWEndpoint::to_string(Self) -> String
+#deprecated
 pub fn NWEndpoint::use_stored_accessor() -> Bool
+#deprecated
 pub fn NWEndpoint::version() -> Int64
 pub impl Eq for NWEndpoint
 pub impl Hash for NWEndpoint
@@ -6762,51 +6880,82 @@ pub impl IsNWEndpoint for NWEndpoint
 pub impl @Objc2Runtime.ObjCObject for NWEndpoint
 
 pub struct NWHostEndpoint(@Objc2Runtime.Object)
+#deprecated
 pub fn NWHostEndpoint::access_instance_variables_directly() -> Bool
 pub fn NWHostEndpoint::adopt(@Objc2Runtime.NullableObject) -> Self?
+#deprecated
 pub fn NWHostEndpoint::alloc() -> Self
 pub fn NWHostEndpoint::as_nsobject(Self) -> @Foundation.NSObject
 pub fn NWHostEndpoint::as_nssecurecoding(Self) -> @Foundation.NSSecureCoding
 pub fn NWHostEndpoint::as_nwendpoint(Self) -> NWEndpoint
 pub fn NWHostEndpoint::as_nwhostendpoint(Self) -> Self
 pub fn NWHostEndpoint::as_object(Self) -> @Objc2Runtime.Object
+#deprecated
 pub fn[S : @Foundation.ToNSString] NWHostEndpoint::automatically_notifies_observers_for_key(S) -> Bool
+#deprecated
 pub fn NWHostEndpoint::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+#deprecated
 pub fn NWHostEndpoint::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
 pub fn[S : @Objc2Runtime.ObjCObject] NWHostEndpoint::cast(S) -> Self?
+#deprecated
 pub fn NWHostEndpoint::class() -> @Objc2Runtime.Class
+#deprecated
 pub fn NWHostEndpoint::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+#deprecated
 pub fn NWHostEndpoint::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+#deprecated
 pub fn NWHostEndpoint::conforms_to_protocol(@Foundation.NSObject) -> Bool
+#deprecated
 pub fn NWHostEndpoint::debug_description() -> String?
+#deprecated
 pub fn NWHostEndpoint::description() -> String?
+#deprecated
 pub fn[S : @Foundation.ToNSString, S2 : @Foundation.ToNSString] NWHostEndpoint::endpoint_with_hostname(S, port~ : S2) -> Self
 pub fn NWHostEndpoint::equal(Self, Self) -> Bool
 pub fn NWHostEndpoint::from_object(@Objc2Runtime.Object) -> Self
+#deprecated
 pub fn NWHostEndpoint::hash() -> UInt64
 pub fn NWHostEndpoint::hash_combine(Self, Hasher) -> Unit
+#deprecated
 pub fn NWHostEndpoint::hostname(Self) -> String?
+#deprecated
 pub fn NWHostEndpoint::init(Self) -> Self
+#deprecated
 pub fn NWHostEndpoint::initialize() -> Unit
+#deprecated
 pub fn NWHostEndpoint::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+#deprecated
 pub fn NWHostEndpoint::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+#deprecated
 pub fn NWHostEndpoint::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+#deprecated
 pub fn[S : @Foundation.ToNSString] NWHostEndpoint::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+#deprecated
 pub fn NWHostEndpoint::load() -> Unit
+#deprecated
 pub fn NWHostEndpoint::new() -> Self
 pub fn NWHostEndpoint::not_equal(Self, Self) -> Bool
 pub fn NWHostEndpoint::output(Self, &Logger) -> Unit
+#deprecated
 pub fn NWHostEndpoint::port(Self) -> String
+#deprecated
 pub fn NWHostEndpoint::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+#deprecated
 pub fn NWHostEndpoint::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+#deprecated
 pub fn[S : @Foundation.ToNSString] NWHostEndpoint::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+#deprecated
 pub fn NWHostEndpoint::set_version(Int64) -> Unit
 pub fn NWHostEndpoint::static_class() -> @Objc2Runtime.Class?
+#deprecated
 pub fn NWHostEndpoint::superclass() -> @Objc2Runtime.Class
+#deprecated
 pub fn NWHostEndpoint::supports_secure_coding() -> Bool
 pub fn NWHostEndpoint::tap(Self, (Self) -> Unit) -> Self
 pub fn NWHostEndpoint::to_string(Self) -> String
+#deprecated
 pub fn NWHostEndpoint::use_stored_accessor() -> Bool
+#deprecated
 pub fn NWHostEndpoint::version() -> Int64
 pub impl Eq for NWHostEndpoint
 pub impl Hash for NWHostEndpoint
@@ -6817,49 +6966,80 @@ pub impl IsNWHostEndpoint for NWHostEndpoint
 pub impl @Objc2Runtime.ObjCObject for NWHostEndpoint
 
 pub struct NWPath(@Objc2Runtime.Object)
+#deprecated
 pub fn NWPath::access_instance_variables_directly() -> Bool
 pub fn NWPath::adopt(@Objc2Runtime.NullableObject) -> Self?
+#deprecated
 pub fn NWPath::alloc() -> Self
 pub fn NWPath::as_nsobject(Self) -> @Foundation.NSObject
 pub fn NWPath::as_nwpath(Self) -> Self
 pub fn NWPath::as_object(Self) -> @Objc2Runtime.Object
+#deprecated
 pub fn[S : @Foundation.ToNSString] NWPath::automatically_notifies_observers_for_key(S) -> Bool
+#deprecated
 pub fn NWPath::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+#deprecated
 pub fn NWPath::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
 pub fn[S : @Objc2Runtime.ObjCObject] NWPath::cast(S) -> Self?
+#deprecated
 pub fn NWPath::class() -> @Objc2Runtime.Class
+#deprecated
 pub fn NWPath::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+#deprecated
 pub fn NWPath::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+#deprecated
 pub fn NWPath::conforms_to_protocol(@Foundation.NSObject) -> Bool
+#deprecated
 pub fn NWPath::debug_description() -> String?
+#deprecated
 pub fn NWPath::description() -> String?
 pub fn NWPath::equal(Self, Self) -> Bool
 pub fn NWPath::from_object(@Objc2Runtime.Object) -> Self
+#deprecated
 pub fn NWPath::hash() -> UInt64
 pub fn NWPath::hash_combine(Self, Hasher) -> Unit
+#deprecated
 pub fn NWPath::init(Self) -> Self
+#deprecated
 pub fn NWPath::initialize() -> Unit
+#deprecated
 pub fn NWPath::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+#deprecated
 pub fn NWPath::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+#deprecated
 pub fn NWPath::is_constrained(Self) -> Bool
+#deprecated
 pub fn NWPath::is_equal_to_path(Self, Self) -> Bool
+#deprecated
 pub fn NWPath::is_expensive(Self) -> Bool
+#deprecated
 pub fn NWPath::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+#deprecated
 pub fn[S : @Foundation.ToNSString] NWPath::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+#deprecated
 pub fn NWPath::load() -> Unit
+#deprecated
 pub fn NWPath::new() -> Self
 pub fn NWPath::not_equal(Self, Self) -> Bool
 pub fn NWPath::output(Self, &Logger) -> Unit
+#deprecated
 pub fn NWPath::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+#deprecated
 pub fn NWPath::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+#deprecated
 pub fn[S : @Foundation.ToNSString] NWPath::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+#deprecated
 pub fn NWPath::set_version(Int64) -> Unit
 pub fn NWPath::static_class() -> @Objc2Runtime.Class?
+#deprecated
 pub fn NWPath::status(Self) -> NWPathStatus
+#deprecated
 pub fn NWPath::superclass() -> @Objc2Runtime.Class
 pub fn NWPath::tap(Self, (Self) -> Unit) -> Self
 pub fn NWPath::to_string(Self) -> String
+#deprecated
 pub fn NWPath::use_stored_accessor() -> Bool
+#deprecated
 pub fn NWPath::version() -> Int64
 pub impl Eq for NWPath
 pub impl Hash for NWPath
@@ -6892,66 +7072,112 @@ pub impl Show for NWPathStatus
 pub impl @Objc2Runtime.CEnum for NWPathStatus
 
 pub struct NWTCPConnection(@Objc2Runtime.Object)
+#deprecated
 pub fn NWTCPConnection::access_instance_variables_directly() -> Bool
 pub fn NWTCPConnection::adopt(@Objc2Runtime.NullableObject) -> Self?
+#deprecated
 pub fn NWTCPConnection::alloc() -> Self
 pub fn NWTCPConnection::as_nsobject(Self) -> @Foundation.NSObject
 pub fn NWTCPConnection::as_nwtcpconnection(Self) -> Self
 pub fn NWTCPConnection::as_object(Self) -> @Objc2Runtime.Object
+#deprecated
 pub fn[S : @Foundation.ToNSString] NWTCPConnection::automatically_notifies_observers_for_key(S) -> Bool
+#deprecated
 pub fn NWTCPConnection::cancel(Self) -> Unit
+#deprecated
 pub fn NWTCPConnection::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+#deprecated
 pub fn NWTCPConnection::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
 pub fn[S : @Objc2Runtime.ObjCObject] NWTCPConnection::cast(S) -> Self?
+#deprecated
 pub fn NWTCPConnection::class() -> @Objc2Runtime.Class
+#deprecated
 pub fn NWTCPConnection::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+#deprecated
 pub fn NWTCPConnection::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+#deprecated
 pub fn NWTCPConnection::conforms_to_protocol(@Foundation.NSObject) -> Bool
+#deprecated
 pub fn NWTCPConnection::connected_path(Self) -> NWPath?
+#deprecated
 pub fn NWTCPConnection::debug_description() -> String?
+#deprecated
 pub fn NWTCPConnection::description() -> String?
+#deprecated
 pub fn NWTCPConnection::endpoint(Self) -> NWEndpoint
 pub fn NWTCPConnection::equal(Self, Self) -> Bool
+#deprecated
 pub fn NWTCPConnection::error(Self) -> @Foundation.NSError?
 pub fn NWTCPConnection::from_object(@Objc2Runtime.Object) -> Self
+#deprecated
 pub fn NWTCPConnection::has_better_path(Self) -> Bool
+#deprecated
 pub fn NWTCPConnection::hash() -> UInt64
 pub fn NWTCPConnection::hash_combine(Self, Hasher) -> Unit
+#deprecated
 pub fn NWTCPConnection::init(Self) -> Self
+#deprecated
 pub fn NWTCPConnection::init_with_upgrade_for_connection(Self, Self) -> Self
+#deprecated
 pub fn NWTCPConnection::initialize() -> Unit
+#deprecated
 pub fn NWTCPConnection::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+#deprecated
 pub fn NWTCPConnection::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+#deprecated
 pub fn NWTCPConnection::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+#deprecated
 pub fn NWTCPConnection::is_viable(Self) -> Bool
+#deprecated
 pub fn[S : @Foundation.ToNSString] NWTCPConnection::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+#deprecated
 pub fn NWTCPConnection::load() -> Unit
+#deprecated
 pub fn NWTCPConnection::local_address(Self) -> NWEndpoint?
+#deprecated
 pub fn NWTCPConnection::new() -> Self
+#deprecated
 pub fn NWTCPConnection::new_with_upgrade_for_connection(Self) -> Self
 pub fn NWTCPConnection::not_equal(Self, Self) -> Bool
 pub fn NWTCPConnection::output(Self, &Logger) -> Unit
+#deprecated
 pub fn NWTCPConnection::read_length(Self, UInt64, (@Foundation.NSData?, @Objc2Runtime.CocoaError?) -> Unit) -> Unit
+#deprecated
 pub async fn NWTCPConnection::read_length_async(Self, UInt64) -> @Foundation.NSData? raise @Objc2Runtime.CocoaError
 pub fn NWTCPConnection::read_length_raw(Self, UInt64, @Objc2Runtime.Block) -> Unit
+#deprecated
 pub fn NWTCPConnection::read_minimum_length(Self, UInt64, maximum_length~ : UInt64, completion_handler~ : (@Foundation.NSData?, @Objc2Runtime.CocoaError?) -> Unit) -> Unit
+#deprecated
 pub async fn NWTCPConnection::read_minimum_length_async(Self, UInt64, maximum_length~ : UInt64) -> @Foundation.NSData? raise @Objc2Runtime.CocoaError
 pub fn NWTCPConnection::read_minimum_length_raw(Self, UInt64, maximum_length~ : UInt64, completion_handler~ : @Objc2Runtime.Block) -> Unit
+#deprecated
 pub fn NWTCPConnection::remote_address(Self) -> NWEndpoint?
+#deprecated
 pub fn NWTCPConnection::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+#deprecated
 pub fn NWTCPConnection::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+#deprecated
 pub fn[S : @Foundation.ToNSString] NWTCPConnection::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+#deprecated
 pub fn NWTCPConnection::set_version(Int64) -> Unit
+#deprecated
 pub fn NWTCPConnection::state(Self) -> NWTCPConnectionState
 pub fn NWTCPConnection::static_class() -> @Objc2Runtime.Class?
+#deprecated
 pub fn NWTCPConnection::superclass() -> @Objc2Runtime.Class
 pub fn NWTCPConnection::tap(Self, (Self) -> Unit) -> Self
 pub fn NWTCPConnection::to_string(Self) -> String
+#deprecated
 pub fn NWTCPConnection::txt_record(Self) -> @Foundation.NSData?
+#deprecated
 pub fn NWTCPConnection::use_stored_accessor() -> Bool
+#deprecated
 pub fn NWTCPConnection::version() -> Int64
+#deprecated
 pub fn NWTCPConnection::write(Self, @Foundation.NSData, (@Objc2Runtime.CocoaError?) -> Unit) -> Unit
+#deprecated
 pub async fn NWTCPConnection::write_async(Self, @Foundation.NSData) -> Unit raise @Objc2Runtime.CocoaError
+#deprecated
 pub fn NWTCPConnection::write_close(Self) -> Unit
 pub fn NWTCPConnection::write_raw(Self, @Foundation.NSData, @Objc2Runtime.Block) -> Unit
 pub impl Eq for NWTCPConnection
@@ -6967,6 +7193,7 @@ pub fn NWTCPConnectionAuthenticationDelegate::as_nwtcpconnectionauthenticationde
 pub fn NWTCPConnectionAuthenticationDelegate::as_object(Self) -> @Objc2Runtime.Object
 pub fn[S : @Objc2Runtime.ObjCObject] NWTCPConnectionAuthenticationDelegate::cast(S) -> Self?
 pub fn NWTCPConnectionAuthenticationDelegate::equal(Self, Self) -> Bool
+#deprecated
 pub fn NWTCPConnectionAuthenticationDelegate::evaluate_trust_for_connection(Self, NWTCPConnection, peer_certificate_chain~ : @Foundation.NSArray, completion_handler~ : (@Security.SecTrust) -> Unit) -> Unit
 pub fn NWTCPConnectionAuthenticationDelegate::evaluate_trust_for_connection_raw(Self, NWTCPConnection, peer_certificate_chain~ : @Foundation.NSArray, completion_handler~ : @Objc2Runtime.Block) -> Unit
 pub fn NWTCPConnectionAuthenticationDelegate::from_object(@Objc2Runtime.Object) -> Self
@@ -6979,9 +7206,12 @@ pub fn NWTCPConnectionAuthenticationDelegate::on_provide_identity_for_connection
 pub fn NWTCPConnectionAuthenticationDelegate::on_should_evaluate_trust_for_connection(@Objc2Runtime.ClassDecl, (Self, NWTCPConnection) -> Bool) -> @Objc2Runtime.ClassDecl
 pub fn NWTCPConnectionAuthenticationDelegate::on_should_provide_identity_for_connection(@Objc2Runtime.ClassDecl, (Self, NWTCPConnection) -> Bool) -> @Objc2Runtime.ClassDecl
 pub fn NWTCPConnectionAuthenticationDelegate::output(Self, &Logger) -> Unit
+#deprecated
 pub fn NWTCPConnectionAuthenticationDelegate::provide_identity_for_connection(Self, NWTCPConnection, (@Security.SecIdentity, @Foundation.NSArray) -> Unit) -> Unit
 pub fn NWTCPConnectionAuthenticationDelegate::provide_identity_for_connection_raw(Self, NWTCPConnection, @Objc2Runtime.Block) -> Unit
+#deprecated
 pub fn NWTCPConnectionAuthenticationDelegate::should_evaluate_trust_for_connection(Self, NWTCPConnection) -> Bool
+#deprecated
 pub fn NWTCPConnectionAuthenticationDelegate::should_provide_identity_for_connection(Self, NWTCPConnection) -> Bool
 pub fn NWTCPConnectionAuthenticationDelegate::static_class() -> @Objc2Runtime.Class?
 pub fn NWTCPConnectionAuthenticationDelegate::tap(Self, (Self) -> Unit) -> Self
@@ -7018,53 +7248,88 @@ pub impl Show for NWTCPConnectionState
 pub impl @Objc2Runtime.CEnum for NWTCPConnectionState
 
 pub struct NWTLSParameters(@Objc2Runtime.Object)
+#deprecated
 pub fn NWTLSParameters::access_instance_variables_directly() -> Bool
 pub fn NWTLSParameters::adopt(@Objc2Runtime.NullableObject) -> Self?
+#deprecated
 pub fn NWTLSParameters::alloc() -> Self
 pub fn NWTLSParameters::as_nsobject(Self) -> @Foundation.NSObject
 pub fn NWTLSParameters::as_nwtlsparameters(Self) -> Self
 pub fn NWTLSParameters::as_object(Self) -> @Objc2Runtime.Object
+#deprecated
 pub fn[S : @Foundation.ToNSString] NWTLSParameters::automatically_notifies_observers_for_key(S) -> Bool
+#deprecated
 pub fn NWTLSParameters::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+#deprecated
 pub fn NWTLSParameters::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
 pub fn[S : @Objc2Runtime.ObjCObject] NWTLSParameters::cast(S) -> Self?
+#deprecated
 pub fn NWTLSParameters::class() -> @Objc2Runtime.Class
+#deprecated
 pub fn NWTLSParameters::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+#deprecated
 pub fn NWTLSParameters::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+#deprecated
 pub fn NWTLSParameters::conforms_to_protocol(@Foundation.NSObject) -> Bool
+#deprecated
 pub fn NWTLSParameters::debug_description() -> String?
+#deprecated
 pub fn NWTLSParameters::description() -> String?
 pub fn NWTLSParameters::equal(Self, Self) -> Bool
 pub fn NWTLSParameters::from_object(@Objc2Runtime.Object) -> Self
+#deprecated
 pub fn NWTLSParameters::hash() -> UInt64
 pub fn NWTLSParameters::hash_combine(Self, Hasher) -> Unit
+#deprecated
 pub fn NWTLSParameters::init(Self) -> Self
+#deprecated
 pub fn NWTLSParameters::initialize() -> Unit
+#deprecated
 pub fn NWTLSParameters::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+#deprecated
 pub fn NWTLSParameters::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+#deprecated
 pub fn NWTLSParameters::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+#deprecated
 pub fn[S : @Foundation.ToNSString] NWTLSParameters::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+#deprecated
 pub fn NWTLSParameters::load() -> Unit
+#deprecated
 pub fn NWTLSParameters::maximum_ssl_protocol_version(Self) -> UInt64
+#deprecated
 pub fn NWTLSParameters::minimum_ssl_protocol_version(Self) -> UInt64
+#deprecated
 pub fn NWTLSParameters::new() -> Self
 pub fn NWTLSParameters::not_equal(Self, Self) -> Bool
 pub fn NWTLSParameters::output(Self, &Logger) -> Unit
+#deprecated
 pub fn NWTLSParameters::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+#deprecated
 pub fn NWTLSParameters::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+#deprecated
 pub fn[S : @Foundation.ToNSString] NWTLSParameters::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+#deprecated
 pub fn NWTLSParameters::set_maximum_ssl_protocol_version(Self, UInt64) -> Unit
+#deprecated
 pub fn NWTLSParameters::set_minimum_ssl_protocol_version(Self, UInt64) -> Unit
+#deprecated
 pub fn NWTLSParameters::set_ssl_cipher_suites(Self, @Foundation.NSSetOf[@Foundation.NSNumber]?) -> Unit
+#deprecated
 pub fn NWTLSParameters::set_tls_session_id(Self, @Foundation.NSData?) -> Unit
+#deprecated
 pub fn NWTLSParameters::set_version(Int64) -> Unit
+#deprecated
 pub fn NWTLSParameters::ssl_cipher_suites(Self) -> @Foundation.NSSetOf[@Foundation.NSNumber]?
 pub fn NWTLSParameters::static_class() -> @Objc2Runtime.Class?
+#deprecated
 pub fn NWTLSParameters::superclass() -> @Objc2Runtime.Class
 pub fn NWTLSParameters::tap(Self, (Self) -> Unit) -> Self
+#deprecated
 pub fn NWTLSParameters::tls_session_id(Self) -> @Foundation.NSData?
 pub fn NWTLSParameters::to_string(Self) -> String
+#deprecated
 pub fn NWTLSParameters::use_stored_accessor() -> Bool
+#deprecated
 pub fn NWTLSParameters::version() -> Int64
 pub impl Eq for NWTLSParameters
 pub impl Hash for NWTLSParameters
@@ -7074,63 +7339,106 @@ pub impl IsNWTLSParameters for NWTLSParameters
 pub impl @Objc2Runtime.ObjCObject for NWTLSParameters
 
 pub struct NWUDPSession(@Objc2Runtime.Object)
+#deprecated
 pub fn NWUDPSession::access_instance_variables_directly() -> Bool
 pub fn NWUDPSession::adopt(@Objc2Runtime.NullableObject) -> Self?
+#deprecated
 pub fn NWUDPSession::alloc() -> Self
 pub fn NWUDPSession::as_nsobject(Self) -> @Foundation.NSObject
 pub fn NWUDPSession::as_nwudpsession(Self) -> Self
 pub fn NWUDPSession::as_object(Self) -> @Objc2Runtime.Object
+#deprecated
 pub fn[S : @Foundation.ToNSString] NWUDPSession::automatically_notifies_observers_for_key(S) -> Bool
+#deprecated
 pub fn NWUDPSession::cancel(Self) -> Unit
+#deprecated
 pub fn NWUDPSession::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+#deprecated
 pub fn NWUDPSession::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
 pub fn[S : @Objc2Runtime.ObjCObject] NWUDPSession::cast(S) -> Self?
+#deprecated
 pub fn NWUDPSession::class() -> @Objc2Runtime.Class
+#deprecated
 pub fn NWUDPSession::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+#deprecated
 pub fn NWUDPSession::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+#deprecated
 pub fn NWUDPSession::conforms_to_protocol(@Foundation.NSObject) -> Bool
+#deprecated
 pub fn NWUDPSession::current_path(Self) -> NWPath?
+#deprecated
 pub fn NWUDPSession::debug_description() -> String?
+#deprecated
 pub fn NWUDPSession::description() -> String?
+#deprecated
 pub fn NWUDPSession::endpoint(Self) -> NWEndpoint
 pub fn NWUDPSession::equal(Self, Self) -> Bool
 pub fn NWUDPSession::from_object(@Objc2Runtime.Object) -> Self
+#deprecated
 pub fn NWUDPSession::has_better_path(Self) -> Bool
+#deprecated
 pub fn NWUDPSession::hash() -> UInt64
 pub fn NWUDPSession::hash_combine(Self, Hasher) -> Unit
+#deprecated
 pub fn NWUDPSession::init(Self) -> Self
+#deprecated
 pub fn NWUDPSession::init_with_upgrade_for_session(Self, Self) -> Self
+#deprecated
 pub fn NWUDPSession::initialize() -> Unit
+#deprecated
 pub fn NWUDPSession::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+#deprecated
 pub fn NWUDPSession::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+#deprecated
 pub fn NWUDPSession::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+#deprecated
 pub fn NWUDPSession::is_viable(Self) -> Bool
+#deprecated
 pub fn[S : @Foundation.ToNSString] NWUDPSession::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+#deprecated
 pub fn NWUDPSession::load() -> Unit
+#deprecated
 pub fn NWUDPSession::maximum_datagram_length(Self) -> UInt64
+#deprecated
 pub fn NWUDPSession::new() -> Self
+#deprecated
 pub fn NWUDPSession::new_with_upgrade_for_session(Self) -> Self
 pub fn NWUDPSession::not_equal(Self, Self) -> Bool
 pub fn NWUDPSession::output(Self, &Logger) -> Unit
+#deprecated
 pub fn NWUDPSession::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+#deprecated
 pub fn NWUDPSession::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+#deprecated
 pub fn NWUDPSession::resolved_endpoint(Self) -> NWEndpoint?
+#deprecated
 pub fn[S : @Foundation.ToNSString] NWUDPSession::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+#deprecated
 pub fn NWUDPSession::set_read_handler(Self, (@Foundation.NSArray?, @Objc2Runtime.CocoaError?) -> Unit, max_datagrams~ : UInt64) -> Unit
 pub fn NWUDPSession::set_read_handler_raw(Self, @Objc2Runtime.Block, max_datagrams~ : UInt64) -> Unit
+#deprecated
 pub fn NWUDPSession::set_version(Int64) -> Unit
+#deprecated
 pub fn NWUDPSession::state(Self) -> NWUDPSessionState
 pub fn NWUDPSession::static_class() -> @Objc2Runtime.Class?
+#deprecated
 pub fn NWUDPSession::superclass() -> @Objc2Runtime.Class
 pub fn NWUDPSession::tap(Self, (Self) -> Unit) -> Self
 pub fn NWUDPSession::to_string(Self) -> String
+#deprecated
 pub fn NWUDPSession::try_next_resolved_endpoint(Self) -> Unit
+#deprecated
 pub fn NWUDPSession::use_stored_accessor() -> Bool
+#deprecated
 pub fn NWUDPSession::version() -> Int64
+#deprecated
 pub fn NWUDPSession::write_datagram(Self, @Foundation.NSData, (@Objc2Runtime.CocoaError?) -> Unit) -> Unit
+#deprecated
 pub async fn NWUDPSession::write_datagram_async(Self, @Foundation.NSData) -> Unit raise @Objc2Runtime.CocoaError
 pub fn NWUDPSession::write_datagram_raw(Self, @Foundation.NSData, @Objc2Runtime.Block) -> Unit
+#deprecated
 pub fn NWUDPSession::write_multiple_datagrams(Self, @Foundation.NSArrayOf[@Foundation.NSData], (@Objc2Runtime.CocoaError?) -> Unit) -> Unit
+#deprecated
 pub async fn NWUDPSession::write_multiple_datagrams_async(Self, @Foundation.NSArrayOf[@Foundation.NSData]) -> Unit raise @Objc2Runtime.CocoaError
 pub fn NWUDPSession::write_multiple_datagrams_raw(Self, @Foundation.NSArrayOf[@Foundation.NSData], @Objc2Runtime.Block) -> Unit
 pub impl Eq for NWUDPSession

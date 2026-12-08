@@ -531,6 +531,7 @@ pub fn IOBluetoothPasskeyDisplay::not_equal(Self, Self) -> Bool
 pub fn IOBluetoothPasskeyDisplay::output(Self, &Logger) -> Unit
 pub fn IOBluetoothPasskeyDisplay::passkey(Self) -> String?
 pub fn IOBluetoothPasskeyDisplay::requires_constraint_based_layout() -> Bool
+#deprecated
 pub fn IOBluetoothPasskeyDisplay::reset_all(Self) -> Unit
 pub fn IOBluetoothPasskeyDisplay::reset_passkey_indicator(Self) -> Unit
 pub fn IOBluetoothPasskeyDisplay::resolve_class_method(@Objc2Runtime.Sel) -> Bool
@@ -545,13 +546,17 @@ pub fn IOBluetoothPasskeyDisplay::set_is_incoming_request(Self, Bool) -> Unit
 pub fn[S : @Foundation.ToNSString] IOBluetoothPasskeyDisplay::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
 pub fn[S : @Foundation.ToNSString] IOBluetoothPasskeyDisplay::set_passkey(Self, S) -> Unit
 pub fn[S : @Foundation.ToNSString] IOBluetoothPasskeyDisplay::set_passkey_for_device(Self, S, @IOBluetooth.IOBluetoothDevice, using_ssp~ : Bool) -> Unit
+#deprecated
 pub fn IOBluetoothPasskeyDisplay::set_passkey_indicator_enabled(Self, Bool) -> Unit
+#deprecated
 pub fn[S : @Foundation.ToNSString] IOBluetoothPasskeyDisplay::set_passkey_string(Self, S) -> Unit
 pub fn IOBluetoothPasskeyDisplay::set_return_highlight_image(Self, @AppKit.NSImage) -> Unit
 pub fn IOBluetoothPasskeyDisplay::set_return_image(Self, @AppKit.NSImage) -> Unit
 pub fn IOBluetoothPasskeyDisplay::set_use_passkey_notificaitons(Self, Bool) -> Unit
 pub fn IOBluetoothPasskeyDisplay::set_version(Int64) -> Unit
+#deprecated
 pub fn IOBluetoothPasskeyDisplay::setup_ui_for_device(Self, @IOBluetooth.IOBluetoothDevice) -> Unit
+#deprecated
 pub fn IOBluetoothPasskeyDisplay::setup_ui_for_ssp_device(Self, @IOBluetooth.IOBluetoothDevice) -> Unit
 pub fn IOBluetoothPasskeyDisplay::shared_display_view() -> Self?
 pub fn IOBluetoothPasskeyDisplay::static_class() -> @Objc2Runtime.Class?
@@ -586,7 +591,9 @@ pub fn IOBluetoothServiceBrowserController::as_nswindowcontroller(Self) -> @AppK
 pub fn IOBluetoothServiceBrowserController::as_object(Self) -> @Objc2Runtime.Object
 pub fn[S : @Foundation.ToNSString] IOBluetoothServiceBrowserController::automatically_notifies_observers_for_key(S) -> Bool
 pub fn IOBluetoothServiceBrowserController::begin_sheet_modal_for_window(Self, @AppKit.NSWindow, modal_delegate~ : @Foundation.NSObject, did_end_selector~ : @Objc2Runtime.Sel, context_info~ : Bytes) -> Int32
+#deprecated
 pub fn IOBluetoothServiceBrowserController::browse_devices(@Objc2Runtime.Out[@IOBluetooth.IOBluetoothSDPServiceRecord], options~ : IOBluetoothServiceBrowserControllerOptions) -> Int32
+#deprecated
 pub fn IOBluetoothServiceBrowserController::browse_devices_as_sheet_for_window(@Objc2Runtime.Out[@IOBluetooth.IOBluetoothSDPServiceRecord], options~ : IOBluetoothServiceBrowserControllerOptions, window~ : @AppKit.NSWindow) -> Int32
 pub fn IOBluetoothServiceBrowserController::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
 pub fn IOBluetoothServiceBrowserController::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
@@ -598,8 +605,11 @@ pub fn IOBluetoothServiceBrowserController::clear_allowed_uuids(Self) -> Unit
 pub fn IOBluetoothServiceBrowserController::conforms_to_protocol(@Foundation.NSObject) -> Bool
 pub fn IOBluetoothServiceBrowserController::debug_description() -> String?
 pub fn IOBluetoothServiceBrowserController::description() -> String?
+#deprecated
 pub fn IOBluetoothServiceBrowserController::discover(Self, @Objc2Runtime.Out[@IOBluetooth.IOBluetoothSDPServiceRecord]) -> Int32
+#deprecated
 pub fn IOBluetoothServiceBrowserController::discover_as_sheet_for_window(Self, @AppKit.NSWindow, with_record~ : @Objc2Runtime.Out[@IOBluetooth.IOBluetoothSDPServiceRecord]) -> Int32
+#deprecated
 pub fn IOBluetoothServiceBrowserController::discover_with_device_attributes(Self, @Objc2Runtime.Ptr, service_list~ : @Foundation.NSArray, service_record~ : @Objc2Runtime.Out[@IOBluetooth.IOBluetoothSDPServiceRecord]) -> Int32
 pub fn IOBluetoothServiceBrowserController::equal(Self, Self) -> Bool
 pub fn IOBluetoothServiceBrowserController::from_object(@Objc2Runtime.Object) -> Self

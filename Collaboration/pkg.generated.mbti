@@ -51,6 +51,7 @@ pub fn CBGroupIdentity::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
 pub fn[S : @Foundation.ToNSString] CBGroupIdentity::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
 pub fn CBGroupIdentity::load() -> Unit
 pub fn CBGroupIdentity::member_identities(Self) -> @Foundation.NSArrayOf[CBIdentity]
+#deprecated
 pub fn CBGroupIdentity::members(Self) -> @Foundation.NSArray?
 pub fn CBGroupIdentity::new() -> Self
 pub fn CBGroupIdentity::not_equal(Self, Self) -> Bool
@@ -105,6 +106,7 @@ pub fn CBIdentity::identity_with_cs_identity(@CoreServices.CSIdentity) -> Self
 pub fn[S : @Foundation.ToNSString] CBIdentity::identity_with_name(S, authority~ : CBIdentityAuthority) -> Self?
 pub fn CBIdentity::identity_with_persistent_reference(@Foundation.NSData) -> Self?
 pub fn CBIdentity::identity_with_unique_identifier(@Foundation.NSUUID, authority~ : CBIdentityAuthority) -> Self?
+#deprecated
 pub fn[S : @Foundation.ToNSString] CBIdentity::identity_with_uuid_string(S, authority~ : CBIdentityAuthority) -> Self?
 pub fn CBIdentity::image(Self) -> @AppKit.NSImage?
 pub fn CBIdentity::init(Self) -> Self
@@ -131,6 +133,7 @@ pub fn CBIdentity::tap(Self, (Self) -> Unit) -> Self
 pub fn CBIdentity::to_string(Self) -> String
 pub fn CBIdentity::unique_identifier(Self) -> @Foundation.NSUUID
 pub fn CBIdentity::use_stored_accessor() -> Bool
+#deprecated
 pub fn CBIdentity::uuid_string(Self) -> String
 pub fn CBIdentity::version() -> Int64
 pub impl Eq for CBIdentity
@@ -232,6 +235,7 @@ pub fn CBIdentityPicker::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
 pub fn CBIdentityPicker::run_modal(Self) -> Int64
 pub fn CBIdentityPicker::run_modal_for_window(Self, @AppKit.NSWindow, (Int64) -> Unit) -> Unit
 pub async fn CBIdentityPicker::run_modal_for_window_async(Self, @AppKit.NSWindow) -> Int64 raise @Objc2Runtime.CocoaError
+#deprecated
 pub fn CBIdentityPicker::run_modal_for_window_modal_delegate(Self, @AppKit.NSWindow, @Foundation.NSObject?, did_end_selector~ : @Objc2Runtime.Sel?, context_info~ : Bytes) -> Unit
 pub fn CBIdentityPicker::run_modal_for_window_raw(Self, @AppKit.NSWindow, @Objc2Runtime.Block) -> Unit
 pub fn CBIdentityPicker::set_allows_multiple_selection(Self, Bool) -> Unit

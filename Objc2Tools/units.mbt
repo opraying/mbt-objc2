@@ -602,7 +602,11 @@ pub fn render_target_moon_pkg(
     }
     buf.write_string("} for \"test\"\n")
   }
-  buf.write_string("\nsupported_targets = \"native\"\n\noptions(\n")
+  // Generated forwarders call `#deprecated` (Apple SDK) bindings of the
+  // same package; consumers still get the warning.
+  buf.write_string(
+    "\nsupported_targets = \"native\"\n\nwarnings = \"-deprecated\"\n\noptions(\n",
+  )
   if !allow_exp_line.is_empty() {
     buf.write_string("  \{allow_exp_line}\n")
   }

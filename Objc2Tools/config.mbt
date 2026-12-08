@@ -1269,7 +1269,9 @@ fn is_unit_key(s : String) -> Bool {
   s == "import" ||
   s == "stub" ||
   s == "clang_file" ||
-  s == "crate"
+  s == "crate" ||
+  // Whole framework deprecated where clang cannot see it (`apply_pkg_deprecation`).
+  s == "deprecated"
 }
 
 ///|

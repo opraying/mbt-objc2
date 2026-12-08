@@ -212,9 +212,11 @@ pub fn OSAScript::from_object(@Objc2Runtime.Object) -> Self
 pub fn OSAScript::hash() -> UInt64
 pub fn OSAScript::hash_combine(Self, Hasher) -> Unit
 pub fn OSAScript::init(Self) -> Self
+#deprecated
 pub fn OSAScript::init_with_compiled_data(Self, @Foundation.NSData, error~ : @Objc2Runtime.Out[@Foundation.NSDictionary]) -> Self
 pub fn OSAScript::init_with_compiled_data_from_url(Self, @Foundation.NSData, url? : @Foundation.NSURL, using_storage_options? : @Objc2Runtime.Bitflags[OSAStorageOptions]) -> Self raise @Objc2Runtime.CocoaError
 pub fn OSAScript::init_with_contents_of_url(Self, @Foundation.NSURL, error~ : @Objc2Runtime.Out[@Foundation.NSDictionary]) -> Self?
+#deprecated
 pub fn OSAScript::init_with_contents_of_url_language(Self, @Foundation.NSURL, OSALanguage, error~ : @Objc2Runtime.Out[@Foundation.NSDictionary]) -> Self
 pub fn OSAScript::init_with_contents_of_url_language_instance(Self, @Foundation.NSURL, instance? : OSALanguageInstance, using_storage_options? : @Objc2Runtime.Bitflags[OSAStorageOptions]) -> Self raise @Objc2Runtime.CocoaError
 pub fn OSAScript::init_with_script_data_descriptor(Self, @Foundation.NSAppleEventDescriptor, from_url? : @Foundation.NSURL, language_instance? : OSALanguageInstance, using_storage_options? : @Objc2Runtime.Bitflags[OSAStorageOptions]) -> Self raise @Objc2Runtime.CocoaError

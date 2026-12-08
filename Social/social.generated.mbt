@@ -1,1 +1,0 @@
-../generated/Social/social.generated.mbt

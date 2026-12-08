@@ -311,6 +311,7 @@ pub fn cm_buffer_queue_get_first_decode_time_stamp(CMBufferQueue) -> CMTime
 
 pub fn cm_buffer_queue_get_first_presentation_time_stamp(CMBufferQueue) -> CMTime
 
+#deprecated
 pub fn cm_buffer_queue_get_head(CMBufferQueue) -> CMBuffer
 
 pub fn cm_buffer_queue_get_max_presentation_time_stamp(CMBufferQueue) -> CMTime
@@ -1125,10 +1126,13 @@ pub fn cm_timebase_create_with_source_timebase_status(allocator? : @CoreFoundati
 
 pub fn cm_timebase_get_effective_rate(CMTimebase) -> Double
 
+#deprecated
 pub fn cm_timebase_get_master(CMTimebase) -> CMClockOrTimebase
 
+#deprecated
 pub fn cm_timebase_get_master_clock(CMTimebase) -> CMClock
 
+#deprecated
 pub fn cm_timebase_get_master_timebase(CMTimebase) -> CMTimebase
 
 pub fn cm_timebase_get_rate(CMTimebase) -> Double
@@ -1143,6 +1147,7 @@ pub fn cm_timebase_get_time_with_time_scale(CMTimebase, Int32, CMTimeRoundingMet
 
 pub fn cm_timebase_get_type_id() -> UInt64
 
+#deprecated
 pub fn cm_timebase_get_ultimate_master_clock(CMTimebase) -> CMClock
 
 pub fn cm_timebase_notification_barrier(CMTimebase) -> Unit raise @Objc2Runtime.StatusError

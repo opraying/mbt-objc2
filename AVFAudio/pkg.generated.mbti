@@ -1667,22 +1667,27 @@ pub fn AVAudioEngine::class() -> @Objc2Runtime.Class
 pub fn AVAudioEngine::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
 pub fn AVAudioEngine::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
 pub fn AVAudioEngine::conforms_to_protocol(@Foundation.NSObject) -> Bool
+#deprecated
 pub fn AVAudioEngine::connect_midi_to_format_block(Self, AVAudioNode, AVAudioNode, AVAudioFormat?, (Int64, Byte, Int64, @Objc2Runtime.Ptr) -> Int32) -> Unit
 pub fn AVAudioEngine::connect_midi_to_format_block_raw(Self, AVAudioNode, AVAudioNode, AVAudioFormat?, @Objc2Runtime.Block) -> Unit
 pub fn AVAudioEngine::connect_midi_to_format_event_list_provider(Self, AVAudioNode, AVAudioNode, AVAudioFormat?, (Int64, Byte, @Objc2Runtime.Ptr) -> Int32) -> Unit raise @Objc2Runtime.CocoaError
 pub fn AVAudioEngine::connect_midi_to_format_event_list_provider_raw(Self, AVAudioNode, AVAudioNode, AVAudioFormat?, @Objc2Runtime.Block) -> Unit raise @Objc2Runtime.CocoaError
 pub fn AVAudioEngine::connect_midi_to_format_event_list_provider_raw_available() -> Bool
+#deprecated
 pub fn AVAudioEngine::connect_midi_to_nodes_format_block(Self, AVAudioNode, @Foundation.NSArrayOf[AVAudioNode], AVAudioFormat?, (Int64, Byte, Int64, @Objc2Runtime.Ptr) -> Int32) -> Unit
 pub fn AVAudioEngine::connect_midi_to_nodes_format_block_raw(Self, AVAudioNode, @Foundation.NSArrayOf[AVAudioNode], AVAudioFormat?, @Objc2Runtime.Block) -> Unit
 pub fn AVAudioEngine::connect_midi_to_nodes_format_event_list_provider(Self, AVAudioNode, @Foundation.NSArrayOf[AVAudioNode], AVAudioFormat?, (Int64, Byte, @Objc2Runtime.Ptr) -> Int32) -> Unit raise @Objc2Runtime.CocoaError
 pub fn AVAudioEngine::connect_midi_to_nodes_format_event_list_provider_raw(Self, AVAudioNode, @Foundation.NSArrayOf[AVAudioNode], AVAudioFormat?, @Objc2Runtime.Block) -> Unit raise @Objc2Runtime.CocoaError
 pub fn AVAudioEngine::connect_midi_to_nodes_format_event_list_provider_raw_available() -> Bool
+#deprecated
 pub fn AVAudioEngine::connect_to_connection_points(Self, AVAudioNode, @Foundation.NSArrayOf[AVAudioConnectionPoint], from_bus~ : UInt64, format? : AVAudioFormat) -> Unit
 pub fn AVAudioEngine::connect_to_connection_points_from_bus_format_error(Self, AVAudioNode, @Foundation.NSArrayOf[AVAudioConnectionPoint], UInt64, format? : AVAudioFormat) -> Unit raise @Objc2Runtime.CocoaError
 pub fn AVAudioEngine::connect_to_connection_points_from_bus_format_error_available() -> Bool
+#deprecated
 pub fn AVAudioEngine::connect_to_format(Self, AVAudioNode, AVAudioNode, format? : AVAudioFormat) -> Unit
 pub fn AVAudioEngine::connect_to_format_error(Self, AVAudioNode, AVAudioNode, format? : AVAudioFormat) -> Unit raise @Objc2Runtime.CocoaError
 pub fn AVAudioEngine::connect_to_format_error_available() -> Bool
+#deprecated
 pub fn AVAudioEngine::connect_to_from_bus(Self, AVAudioNode, AVAudioNode, UInt64, to_bus~ : UInt64, format? : AVAudioFormat) -> Unit
 pub fn AVAudioEngine::connect_to_from_bus_to_bus_format_error(Self, AVAudioNode, AVAudioNode, UInt64, UInt64, format? : AVAudioFormat) -> Unit raise @Objc2Runtime.CocoaError
 pub fn AVAudioEngine::connect_to_from_bus_to_bus_format_error_available() -> Bool
@@ -2064,6 +2069,7 @@ pub fn AVAudioFile::frame_position(Self) -> Int64
 pub fn AVAudioFile::from_object(@Objc2Runtime.Object) -> Self
 pub fn AVAudioFile::hash() -> UInt64
 pub fn AVAudioFile::hash_combine(Self, Hasher) -> Unit
+#deprecated
 pub fn AVAudioFile::init(Self) -> Self
 pub fn AVAudioFile::init_for_reading(Self, @Foundation.NSURL) -> Self raise @Objc2Runtime.CocoaError
 pub fn AVAudioFile::init_for_reading_common_format(Self, @Foundation.NSURL, AVAudioCommonFormat, interleaved~ : Bool) -> Self raise @Objc2Runtime.CocoaError
@@ -2137,6 +2143,7 @@ pub fn AVAudioFormat::hash_combine(Self, Hasher) -> Unit
 pub fn AVAudioFormat::init(Self) -> Self
 pub fn AVAudioFormat::init_standard_format_with_sample_rate_channel_layout(Self, Double, AVAudioChannelLayout) -> Self
 pub fn AVAudioFormat::init_standard_format_with_sample_rate_channels(Self, Double, UInt32) -> Self?
+#deprecated
 pub fn AVAudioFormat::init_with_cm_audio_format_description(Self, @CoreMedia.CMAudioFormatDescription) -> Self
 pub fn AVAudioFormat::init_with_common_format_sample_rate_channels(Self, AVAudioCommonFormat, Double, UInt32, interleaved~ : Bool) -> Self?
 pub fn AVAudioFormat::init_with_common_format_sample_rate_interleaved(Self, AVAudioCommonFormat, Double, Bool, channel_layout~ : AVAudioChannelLayout) -> Self
@@ -2158,6 +2165,7 @@ pub fn AVAudioFormat::magic_cookie(Self) -> @Foundation.NSData?
 pub fn AVAudioFormat::new() -> Self
 pub fn AVAudioFormat::new_standard_format_with_sample_rate_channel_layout(Double, AVAudioChannelLayout) -> Self
 pub fn AVAudioFormat::new_standard_format_with_sample_rate_channels(Double, UInt32) -> Self?
+#deprecated
 pub fn AVAudioFormat::new_with_cm_audio_format_description(@CoreMedia.CMAudioFormatDescription) -> Self
 pub fn AVAudioFormat::new_with_common_format_sample_rate_channels(AVAudioCommonFormat, Double, UInt32, interleaved~ : Bool) -> Self?
 pub fn AVAudioFormat::new_with_common_format_sample_rate_interleaved(AVAudioCommonFormat, Double, Bool, channel_layout~ : AVAudioChannelLayout) -> Self
@@ -2472,6 +2480,7 @@ pub fn AVAudioNode::hash_combine(Self, Hasher) -> Unit
 pub fn AVAudioNode::init(Self) -> Self
 pub fn AVAudioNode::initialize() -> Unit
 pub fn AVAudioNode::input_format_for_bus(Self, UInt64) -> AVAudioFormat
+#deprecated
 pub fn AVAudioNode::install_tap_on_bus(Self, UInt64, buffer_size~ : UInt32, format~ : AVAudioFormat?, block~ : (AVAudioPCMBuffer, AVAudioTime) -> Unit) -> Unit
 pub fn AVAudioNode::install_tap_on_bus_buffer_size_format_error_block(Self, UInt64, UInt32, AVAudioFormat?, (AVAudioPCMBuffer, AVAudioTime) -> Unit) -> Unit raise @Objc2Runtime.CocoaError
 pub fn AVAudioNode::install_tap_on_bus_buffer_size_format_error_block_raw(Self, UInt64, UInt32, AVAudioFormat?, @Objc2Runtime.Block) -> Unit raise @Objc2Runtime.CocoaError
@@ -2789,9 +2798,11 @@ pub fn AVAudioPlayerNode::node_time_for_player_time(Self, AVAudioTime) -> AVAudi
 pub fn AVAudioPlayerNode::not_equal(Self, Self) -> Bool
 pub fn AVAudioPlayerNode::output(Self, &Logger) -> Unit
 pub fn AVAudioPlayerNode::pause(Self) -> Unit
+#deprecated
 pub fn AVAudioPlayerNode::play(Self) -> Unit
 pub fn AVAudioPlayerNode::play_and_return_error(Self) -> Unit raise @Objc2Runtime.CocoaError
 pub fn AVAudioPlayerNode::play_and_return_error_available() -> Bool
+#deprecated
 pub fn AVAudioPlayerNode::play_at_time(Self, when? : AVAudioTime) -> Unit
 pub fn AVAudioPlayerNode::play_at_time_error(Self, when? : AVAudioTime) -> Unit raise @Objc2Runtime.CocoaError
 pub fn AVAudioPlayerNode::play_at_time_error_available() -> Bool
@@ -2971,11 +2982,15 @@ pub struct AVAudioRecorderDelegate(@Objc2Runtime.Object)
 pub fn AVAudioRecorderDelegate::adopt(@Objc2Runtime.NullableObject) -> Self?
 pub fn AVAudioRecorderDelegate::as_avaudiorecorderdelegate(Self) -> Self
 pub fn AVAudioRecorderDelegate::as_object(Self) -> @Objc2Runtime.Object
+#deprecated
 pub fn AVAudioRecorderDelegate::audio_recorder_begin_interruption(Self, AVAudioRecorder) -> Unit
 pub fn AVAudioRecorderDelegate::audio_recorder_did_finish_recording(Self, AVAudioRecorder, successfully~ : Bool) -> Unit
 pub fn AVAudioRecorderDelegate::audio_recorder_encode_error_did_occur(Self, AVAudioRecorder, error? : @Foundation.NSError) -> Unit
+#deprecated
 pub fn AVAudioRecorderDelegate::audio_recorder_end_interruption(Self, AVAudioRecorder) -> Unit
+#deprecated
 pub fn AVAudioRecorderDelegate::audio_recorder_end_interruption_with_flags(Self, AVAudioRecorder, UInt64) -> Unit
+#deprecated
 pub fn AVAudioRecorderDelegate::audio_recorder_end_interruption_with_options(Self, AVAudioRecorder, UInt64) -> Unit
 pub fn[S : @Objc2Runtime.ObjCObject] AVAudioRecorderDelegate::cast(S) -> Self?
 pub fn AVAudioRecorderDelegate::equal(Self, Self) -> Bool
@@ -3173,8 +3188,11 @@ pub fn AVAudioSession::class() -> @Objc2Runtime.Class
 pub fn AVAudioSession::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
 pub fn AVAudioSession::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
 pub fn AVAudioSession::conforms_to_protocol(@Foundation.NSObject) -> Bool
+#deprecated
 pub fn AVAudioSession::current_hardware_input_number_of_channels(Self) -> Int64
+#deprecated
 pub fn AVAudioSession::current_hardware_output_number_of_channels(Self) -> Int64
+#deprecated
 pub fn AVAudioSession::current_hardware_sample_rate(Self) -> Double
 pub fn AVAudioSession::current_route(Self) -> AVAudioSessionRouteDescription
 pub fn AVAudioSession::deactivate_with_options(Self, @Objc2Runtime.Bitflags[AVAudioSessionDeactivationOptions], (Bool, @Objc2Runtime.CocoaError?) -> Unit) -> Unit raise @Objc2Runtime.CocoaError
@@ -3183,6 +3201,7 @@ pub fn AVAudioSession::deactivate_with_options_async_available() -> Bool
 pub fn AVAudioSession::deactivate_with_options_raw(Self, @Objc2Runtime.Bitflags[AVAudioSessionDeactivationOptions], @Objc2Runtime.Block) -> Unit raise @Objc2Runtime.CocoaError
 pub fn AVAudioSession::deactivate_with_options_raw_available() -> Bool
 pub fn AVAudioSession::debug_description() -> String?
+#deprecated
 pub fn AVAudioSession::delegate(Self) -> AVAudioSessionDelegate?
 pub fn AVAudioSession::description() -> String?
 pub fn AVAudioSession::equal(Self, Self) -> Bool
@@ -3193,6 +3212,7 @@ pub fn AVAudioSession::initialize() -> Unit
 pub fn AVAudioSession::input_data_source(Self) -> AVAudioSessionDataSourceDescription?
 pub fn AVAudioSession::input_data_sources(Self) -> @Foundation.NSArrayOf[AVAudioSessionDataSourceDescription]?
 pub fn AVAudioSession::input_gain(Self) -> Double
+#deprecated
 pub fn AVAudioSession::input_is_available(Self) -> Bool
 pub fn AVAudioSession::input_latency(Self) -> Double
 pub fn AVAudioSession::input_number_of_channels(Self) -> Int64
@@ -3228,6 +3248,7 @@ pub fn AVAudioSession::output_latency(Self) -> Double
 pub fn AVAudioSession::output_number_of_channels(Self) -> Int64
 pub fn AVAudioSession::output_volume(Self) -> Double
 pub fn AVAudioSession::override_output_audio_port(Self, AVAudioSessionPortOverride) -> Unit raise @Objc2Runtime.CocoaError
+#deprecated
 pub fn AVAudioSession::preferred_hardware_sample_rate(Self) -> Double
 pub fn AVAudioSession::preferred_input(Self) -> AVAudioSessionPortDescription?
 pub fn AVAudioSession::preferred_input_number_of_channels(Self) -> Int64
@@ -3242,9 +3263,11 @@ pub fn AVAudioSession::prefers_echo_cancelled_input_available() -> Bool
 pub fn AVAudioSession::prefers_interruption_on_route_disconnect(Self) -> Bool
 pub fn AVAudioSession::prefers_no_interruptions_from_system_alerts(Self) -> Bool
 pub fn AVAudioSession::prompt_style(Self) -> AVAudioSessionPromptStyle
+#deprecated
 pub fn AVAudioSession::record_permission(Self) -> AVAudioSessionRecordPermission
 pub fn AVAudioSession::rendering_mode(Self) -> AVAudioSessionRenderingMode raise @Objc2Runtime.CocoaError
 pub fn AVAudioSession::rendering_mode_available() -> Bool
+#deprecated
 pub fn AVAudioSession::request_record_permission(Self, (Bool) -> Unit) -> Unit
 pub fn AVAudioSession::request_record_permission_raw(Self, @Objc2Runtime.Block) -> Unit
 pub fn AVAudioSession::resolve_class_method(@Objc2Runtime.Sel) -> Bool
@@ -3253,6 +3276,7 @@ pub fn AVAudioSession::route_sharing_policy(Self) -> AVAudioSessionRouteSharingP
 pub fn AVAudioSession::sample_rate(Self) -> Double
 pub fn AVAudioSession::secondary_audio_should_be_silenced_hint(Self) -> Bool
 pub fn AVAudioSession::set_active(Self, Bool) -> Unit raise @Objc2Runtime.CocoaError
+#deprecated
 pub fn AVAudioSession::set_active_with_flags(Self, Bool, Int64) -> Unit raise @Objc2Runtime.CocoaError
 pub fn AVAudioSession::set_active_with_options(Self, Bool, options? : @Objc2Runtime.Bitflags[AVAudioSessionSetActiveOptions]) -> Unit raise @Objc2Runtime.CocoaError
 pub fn AVAudioSession::set_aggregated_io_preference(Self, AVAudioSessionIOType) -> Unit raise @Objc2Runtime.CocoaError
@@ -3261,6 +3285,7 @@ pub fn[S : @Foundation.ToNSString] AVAudioSession::set_category(Self, S) -> Unit
 pub fn[S : @Foundation.ToNSString, S2 : @Foundation.ToNSString] AVAudioSession::set_category_mode(Self, S, S2, options? : @Objc2Runtime.Bitflags[AVAudioSessionCategoryOptions]) -> Unit raise @Objc2Runtime.CocoaError
 pub fn[S : @Foundation.ToNSString, S2 : @Foundation.ToNSString] AVAudioSession::set_category_mode_route_sharing_policy(Self, S, S2, AVAudioSessionRouteSharingPolicy, options? : @Objc2Runtime.Bitflags[AVAudioSessionCategoryOptions]) -> Unit raise @Objc2Runtime.CocoaError
 pub fn[S : @Foundation.ToNSString] AVAudioSession::set_category_with_options(Self, S, options? : @Objc2Runtime.Bitflags[AVAudioSessionCategoryOptions]) -> Unit raise @Objc2Runtime.CocoaError
+#deprecated
 pub fn AVAudioSession::set_delegate(Self, AVAudioSessionDelegate?) -> Unit
 pub fn AVAudioSession::set_input_data_source(Self, AVAudioSessionDataSourceDescription?) -> Unit raise @Objc2Runtime.CocoaError
 pub fn AVAudioSession::set_input_gain(Self, Double) -> Unit raise @Objc2Runtime.CocoaError
@@ -3271,6 +3296,7 @@ pub fn[S : @Foundation.ToNSString] AVAudioSession::set_mode(Self, S) -> Unit rai
 pub fn AVAudioSession::set_output_data_source(Self, AVAudioSessionDataSourceDescription?) -> Unit raise @Objc2Runtime.CocoaError
 pub fn AVAudioSession::set_output_muted(Self, Bool) -> Unit raise @Objc2Runtime.CocoaError
 pub fn AVAudioSession::set_output_muted_available() -> Bool
+#deprecated
 pub fn AVAudioSession::set_preferred_hardware_sample_rate(Self, Double) -> Unit raise @Objc2Runtime.CocoaError
 pub fn AVAudioSession::set_preferred_input(Self, AVAudioSessionPortDescription?) -> Unit raise @Objc2Runtime.CocoaError
 pub fn AVAudioSession::set_preferred_input_number_of_channels(Self, Int64) -> Unit raise @Objc2Runtime.CocoaError
@@ -3635,8 +3661,10 @@ pub struct AVAudioSessionDelegate(@Objc2Runtime.Object)
 pub fn AVAudioSessionDelegate::adopt(@Objc2Runtime.NullableObject) -> Self?
 pub fn AVAudioSessionDelegate::as_avaudiosessiondelegate(Self) -> Self
 pub fn AVAudioSessionDelegate::as_object(Self) -> @Objc2Runtime.Object
+#deprecated
 pub fn AVAudioSessionDelegate::begin_interruption(Self) -> Unit
 pub fn[S : @Objc2Runtime.ObjCObject] AVAudioSessionDelegate::cast(S) -> Self?
+#deprecated
 pub fn AVAudioSessionDelegate::end_interruption(Self) -> Unit
 pub fn AVAudioSessionDelegate::end_interruption_with_flags(Self, UInt64) -> Unit
 pub fn AVAudioSessionDelegate::equal(Self, Self) -> Bool
@@ -3644,6 +3672,7 @@ pub fn AVAudioSessionDelegate::from_object(@Objc2Runtime.Object) -> Self
 pub fn AVAudioSessionDelegate::hash(Self) -> Int32
 pub fn AVAudioSessionDelegate::hash_combine(Self, Hasher) -> Unit
 pub fn AVAudioSessionDelegate::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
+#deprecated
 pub fn AVAudioSessionDelegate::input_is_available_changed(Self, Bool) -> Unit
 pub fn AVAudioSessionDelegate::not_equal(Self, Self) -> Bool
 pub fn AVAudioSessionDelegate::on_begin_interruption(@Objc2Runtime.ClassDecl, (Self) -> Unit) -> @Objc2Runtime.ClassDecl
@@ -5387,6 +5416,7 @@ pub fn AVAudioUnitSampler::load() -> Unit
 pub fn AVAudioUnitSampler::load_audio_files_at_urls(Self, @Foundation.NSArrayOf[@Foundation.NSURL]) -> Unit raise @Objc2Runtime.CocoaError
 pub fn AVAudioUnitSampler::load_instrument_at_url(Self, @Foundation.NSURL) -> Unit raise @Objc2Runtime.CocoaError
 pub fn AVAudioUnitSampler::load_sound_bank_instrument_at_url(Self, @Foundation.NSURL, program~ : Int32, bank_msb~ : Int32, bank_lsb~ : Int32) -> Unit raise @Objc2Runtime.CocoaError
+#deprecated
 pub fn AVAudioUnitSampler::master_gain(Self) -> Double
 pub fn AVAudioUnitSampler::new() -> Self
 pub fn AVAudioUnitSampler::new_with_audio_component_description((UInt32, UInt32, UInt32, UInt32, UInt32)) -> Self
@@ -5397,6 +5427,7 @@ pub fn AVAudioUnitSampler::resolve_class_method(@Objc2Runtime.Sel) -> Bool
 pub fn AVAudioUnitSampler::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
 pub fn AVAudioUnitSampler::set_global_tuning(Self, Double) -> Unit
 pub fn[S : @Foundation.ToNSString] AVAudioUnitSampler::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+#deprecated
 pub fn AVAudioUnitSampler::set_master_gain(Self, Double) -> Unit
 pub fn AVAudioUnitSampler::set_overall_gain(Self, Double) -> Unit
 pub fn AVAudioUnitSampler::set_stereo_pan(Self, Double) -> Unit

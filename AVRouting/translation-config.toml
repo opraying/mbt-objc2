@@ -1,5 +1,7 @@
 framework = "AVRouting"
 crate = "objc2-av-routing"
+# Apple deprecated the whole framework in the 27.0 SDKs.
+deprecated = "iOS 27.0. Use AVSystemRouting instead."
 required-crates = ["objc2", "objc2-foundation"]
 macos = "13.0"
 maccatalyst = "16.0"

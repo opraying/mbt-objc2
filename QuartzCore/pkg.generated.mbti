@@ -9,8 +9,6 @@ import {
   "opraying/objc2/IOSurface",
   "opraying/objc2/Metal",
   "opraying/objc2/Objc2Runtime",
-  "opraying/objc2/OpenGL",
-  "opraying/objc2/OpenGLES",
 }
 
 // Values
@@ -736,6 +734,7 @@ pub fn CADisplayLink::description() -> String?
 pub fn CADisplayLink::display_link_with_target(@Foundation.NSObject, selector~ : @Objc2Runtime.Sel) -> Self
 pub fn CADisplayLink::duration(Self) -> Double
 pub fn CADisplayLink::equal(Self, Self) -> Bool
+#deprecated
 pub fn CADisplayLink::frame_interval(Self) -> Int64
 pub fn CADisplayLink::from_object(@Objc2Runtime.Object) -> Self
 pub fn CADisplayLink::hash() -> UInt64
@@ -757,6 +756,7 @@ pub fn CADisplayLink::preferred_frames_per_second(Self) -> Int64
 pub fn[S : @Foundation.ToNSString] CADisplayLink::remove_from_run_loop(Self, @Foundation.NSRunLoop, for_mode~ : S) -> Unit
 pub fn CADisplayLink::resolve_class_method(@Objc2Runtime.Sel) -> Bool
 pub fn CADisplayLink::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+#deprecated
 pub fn CADisplayLink::set_frame_interval(Self, Int64) -> Unit
 pub fn[S : @Foundation.ToNSString] CADisplayLink::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
 pub fn CADisplayLink::set_paused(Self, Bool) -> Unit
@@ -780,60 +780,97 @@ pub impl @Objc2Runtime.ObjCObject for CADisplayLink
 pub impl IsCADisplayLink for CADisplayLink
 
 pub struct CAEAGLLayer(@Objc2Runtime.Object)
+#deprecated
 pub fn CAEAGLLayer::access_instance_variables_directly() -> Bool
 pub fn CAEAGLLayer::adopt(@Objc2Runtime.NullableObject) -> Self?
+#deprecated
 pub fn CAEAGLLayer::alloc() -> Self
 pub fn CAEAGLLayer::as_caeagllayer(Self) -> Self
 pub fn CAEAGLLayer::as_calayer(Self) -> CALayer
 pub fn CAEAGLLayer::as_camediatiming(Self) -> CAMediaTiming
-pub fn CAEAGLLayer::as_eagldrawable(Self) -> @OpenGLES.EAGLDrawable
 pub fn CAEAGLLayer::as_nsobject(Self) -> @Foundation.NSObject
 pub fn CAEAGLLayer::as_nssecurecoding(Self) -> @Foundation.NSSecureCoding
 pub fn CAEAGLLayer::as_object(Self) -> @Objc2Runtime.Object
+#deprecated
 pub fn[S : @Foundation.ToNSString] CAEAGLLayer::automatically_notifies_observers_for_key(S) -> Bool
+#deprecated
 pub fn CAEAGLLayer::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+#deprecated
 pub fn CAEAGLLayer::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
 pub fn[S : @Objc2Runtime.ObjCObject] CAEAGLLayer::cast(S) -> Self?
+#deprecated
 pub fn CAEAGLLayer::class() -> @Objc2Runtime.Class
+#deprecated
 pub fn CAEAGLLayer::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+#deprecated
 pub fn CAEAGLLayer::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+#deprecated
 pub fn CAEAGLLayer::conforms_to_protocol(@Foundation.NSObject) -> Bool
+#deprecated
 pub fn[S : @Foundation.ToNSString] CAEAGLLayer::corner_curve_expansion_factor(S) -> Double
+#deprecated
 pub fn CAEAGLLayer::debug_description() -> String?
+#deprecated
 pub fn[S : @Foundation.ToNSString] CAEAGLLayer::default_action_for_key(S) -> CAAction?
+#deprecated
 pub fn[S : @Foundation.ToNSString] CAEAGLLayer::default_value_for_key(S) -> @Foundation.NSObject?
+#deprecated
 pub fn CAEAGLLayer::description() -> String?
 pub fn CAEAGLLayer::equal(Self, Self) -> Bool
 pub fn CAEAGLLayer::from_object(@Objc2Runtime.Object) -> Self
+#deprecated
 pub fn CAEAGLLayer::hash() -> UInt64
 pub fn CAEAGLLayer::hash_combine(Self, Hasher) -> Unit
+#deprecated
 pub fn CAEAGLLayer::init(Self) -> Self
+#deprecated
 pub fn CAEAGLLayer::init_with_layer(Self, @Foundation.NSObject) -> Self
+#deprecated
 pub fn CAEAGLLayer::initialize() -> Unit
+#deprecated
 pub fn CAEAGLLayer::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+#deprecated
 pub fn CAEAGLLayer::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+#deprecated
 pub fn CAEAGLLayer::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+#deprecated
 pub fn[S : @Foundation.ToNSString] CAEAGLLayer::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+#deprecated
 pub fn CAEAGLLayer::layer() -> Self
+#deprecated
 pub fn CAEAGLLayer::layer_with_remote_client_id(UInt32) -> CALayer
+#deprecated
 pub fn CAEAGLLayer::load() -> Unit
+#deprecated
 pub fn[S : @Foundation.ToNSString] CAEAGLLayer::needs_display_for_key(S) -> Bool
+#deprecated
 pub fn CAEAGLLayer::new() -> Self
+#deprecated
 pub fn CAEAGLLayer::new_with_layer(@Foundation.NSObject) -> Self
 pub fn CAEAGLLayer::not_equal(Self, Self) -> Bool
 pub fn CAEAGLLayer::output(Self, &Logger) -> Unit
+#deprecated
 pub fn CAEAGLLayer::presents_with_transaction(Self) -> Bool
+#deprecated
 pub fn CAEAGLLayer::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+#deprecated
 pub fn CAEAGLLayer::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+#deprecated
 pub fn[S : @Foundation.ToNSString] CAEAGLLayer::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+#deprecated
 pub fn CAEAGLLayer::set_presents_with_transaction(Self, Bool) -> Unit
+#deprecated
 pub fn CAEAGLLayer::set_version(Int64) -> Unit
 pub fn CAEAGLLayer::static_class() -> @Objc2Runtime.Class?
+#deprecated
 pub fn CAEAGLLayer::superclass() -> @Objc2Runtime.Class
+#deprecated
 pub fn CAEAGLLayer::supports_secure_coding() -> Bool
 pub fn CAEAGLLayer::tap(Self, (Self) -> Unit) -> Self
 pub fn CAEAGLLayer::to_string(Self) -> String
+#deprecated
 pub fn CAEAGLLayer::use_stored_accessor() -> Bool
+#deprecated
 pub fn CAEAGLLayer::version() -> Int64
 pub impl Eq for CAEAGLLayer
 pub impl Hash for CAEAGLLayer
@@ -1654,6 +1691,7 @@ pub fn CALayer::set_tone_map_mode_available() -> Bool
 pub fn CALayer::set_transform(Self, CATransform3D) -> Unit
 pub fn CALayer::set_version(Int64) -> Unit
 pub fn CALayer::set_wants_dynamic_content_scaling(Self, Bool) -> Unit
+#deprecated
 pub fn CALayer::set_wants_extended_dynamic_range_content(Self, Bool) -> Unit
 pub fn CALayer::set_z_position(Self, Double) -> Unit
 pub fn CALayer::shadow_color(Self) -> @CoreGraphics.CGColor
@@ -1683,6 +1721,7 @@ pub fn CALayer::use_stored_accessor() -> Bool
 pub fn CALayer::version() -> Int64
 pub fn CALayer::visible_rect(Self) -> @CoreFoundation.CGRect
 pub fn CALayer::wants_dynamic_content_scaling(Self) -> Bool
+#deprecated
 pub fn CALayer::wants_extended_dynamic_range_content(Self) -> Bool
 pub fn[R] CALayer::with_background_color(Self, (@CoreGraphics.CGColor?) -> R raise?) -> R raise?
 pub fn[R] CALayer::with_border_color(Self, (@CoreGraphics.CGColor?) -> R raise?) -> R raise?
@@ -2116,8 +2155,10 @@ pub impl IsCALayer for CAMetalLayer
 pub impl IsCAMetalLayer for CAMetalLayer
 
 pub struct CAOpenGLLayer(@Objc2Runtime.Object)
+#deprecated
 pub fn CAOpenGLLayer::access_instance_variables_directly() -> Bool
 pub fn CAOpenGLLayer::adopt(@Objc2Runtime.NullableObject) -> Self?
+#deprecated
 pub fn CAOpenGLLayer::alloc() -> Self
 pub fn CAOpenGLLayer::as_calayer(Self) -> CALayer
 pub fn CAOpenGLLayer::as_camediatiming(Self) -> CAMediaTiming
@@ -2125,60 +2166,106 @@ pub fn CAOpenGLLayer::as_caopengllayer(Self) -> Self
 pub fn CAOpenGLLayer::as_nsobject(Self) -> @Foundation.NSObject
 pub fn CAOpenGLLayer::as_nssecurecoding(Self) -> @Foundation.NSSecureCoding
 pub fn CAOpenGLLayer::as_object(Self) -> @Objc2Runtime.Object
+#deprecated
 pub fn[S : @Foundation.ToNSString] CAOpenGLLayer::automatically_notifies_observers_for_key(S) -> Bool
-pub fn CAOpenGLLayer::can_draw_in_cgl_context(Self, @OpenGL.CGLContextObj, pixel_format~ : @OpenGL.CGLPixelFormatObj, for_layer_time~ : Double, display_time~ : @Objc2Runtime.Ptr) -> Bool
+#deprecated
+pub fn CAOpenGLLayer::can_draw_in_cgl_context(Self, @Objc2Runtime.CGLContextObj, pixel_format~ : @Objc2Runtime.CGLPixelFormatObj, for_layer_time~ : Double, display_time~ : @Objc2Runtime.Ptr) -> Bool
+#deprecated
 pub fn CAOpenGLLayer::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+#deprecated
 pub fn CAOpenGLLayer::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
 pub fn[S : @Objc2Runtime.ObjCObject] CAOpenGLLayer::cast(S) -> Self?
+#deprecated
 pub fn CAOpenGLLayer::class() -> @Objc2Runtime.Class
+#deprecated
 pub fn CAOpenGLLayer::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+#deprecated
 pub fn CAOpenGLLayer::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+#deprecated
 pub fn CAOpenGLLayer::colorspace(Self) -> @CoreGraphics.CGColorSpace
+#deprecated
 pub fn CAOpenGLLayer::conforms_to_protocol(@Foundation.NSObject) -> Bool
-pub fn CAOpenGLLayer::copy_cgl_context_for_pixel_format(Self, @OpenGL.CGLPixelFormatObj) -> @OpenGL.CGLContextObj
-pub fn CAOpenGLLayer::copy_cgl_pixel_format_for_display_mask(Self, UInt32) -> @OpenGL.CGLPixelFormatObj
+#deprecated
+pub fn CAOpenGLLayer::copy_cgl_context_for_pixel_format(Self, @Objc2Runtime.CGLPixelFormatObj) -> @Objc2Runtime.CGLContextObj
+#deprecated
+pub fn CAOpenGLLayer::copy_cgl_pixel_format_for_display_mask(Self, UInt32) -> @Objc2Runtime.CGLPixelFormatObj
+#deprecated
 pub fn[S : @Foundation.ToNSString] CAOpenGLLayer::corner_curve_expansion_factor(S) -> Double
+#deprecated
 pub fn CAOpenGLLayer::debug_description() -> String?
+#deprecated
 pub fn[S : @Foundation.ToNSString] CAOpenGLLayer::default_action_for_key(S) -> CAAction?
+#deprecated
 pub fn[S : @Foundation.ToNSString] CAOpenGLLayer::default_value_for_key(S) -> @Foundation.NSObject?
+#deprecated
 pub fn CAOpenGLLayer::description() -> String?
-pub fn CAOpenGLLayer::draw_in_cgl_context(Self, @OpenGL.CGLContextObj, pixel_format~ : @OpenGL.CGLPixelFormatObj, for_layer_time~ : Double, display_time~ : @Objc2Runtime.Ptr) -> Unit
+#deprecated
+pub fn CAOpenGLLayer::draw_in_cgl_context(Self, @Objc2Runtime.CGLContextObj, pixel_format~ : @Objc2Runtime.CGLPixelFormatObj, for_layer_time~ : Double, display_time~ : @Objc2Runtime.Ptr) -> Unit
 pub fn CAOpenGLLayer::equal(Self, Self) -> Bool
 pub fn CAOpenGLLayer::from_object(@Objc2Runtime.Object) -> Self
+#deprecated
 pub fn CAOpenGLLayer::hash() -> UInt64
 pub fn CAOpenGLLayer::hash_combine(Self, Hasher) -> Unit
+#deprecated
 pub fn CAOpenGLLayer::init(Self) -> Self
+#deprecated
 pub fn CAOpenGLLayer::init_with_layer(Self, @Foundation.NSObject) -> Self
+#deprecated
 pub fn CAOpenGLLayer::initialize() -> Unit
+#deprecated
 pub fn CAOpenGLLayer::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+#deprecated
 pub fn CAOpenGLLayer::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+#deprecated
 pub fn CAOpenGLLayer::is_asynchronous(Self) -> Bool
+#deprecated
 pub fn CAOpenGLLayer::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+#deprecated
 pub fn[S : @Foundation.ToNSString] CAOpenGLLayer::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+#deprecated
 pub fn CAOpenGLLayer::layer() -> Self
+#deprecated
 pub fn CAOpenGLLayer::layer_with_remote_client_id(UInt32) -> CALayer
+#deprecated
 pub fn CAOpenGLLayer::load() -> Unit
+#deprecated
 pub fn[S : @Foundation.ToNSString] CAOpenGLLayer::needs_display_for_key(S) -> Bool
+#deprecated
 pub fn CAOpenGLLayer::new() -> Self
+#deprecated
 pub fn CAOpenGLLayer::new_with_layer(@Foundation.NSObject) -> Self
 pub fn CAOpenGLLayer::not_equal(Self, Self) -> Bool
 pub fn CAOpenGLLayer::output(Self, &Logger) -> Unit
-pub fn CAOpenGLLayer::release_cgl_context(Self, @OpenGL.CGLContextObj) -> Unit
-pub fn CAOpenGLLayer::release_cgl_pixel_format(Self, @OpenGL.CGLPixelFormatObj) -> Unit
+#deprecated
+pub fn CAOpenGLLayer::release_cgl_context(Self, @Objc2Runtime.CGLContextObj) -> Unit
+#deprecated
+pub fn CAOpenGLLayer::release_cgl_pixel_format(Self, @Objc2Runtime.CGLPixelFormatObj) -> Unit
+#deprecated
 pub fn CAOpenGLLayer::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+#deprecated
 pub fn CAOpenGLLayer::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+#deprecated
 pub fn CAOpenGLLayer::set_asynchronous(Self, Bool) -> Unit
+#deprecated
 pub fn CAOpenGLLayer::set_colorspace(Self, @CoreGraphics.CGColorSpace?) -> Unit
+#deprecated
 pub fn[S : @Foundation.ToNSString] CAOpenGLLayer::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+#deprecated
 pub fn CAOpenGLLayer::set_version(Int64) -> Unit
+#deprecated
 pub fn CAOpenGLLayer::set_wants_extended_dynamic_range_content(Self, Bool) -> Unit
 pub fn CAOpenGLLayer::static_class() -> @Objc2Runtime.Class?
+#deprecated
 pub fn CAOpenGLLayer::superclass() -> @Objc2Runtime.Class
+#deprecated
 pub fn CAOpenGLLayer::supports_secure_coding() -> Bool
 pub fn CAOpenGLLayer::tap(Self, (Self) -> Unit) -> Self
 pub fn CAOpenGLLayer::to_string(Self) -> String
+#deprecated
 pub fn CAOpenGLLayer::use_stored_accessor() -> Bool
+#deprecated
 pub fn CAOpenGLLayer::version() -> Int64
+#deprecated
 pub fn CAOpenGLLayer::wants_extended_dynamic_range_content(Self) -> Bool
 pub impl Eq for CAOpenGLLayer
 pub impl Hash for CAOpenGLLayer
@@ -2395,6 +2482,7 @@ pub fn CARenderer::next_frame_time(Self) -> Double
 pub fn CARenderer::not_equal(Self, Self) -> Bool
 pub fn CARenderer::output(Self, &Logger) -> Unit
 pub fn CARenderer::render(Self) -> Unit
+#deprecated
 pub fn CARenderer::renderer_with_cgl_context(Bytes, options? : @Foundation.NSDictionary) -> Self
 pub fn CARenderer::renderer_with_mtl_texture(@Metal.MTLTexture, options? : @Foundation.NSDictionary) -> Self
 pub fn CARenderer::resolve_class_method(@Objc2Runtime.Sel) -> Bool

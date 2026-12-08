@@ -9,6 +9,8 @@ import {
 
 supported_targets = "native"
 
+warnings = "-deprecated"
+
 options(
   "native-stub": [ "foundation.generated.m", "darwin_sys.c" ],
   link: { "native": { "stub-cc-flags": "-O2 -DNDEBUG" } },

@@ -189,6 +189,7 @@ pub fn PKPushRegistryDelegate::on_did_receive_incoming_vo_ip_push_with_payload(@
 pub fn PKPushRegistryDelegate::on_did_update_push_credentials(@Objc2Runtime.ClassDecl, (Self, PKPushRegistry, PKPushCredentials, @Foundation.NSString) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn PKPushRegistryDelegate::output(Self, &Logger) -> Unit
 pub fn[S : @Foundation.ToNSString] PKPushRegistryDelegate::push_registry(Self, PKPushRegistry, did_invalidate_push_token_for_type~ : S) -> Unit
+#deprecated
 pub fn[S : @Foundation.ToNSString] PKPushRegistryDelegate::push_registry_did_receive_incoming_push_with_payload(Self, PKPushRegistry, PKPushPayload, for_type~ : S) -> Unit
 pub async fn[S : @Foundation.ToNSString] PKPushRegistryDelegate::push_registry_did_receive_incoming_push_with_payload_for_type_async(Self, PKPushRegistry, PKPushPayload, S) -> Unit raise @Objc2Runtime.CocoaError
 pub fn[S : @Foundation.ToNSString] PKPushRegistryDelegate::push_registry_did_receive_incoming_push_with_payload_for_type_with_completion_handler(Self, PKPushRegistry, PKPushPayload, S, () -> Unit) -> Unit

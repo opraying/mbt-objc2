@@ -146,6 +146,26 @@ for pkg_file in pkg_files:
             if ref not in aliases:
                 errors.append(f"missing moon.pkg import for @{ref}. in {mbt} (imports: {sorted(aliases)})")
 
+# (c) Frameworks dropped because Apple deprecated them wholesale (0.3.0).
+#     Do not re-add them as packages or under generated/.
+REMOVED_FRAMEWORKS = {
+    "Accounts": "macOS 10.13 / iOS 15; use a vendor SDK",
+    "BusinessChat": "macOS 13",
+    "ClockKit": "watchOS 9; use WidgetKit",
+    "ExposureNotification": "no longer supported",
+    "GLKit": "macOS 10.14 / iOS 12; use MetalKit",
+    "MLCompute": "macOS 14.3 / iOS 17.4; use MPSGraph or BNNS",
+    "NotificationCenter": "macOS 11 / iOS 14; use WidgetKit",
+    "OpenGL": "macOS 10.14; use Metal",
+    "OpenGLES": "iOS / tvOS 12; use Metal",
+    "Social": "macOS 10.13 / iOS 11; use a vendor SDK",
+    "TVMLKit": "tvOS 18; use SwiftUI or UIKit",
+}
+for name, why in sorted(REMOVED_FRAMEWORKS.items()):
+    for path in (name, os.path.join("generated", name)):
+        if os.path.exists(path):
+            errors.append(f"removed framework is back: {path} (deprecated by Apple: {why})")
+
 if errors:
     for e in errors:
         print(f"error: {e}", file=sys.stderr)

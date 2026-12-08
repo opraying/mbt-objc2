@@ -10,7 +10,6 @@ import {
   "opraying/objc2/Foundation",
   "opraying/objc2/ImageCaptureCore",
   "opraying/objc2/Objc2Runtime",
-  "opraying/objc2/OpenGL",
   "opraying/objc2/QuartzCore",
 }
 
@@ -267,14 +266,19 @@ pub fn k_quartz_filter_pdf_workflow_domain() -> String?
 
 pub fn k_quartz_filter_printing_domain() -> String?
 
+#deprecated
 pub fn[S : @Foundation.ToNSString] ns_object_composition_parameter_view_did_change_parameter_with_key(@Foundation.NSObject, QCCompositionParameterView, S) -> Unit
 
+#deprecated
 pub fn[S : @Foundation.ToNSString] ns_object_composition_parameter_view_should_display_parameter_with_key_attributes(@Foundation.NSObject, QCCompositionParameterView, S, @Foundation.NSDictionary) -> Bool
 
+#deprecated
 pub fn ns_object_composition_picker_view_did_select_composition(@Foundation.NSObject, QCCompositionPickerView, QCComposition) -> Unit
 
+#deprecated
 pub fn ns_object_composition_picker_view_did_start_animating(@Foundation.NSObject, QCCompositionPickerView) -> Unit
 
+#deprecated
 pub fn ns_object_composition_picker_view_will_stop_animating(@Foundation.NSObject, QCCompositionPickerView) -> Unit
 
 pub fn ns_object_image_browser_background_was_right_clicked_with_event(@Foundation.NSObject, IKImageBrowserView, @AppKit.NSEvent) -> Unit
@@ -1128,15 +1132,23 @@ pub impl Show for IKImageBrowserDropOperation
 pub impl @Objc2Runtime.CEnum for IKImageBrowserDropOperation
 
 pub struct IKImageBrowserView(@Objc2Runtime.Object)
+#deprecated
 pub fn IKImageBrowserView::access_instance_variables_directly() -> Bool
 pub fn IKImageBrowserView::adopt(@Objc2Runtime.NullableObject) -> Self?
+#deprecated
 pub fn IKImageBrowserView::alloc() -> Self
 pub fn IKImageBrowserView::alloc_on_main(@Objc2Runtime.MainThreadMarker) -> Self
+#deprecated
 pub fn[S : @Foundation.ToNSString] IKImageBrowserView::allowed_classes_for_restorable_state_key_path(S) -> @Foundation.NSArray
+#deprecated
 pub fn IKImageBrowserView::allows_dropping_on_items(Self) -> Bool
+#deprecated
 pub fn IKImageBrowserView::allows_empty_selection(Self) -> Bool
+#deprecated
 pub fn IKImageBrowserView::allows_multiple_selection(Self) -> Bool
+#deprecated
 pub fn IKImageBrowserView::allows_reordering(Self) -> Bool
+#deprecated
 pub fn IKImageBrowserView::animates(Self) -> Bool
 pub fn IKImageBrowserView::as_ikimagebrowserview(Self) -> Self
 pub fn IKImageBrowserView::as_nsdraggingsource(Self) -> @AppKit.NSDraggingSource
@@ -1144,100 +1156,184 @@ pub fn IKImageBrowserView::as_nsobject(Self) -> @Foundation.NSObject
 pub fn IKImageBrowserView::as_nsresponder(Self) -> @AppKit.NSResponder
 pub fn IKImageBrowserView::as_nsview(Self) -> @AppKit.NSView
 pub fn IKImageBrowserView::as_object(Self) -> @Objc2Runtime.Object
+#deprecated
 pub fn[S : @Foundation.ToNSString] IKImageBrowserView::automatically_notifies_observers_for_key(S) -> Bool
+#deprecated
 pub fn IKImageBrowserView::background_layer(Self) -> @QuartzCore.CALayer?
+#deprecated
 pub fn IKImageBrowserView::can_control_quick_look_panel(Self) -> Bool
+#deprecated
 pub fn IKImageBrowserView::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+#deprecated
 pub fn IKImageBrowserView::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
 pub fn[S : @Objc2Runtime.ObjCObject] IKImageBrowserView::cast(S) -> Self?
+#deprecated
 pub fn IKImageBrowserView::cell_for_item_at_index(Self, UInt64) -> IKImageBrowserCell?
+#deprecated
 pub fn IKImageBrowserView::cell_size(Self) -> @CoreFoundation.CGSize
+#deprecated
 pub fn IKImageBrowserView::cells_style_mask(Self) -> UInt64
+#deprecated
 pub fn IKImageBrowserView::class() -> @Objc2Runtime.Class
+#deprecated
 pub fn IKImageBrowserView::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+#deprecated
 pub fn IKImageBrowserView::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+#deprecated
 pub fn IKImageBrowserView::collapse_group_at_index(Self, UInt64) -> Unit
+#deprecated
 pub fn IKImageBrowserView::column_indexes_in_rect(Self, @CoreFoundation.CGRect) -> @Foundation.NSIndexSet?
+#deprecated
 pub fn IKImageBrowserView::conforms_to_protocol(@Foundation.NSObject) -> Bool
+#deprecated
 pub fn IKImageBrowserView::constrains_to_original_size(Self) -> Bool
+#deprecated
 pub fn IKImageBrowserView::content_resizing_mask(Self) -> UInt64
+#deprecated
 pub fn IKImageBrowserView::data_source(Self) -> @Foundation.NSObject?
+#deprecated
 pub fn IKImageBrowserView::debug_description() -> String?
+#deprecated
 pub fn[S : @Foundation.ToNSString] IKImageBrowserView::default_animation_for_key(S) -> @Foundation.NSObject?
+#deprecated
 pub fn IKImageBrowserView::default_focus_ring_type() -> @AppKit.NSFocusRingType
+#deprecated
 pub fn IKImageBrowserView::default_menu() -> @AppKit.NSMenu?
+#deprecated
 pub fn IKImageBrowserView::delegate(Self) -> @Foundation.NSObject?
+#deprecated
 pub fn IKImageBrowserView::description() -> String?
+#deprecated
 pub fn IKImageBrowserView::dragging_destination_delegate(Self) -> @Foundation.NSObject?
+#deprecated
 pub fn IKImageBrowserView::drop_operation(Self) -> IKImageBrowserDropOperation
 pub fn IKImageBrowserView::equal(Self, Self) -> Bool
+#deprecated
 pub fn IKImageBrowserView::expand_group_at_index(Self, UInt64) -> Unit
+#deprecated
 pub fn IKImageBrowserView::focus_view() -> @AppKit.NSView?
+#deprecated
 pub fn IKImageBrowserView::foreground_layer(Self) -> @QuartzCore.CALayer?
 pub fn IKImageBrowserView::from_object(@Objc2Runtime.Object) -> Self
+#deprecated
 pub fn IKImageBrowserView::hash() -> UInt64
 pub fn IKImageBrowserView::hash_combine(Self, Hasher) -> Unit
+#deprecated
 pub fn IKImageBrowserView::index_at_location_of_dropped_item(Self) -> UInt64
+#deprecated
 pub fn IKImageBrowserView::index_of_item_at_point(Self, @CoreFoundation.CGPoint) -> Int64
+#deprecated
 pub fn IKImageBrowserView::init(Self) -> Self
+#deprecated
 pub fn IKImageBrowserView::init_with_coder(Self, @Foundation.NSCoder) -> Self?
+#deprecated
 pub fn IKImageBrowserView::initialize() -> Unit
+#deprecated
 pub fn IKImageBrowserView::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+#deprecated
 pub fn IKImageBrowserView::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+#deprecated
 pub fn IKImageBrowserView::intercell_spacing(Self) -> @CoreFoundation.CGSize
+#deprecated
 pub fn IKImageBrowserView::is_compatible_with_responsive_scrolling() -> Bool
+#deprecated
 pub fn IKImageBrowserView::is_group_expanded_at_index(Self, UInt64) -> Bool
+#deprecated
 pub fn IKImageBrowserView::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+#deprecated
 pub fn IKImageBrowserView::item_frame_at_index(Self, Int64) -> @CoreFoundation.CGRect
+#deprecated
 pub fn[S : @Foundation.ToNSString] IKImageBrowserView::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+#deprecated
 pub fn IKImageBrowserView::load() -> Unit
 pub fn IKImageBrowserView::mtm(Self) -> @Objc2Runtime.MainThreadMarker
+#deprecated
 pub fn IKImageBrowserView::new() -> Self
+#deprecated
 pub fn IKImageBrowserView::new_cell_for_represented_item(Self, @Foundation.NSObject) -> IKImageBrowserCell?
 pub fn IKImageBrowserView::new_on_main(@Objc2Runtime.MainThreadMarker) -> Self
+#deprecated
 pub fn IKImageBrowserView::new_with_coder(@Foundation.NSCoder) -> Self?
 pub fn IKImageBrowserView::not_equal(Self, Self) -> Bool
+#deprecated
 pub fn IKImageBrowserView::number_of_columns(Self) -> UInt64
+#deprecated
 pub fn IKImageBrowserView::number_of_rows(Self) -> UInt64
 pub fn IKImageBrowserView::output(Self, &Logger) -> Unit
+#deprecated
 pub fn IKImageBrowserView::rect_of_column(Self, UInt64) -> @CoreFoundation.CGRect
+#deprecated
 pub fn IKImageBrowserView::rect_of_row(Self, UInt64) -> @CoreFoundation.CGRect
+#deprecated
 pub fn IKImageBrowserView::reload_data(Self) -> Unit
+#deprecated
 pub fn IKImageBrowserView::requires_constraint_based_layout() -> Bool
+#deprecated
 pub fn IKImageBrowserView::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+#deprecated
 pub fn IKImageBrowserView::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+#deprecated
 pub fn IKImageBrowserView::restorable_state_key_paths() -> @Foundation.NSArrayOf[@Foundation.NSString]
+#deprecated
 pub fn IKImageBrowserView::row_indexes_in_rect(Self, @CoreFoundation.CGRect) -> @Foundation.NSIndexSet?
+#deprecated
 pub fn IKImageBrowserView::scroll_index_to_visible(Self, Int64) -> Unit
+#deprecated
 pub fn IKImageBrowserView::selection_indexes(Self) -> @Foundation.NSIndexSet?
+#deprecated
 pub fn IKImageBrowserView::set_allows_dropping_on_items(Self, Bool) -> Unit
+#deprecated
 pub fn IKImageBrowserView::set_allows_empty_selection(Self, Bool) -> Unit
+#deprecated
 pub fn IKImageBrowserView::set_allows_multiple_selection(Self, Bool) -> Unit
+#deprecated
 pub fn IKImageBrowserView::set_allows_reordering(Self, Bool) -> Unit
+#deprecated
 pub fn IKImageBrowserView::set_animates(Self, Bool) -> Unit
+#deprecated
 pub fn IKImageBrowserView::set_background_layer(Self, @QuartzCore.CALayer) -> Unit
+#deprecated
 pub fn IKImageBrowserView::set_can_control_quick_look_panel(Self, Bool) -> Unit
+#deprecated
 pub fn IKImageBrowserView::set_cell_size(Self, @CoreFoundation.CGSize) -> Unit
+#deprecated
 pub fn IKImageBrowserView::set_cells_style_mask(Self, UInt64) -> Unit
+#deprecated
 pub fn IKImageBrowserView::set_constrains_to_original_size(Self, Bool) -> Unit
+#deprecated
 pub fn IKImageBrowserView::set_content_resizing_mask(Self, UInt64) -> Unit
+#deprecated
 pub fn IKImageBrowserView::set_data_source(Self, @Foundation.NSObject) -> Unit
+#deprecated
 pub fn IKImageBrowserView::set_delegate(Self, @Foundation.NSObject) -> Unit
+#deprecated
 pub fn IKImageBrowserView::set_dragging_destination_delegate(Self, @Foundation.NSObject) -> Unit
+#deprecated
 pub fn IKImageBrowserView::set_drop_index(Self, Int64, drop_operation~ : IKImageBrowserDropOperation) -> Unit
+#deprecated
 pub fn IKImageBrowserView::set_foreground_layer(Self, @QuartzCore.CALayer) -> Unit
+#deprecated
 pub fn IKImageBrowserView::set_intercell_spacing(Self, @CoreFoundation.CGSize) -> Unit
+#deprecated
 pub fn[S : @Foundation.ToNSString] IKImageBrowserView::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+#deprecated
 pub fn IKImageBrowserView::set_selection_indexes(Self, @Foundation.NSIndexSet, by_extending_selection~ : Bool) -> Unit
+#deprecated
 pub fn IKImageBrowserView::set_version(Int64) -> Unit
+#deprecated
 pub fn IKImageBrowserView::set_zoom_value(Self, Double) -> Unit
 pub fn IKImageBrowserView::static_class() -> @Objc2Runtime.Class?
+#deprecated
 pub fn IKImageBrowserView::superclass() -> @Objc2Runtime.Class
 pub fn IKImageBrowserView::tap(Self, (Self) -> Unit) -> Self
 pub fn IKImageBrowserView::to_string(Self) -> String
+#deprecated
 pub fn IKImageBrowserView::use_stored_accessor() -> Bool
+#deprecated
 pub fn IKImageBrowserView::version() -> Int64
+#deprecated
 pub fn IKImageBrowserView::visible_item_indexes(Self) -> @Foundation.NSIndexSet?
+#deprecated
 pub fn IKImageBrowserView::zoom_value(Self) -> Double
 pub impl Eq for IKImageBrowserView
 pub impl Hash for IKImageBrowserView
@@ -1897,52 +1993,86 @@ pub impl @Objc2Runtime.ObjCObject for IKSlideshowDataSource
 pub impl IsIKSlideshowDataSource for IKSlideshowDataSource
 
 pub struct QCComposition(@Objc2Runtime.Object)
+#deprecated
 pub fn QCComposition::access_instance_variables_directly() -> Bool
 pub fn QCComposition::adopt(@Objc2Runtime.NullableObject) -> Self?
+#deprecated
 pub fn QCComposition::alloc() -> Self
 pub fn QCComposition::as_nsobject(Self) -> @Foundation.NSObject
 pub fn QCComposition::as_object(Self) -> @Objc2Runtime.Object
 pub fn QCComposition::as_qccomposition(Self) -> Self
+#deprecated
 pub fn QCComposition::attributes(Self) -> @Foundation.NSDictionary?
+#deprecated
 pub fn[S : @Foundation.ToNSString] QCComposition::automatically_notifies_observers_for_key(S) -> Bool
+#deprecated
 pub fn QCComposition::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+#deprecated
 pub fn QCComposition::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
 pub fn[S : @Objc2Runtime.ObjCObject] QCComposition::cast(S) -> Self?
+#deprecated
 pub fn QCComposition::class() -> @Objc2Runtime.Class
+#deprecated
 pub fn QCComposition::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+#deprecated
 pub fn QCComposition::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+#deprecated
 pub fn QCComposition::composition_with_data(@Foundation.NSData) -> Self?
+#deprecated
 pub fn[S : @Foundation.ToNSString] QCComposition::composition_with_file(S) -> Self?
+#deprecated
 pub fn QCComposition::conforms_to_protocol(@Foundation.NSObject) -> Bool
+#deprecated
 pub fn QCComposition::debug_description() -> String?
+#deprecated
 pub fn QCComposition::description() -> String?
 pub fn QCComposition::equal(Self, Self) -> Bool
 pub fn QCComposition::from_object(@Objc2Runtime.Object) -> Self
+#deprecated
 pub fn QCComposition::hash() -> UInt64
 pub fn QCComposition::hash_combine(Self, Hasher) -> Unit
+#deprecated
 pub fn QCComposition::identifier(Self) -> String?
+#deprecated
 pub fn QCComposition::init(Self) -> Self
+#deprecated
 pub fn QCComposition::initialize() -> Unit
+#deprecated
 pub fn QCComposition::input_keys(Self) -> @Foundation.NSArray?
+#deprecated
 pub fn QCComposition::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+#deprecated
 pub fn QCComposition::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+#deprecated
 pub fn QCComposition::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+#deprecated
 pub fn[S : @Foundation.ToNSString] QCComposition::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+#deprecated
 pub fn QCComposition::load() -> Unit
+#deprecated
 pub fn QCComposition::new() -> Self
 pub fn QCComposition::not_equal(Self, Self) -> Bool
 pub fn QCComposition::output(Self, &Logger) -> Unit
+#deprecated
 pub fn QCComposition::output_keys(Self) -> @Foundation.NSArray?
+#deprecated
 pub fn QCComposition::protocols(Self) -> @Foundation.NSArray?
+#deprecated
 pub fn QCComposition::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+#deprecated
 pub fn QCComposition::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+#deprecated
 pub fn[S : @Foundation.ToNSString] QCComposition::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+#deprecated
 pub fn QCComposition::set_version(Int64) -> Unit
 pub fn QCComposition::static_class() -> @Objc2Runtime.Class?
+#deprecated
 pub fn QCComposition::superclass() -> @Objc2Runtime.Class
 pub fn QCComposition::tap(Self, (Self) -> Unit) -> Self
 pub fn QCComposition::to_string(Self) -> String
+#deprecated
 pub fn QCComposition::use_stored_accessor() -> Bool
+#deprecated
 pub fn QCComposition::version() -> Int64
 pub impl Eq for QCComposition
 pub impl Hash for QCComposition
@@ -1952,8 +2082,10 @@ pub impl @Objc2Runtime.ObjCObject for QCComposition
 pub impl IsQCComposition for QCComposition
 
 pub struct QCCompositionLayer(@Objc2Runtime.Object)
+#deprecated
 pub fn QCCompositionLayer::access_instance_variables_directly() -> Bool
 pub fn QCCompositionLayer::adopt(@Objc2Runtime.NullableObject) -> Self?
+#deprecated
 pub fn QCCompositionLayer::alloc() -> Self
 pub fn QCCompositionLayer::as_calayer(Self) -> @QuartzCore.CALayer
 pub fn QCCompositionLayer::as_caopengllayer(Self) -> @QuartzCore.CAOpenGLLayer
@@ -1961,55 +2093,96 @@ pub fn QCCompositionLayer::as_nsobject(Self) -> @Foundation.NSObject
 pub fn QCCompositionLayer::as_object(Self) -> @Objc2Runtime.Object
 pub fn QCCompositionLayer::as_qccompositionlayer(Self) -> Self
 pub fn QCCompositionLayer::as_qccompositionrenderer(Self) -> QCCompositionRenderer
+#deprecated
 pub fn[S : @Foundation.ToNSString] QCCompositionLayer::automatically_notifies_observers_for_key(S) -> Bool
+#deprecated
 pub fn QCCompositionLayer::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+#deprecated
 pub fn QCCompositionLayer::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
 pub fn[S : @Objc2Runtime.ObjCObject] QCCompositionLayer::cast(S) -> Self?
+#deprecated
 pub fn QCCompositionLayer::class() -> @Objc2Runtime.Class
+#deprecated
 pub fn QCCompositionLayer::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+#deprecated
 pub fn QCCompositionLayer::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+#deprecated
 pub fn QCCompositionLayer::composition(Self) -> QCComposition?
+#deprecated
 pub fn QCCompositionLayer::composition_layer_with_composition(QCComposition) -> Self?
+#deprecated
 pub fn[S : @Foundation.ToNSString] QCCompositionLayer::composition_layer_with_file(S) -> Self?
+#deprecated
 pub fn QCCompositionLayer::conforms_to_protocol(@Foundation.NSObject) -> Bool
+#deprecated
 pub fn[S : @Foundation.ToNSString] QCCompositionLayer::corner_curve_expansion_factor(S) -> Double
+#deprecated
 pub fn QCCompositionLayer::debug_description() -> String?
+#deprecated
 pub fn[S : @Foundation.ToNSString] QCCompositionLayer::default_action_for_key(S) -> @QuartzCore.CAAction?
+#deprecated
 pub fn[S : @Foundation.ToNSString] QCCompositionLayer::default_value_for_key(S) -> @Foundation.NSObject?
+#deprecated
 pub fn QCCompositionLayer::description() -> String?
 pub fn QCCompositionLayer::equal(Self, Self) -> Bool
 pub fn QCCompositionLayer::from_object(@Objc2Runtime.Object) -> Self
+#deprecated
 pub fn QCCompositionLayer::hash() -> UInt64
 pub fn QCCompositionLayer::hash_combine(Self, Hasher) -> Unit
+#deprecated
 pub fn QCCompositionLayer::init(Self) -> Self
+#deprecated
 pub fn QCCompositionLayer::init_with_composition(Self, QCComposition) -> Self
+#deprecated
 pub fn[S : @Foundation.ToNSString] QCCompositionLayer::init_with_file(Self, S) -> Self
+#deprecated
 pub fn QCCompositionLayer::init_with_layer(Self, @Foundation.NSObject) -> Self
+#deprecated
 pub fn QCCompositionLayer::initialize() -> Unit
+#deprecated
 pub fn QCCompositionLayer::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+#deprecated
 pub fn QCCompositionLayer::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+#deprecated
 pub fn QCCompositionLayer::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+#deprecated
 pub fn[S : @Foundation.ToNSString] QCCompositionLayer::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+#deprecated
 pub fn QCCompositionLayer::layer() -> Self
+#deprecated
 pub fn QCCompositionLayer::layer_with_remote_client_id(UInt32) -> @QuartzCore.CALayer
+#deprecated
 pub fn QCCompositionLayer::load() -> Unit
+#deprecated
 pub fn[S : @Foundation.ToNSString] QCCompositionLayer::needs_display_for_key(S) -> Bool
+#deprecated
 pub fn QCCompositionLayer::new() -> Self
+#deprecated
 pub fn QCCompositionLayer::new_with_composition(QCComposition) -> Self
+#deprecated
 pub fn[S : @Foundation.ToNSString] QCCompositionLayer::new_with_file(S) -> Self
+#deprecated
 pub fn QCCompositionLayer::new_with_layer(@Foundation.NSObject) -> Self
 pub fn QCCompositionLayer::not_equal(Self, Self) -> Bool
 pub fn QCCompositionLayer::output(Self, &Logger) -> Unit
+#deprecated
 pub fn QCCompositionLayer::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+#deprecated
 pub fn QCCompositionLayer::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+#deprecated
 pub fn[S : @Foundation.ToNSString] QCCompositionLayer::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+#deprecated
 pub fn QCCompositionLayer::set_version(Int64) -> Unit
 pub fn QCCompositionLayer::static_class() -> @Objc2Runtime.Class?
+#deprecated
 pub fn QCCompositionLayer::superclass() -> @Objc2Runtime.Class
+#deprecated
 pub fn QCCompositionLayer::supports_secure_coding() -> Bool
 pub fn QCCompositionLayer::tap(Self, (Self) -> Unit) -> Self
 pub fn QCCompositionLayer::to_string(Self) -> String
+#deprecated
 pub fn QCCompositionLayer::use_stored_accessor() -> Bool
+#deprecated
 pub fn QCCompositionLayer::version() -> Int64
 pub impl Eq for QCCompositionLayer
 pub impl Hash for QCCompositionLayer
@@ -2021,71 +2194,119 @@ pub impl @QuartzCore.IsCALayer for QCCompositionLayer
 pub impl @QuartzCore.IsCAOpenGLLayer for QCCompositionLayer
 
 pub struct QCCompositionParameterView(@Objc2Runtime.Object)
+#deprecated
 pub fn QCCompositionParameterView::access_instance_variables_directly() -> Bool
 pub fn QCCompositionParameterView::adopt(@Objc2Runtime.NullableObject) -> Self?
+#deprecated
 pub fn QCCompositionParameterView::alloc() -> Self
 pub fn QCCompositionParameterView::alloc_on_main(@Objc2Runtime.MainThreadMarker) -> Self
+#deprecated
 pub fn[S : @Foundation.ToNSString] QCCompositionParameterView::allowed_classes_for_restorable_state_key_path(S) -> @Foundation.NSArray
 pub fn QCCompositionParameterView::as_nsobject(Self) -> @Foundation.NSObject
 pub fn QCCompositionParameterView::as_nsresponder(Self) -> @AppKit.NSResponder
 pub fn QCCompositionParameterView::as_nsview(Self) -> @AppKit.NSView
 pub fn QCCompositionParameterView::as_object(Self) -> @Objc2Runtime.Object
 pub fn QCCompositionParameterView::as_qccompositionparameterview(Self) -> Self
+#deprecated
 pub fn[S : @Foundation.ToNSString] QCCompositionParameterView::automatically_notifies_observers_for_key(S) -> Bool
+#deprecated
 pub fn QCCompositionParameterView::background_color(Self) -> @AppKit.NSColor?
+#deprecated
 pub fn QCCompositionParameterView::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+#deprecated
 pub fn QCCompositionParameterView::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
 pub fn[S : @Objc2Runtime.ObjCObject] QCCompositionParameterView::cast(S) -> Self?
+#deprecated
 pub fn QCCompositionParameterView::class() -> @Objc2Runtime.Class
+#deprecated
 pub fn QCCompositionParameterView::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+#deprecated
 pub fn QCCompositionParameterView::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+#deprecated
 pub fn QCCompositionParameterView::composition_renderer(Self) -> QCCompositionRenderer?
+#deprecated
 pub fn QCCompositionParameterView::conforms_to_protocol(@Foundation.NSObject) -> Bool
+#deprecated
 pub fn QCCompositionParameterView::debug_description() -> String?
+#deprecated
 pub fn[S : @Foundation.ToNSString] QCCompositionParameterView::default_animation_for_key(S) -> @Foundation.NSObject?
+#deprecated
 pub fn QCCompositionParameterView::default_focus_ring_type() -> @AppKit.NSFocusRingType
+#deprecated
 pub fn QCCompositionParameterView::default_menu() -> @AppKit.NSMenu?
+#deprecated
 pub fn QCCompositionParameterView::delegate(Self) -> @Foundation.NSObject?
+#deprecated
 pub fn QCCompositionParameterView::description() -> String?
+#deprecated
 pub fn QCCompositionParameterView::draws_background(Self) -> Bool
 pub fn QCCompositionParameterView::equal(Self, Self) -> Bool
+#deprecated
 pub fn QCCompositionParameterView::focus_view() -> @AppKit.NSView?
 pub fn QCCompositionParameterView::from_object(@Objc2Runtime.Object) -> Self
+#deprecated
 pub fn QCCompositionParameterView::has_parameters(Self) -> Bool
+#deprecated
 pub fn QCCompositionParameterView::hash() -> UInt64
 pub fn QCCompositionParameterView::hash_combine(Self, Hasher) -> Unit
+#deprecated
 pub fn QCCompositionParameterView::init(Self) -> Self
+#deprecated
 pub fn QCCompositionParameterView::init_with_coder(Self, @Foundation.NSCoder) -> Self?
+#deprecated
 pub fn QCCompositionParameterView::init_with_frame(Self, @CoreFoundation.CGRect) -> Self
+#deprecated
 pub fn QCCompositionParameterView::initialize() -> Unit
+#deprecated
 pub fn QCCompositionParameterView::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+#deprecated
 pub fn QCCompositionParameterView::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+#deprecated
 pub fn QCCompositionParameterView::is_compatible_with_responsive_scrolling() -> Bool
+#deprecated
 pub fn QCCompositionParameterView::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+#deprecated
 pub fn[S : @Foundation.ToNSString] QCCompositionParameterView::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+#deprecated
 pub fn QCCompositionParameterView::load() -> Unit
 pub fn QCCompositionParameterView::mtm(Self) -> @Objc2Runtime.MainThreadMarker
+#deprecated
 pub fn QCCompositionParameterView::new() -> Self
 pub fn QCCompositionParameterView::new_on_main(@Objc2Runtime.MainThreadMarker) -> Self
+#deprecated
 pub fn QCCompositionParameterView::new_with_coder(@Foundation.NSCoder) -> Self?
+#deprecated
 pub fn QCCompositionParameterView::new_with_frame(@CoreFoundation.CGRect) -> Self
 pub fn QCCompositionParameterView::not_equal(Self, Self) -> Bool
 pub fn QCCompositionParameterView::output(Self, &Logger) -> Unit
+#deprecated
 pub fn QCCompositionParameterView::requires_constraint_based_layout() -> Bool
+#deprecated
 pub fn QCCompositionParameterView::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+#deprecated
 pub fn QCCompositionParameterView::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+#deprecated
 pub fn QCCompositionParameterView::restorable_state_key_paths() -> @Foundation.NSArrayOf[@Foundation.NSString]
+#deprecated
 pub fn QCCompositionParameterView::set_background_color(Self, @AppKit.NSColor) -> Unit
+#deprecated
 pub fn QCCompositionParameterView::set_composition_renderer(Self, QCCompositionRenderer) -> Unit
+#deprecated
 pub fn QCCompositionParameterView::set_delegate(Self, @Foundation.NSObject) -> Unit
+#deprecated
 pub fn QCCompositionParameterView::set_draws_background(Self, Bool) -> Unit
+#deprecated
 pub fn[S : @Foundation.ToNSString] QCCompositionParameterView::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+#deprecated
 pub fn QCCompositionParameterView::set_version(Int64) -> Unit
 pub fn QCCompositionParameterView::static_class() -> @Objc2Runtime.Class?
+#deprecated
 pub fn QCCompositionParameterView::superclass() -> @Objc2Runtime.Class
 pub fn QCCompositionParameterView::tap(Self, (Self) -> Unit) -> Self
 pub fn QCCompositionParameterView::to_string(Self) -> String
+#deprecated
 pub fn QCCompositionParameterView::use_stored_accessor() -> Bool
+#deprecated
 pub fn QCCompositionParameterView::version() -> Int64
 pub impl Eq for QCCompositionParameterView
 pub impl Hash for QCCompositionParameterView
@@ -2098,11 +2319,15 @@ pub impl @Objc2Runtime.ObjCObject for QCCompositionParameterView
 pub impl IsQCCompositionParameterView for QCCompositionParameterView
 
 pub struct QCCompositionPickerPanel(@Objc2Runtime.Object)
+#deprecated
 pub fn QCCompositionPickerPanel::access_instance_variables_directly() -> Bool
 pub fn QCCompositionPickerPanel::adopt(@Objc2Runtime.NullableObject) -> Self?
+#deprecated
 pub fn QCCompositionPickerPanel::alloc() -> Self
 pub fn QCCompositionPickerPanel::alloc_on_main(@Objc2Runtime.MainThreadMarker) -> Self
+#deprecated
 pub fn[S : @Foundation.ToNSString] QCCompositionPickerPanel::allowed_classes_for_restorable_state_key_path(S) -> @Foundation.NSArray
+#deprecated
 pub fn QCCompositionPickerPanel::allows_automatic_window_tabbing() -> Bool
 pub fn QCCompositionPickerPanel::as_nsobject(Self) -> @Foundation.NSObject
 pub fn QCCompositionPickerPanel::as_nspanel(Self) -> @AppKit.NSPanel
@@ -2110,63 +2335,109 @@ pub fn QCCompositionPickerPanel::as_nsresponder(Self) -> @AppKit.NSResponder
 pub fn QCCompositionPickerPanel::as_nswindow(Self) -> @AppKit.NSWindow
 pub fn QCCompositionPickerPanel::as_object(Self) -> @Objc2Runtime.Object
 pub fn QCCompositionPickerPanel::as_qccompositionpickerpanel(Self) -> Self
+#deprecated
 pub fn[S : @Foundation.ToNSString] QCCompositionPickerPanel::automatically_notifies_observers_for_key(S) -> Bool
+#deprecated
 pub fn QCCompositionPickerPanel::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+#deprecated
 pub fn QCCompositionPickerPanel::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
 pub fn[S : @Objc2Runtime.ObjCObject] QCCompositionPickerPanel::cast(S) -> Self?
+#deprecated
 pub fn QCCompositionPickerPanel::class() -> @Objc2Runtime.Class
+#deprecated
 pub fn QCCompositionPickerPanel::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+#deprecated
 pub fn QCCompositionPickerPanel::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+#deprecated
 pub fn QCCompositionPickerPanel::composition_picker_view(Self) -> QCCompositionPickerView?
+#deprecated
 pub fn QCCompositionPickerPanel::conforms_to_protocol(@Foundation.NSObject) -> Bool
+#deprecated
 pub fn QCCompositionPickerPanel::content_rect_for_frame_rect(@CoreFoundation.CGRect, style_mask? : @Objc2Runtime.Bitflags[@AppKit.NSWindowStyleMask]) -> @CoreFoundation.CGRect
+#deprecated
 pub fn QCCompositionPickerPanel::debug_description() -> String?
+#deprecated
 pub fn[S : @Foundation.ToNSString] QCCompositionPickerPanel::default_animation_for_key(S) -> @Foundation.NSObject?
+#deprecated
 pub fn QCCompositionPickerPanel::default_depth_limit() -> @AppKit.NSWindowDepth
+#deprecated
 pub fn QCCompositionPickerPanel::description() -> String?
 pub fn QCCompositionPickerPanel::equal(Self, Self) -> Bool
+#deprecated
 pub fn QCCompositionPickerPanel::frame_rect_for_content_rect(@CoreFoundation.CGRect, style_mask? : @Objc2Runtime.Bitflags[@AppKit.NSWindowStyleMask]) -> @CoreFoundation.CGRect
 pub fn QCCompositionPickerPanel::from_object(@Objc2Runtime.Object) -> Self
+#deprecated
 pub fn QCCompositionPickerPanel::hash() -> UInt64
 pub fn QCCompositionPickerPanel::hash_combine(Self, Hasher) -> Unit
+#deprecated
 pub fn QCCompositionPickerPanel::init(Self) -> Self
+#deprecated
 pub fn QCCompositionPickerPanel::init_with_coder(Self, @Foundation.NSCoder) -> Self?
+#deprecated
 pub fn QCCompositionPickerPanel::init_with_content_rect(Self, @CoreFoundation.CGRect, style_mask~ : @Objc2Runtime.Bitflags[@AppKit.NSWindowStyleMask], backing~ : @AppKit.NSBackingStoreType, defer_~ : Bool, screen? : @AppKit.NSScreen) -> Self
+#deprecated
 pub fn QCCompositionPickerPanel::init_with_content_rect_style_mask_backing_defer(Self, @CoreFoundation.CGRect, @Objc2Runtime.Bitflags[@AppKit.NSWindowStyleMask], @AppKit.NSBackingStoreType, Bool) -> Self
+#deprecated
 pub fn QCCompositionPickerPanel::initialize() -> Unit
+#deprecated
 pub fn QCCompositionPickerPanel::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+#deprecated
 pub fn QCCompositionPickerPanel::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+#deprecated
 pub fn QCCompositionPickerPanel::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+#deprecated
 pub fn[S : @Foundation.ToNSString] QCCompositionPickerPanel::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+#deprecated
 pub fn QCCompositionPickerPanel::load() -> Unit
+#deprecated
 pub fn QCCompositionPickerPanel::menu_changed(@AppKit.NSMenu) -> Unit
+#deprecated
 pub fn[S : @Foundation.ToNSString] QCCompositionPickerPanel::min_frame_width_with_title(S, style_mask? : @Objc2Runtime.Bitflags[@AppKit.NSWindowStyleMask]) -> Double
 pub fn QCCompositionPickerPanel::mtm(Self) -> @Objc2Runtime.MainThreadMarker
+#deprecated
 pub fn QCCompositionPickerPanel::new() -> Self
 pub fn QCCompositionPickerPanel::new_on_main(@Objc2Runtime.MainThreadMarker) -> Self
+#deprecated
 pub fn QCCompositionPickerPanel::new_with_coder(@Foundation.NSCoder) -> Self?
 pub fn QCCompositionPickerPanel::new_with_content_rect(@CoreFoundation.CGRect, style_mask~ : @Objc2Runtime.Bitflags[@AppKit.NSWindowStyleMask], backing~ : @AppKit.NSBackingStoreType, defer_~ : Bool, screen? : @AppKit.NSScreen) -> Self
+#deprecated
 pub fn QCCompositionPickerPanel::new_with_content_rect_style_mask_backing_defer(@CoreFoundation.CGRect, @Objc2Runtime.Bitflags[@AppKit.NSWindowStyleMask], @AppKit.NSBackingStoreType, Bool) -> Self
 pub fn QCCompositionPickerPanel::not_equal(Self, Self) -> Bool
 pub fn QCCompositionPickerPanel::output(Self, &Logger) -> Unit
+#deprecated
 pub fn[S : @Foundation.ToNSString] QCCompositionPickerPanel::remove_frame_using_name(S) -> Unit
+#deprecated
 pub fn QCCompositionPickerPanel::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+#deprecated
 pub fn QCCompositionPickerPanel::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+#deprecated
 pub fn QCCompositionPickerPanel::restorable_state_key_paths() -> @Foundation.NSArrayOf[@Foundation.NSString]
+#deprecated
 pub fn QCCompositionPickerPanel::set_allows_automatic_window_tabbing(Bool) -> Unit
+#deprecated
 pub fn[S : @Foundation.ToNSString] QCCompositionPickerPanel::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+#deprecated
 pub fn QCCompositionPickerPanel::set_version(Int64) -> Unit
+#deprecated
 pub fn QCCompositionPickerPanel::shared_composition_picker_panel() -> Self?
+#deprecated
 pub fn QCCompositionPickerPanel::standard_window_button(@AppKit.NSWindowButton, for_style_mask? : @Objc2Runtime.Bitflags[@AppKit.NSWindowStyleMask]) -> @AppKit.NSButton?
 pub fn QCCompositionPickerPanel::static_class() -> @Objc2Runtime.Class?
+#deprecated
 pub fn QCCompositionPickerPanel::superclass() -> @Objc2Runtime.Class
 pub fn QCCompositionPickerPanel::tap(Self, (Self) -> Unit) -> Self
 pub fn QCCompositionPickerPanel::to_string(Self) -> String
+#deprecated
 pub fn QCCompositionPickerPanel::use_stored_accessor() -> Bool
+#deprecated
 pub fn QCCompositionPickerPanel::user_tabbing_preference() -> @AppKit.NSWindowUserTabbingPreference
+#deprecated
 pub fn QCCompositionPickerPanel::version() -> Int64
+#deprecated
 pub fn QCCompositionPickerPanel::window_number_at_point(@CoreFoundation.CGPoint, below_window_with_window_number~ : Int64) -> Int64
+#deprecated
 pub fn QCCompositionPickerPanel::window_numbers_with_options(@Objc2Runtime.Bitflags[@AppKit.NSWindowNumberListOptions]) -> @Foundation.NSArrayOf[@Foundation.NSNumber]?
+#deprecated
 pub fn QCCompositionPickerPanel::window_with_content_view_controller(@AppKit.NSViewController) -> Self
 pub impl Eq for QCCompositionPickerPanel
 pub impl Hash for QCCompositionPickerPanel
@@ -2180,89 +2451,155 @@ pub impl @Objc2Runtime.ObjCObject for QCCompositionPickerPanel
 pub impl IsQCCompositionPickerPanel for QCCompositionPickerPanel
 
 pub struct QCCompositionPickerView(@Objc2Runtime.Object)
+#deprecated
 pub fn QCCompositionPickerView::access_instance_variables_directly() -> Bool
 pub fn QCCompositionPickerView::adopt(@Objc2Runtime.NullableObject) -> Self?
+#deprecated
 pub fn QCCompositionPickerView::alloc() -> Self
 pub fn QCCompositionPickerView::alloc_on_main(@Objc2Runtime.MainThreadMarker) -> Self
+#deprecated
 pub fn[S : @Foundation.ToNSString] QCCompositionPickerView::allowed_classes_for_restorable_state_key_path(S) -> @Foundation.NSArray
+#deprecated
 pub fn QCCompositionPickerView::allows_empty_selection(Self) -> Bool
 pub fn QCCompositionPickerView::as_nsobject(Self) -> @Foundation.NSObject
 pub fn QCCompositionPickerView::as_nsresponder(Self) -> @AppKit.NSResponder
 pub fn QCCompositionPickerView::as_nsview(Self) -> @AppKit.NSView
 pub fn QCCompositionPickerView::as_object(Self) -> @Objc2Runtime.Object
 pub fn QCCompositionPickerView::as_qccompositionpickerview(Self) -> Self
+#deprecated
 pub fn[S : @Foundation.ToNSString] QCCompositionPickerView::automatically_notifies_observers_for_key(S) -> Bool
+#deprecated
 pub fn QCCompositionPickerView::background_color(Self) -> @AppKit.NSColor?
+#deprecated
 pub fn QCCompositionPickerView::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+#deprecated
 pub fn QCCompositionPickerView::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
 pub fn[S : @Objc2Runtime.ObjCObject] QCCompositionPickerView::cast(S) -> Self?
+#deprecated
 pub fn QCCompositionPickerView::class() -> @Objc2Runtime.Class
+#deprecated
 pub fn QCCompositionPickerView::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+#deprecated
 pub fn QCCompositionPickerView::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+#deprecated
 pub fn QCCompositionPickerView::composition_aspect_ratio(Self) -> @CoreFoundation.CGSize
+#deprecated
 pub fn QCCompositionPickerView::compositions(Self) -> @Foundation.NSArray?
+#deprecated
 pub fn QCCompositionPickerView::conforms_to_protocol(@Foundation.NSObject) -> Bool
+#deprecated
 pub fn QCCompositionPickerView::debug_description() -> String?
+#deprecated
 pub fn[S : @Foundation.ToNSString] QCCompositionPickerView::default_animation_for_key(S) -> @Foundation.NSObject?
+#deprecated
 pub fn QCCompositionPickerView::default_focus_ring_type() -> @AppKit.NSFocusRingType
+#deprecated
 pub fn QCCompositionPickerView::default_menu() -> @AppKit.NSMenu?
+#deprecated
 pub fn QCCompositionPickerView::delegate(Self) -> @Foundation.NSObject?
+#deprecated
 pub fn QCCompositionPickerView::description() -> String?
+#deprecated
 pub fn QCCompositionPickerView::draws_background(Self) -> Bool
 pub fn QCCompositionPickerView::equal(Self, Self) -> Bool
+#deprecated
 pub fn QCCompositionPickerView::focus_view() -> @AppKit.NSView?
 pub fn QCCompositionPickerView::from_object(@Objc2Runtime.Object) -> Self
+#deprecated
 pub fn QCCompositionPickerView::hash() -> UInt64
 pub fn QCCompositionPickerView::hash_combine(Self, Hasher) -> Unit
+#deprecated
 pub fn QCCompositionPickerView::init(Self) -> Self
+#deprecated
 pub fn QCCompositionPickerView::init_with_coder(Self, @Foundation.NSCoder) -> Self?
+#deprecated
 pub fn QCCompositionPickerView::init_with_frame(Self, @CoreFoundation.CGRect) -> Self
+#deprecated
 pub fn QCCompositionPickerView::initialize() -> Unit
+#deprecated
 pub fn QCCompositionPickerView::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+#deprecated
 pub fn QCCompositionPickerView::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+#deprecated
 pub fn QCCompositionPickerView::is_animating(Self) -> Bool
+#deprecated
 pub fn QCCompositionPickerView::is_compatible_with_responsive_scrolling() -> Bool
+#deprecated
 pub fn QCCompositionPickerView::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+#deprecated
 pub fn[S : @Foundation.ToNSString] QCCompositionPickerView::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+#deprecated
 pub fn QCCompositionPickerView::load() -> Unit
+#deprecated
 pub fn QCCompositionPickerView::max_animation_frame_rate(Self) -> Double
 pub fn QCCompositionPickerView::mtm(Self) -> @Objc2Runtime.MainThreadMarker
+#deprecated
 pub fn QCCompositionPickerView::new() -> Self
 pub fn QCCompositionPickerView::new_on_main(@Objc2Runtime.MainThreadMarker) -> Self
+#deprecated
 pub fn QCCompositionPickerView::new_with_coder(@Foundation.NSCoder) -> Self?
+#deprecated
 pub fn QCCompositionPickerView::new_with_frame(@CoreFoundation.CGRect) -> Self
 pub fn QCCompositionPickerView::not_equal(Self, Self) -> Bool
+#deprecated
 pub fn QCCompositionPickerView::number_of_columns(Self) -> UInt64
+#deprecated
 pub fn QCCompositionPickerView::number_of_rows(Self) -> UInt64
 pub fn QCCompositionPickerView::output(Self, &Logger) -> Unit
+#deprecated
 pub fn QCCompositionPickerView::requires_constraint_based_layout() -> Bool
+#deprecated
 pub fn QCCompositionPickerView::reset_default_input_values(Self) -> Unit
+#deprecated
 pub fn QCCompositionPickerView::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+#deprecated
 pub fn QCCompositionPickerView::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+#deprecated
 pub fn QCCompositionPickerView::restorable_state_key_paths() -> @Foundation.NSArrayOf[@Foundation.NSString]
+#deprecated
 pub fn QCCompositionPickerView::selected_composition(Self) -> QCComposition?
+#deprecated
 pub fn QCCompositionPickerView::set_allows_empty_selection(Self, Bool) -> Unit
+#deprecated
 pub fn QCCompositionPickerView::set_background_color(Self, @AppKit.NSColor) -> Unit
+#deprecated
 pub fn QCCompositionPickerView::set_composition_aspect_ratio(Self, @CoreFoundation.CGSize) -> Unit
+#deprecated
 pub fn[S : @Foundation.ToNSString] QCCompositionPickerView::set_compositions_from_repository_with_protocol(Self, S, and_attributes~ : @Foundation.NSDictionary) -> Unit
+#deprecated
 pub fn[S : @Foundation.ToNSString] QCCompositionPickerView::set_default_value(Self, @Foundation.NSObject, for_input_key~ : S) -> Unit
+#deprecated
 pub fn QCCompositionPickerView::set_delegate(Self, @Foundation.NSObject) -> Unit
+#deprecated
 pub fn QCCompositionPickerView::set_draws_background(Self, Bool) -> Unit
+#deprecated
 pub fn[S : @Foundation.ToNSString] QCCompositionPickerView::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+#deprecated
 pub fn QCCompositionPickerView::set_max_animation_frame_rate(Self, Double) -> Unit
+#deprecated
 pub fn QCCompositionPickerView::set_number_of_columns(Self, UInt64) -> Unit
+#deprecated
 pub fn QCCompositionPickerView::set_number_of_rows(Self, UInt64) -> Unit
+#deprecated
 pub fn QCCompositionPickerView::set_selected_composition(Self, QCComposition) -> Unit
+#deprecated
 pub fn QCCompositionPickerView::set_shows_composition_names(Self, Bool) -> Unit
+#deprecated
 pub fn QCCompositionPickerView::set_version(Int64) -> Unit
+#deprecated
 pub fn QCCompositionPickerView::shows_composition_names(Self) -> Bool
+#deprecated
 pub fn QCCompositionPickerView::start_animation(Self, @Foundation.NSObject) -> Unit
 pub fn QCCompositionPickerView::static_class() -> @Objc2Runtime.Class?
+#deprecated
 pub fn QCCompositionPickerView::stop_animation(Self, @Foundation.NSObject) -> Unit
+#deprecated
 pub fn QCCompositionPickerView::superclass() -> @Objc2Runtime.Class
 pub fn QCCompositionPickerView::tap(Self, (Self) -> Unit) -> Self
 pub fn QCCompositionPickerView::to_string(Self) -> String
+#deprecated
 pub fn QCCompositionPickerView::use_stored_accessor() -> Bool
+#deprecated
 pub fn QCCompositionPickerView::version() -> Int64
 pub impl Eq for QCCompositionPickerView
 pub impl Hash for QCCompositionPickerView
@@ -2278,6 +2615,7 @@ pub struct QCCompositionRenderer(@Objc2Runtime.Object)
 pub fn QCCompositionRenderer::adopt(@Objc2Runtime.NullableObject) -> Self?
 pub fn QCCompositionRenderer::as_object(Self) -> @Objc2Runtime.Object
 pub fn QCCompositionRenderer::as_qccompositionrenderer(Self) -> Self
+#deprecated
 pub fn QCCompositionRenderer::attributes(Self) -> @Foundation.NSDictionary?
 pub fn[S : @Objc2Runtime.ObjCObject] QCCompositionRenderer::cast(S) -> Self?
 pub fn QCCompositionRenderer::equal(Self, Self) -> Bool
@@ -2285,6 +2623,7 @@ pub fn QCCompositionRenderer::from_object(@Objc2Runtime.Object) -> Self
 pub fn QCCompositionRenderer::hash(Self) -> Int32
 pub fn QCCompositionRenderer::hash_combine(Self, Hasher) -> Unit
 pub fn QCCompositionRenderer::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
+#deprecated
 pub fn QCCompositionRenderer::input_keys(Self) -> @Foundation.NSArray?
 pub fn QCCompositionRenderer::not_equal(Self, Self) -> Bool
 pub fn QCCompositionRenderer::on_attributes(@Objc2Runtime.ClassDecl, (Self) -> @Foundation.NSDictionary?) -> @Objc2Runtime.ClassDecl
@@ -2298,16 +2637,24 @@ pub fn QCCompositionRenderer::on_value_for_input_key(@Objc2Runtime.ClassDecl, (S
 pub fn QCCompositionRenderer::on_value_for_output_key(@Objc2Runtime.ClassDecl, (Self, @Foundation.NSString) -> @Foundation.NSObject?) -> @Objc2Runtime.ClassDecl
 pub fn QCCompositionRenderer::on_value_for_output_key_of_type(@Objc2Runtime.ClassDecl, (Self, @Foundation.NSString, @Foundation.NSString) -> @Foundation.NSObject?) -> @Objc2Runtime.ClassDecl
 pub fn QCCompositionRenderer::output(Self, &Logger) -> Unit
+#deprecated
 pub fn QCCompositionRenderer::output_keys(Self) -> @Foundation.NSArray?
+#deprecated
 pub fn QCCompositionRenderer::property_list_from_input_values(Self) -> @Foundation.NSObject?
+#deprecated
 pub fn QCCompositionRenderer::set_input_values_with_property_list(Self, @Foundation.NSObject) -> Unit
+#deprecated
 pub fn[S : @Foundation.ToNSString] QCCompositionRenderer::set_value(Self, @Foundation.NSObject, for_input_key~ : S) -> Bool
 pub fn QCCompositionRenderer::static_class() -> @Objc2Runtime.Class?
 pub fn QCCompositionRenderer::tap(Self, (Self) -> Unit) -> Self
 pub fn QCCompositionRenderer::to_string(Self) -> String
+#deprecated
 pub fn QCCompositionRenderer::user_info(Self) -> @Foundation.NSMutableDictionary?
+#deprecated
 pub fn[S : @Foundation.ToNSString] QCCompositionRenderer::value_for_input_key(Self, S) -> @Foundation.NSObject?
+#deprecated
 pub fn[S : @Foundation.ToNSString] QCCompositionRenderer::value_for_output_key(Self, S) -> @Foundation.NSObject?
+#deprecated
 pub fn[S : @Foundation.ToNSString, S2 : @Foundation.ToNSString] QCCompositionRenderer::value_for_output_key_of_type(Self, S, S2) -> @Foundation.NSObject?
 pub impl Eq for QCCompositionRenderer
 pub impl Hash for QCCompositionRenderer
@@ -2316,49 +2663,80 @@ pub impl @Objc2Runtime.ObjCObject for QCCompositionRenderer
 pub impl IsQCCompositionRenderer for QCCompositionRenderer
 
 pub struct QCCompositionRepository(@Objc2Runtime.Object)
+#deprecated
 pub fn QCCompositionRepository::access_instance_variables_directly() -> Bool
 pub fn QCCompositionRepository::adopt(@Objc2Runtime.NullableObject) -> Self?
+#deprecated
 pub fn QCCompositionRepository::all_compositions(Self) -> @Foundation.NSArray?
+#deprecated
 pub fn QCCompositionRepository::alloc() -> Self
 pub fn QCCompositionRepository::as_nsobject(Self) -> @Foundation.NSObject
 pub fn QCCompositionRepository::as_object(Self) -> @Objc2Runtime.Object
 pub fn QCCompositionRepository::as_qccompositionrepository(Self) -> Self
+#deprecated
 pub fn[S : @Foundation.ToNSString] QCCompositionRepository::automatically_notifies_observers_for_key(S) -> Bool
+#deprecated
 pub fn QCCompositionRepository::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+#deprecated
 pub fn QCCompositionRepository::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
 pub fn[S : @Objc2Runtime.ObjCObject] QCCompositionRepository::cast(S) -> Self?
+#deprecated
 pub fn QCCompositionRepository::class() -> @Objc2Runtime.Class
+#deprecated
 pub fn QCCompositionRepository::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+#deprecated
 pub fn QCCompositionRepository::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+#deprecated
 pub fn[S : @Foundation.ToNSString] QCCompositionRepository::composition_with_identifier(Self, S) -> QCComposition?
+#deprecated
 pub fn QCCompositionRepository::compositions_with_protocols(Self, @Foundation.NSArray, and_attributes~ : @Foundation.NSDictionary) -> @Foundation.NSArray?
+#deprecated
 pub fn QCCompositionRepository::conforms_to_protocol(@Foundation.NSObject) -> Bool
+#deprecated
 pub fn QCCompositionRepository::debug_description() -> String?
+#deprecated
 pub fn QCCompositionRepository::description() -> String?
 pub fn QCCompositionRepository::equal(Self, Self) -> Bool
 pub fn QCCompositionRepository::from_object(@Objc2Runtime.Object) -> Self
+#deprecated
 pub fn QCCompositionRepository::hash() -> UInt64
 pub fn QCCompositionRepository::hash_combine(Self, Hasher) -> Unit
+#deprecated
 pub fn QCCompositionRepository::init(Self) -> Self
+#deprecated
 pub fn QCCompositionRepository::initialize() -> Unit
+#deprecated
 pub fn QCCompositionRepository::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+#deprecated
 pub fn QCCompositionRepository::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+#deprecated
 pub fn QCCompositionRepository::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+#deprecated
 pub fn[S : @Foundation.ToNSString] QCCompositionRepository::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+#deprecated
 pub fn QCCompositionRepository::load() -> Unit
+#deprecated
 pub fn QCCompositionRepository::new() -> Self
 pub fn QCCompositionRepository::not_equal(Self, Self) -> Bool
 pub fn QCCompositionRepository::output(Self, &Logger) -> Unit
+#deprecated
 pub fn QCCompositionRepository::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+#deprecated
 pub fn QCCompositionRepository::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+#deprecated
 pub fn[S : @Foundation.ToNSString] QCCompositionRepository::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+#deprecated
 pub fn QCCompositionRepository::set_version(Int64) -> Unit
+#deprecated
 pub fn QCCompositionRepository::shared_composition_repository() -> Self?
 pub fn QCCompositionRepository::static_class() -> @Objc2Runtime.Class?
+#deprecated
 pub fn QCCompositionRepository::superclass() -> @Objc2Runtime.Class
 pub fn QCCompositionRepository::tap(Self, (Self) -> Unit) -> Self
 pub fn QCCompositionRepository::to_string(Self) -> String
+#deprecated
 pub fn QCCompositionRepository::use_stored_accessor() -> Bool
+#deprecated
 pub fn QCCompositionRepository::version() -> Int64
 pub impl Eq for QCCompositionRepository
 pub impl Hash for QCCompositionRepository
@@ -2368,48 +2746,77 @@ pub impl @Objc2Runtime.ObjCObject for QCCompositionRepository
 pub impl IsQCCompositionRepository for QCCompositionRepository
 
 pub struct QCPatchController(@Objc2Runtime.Object)
+#deprecated
 pub fn QCPatchController::access_instance_variables_directly() -> Bool
 pub fn QCPatchController::adopt(@Objc2Runtime.NullableObject) -> Self?
+#deprecated
 pub fn QCPatchController::alloc() -> Self
 pub fn QCPatchController::as_nscontroller(Self) -> @AppKit.NSController
 pub fn QCPatchController::as_nsobject(Self) -> @Foundation.NSObject
 pub fn QCPatchController::as_object(Self) -> @Objc2Runtime.Object
 pub fn QCPatchController::as_qcpatchcontroller(Self) -> Self
+#deprecated
 pub fn[S : @Foundation.ToNSString] QCPatchController::automatically_notifies_observers_for_key(S) -> Bool
+#deprecated
 pub fn QCPatchController::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+#deprecated
 pub fn QCPatchController::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
 pub fn[S : @Objc2Runtime.ObjCObject] QCPatchController::cast(S) -> Self?
+#deprecated
 pub fn QCPatchController::class() -> @Objc2Runtime.Class
+#deprecated
 pub fn QCPatchController::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+#deprecated
 pub fn QCPatchController::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+#deprecated
 pub fn QCPatchController::conforms_to_protocol(@Foundation.NSObject) -> Bool
+#deprecated
 pub fn QCPatchController::debug_description() -> String?
+#deprecated
 pub fn QCPatchController::description() -> String?
 pub fn QCPatchController::equal(Self, Self) -> Bool
 pub fn QCPatchController::from_object(@Objc2Runtime.Object) -> Self
+#deprecated
 pub fn QCPatchController::hash() -> UInt64
 pub fn QCPatchController::hash_combine(Self, Hasher) -> Unit
+#deprecated
 pub fn QCPatchController::init(Self) -> Self
+#deprecated
 pub fn QCPatchController::init_with_coder(Self, @Foundation.NSCoder) -> Self?
+#deprecated
 pub fn QCPatchController::initialize() -> Unit
+#deprecated
 pub fn QCPatchController::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+#deprecated
 pub fn QCPatchController::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+#deprecated
 pub fn QCPatchController::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+#deprecated
 pub fn[S : @Foundation.ToNSString] QCPatchController::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+#deprecated
 pub fn QCPatchController::load() -> Unit
+#deprecated
 pub fn QCPatchController::new() -> Self
+#deprecated
 pub fn QCPatchController::new_with_coder(@Foundation.NSCoder) -> Self?
 pub fn QCPatchController::not_equal(Self, Self) -> Bool
 pub fn QCPatchController::output(Self, &Logger) -> Unit
+#deprecated
 pub fn QCPatchController::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+#deprecated
 pub fn QCPatchController::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+#deprecated
 pub fn[S : @Foundation.ToNSString] QCPatchController::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+#deprecated
 pub fn QCPatchController::set_version(Int64) -> Unit
 pub fn QCPatchController::static_class() -> @Objc2Runtime.Class?
+#deprecated
 pub fn QCPatchController::superclass() -> @Objc2Runtime.Class
 pub fn QCPatchController::tap(Self, (Self) -> Unit) -> Self
 pub fn QCPatchController::to_string(Self) -> String
+#deprecated
 pub fn QCPatchController::use_stored_accessor() -> Bool
+#deprecated
 pub fn QCPatchController::version() -> Int64
 pub impl Eq for QCPatchController
 pub impl Hash for QCPatchController
@@ -2420,69 +2827,120 @@ pub impl @Objc2Runtime.ObjCObject for QCPatchController
 pub impl IsQCPatchController for QCPatchController
 
 pub struct QCPlugIn(@Objc2Runtime.Object)
+#deprecated
 pub fn QCPlugIn::access_instance_variables_directly() -> Bool
+#deprecated
 pub fn[S : @Foundation.ToNSString, S2 : @Foundation.ToNSString] QCPlugIn::add_input_port_with_type(Self, S, for_key~ : S2, with_attributes~ : @Foundation.NSDictionary) -> Unit
+#deprecated
 pub fn[S : @Foundation.ToNSString, S2 : @Foundation.ToNSString] QCPlugIn::add_output_port_with_type(Self, S, for_key~ : S2, with_attributes~ : @Foundation.NSDictionary) -> Unit
 pub fn QCPlugIn::adopt(@Objc2Runtime.NullableObject) -> Self?
+#deprecated
 pub fn QCPlugIn::alloc() -> Self
 pub fn QCPlugIn::as_nsobject(Self) -> @Foundation.NSObject
 pub fn QCPlugIn::as_object(Self) -> @Objc2Runtime.Object
 pub fn QCPlugIn::as_qcplugin(Self) -> Self
+#deprecated
 pub fn QCPlugIn::attributes() -> @Foundation.NSDictionary?
+#deprecated
 pub fn[S : @Foundation.ToNSString] QCPlugIn::attributes_for_property_port_with_key(S) -> @Foundation.NSDictionary?
+#deprecated
 pub fn[S : @Foundation.ToNSString] QCPlugIn::automatically_notifies_observers_for_key(S) -> Bool
+#deprecated
 pub fn QCPlugIn::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+#deprecated
 pub fn QCPlugIn::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
 pub fn[S : @Objc2Runtime.ObjCObject] QCPlugIn::cast(S) -> Self?
+#deprecated
 pub fn QCPlugIn::class() -> @Objc2Runtime.Class
+#deprecated
 pub fn QCPlugIn::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+#deprecated
 pub fn QCPlugIn::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+#deprecated
 pub fn QCPlugIn::conforms_to_protocol(@Foundation.NSObject) -> Bool
+#deprecated
 pub fn QCPlugIn::create_view_controller(Self) -> QCPlugInViewController?
+#deprecated
 pub fn QCPlugIn::debug_description() -> String?
+#deprecated
 pub fn QCPlugIn::description() -> String?
+#deprecated
 pub fn[S : @Foundation.ToNSString] QCPlugIn::did_value_for_input_key_change(Self, S) -> Bool
+#deprecated
 pub fn QCPlugIn::disable_execution(Self, QCPlugInContext) -> Unit
+#deprecated
 pub fn QCPlugIn::enable_execution(Self, QCPlugInContext) -> Unit
 pub fn QCPlugIn::equal(Self, Self) -> Bool
+#deprecated
 pub fn QCPlugIn::execute(Self, QCPlugInContext, at_time~ : Double, with_arguments~ : @Foundation.NSDictionary) -> Bool
+#deprecated
 pub fn QCPlugIn::execution_mode() -> QCPlugInExecutionMode
+#deprecated
 pub fn QCPlugIn::execution_time_for_context(Self, QCPlugInContext, at_time~ : Double, with_arguments~ : @Foundation.NSDictionary) -> Double
 pub fn QCPlugIn::from_object(@Objc2Runtime.Object) -> Self
+#deprecated
 pub fn QCPlugIn::hash() -> UInt64
 pub fn QCPlugIn::hash_combine(Self, Hasher) -> Unit
+#deprecated
 pub fn QCPlugIn::init(Self) -> Self
+#deprecated
 pub fn QCPlugIn::initialize() -> Unit
+#deprecated
 pub fn QCPlugIn::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+#deprecated
 pub fn QCPlugIn::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+#deprecated
 pub fn QCPlugIn::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+#deprecated
 pub fn[S : @Foundation.ToNSString] QCPlugIn::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+#deprecated
 pub fn QCPlugIn::load() -> Unit
+#deprecated
 pub fn[S : @Foundation.ToNSString] QCPlugIn::load_plug_in_at_path(S) -> Bool
+#deprecated
 pub fn QCPlugIn::new() -> Self
 pub fn QCPlugIn::not_equal(Self, Self) -> Bool
 pub fn QCPlugIn::output(Self, &Logger) -> Unit
+#deprecated
 pub fn QCPlugIn::plug_in_keys() -> @Foundation.NSArray?
+#deprecated
 pub fn QCPlugIn::register_plug_in_class(@Objc2Runtime.Class) -> Unit
+#deprecated
 pub fn[S : @Foundation.ToNSString] QCPlugIn::remove_input_port_for_key(Self, S) -> Unit
+#deprecated
 pub fn[S : @Foundation.ToNSString] QCPlugIn::remove_output_port_for_key(Self, S) -> Unit
+#deprecated
 pub fn QCPlugIn::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+#deprecated
 pub fn QCPlugIn::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+#deprecated
 pub fn[S : @Foundation.ToNSString] QCPlugIn::serialized_value_for_key(Self, S) -> @Foundation.NSObject?
+#deprecated
 pub fn[S : @Foundation.ToNSString] QCPlugIn::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+#deprecated
 pub fn[S : @Foundation.ToNSString] QCPlugIn::set_serialized_value(Self, @Foundation.NSObject, for_key~ : S) -> Unit
+#deprecated
 pub fn[S : @Foundation.ToNSString] QCPlugIn::set_value(Self, @Foundation.NSObject, for_output_key~ : S) -> Bool
+#deprecated
 pub fn QCPlugIn::set_version(Int64) -> Unit
+#deprecated
 pub fn QCPlugIn::sorted_property_port_keys() -> @Foundation.NSArray?
+#deprecated
 pub fn QCPlugIn::start_execution(Self, QCPlugInContext) -> Bool
 pub fn QCPlugIn::static_class() -> @Objc2Runtime.Class?
+#deprecated
 pub fn QCPlugIn::stop_execution(Self, QCPlugInContext) -> Unit
+#deprecated
 pub fn QCPlugIn::superclass() -> @Objc2Runtime.Class
 pub fn QCPlugIn::tap(Self, (Self) -> Unit) -> Self
+#deprecated
 pub fn QCPlugIn::time_mode() -> QCPlugInTimeMode
 pub fn QCPlugIn::to_string(Self) -> String
+#deprecated
 pub fn QCPlugIn::use_stored_accessor() -> Bool
+#deprecated
 pub fn[S : @Foundation.ToNSString] QCPlugIn::value_for_input_key(Self, S) -> @Foundation.NSObject?
+#deprecated
 pub fn QCPlugIn::version() -> Int64
 pub impl Eq for QCPlugIn
 pub impl Hash for QCPlugIn
@@ -2495,10 +2953,14 @@ pub struct QCPlugInContext(@Objc2Runtime.Object)
 pub fn QCPlugInContext::adopt(@Objc2Runtime.NullableObject) -> Self?
 pub fn QCPlugInContext::as_object(Self) -> @Objc2Runtime.Object
 pub fn QCPlugInContext::as_qcplugincontext(Self) -> Self
+#deprecated
 pub fn QCPlugInContext::bounds(Self) -> @CoreFoundation.CGRect
 pub fn[S : @Objc2Runtime.ObjCObject] QCPlugInContext::cast(S) -> Self?
-pub fn QCPlugInContext::cgl_context_obj(Self) -> @OpenGL.CGLContextObj
+#deprecated
+pub fn QCPlugInContext::cgl_context_obj(Self) -> @Objc2Runtime.CGLContextObj
+#deprecated
 pub fn QCPlugInContext::color_space(Self) -> @CoreGraphics.CGColorSpace
+#deprecated
 pub fn QCPlugInContext::composition_url(Self) -> @Foundation.NSURL?
 pub fn QCPlugInContext::equal(Self, Self) -> Bool
 pub fn QCPlugInContext::from_object(@Objc2Runtime.Object) -> Self
@@ -2507,18 +2969,21 @@ pub fn QCPlugInContext::hash_combine(Self, Hasher) -> Unit
 pub fn QCPlugInContext::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn QCPlugInContext::not_equal(Self, Self) -> Bool
 pub fn QCPlugInContext::on_bounds(@Objc2Runtime.ClassDecl, (Self) -> @CoreFoundation.CGRect) -> @Objc2Runtime.ClassDecl
-pub fn QCPlugInContext::on_cgl_context_obj(@Objc2Runtime.ClassDecl, (Self) -> @OpenGL.CGLContextObj) -> @Objc2Runtime.ClassDecl
+pub fn QCPlugInContext::on_cgl_context_obj(@Objc2Runtime.ClassDecl, (Self) -> @Objc2Runtime.CGLContextObj) -> @Objc2Runtime.ClassDecl
 pub fn QCPlugInContext::on_color_space(@Objc2Runtime.ClassDecl, (Self) -> @CoreGraphics.CGColorSpace) -> @Objc2Runtime.ClassDecl
 pub fn QCPlugInContext::on_composition_url(@Objc2Runtime.ClassDecl, (Self) -> @Foundation.NSURL?) -> @Objc2Runtime.ClassDecl
 pub fn QCPlugInContext::on_output_image_provider_from_buffer_with_pixel_format(@Objc2Runtime.ClassDecl, (Self, @Foundation.NSString, UInt64, UInt64, @Objc2Runtime.Ptr, UInt64, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr, @CoreGraphics.CGColorSpace, Bool) -> @Foundation.NSObject?) -> @Objc2Runtime.ClassDecl
 pub fn QCPlugInContext::on_output_image_provider_from_texture_with_pixel_format(@Objc2Runtime.ClassDecl, (Self, @Foundation.NSString, UInt64, UInt64, UInt32, Bool, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr, @CoreGraphics.CGColorSpace, Bool) -> @Foundation.NSObject?) -> @Objc2Runtime.ClassDecl
 pub fn QCPlugInContext::on_user_info(@Objc2Runtime.ClassDecl, (Self) -> @Foundation.NSMutableDictionary?) -> @Objc2Runtime.ClassDecl
 pub fn QCPlugInContext::output(Self, &Logger) -> Unit
+#deprecated
 pub fn[S : @Foundation.ToNSString] QCPlugInContext::output_image_provider_from_buffer_with_pixel_format(Self, S, pixels_wide~ : UInt64, pixels_high~ : UInt64, base_address~ : Bytes, bytes_per_row~ : UInt64, release_callback~ : @Objc2Runtime.Ptr, release_context~ : Bytes, color_space~ : @CoreGraphics.CGColorSpace, should_color_match~ : Bool) -> @Foundation.NSObject?
+#deprecated
 pub fn[S : @Foundation.ToNSString] QCPlugInContext::output_image_provider_from_texture_with_pixel_format(Self, S, pixels_wide~ : UInt64, pixels_high~ : UInt64, name~ : UInt32, flipped~ : Bool, release_callback~ : @Objc2Runtime.Ptr, release_context~ : Bytes, color_space~ : @CoreGraphics.CGColorSpace, should_color_match~ : Bool) -> @Foundation.NSObject?
 pub fn QCPlugInContext::static_class() -> @Objc2Runtime.Class?
 pub fn QCPlugInContext::tap(Self, (Self) -> Unit) -> Self
 pub fn QCPlugInContext::to_string(Self) -> String
+#deprecated
 pub fn QCPlugInContext::user_info(Self) -> @Foundation.NSMutableDictionary?
 pub impl Eq for QCPlugInContext
 pub impl Hash for QCPlugInContext
@@ -2552,25 +3017,36 @@ pub struct QCPlugInInputImageSource(@Objc2Runtime.Object)
 pub fn QCPlugInInputImageSource::adopt(@Objc2Runtime.NullableObject) -> Self?
 pub fn QCPlugInInputImageSource::as_object(Self) -> @Objc2Runtime.Object
 pub fn QCPlugInInputImageSource::as_qcplugininputimagesource(Self) -> Self
-pub fn QCPlugInInputImageSource::bind_texture_representation_to_cgl_context(Self, @OpenGL.CGLContextObj, texture_unit~ : UInt32, normalize_coordinates~ : Bool) -> Unit
+#deprecated
+pub fn QCPlugInInputImageSource::bind_texture_representation_to_cgl_context(Self, @Objc2Runtime.CGLContextObj, texture_unit~ : UInt32, normalize_coordinates~ : Bool) -> Unit
+#deprecated
 pub fn QCPlugInInputImageSource::buffer_base_address(Self) -> @Objc2Runtime.Ptr
+#deprecated
 pub fn QCPlugInInputImageSource::buffer_bytes_per_row(Self) -> UInt64
+#deprecated
 pub fn QCPlugInInputImageSource::buffer_color_space(Self) -> @CoreGraphics.CGColorSpace
+#deprecated
 pub fn QCPlugInInputImageSource::buffer_pixel_format(Self) -> String?
+#deprecated
 pub fn QCPlugInInputImageSource::buffer_pixels_high(Self) -> UInt64
+#deprecated
 pub fn QCPlugInInputImageSource::buffer_pixels_wide(Self) -> UInt64
 pub fn[S : @Objc2Runtime.ObjCObject] QCPlugInInputImageSource::cast(S) -> Self?
 pub fn QCPlugInInputImageSource::equal(Self, Self) -> Bool
 pub fn QCPlugInInputImageSource::from_object(@Objc2Runtime.Object) -> Self
 pub fn QCPlugInInputImageSource::hash(Self) -> Int32
 pub fn QCPlugInInputImageSource::hash_combine(Self, Hasher) -> Unit
+#deprecated
 pub fn QCPlugInInputImageSource::image_bounds(Self) -> @CoreFoundation.CGRect
+#deprecated
 pub fn QCPlugInInputImageSource::image_color_space(Self) -> @CoreGraphics.CGColorSpace
 pub fn QCPlugInInputImageSource::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
+#deprecated
 pub fn[S : @Foundation.ToNSString] QCPlugInInputImageSource::lock_buffer_representation_with_pixel_format(Self, S, color_space~ : @CoreGraphics.CGColorSpace, for_bounds~ : @CoreFoundation.CGRect) -> Bool
+#deprecated
 pub fn QCPlugInInputImageSource::lock_texture_representation_with_color_space(Self, @CoreGraphics.CGColorSpace, for_bounds~ : @CoreFoundation.CGRect) -> Bool
 pub fn QCPlugInInputImageSource::not_equal(Self, Self) -> Bool
-pub fn QCPlugInInputImageSource::on_bind_texture_representation_to_cgl_context(@Objc2Runtime.ClassDecl, (Self, @OpenGL.CGLContextObj, UInt32, Bool) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn QCPlugInInputImageSource::on_bind_texture_representation_to_cgl_context(@Objc2Runtime.ClassDecl, (Self, @Objc2Runtime.CGLContextObj, UInt32, Bool) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn QCPlugInInputImageSource::on_buffer_base_address(@Objc2Runtime.ClassDecl, (Self) -> @Objc2Runtime.Ptr) -> @Objc2Runtime.ClassDecl
 pub fn QCPlugInInputImageSource::on_buffer_bytes_per_row(@Objc2Runtime.ClassDecl, (Self) -> UInt64) -> @Objc2Runtime.ClassDecl
 pub fn QCPlugInInputImageSource::on_buffer_color_space(@Objc2Runtime.ClassDecl, (Self) -> @CoreGraphics.CGColorSpace) -> @Objc2Runtime.ClassDecl
@@ -2589,23 +3065,34 @@ pub fn QCPlugInInputImageSource::on_texture_name(@Objc2Runtime.ClassDecl, (Self)
 pub fn QCPlugInInputImageSource::on_texture_pixels_high(@Objc2Runtime.ClassDecl, (Self) -> UInt64) -> @Objc2Runtime.ClassDecl
 pub fn QCPlugInInputImageSource::on_texture_pixels_wide(@Objc2Runtime.ClassDecl, (Self) -> UInt64) -> @Objc2Runtime.ClassDecl
 pub fn QCPlugInInputImageSource::on_texture_target(@Objc2Runtime.ClassDecl, (Self) -> UInt32) -> @Objc2Runtime.ClassDecl
-pub fn QCPlugInInputImageSource::on_unbind_texture_representation_from_cgl_context(@Objc2Runtime.ClassDecl, (Self, @OpenGL.CGLContextObj, UInt32) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn QCPlugInInputImageSource::on_unbind_texture_representation_from_cgl_context(@Objc2Runtime.ClassDecl, (Self, @Objc2Runtime.CGLContextObj, UInt32) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn QCPlugInInputImageSource::on_unlock_buffer_representation(@Objc2Runtime.ClassDecl, (Self) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn QCPlugInInputImageSource::on_unlock_texture_representation(@Objc2Runtime.ClassDecl, (Self) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn QCPlugInInputImageSource::output(Self, &Logger) -> Unit
+#deprecated
 pub fn QCPlugInInputImageSource::should_color_match(Self) -> Bool
 pub fn QCPlugInInputImageSource::static_class() -> @Objc2Runtime.Class?
 pub fn QCPlugInInputImageSource::tap(Self, (Self) -> Unit) -> Self
+#deprecated
 pub fn QCPlugInInputImageSource::texture_color_space(Self) -> @CoreGraphics.CGColorSpace
+#deprecated
 pub fn QCPlugInInputImageSource::texture_flipped(Self) -> Bool
+#deprecated
 pub fn QCPlugInInputImageSource::texture_matrix(Self) -> @Objc2Runtime.Ptr
+#deprecated
 pub fn QCPlugInInputImageSource::texture_name(Self) -> UInt32
+#deprecated
 pub fn QCPlugInInputImageSource::texture_pixels_high(Self) -> UInt64
+#deprecated
 pub fn QCPlugInInputImageSource::texture_pixels_wide(Self) -> UInt64
+#deprecated
 pub fn QCPlugInInputImageSource::texture_target(Self) -> UInt32
 pub fn QCPlugInInputImageSource::to_string(Self) -> String
-pub fn QCPlugInInputImageSource::unbind_texture_representation_from_cgl_context(Self, @OpenGL.CGLContextObj, texture_unit~ : UInt32) -> Unit
+#deprecated
+pub fn QCPlugInInputImageSource::unbind_texture_representation_from_cgl_context(Self, @Objc2Runtime.CGLContextObj, texture_unit~ : UInt32) -> Unit
+#deprecated
 pub fn QCPlugInInputImageSource::unlock_buffer_representation(Self) -> Unit
+#deprecated
 pub fn QCPlugInInputImageSource::unlock_texture_representation(Self) -> Unit
 pub impl Eq for QCPlugInInputImageSource
 pub impl Hash for QCPlugInInputImageSource
@@ -2617,33 +3104,43 @@ pub struct QCPlugInOutputImageProvider(@Objc2Runtime.Object)
 pub fn QCPlugInOutputImageProvider::adopt(@Objc2Runtime.NullableObject) -> Self?
 pub fn QCPlugInOutputImageProvider::as_object(Self) -> @Objc2Runtime.Object
 pub fn QCPlugInOutputImageProvider::as_qcpluginoutputimageprovider(Self) -> Self
-pub fn QCPlugInOutputImageProvider::can_render_with_cgl_context(Self, @OpenGL.CGLContextObj) -> Bool
+#deprecated
+pub fn QCPlugInOutputImageProvider::can_render_with_cgl_context(Self, @Objc2Runtime.CGLContextObj) -> Bool
 pub fn[S : @Objc2Runtime.ObjCObject] QCPlugInOutputImageProvider::cast(S) -> Self?
-pub fn[S : @Foundation.ToNSString] QCPlugInOutputImageProvider::copy_rendered_texture_for_cgl_context_pixel_format_bounds_is_flipped(Self, @OpenGL.CGLContextObj, S, @CoreFoundation.CGRect) -> (UInt32, Bool)
+#deprecated
+pub fn[S : @Foundation.ToNSString] QCPlugInOutputImageProvider::copy_rendered_texture_for_cgl_context_pixel_format_bounds_is_flipped(Self, @Objc2Runtime.CGLContextObj, S, @CoreFoundation.CGRect) -> (UInt32, Bool)
 pub fn QCPlugInOutputImageProvider::equal(Self, Self) -> Bool
 pub fn QCPlugInOutputImageProvider::from_object(@Objc2Runtime.Object) -> Self
 pub fn QCPlugInOutputImageProvider::hash(Self) -> Int32
 pub fn QCPlugInOutputImageProvider::hash_combine(Self, Hasher) -> Unit
+#deprecated
 pub fn QCPlugInOutputImageProvider::image_bounds(Self) -> @CoreFoundation.CGRect
+#deprecated
 pub fn QCPlugInOutputImageProvider::image_color_space(Self) -> @CoreGraphics.CGColorSpace
 pub fn QCPlugInOutputImageProvider::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn QCPlugInOutputImageProvider::not_equal(Self, Self) -> Bool
-pub fn QCPlugInOutputImageProvider::on_can_render_with_cgl_context(@Objc2Runtime.ClassDecl, (Self, @OpenGL.CGLContextObj) -> Bool) -> @Objc2Runtime.ClassDecl
+pub fn QCPlugInOutputImageProvider::on_can_render_with_cgl_context(@Objc2Runtime.ClassDecl, (Self, @Objc2Runtime.CGLContextObj) -> Bool) -> @Objc2Runtime.ClassDecl
 pub fn QCPlugInOutputImageProvider::on_image_bounds(@Objc2Runtime.ClassDecl, (Self) -> @CoreFoundation.CGRect) -> @Objc2Runtime.ClassDecl
 pub fn QCPlugInOutputImageProvider::on_image_color_space(@Objc2Runtime.ClassDecl, (Self) -> @CoreGraphics.CGColorSpace) -> @Objc2Runtime.ClassDecl
-pub fn QCPlugInOutputImageProvider::on_release_rendered_texture(@Objc2Runtime.ClassDecl, (Self, UInt32, @OpenGL.CGLContextObj) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn QCPlugInOutputImageProvider::on_release_rendered_texture(@Objc2Runtime.ClassDecl, (Self, UInt32, @Objc2Runtime.CGLContextObj) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn QCPlugInOutputImageProvider::on_render_to_buffer(@Objc2Runtime.ClassDecl, (Self, @Objc2Runtime.Ptr, UInt64, @Foundation.NSString, @CoreFoundation.CGRect) -> Bool) -> @Objc2Runtime.ClassDecl
-pub fn QCPlugInOutputImageProvider::on_render_with_cgl_context(@Objc2Runtime.ClassDecl, (Self, @OpenGL.CGLContextObj, @CoreFoundation.CGRect) -> Bool) -> @Objc2Runtime.ClassDecl
+pub fn QCPlugInOutputImageProvider::on_render_with_cgl_context(@Objc2Runtime.ClassDecl, (Self, @Objc2Runtime.CGLContextObj, @CoreFoundation.CGRect) -> Bool) -> @Objc2Runtime.ClassDecl
 pub fn QCPlugInOutputImageProvider::on_should_color_match(@Objc2Runtime.ClassDecl, (Self) -> Bool) -> @Objc2Runtime.ClassDecl
 pub fn QCPlugInOutputImageProvider::on_supported_buffer_pixel_formats(@Objc2Runtime.ClassDecl, (Self) -> @Foundation.NSArray?) -> @Objc2Runtime.ClassDecl
 pub fn QCPlugInOutputImageProvider::on_supported_rendered_texture_pixel_formats(@Objc2Runtime.ClassDecl, (Self) -> @Foundation.NSArray?) -> @Objc2Runtime.ClassDecl
 pub fn QCPlugInOutputImageProvider::output(Self, &Logger) -> Unit
-pub fn QCPlugInOutputImageProvider::release_rendered_texture(Self, UInt32, for_cgl_context~ : @OpenGL.CGLContextObj) -> Unit
+#deprecated
+pub fn QCPlugInOutputImageProvider::release_rendered_texture(Self, UInt32, for_cgl_context~ : @Objc2Runtime.CGLContextObj) -> Unit
+#deprecated
 pub fn[S : @Foundation.ToNSString] QCPlugInOutputImageProvider::render_to_buffer(Self, Bytes, with_bytes_per_row~ : UInt64, pixel_format~ : S, for_bounds~ : @CoreFoundation.CGRect) -> Bool
-pub fn QCPlugInOutputImageProvider::render_with_cgl_context(Self, @OpenGL.CGLContextObj, for_bounds~ : @CoreFoundation.CGRect) -> Bool
+#deprecated
+pub fn QCPlugInOutputImageProvider::render_with_cgl_context(Self, @Objc2Runtime.CGLContextObj, for_bounds~ : @CoreFoundation.CGRect) -> Bool
+#deprecated
 pub fn QCPlugInOutputImageProvider::should_color_match(Self) -> Bool
 pub fn QCPlugInOutputImageProvider::static_class() -> @Objc2Runtime.Class?
+#deprecated
 pub fn QCPlugInOutputImageProvider::supported_buffer_pixel_formats(Self) -> @Foundation.NSArray?
+#deprecated
 pub fn QCPlugInOutputImageProvider::supported_rendered_texture_pixel_formats(Self) -> @Foundation.NSArray?
 pub fn QCPlugInOutputImageProvider::tap(Self, (Self) -> Unit) -> Self
 pub fn QCPlugInOutputImageProvider::to_string(Self) -> String
@@ -2676,59 +3173,93 @@ pub impl Show for QCPlugInTimeMode
 pub impl @Objc2Runtime.CEnum for QCPlugInTimeMode
 
 pub struct QCPlugInViewController(@Objc2Runtime.Object)
+#deprecated
 pub fn QCPlugInViewController::access_instance_variables_directly() -> Bool
 pub fn QCPlugInViewController::adopt(@Objc2Runtime.NullableObject) -> Self?
+#deprecated
 pub fn QCPlugInViewController::alloc() -> Self
 pub fn QCPlugInViewController::alloc_on_main(@Objc2Runtime.MainThreadMarker) -> Self
+#deprecated
 pub fn[S : @Foundation.ToNSString] QCPlugInViewController::allowed_classes_for_restorable_state_key_path(S) -> @Foundation.NSArray
 pub fn QCPlugInViewController::as_nsobject(Self) -> @Foundation.NSObject
 pub fn QCPlugInViewController::as_nsresponder(Self) -> @AppKit.NSResponder
 pub fn QCPlugInViewController::as_nsviewcontroller(Self) -> @AppKit.NSViewController
 pub fn QCPlugInViewController::as_object(Self) -> @Objc2Runtime.Object
 pub fn QCPlugInViewController::as_qcpluginviewcontroller(Self) -> Self
+#deprecated
 pub fn[S : @Foundation.ToNSString] QCPlugInViewController::automatically_notifies_observers_for_key(S) -> Bool
+#deprecated
 pub fn QCPlugInViewController::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+#deprecated
 pub fn QCPlugInViewController::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
 pub fn[S : @Objc2Runtime.ObjCObject] QCPlugInViewController::cast(S) -> Self?
+#deprecated
 pub fn QCPlugInViewController::class() -> @Objc2Runtime.Class
+#deprecated
 pub fn QCPlugInViewController::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+#deprecated
 pub fn QCPlugInViewController::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+#deprecated
 pub fn QCPlugInViewController::conforms_to_protocol(@Foundation.NSObject) -> Bool
+#deprecated
 pub fn QCPlugInViewController::debug_description() -> String?
+#deprecated
 pub fn QCPlugInViewController::description() -> String?
 pub fn QCPlugInViewController::equal(Self, Self) -> Bool
 pub fn QCPlugInViewController::from_object(@Objc2Runtime.Object) -> Self
+#deprecated
 pub fn QCPlugInViewController::hash() -> UInt64
 pub fn QCPlugInViewController::hash_combine(Self, Hasher) -> Unit
+#deprecated
 pub fn QCPlugInViewController::init(Self) -> Self
+#deprecated
 pub fn QCPlugInViewController::init_with_coder(Self, @Foundation.NSCoder) -> Self?
+#deprecated
 pub fn QCPlugInViewController::init_with_nib_name(Self, nib_name_or_nil? : @Foundation.NSString, bundle? : @Foundation.NSBundle) -> Self
+#deprecated
 pub fn[S : @Foundation.ToNSString] QCPlugInViewController::init_with_plug_in(Self, QCPlugIn, view_nib_name~ : S) -> Self
+#deprecated
 pub fn QCPlugInViewController::initialize() -> Unit
+#deprecated
 pub fn QCPlugInViewController::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+#deprecated
 pub fn QCPlugInViewController::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+#deprecated
 pub fn QCPlugInViewController::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+#deprecated
 pub fn[S : @Foundation.ToNSString] QCPlugInViewController::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+#deprecated
 pub fn QCPlugInViewController::load() -> Unit
 pub fn QCPlugInViewController::mtm(Self) -> @Objc2Runtime.MainThreadMarker
+#deprecated
 pub fn QCPlugInViewController::new() -> Self
 pub fn QCPlugInViewController::new_on_main(@Objc2Runtime.MainThreadMarker) -> Self
+#deprecated
 pub fn QCPlugInViewController::new_with_coder(@Foundation.NSCoder) -> Self?
 pub fn QCPlugInViewController::new_with_nib_name(nib_name_or_nil? : @Foundation.NSString, bundle? : @Foundation.NSBundle) -> Self
 pub fn[S : @Foundation.ToNSString] QCPlugInViewController::new_with_plug_in(QCPlugIn, view_nib_name~ : S) -> Self
 pub fn QCPlugInViewController::not_equal(Self, Self) -> Bool
 pub fn QCPlugInViewController::output(Self, &Logger) -> Unit
+#deprecated
 pub fn QCPlugInViewController::plug_in(Self) -> QCPlugIn?
+#deprecated
 pub fn QCPlugInViewController::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+#deprecated
 pub fn QCPlugInViewController::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+#deprecated
 pub fn QCPlugInViewController::restorable_state_key_paths() -> @Foundation.NSArrayOf[@Foundation.NSString]
+#deprecated
 pub fn[S : @Foundation.ToNSString] QCPlugInViewController::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+#deprecated
 pub fn QCPlugInViewController::set_version(Int64) -> Unit
 pub fn QCPlugInViewController::static_class() -> @Objc2Runtime.Class?
+#deprecated
 pub fn QCPlugInViewController::superclass() -> @Objc2Runtime.Class
 pub fn QCPlugInViewController::tap(Self, (Self) -> Unit) -> Self
 pub fn QCPlugInViewController::to_string(Self) -> String
+#deprecated
 pub fn QCPlugInViewController::use_stored_accessor() -> Bool
+#deprecated
 pub fn QCPlugInViewController::version() -> Int64
 pub impl Eq for QCPlugInViewController
 pub impl Hash for QCPlugInViewController
@@ -2741,59 +3272,95 @@ pub impl @Objc2Runtime.ObjCObject for QCPlugInViewController
 pub impl IsQCPlugInViewController for QCPlugInViewController
 
 pub struct QCRenderer(@Objc2Runtime.Object)
+#deprecated
 pub fn QCRenderer::access_instance_variables_directly() -> Bool
 pub fn QCRenderer::adopt(@Objc2Runtime.NullableObject) -> Self?
+#deprecated
 pub fn QCRenderer::alloc() -> Self
 pub fn QCRenderer::as_nsobject(Self) -> @Foundation.NSObject
 pub fn QCRenderer::as_object(Self) -> @Objc2Runtime.Object
 pub fn QCRenderer::as_qccompositionrenderer(Self) -> QCCompositionRenderer
 pub fn QCRenderer::as_qcrenderer(Self) -> Self
+#deprecated
 pub fn[S : @Foundation.ToNSString] QCRenderer::automatically_notifies_observers_for_key(S) -> Bool
+#deprecated
 pub fn QCRenderer::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+#deprecated
 pub fn QCRenderer::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
 pub fn[S : @Objc2Runtime.ObjCObject] QCRenderer::cast(S) -> Self?
+#deprecated
 pub fn QCRenderer::class() -> @Objc2Runtime.Class
+#deprecated
 pub fn QCRenderer::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+#deprecated
 pub fn QCRenderer::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+#deprecated
 pub fn QCRenderer::composition(Self) -> QCComposition?
+#deprecated
 pub fn QCRenderer::conforms_to_protocol(@Foundation.NSObject) -> Bool
+#deprecated
 pub fn[S : @Foundation.ToNSString] QCRenderer::create_snapshot_image_of_type(Self, S) -> @Foundation.NSObject?
+#deprecated
 pub fn QCRenderer::debug_description() -> String?
+#deprecated
 pub fn QCRenderer::description() -> String?
 pub fn QCRenderer::equal(Self, Self) -> Bool
 pub fn QCRenderer::from_object(@Objc2Runtime.Object) -> Self
+#deprecated
 pub fn QCRenderer::hash() -> UInt64
 pub fn QCRenderer::hash_combine(Self, Hasher) -> Unit
+#deprecated
 pub fn QCRenderer::init(Self) -> Self
+#deprecated
 pub fn QCRenderer::init_off_screen_with_size(Self, @CoreFoundation.CGSize, color_space~ : @CoreGraphics.CGColorSpace, composition~ : QCComposition) -> Self
-pub fn QCRenderer::init_with_cgl_context(Self, @OpenGL.CGLContextObj, pixel_format~ : @OpenGL.CGLPixelFormatObj, color_space~ : @CoreGraphics.CGColorSpace, composition~ : QCComposition) -> Self
+#deprecated
+pub fn QCRenderer::init_with_cgl_context(Self, @Objc2Runtime.CGLContextObj, pixel_format~ : @Objc2Runtime.CGLPixelFormatObj, color_space~ : @CoreGraphics.CGColorSpace, composition~ : QCComposition) -> Self
+#deprecated
 pub fn QCRenderer::init_with_composition(Self, QCComposition, color_space~ : @CoreGraphics.CGColorSpace) -> Self
+#deprecated
 pub fn[S : @Foundation.ToNSString] QCRenderer::init_with_open_gl_context(Self, @AppKit.NSOpenGLContext, pixel_format~ : @AppKit.NSOpenGLPixelFormat, file~ : S) -> Self
+#deprecated
 pub fn QCRenderer::initialize() -> Unit
+#deprecated
 pub fn QCRenderer::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+#deprecated
 pub fn QCRenderer::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+#deprecated
 pub fn QCRenderer::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+#deprecated
 pub fn[S : @Foundation.ToNSString] QCRenderer::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+#deprecated
 pub fn QCRenderer::load() -> Unit
+#deprecated
 pub fn QCRenderer::new() -> Self
 pub fn QCRenderer::new_off_screen_with_size_color_space_composition(@CoreFoundation.CGSize, @CoreGraphics.CGColorSpace, QCComposition) -> Self
-pub fn QCRenderer::new_with_cgl_context(@OpenGL.CGLContextObj, pixel_format~ : @OpenGL.CGLPixelFormatObj, color_space~ : @CoreGraphics.CGColorSpace, composition~ : QCComposition) -> Self
+pub fn QCRenderer::new_with_cgl_context(@Objc2Runtime.CGLContextObj, pixel_format~ : @Objc2Runtime.CGLPixelFormatObj, color_space~ : @CoreGraphics.CGColorSpace, composition~ : QCComposition) -> Self
 pub fn QCRenderer::new_with_composition(QCComposition, color_space~ : @CoreGraphics.CGColorSpace) -> Self
 pub fn[S : @Foundation.ToNSString] QCRenderer::new_with_open_gl_context(@AppKit.NSOpenGLContext, pixel_format~ : @AppKit.NSOpenGLPixelFormat, file~ : S) -> Self
 pub fn QCRenderer::not_equal(Self, Self) -> Bool
 pub fn QCRenderer::output(Self, &Logger) -> Unit
+#deprecated
 pub fn QCRenderer::render_at_time(Self, Double, arguments~ : @Foundation.NSDictionary) -> Bool
+#deprecated
 pub fn QCRenderer::rendering_time_for_time(Self, Double, arguments~ : @Foundation.NSDictionary) -> Double
+#deprecated
 pub fn QCRenderer::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+#deprecated
 pub fn QCRenderer::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+#deprecated
 pub fn[S : @Foundation.ToNSString] QCRenderer::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+#deprecated
 pub fn QCRenderer::set_version(Int64) -> Unit
+#deprecated
 pub fn QCRenderer::snapshot_image(Self) -> @AppKit.NSImage?
 pub fn QCRenderer::static_class() -> @Objc2Runtime.Class?
+#deprecated
 pub fn QCRenderer::superclass() -> @Objc2Runtime.Class
 pub fn QCRenderer::tap(Self, (Self) -> Unit) -> Self
 pub fn QCRenderer::to_string(Self) -> String
+#deprecated
 pub fn QCRenderer::use_stored_accessor() -> Bool
+#deprecated
 pub fn QCRenderer::version() -> Int64
 pub impl Eq for QCRenderer
 pub impl Hash for QCRenderer
@@ -2803,10 +3370,13 @@ pub impl @Objc2Runtime.ObjCObject for QCRenderer
 pub impl IsQCRenderer for QCRenderer
 
 pub struct QCView(@Objc2Runtime.Object)
+#deprecated
 pub fn QCView::access_instance_variables_directly() -> Bool
 pub fn QCView::adopt(@Objc2Runtime.NullableObject) -> Self?
+#deprecated
 pub fn QCView::alloc() -> Self
 pub fn QCView::alloc_on_main(@Objc2Runtime.MainThreadMarker) -> Self
+#deprecated
 pub fn[S : @Foundation.ToNSString] QCView::allowed_classes_for_restorable_state_key_path(S) -> @Foundation.NSArray
 pub fn QCView::as_nsobject(Self) -> @Foundation.NSObject
 pub fn QCView::as_nsresponder(Self) -> @AppKit.NSResponder
@@ -2814,79 +3384,142 @@ pub fn QCView::as_nsview(Self) -> @AppKit.NSView
 pub fn QCView::as_object(Self) -> @Objc2Runtime.Object
 pub fn QCView::as_qccompositionrenderer(Self) -> QCCompositionRenderer
 pub fn QCView::as_qcview(Self) -> Self
+#deprecated
 pub fn[S : @Foundation.ToNSString] QCView::automatically_notifies_observers_for_key(S) -> Bool
+#deprecated
 pub fn QCView::autostarts_rendering(Self) -> Bool
+#deprecated
 pub fn QCView::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+#deprecated
 pub fn QCView::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
 pub fn[S : @Objc2Runtime.ObjCObject] QCView::cast(S) -> Self?
+#deprecated
 pub fn QCView::class() -> @Objc2Runtime.Class
+#deprecated
 pub fn QCView::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+#deprecated
 pub fn QCView::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+#deprecated
 pub fn QCView::conforms_to_protocol(@Foundation.NSObject) -> Bool
+#deprecated
 pub fn[S : @Foundation.ToNSString] QCView::create_snapshot_image_of_type(Self, S) -> @Foundation.NSObject?
+#deprecated
 pub fn QCView::debug_description() -> String?
+#deprecated
 pub fn[S : @Foundation.ToNSString] QCView::default_animation_for_key(S) -> @Foundation.NSObject?
+#deprecated
 pub fn QCView::default_focus_ring_type() -> @AppKit.NSFocusRingType
+#deprecated
 pub fn QCView::default_menu() -> @AppKit.NSMenu?
+#deprecated
 pub fn QCView::description() -> String?
 pub fn QCView::equal(Self, Self) -> Bool
+#deprecated
 pub fn QCView::erase(Self) -> Unit
+#deprecated
 pub fn QCView::erase_color(Self) -> @AppKit.NSColor?
+#deprecated
 pub fn QCView::event_forwarding_mask(Self) -> UInt64
+#deprecated
 pub fn QCView::focus_view() -> @AppKit.NSView?
 pub fn QCView::from_object(@Objc2Runtime.Object) -> Self
+#deprecated
 pub fn QCView::hash() -> UInt64
 pub fn QCView::hash_combine(Self, Hasher) -> Unit
+#deprecated
 pub fn QCView::init(Self) -> Self
+#deprecated
 pub fn QCView::init_with_coder(Self, @Foundation.NSCoder) -> Self?
+#deprecated
 pub fn QCView::init_with_frame(Self, @CoreFoundation.CGRect) -> Self
+#deprecated
 pub fn QCView::initialize() -> Unit
+#deprecated
 pub fn QCView::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+#deprecated
 pub fn QCView::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+#deprecated
 pub fn QCView::is_compatible_with_responsive_scrolling() -> Bool
+#deprecated
 pub fn QCView::is_paused_rendering(Self) -> Bool
+#deprecated
 pub fn QCView::is_rendering(Self) -> Bool
+#deprecated
 pub fn QCView::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+#deprecated
 pub fn[S : @Foundation.ToNSString] QCView::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+#deprecated
 pub fn QCView::load() -> Unit
+#deprecated
 pub fn QCView::load_composition(Self, QCComposition) -> Bool
+#deprecated
 pub fn[S : @Foundation.ToNSString] QCView::load_composition_from_file(Self, S) -> Bool
+#deprecated
 pub fn QCView::loaded_composition(Self) -> QCComposition?
+#deprecated
 pub fn QCView::max_rendering_frame_rate(Self) -> Double
 pub fn QCView::mtm(Self) -> @Objc2Runtime.MainThreadMarker
+#deprecated
 pub fn QCView::new() -> Self
 pub fn QCView::new_on_main(@Objc2Runtime.MainThreadMarker) -> Self
+#deprecated
 pub fn QCView::new_with_coder(@Foundation.NSCoder) -> Self?
+#deprecated
 pub fn QCView::new_with_frame(@CoreFoundation.CGRect) -> Self
 pub fn QCView::not_equal(Self, Self) -> Bool
+#deprecated
 pub fn QCView::open_gl_context(Self) -> @AppKit.NSOpenGLContext?
+#deprecated
 pub fn QCView::open_gl_pixel_format(Self) -> @AppKit.NSOpenGLPixelFormat?
 pub fn QCView::output(Self, &Logger) -> Unit
+#deprecated
 pub fn QCView::pause_rendering(Self) -> Unit
+#deprecated
 pub fn QCView::play(Self, @Foundation.NSObject) -> Unit
+#deprecated
 pub fn QCView::render_at_time(Self, Double, arguments~ : @Foundation.NSDictionary) -> Bool
+#deprecated
 pub fn QCView::requires_constraint_based_layout() -> Bool
+#deprecated
 pub fn QCView::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+#deprecated
 pub fn QCView::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+#deprecated
 pub fn QCView::restorable_state_key_paths() -> @Foundation.NSArrayOf[@Foundation.NSString]
+#deprecated
 pub fn QCView::resume_rendering(Self) -> Unit
+#deprecated
 pub fn QCView::set_autostarts_rendering(Self, Bool) -> Unit
+#deprecated
 pub fn QCView::set_erase_color(Self, @AppKit.NSColor) -> Unit
+#deprecated
 pub fn QCView::set_event_forwarding_mask(Self, UInt64) -> Unit
+#deprecated
 pub fn[S : @Foundation.ToNSString] QCView::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+#deprecated
 pub fn QCView::set_max_rendering_frame_rate(Self, Double) -> Unit
+#deprecated
 pub fn QCView::set_version(Int64) -> Unit
+#deprecated
 pub fn QCView::snapshot_image(Self) -> @AppKit.NSImage?
+#deprecated
 pub fn QCView::start(Self, @Foundation.NSObject) -> Unit
+#deprecated
 pub fn QCView::start_rendering(Self) -> Bool
 pub fn QCView::static_class() -> @Objc2Runtime.Class?
+#deprecated
 pub fn QCView::stop(Self, @Foundation.NSObject) -> Unit
+#deprecated
 pub fn QCView::stop_rendering(Self) -> Unit
+#deprecated
 pub fn QCView::superclass() -> @Objc2Runtime.Class
 pub fn QCView::tap(Self, (Self) -> Unit) -> Self
 pub fn QCView::to_string(Self) -> String
+#deprecated
 pub fn QCView::unload_composition(Self) -> Unit
+#deprecated
 pub fn QCView::use_stored_accessor() -> Bool
+#deprecated
 pub fn QCView::version() -> Int64
 pub impl Eq for QCView
 pub impl Hash for QCView

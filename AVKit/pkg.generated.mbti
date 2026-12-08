@@ -158,6 +158,7 @@ pub fn av_player_item_cancel_playback_restrictions_authorization_request(@AVFoun
 
 pub fn av_player_item_external_metadata(@AVFoundation.AVPlayerItem) -> @Foundation.NSArrayOf[@AVFoundation.AVMetadataItem]
 
+#deprecated
 pub fn av_player_item_external_subtitle_option_languages(@AVFoundation.AVPlayerItem) -> @Foundation.NSArrayOf[@Foundation.NSString]
 
 pub fn av_player_item_interstitial_time_ranges(@AVFoundation.AVPlayerItem) -> @Foundation.NSArrayOf[AVInterstitialTimeRange]
@@ -172,10 +173,12 @@ pub async fn av_player_item_request_playback_restrictions_authorization_async(@A
 
 pub fn av_player_item_request_playback_restrictions_authorization_raw(@AVFoundation.AVPlayerItem, @Objc2Runtime.Block) -> Unit
 
+#deprecated
 pub fn av_player_item_selected_external_subtitle_option_language(@AVFoundation.AVPlayerItem) -> String
 
 pub fn av_player_item_set_external_metadata(@AVFoundation.AVPlayerItem, @Foundation.NSArrayOf[@AVFoundation.AVMetadataItem]) -> Unit
 
+#deprecated
 pub fn av_player_item_set_external_subtitle_option_languages(@AVFoundation.AVPlayerItem, @Foundation.NSArrayOf[@Foundation.NSString]) -> Unit
 
 pub fn av_player_item_set_interstitial_time_ranges(@AVFoundation.AVPlayerItem, @Foundation.NSArrayOf[AVInterstitialTimeRange]) -> Unit
@@ -184,6 +187,7 @@ pub fn av_player_item_set_navigation_marker_groups(@AVFoundation.AVPlayerItem, @
 
 pub fn av_player_item_set_next_content_proposal(@AVFoundation.AVPlayerItem, AVContentProposal?) -> Unit
 
+#deprecated
 pub fn[S : @Foundation.ToNSString] av_player_item_set_selected_external_subtitle_option_language(@AVFoundation.AVPlayerItem, S) -> Unit
 
 pub fn av_player_item_set_translates_player_interstitial_events(@AVFoundation.AVPlayerItem, Bool) -> Unit
@@ -3472,6 +3476,7 @@ pub fn AVPlayerViewController::content_proposal_view_controller(Self) -> AVConte
 pub fn AVPlayerViewController::contextual_actions(Self) -> @Foundation.NSArrayOf[@UIKit.UIAction]
 pub fn AVPlayerViewController::contextual_actions_info_view(Self) -> @UIKit.UIView
 pub fn AVPlayerViewController::contextual_actions_preview_image(Self) -> @UIKit.UIImage?
+#deprecated
 pub fn AVPlayerViewController::custom_info_view_controller(Self) -> @UIKit.UIViewController?
 pub fn AVPlayerViewController::custom_info_view_controllers(Self) -> @Foundation.NSArrayOf[@UIKit.UIViewController]
 pub fn AVPlayerViewController::custom_overlay_view_controller(Self) -> @UIKit.UIViewController?
@@ -3530,6 +3535,7 @@ pub fn AVPlayerViewController::set_can_start_picture_in_picture_automatically_fr
 pub fn AVPlayerViewController::set_content_proposal_view_controller(Self, AVContentProposalViewController) -> Unit
 pub fn AVPlayerViewController::set_contextual_actions(Self, @Foundation.NSArrayOf[@UIKit.UIAction]) -> Unit
 pub fn AVPlayerViewController::set_contextual_actions_preview_image(Self, @UIKit.UIImage?) -> Unit
+#deprecated
 pub fn AVPlayerViewController::set_custom_info_view_controller(Self, @UIKit.UIViewController?) -> Unit
 pub fn AVPlayerViewController::set_custom_info_view_controllers(Self, @Foundation.NSArrayOf[@UIKit.UIViewController]) -> Unit
 pub fn AVPlayerViewController::set_custom_overlay_view_controller(Self, @UIKit.UIViewController?) -> Unit

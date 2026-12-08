@@ -1843,6 +1843,7 @@ pub impl @UIKit.IsUIView for BELayerHierarchyHostingView
 pub struct BEMediaEnvironment(@Objc2Runtime.Object)
 pub fn BEMediaEnvironment::access_instance_variables_directly() -> Bool raise @Objc2Runtime.CocoaError
 pub fn BEMediaEnvironment::access_instance_variables_directly_available() -> Bool
+#deprecated
 pub fn BEMediaEnvironment::activate_with(Self) -> Unit raise @Objc2Runtime.CocoaError
 pub fn BEMediaEnvironment::activate_with_available() -> Bool
 pub fn BEMediaEnvironment::adopt(@Objc2Runtime.NullableObject) -> Self?
@@ -1904,6 +1905,7 @@ pub fn BEMediaEnvironment::set_version_available() -> Bool
 pub fn BEMediaEnvironment::static_class() -> @Objc2Runtime.Class?
 pub fn BEMediaEnvironment::superclass() -> @Objc2Runtime.Class raise @Objc2Runtime.CocoaError
 pub fn BEMediaEnvironment::superclass_available() -> Bool
+#deprecated
 pub fn BEMediaEnvironment::suspend_with(Self) -> Unit raise @Objc2Runtime.CocoaError
 pub fn BEMediaEnvironment::suspend_with_available() -> Bool
 pub fn BEMediaEnvironment::tap(Self, (Self) -> Unit) -> Self

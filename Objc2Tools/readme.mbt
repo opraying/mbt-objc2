@@ -18,11 +18,7 @@ pub fn package_readme(name : String) -> String {
 ///|
 /// `None` when developer.apple.com has no page for this framework.
 fn apple_doc_url(name : String) -> String? {
-  if name == "BusinessChat" ||
-    name == "Carbon" ||
-    name == "LinkSecurity" ||
-    name == "OSAKit" ||
-    name == "OpenGL" {
+  if name == "Carbon" || name == "LinkSecurity" || name == "OSAKit" {
     return None
   }
   Some("https://developer.apple.com/documentation/\{ascii_lower(name)}")

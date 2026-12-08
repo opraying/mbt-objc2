@@ -203,50 +203,79 @@ pub impl Show for SFAuthenticationError
 pub impl @Objc2Runtime.CEnum for SFAuthenticationError
 
 pub struct SFAuthenticationSession(@Objc2Runtime.Object)
+#deprecated
 pub fn SFAuthenticationSession::access_instance_variables_directly() -> Bool
 pub fn SFAuthenticationSession::adopt(@Objc2Runtime.NullableObject) -> Self?
+#deprecated
 pub fn SFAuthenticationSession::alloc() -> Self
 pub fn SFAuthenticationSession::as_nsobject(Self) -> @Foundation.NSObject
 pub fn SFAuthenticationSession::as_object(Self) -> @Objc2Runtime.Object
 pub fn SFAuthenticationSession::as_sfauthenticationsession(Self) -> Self
+#deprecated
 pub fn[S : @Foundation.ToNSString] SFAuthenticationSession::automatically_notifies_observers_for_key(S) -> Bool
+#deprecated
 pub fn SFAuthenticationSession::cancel(Self) -> Unit
+#deprecated
 pub fn SFAuthenticationSession::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+#deprecated
 pub fn SFAuthenticationSession::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
 pub fn[S : @Objc2Runtime.ObjCObject] SFAuthenticationSession::cast(S) -> Self?
+#deprecated
 pub fn SFAuthenticationSession::class() -> @Objc2Runtime.Class
+#deprecated
 pub fn SFAuthenticationSession::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+#deprecated
 pub fn SFAuthenticationSession::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+#deprecated
 pub fn SFAuthenticationSession::conforms_to_protocol(@Foundation.NSObject) -> Bool
+#deprecated
 pub fn SFAuthenticationSession::debug_description() -> String?
+#deprecated
 pub fn SFAuthenticationSession::description() -> String?
 pub fn SFAuthenticationSession::equal(Self, Self) -> Bool
 pub fn SFAuthenticationSession::from_object(@Objc2Runtime.Object) -> Self
+#deprecated
 pub fn SFAuthenticationSession::hash() -> UInt64
 pub fn SFAuthenticationSession::hash_combine(Self, Hasher) -> Unit
+#deprecated
 pub fn SFAuthenticationSession::init_with_url(Self, @Foundation.NSURL, callback_url_scheme~ : @Foundation.NSString?, completion_handler~ : (@Foundation.NSURL?, @Objc2Runtime.CocoaError?) -> Unit) -> Self
 pub fn SFAuthenticationSession::init_with_url_raw(Self, @Foundation.NSURL, callback_url_scheme~ : @Foundation.NSString?, completion_handler~ : @Objc2Runtime.Block) -> Self
+#deprecated
 pub fn SFAuthenticationSession::initialize() -> Unit
+#deprecated
 pub fn SFAuthenticationSession::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+#deprecated
 pub fn SFAuthenticationSession::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+#deprecated
 pub fn SFAuthenticationSession::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+#deprecated
 pub fn[S : @Foundation.ToNSString] SFAuthenticationSession::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+#deprecated
 pub fn SFAuthenticationSession::load() -> Unit
+#deprecated
 pub fn SFAuthenticationSession::new() -> Self
 pub fn SFAuthenticationSession::new_with_url(@Foundation.NSURL, callback_url_scheme~ : @Foundation.NSString?, completion_handler~ : (@Foundation.NSURL?, @Objc2Runtime.CocoaError?) -> Unit) -> Self
 pub fn SFAuthenticationSession::new_with_url_callback_url_scheme_raw(@Foundation.NSURL, @Foundation.NSString?, @Objc2Runtime.Block) -> Self
 pub fn SFAuthenticationSession::not_equal(Self, Self) -> Bool
 pub fn SFAuthenticationSession::output(Self, &Logger) -> Unit
+#deprecated
 pub fn SFAuthenticationSession::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+#deprecated
 pub fn SFAuthenticationSession::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+#deprecated
 pub fn[S : @Foundation.ToNSString] SFAuthenticationSession::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+#deprecated
 pub fn SFAuthenticationSession::set_version(Int64) -> Unit
+#deprecated
 pub fn SFAuthenticationSession::start(Self) -> Bool
 pub fn SFAuthenticationSession::static_class() -> @Objc2Runtime.Class?
+#deprecated
 pub fn SFAuthenticationSession::superclass() -> @Objc2Runtime.Class
 pub fn SFAuthenticationSession::tap(Self, (Self) -> Unit) -> Self
 pub fn SFAuthenticationSession::to_string(Self) -> String
+#deprecated
 pub fn SFAuthenticationSession::use_stored_accessor() -> Bool
+#deprecated
 pub fn SFAuthenticationSession::version() -> Int64
 pub impl Eq for SFAuthenticationSession
 pub impl Hash for SFAuthenticationSession
@@ -1151,6 +1180,7 @@ pub fn SFSafariToolbarItem::resolve_class_method(@Objc2Runtime.Sel) -> Bool
 pub fn SFSafariToolbarItem::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
 pub fn SFSafariToolbarItem::set_badge_text(Self, @Foundation.NSString?) -> Unit
 pub fn SFSafariToolbarItem::set_enabled(Self, Bool) -> Unit
+#deprecated
 pub fn SFSafariToolbarItem::set_enabled_with_badge_text(Self, Bool, badge_text? : @Foundation.NSString) -> Unit
 pub fn SFSafariToolbarItem::set_image(Self, @AppKit.NSImage?) -> Unit
 pub fn[S : @Foundation.ToNSString] SFSafariToolbarItem::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
@@ -1202,6 +1232,7 @@ pub fn SFSafariViewController::hash() -> UInt64
 pub fn SFSafariViewController::hash_combine(Self, Hasher) -> Unit
 pub fn SFSafariViewController::init_with_url(Self, @Foundation.NSURL) -> Self
 pub fn SFSafariViewController::init_with_url_configuration(Self, @Foundation.NSURL, SFSafariViewControllerConfiguration) -> Self
+#deprecated
 pub fn SFSafariViewController::init_with_url_enters_reader_if_available(Self, @Foundation.NSURL, Bool) -> Self
 pub fn SFSafariViewController::initialize() -> Unit
 pub fn SFSafariViewController::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
@@ -1214,10 +1245,13 @@ pub fn SFSafariViewController::new() -> Self
 pub fn SFSafariViewController::new_on_main(@Objc2Runtime.MainThreadMarker) -> Self
 pub fn SFSafariViewController::new_with_url(@Foundation.NSURL) -> Self
 pub fn SFSafariViewController::new_with_url_configuration(@Foundation.NSURL, SFSafariViewControllerConfiguration) -> Self
+#deprecated
 pub fn SFSafariViewController::new_with_url_enters_reader_if_available(@Foundation.NSURL, Bool) -> Self
 pub fn SFSafariViewController::not_equal(Self, Self) -> Bool
 pub fn SFSafariViewController::output(Self, &Logger) -> Unit
+#deprecated
 pub fn SFSafariViewController::preferred_bar_tint_color(Self) -> @UIKit.UIColor?
+#deprecated
 pub fn SFSafariViewController::preferred_control_tint_color(Self) -> @UIKit.UIColor?
 pub fn SFSafariViewController::prewarm_connections_to_urls(@Foundation.NSArrayOf[@Foundation.NSURL]) -> SFSafariViewControllerPrewarmingToken
 pub fn SFSafariViewController::resolve_class_method(@Objc2Runtime.Sel) -> Bool
@@ -1225,7 +1259,9 @@ pub fn SFSafariViewController::resolve_instance_method(@Objc2Runtime.Sel) -> Boo
 pub fn SFSafariViewController::set_delegate(Self, SFSafariViewControllerDelegate?) -> Unit
 pub fn SFSafariViewController::set_dismiss_button_style(Self, SFSafariViewControllerDismissButtonStyle) -> Unit
 pub fn[S : @Foundation.ToNSString] SFSafariViewController::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+#deprecated
 pub fn SFSafariViewController::set_preferred_bar_tint_color(Self, @UIKit.UIColor?) -> Unit
+#deprecated
 pub fn SFSafariViewController::set_preferred_control_tint_color(Self, @UIKit.UIColor?) -> Unit
 pub fn SFSafariViewController::set_version(Int64) -> Unit
 pub fn SFSafariViewController::static_class() -> @Objc2Runtime.Class?

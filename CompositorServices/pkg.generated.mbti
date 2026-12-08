@@ -162,6 +162,7 @@ pub let cp_drawable_target_built_in : UInt32
 
 pub let cp_drawable_target_capture : UInt32
 
+#deprecated
 pub fn cp_frame_binocular_frustum_matrix(CpFrame, Int32, (Double, Double, Double, Double), (Double, Double)) -> (Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double) raise @Objc2Runtime.CocoaError
 
 pub fn cp_frame_binocular_frustum_matrix_available() -> Bool
@@ -186,6 +187,7 @@ pub fn cp_frame_get_frame_index(CpFrame) -> UInt64 raise @Objc2Runtime.CocoaErro
 
 pub fn cp_frame_get_frame_index_available() -> Bool
 
+#deprecated
 pub fn cp_frame_monocular_frustum_matrix(CpFrame, Int32, UInt64, (Double, Double, Double, Double), (Double, Double)) -> (Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double) raise @Objc2Runtime.CocoaError
 
 pub fn cp_frame_monocular_frustum_matrix_available() -> Bool
@@ -198,6 +200,7 @@ pub fn cp_frame_predict_timing(CpFrame) -> CpFrameTiming raise @Objc2Runtime.Coc
 
 pub fn cp_frame_predict_timing_available() -> Bool
 
+#deprecated
 pub fn cp_frame_query_drawable(CpFrame) -> CpDrawable
 
 pub fn cp_frame_query_drawables(CpFrame) -> CpDrawableArray raise @Objc2Runtime.CocoaError
@@ -556,6 +559,7 @@ pub fn cp_tracking_area_get_render_value(CpTrackingArea) -> UInt16 raise @Objc2R
 
 pub fn cp_tracking_area_get_render_value_available() -> Bool
 
+#deprecated
 pub fn cp_view_get_tangents(CpView) -> (Double, Double, Double, Double) raise @Objc2Runtime.CocoaError
 
 pub fn cp_view_get_tangents_available() -> Bool
@@ -943,6 +947,7 @@ pub impl Eq for CpDrawableRenderContext
 #external
 pub type CpFrame
 pub fn CpFrame::as_ptr(Self) -> @Objc2Runtime.Ptr
+#deprecated
 pub fn CpFrame::binocular_frustum_matrix(Self, Int32, (Double, Double, Double, Double), (Double, Double)) -> (Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double) raise @Objc2Runtime.CocoaError
 pub fn CpFrame::binocular_frustum_matrix_for_drawable_target(Self, UInt32, Int32, (Double, Double, Double, Double), (Double, Double)) -> (Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double) raise @Objc2Runtime.CocoaError
 pub fn CpFrame::drawable_target_view_count(Self, UInt32) -> UInt64 raise @Objc2Runtime.CocoaError
@@ -951,6 +956,7 @@ pub fn CpFrame::end_update(Self) -> Unit raise @Objc2Runtime.CocoaError
 pub fn CpFrame::equal(Self, Self) -> Bool
 pub fn CpFrame::frame_index(Self) -> UInt64 raise @Objc2Runtime.CocoaError
 pub fn CpFrame::from_ptr(@Objc2Runtime.Ptr) -> Self
+#deprecated
 pub fn CpFrame::monocular_frustum_matrix(Self, Int32, UInt64, (Double, Double, Double, Double), (Double, Double)) -> (Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double) raise @Objc2Runtime.CocoaError
 pub fn CpFrame::monocular_frustum_matrix_for_drawable_target(Self, UInt32, Int32, UInt64, (Double, Double, Double, Double), (Double, Double)) -> (Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double) raise @Objc2Runtime.CocoaError
 pub fn CpFrame::not_equal(Self, Self) -> Bool
@@ -1008,6 +1014,7 @@ pub fn CpView::as_ptr(Self) -> @Objc2Runtime.Ptr
 pub fn CpView::equal(Self, Self) -> Bool
 pub fn CpView::from_ptr(@Objc2Runtime.Ptr) -> Self
 pub fn CpView::not_equal(Self, Self) -> Bool
+#deprecated
 pub fn CpView::tangents(Self) -> (Double, Double, Double, Double) raise @Objc2Runtime.CocoaError
 pub fn CpView::transform(Self) -> (Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double) raise @Objc2Runtime.CocoaError
 pub fn CpView::view_texture_map(Self) -> CpViewTextureMap raise @Objc2Runtime.CocoaError

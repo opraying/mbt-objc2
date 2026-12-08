@@ -1,1 +1,0 @@
-../generated/ExposureNotification/exposure-notification.generated.mbt

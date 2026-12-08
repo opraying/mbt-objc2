@@ -174,6 +174,7 @@ pub fn SHCustomCatalog::tap(Self, (Self) -> Unit) -> Self
 pub fn SHCustomCatalog::to_string(Self) -> String
 pub fn SHCustomCatalog::use_stored_accessor() -> Bool
 pub fn SHCustomCatalog::version() -> Int64
+#deprecated
 pub fn SHCustomCatalog::write_to_url(Self, @Foundation.NSURL) -> Unit raise @Objc2Runtime.CocoaError
 pub impl Eq for SHCustomCatalog
 pub impl Hash for SHCustomCatalog
@@ -393,47 +394,75 @@ pub impl @Objc2Runtime.ObjCObject for SHMediaItem
 pub impl IsSHMediaItem for SHMediaItem
 
 pub struct SHMediaLibrary(@Objc2Runtime.Object)
+#deprecated
 pub fn SHMediaLibrary::access_instance_variables_directly() -> Bool
+#deprecated
 pub fn SHMediaLibrary::add_media_items(Self, @Foundation.NSArrayOf[SHMediaItem], (@Objc2Runtime.CocoaError?) -> Unit) -> Unit
+#deprecated
 pub async fn SHMediaLibrary::add_media_items_async(Self, @Foundation.NSArrayOf[SHMediaItem]) -> Unit raise @Objc2Runtime.CocoaError
 pub fn SHMediaLibrary::add_media_items_raw(Self, @Foundation.NSArrayOf[SHMediaItem], @Objc2Runtime.Block) -> Unit
 pub fn SHMediaLibrary::adopt(@Objc2Runtime.NullableObject) -> Self?
+#deprecated
 pub fn SHMediaLibrary::alloc() -> Self
 pub fn SHMediaLibrary::as_nsobject(Self) -> @Foundation.NSObject
 pub fn SHMediaLibrary::as_object(Self) -> @Objc2Runtime.Object
 pub fn SHMediaLibrary::as_shmedialibrary(Self) -> Self
+#deprecated
 pub fn[S : @Foundation.ToNSString] SHMediaLibrary::automatically_notifies_observers_for_key(S) -> Bool
+#deprecated
 pub fn SHMediaLibrary::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+#deprecated
 pub fn SHMediaLibrary::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
 pub fn[S : @Objc2Runtime.ObjCObject] SHMediaLibrary::cast(S) -> Self?
+#deprecated
 pub fn SHMediaLibrary::class() -> @Objc2Runtime.Class
+#deprecated
 pub fn SHMediaLibrary::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+#deprecated
 pub fn SHMediaLibrary::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+#deprecated
 pub fn SHMediaLibrary::conforms_to_protocol(@Foundation.NSObject) -> Bool
+#deprecated
 pub fn SHMediaLibrary::debug_description() -> String?
+#deprecated
 pub fn SHMediaLibrary::default_library() -> Self
+#deprecated
 pub fn SHMediaLibrary::description() -> String?
 pub fn SHMediaLibrary::equal(Self, Self) -> Bool
 pub fn SHMediaLibrary::from_object(@Objc2Runtime.Object) -> Self
+#deprecated
 pub fn SHMediaLibrary::hash() -> UInt64
 pub fn SHMediaLibrary::hash_combine(Self, Hasher) -> Unit
+#deprecated
 pub fn SHMediaLibrary::initialize() -> Unit
+#deprecated
 pub fn SHMediaLibrary::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+#deprecated
 pub fn SHMediaLibrary::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+#deprecated
 pub fn SHMediaLibrary::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+#deprecated
 pub fn[S : @Foundation.ToNSString] SHMediaLibrary::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+#deprecated
 pub fn SHMediaLibrary::load() -> Unit
 pub fn SHMediaLibrary::not_equal(Self, Self) -> Bool
 pub fn SHMediaLibrary::output(Self, &Logger) -> Unit
+#deprecated
 pub fn SHMediaLibrary::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+#deprecated
 pub fn SHMediaLibrary::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+#deprecated
 pub fn[S : @Foundation.ToNSString] SHMediaLibrary::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+#deprecated
 pub fn SHMediaLibrary::set_version(Int64) -> Unit
 pub fn SHMediaLibrary::static_class() -> @Objc2Runtime.Class?
+#deprecated
 pub fn SHMediaLibrary::superclass() -> @Objc2Runtime.Class
 pub fn SHMediaLibrary::tap(Self, (Self) -> Unit) -> Self
 pub fn SHMediaLibrary::to_string(Self) -> String
+#deprecated
 pub fn SHMediaLibrary::use_stored_accessor() -> Bool
+#deprecated
 pub fn SHMediaLibrary::version() -> Int64
 pub impl Eq for SHMediaLibrary
 pub impl Hash for SHMediaLibrary

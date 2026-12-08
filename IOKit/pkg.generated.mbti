@@ -1156,10 +1156,12 @@ pub fn io_object_retain(UInt32) -> Unit raise @Objc2Runtime.StatusError
 
 pub fn io_object_retain_status(UInt32) -> Int32
 
+#deprecated
 pub fn io_open_firmware_path_matching(UInt32, UInt32, String) -> @CoreFoundation.CFMutableDictionary raise @Objc2Runtime.CocoaError
 
 pub fn io_open_firmware_path_matching_available() -> Bool
 
+#deprecated
 pub fn io_register_app(@Objc2Runtime.Ptr, UInt32, @Objc2Runtime.Ptr, @ref.Ref[UInt32]) -> IONotificationPort raise @Objc2Runtime.CocoaError
 
 pub fn io_register_app_available() -> Bool
@@ -1270,10 +1272,12 @@ pub fn io_service_add_interest_notification(IONotificationPort, UInt32, Bytes, @
 
 pub fn io_service_add_interest_notification_status(IONotificationPort, UInt32, Bytes, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr, @ref.Ref[UInt32]) -> Int32
 
+#deprecated
 pub fn[S : @CoreFoundation.AsCFDictionary] io_service_add_notification(UInt32, Bytes, S, UInt32, UInt64, @ref.Ref[UInt32]) -> Unit raise
 
 pub fn io_service_add_notification_available() -> Bool
 
+#deprecated
 pub fn[S : @CoreFoundation.AsCFDictionary] io_service_add_notification_status(UInt32, Bytes, S, UInt32, UInt64, @ref.Ref[UInt32]) -> Int32 raise @Objc2Runtime.CocoaError
 
 pub fn io_service_add_notification_status_available() -> Bool
@@ -1306,10 +1310,12 @@ pub fn io_service_matching_dict(String) -> @Objc2Runtime.CFRetained[@CoreFoundat
 
 pub fn io_service_name_matching(String) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFMutableDictionary]?
 
+#deprecated
 pub fn io_service_of_path_to_bsd_name(UInt32, Bytes, Bytes) -> Unit raise
 
 pub fn io_service_of_path_to_bsd_name_available() -> Bool
 
+#deprecated
 pub fn io_service_of_path_to_bsd_name_status(UInt32, Bytes, Bytes) -> Int32 raise @Objc2Runtime.CocoaError
 
 pub fn io_service_of_path_to_bsd_name_status_available() -> Bool
@@ -1644,26 +1650,32 @@ pub fn iohid_event_system_client_get_type_id_available() -> Bool
 
 pub fn[S : @CoreFoundation.AsCFString, S2 : @Objc2Runtime.IsCFType] iohid_event_system_client_set_property(IOHIDEventSystemClient, S, S2) -> Bool
 
+#deprecated
 pub fn[S : @CoreFoundation.AsCFString] iohid_get_acceleration_with_key(UInt32, S, @ref.Ref[Double]) -> Unit raise
 
 pub fn iohid_get_acceleration_with_key_available() -> Bool
 
+#deprecated
 pub fn[S : @CoreFoundation.AsCFString] iohid_get_acceleration_with_key_status(UInt32, S, @ref.Ref[Double]) -> Int32 raise @Objc2Runtime.CocoaError
 
 pub fn iohid_get_acceleration_with_key_status_available() -> Bool
 
+#deprecated
 pub fn iohid_get_activity_state(UInt32) -> Bool raise
 
 pub fn iohid_get_activity_state_available() -> Bool
 
+#deprecated
 pub fn iohid_get_activity_state_status(UInt32) -> (Int32, Bool) raise @Objc2Runtime.CocoaError
 
 pub fn iohid_get_activity_state_status_available() -> Bool
 
+#deprecated
 pub fn iohid_get_button_event_num(UInt32, NXMouseButton, @ref.Ref[Int32]) -> Unit raise
 
 pub fn iohid_get_button_event_num_available() -> Bool
 
+#deprecated
 pub fn iohid_get_button_event_num_status(UInt32, NXMouseButton, @ref.Ref[Int32]) -> Int32 raise @Objc2Runtime.CocoaError
 
 pub fn iohid_get_button_event_num_status_available() -> Bool
@@ -1676,34 +1688,42 @@ pub fn iohid_get_modifier_lock_state_status(UInt32, Int32) -> (Int32, Bool) rais
 
 pub fn iohid_get_modifier_lock_state_status_available() -> Bool
 
+#deprecated
 pub fn iohid_get_mouse_acceleration(UInt32, @ref.Ref[Double]) -> Unit raise
 
 pub fn iohid_get_mouse_acceleration_available() -> Bool
 
+#deprecated
 pub fn iohid_get_mouse_acceleration_status(UInt32, @ref.Ref[Double]) -> Int32 raise @Objc2Runtime.CocoaError
 
 pub fn iohid_get_mouse_acceleration_status_available() -> Bool
 
+#deprecated
 pub fn iohid_get_mouse_button_mode(UInt32, @ref.Ref[Int32]) -> Unit raise
 
 pub fn iohid_get_mouse_button_mode_available() -> Bool
 
+#deprecated
 pub fn iohid_get_mouse_button_mode_status(UInt32, @ref.Ref[Int32]) -> Int32 raise @Objc2Runtime.CocoaError
 
 pub fn iohid_get_mouse_button_mode_status_available() -> Bool
 
+#deprecated
 pub fn[S : @CoreFoundation.AsCFString] iohid_get_parameter(UInt32, S, UInt64, Bytes, @ref.Ref[UInt64]) -> Unit raise
 
 pub fn iohid_get_parameter_available() -> Bool
 
+#deprecated
 pub fn[S : @CoreFoundation.AsCFString] iohid_get_parameter_status(UInt32, S, UInt64, Bytes, @ref.Ref[UInt64]) -> Int32 raise @Objc2Runtime.CocoaError
 
 pub fn iohid_get_parameter_status_available() -> Bool
 
+#deprecated
 pub fn iohid_get_scroll_acceleration(UInt32, @ref.Ref[Double]) -> Unit raise
 
 pub fn iohid_get_scroll_acceleration_available() -> Bool
 
+#deprecated
 pub fn iohid_get_scroll_acceleration_status(UInt32, @ref.Ref[Double]) -> Int32 raise @Objc2Runtime.CocoaError
 
 pub fn iohid_get_scroll_acceleration_status_available() -> Bool
@@ -1798,10 +1818,12 @@ pub fn[S : @CoreFoundation.AsCFString, S2 : @Objc2Runtime.IsCFType] iohid_manage
 
 pub fn[S : @CoreFoundation.AsCFString] iohid_manager_unschedule_from_run_loop(IOHIDManager, @CoreFoundation.CFRunLoop, S) -> Unit
 
+#deprecated
 pub fn iohid_post_event(UInt32, UInt32, (Int32, Int32), @Objc2Runtime.Ptr, UInt32, UInt32, UInt32) -> Unit raise
 
 pub fn iohid_post_event_available() -> Bool
 
+#deprecated
 pub fn iohid_post_event_status(UInt32, UInt32, (Int32, Int32), @Objc2Runtime.Ptr, UInt32, UInt32, UInt32) -> Int32 raise @Objc2Runtime.CocoaError
 
 pub fn iohid_post_event_status_available() -> Bool
@@ -1858,10 +1880,12 @@ pub fn iohid_queue_stop(IOHIDQueue) -> Unit
 
 pub fn[S : @CoreFoundation.AsCFString] iohid_queue_unschedule_from_run_loop(IOHIDQueue, @CoreFoundation.CFRunLoop, S) -> Unit
 
+#deprecated
 pub fn iohid_register_virtual_display(UInt32, @ref.Ref[UInt32]) -> Unit raise
 
 pub fn iohid_register_virtual_display_available() -> Bool
 
+#deprecated
 pub fn iohid_register_virtual_display_status(UInt32, @ref.Ref[UInt32]) -> Int32 raise @Objc2Runtime.CocoaError
 
 pub fn iohid_register_virtual_display_status_available() -> Bool
@@ -1886,10 +1910,12 @@ pub fn iohid_service_client_get_type_id_available() -> Bool
 
 pub fn[S : @CoreFoundation.AsCFString, S2 : @Objc2Runtime.IsCFType] iohid_service_client_set_property(IOHIDServiceClient, S, S2) -> Bool
 
+#deprecated
 pub fn[S : @CoreFoundation.AsCFString] iohid_set_acceleration_with_key(UInt32, S, Double) -> Unit raise
 
 pub fn iohid_set_acceleration_with_key_available() -> Bool
 
+#deprecated
 pub fn[S : @CoreFoundation.AsCFString] iohid_set_acceleration_with_key_status(UInt32, S, Double) -> Int32 raise @Objc2Runtime.CocoaError
 
 pub fn iohid_set_acceleration_with_key_status_available() -> Bool
@@ -1902,10 +1928,12 @@ pub fn[S : @CoreFoundation.AsCFString, S2 : @Objc2Runtime.IsCFType] iohid_set_cf
 
 pub fn iohid_set_cf_type_parameter_status_available() -> Bool
 
+#deprecated
 pub fn iohid_set_cursor_enable(UInt32, Int32) -> Unit raise
 
 pub fn iohid_set_cursor_enable_available() -> Bool
 
+#deprecated
 pub fn iohid_set_cursor_enable_status(UInt32, Int32) -> Int32 raise @Objc2Runtime.CocoaError
 
 pub fn iohid_set_cursor_enable_status_available() -> Bool
@@ -1926,42 +1954,52 @@ pub fn iohid_set_modifier_lock_state_status(UInt32, Int32, Bool) -> Int32 raise 
 
 pub fn iohid_set_modifier_lock_state_status_available() -> Bool
 
+#deprecated
 pub fn iohid_set_mouse_acceleration(UInt32, Double) -> Unit raise
 
 pub fn iohid_set_mouse_acceleration_available() -> Bool
 
+#deprecated
 pub fn iohid_set_mouse_acceleration_status(UInt32, Double) -> Int32 raise @Objc2Runtime.CocoaError
 
 pub fn iohid_set_mouse_acceleration_status_available() -> Bool
 
+#deprecated
 pub fn iohid_set_mouse_button_mode(UInt32, Int32) -> Unit raise
 
 pub fn iohid_set_mouse_button_mode_available() -> Bool
 
+#deprecated
 pub fn iohid_set_mouse_button_mode_status(UInt32, Int32) -> Int32 raise @Objc2Runtime.CocoaError
 
 pub fn iohid_set_mouse_button_mode_status_available() -> Bool
 
+#deprecated
 pub fn iohid_set_mouse_location(UInt32, Int32, Int32) -> Unit raise
 
 pub fn iohid_set_mouse_location_available() -> Bool
 
+#deprecated
 pub fn iohid_set_mouse_location_status(UInt32, Int32, Int32) -> Int32 raise @Objc2Runtime.CocoaError
 
 pub fn iohid_set_mouse_location_status_available() -> Bool
 
+#deprecated
 pub fn[S : @CoreFoundation.AsCFString] iohid_set_parameter(UInt32, S, Bytes, UInt64) -> Unit raise
 
 pub fn iohid_set_parameter_available() -> Bool
 
+#deprecated
 pub fn[S : @CoreFoundation.AsCFString] iohid_set_parameter_status(UInt32, S, Bytes, UInt64) -> Int32 raise @Objc2Runtime.CocoaError
 
 pub fn iohid_set_parameter_status_available() -> Bool
 
+#deprecated
 pub fn iohid_set_scroll_acceleration(UInt32, Double) -> Unit raise
 
 pub fn iohid_set_scroll_acceleration_available() -> Bool
 
+#deprecated
 pub fn iohid_set_scroll_acceleration_status(UInt32, Double) -> Int32 raise @Objc2Runtime.CocoaError
 
 pub fn iohid_set_scroll_acceleration_status_available() -> Bool
@@ -1974,10 +2012,12 @@ pub fn iohid_set_state_for_selector_status(UInt32, Int32, UInt32) -> Int32 raise
 
 pub fn iohid_set_state_for_selector_status_available() -> Bool
 
+#deprecated
 pub fn iohid_set_virtual_display_bounds(UInt32, UInt32, @Objc2Runtime.Ptr) -> Unit raise
 
 pub fn iohid_set_virtual_display_bounds_available() -> Bool
 
+#deprecated
 pub fn iohid_set_virtual_display_bounds_status(UInt32, UInt32, @Objc2Runtime.Ptr) -> Int32 raise @Objc2Runtime.CocoaError
 
 pub fn iohid_set_virtual_display_bounds_status_available() -> Bool
@@ -2020,6 +2060,7 @@ pub fn iohid_transaction_get_value_available() -> Bool
 
 pub fn iohid_transaction_remove_element(IOHIDTransaction, IOHIDElement) -> Unit
 
+#deprecated
 pub fn[S : @CoreFoundation.AsCFString] iohid_transaction_schedule_with_run_loop(IOHIDTransaction, @CoreFoundation.CFRunLoop, S) -> Unit
 
 pub fn iohid_transaction_set_direction(IOHIDTransaction, IOHIDTransactionDirectionType) -> Unit raise @Objc2Runtime.CocoaError
@@ -2030,12 +2071,15 @@ pub fn iohid_transaction_set_value(IOHIDTransaction, IOHIDElement, IOHIDValue, U
 
 pub fn iohid_transaction_set_value_available() -> Bool
 
+#deprecated
 pub fn[S : @CoreFoundation.AsCFString] iohid_transaction_unschedule_from_run_loop(IOHIDTransaction, @CoreFoundation.CFRunLoop, S) -> Unit
 
+#deprecated
 pub fn iohid_unregister_virtual_display(UInt32, UInt32) -> Unit raise
 
 pub fn iohid_unregister_virtual_display_available() -> Bool
 
+#deprecated
 pub fn iohid_unregister_virtual_display_status(UInt32, UInt32) -> Int32 raise @Objc2Runtime.CocoaError
 
 pub fn iohid_unregister_virtual_display_status_available() -> Bool
@@ -2124,10 +2168,12 @@ pub fn iopm_assertion_copy_properties(UInt32) -> @Objc2Runtime.CFRetained[@CoreF
 
 pub fn iopm_assertion_copy_properties_available() -> Bool
 
+#deprecated
 pub fn[S : @CoreFoundation.AsCFString] iopm_assertion_create(S, IOPMAssertionLevel, @ref.Ref[UInt32]) -> Unit raise
 
 pub fn iopm_assertion_create_available() -> Bool
 
+#deprecated
 pub fn[S : @CoreFoundation.AsCFString] iopm_assertion_create_status(S, IOPMAssertionLevel, @ref.Ref[UInt32]) -> Int32 raise @Objc2Runtime.CocoaError
 
 pub fn iopm_assertion_create_status_available() -> Bool
@@ -12748,54 +12794,67 @@ pub fn null_iohidvalue() -> IOHIDValue
 
 pub fn null_ionotificationport() -> IONotificationPort
 
+#deprecated
 pub fn nx_click_time(UInt32) -> Double raise @Objc2Runtime.CocoaError
 
 pub fn nx_click_time_available() -> Bool
 
+#deprecated
 pub fn nx_close_event_status(UInt32) -> Unit raise @Objc2Runtime.CocoaError
 
 pub fn nx_close_event_status_available() -> Bool
 
+#deprecated
 pub fn nx_event_system_info(UInt32, Bytes) -> (@Objc2Runtime.Ptr, Int32, UInt32) raise @Objc2Runtime.CocoaError
 
 pub fn nx_event_system_info_available() -> Bool
 
+#deprecated
 pub fn nx_get_click_space(UInt32) -> (Double, Double) raise @Objc2Runtime.CocoaError
 
 pub fn nx_get_click_space_available() -> Bool
 
+#deprecated
 pub fn nx_key_repeat_interval(UInt32) -> Double raise @Objc2Runtime.CocoaError
 
 pub fn nx_key_repeat_interval_available() -> Bool
 
+#deprecated
 pub fn nx_key_repeat_threshold(UInt32) -> Double raise @Objc2Runtime.CocoaError
 
 pub fn nx_key_repeat_threshold_available() -> Bool
 
+#deprecated
 pub fn nx_open_event_status() -> UInt32 raise @Objc2Runtime.CocoaError
 
 pub fn nx_open_event_status_available() -> Bool
 
+#deprecated
 pub fn nx_reset_keyboard(UInt32) -> Unit raise @Objc2Runtime.CocoaError
 
 pub fn nx_reset_keyboard_available() -> Bool
 
+#deprecated
 pub fn nx_reset_mouse(UInt32) -> Unit raise @Objc2Runtime.CocoaError
 
 pub fn nx_reset_mouse_available() -> Bool
 
+#deprecated
 pub fn nx_set_click_space(UInt32) -> (Double, Double) raise @Objc2Runtime.CocoaError
 
 pub fn nx_set_click_space_available() -> Bool
 
+#deprecated
 pub fn nx_set_click_time(UInt32, Double) -> Unit raise @Objc2Runtime.CocoaError
 
 pub fn nx_set_click_time_available() -> Bool
 
+#deprecated
 pub fn nx_set_key_repeat_interval(UInt32, Double) -> Unit raise @Objc2Runtime.CocoaError
 
 pub fn nx_set_key_repeat_interval_available() -> Bool
 
+#deprecated
 pub fn nx_set_key_repeat_threshold(UInt32, Double) -> Unit raise @Objc2Runtime.CocoaError
 
 pub fn nx_set_key_repeat_threshold_available() -> Bool

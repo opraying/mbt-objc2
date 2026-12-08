@@ -689,6 +689,7 @@ pub fn[S : @Foundation.ToNSString] BGTaskScheduler::set_keys(@Foundation.NSArray
 pub fn BGTaskScheduler::set_version(Int64) -> Unit
 pub fn BGTaskScheduler::shared_scheduler() -> Self
 pub fn BGTaskScheduler::static_class() -> @Objc2Runtime.Class?
+#deprecated
 pub fn BGTaskScheduler::submit_task_request(Self, BGTaskRequest) -> Unit raise @Objc2Runtime.CocoaError
 pub async fn BGTaskScheduler::submit_task_request_async(Self, BGTaskRequest) -> Unit raise @Objc2Runtime.CocoaError
 pub fn BGTaskScheduler::submit_task_request_async_available() -> Bool

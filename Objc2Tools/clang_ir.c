@@ -127,6 +127,7 @@ enum {
   CXLinkage_External = 4,
   CX_SC_Extern = 2,
   CX_SC_Static = 3,
+  CXAvailability_Deprecated = 1,
   CXAvailability_NotAvailable = 2
 };
 
@@ -1169,6 +1170,35 @@ static int av_index(const char *p) {
   return -1;
 }
 
+/* AV_PLATFORMS index of the translation unit's target (-1: unknown). A
+ * declaration clang reports as deprecated for this target is recorded as
+ * deprecated here even when the platform attribute lost its `deprecated:`
+ * (libclang keeps one availability attribute per platform, so
+ * `API_AVAILABLE(ios(16)) API_DEPRECATED(…, ios(16, 27))` reads as just
+ * `ios(16)`). Version 1 means "deprecated, version unknown". */
+static int g_av_target = -1;
+
+static void av_set_target(const char *triple, int catalyst) {
+  g_av_target = -1;
+  if (triple == NULL) {
+    return;
+  }
+  if (catalyst || strstr(triple, "macabi") != NULL) {
+    g_av_target = 5;
+  } else if (strstr(triple, "macos") != NULL) {
+    g_av_target = 0;
+  } else if (strstr(triple, "xros") != NULL ||
+             strstr(triple, "visionos") != NULL) {
+    g_av_target = 4;
+  } else if (strstr(triple, "tvos") != NULL) {
+    g_av_target = 2;
+  } else if (strstr(triple, "watchos") != NULL) {
+    g_av_target = 3;
+  } else if (strstr(triple, "ios") != NULL) {
+    g_av_target = 1;
+  }
+}
+
 static int av_version(CXVersion v) {
   if (v.Major < 0) {
     return 0;
@@ -1177,18 +1207,52 @@ static int av_version(CXVersion v) {
          (v.Subminor > 0 ? v.Subminor : 0);
 }
 
+/* Copies the first non-empty deprecation message into `msg`. */
+static void av_note_msg(char *msg, size_t cap, const char *s) {
+  if (msg == NULL || cap == 0 || msg[0] != '\0' || s == NULL || s[0] == '\0') {
+    return;
+  }
+  snprintf(msg, cap, "%s", s);
+}
+
 /* Fills `out` from the declaration's own attributes; returns how many
- * platforms it names. */
-static int av_collect(CXCursor cursor, av_entry out[AV_N]) {
+ * platforms it names. `msg` (optional) receives the first deprecation
+ * message; `*always_dep` is set by a platform-less `deprecated` attribute
+ * (`DEPRECATED_ATTRIBUTE`, `__deprecated_msg`). */
+static int av_collect(CXCursor cursor, av_entry out[AV_N], char *msg,
+                      size_t msg_cap, int *always_dep) {
   CXPlatformAvailability avs[16];
-  int n, i, found = 0;
+  CXString dep_msg;
+  int n, i, found = 0, always = 0;
   memset(out, 0, sizeof(av_entry) * AV_N);
+  if (always_dep != NULL) {
+    *always_dep = 0;
+  }
   if (p_platformAvailability == NULL) {
     return 0;
   }
-  n = p_platformAvailability(cursor, NULL, NULL, NULL, NULL, avs, 16);
+  dep_msg.data = NULL;
+  dep_msg.private_flags = 0;
+  n = p_platformAvailability(cursor, &always, &dep_msg, NULL, NULL, avs, 16);
+  if (always) {
+    if (always_dep != NULL) {
+      *always_dep = 1;
+    }
+    av_note_msg(msg, msg_cap, p_getCString(dep_msg));
+  }
+  if (dep_msg.data != NULL) {
+    p_disposeString(dep_msg);
+  }
   if (n > 16) {
     n = 16;
+  }
+  if (g_av_target >= 0 && p_getCursorAvailability != NULL &&
+      p_getCursorAvailability(cursor) == CXAvailability_Deprecated) {
+    if (!out[g_av_target].set) {
+      found++;
+    }
+    out[g_av_target].set = 1;
+    out[g_av_target].dep = 1;
   }
   for (i = 0; i < n; i++) {
     int k = av_index(p_getCString(avs[i].Platform));
@@ -1202,6 +1266,7 @@ static int av_collect(CXCursor cursor, av_entry out[AV_N]) {
       }
       if (avs[i].Deprecated.Major >= 0) {
         out[k].dep = av_version(avs[i].Deprecated);
+        av_note_msg(msg, msg_cap, p_getCString(avs[i].Message));
       }
       if (avs[i].Unavailable) {
         out[k].unavail = 1;
@@ -1224,13 +1289,16 @@ static int emit_avail(buf_t *b, CXCursor cursor) {
   av_entry own[AV_N];
   av_entry parent[AV_N];
   char tmp[64];
-  int i, any = 0, ok = 1;
-  av_collect(cursor, own);
+  char msg[512];
+  int i, any = 0, ok = 1, always = 0, par_always = 0;
+  msg[0] = '\0';
+  av_collect(cursor, own, msg, sizeof msg, &always);
   if (p_getCursorSemanticParent != NULL) {
     CXCursor par = p_getCursorSemanticParent(cursor);
     int pk = p_getCursorKind(par);
     if (pk == CXCursor_ObjCCategoryDecl) {
-      av_collect(par, parent);
+      av_collect(par, parent, msg, sizeof msg, &par_always);
+      always |= par_always;
       for (i = 0; i < AV_N; i++) {
         if (!parent[i].set) {
           continue;
@@ -1260,6 +1328,14 @@ static int emit_avail(buf_t *b, CXCursor cursor) {
   }
   if (ok && any) {
     ok = buf_putc(b, '"');
+  }
+  /* `,"depall":1` — a platform-less `deprecated` attribute;
+   * `,"depmsg":"…"` — the first deprecation message. */
+  if (ok && always) {
+    ok = buf_puts(b, ",\"depall\":1");
+  }
+  if (ok && msg[0] != '\0') {
+    ok = buf_puts(b, ",\"depmsg\":") && buf_json_str(b, msg);
   }
   return ok;
 }
@@ -3868,6 +3944,7 @@ static moonbit_string_t clang_ir_json_impl(moonbit_string_t filename,
     args[nargs++] = default_triple;
     effective_triple = default_triple;
   }
+  av_set_target(effective_triple, catalyst);
   if (sdk && sdk[0] != '\0') {
     args[nargs++] = "-isysroot";
     args[nargs++] = sdk;

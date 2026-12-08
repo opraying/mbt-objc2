@@ -56,6 +56,7 @@ pub fn k_sm_error_domain_launchd() -> @CoreFoundation.CFString?
 
 pub fn sm_app_service_error_domain() -> String?
 
+#deprecated
 pub fn[S : @CoreFoundation.AsCFString] sm_copy_all_job_dictionaries(S) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFArray]? raise @Objc2Runtime.CocoaError
 
 pub fn sm_copy_all_job_dictionaries_available() -> Bool
@@ -64,6 +65,7 @@ pub fn[S : @CoreFoundation.AsCFString, S2 : @CoreFoundation.AsCFString] sm_job_b
 
 pub fn sm_job_bless_available() -> Bool
 
+#deprecated
 pub fn[S : @CoreFoundation.AsCFString, S2 : @CoreFoundation.AsCFString] sm_job_copy_dictionary(S, S2) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFDictionary]? raise @Objc2Runtime.CocoaError
 
 pub fn sm_job_copy_dictionary_available() -> Bool
@@ -76,6 +78,7 @@ pub fn[S : @CoreFoundation.AsCFString, S2 : @CoreFoundation.AsCFDictionary] sm_j
 
 pub fn sm_job_submit_available() -> Bool
 
+#deprecated
 pub fn[S : @CoreFoundation.AsCFString] sm_login_item_set_enabled(S, Bool) -> Bool
 
 // Errors

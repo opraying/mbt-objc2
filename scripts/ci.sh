@@ -43,7 +43,7 @@ MAC_PKGS=(Objc2Encode Objc2Tools Objc2Runtime Foundation CoreFoundation Dispatch
   GameplayKit ModelIO CoreMIDI CoreGraphics CoreText CoreVideo IOSurface Security Network)
 SIM_PKGS=(Objc2Runtime Foundation CoreFoundation Dispatch Sqlite3 CoreGraphics CoreText CoreVideo IOSurface UIKit WebKit QuartzCore Metal SceneKit SpriteKit
   GameKit AudioToolbox AVFoundation Security Network MapKit GameplayKit ModelIO CoreMIDI)
-TV_SIM_PKGS=(Objc2Runtime Foundation Sqlite3 AudioToolbox Security Network UIKit TVServices TVUIKit TVMLKit DeviceDiscoveryUI)
+TV_SIM_PKGS=(Objc2Runtime Foundation Sqlite3 AudioToolbox Security Network UIKit TVServices TVUIKit DeviceDiscoveryUI)
 WATCH_SIM_PKGS=(Objc2Runtime Foundation Sqlite3 Security Network WatchKit)
 VISION_SIM_PKGS=(Objc2Runtime Foundation CoreFoundation Dispatch Sqlite3 AudioToolbox AVFoundation Security Network UIKit)
 

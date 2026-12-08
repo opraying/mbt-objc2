@@ -1348,7 +1348,12 @@ test "translate_units lists fixtures then SDK packages" {
       }
     }
   }
-  inspect(nsdk, content="195")
+  inspect(
+    nsdk,
+    content=(
+      #|184
+    ),
+  )
   inspect(found_foundation, content="true")
 }
 

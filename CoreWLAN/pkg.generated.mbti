@@ -37,6 +37,7 @@ pub fn cw_country_code_did_change_notification() -> String?
 
 pub fn cw_error_domain() -> String?
 
+#deprecated
 pub fn[S : @CoreFoundation.AsCFData] cw_keychain_copy_eap_identity(S) -> @Objc2Runtime.CFRetained[@Security.SecIdentity]? raise
 
 pub fn cw_keychain_copy_eap_identity_available() -> Bool
@@ -53,10 +54,12 @@ pub fn[S : @CoreFoundation.AsCFData] cw_keychain_copy_eap_identity_status(S) -> 
 
 pub fn cw_keychain_copy_eap_identity_status_available() -> Bool
 
+#deprecated
 pub fn[S : @CoreFoundation.AsCFData] cw_keychain_copy_eap_username_and_password(S) -> (@Objc2Runtime.CFRetained[@CoreFoundation.CFString]?, @Objc2Runtime.CFRetained[@CoreFoundation.CFString]?) raise @Objc2Runtime.CocoaError
 
 pub fn cw_keychain_copy_eap_username_and_password_available() -> Bool
 
+#deprecated
 pub fn[S : @CoreFoundation.AsCFData] cw_keychain_copy_password(S) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFString]? raise
 
 pub fn cw_keychain_copy_password_available() -> Bool
@@ -77,12 +80,14 @@ pub fn[S : @CoreFoundation.AsCFData] cw_keychain_delete_eap_username_and_passwor
 
 pub fn cw_keychain_delete_eap_username_and_password_available() -> Bool
 
+#deprecated
 pub fn[S : @CoreFoundation.AsCFData] cw_keychain_delete_eap_username_and_password_status(S) -> Int32
 
 pub fn[S : @CoreFoundation.AsCFData] cw_keychain_delete_password(S) -> Unit raise
 
 pub fn cw_keychain_delete_password_available() -> Bool
 
+#deprecated
 pub fn[S : @CoreFoundation.AsCFData] cw_keychain_delete_password_status(S) -> Int32
 
 pub fn cw_keychain_delete_wi_fi_eap_username_and_password(CWKeychainDomain, @Foundation.NSData) -> Unit raise
@@ -117,18 +122,22 @@ pub fn cw_keychain_find_wi_fi_password_status(CWKeychainDomain, @Foundation.NSDa
 
 pub fn cw_keychain_find_wi_fi_password_status_available() -> Bool
 
+#deprecated
 pub fn[S : @CoreFoundation.AsCFData] cw_keychain_set_eap_identity(S, @Security.SecIdentity?) -> Unit raise
 
 pub fn cw_keychain_set_eap_identity_available() -> Bool
 
+#deprecated
 pub fn[S : @CoreFoundation.AsCFData] cw_keychain_set_eap_identity_status(S, @Security.SecIdentity?) -> Int32 raise @Objc2Runtime.CocoaError
 
 pub fn cw_keychain_set_eap_identity_status_available() -> Bool
 
+#deprecated
 pub fn[S : @CoreFoundation.AsCFData] cw_keychain_set_eap_username_and_password(S, @CoreFoundation.CFString?, @CoreFoundation.CFString?) -> Unit raise
 
 pub fn cw_keychain_set_eap_username_and_password_available() -> Bool
 
+#deprecated
 pub fn[S : @CoreFoundation.AsCFData] cw_keychain_set_eap_username_and_password_status(S, @CoreFoundation.CFString?, @CoreFoundation.CFString?) -> Int32 raise @Objc2Runtime.CocoaError
 
 pub fn cw_keychain_set_eap_username_and_password_status_available() -> Bool
@@ -137,6 +146,7 @@ pub fn[S : @CoreFoundation.AsCFData, S2 : @CoreFoundation.AsCFString] cw_keychai
 
 pub fn cw_keychain_set_password_available() -> Bool
 
+#deprecated
 pub fn[S : @CoreFoundation.AsCFData, S2 : @CoreFoundation.AsCFString] cw_keychain_set_password_status(S, S2) -> Int32
 
 pub fn cw_keychain_set_wi_fi_eap_identity(CWKeychainDomain, @Foundation.NSData, @Security.SecIdentity?) -> Unit raise
@@ -691,19 +701,24 @@ pub fn CWInterface::hardware_address(Self) -> String?
 pub fn CWInterface::hash() -> UInt64
 pub fn CWInterface::hash_combine(Self, Hasher) -> Unit
 pub fn CWInterface::init(Self) -> Self
+#deprecated
 pub fn CWInterface::init_with_interface_name(Self, @Foundation.NSString?) -> Self
 pub fn CWInterface::initialize() -> Unit
 pub fn CWInterface::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
 pub fn CWInterface::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+#deprecated
 pub fn CWInterface::interface() -> Self
 pub fn CWInterface::interface_mode(Self) -> CWInterfaceMode
 pub fn CWInterface::interface_name(Self) -> String?
+#deprecated
 pub fn CWInterface::interface_names() -> @Foundation.NSSetOf[@Foundation.NSString]?
+#deprecated
 pub fn CWInterface::interface_with_name(@Foundation.NSString?) -> Self
 pub fn CWInterface::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
 pub fn[S : @Foundation.ToNSString] CWInterface::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
 pub fn CWInterface::load() -> Unit
 pub fn CWInterface::new() -> Self
+#deprecated
 pub fn CWInterface::new_with_interface_name(@Foundation.NSString?) -> Self
 pub fn CWInterface::noise_measurement(Self) -> Int64
 pub fn CWInterface::not_equal(Self, Self) -> Bool
@@ -726,6 +741,7 @@ pub fn CWInterface::set_wep_key(Self, @Foundation.NSData?, flags~ : @Objc2Runtim
 pub fn CWInterface::set_wlan_channel(Self, CWChannel) -> Unit raise @Objc2Runtime.CocoaError
 pub fn CWInterface::ssid(Self) -> String?
 pub fn CWInterface::ssid_data(Self) -> @Foundation.NSData?
+#deprecated
 pub fn CWInterface::start_ibss_mode_with_ssid(Self, @Foundation.NSData, security~ : CWIBSSModeSecurity, channel~ : UInt64, password? : @Foundation.NSString) -> Unit raise @Objc2Runtime.CocoaError
 pub fn CWInterface::static_class() -> @Objc2Runtime.Class?
 pub fn CWInterface::superclass() -> @Objc2Runtime.Class
@@ -829,6 +845,7 @@ pub fn CWMutableConfiguration::not_equal(Self, Self) -> Bool
 pub fn CWMutableConfiguration::output(Self, &Logger) -> Unit
 pub fn CWMutableConfiguration::remember_joined_networks(Self) -> Bool
 pub fn CWMutableConfiguration::require_administrator_for_association(Self) -> Bool
+#deprecated
 pub fn CWMutableConfiguration::require_administrator_for_ibss_mode(Self) -> Bool
 pub fn CWMutableConfiguration::require_administrator_for_power(Self) -> Bool
 pub fn CWMutableConfiguration::resolve_class_method(@Objc2Runtime.Sel) -> Bool
@@ -837,6 +854,7 @@ pub fn[S : @Foundation.ToNSString] CWMutableConfiguration::set_keys(@Foundation.
 pub fn CWMutableConfiguration::set_network_profiles(Self, @Foundation.NSOrderedSetOf[CWNetworkProfile]) -> Unit
 pub fn CWMutableConfiguration::set_remember_joined_networks(Self, Bool) -> Unit
 pub fn CWMutableConfiguration::set_require_administrator_for_association(Self, Bool) -> Unit
+#deprecated
 pub fn CWMutableConfiguration::set_require_administrator_for_ibss_mode(Self, Bool) -> Unit
 pub fn CWMutableConfiguration::set_require_administrator_for_power(Self, Bool) -> Unit
 pub fn CWMutableConfiguration::set_version(Int64) -> Unit
@@ -1127,6 +1145,7 @@ pub fn CWWiFiClient::instance_method_signature_for_selector(@Objc2Runtime.Sel) -
 pub fn CWWiFiClient::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
 pub fn CWWiFiClient::interface(Self) -> CWInterface?
 pub fn CWWiFiClient::interface_names(Self) -> @Foundation.NSArrayOf[@Foundation.NSString]?
+#deprecated
 pub fn CWWiFiClient::interface_names_cls() -> @Foundation.NSArrayOf[@Foundation.NSString]?
 pub fn CWWiFiClient::interface_with_name(Self, interface_name? : @Foundation.NSString) -> CWInterface?
 pub fn CWWiFiClient::interfaces(Self) -> @Foundation.NSArrayOf[CWInterface]?

@@ -1469,6 +1469,7 @@ pub fn CBPeripheralManager::as_cbperipheralmanager(Self) -> Self
 pub fn CBPeripheralManager::as_nsobject(Self) -> @Foundation.NSObject
 pub fn CBPeripheralManager::as_object(Self) -> @Objc2Runtime.Object
 pub fn CBPeripheralManager::authorization() -> CBManagerAuthorization
+#deprecated
 pub fn CBPeripheralManager::authorization_status() -> CBPeripheralManagerAuthorizationStatus
 pub fn[S : @Foundation.ToNSString] CBPeripheralManager::automatically_notifies_observers_for_key(S) -> Bool
 pub fn CBPeripheralManager::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
@@ -1762,6 +1763,7 @@ pub fn CBUUID::tap(Self, (Self) -> Unit) -> Self
 pub fn CBUUID::to_string(Self) -> String
 pub fn CBUUID::use_stored_accessor() -> Bool
 pub fn CBUUID::uuid_string(Self) -> String
+#deprecated
 pub fn CBUUID::uuid_with_cfuuid(@CoreFoundation.CFUUID) -> Self
 pub fn CBUUID::uuid_with_data(@Foundation.NSData) -> Self
 pub fn CBUUID::uuid_with_nsuuid(@Foundation.NSUUID) -> Self

@@ -2789,6 +2789,7 @@ pub fn CNPhoneNumber::equal(Self, Self) -> Bool
 pub fn CNPhoneNumber::from_object(@Objc2Runtime.Object) -> Self
 pub fn CNPhoneNumber::hash() -> UInt64
 pub fn CNPhoneNumber::hash_combine(Self, Hasher) -> Unit
+#deprecated
 pub fn CNPhoneNumber::init(Self) -> Self
 pub fn[S : @Foundation.ToNSString] CNPhoneNumber::init_with_string_value(Self, S) -> Self?
 pub fn CNPhoneNumber::initialize() -> Unit
@@ -2797,6 +2798,7 @@ pub fn CNPhoneNumber::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
 pub fn CNPhoneNumber::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
 pub fn[S : @Foundation.ToNSString] CNPhoneNumber::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
 pub fn CNPhoneNumber::load() -> Unit
+#deprecated
 pub fn CNPhoneNumber::new() -> Self
 pub fn[S : @Foundation.ToNSString] CNPhoneNumber::new_with_string_value(S) -> Self?
 pub fn CNPhoneNumber::not_equal(Self, Self) -> Bool

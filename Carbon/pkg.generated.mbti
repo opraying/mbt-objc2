@@ -187,10 +187,12 @@ pub fn ae_suspend_the_current_event_available() -> Bool
 
 pub fn ae_suspend_the_current_event_status(@Objc2Runtime.Ptr) -> Int32
 
+#deprecated
 pub fn ah_goto_main_toc(Int32) -> Unit raise
 
 pub fn ah_goto_main_toc_available() -> Bool
 
+#deprecated
 pub fn ah_goto_main_toc_status(Int32) -> Int32
 
 pub fn[S : @CoreFoundation.AsCFString, S2 : @CoreFoundation.AsCFString, S3 : @CoreFoundation.AsCFString] ah_goto_page(S, S2, S3) -> Unit raise
@@ -209,6 +211,7 @@ pub fn ah_register_help_book(@Objc2Runtime.Ptr) -> Unit raise
 
 pub fn ah_register_help_book_available() -> Bool
 
+#deprecated
 pub fn ah_register_help_book_status(@Objc2Runtime.Ptr) -> Int32
 
 pub fn ah_register_help_book_with_url(@CoreFoundation.CFURL) -> Unit raise
@@ -267,6 +270,7 @@ pub fn as_copy_source_attributes_available() -> Bool
 
 pub fn as_get_source_style_names(@Objc2Runtime.Ptr, Int32, @Objc2Runtime.Ptr) -> Int32
 
+#deprecated
 pub fn as_get_source_styles(@Objc2Runtime.Ptr) -> @Objc2Runtime.CFType
 
 pub fn as_init(@Objc2Runtime.Ptr, Int32, UInt32, UInt32, UInt32, UInt32, UInt32, UInt32) -> Int32 raise @Objc2Runtime.CocoaError
@@ -275,6 +279,7 @@ pub fn as_init_available() -> Bool
 
 pub fn[S : @CoreFoundation.AsCFArray] as_set_source_attributes(@Objc2Runtime.Ptr, S) -> Int32
 
+#deprecated
 pub fn[S : @Objc2Runtime.IsCFType] as_set_source_styles(@Objc2Runtime.Ptr, S) -> Int32
 
 pub let autoKey : UInt32
@@ -297,6 +302,7 @@ pub let btnState : UInt32
 
 pub let btnStateBit : UInt32
 
+#deprecated
 pub fn button() -> Bool
 
 pub let cAccessoryProcess : UInt32
@@ -671,6 +677,7 @@ pub fn dispose_calibrate_upp(@Objc2Runtime.Ptr) -> Unit
 
 pub fn dispose_can_calibrate_upp(@Objc2Runtime.Ptr) -> Unit
 
+#deprecated
 pub fn dispose_caret_hook_upp(@Objc2Runtime.Ptr) -> Unit
 
 pub fn dispose_control_action_upp(@Objc2Runtime.Ptr) -> Unit
@@ -731,20 +738,26 @@ pub fn dispose_data_browser_select_contextual_menu_upp(@Objc2Runtime.Ptr) -> Uni
 
 pub fn dispose_data_browser_tracking_upp(@Objc2Runtime.Ptr) -> Unit
 
+#deprecated
 pub fn dispose_drag_drawing_upp(@Objc2Runtime.Ptr) -> Unit
 
 pub fn dispose_drag_input_upp(@Objc2Runtime.Ptr) -> Unit
 
+#deprecated
 pub fn dispose_drag_receive_handler_upp(@Objc2Runtime.Ptr) -> Unit
 
+#deprecated
 pub fn dispose_drag_send_data_upp(@Objc2Runtime.Ptr) -> Unit
 
+#deprecated
 pub fn dispose_drag_tracking_handler_upp(@Objc2Runtime.Ptr) -> Unit
 
+#deprecated
 pub fn dispose_draw_hook_upp(@Objc2Runtime.Ptr) -> Unit
 
 pub fn dispose_edit_unicode_post_update_upp(@Objc2Runtime.Ptr) -> Unit
 
+#deprecated
 pub fn dispose_eol_hook_upp(@Objc2Runtime.Ptr) -> Unit
 
 pub fn dispose_event_comparator_upp(@Objc2Runtime.Ptr) -> Unit
@@ -755,10 +768,13 @@ pub fn dispose_event_loop_idle_timer_upp(@Objc2Runtime.Ptr) -> Unit
 
 pub fn dispose_event_loop_timer_upp(@Objc2Runtime.Ptr) -> Unit
 
+#deprecated
 pub fn dispose_get_scrap_data_upp(@Objc2Runtime.Ptr) -> Unit
 
+#deprecated
 pub fn dispose_high_hook_upp(@Objc2Runtime.Ptr) -> Unit
 
+#deprecated
 pub fn dispose_hit_test_hook_upp(@Objc2Runtime.Ptr) -> Unit
 
 pub fn dispose_hm_control_content_upp(@Objc2Runtime.Ptr) -> Unit
@@ -769,14 +785,19 @@ pub fn dispose_hm_menu_title_content_upp(@Objc2Runtime.Ptr) -> Unit
 
 pub fn dispose_hm_window_content_upp(@Objc2Runtime.Ptr) -> Unit
 
+#deprecated
 pub fn dispose_list_click_loop_upp(@Objc2Runtime.Ptr) -> Unit
 
+#deprecated
 pub fn dispose_list_def_upp(@Objc2Runtime.Ptr) -> Unit
 
+#deprecated
 pub fn dispose_list_search_upp(@Objc2Runtime.Ptr) -> Unit
 
+#deprecated
 pub fn dispose_menu_item_drawing_upp(@Objc2Runtime.Ptr) -> Unit
 
+#deprecated
 pub fn dispose_menu_title_drawing_upp(@Objc2Runtime.Ptr) -> Unit
 
 pub fn dispose_modal_filter_upp(@Objc2Runtime.Ptr) -> Unit
@@ -785,36 +806,51 @@ pub fn dispose_modal_filter_ydupp(@Objc2Runtime.Ptr) -> Unit
 
 pub fn dispose_n_color_changed_upp(@Objc2Runtime.Ptr) -> Unit
 
+#deprecated
 pub fn dispose_n_width_hook_upp(@Objc2Runtime.Ptr) -> Unit
 
 pub fn dispose_nmupp(@Objc2Runtime.Ptr) -> Unit
 
+#deprecated
 pub fn dispose_scrap_promise_keeper_upp(@Objc2Runtime.Ptr) -> Unit
 
+#deprecated
 pub fn dispose_sr_call_back_upp(@Objc2Runtime.Ptr) -> Unit
 
+#deprecated
 pub fn dispose_te_click_loop_upp(@Objc2Runtime.Ptr) -> Unit
 
+#deprecated
 pub fn dispose_te_do_text_upp(@Objc2Runtime.Ptr) -> Unit
 
+#deprecated
 pub fn dispose_te_find_word_upp(@Objc2Runtime.Ptr) -> Unit
 
+#deprecated
 pub fn dispose_te_recalc_upp(@Objc2Runtime.Ptr) -> Unit
 
+#deprecated
 pub fn dispose_text_width_hook_upp(@Objc2Runtime.Ptr) -> Unit
 
+#deprecated
 pub fn dispose_theme_button_draw_upp(@Objc2Runtime.Ptr) -> Unit
 
+#deprecated
 pub fn dispose_theme_erase_upp(@Objc2Runtime.Ptr) -> Unit
 
+#deprecated
 pub fn dispose_theme_iterator_upp(@Objc2Runtime.Ptr) -> Unit
 
+#deprecated
 pub fn dispose_theme_tab_title_draw_upp(@Objc2Runtime.Ptr) -> Unit
 
+#deprecated
 pub fn dispose_tsmte_post_update_upp(@Objc2Runtime.Ptr) -> Unit
 
+#deprecated
 pub fn dispose_tsmte_pre_update_upp(@Objc2Runtime.Ptr) -> Unit
 
+#deprecated
 pub fn dispose_txn_action_key_mapper_upp(@Objc2Runtime.Ptr) -> Unit
 
 pub fn dispose_txn_action_name_mapper_upp(@Objc2Runtime.Ptr) -> Unit
@@ -825,16 +861,21 @@ pub fn dispose_txn_find_upp(@Objc2Runtime.Ptr) -> Unit
 
 pub fn dispose_txn_scroll_info_upp(@Objc2Runtime.Ptr) -> Unit
 
+#deprecated
 pub fn dispose_url_notify_upp(@Objc2Runtime.Ptr) -> Unit
 
+#deprecated
 pub fn dispose_url_system_event_upp(@Objc2Runtime.Ptr) -> Unit
 
 pub fn dispose_user_item_upp(@Objc2Runtime.Ptr) -> Unit
 
+#deprecated
 pub fn dispose_width_hook_upp(@Objc2Runtime.Ptr) -> Unit
 
+#deprecated
 pub fn dispose_window_paint_upp(@Objc2Runtime.Ptr) -> Unit
 
+#deprecated
 pub fn dispose_window_title_drawing_upp(@Objc2Runtime.Ptr) -> Unit
 
 pub let doAll : UInt32
@@ -1185,6 +1226,7 @@ pub fn flush_event_queue_available() -> Bool
 
 pub fn flush_event_queue_status(EventQueue) -> Int32
 
+#deprecated
 pub fn flush_events(UInt16, UInt16) -> Unit raise @Objc2Runtime.CocoaError
 
 pub fn flush_events_available() -> Bool
@@ -2043,6 +2085,7 @@ pub fn invoke_can_calibrate_upp(UInt32, Bytes, @Objc2Runtime.Ptr) -> Bool raise 
 
 pub fn invoke_can_calibrate_upp_available() -> Bool
 
+#deprecated
 pub fn invoke_caret_hook_upp(Int32, Int32, Int32, Int32, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> Unit
 
 pub fn invoke_control_action_upp(Control, Int32, @Objc2Runtime.Ptr) -> Unit
@@ -2149,10 +2192,12 @@ pub fn invoke_data_browser_tracking_upp(Control, UInt64, UInt64, (Int32, Int32, 
 
 pub fn invoke_data_browser_tracking_upp_available() -> Bool
 
+#deprecated
 pub fn invoke_drag_drawing_upp(Int32, @ApplicationServices.RgnHandle, (Int32, Int32), @ApplicationServices.RgnHandle, (Int32, Int32), @Objc2Runtime.Ptr, Drag, @Objc2Runtime.Ptr) -> Unit raise
 
 pub fn invoke_drag_drawing_upp_available() -> Bool
 
+#deprecated
 pub fn invoke_drag_drawing_upp_status(Int32, @ApplicationServices.RgnHandle, (Int32, Int32), @ApplicationServices.RgnHandle, (Int32, Int32), @Objc2Runtime.Ptr, Drag, @Objc2Runtime.Ptr) -> Int32 raise @Objc2Runtime.CocoaError
 
 pub fn invoke_drag_drawing_upp_status_available() -> Bool
@@ -2169,12 +2214,15 @@ pub fn invoke_drag_receive_handler_upp(@ApplicationServices.Window, @Objc2Runtim
 
 pub fn invoke_drag_receive_handler_upp_available() -> Bool
 
+#deprecated
 pub fn invoke_drag_receive_handler_upp_status(@ApplicationServices.Window, @Objc2Runtime.Ptr, Drag, @Objc2Runtime.Ptr) -> Int32
 
+#deprecated
 pub fn invoke_drag_send_data_upp(FlavorType, @Objc2Runtime.Ptr, DragItem, Drag, @Objc2Runtime.Ptr) -> Unit raise
 
 pub fn invoke_drag_send_data_upp_available() -> Bool
 
+#deprecated
 pub fn invoke_drag_send_data_upp_status(FlavorType, @Objc2Runtime.Ptr, DragItem, Drag, @Objc2Runtime.Ptr) -> Int32 raise @Objc2Runtime.CocoaError
 
 pub fn invoke_drag_send_data_upp_status_available() -> Bool
@@ -2183,8 +2231,10 @@ pub fn invoke_drag_tracking_handler_upp(Int32, @ApplicationServices.Window, @Obj
 
 pub fn invoke_drag_tracking_handler_upp_available() -> Bool
 
+#deprecated
 pub fn invoke_drag_tracking_handler_upp_status(Int32, @ApplicationServices.Window, @Objc2Runtime.Ptr, Drag, @Objc2Runtime.Ptr) -> Int32
 
+#deprecated
 pub fn[S : @Objc2Runtime.IsCFType] invoke_draw_hook_upp(UInt16, UInt16, Bytes, @Objc2Runtime.Ptr, S, @Objc2Runtime.Ptr) -> Unit raise @Objc2Runtime.CocoaError
 
 pub fn invoke_draw_hook_upp_available() -> Bool
@@ -2193,6 +2243,7 @@ pub fn[S : @Objc2Runtime.IsCFType] invoke_edit_unicode_post_update_upp(S, UInt64
 
 pub fn invoke_edit_unicode_post_update_upp_available() -> Bool
 
+#deprecated
 pub fn[S : @Objc2Runtime.IsCFType] invoke_eol_hook_upp(Int32, @Objc2Runtime.Ptr, S, @Objc2Runtime.Ptr) -> Bool
 
 pub fn invoke_event_comparator_upp(Event, Bytes, @Objc2Runtime.Ptr) -> Bool
@@ -2209,16 +2260,20 @@ pub fn invoke_event_loop_idle_timer_upp_available() -> Bool
 
 pub fn invoke_event_loop_timer_upp(EventLoopTimer, Bytes, @Objc2Runtime.Ptr) -> Unit
 
+#deprecated
 pub fn invoke_get_scrap_data_upp(UInt32, @Objc2Runtime.Ptr, Bytes, @Objc2Runtime.Ptr) -> Unit raise
 
 pub fn invoke_get_scrap_data_upp_available() -> Bool
 
+#deprecated
 pub fn invoke_get_scrap_data_upp_status(UInt32, @Objc2Runtime.Ptr, Bytes, @Objc2Runtime.Ptr) -> Int32 raise @Objc2Runtime.CocoaError
 
 pub fn invoke_get_scrap_data_upp_status_available() -> Bool
 
+#deprecated
 pub fn invoke_high_hook_upp(Int32, Int32, Int32, Int32, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> Unit
 
+#deprecated
 pub fn[S : @Objc2Runtime.IsCFType] invoke_hit_test_hook_upp(UInt16, UInt16, UInt16, Bytes, @Objc2Runtime.Ptr, S, Bytes, @ref.Ref[UInt16], @ref.Ref[Bool], @Objc2Runtime.Ptr) -> Bool raise @Objc2Runtime.CocoaError
 
 pub fn invoke_hit_test_hook_upp_available() -> Bool
@@ -2255,16 +2310,21 @@ pub fn invoke_hm_window_content_upp_status(@ApplicationServices.Window, (Int32, 
 
 pub fn invoke_hm_window_content_upp_status_available() -> Bool
 
+#deprecated
 pub fn invoke_list_click_loop_upp(@Objc2Runtime.Ptr) -> Bool
 
+#deprecated
 pub fn[S : @Objc2Runtime.IsCFType] invoke_list_def_upp(Int32, Bool, (Int32, Int32), Int32, Int32, S, @Objc2Runtime.Ptr) -> (Int32, Int32, Int32, Int32) raise @Objc2Runtime.CocoaError
 
 pub fn invoke_list_def_upp_available() -> Bool
 
+#deprecated
 pub fn invoke_list_search_upp(Bytes, Bytes, Int32, Int32, @Objc2Runtime.Ptr) -> Int32
 
+#deprecated
 pub fn invoke_menu_item_drawing_upp(@Objc2Runtime.Ptr, Int32, Bool, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> Unit
 
+#deprecated
 pub fn invoke_menu_title_drawing_upp(@Objc2Runtime.Ptr, Int32, Bool, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> Unit
 
 pub fn invoke_modal_filter_upp(Dialog, @ref.Ref[Int32], @Objc2Runtime.Ptr) -> (Bool, (UInt16, UInt64, UInt32, Int32, Int32, UInt16)) raise @Objc2Runtime.CocoaError
@@ -2277,56 +2337,72 @@ pub fn invoke_modal_filter_ydupp_available() -> Bool
 
 pub fn invoke_n_color_changed_upp(@Objc2Runtime.Ptr, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> Unit
 
+#deprecated
 pub fn[S : @Objc2Runtime.IsCFType] invoke_n_width_hook_upp(UInt16, UInt16, Int32, Int32, Bytes, @ref.Ref[Int32], @Objc2Runtime.Ptr, S, @Objc2Runtime.Ptr) -> UInt16 raise @Objc2Runtime.CocoaError
 
 pub fn invoke_n_width_hook_upp_available() -> Bool
 
 pub fn invoke_nmupp(@Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> Unit
 
+#deprecated
 pub fn invoke_scrap_promise_keeper_upp(Scrap, ScrapFlavorType, Bytes, @Objc2Runtime.Ptr) -> Unit raise
 
 pub fn invoke_scrap_promise_keeper_upp_available() -> Bool
 
+#deprecated
 pub fn invoke_scrap_promise_keeper_upp_status(Scrap, ScrapFlavorType, Bytes, @Objc2Runtime.Ptr) -> Int32 raise @Objc2Runtime.CocoaError
 
 pub fn invoke_scrap_promise_keeper_upp_status_available() -> Bool
 
+#deprecated
 pub fn invoke_sr_call_back_upp(@Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> Unit
 
+#deprecated
 pub fn invoke_te_click_loop_upp(@Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> Bool
 
+#deprecated
 pub fn invoke_te_do_text_upp(@Objc2Runtime.Ptr, UInt16, UInt16, Int32, @ref.Ref[Int32], @Objc2Runtime.Ptr) -> @ApplicationServices.GrafPtr raise @Objc2Runtime.CocoaError
 
 pub fn invoke_te_do_text_upp_available() -> Bool
 
+#deprecated
 pub fn[S : @Objc2Runtime.IsCFType] invoke_te_find_word_upp(UInt16, Int32, @Objc2Runtime.Ptr, S, @ref.Ref[UInt16], @ref.Ref[UInt16], @Objc2Runtime.Ptr) -> Unit raise @Objc2Runtime.CocoaError
 
 pub fn invoke_te_find_word_upp_available() -> Bool
 
+#deprecated
 pub fn invoke_te_recalc_upp(@Objc2Runtime.Ptr, UInt16, Bytes, @ref.Ref[UInt16], @ref.Ref[UInt16], @Objc2Runtime.Ptr) -> Unit raise @Objc2Runtime.CocoaError
 
 pub fn invoke_te_recalc_upp_available() -> Bool
 
+#deprecated
 pub fn[S : @Objc2Runtime.IsCFType] invoke_text_width_hook_upp(UInt16, UInt16, Bytes, @Objc2Runtime.Ptr, S, @Objc2Runtime.Ptr) -> UInt16 raise @Objc2Runtime.CocoaError
 
 pub fn invoke_text_width_hook_upp_available() -> Bool
 
+#deprecated
 pub fn invoke_theme_button_draw_upp(@Objc2Runtime.Ptr, UInt16, (UInt32, UInt16, UInt16), @Objc2Runtime.Ptr, Int32, Bool, @Objc2Runtime.Ptr) -> Unit raise @Objc2Runtime.CocoaError
 
 pub fn invoke_theme_button_draw_upp_available() -> Bool
 
+#deprecated
 pub fn invoke_theme_erase_upp(@Objc2Runtime.Ptr, @Objc2Runtime.Ptr, Int32, Bool, @Objc2Runtime.Ptr) -> Unit
 
+#deprecated
 pub fn invoke_theme_iterator_upp(Bytes, Int32, @CoreServices.Collection, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> Bool
 
+#deprecated
 pub fn invoke_theme_tab_title_draw_upp(@Objc2Runtime.Ptr, UInt16, UInt16, Int32, Bool, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> Unit raise @Objc2Runtime.CocoaError
 
 pub fn invoke_theme_tab_title_draw_upp_available() -> Bool
 
+#deprecated
 pub fn[S : @Objc2Runtime.IsCFType] invoke_tsmte_post_update_upp(S, Int64, Int64, Int64, Int64, Int64, Int64, @Objc2Runtime.Ptr) -> Unit
 
+#deprecated
 pub fn[S : @Objc2Runtime.IsCFType] invoke_tsmte_pre_update_upp(S, Int64, @Objc2Runtime.Ptr) -> Unit
 
+#deprecated
 pub fn invoke_txn_action_key_mapper_upp(UInt32, UInt32, @Objc2Runtime.Ptr) -> @CoreFoundation.CFString raise @Objc2Runtime.CocoaError
 
 pub fn invoke_txn_action_key_mapper_upp_available() -> Bool
@@ -2349,24 +2425,29 @@ pub fn invoke_txn_scroll_info_upp(Int32, Int32, UInt32, @Objc2Runtime.Ptr, @Objc
 
 pub fn invoke_txn_scroll_info_upp_available() -> Bool
 
+#deprecated
 pub fn invoke_url_notify_upp(@Objc2Runtime.Ptr, UInt32, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> Unit raise
 
 pub fn invoke_url_notify_upp_available() -> Bool
 
+#deprecated
 pub fn invoke_url_notify_upp_status(@Objc2Runtime.Ptr, UInt32, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> Int32 raise @Objc2Runtime.CocoaError
 
 pub fn invoke_url_notify_upp_status_available() -> Bool
 
+#deprecated
 pub fn invoke_url_system_event_upp(@Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> (UInt16, UInt64, UInt32, Int32, Int32, UInt16) raise
 
 pub fn invoke_url_system_event_upp_available() -> Bool
 
+#deprecated
 pub fn invoke_url_system_event_upp_status(@Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> (Int32, (UInt16, UInt64, UInt32, Int32, Int32, UInt16)) raise @Objc2Runtime.CocoaError
 
 pub fn invoke_url_system_event_upp_status_available() -> Bool
 
 pub fn invoke_user_item_upp(Dialog, Int32, @Objc2Runtime.Ptr) -> Unit
 
+#deprecated
 pub fn[S : @Objc2Runtime.IsCFType] invoke_width_hook_upp(UInt16, UInt16, Bytes, @Objc2Runtime.Ptr, S, @Objc2Runtime.Ptr) -> UInt16 raise @Objc2Runtime.CocoaError
 
 pub fn invoke_width_hook_upp_available() -> Bool
@@ -2375,10 +2456,13 @@ pub fn[S : @Objc2Runtime.IsCFType] invoke_window_paint_upp(S, @ApplicationServic
 
 pub fn invoke_window_paint_upp_available() -> Bool
 
+#deprecated
 pub fn[S : @Objc2Runtime.IsCFType] invoke_window_paint_upp_status(S, @ApplicationServices.GrafPtr, @ApplicationServices.Window, @ApplicationServices.RgnHandle, @ApplicationServices.RgnHandle, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> Int32
 
+#deprecated
 pub fn invoke_window_title_drawing_upp(@Objc2Runtime.Ptr, Int32, Bool, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> Unit
 
+#deprecated
 pub fn is_cmd_char(Int32, Int64, Int32, Int32, Int32, Int32, Int32) -> Bool
 
 pub fn is_event_in_queue(EventQueue, Event) -> Bool
@@ -10583,6 +10667,7 @@ pub fn kb_get_layout_type(Int32) -> UInt32 raise @Objc2Runtime.CocoaError
 
 pub fn kb_get_layout_type_available() -> Bool
 
+#deprecated
 pub fn kc_add_apple_share_password(@Objc2Runtime.Ptr, Bytes, Bytes, Bytes, Bytes, UInt32, Bytes) -> @CoreServices.KCItem raise
 
 pub fn kc_add_apple_share_password_available() -> Bool
@@ -10591,6 +10676,7 @@ pub fn kc_add_apple_share_password_status(@Objc2Runtime.Ptr, Bytes, Bytes, Bytes
 
 pub fn kc_add_apple_share_password_status_available() -> Bool
 
+#deprecated
 pub fn kc_add_generic_password(Bytes, Bytes, UInt32, Bytes) -> @CoreServices.KCItem raise
 
 pub fn kc_add_generic_password_available() -> Bool
@@ -10599,6 +10685,7 @@ pub fn kc_add_generic_password_status(Bytes, Bytes, UInt32, Bytes) -> (Int32, @C
 
 pub fn kc_add_generic_password_status_available() -> Bool
 
+#deprecated
 pub fn kc_add_internet_password(Bytes, Bytes, Bytes, UInt16, UInt32, UInt32, UInt32, Bytes) -> @CoreServices.KCItem raise
 
 pub fn kc_add_internet_password_available() -> Bool
@@ -10607,6 +10694,7 @@ pub fn kc_add_internet_password_status(Bytes, Bytes, Bytes, UInt16, UInt32, UInt
 
 pub fn kc_add_internet_password_status_available() -> Bool
 
+#deprecated
 pub fn kc_add_internet_password_with_path(Bytes, Bytes, Bytes, Bytes, UInt16, UInt32, UInt32, UInt32, Bytes) -> @CoreServices.KCItem raise
 
 pub fn kc_add_internet_password_with_path_available() -> Bool
@@ -10619,14 +10707,17 @@ pub fn kc_add_item(@CoreServices.KCItem) -> Unit raise
 
 pub fn kc_add_item_available() -> Bool
 
+#deprecated
 pub fn kc_add_item_status(@CoreServices.KCItem) -> Int32
 
 pub fn kc_change_settings(@CoreServices.KCRef) -> Unit raise
 
 pub fn kc_change_settings_available() -> Bool
 
+#deprecated
 pub fn kc_change_settings_status(@CoreServices.KCRef) -> Int32
 
+#deprecated
 pub fn kc_create_keychain(Bytes) -> @Objc2Runtime.CFRetained[@CoreServices.KCRef]? raise
 
 pub fn kc_create_keychain_available() -> Bool
@@ -10639,8 +10730,10 @@ pub fn kc_unlock(@CoreServices.KCRef, Bytes) -> Unit raise
 
 pub fn kc_unlock_available() -> Bool
 
+#deprecated
 pub fn kc_unlock_status(@CoreServices.KCRef, Bytes) -> Int32
 
+#deprecated
 pub fn kcaddapplesharepassword(@Objc2Runtime.Ptr, String, String, String, Bytes, UInt32, Bytes) -> @CoreServices.KCItem raise
 
 pub fn kcaddapplesharepassword_available() -> Bool
@@ -10649,6 +10742,7 @@ pub fn kcaddapplesharepassword_status(@Objc2Runtime.Ptr, String, String, String,
 
 pub fn kcaddapplesharepassword_status_available() -> Bool
 
+#deprecated
 pub fn kcaddgenericpassword(String, Bytes, UInt32, Bytes) -> @CoreServices.KCItem raise
 
 pub fn kcaddgenericpassword_available() -> Bool
@@ -10657,6 +10751,7 @@ pub fn kcaddgenericpassword_status(String, Bytes, UInt32, Bytes) -> (Int32, @Cor
 
 pub fn kcaddgenericpassword_status_available() -> Bool
 
+#deprecated
 pub fn kcaddinternetpassword(String, String, String, UInt16, UInt32, UInt32, UInt32, Bytes) -> @CoreServices.KCItem raise
 
 pub fn kcaddinternetpassword_available() -> Bool
@@ -10665,6 +10760,7 @@ pub fn kcaddinternetpassword_status(String, String, String, UInt16, UInt32, UInt
 
 pub fn kcaddinternetpassword_status_available() -> Bool
 
+#deprecated
 pub fn kcaddinternetpasswordwithpath(String, String, String, String, UInt16, UInt32, UInt32, UInt32, Bytes) -> @CoreServices.KCItem raise
 
 pub fn kcaddinternetpasswordwithpath_available() -> Bool
@@ -10673,6 +10769,7 @@ pub fn kcaddinternetpasswordwithpath_status(String, String, String, String, UInt
 
 pub fn kcaddinternetpasswordwithpath_status_available() -> Bool
 
+#deprecated
 pub fn kccreatekeychain(String) -> @CoreServices.KCRef raise
 
 pub fn kccreatekeychain_available() -> Bool
@@ -10681,10 +10778,12 @@ pub fn kccreatekeychain_status(String) -> (Int32, @CoreServices.KCRef) raise @Ob
 
 pub fn kccreatekeychain_status_available() -> Bool
 
+#deprecated
 pub fn kcunlock(@CoreServices.KCRef, String) -> Unit raise
 
 pub fn kcunlock_available() -> Bool
 
+#deprecated
 pub fn kcunlock_status(@CoreServices.KCRef, String) -> Int32 raise @Objc2Runtime.CocoaError
 
 pub fn kcunlock_status_available() -> Bool
@@ -10953,6 +11052,7 @@ pub fn new_calibrate_upp(@Objc2Runtime.Ptr) -> @Objc2Runtime.Ptr
 
 pub fn new_can_calibrate_upp(@Objc2Runtime.Ptr) -> @Objc2Runtime.Ptr
 
+#deprecated
 pub fn new_caret_hook_upp(@Objc2Runtime.Ptr) -> @Objc2Runtime.Ptr
 
 pub fn new_control_action_upp(@Objc2Runtime.Ptr) -> @Objc2Runtime.Ptr
@@ -11013,20 +11113,26 @@ pub fn new_data_browser_select_contextual_menu_upp(@Objc2Runtime.Ptr) -> @Objc2R
 
 pub fn new_data_browser_tracking_upp(@Objc2Runtime.Ptr) -> @Objc2Runtime.Ptr
 
+#deprecated
 pub fn new_drag_drawing_upp(@Objc2Runtime.Ptr) -> @Objc2Runtime.Ptr
 
 pub fn new_drag_input_upp(@Objc2Runtime.Ptr) -> @Objc2Runtime.Ptr
 
+#deprecated
 pub fn new_drag_receive_handler_upp(@Objc2Runtime.Ptr) -> @Objc2Runtime.Ptr
 
+#deprecated
 pub fn new_drag_send_data_upp(@Objc2Runtime.Ptr) -> @Objc2Runtime.Ptr
 
+#deprecated
 pub fn new_drag_tracking_handler_upp(@Objc2Runtime.Ptr) -> @Objc2Runtime.Ptr
 
+#deprecated
 pub fn new_draw_hook_upp(@Objc2Runtime.Ptr) -> @Objc2Runtime.Ptr
 
 pub fn new_edit_unicode_post_update_upp(@Objc2Runtime.Ptr) -> @Objc2Runtime.Ptr
 
+#deprecated
 pub fn new_eol_hook_upp(@Objc2Runtime.Ptr) -> @Objc2Runtime.Ptr
 
 pub fn new_event_comparator_upp(@Objc2Runtime.Ptr) -> @Objc2Runtime.Ptr
@@ -11037,10 +11143,13 @@ pub fn new_event_loop_idle_timer_upp(@Objc2Runtime.Ptr) -> @Objc2Runtime.Ptr
 
 pub fn new_event_loop_timer_upp(@Objc2Runtime.Ptr) -> @Objc2Runtime.Ptr
 
+#deprecated
 pub fn new_get_scrap_data_upp(@Objc2Runtime.Ptr) -> @Objc2Runtime.Ptr
 
+#deprecated
 pub fn new_high_hook_upp(@Objc2Runtime.Ptr) -> @Objc2Runtime.Ptr
 
+#deprecated
 pub fn new_hit_test_hook_upp(@Objc2Runtime.Ptr) -> @Objc2Runtime.Ptr
 
 pub fn new_hm_control_content_upp(@Objc2Runtime.Ptr) -> @Objc2Runtime.Ptr
@@ -11051,14 +11160,19 @@ pub fn new_hm_menu_title_content_upp(@Objc2Runtime.Ptr) -> @Objc2Runtime.Ptr
 
 pub fn new_hm_window_content_upp(@Objc2Runtime.Ptr) -> @Objc2Runtime.Ptr
 
+#deprecated
 pub fn new_list_click_loop_upp(@Objc2Runtime.Ptr) -> @Objc2Runtime.Ptr
 
+#deprecated
 pub fn new_list_def_upp(@Objc2Runtime.Ptr) -> @Objc2Runtime.Ptr
 
+#deprecated
 pub fn new_list_search_upp(@Objc2Runtime.Ptr) -> @Objc2Runtime.Ptr
 
+#deprecated
 pub fn new_menu_item_drawing_upp(@Objc2Runtime.Ptr) -> @Objc2Runtime.Ptr
 
+#deprecated
 pub fn new_menu_title_drawing_upp(@Objc2Runtime.Ptr) -> @Objc2Runtime.Ptr
 
 pub fn new_modal_filter_upp(@Objc2Runtime.Ptr) -> @Objc2Runtime.Ptr
@@ -11067,36 +11181,51 @@ pub fn new_modal_filter_ydupp(@Objc2Runtime.Ptr) -> @Objc2Runtime.Ptr
 
 pub fn new_n_color_changed_upp(@Objc2Runtime.Ptr) -> @Objc2Runtime.Ptr
 
+#deprecated
 pub fn new_n_width_hook_upp(@Objc2Runtime.Ptr) -> @Objc2Runtime.Ptr
 
 pub fn new_nmupp(@Objc2Runtime.Ptr) -> @Objc2Runtime.Ptr
 
+#deprecated
 pub fn new_scrap_promise_keeper_upp(@Objc2Runtime.Ptr) -> @Objc2Runtime.Ptr
 
+#deprecated
 pub fn new_sr_call_back_upp(@Objc2Runtime.Ptr) -> @Objc2Runtime.Ptr
 
+#deprecated
 pub fn new_te_click_loop_upp(@Objc2Runtime.Ptr) -> @Objc2Runtime.Ptr
 
+#deprecated
 pub fn new_te_do_text_upp(@Objc2Runtime.Ptr) -> @Objc2Runtime.Ptr
 
+#deprecated
 pub fn new_te_find_word_upp(@Objc2Runtime.Ptr) -> @Objc2Runtime.Ptr
 
+#deprecated
 pub fn new_te_recalc_upp(@Objc2Runtime.Ptr) -> @Objc2Runtime.Ptr
 
+#deprecated
 pub fn new_text_width_hook_upp(@Objc2Runtime.Ptr) -> @Objc2Runtime.Ptr
 
+#deprecated
 pub fn new_theme_button_draw_upp(@Objc2Runtime.Ptr) -> @Objc2Runtime.Ptr
 
+#deprecated
 pub fn new_theme_erase_upp(@Objc2Runtime.Ptr) -> @Objc2Runtime.Ptr
 
+#deprecated
 pub fn new_theme_iterator_upp(@Objc2Runtime.Ptr) -> @Objc2Runtime.Ptr
 
+#deprecated
 pub fn new_theme_tab_title_draw_upp(@Objc2Runtime.Ptr) -> @Objc2Runtime.Ptr
 
+#deprecated
 pub fn new_tsmte_post_update_upp(@Objc2Runtime.Ptr) -> @Objc2Runtime.Ptr
 
+#deprecated
 pub fn new_tsmte_pre_update_upp(@Objc2Runtime.Ptr) -> @Objc2Runtime.Ptr
 
+#deprecated
 pub fn new_txn_action_key_mapper_upp(@Objc2Runtime.Ptr) -> @Objc2Runtime.Ptr
 
 pub fn new_txn_action_name_mapper_upp(@Objc2Runtime.Ptr) -> @Objc2Runtime.Ptr
@@ -11107,16 +11236,21 @@ pub fn new_txn_find_upp(@Objc2Runtime.Ptr) -> @Objc2Runtime.Ptr
 
 pub fn new_txn_scroll_info_upp(@Objc2Runtime.Ptr) -> @Objc2Runtime.Ptr
 
+#deprecated
 pub fn new_url_notify_upp(@Objc2Runtime.Ptr) -> @Objc2Runtime.Ptr
 
+#deprecated
 pub fn new_url_system_event_upp(@Objc2Runtime.Ptr) -> @Objc2Runtime.Ptr
 
 pub fn new_user_item_upp(@Objc2Runtime.Ptr) -> @Objc2Runtime.Ptr
 
+#deprecated
 pub fn new_width_hook_upp(@Objc2Runtime.Ptr) -> @Objc2Runtime.Ptr
 
+#deprecated
 pub fn new_window_paint_upp(@Objc2Runtime.Ptr) -> @Objc2Runtime.Ptr
 
+#deprecated
 pub fn new_window_title_drawing_upp(@Objc2Runtime.Ptr) -> @Objc2Runtime.Ptr
 
 pub let noConstraint : UInt32
@@ -11971,6 +12105,7 @@ pub fn[S : @CoreFoundation.AsCFString, S2 : @CoreFoundation.AsCFArray] sec_choos
 
 pub fn sec_choose_identity_as_sheet_available() -> Bool
 
+#deprecated
 pub fn[S : @CoreFoundation.AsCFString, S2 : @CoreFoundation.AsCFArray] sec_choose_identity_as_sheet_status(@ApplicationServices.Window, EventTarget, S, S2) -> Int32
 
 pub fn sec_choose_identity_available() -> Bool
@@ -11987,8 +12122,10 @@ pub fn[S : @CoreFoundation.AsCFArray] sec_display_certificate_group(@Objc2Runtim
 
 pub fn sec_display_certificate_group_available() -> Bool
 
+#deprecated
 pub fn[S : @CoreFoundation.AsCFArray] sec_display_certificate_group_status(@Objc2Runtime.Ptr, S) -> Int32
 
+#deprecated
 pub fn[S : @CoreFoundation.AsCFArray] sec_display_certificate_status(@Security.SecCertificate, S) -> Int32
 
 pub fn[S : @CoreFoundation.AsCFString] sec_edit_trust(S, @Security.SecTrust) -> Unit raise
@@ -11997,10 +12134,12 @@ pub fn[S : @CoreFoundation.AsCFString] sec_edit_trust_as_sheet(@ApplicationServi
 
 pub fn sec_edit_trust_as_sheet_available() -> Bool
 
+#deprecated
 pub fn[S : @CoreFoundation.AsCFString] sec_edit_trust_as_sheet_status(@ApplicationServices.Window, EventTarget, S, @Security.SecTrust) -> Int32
 
 pub fn sec_edit_trust_available() -> Bool
 
+#deprecated
 pub fn[S : @CoreFoundation.AsCFString] sec_edit_trust_status(S, @Security.SecTrust) -> Int32
 
 pub fn send_event_to_event_target(Event, EventTarget) -> Unit raise
@@ -12063,42 +12202,50 @@ pub fn sr_add_language_object(SRLanguageObject, SRLanguageObject) -> Unit raise
 
 pub fn sr_add_language_object_available() -> Bool
 
+#deprecated
 pub fn sr_add_language_object_status(SRLanguageObject, SRLanguageObject) -> Int32
 
 pub fn sr_add_text(SRLanguageObject, @Objc2Runtime.Ptr, Int32, @Objc2Runtime.Ptr) -> Unit raise
 
 pub fn sr_add_text_available() -> Bool
 
+#deprecated
 pub fn sr_add_text_status(SRLanguageObject, @Objc2Runtime.Ptr, Int32, @Objc2Runtime.Ptr) -> Int32
 
 pub fn sr_cancel_recognition(SRRecognizer) -> Unit raise
 
 pub fn sr_cancel_recognition_available() -> Bool
 
+#deprecated
 pub fn sr_cancel_recognition_status(SRRecognizer) -> Int32
 
 pub fn sr_change_language_object(SRLanguageObject, @Objc2Runtime.Ptr, Int32) -> Unit raise
 
 pub fn sr_change_language_object_available() -> Bool
 
+#deprecated
 pub fn sr_change_language_object_status(SRLanguageObject, @Objc2Runtime.Ptr, Int32) -> Int32
 
 pub fn sr_close_recognition_system(SRRecognitionSystem) -> Unit raise
 
 pub fn sr_close_recognition_system_available() -> Bool
 
+#deprecated
 pub fn sr_close_recognition_system_status(SRRecognitionSystem) -> Int32
 
 pub fn sr_continue_recognition(SRRecognizer) -> Unit raise
 
 pub fn sr_continue_recognition_available() -> Bool
 
+#deprecated
 pub fn sr_continue_recognition_status(SRRecognizer) -> Int32
 
+#deprecated
 pub fn sr_count_items(SRSpeechObject, @ref.Ref[Int64]) -> Unit raise
 
 pub fn sr_count_items_available() -> Bool
 
+#deprecated
 pub fn sr_count_items_status(SRSpeechObject, @ref.Ref[Int64]) -> Int32 raise @Objc2Runtime.CocoaError
 
 pub fn sr_count_items_status_available() -> Bool
@@ -12107,18 +12254,21 @@ pub fn sr_draw_recognized_text(SRRecognizer, @Objc2Runtime.Ptr, Int32) -> Unit r
 
 pub fn sr_draw_recognized_text_available() -> Bool
 
+#deprecated
 pub fn sr_draw_recognized_text_status(SRRecognizer, @Objc2Runtime.Ptr, Int32) -> Int32
 
 pub fn sr_draw_text(SRRecognizer, @Objc2Runtime.Ptr, Int32) -> Unit raise
 
 pub fn sr_draw_text_available() -> Bool
 
+#deprecated
 pub fn sr_draw_text_status(SRRecognizer, @Objc2Runtime.Ptr, Int32) -> Int32
 
 pub fn sr_empty_language_object(SRLanguageObject) -> Unit raise
 
 pub fn sr_empty_language_object_available() -> Bool
 
+#deprecated
 pub fn sr_empty_language_object_status(SRLanguageObject) -> Int32
 
 pub fn sr_get_indexed_item(SRSpeechObject, Int64) -> SRSpeechObject raise
@@ -12137,10 +12287,12 @@ pub fn sr_get_language_model_status(SRRecognizer) -> (Int32, SRLanguageModel) ra
 
 pub fn sr_get_language_model_status_available() -> Bool
 
+#deprecated
 pub fn sr_get_property(SRSpeechObject, UInt32, @Objc2Runtime.Ptr, @ref.Ref[Int64]) -> Unit raise
 
 pub fn sr_get_property_available() -> Bool
 
+#deprecated
 pub fn sr_get_property_status(SRSpeechObject, UInt32, @Objc2Runtime.Ptr, @ref.Ref[Int64]) -> Int32 raise @Objc2Runtime.CocoaError
 
 pub fn sr_get_property_status_available() -> Bool
@@ -12153,10 +12305,12 @@ pub fn sr_get_reference_status(SRSpeechObject) -> (Int32, SRSpeechObject) raise 
 
 pub fn sr_get_reference_status_available() -> Bool
 
+#deprecated
 pub fn sr_idle() -> Unit raise
 
 pub fn sr_idle_available() -> Bool
 
+#deprecated
 pub fn sr_idle_status() -> Int32
 
 pub fn sr_new_language_model(SRRecognitionSystem, @Objc2Runtime.Ptr, Int32) -> SRLanguageModel raise
@@ -12199,6 +12353,7 @@ pub fn sr_new_phrase_status(SRRecognitionSystem, @Objc2Runtime.Ptr, Int32) -> (I
 
 pub fn sr_new_phrase_status_available() -> Bool
 
+#deprecated
 pub fn sr_new_recognizer(SRRecognitionSystem, UInt32) -> SRRecognizer raise
 
 pub fn sr_new_recognizer_available() -> Bool
@@ -12215,6 +12370,7 @@ pub fn sr_new_word_status(SRRecognitionSystem, @Objc2Runtime.Ptr, Int32) -> (Int
 
 pub fn sr_new_word_status_available() -> Bool
 
+#deprecated
 pub fn sr_open_recognition_system(UInt32) -> SRRecognitionSystem raise
 
 pub fn sr_open_recognition_system_available() -> Bool
@@ -12227,60 +12383,71 @@ pub fn sr_process_begin(SRRecognizer, Bool) -> Unit raise
 
 pub fn sr_process_begin_available() -> Bool
 
+#deprecated
 pub fn sr_process_begin_status(SRRecognizer, Bool) -> Int32
 
 pub fn sr_process_end(SRRecognizer, Bool) -> Unit raise
 
 pub fn sr_process_end_available() -> Bool
 
+#deprecated
 pub fn sr_process_end_status(SRRecognizer, Bool) -> Int32
 
 pub fn sr_put_language_object_into_data_file(SRLanguageObject, Int32) -> Unit raise
 
 pub fn sr_put_language_object_into_data_file_available() -> Bool
 
+#deprecated
 pub fn sr_put_language_object_into_data_file_status(SRLanguageObject, Int32) -> Int32
 
 pub fn sr_put_language_object_into_handle(SRLanguageObject, @Objc2Runtime.Ptr) -> Unit raise
 
 pub fn sr_put_language_object_into_handle_available() -> Bool
 
+#deprecated
 pub fn sr_put_language_object_into_handle_status(SRLanguageObject, @Objc2Runtime.Ptr) -> Int32
 
 pub fn sr_release_object(SRSpeechObject) -> Unit raise
 
 pub fn sr_release_object_available() -> Bool
 
+#deprecated
 pub fn sr_release_object_status(SRSpeechObject) -> Int32
 
 pub fn sr_remove_indexed_item(SRSpeechObject, Int64) -> Unit raise
 
 pub fn sr_remove_indexed_item_available() -> Bool
 
+#deprecated
 pub fn sr_remove_indexed_item_status(SRSpeechObject, Int64) -> Int32
 
 pub fn sr_remove_language_object(SRLanguageObject, SRLanguageObject) -> Unit raise
 
 pub fn sr_remove_language_object_available() -> Bool
 
+#deprecated
 pub fn sr_remove_language_object_status(SRLanguageObject, SRLanguageObject) -> Int32
 
 pub fn sr_set_indexed_item(SRSpeechObject, SRSpeechObject, Int64) -> Unit raise
 
 pub fn sr_set_indexed_item_available() -> Bool
 
+#deprecated
 pub fn sr_set_indexed_item_status(SRSpeechObject, SRSpeechObject, Int64) -> Int32
 
 pub fn sr_set_language_model(SRRecognizer, SRLanguageModel) -> Unit raise
 
 pub fn sr_set_language_model_available() -> Bool
 
+#deprecated
 pub fn sr_set_language_model_status(SRRecognizer, SRLanguageModel) -> Int32
 
+#deprecated
 pub fn sr_set_property(SRSpeechObject, UInt32, @Objc2Runtime.Ptr, Int64) -> Unit raise
 
 pub fn sr_set_property_available() -> Bool
 
+#deprecated
 pub fn sr_set_property_status(SRSpeechObject, UInt32, @Objc2Runtime.Ptr, Int64) -> Int32 raise @Objc2Runtime.CocoaError
 
 pub fn sr_set_property_status_available() -> Bool
@@ -12289,32 +12456,38 @@ pub fn sr_speak_and_draw_text(SRRecognizer, @Objc2Runtime.Ptr, Int32) -> Unit ra
 
 pub fn sr_speak_and_draw_text_available() -> Bool
 
+#deprecated
 pub fn sr_speak_and_draw_text_status(SRRecognizer, @Objc2Runtime.Ptr, Int32) -> Int32
 
 pub fn sr_speak_text(SRRecognizer, @Objc2Runtime.Ptr, Int32) -> Unit raise
 
 pub fn sr_speak_text_available() -> Bool
 
+#deprecated
 pub fn sr_speak_text_status(SRRecognizer, @Objc2Runtime.Ptr, Int32) -> Int32
 
+#deprecated
 pub fn sr_speech_busy(SRRecognizer) -> Bool
 
 pub fn sr_start_listening(SRRecognizer) -> Unit raise
 
 pub fn sr_start_listening_available() -> Bool
 
+#deprecated
 pub fn sr_start_listening_status(SRRecognizer) -> Int32
 
 pub fn sr_stop_listening(SRRecognizer) -> Unit raise
 
 pub fn sr_stop_listening_available() -> Bool
 
+#deprecated
 pub fn sr_stop_listening_status(SRRecognizer) -> Int32
 
 pub fn sr_stop_speech(SRRecognizer) -> Unit raise
 
 pub fn sr_stop_speech_available() -> Bool
 
+#deprecated
 pub fn sr_stop_speech_status(SRRecognizer) -> Int32
 
 pub let statText : UInt32

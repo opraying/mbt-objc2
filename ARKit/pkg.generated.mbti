@@ -1047,6 +1047,7 @@ pub fn ar_coordinate_space_data_copy_cfdata(@Objc2Runtime.Object) -> @Objc2Runti
 
 pub fn ar_coordinate_space_data_copy_cfdata_available() -> Bool
 
+#deprecated
 pub fn ar_coordinate_space_data_copy_recipient_identifers(@Objc2Runtime.Object) -> @Foundation.NSObject raise @Objc2Runtime.CocoaError
 
 pub fn ar_coordinate_space_data_copy_recipient_identifers_available() -> Bool
@@ -1801,10 +1802,12 @@ pub fn ar_object_tracking_configuration_get_maximum_trackable_instances(@Objc2Ru
 
 pub fn ar_object_tracking_configuration_get_maximum_trackable_instances_available() -> Bool
 
+#deprecated
 pub fn ar_object_tracking_configuration_get_moving_object_tracking_rate(@Objc2Runtime.Object) -> Double raise @Objc2Runtime.CocoaError
 
 pub fn ar_object_tracking_configuration_get_moving_object_tracking_rate_available() -> Bool
 
+#deprecated
 pub fn ar_object_tracking_configuration_get_stationary_object_tracking_rate(@Objc2Runtime.Object) -> Double raise @Objc2Runtime.CocoaError
 
 pub fn ar_object_tracking_configuration_get_stationary_object_tracking_rate_available() -> Bool
@@ -1821,10 +1824,12 @@ pub fn ar_object_tracking_configuration_set_maximum_trackable_instances(@Objc2Ru
 
 pub fn ar_object_tracking_configuration_set_maximum_trackable_instances_available() -> Bool
 
+#deprecated
 pub fn ar_object_tracking_configuration_set_moving_object_tracking_rate(@Objc2Runtime.Object, Double) -> Unit raise @Objc2Runtime.CocoaError
 
 pub fn ar_object_tracking_configuration_set_moving_object_tracking_rate_available() -> Bool
 
+#deprecated
 pub fn ar_object_tracking_configuration_set_stationary_object_tracking_rate(@Objc2Runtime.Object, Double) -> Unit raise @Objc2Runtime.CocoaError
 
 pub fn ar_object_tracking_configuration_set_stationary_object_tracking_rate_available() -> Bool
@@ -1885,6 +1890,7 @@ pub fn ar_plane_anchor_get_origin_from_anchor_transform_with_correction(@Objc2Ru
 
 pub fn ar_plane_anchor_get_origin_from_anchor_transform_with_correction_available() -> Bool
 
+#deprecated
 pub fn ar_plane_anchor_get_plane_classification(@Objc2Runtime.Object) -> Int64
 
 pub fn ar_plane_anchor_get_surface_classification(@Objc2Runtime.Object) -> Int64 raise @Objc2Runtime.CocoaError
@@ -2197,6 +2203,7 @@ pub fn ar_room_anchor_get_mesh_anchor_identifiers(@Objc2Runtime.Object) -> @Foun
 
 pub fn ar_room_anchor_get_mesh_anchor_identifiers_available() -> Bool
 
+#deprecated
 pub fn ar_room_anchor_get_mesh_geometries_for_classification(@Objc2Runtime.Object, Int64) -> @Foundation.NSObject raise @Objc2Runtime.CocoaError
 
 pub fn ar_room_anchor_get_mesh_geometries_for_classification_available() -> Bool
@@ -3211,10 +3218,12 @@ pub fn[S : @Foundation.ToNSString] ARCamera::key_paths_for_values_affecting_valu
 pub fn ARCamera::load() -> Unit
 pub fn ARCamera::not_equal(Self, Self) -> Bool
 pub fn ARCamera::output(Self, &Logger) -> Unit
+#deprecated
 pub fn ARCamera::project_point_orientation(Self, (Double, Double, Double), @UIKit.UIInterfaceOrientation, viewport_size~ : @CoreFoundation.CGSize) -> @CoreFoundation.CGPoint
 pub fn ARCamera::project_point_view_rotation_angle(Self, (Double, Double, Double), Double, viewport_size~ : @CoreFoundation.CGSize) -> @CoreFoundation.CGPoint raise @Objc2Runtime.CocoaError
 pub fn ARCamera::project_point_view_rotation_angle_available() -> Bool
 pub fn ARCamera::projection_matrix(Self) -> (Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double)
+#deprecated
 pub fn ARCamera::projection_matrix_for_orientation(Self, @UIKit.UIInterfaceOrientation, viewport_size~ : @CoreFoundation.CGSize, z_near~ : Double, z_far~ : Double) -> (Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double)
 pub fn ARCamera::projection_matrix_for_view_rotation_angle(Self, Double, viewport_size~ : @CoreFoundation.CGSize, z_near~ : Double, z_far~ : Double) -> (Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double) raise @Objc2Runtime.CocoaError
 pub fn ARCamera::projection_matrix_for_view_rotation_angle_available() -> Bool
@@ -3229,11 +3238,13 @@ pub fn ARCamera::to_string(Self) -> String
 pub fn ARCamera::tracking_state(Self) -> ARTrackingState
 pub fn ARCamera::tracking_state_reason(Self) -> ARTrackingStateReason
 pub fn ARCamera::transform(Self) -> (Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double)
+#deprecated
 pub fn ARCamera::unproject_point_onto_plane_with_transform_orientation(Self, @CoreFoundation.CGPoint, (Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double), @UIKit.UIInterfaceOrientation, viewport_size~ : @CoreFoundation.CGSize) -> (Double, Double, Double)
 pub fn ARCamera::unproject_point_onto_plane_with_transform_view_rotation_angle(Self, @CoreFoundation.CGPoint, (Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double), Double, viewport_size~ : @CoreFoundation.CGSize) -> (Double, Double, Double) raise @Objc2Runtime.CocoaError
 pub fn ARCamera::unproject_point_onto_plane_with_transform_view_rotation_angle_available() -> Bool
 pub fn ARCamera::use_stored_accessor() -> Bool
 pub fn ARCamera::version() -> Int64
+#deprecated
 pub fn ARCamera::view_matrix_for_orientation(Self, @UIKit.UIInterfaceOrientation) -> (Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double)
 pub fn ARCamera::view_matrix_for_view_rotation_angle(Self, Double) -> (Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double) raise @Objc2Runtime.CocoaError
 pub fn ARCamera::view_matrix_for_view_rotation_angle_available() -> Bool
@@ -4013,6 +4024,7 @@ pub fn ARFrame::conforms_to_protocol(@Foundation.NSObject) -> Bool
 pub fn ARFrame::debug_description() -> String?
 pub fn ARFrame::description() -> String?
 pub fn ARFrame::detected_body(Self) -> ARBody2D?
+#deprecated
 pub fn ARFrame::display_transform_for_orientation(Self, @UIKit.UIInterfaceOrientation, viewport_size~ : @CoreFoundation.CGSize) -> @CoreFoundation.CGAffineTransform
 pub fn ARFrame::display_transform_for_view_rotation_angle(Self, Double, viewport_size~ : @CoreFoundation.CGSize) -> @CoreFoundation.CGAffineTransform raise @Objc2Runtime.CocoaError
 pub fn ARFrame::display_transform_for_view_rotation_angle_available() -> Bool
@@ -4023,6 +4035,7 @@ pub fn ARFrame::from_object(@Objc2Runtime.Object) -> Self
 pub fn ARFrame::geo_tracking_status(Self) -> ARGeoTrackingStatus?
 pub fn ARFrame::hash() -> UInt64
 pub fn ARFrame::hash_combine(Self, Hasher) -> Unit
+#deprecated
 pub fn ARFrame::hit_test(Self, @CoreFoundation.CGPoint, types? : @Objc2Runtime.Bitflags[ARHitTestResultType]) -> @Foundation.NSArrayOf[ARHitTestResult]
 pub fn ARFrame::initialize() -> Unit
 pub fn ARFrame::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
@@ -4470,48 +4483,78 @@ pub impl @Foundation.IsNSObject for ARGeometrySource
 pub impl @Objc2Runtime.ObjCObject for ARGeometrySource
 
 pub struct ARHitTestResult(@Objc2Runtime.Object)
+#deprecated
 pub fn ARHitTestResult::access_instance_variables_directly() -> Bool
 pub fn ARHitTestResult::adopt(@Objc2Runtime.NullableObject) -> Self?
+#deprecated
 pub fn ARHitTestResult::alloc() -> Self
+#deprecated
 pub fn ARHitTestResult::anchor(Self) -> ARAnchor?
 pub fn ARHitTestResult::as_arhittestresult(Self) -> Self
 pub fn ARHitTestResult::as_nsobject(Self) -> @Foundation.NSObject
 pub fn ARHitTestResult::as_object(Self) -> @Objc2Runtime.Object
+#deprecated
 pub fn[S : @Foundation.ToNSString] ARHitTestResult::automatically_notifies_observers_for_key(S) -> Bool
+#deprecated
 pub fn ARHitTestResult::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+#deprecated
 pub fn ARHitTestResult::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
 pub fn[S : @Objc2Runtime.ObjCObject] ARHitTestResult::cast(S) -> Self?
+#deprecated
 pub fn ARHitTestResult::class() -> @Objc2Runtime.Class
+#deprecated
 pub fn ARHitTestResult::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+#deprecated
 pub fn ARHitTestResult::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+#deprecated
 pub fn ARHitTestResult::conforms_to_protocol(@Foundation.NSObject) -> Bool
+#deprecated
 pub fn ARHitTestResult::debug_description() -> String?
+#deprecated
 pub fn ARHitTestResult::description() -> String?
+#deprecated
 pub fn ARHitTestResult::distance(Self) -> Double
 pub fn ARHitTestResult::equal(Self, Self) -> Bool
 pub fn ARHitTestResult::from_object(@Objc2Runtime.Object) -> Self
+#deprecated
 pub fn ARHitTestResult::hash() -> UInt64
 pub fn ARHitTestResult::hash_combine(Self, Hasher) -> Unit
+#deprecated
 pub fn ARHitTestResult::initialize() -> Unit
+#deprecated
 pub fn ARHitTestResult::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+#deprecated
 pub fn ARHitTestResult::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+#deprecated
 pub fn ARHitTestResult::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+#deprecated
 pub fn[S : @Foundation.ToNSString] ARHitTestResult::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+#deprecated
 pub fn ARHitTestResult::load() -> Unit
+#deprecated
 pub fn ARHitTestResult::local_transform(Self) -> (Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double)
 pub fn ARHitTestResult::not_equal(Self, Self) -> Bool
 pub fn ARHitTestResult::output(Self, &Logger) -> Unit
+#deprecated
 pub fn ARHitTestResult::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+#deprecated
 pub fn ARHitTestResult::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+#deprecated
 pub fn[S : @Foundation.ToNSString] ARHitTestResult::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+#deprecated
 pub fn ARHitTestResult::set_version(Int64) -> Unit
 pub fn ARHitTestResult::static_class() -> @Objc2Runtime.Class?
+#deprecated
 pub fn ARHitTestResult::superclass() -> @Objc2Runtime.Class
 pub fn ARHitTestResult::tap(Self, (Self) -> Unit) -> Self
 pub fn ARHitTestResult::to_string(Self) -> String
+#deprecated
 pub fn ARHitTestResult::type_(Self) -> @Objc2Runtime.Bitflags[ARHitTestResultType]
+#deprecated
 pub fn ARHitTestResult::use_stored_accessor() -> Bool
+#deprecated
 pub fn ARHitTestResult::version() -> Int64
+#deprecated
 pub fn ARHitTestResult::world_transform(Self) -> (Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double)
 pub impl Eq for ARHitTestResult
 pub impl Hash for ARHitTestResult
@@ -5152,6 +5195,7 @@ pub fn ARPlaneAnchor::conforms_to_protocol(@Foundation.NSObject) -> Bool
 pub fn ARPlaneAnchor::debug_description() -> String?
 pub fn ARPlaneAnchor::description() -> String?
 pub fn ARPlaneAnchor::equal(Self, Self) -> Bool
+#deprecated
 pub fn ARPlaneAnchor::extent(Self) -> (Double, Double, Double)
 pub fn ARPlaneAnchor::from_object(@Objc2Runtime.Object) -> Self
 pub fn ARPlaneAnchor::geometry(Self) -> ARPlaneGeometry
@@ -5709,6 +5753,7 @@ pub fn ARReferenceObject::conforms_to_protocol(@Foundation.NSObject) -> Bool
 pub fn ARReferenceObject::debug_description() -> String?
 pub fn ARReferenceObject::description() -> String?
 pub fn ARReferenceObject::equal(Self, Self) -> Bool
+#deprecated
 pub fn ARReferenceObject::export_object_to_url(Self, @Foundation.NSURL, preview_image? : @UIKit.UIImage) -> Unit raise @Objc2Runtime.CocoaError
 pub fn ARReferenceObject::extent(Self) -> (Double, Double, Double)
 pub fn ARReferenceObject::from_object(@Objc2Runtime.Object) -> Self
@@ -5725,12 +5770,17 @@ pub fn ARReferenceObject::name(Self) -> String?
 pub fn ARReferenceObject::new_with_archive_url(@Foundation.NSURL) -> Self raise @Objc2Runtime.CocoaError
 pub fn ARReferenceObject::not_equal(Self, Self) -> Bool
 pub fn ARReferenceObject::output(Self, &Logger) -> Unit
+#deprecated
 pub fn ARReferenceObject::raw_feature_points(Self) -> ARPointCloud
+#deprecated
 pub fn ARReferenceObject::reference_object_by_applying_transform(Self, (Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double)) -> Self
+#deprecated
 pub fn ARReferenceObject::reference_object_by_merging_object(Self, Self) -> Self raise @Objc2Runtime.CocoaError
+#deprecated
 pub fn[S : @Foundation.ToNSString] ARReferenceObject::reference_objects_in_group_named(S, bundle? : @Foundation.NSBundle) -> @Foundation.NSSetOf[Self]?
 pub fn ARReferenceObject::resolve_class_method(@Objc2Runtime.Sel) -> Bool
 pub fn ARReferenceObject::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+#deprecated
 pub fn ARReferenceObject::resource_group_name(Self) -> String?
 pub fn ARReferenceObject::scale(Self) -> (Double, Double, Double)
 pub fn[S : @Foundation.ToNSString] ARReferenceObject::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
@@ -5927,7 +5977,9 @@ pub fn ARSession::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[
 pub fn ARSession::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
 pub fn ARSession::configuration(Self) -> ARConfiguration?
 pub fn ARSession::conforms_to_protocol(@Foundation.NSObject) -> Bool
+#deprecated
 pub fn ARSession::create_reference_object_with_transform(Self, (Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double), center~ : (Double, Double, Double), extent~ : (Double, Double, Double), completion_handler~ : (ARReferenceObject?, @Objc2Runtime.CocoaError?) -> Unit) -> Unit
+#deprecated
 pub async fn ARSession::create_reference_object_with_transform_async(Self, (Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double), center~ : (Double, Double, Double), extent~ : (Double, Double, Double)) -> ARReferenceObject? raise @Objc2Runtime.CocoaError
 pub fn ARSession::create_reference_object_with_transform_raw(Self, (Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double), center~ : (Double, Double, Double), extent~ : (Double, Double, Double), completion_handler~ : @Objc2Runtime.Block) -> Unit
 pub fn ARSession::current_frame(Self) -> ARFrame?

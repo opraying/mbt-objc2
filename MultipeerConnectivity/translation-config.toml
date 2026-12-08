@@ -1,5 +1,7 @@
 framework = "MultipeerConnectivity"
 crate = "objc2-multipeer-connectivity"
+# Apple deprecated the whole framework in the 27.0 SDKs.
+deprecated = "macOS / iOS / tvOS 27.0. Use the Network framework instead."
 required-crates = ["objc2", "objc2-foundation"]
 macos = "10.10"
 maccatalyst = "13.0"

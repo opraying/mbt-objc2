@@ -909,6 +909,7 @@ pub fn PDFAnnotation::contents(Self) -> String?
 pub fn PDFAnnotation::debug_description() -> String?
 pub fn PDFAnnotation::description() -> String?
 pub fn PDFAnnotation::destination(Self) -> PDFDestination?
+#deprecated
 pub fn PDFAnnotation::draw_with_box(Self, PDFDisplayBox) -> Unit
 pub fn PDFAnnotation::draw_with_box_in_context(Self, PDFDisplayBox, @CoreGraphics.CGContext) -> Unit
 pub fn PDFAnnotation::end_line_style(Self) -> PDFLineStyle
@@ -924,8 +925,10 @@ pub fn PDFAnnotation::hash() -> UInt64
 pub fn PDFAnnotation::hash_combine(Self, Hasher) -> Unit
 pub fn PDFAnnotation::icon_type(Self) -> PDFTextAnnotationIconType
 pub fn PDFAnnotation::init(Self) -> Self
+#deprecated
 pub fn PDFAnnotation::init_with_bounds(Self, @CoreFoundation.CGRect) -> Self
 pub fn[S : @Foundation.ToNSString] PDFAnnotation::init_with_bounds_for_type(Self, @CoreFoundation.CGRect, S, with_properties? : @Foundation.NSDictionary) -> Self
+#deprecated
 pub fn PDFAnnotation::init_with_dictionary(Self, @Foundation.NSDictionary, for_page? : PDFPage) -> Self
 pub fn PDFAnnotation::initialize() -> Unit
 pub fn PDFAnnotation::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
@@ -945,9 +948,11 @@ pub fn PDFAnnotation::load() -> Unit
 pub fn PDFAnnotation::markup_type(Self) -> PDFMarkupType
 pub fn PDFAnnotation::maximum_length(Self) -> Int64
 pub fn PDFAnnotation::modification_date(Self) -> @Foundation.NSDate?
+#deprecated
 pub fn PDFAnnotation::mouse_up_action(Self) -> PDFAction?
 pub fn PDFAnnotation::name_for_line_style(PDFLineStyle) -> String
 pub fn PDFAnnotation::new() -> Self
+#deprecated
 pub fn PDFAnnotation::new_with_bounds(@CoreFoundation.CGRect) -> Self
 pub fn[S : @Foundation.ToNSString] PDFAnnotation::new_with_bounds_for_type(@CoreFoundation.CGRect, S, with_properties? : @Foundation.NSDictionary) -> Self
 pub fn PDFAnnotation::new_with_dictionary(@Foundation.NSDictionary, for_page? : PDFPage) -> Self
@@ -958,6 +963,7 @@ pub fn PDFAnnotation::paths(Self) -> @Foundation.NSArrayOf[@AppKit.NSBezierPath]
 pub fn PDFAnnotation::popup(Self) -> Self?
 pub fn PDFAnnotation::quadrilateral_points(Self) -> @Foundation.NSArrayOf[@Foundation.NSValue]?
 pub fn PDFAnnotation::radios_in_unison(Self) -> Bool
+#deprecated
 pub fn PDFAnnotation::remove_all_appearance_streams(Self) -> Unit
 pub fn PDFAnnotation::remove_bezier_path(Self, @Foundation.NSObject) -> Unit
 pub fn[S : @Foundation.ToNSString] PDFAnnotation::remove_value_for_annotation_key(Self, S) -> Unit
@@ -991,6 +997,7 @@ pub fn PDFAnnotation::set_list_choice(Self, Bool) -> Unit
 pub fn PDFAnnotation::set_markup_type(Self, PDFMarkupType) -> Unit
 pub fn PDFAnnotation::set_maximum_length(Self, Int64) -> Unit
 pub fn PDFAnnotation::set_modification_date(Self, @Foundation.NSDate?) -> Unit
+#deprecated
 pub fn PDFAnnotation::set_mouse_up_action(Self, PDFAction?) -> Unit
 pub fn PDFAnnotation::set_multiline(Self, Bool) -> Unit
 pub fn PDFAnnotation::set_open(Self, Bool) -> Unit
@@ -1024,6 +1031,7 @@ pub fn PDFAnnotation::static_class() -> @Objc2Runtime.Class?
 pub fn PDFAnnotation::superclass() -> @Objc2Runtime.Class
 pub fn PDFAnnotation::tap(Self, (Self) -> Unit) -> Self
 pub fn PDFAnnotation::to_string(Self) -> String
+#deprecated
 pub fn PDFAnnotation::tool_tip(Self) -> String?
 pub fn PDFAnnotation::type_(Self) -> String?
 pub fn PDFAnnotation::url(Self) -> @Foundation.NSURL?
@@ -1044,73 +1052,124 @@ pub impl @Objc2Runtime.ObjCObject for PDFAnnotation
 pub impl IsPDFAnnotation for PDFAnnotation
 
 pub struct PDFAnnotationButtonWidget(@Objc2Runtime.Object)
+#deprecated
 pub fn PDFAnnotationButtonWidget::access_instance_variables_directly() -> Bool
 pub fn PDFAnnotationButtonWidget::adopt(@Objc2Runtime.NullableObject) -> Self?
+#deprecated
 pub fn PDFAnnotationButtonWidget::alloc() -> Self
+#deprecated
 pub fn PDFAnnotationButtonWidget::allows_toggle_to_off(Self) -> Bool
 pub fn PDFAnnotationButtonWidget::as_nscoding(Self) -> @Foundation.NSCoding
 pub fn PDFAnnotationButtonWidget::as_nsobject(Self) -> @Foundation.NSObject
 pub fn PDFAnnotationButtonWidget::as_object(Self) -> @Objc2Runtime.Object
 pub fn PDFAnnotationButtonWidget::as_pdfannotation(Self) -> PDFAnnotation
 pub fn PDFAnnotationButtonWidget::as_pdfannotationbuttonwidget(Self) -> Self
+#deprecated
 pub fn[S : @Foundation.ToNSString] PDFAnnotationButtonWidget::automatically_notifies_observers_for_key(S) -> Bool
+#deprecated
 pub fn PDFAnnotationButtonWidget::background_color(Self) -> @AppKit.NSColor?
+#deprecated
 pub fn PDFAnnotationButtonWidget::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+#deprecated
 pub fn PDFAnnotationButtonWidget::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+#deprecated
 pub fn PDFAnnotationButtonWidget::caption(Self) -> String?
 pub fn[S : @Objc2Runtime.ObjCObject] PDFAnnotationButtonWidget::cast(S) -> Self?
+#deprecated
 pub fn PDFAnnotationButtonWidget::class() -> @Objc2Runtime.Class
+#deprecated
 pub fn PDFAnnotationButtonWidget::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+#deprecated
 pub fn PDFAnnotationButtonWidget::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+#deprecated
 pub fn PDFAnnotationButtonWidget::conforms_to_protocol(@Foundation.NSObject) -> Bool
+#deprecated
 pub fn PDFAnnotationButtonWidget::control_type(Self) -> PDFWidgetControlType
+#deprecated
 pub fn PDFAnnotationButtonWidget::debug_description() -> String?
+#deprecated
 pub fn PDFAnnotationButtonWidget::description() -> String?
 pub fn PDFAnnotationButtonWidget::equal(Self, Self) -> Bool
+#deprecated
 pub fn PDFAnnotationButtonWidget::field_name(Self) -> String?
+#deprecated
 pub fn PDFAnnotationButtonWidget::font(Self) -> @AppKit.NSFont?
+#deprecated
 pub fn PDFAnnotationButtonWidget::font_color(Self) -> @AppKit.NSColor?
 pub fn PDFAnnotationButtonWidget::from_object(@Objc2Runtime.Object) -> Self
+#deprecated
 pub fn PDFAnnotationButtonWidget::hash() -> UInt64
 pub fn PDFAnnotationButtonWidget::hash_combine(Self, Hasher) -> Unit
+#deprecated
 pub fn PDFAnnotationButtonWidget::init(Self) -> Self
+#deprecated
 pub fn PDFAnnotationButtonWidget::init_with_bounds(Self, @CoreFoundation.CGRect) -> Self
+#deprecated
 pub fn[S : @Foundation.ToNSString] PDFAnnotationButtonWidget::init_with_bounds_for_type(Self, @CoreFoundation.CGRect, S, with_properties? : @Foundation.NSDictionary) -> Self
+#deprecated
 pub fn PDFAnnotationButtonWidget::init_with_dictionary(Self, @Foundation.NSDictionary, for_page? : PDFPage) -> Self
+#deprecated
 pub fn PDFAnnotationButtonWidget::initialize() -> Unit
+#deprecated
 pub fn PDFAnnotationButtonWidget::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+#deprecated
 pub fn PDFAnnotationButtonWidget::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+#deprecated
 pub fn PDFAnnotationButtonWidget::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+#deprecated
 pub fn[S : @Foundation.ToNSString] PDFAnnotationButtonWidget::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+#deprecated
 pub fn[S : @Foundation.ToNSString] PDFAnnotationButtonWidget::line_style_from_name(S) -> PDFLineStyle
+#deprecated
 pub fn PDFAnnotationButtonWidget::load() -> Unit
+#deprecated
 pub fn PDFAnnotationButtonWidget::name_for_line_style(PDFLineStyle) -> String
+#deprecated
 pub fn PDFAnnotationButtonWidget::new() -> Self
+#deprecated
 pub fn PDFAnnotationButtonWidget::new_with_bounds(@CoreFoundation.CGRect) -> Self
 pub fn[S : @Foundation.ToNSString] PDFAnnotationButtonWidget::new_with_bounds_for_type(@CoreFoundation.CGRect, S, with_properties? : @Foundation.NSDictionary) -> Self
 pub fn PDFAnnotationButtonWidget::new_with_dictionary(@Foundation.NSDictionary, for_page? : PDFPage) -> Self
 pub fn PDFAnnotationButtonWidget::not_equal(Self, Self) -> Bool
+#deprecated
 pub fn PDFAnnotationButtonWidget::on_state_value(Self) -> String?
 pub fn PDFAnnotationButtonWidget::output(Self, &Logger) -> Unit
+#deprecated
 pub fn PDFAnnotationButtonWidget::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+#deprecated
 pub fn PDFAnnotationButtonWidget::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+#deprecated
 pub fn PDFAnnotationButtonWidget::set_allows_toggle_to_off(Self, Bool) -> Unit
+#deprecated
 pub fn PDFAnnotationButtonWidget::set_background_color(Self, @AppKit.NSColor) -> Unit
+#deprecated
 pub fn[S : @Foundation.ToNSString] PDFAnnotationButtonWidget::set_caption(Self, S) -> Unit
+#deprecated
 pub fn PDFAnnotationButtonWidget::set_control_type(Self, PDFWidgetControlType) -> Unit
+#deprecated
 pub fn[S : @Foundation.ToNSString] PDFAnnotationButtonWidget::set_field_name(Self, S) -> Unit
+#deprecated
 pub fn PDFAnnotationButtonWidget::set_font(Self, @AppKit.NSFont) -> Unit
+#deprecated
 pub fn PDFAnnotationButtonWidget::set_font_color(Self, @AppKit.NSColor) -> Unit
+#deprecated
 pub fn[S : @Foundation.ToNSString] PDFAnnotationButtonWidget::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+#deprecated
 pub fn[S : @Foundation.ToNSString] PDFAnnotationButtonWidget::set_on_state_value(Self, S) -> Unit
+#deprecated
 pub fn PDFAnnotationButtonWidget::set_state(Self, Int64) -> Unit
+#deprecated
 pub fn PDFAnnotationButtonWidget::set_version(Int64) -> Unit
+#deprecated
 pub fn PDFAnnotationButtonWidget::state(Self) -> Int64
 pub fn PDFAnnotationButtonWidget::static_class() -> @Objc2Runtime.Class?
+#deprecated
 pub fn PDFAnnotationButtonWidget::superclass() -> @Objc2Runtime.Class
 pub fn PDFAnnotationButtonWidget::tap(Self, (Self) -> Unit) -> Self
 pub fn PDFAnnotationButtonWidget::to_string(Self) -> String
+#deprecated
 pub fn PDFAnnotationButtonWidget::use_stored_accessor() -> Bool
+#deprecated
 pub fn PDFAnnotationButtonWidget::version() -> Int64
 pub impl Eq for PDFAnnotationButtonWidget
 pub impl Hash for PDFAnnotationButtonWidget
@@ -1121,69 +1180,116 @@ pub impl IsPDFAnnotation for PDFAnnotationButtonWidget
 pub impl IsPDFAnnotationButtonWidget for PDFAnnotationButtonWidget
 
 pub struct PDFAnnotationChoiceWidget(@Objc2Runtime.Object)
+#deprecated
 pub fn PDFAnnotationChoiceWidget::access_instance_variables_directly() -> Bool
 pub fn PDFAnnotationChoiceWidget::adopt(@Objc2Runtime.NullableObject) -> Self?
+#deprecated
 pub fn PDFAnnotationChoiceWidget::alloc() -> Self
 pub fn PDFAnnotationChoiceWidget::as_nscoding(Self) -> @Foundation.NSCoding
 pub fn PDFAnnotationChoiceWidget::as_nsobject(Self) -> @Foundation.NSObject
 pub fn PDFAnnotationChoiceWidget::as_object(Self) -> @Objc2Runtime.Object
 pub fn PDFAnnotationChoiceWidget::as_pdfannotation(Self) -> PDFAnnotation
 pub fn PDFAnnotationChoiceWidget::as_pdfannotationchoicewidget(Self) -> Self
+#deprecated
 pub fn[S : @Foundation.ToNSString] PDFAnnotationChoiceWidget::automatically_notifies_observers_for_key(S) -> Bool
+#deprecated
 pub fn PDFAnnotationChoiceWidget::background_color(Self) -> @AppKit.NSColor?
+#deprecated
 pub fn PDFAnnotationChoiceWidget::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+#deprecated
 pub fn PDFAnnotationChoiceWidget::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
 pub fn[S : @Objc2Runtime.ObjCObject] PDFAnnotationChoiceWidget::cast(S) -> Self?
+#deprecated
 pub fn PDFAnnotationChoiceWidget::choices(Self) -> @Foundation.NSArray?
+#deprecated
 pub fn PDFAnnotationChoiceWidget::class() -> @Objc2Runtime.Class
+#deprecated
 pub fn PDFAnnotationChoiceWidget::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+#deprecated
 pub fn PDFAnnotationChoiceWidget::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+#deprecated
 pub fn PDFAnnotationChoiceWidget::conforms_to_protocol(@Foundation.NSObject) -> Bool
+#deprecated
 pub fn PDFAnnotationChoiceWidget::debug_description() -> String?
+#deprecated
 pub fn PDFAnnotationChoiceWidget::description() -> String?
 pub fn PDFAnnotationChoiceWidget::equal(Self, Self) -> Bool
+#deprecated
 pub fn PDFAnnotationChoiceWidget::field_name(Self) -> String?
+#deprecated
 pub fn PDFAnnotationChoiceWidget::font(Self) -> @AppKit.NSFont?
+#deprecated
 pub fn PDFAnnotationChoiceWidget::font_color(Self) -> @AppKit.NSColor?
 pub fn PDFAnnotationChoiceWidget::from_object(@Objc2Runtime.Object) -> Self
+#deprecated
 pub fn PDFAnnotationChoiceWidget::hash() -> UInt64
 pub fn PDFAnnotationChoiceWidget::hash_combine(Self, Hasher) -> Unit
+#deprecated
 pub fn PDFAnnotationChoiceWidget::init(Self) -> Self
+#deprecated
 pub fn PDFAnnotationChoiceWidget::init_with_bounds(Self, @CoreFoundation.CGRect) -> Self
+#deprecated
 pub fn[S : @Foundation.ToNSString] PDFAnnotationChoiceWidget::init_with_bounds_for_type(Self, @CoreFoundation.CGRect, S, with_properties? : @Foundation.NSDictionary) -> Self
+#deprecated
 pub fn PDFAnnotationChoiceWidget::init_with_dictionary(Self, @Foundation.NSDictionary, for_page? : PDFPage) -> Self
+#deprecated
 pub fn PDFAnnotationChoiceWidget::initialize() -> Unit
+#deprecated
 pub fn PDFAnnotationChoiceWidget::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+#deprecated
 pub fn PDFAnnotationChoiceWidget::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+#deprecated
 pub fn PDFAnnotationChoiceWidget::is_list_choice(Self) -> Bool
+#deprecated
 pub fn PDFAnnotationChoiceWidget::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+#deprecated
 pub fn[S : @Foundation.ToNSString] PDFAnnotationChoiceWidget::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+#deprecated
 pub fn[S : @Foundation.ToNSString] PDFAnnotationChoiceWidget::line_style_from_name(S) -> PDFLineStyle
+#deprecated
 pub fn PDFAnnotationChoiceWidget::load() -> Unit
+#deprecated
 pub fn PDFAnnotationChoiceWidget::name_for_line_style(PDFLineStyle) -> String
+#deprecated
 pub fn PDFAnnotationChoiceWidget::new() -> Self
+#deprecated
 pub fn PDFAnnotationChoiceWidget::new_with_bounds(@CoreFoundation.CGRect) -> Self
 pub fn[S : @Foundation.ToNSString] PDFAnnotationChoiceWidget::new_with_bounds_for_type(@CoreFoundation.CGRect, S, with_properties? : @Foundation.NSDictionary) -> Self
 pub fn PDFAnnotationChoiceWidget::new_with_dictionary(@Foundation.NSDictionary, for_page? : PDFPage) -> Self
 pub fn PDFAnnotationChoiceWidget::not_equal(Self, Self) -> Bool
 pub fn PDFAnnotationChoiceWidget::output(Self, &Logger) -> Unit
+#deprecated
 pub fn PDFAnnotationChoiceWidget::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+#deprecated
 pub fn PDFAnnotationChoiceWidget::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+#deprecated
 pub fn PDFAnnotationChoiceWidget::set_background_color(Self, @AppKit.NSColor) -> Unit
+#deprecated
 pub fn PDFAnnotationChoiceWidget::set_choices(Self, @Foundation.NSArray) -> Unit
+#deprecated
 pub fn[S : @Foundation.ToNSString] PDFAnnotationChoiceWidget::set_field_name(Self, S) -> Unit
+#deprecated
 pub fn PDFAnnotationChoiceWidget::set_font(Self, @AppKit.NSFont) -> Unit
+#deprecated
 pub fn PDFAnnotationChoiceWidget::set_font_color(Self, @AppKit.NSColor) -> Unit
+#deprecated
 pub fn PDFAnnotationChoiceWidget::set_is_list_choice(Self, Bool) -> Unit
+#deprecated
 pub fn[S : @Foundation.ToNSString] PDFAnnotationChoiceWidget::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+#deprecated
 pub fn[S : @Foundation.ToNSString] PDFAnnotationChoiceWidget::set_string_value(Self, S) -> Unit
+#deprecated
 pub fn PDFAnnotationChoiceWidget::set_version(Int64) -> Unit
 pub fn PDFAnnotationChoiceWidget::static_class() -> @Objc2Runtime.Class?
+#deprecated
 pub fn PDFAnnotationChoiceWidget::string_value(Self) -> String?
+#deprecated
 pub fn PDFAnnotationChoiceWidget::superclass() -> @Objc2Runtime.Class
 pub fn PDFAnnotationChoiceWidget::tap(Self, (Self) -> Unit) -> Self
 pub fn PDFAnnotationChoiceWidget::to_string(Self) -> String
+#deprecated
 pub fn PDFAnnotationChoiceWidget::use_stored_accessor() -> Bool
+#deprecated
 pub fn PDFAnnotationChoiceWidget::version() -> Int64
 pub impl Eq for PDFAnnotationChoiceWidget
 pub impl Hash for PDFAnnotationChoiceWidget
@@ -1194,57 +1300,92 @@ pub impl IsPDFAnnotation for PDFAnnotationChoiceWidget
 pub impl IsPDFAnnotationChoiceWidget for PDFAnnotationChoiceWidget
 
 pub struct PDFAnnotationCircle(@Objc2Runtime.Object)
+#deprecated
 pub fn PDFAnnotationCircle::access_instance_variables_directly() -> Bool
 pub fn PDFAnnotationCircle::adopt(@Objc2Runtime.NullableObject) -> Self?
+#deprecated
 pub fn PDFAnnotationCircle::alloc() -> Self
 pub fn PDFAnnotationCircle::as_nscoding(Self) -> @Foundation.NSCoding
 pub fn PDFAnnotationCircle::as_nsobject(Self) -> @Foundation.NSObject
 pub fn PDFAnnotationCircle::as_object(Self) -> @Objc2Runtime.Object
 pub fn PDFAnnotationCircle::as_pdfannotation(Self) -> PDFAnnotation
 pub fn PDFAnnotationCircle::as_pdfannotationcircle(Self) -> Self
+#deprecated
 pub fn[S : @Foundation.ToNSString] PDFAnnotationCircle::automatically_notifies_observers_for_key(S) -> Bool
+#deprecated
 pub fn PDFAnnotationCircle::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+#deprecated
 pub fn PDFAnnotationCircle::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
 pub fn[S : @Objc2Runtime.ObjCObject] PDFAnnotationCircle::cast(S) -> Self?
+#deprecated
 pub fn PDFAnnotationCircle::class() -> @Objc2Runtime.Class
+#deprecated
 pub fn PDFAnnotationCircle::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+#deprecated
 pub fn PDFAnnotationCircle::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+#deprecated
 pub fn PDFAnnotationCircle::conforms_to_protocol(@Foundation.NSObject) -> Bool
+#deprecated
 pub fn PDFAnnotationCircle::debug_description() -> String?
+#deprecated
 pub fn PDFAnnotationCircle::description() -> String?
 pub fn PDFAnnotationCircle::equal(Self, Self) -> Bool
 pub fn PDFAnnotationCircle::from_object(@Objc2Runtime.Object) -> Self
+#deprecated
 pub fn PDFAnnotationCircle::hash() -> UInt64
 pub fn PDFAnnotationCircle::hash_combine(Self, Hasher) -> Unit
+#deprecated
 pub fn PDFAnnotationCircle::init(Self) -> Self
+#deprecated
 pub fn PDFAnnotationCircle::init_with_bounds(Self, @CoreFoundation.CGRect) -> Self
+#deprecated
 pub fn[S : @Foundation.ToNSString] PDFAnnotationCircle::init_with_bounds_for_type(Self, @CoreFoundation.CGRect, S, with_properties? : @Foundation.NSDictionary) -> Self
+#deprecated
 pub fn PDFAnnotationCircle::init_with_dictionary(Self, @Foundation.NSDictionary, for_page? : PDFPage) -> Self
+#deprecated
 pub fn PDFAnnotationCircle::initialize() -> Unit
+#deprecated
 pub fn PDFAnnotationCircle::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+#deprecated
 pub fn PDFAnnotationCircle::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+#deprecated
 pub fn PDFAnnotationCircle::interior_color(Self) -> @AppKit.NSColor?
+#deprecated
 pub fn PDFAnnotationCircle::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+#deprecated
 pub fn[S : @Foundation.ToNSString] PDFAnnotationCircle::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+#deprecated
 pub fn[S : @Foundation.ToNSString] PDFAnnotationCircle::line_style_from_name(S) -> PDFLineStyle
+#deprecated
 pub fn PDFAnnotationCircle::load() -> Unit
+#deprecated
 pub fn PDFAnnotationCircle::name_for_line_style(PDFLineStyle) -> String
+#deprecated
 pub fn PDFAnnotationCircle::new() -> Self
+#deprecated
 pub fn PDFAnnotationCircle::new_with_bounds(@CoreFoundation.CGRect) -> Self
 pub fn[S : @Foundation.ToNSString] PDFAnnotationCircle::new_with_bounds_for_type(@CoreFoundation.CGRect, S, with_properties? : @Foundation.NSDictionary) -> Self
 pub fn PDFAnnotationCircle::new_with_dictionary(@Foundation.NSDictionary, for_page? : PDFPage) -> Self
 pub fn PDFAnnotationCircle::not_equal(Self, Self) -> Bool
 pub fn PDFAnnotationCircle::output(Self, &Logger) -> Unit
+#deprecated
 pub fn PDFAnnotationCircle::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+#deprecated
 pub fn PDFAnnotationCircle::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+#deprecated
 pub fn PDFAnnotationCircle::set_interior_color(Self, @AppKit.NSColor) -> Unit
+#deprecated
 pub fn[S : @Foundation.ToNSString] PDFAnnotationCircle::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+#deprecated
 pub fn PDFAnnotationCircle::set_version(Int64) -> Unit
 pub fn PDFAnnotationCircle::static_class() -> @Objc2Runtime.Class?
+#deprecated
 pub fn PDFAnnotationCircle::superclass() -> @Objc2Runtime.Class
 pub fn PDFAnnotationCircle::tap(Self, (Self) -> Unit) -> Self
 pub fn PDFAnnotationCircle::to_string(Self) -> String
+#deprecated
 pub fn PDFAnnotationCircle::use_stored_accessor() -> Bool
+#deprecated
 pub fn PDFAnnotationCircle::version() -> Int64
 pub impl Eq for PDFAnnotationCircle
 pub impl Hash for PDFAnnotationCircle
@@ -1255,61 +1396,100 @@ pub impl IsPDFAnnotation for PDFAnnotationCircle
 pub impl IsPDFAnnotationCircle for PDFAnnotationCircle
 
 pub struct PDFAnnotationFreeText(@Objc2Runtime.Object)
+#deprecated
 pub fn PDFAnnotationFreeText::access_instance_variables_directly() -> Bool
 pub fn PDFAnnotationFreeText::adopt(@Objc2Runtime.NullableObject) -> Self?
+#deprecated
 pub fn PDFAnnotationFreeText::alignment(Self) -> @AppKit.NSTextAlignment
+#deprecated
 pub fn PDFAnnotationFreeText::alloc() -> Self
 pub fn PDFAnnotationFreeText::as_nscoding(Self) -> @Foundation.NSCoding
 pub fn PDFAnnotationFreeText::as_nsobject(Self) -> @Foundation.NSObject
 pub fn PDFAnnotationFreeText::as_object(Self) -> @Objc2Runtime.Object
 pub fn PDFAnnotationFreeText::as_pdfannotation(Self) -> PDFAnnotation
 pub fn PDFAnnotationFreeText::as_pdfannotationfreetext(Self) -> Self
+#deprecated
 pub fn[S : @Foundation.ToNSString] PDFAnnotationFreeText::automatically_notifies_observers_for_key(S) -> Bool
+#deprecated
 pub fn PDFAnnotationFreeText::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+#deprecated
 pub fn PDFAnnotationFreeText::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
 pub fn[S : @Objc2Runtime.ObjCObject] PDFAnnotationFreeText::cast(S) -> Self?
+#deprecated
 pub fn PDFAnnotationFreeText::class() -> @Objc2Runtime.Class
+#deprecated
 pub fn PDFAnnotationFreeText::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+#deprecated
 pub fn PDFAnnotationFreeText::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+#deprecated
 pub fn PDFAnnotationFreeText::conforms_to_protocol(@Foundation.NSObject) -> Bool
+#deprecated
 pub fn PDFAnnotationFreeText::debug_description() -> String?
+#deprecated
 pub fn PDFAnnotationFreeText::description() -> String?
 pub fn PDFAnnotationFreeText::equal(Self, Self) -> Bool
+#deprecated
 pub fn PDFAnnotationFreeText::font(Self) -> @AppKit.NSFont?
+#deprecated
 pub fn PDFAnnotationFreeText::font_color(Self) -> @AppKit.NSColor?
 pub fn PDFAnnotationFreeText::from_object(@Objc2Runtime.Object) -> Self
+#deprecated
 pub fn PDFAnnotationFreeText::hash() -> UInt64
 pub fn PDFAnnotationFreeText::hash_combine(Self, Hasher) -> Unit
+#deprecated
 pub fn PDFAnnotationFreeText::init(Self) -> Self
+#deprecated
 pub fn PDFAnnotationFreeText::init_with_bounds(Self, @CoreFoundation.CGRect) -> Self
+#deprecated
 pub fn[S : @Foundation.ToNSString] PDFAnnotationFreeText::init_with_bounds_for_type(Self, @CoreFoundation.CGRect, S, with_properties? : @Foundation.NSDictionary) -> Self
+#deprecated
 pub fn PDFAnnotationFreeText::init_with_dictionary(Self, @Foundation.NSDictionary, for_page? : PDFPage) -> Self
+#deprecated
 pub fn PDFAnnotationFreeText::initialize() -> Unit
+#deprecated
 pub fn PDFAnnotationFreeText::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+#deprecated
 pub fn PDFAnnotationFreeText::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+#deprecated
 pub fn PDFAnnotationFreeText::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+#deprecated
 pub fn[S : @Foundation.ToNSString] PDFAnnotationFreeText::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+#deprecated
 pub fn[S : @Foundation.ToNSString] PDFAnnotationFreeText::line_style_from_name(S) -> PDFLineStyle
+#deprecated
 pub fn PDFAnnotationFreeText::load() -> Unit
+#deprecated
 pub fn PDFAnnotationFreeText::name_for_line_style(PDFLineStyle) -> String
+#deprecated
 pub fn PDFAnnotationFreeText::new() -> Self
+#deprecated
 pub fn PDFAnnotationFreeText::new_with_bounds(@CoreFoundation.CGRect) -> Self
 pub fn[S : @Foundation.ToNSString] PDFAnnotationFreeText::new_with_bounds_for_type(@CoreFoundation.CGRect, S, with_properties? : @Foundation.NSDictionary) -> Self
 pub fn PDFAnnotationFreeText::new_with_dictionary(@Foundation.NSDictionary, for_page? : PDFPage) -> Self
 pub fn PDFAnnotationFreeText::not_equal(Self, Self) -> Bool
 pub fn PDFAnnotationFreeText::output(Self, &Logger) -> Unit
+#deprecated
 pub fn PDFAnnotationFreeText::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+#deprecated
 pub fn PDFAnnotationFreeText::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+#deprecated
 pub fn PDFAnnotationFreeText::set_alignment(Self, @AppKit.NSTextAlignment) -> Unit
+#deprecated
 pub fn PDFAnnotationFreeText::set_font(Self, @AppKit.NSFont) -> Unit
+#deprecated
 pub fn PDFAnnotationFreeText::set_font_color(Self, @AppKit.NSColor) -> Unit
+#deprecated
 pub fn[S : @Foundation.ToNSString] PDFAnnotationFreeText::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+#deprecated
 pub fn PDFAnnotationFreeText::set_version(Int64) -> Unit
 pub fn PDFAnnotationFreeText::static_class() -> @Objc2Runtime.Class?
+#deprecated
 pub fn PDFAnnotationFreeText::superclass() -> @Objc2Runtime.Class
 pub fn PDFAnnotationFreeText::tap(Self, (Self) -> Unit) -> Self
 pub fn PDFAnnotationFreeText::to_string(Self) -> String
+#deprecated
 pub fn PDFAnnotationFreeText::use_stored_accessor() -> Bool
+#deprecated
 pub fn PDFAnnotationFreeText::version() -> Int64
 pub impl Eq for PDFAnnotationFreeText
 pub impl Hash for PDFAnnotationFreeText
@@ -1320,58 +1500,94 @@ pub impl IsPDFAnnotation for PDFAnnotationFreeText
 pub impl IsPDFAnnotationFreeText for PDFAnnotationFreeText
 
 pub struct PDFAnnotationInk(@Objc2Runtime.Object)
+#deprecated
 pub fn PDFAnnotationInk::access_instance_variables_directly() -> Bool
+#deprecated
 pub fn PDFAnnotationInk::add_bezier_path(Self, @AppKit.NSBezierPath) -> Unit
 pub fn PDFAnnotationInk::adopt(@Objc2Runtime.NullableObject) -> Self?
+#deprecated
 pub fn PDFAnnotationInk::alloc() -> Self
 pub fn PDFAnnotationInk::as_nscoding(Self) -> @Foundation.NSCoding
 pub fn PDFAnnotationInk::as_nsobject(Self) -> @Foundation.NSObject
 pub fn PDFAnnotationInk::as_object(Self) -> @Objc2Runtime.Object
 pub fn PDFAnnotationInk::as_pdfannotation(Self) -> PDFAnnotation
 pub fn PDFAnnotationInk::as_pdfannotationink(Self) -> Self
+#deprecated
 pub fn[S : @Foundation.ToNSString] PDFAnnotationInk::automatically_notifies_observers_for_key(S) -> Bool
+#deprecated
 pub fn PDFAnnotationInk::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+#deprecated
 pub fn PDFAnnotationInk::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
 pub fn[S : @Objc2Runtime.ObjCObject] PDFAnnotationInk::cast(S) -> Self?
+#deprecated
 pub fn PDFAnnotationInk::class() -> @Objc2Runtime.Class
+#deprecated
 pub fn PDFAnnotationInk::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+#deprecated
 pub fn PDFAnnotationInk::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+#deprecated
 pub fn PDFAnnotationInk::conforms_to_protocol(@Foundation.NSObject) -> Bool
+#deprecated
 pub fn PDFAnnotationInk::debug_description() -> String?
+#deprecated
 pub fn PDFAnnotationInk::description() -> String?
 pub fn PDFAnnotationInk::equal(Self, Self) -> Bool
 pub fn PDFAnnotationInk::from_object(@Objc2Runtime.Object) -> Self
+#deprecated
 pub fn PDFAnnotationInk::hash() -> UInt64
 pub fn PDFAnnotationInk::hash_combine(Self, Hasher) -> Unit
+#deprecated
 pub fn PDFAnnotationInk::init(Self) -> Self
+#deprecated
 pub fn PDFAnnotationInk::init_with_bounds(Self, @CoreFoundation.CGRect) -> Self
+#deprecated
 pub fn[S : @Foundation.ToNSString] PDFAnnotationInk::init_with_bounds_for_type(Self, @CoreFoundation.CGRect, S, with_properties? : @Foundation.NSDictionary) -> Self
+#deprecated
 pub fn PDFAnnotationInk::init_with_dictionary(Self, @Foundation.NSDictionary, for_page? : PDFPage) -> Self
+#deprecated
 pub fn PDFAnnotationInk::initialize() -> Unit
+#deprecated
 pub fn PDFAnnotationInk::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+#deprecated
 pub fn PDFAnnotationInk::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+#deprecated
 pub fn PDFAnnotationInk::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+#deprecated
 pub fn[S : @Foundation.ToNSString] PDFAnnotationInk::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+#deprecated
 pub fn[S : @Foundation.ToNSString] PDFAnnotationInk::line_style_from_name(S) -> PDFLineStyle
+#deprecated
 pub fn PDFAnnotationInk::load() -> Unit
+#deprecated
 pub fn PDFAnnotationInk::name_for_line_style(PDFLineStyle) -> String
+#deprecated
 pub fn PDFAnnotationInk::new() -> Self
+#deprecated
 pub fn PDFAnnotationInk::new_with_bounds(@CoreFoundation.CGRect) -> Self
 pub fn[S : @Foundation.ToNSString] PDFAnnotationInk::new_with_bounds_for_type(@CoreFoundation.CGRect, S, with_properties? : @Foundation.NSDictionary) -> Self
 pub fn PDFAnnotationInk::new_with_dictionary(@Foundation.NSDictionary, for_page? : PDFPage) -> Self
 pub fn PDFAnnotationInk::not_equal(Self, Self) -> Bool
 pub fn PDFAnnotationInk::output(Self, &Logger) -> Unit
+#deprecated
 pub fn PDFAnnotationInk::paths(Self) -> @Foundation.NSArray?
+#deprecated
 pub fn PDFAnnotationInk::remove_bezier_path(Self, @AppKit.NSBezierPath) -> Unit
+#deprecated
 pub fn PDFAnnotationInk::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+#deprecated
 pub fn PDFAnnotationInk::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+#deprecated
 pub fn[S : @Foundation.ToNSString] PDFAnnotationInk::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+#deprecated
 pub fn PDFAnnotationInk::set_version(Int64) -> Unit
 pub fn PDFAnnotationInk::static_class() -> @Objc2Runtime.Class?
+#deprecated
 pub fn PDFAnnotationInk::superclass() -> @Objc2Runtime.Class
 pub fn PDFAnnotationInk::tap(Self, (Self) -> Unit) -> Self
 pub fn PDFAnnotationInk::to_string(Self) -> String
+#deprecated
 pub fn PDFAnnotationInk::use_stored_accessor() -> Bool
+#deprecated
 pub fn PDFAnnotationInk::version() -> Int64
 pub impl Eq for PDFAnnotationInk
 pub impl Hash for PDFAnnotationInk
@@ -1382,65 +1598,108 @@ pub impl IsPDFAnnotation for PDFAnnotationInk
 pub impl IsPDFAnnotationInk for PDFAnnotationInk
 
 pub struct PDFAnnotationLine(@Objc2Runtime.Object)
+#deprecated
 pub fn PDFAnnotationLine::access_instance_variables_directly() -> Bool
 pub fn PDFAnnotationLine::adopt(@Objc2Runtime.NullableObject) -> Self?
+#deprecated
 pub fn PDFAnnotationLine::alloc() -> Self
 pub fn PDFAnnotationLine::as_nscoding(Self) -> @Foundation.NSCoding
 pub fn PDFAnnotationLine::as_nsobject(Self) -> @Foundation.NSObject
 pub fn PDFAnnotationLine::as_object(Self) -> @Objc2Runtime.Object
 pub fn PDFAnnotationLine::as_pdfannotation(Self) -> PDFAnnotation
 pub fn PDFAnnotationLine::as_pdfannotationline(Self) -> Self
+#deprecated
 pub fn[S : @Foundation.ToNSString] PDFAnnotationLine::automatically_notifies_observers_for_key(S) -> Bool
+#deprecated
 pub fn PDFAnnotationLine::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+#deprecated
 pub fn PDFAnnotationLine::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
 pub fn[S : @Objc2Runtime.ObjCObject] PDFAnnotationLine::cast(S) -> Self?
+#deprecated
 pub fn PDFAnnotationLine::class() -> @Objc2Runtime.Class
+#deprecated
 pub fn PDFAnnotationLine::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+#deprecated
 pub fn PDFAnnotationLine::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+#deprecated
 pub fn PDFAnnotationLine::conforms_to_protocol(@Foundation.NSObject) -> Bool
+#deprecated
 pub fn PDFAnnotationLine::debug_description() -> String?
+#deprecated
 pub fn PDFAnnotationLine::description() -> String?
+#deprecated
 pub fn PDFAnnotationLine::end_line_style(Self) -> PDFLineStyle
+#deprecated
 pub fn PDFAnnotationLine::end_point(Self) -> @CoreFoundation.CGPoint
 pub fn PDFAnnotationLine::equal(Self, Self) -> Bool
 pub fn PDFAnnotationLine::from_object(@Objc2Runtime.Object) -> Self
+#deprecated
 pub fn PDFAnnotationLine::hash() -> UInt64
 pub fn PDFAnnotationLine::hash_combine(Self, Hasher) -> Unit
+#deprecated
 pub fn PDFAnnotationLine::init(Self) -> Self
+#deprecated
 pub fn PDFAnnotationLine::init_with_bounds(Self, @CoreFoundation.CGRect) -> Self
+#deprecated
 pub fn[S : @Foundation.ToNSString] PDFAnnotationLine::init_with_bounds_for_type(Self, @CoreFoundation.CGRect, S, with_properties? : @Foundation.NSDictionary) -> Self
+#deprecated
 pub fn PDFAnnotationLine::init_with_dictionary(Self, @Foundation.NSDictionary, for_page? : PDFPage) -> Self
+#deprecated
 pub fn PDFAnnotationLine::initialize() -> Unit
+#deprecated
 pub fn PDFAnnotationLine::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+#deprecated
 pub fn PDFAnnotationLine::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+#deprecated
 pub fn PDFAnnotationLine::interior_color(Self) -> @AppKit.NSColor?
+#deprecated
 pub fn PDFAnnotationLine::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+#deprecated
 pub fn[S : @Foundation.ToNSString] PDFAnnotationLine::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+#deprecated
 pub fn[S : @Foundation.ToNSString] PDFAnnotationLine::line_style_from_name(S) -> PDFLineStyle
+#deprecated
 pub fn PDFAnnotationLine::load() -> Unit
+#deprecated
 pub fn PDFAnnotationLine::name_for_line_style(PDFLineStyle) -> String
+#deprecated
 pub fn PDFAnnotationLine::new() -> Self
+#deprecated
 pub fn PDFAnnotationLine::new_with_bounds(@CoreFoundation.CGRect) -> Self
 pub fn[S : @Foundation.ToNSString] PDFAnnotationLine::new_with_bounds_for_type(@CoreFoundation.CGRect, S, with_properties? : @Foundation.NSDictionary) -> Self
 pub fn PDFAnnotationLine::new_with_dictionary(@Foundation.NSDictionary, for_page? : PDFPage) -> Self
 pub fn PDFAnnotationLine::not_equal(Self, Self) -> Bool
 pub fn PDFAnnotationLine::output(Self, &Logger) -> Unit
+#deprecated
 pub fn PDFAnnotationLine::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+#deprecated
 pub fn PDFAnnotationLine::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+#deprecated
 pub fn PDFAnnotationLine::set_end_line_style(Self, PDFLineStyle) -> Unit
+#deprecated
 pub fn PDFAnnotationLine::set_end_point(Self, @CoreFoundation.CGPoint) -> Unit
+#deprecated
 pub fn PDFAnnotationLine::set_interior_color(Self, @AppKit.NSColor) -> Unit
+#deprecated
 pub fn[S : @Foundation.ToNSString] PDFAnnotationLine::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+#deprecated
 pub fn PDFAnnotationLine::set_start_line_style(Self, PDFLineStyle) -> Unit
+#deprecated
 pub fn PDFAnnotationLine::set_start_point(Self, @CoreFoundation.CGPoint) -> Unit
+#deprecated
 pub fn PDFAnnotationLine::set_version(Int64) -> Unit
+#deprecated
 pub fn PDFAnnotationLine::start_line_style(Self) -> PDFLineStyle
+#deprecated
 pub fn PDFAnnotationLine::start_point(Self) -> @CoreFoundation.CGPoint
 pub fn PDFAnnotationLine::static_class() -> @Objc2Runtime.Class?
+#deprecated
 pub fn PDFAnnotationLine::superclass() -> @Objc2Runtime.Class
 pub fn PDFAnnotationLine::tap(Self, (Self) -> Unit) -> Self
 pub fn PDFAnnotationLine::to_string(Self) -> String
+#deprecated
 pub fn PDFAnnotationLine::use_stored_accessor() -> Bool
+#deprecated
 pub fn PDFAnnotationLine::version() -> Int64
 pub impl Eq for PDFAnnotationLine
 pub impl Hash for PDFAnnotationLine
@@ -1451,59 +1710,96 @@ pub impl IsPDFAnnotation for PDFAnnotationLine
 pub impl IsPDFAnnotationLine for PDFAnnotationLine
 
 pub struct PDFAnnotationLink(@Objc2Runtime.Object)
+#deprecated
 pub fn PDFAnnotationLink::access_instance_variables_directly() -> Bool
 pub fn PDFAnnotationLink::adopt(@Objc2Runtime.NullableObject) -> Self?
+#deprecated
 pub fn PDFAnnotationLink::alloc() -> Self
 pub fn PDFAnnotationLink::as_nscoding(Self) -> @Foundation.NSCoding
 pub fn PDFAnnotationLink::as_nsobject(Self) -> @Foundation.NSObject
 pub fn PDFAnnotationLink::as_object(Self) -> @Objc2Runtime.Object
 pub fn PDFAnnotationLink::as_pdfannotation(Self) -> PDFAnnotation
 pub fn PDFAnnotationLink::as_pdfannotationlink(Self) -> Self
+#deprecated
 pub fn[S : @Foundation.ToNSString] PDFAnnotationLink::automatically_notifies_observers_for_key(S) -> Bool
+#deprecated
 pub fn PDFAnnotationLink::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+#deprecated
 pub fn PDFAnnotationLink::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
 pub fn[S : @Objc2Runtime.ObjCObject] PDFAnnotationLink::cast(S) -> Self?
+#deprecated
 pub fn PDFAnnotationLink::class() -> @Objc2Runtime.Class
+#deprecated
 pub fn PDFAnnotationLink::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+#deprecated
 pub fn PDFAnnotationLink::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+#deprecated
 pub fn PDFAnnotationLink::conforms_to_protocol(@Foundation.NSObject) -> Bool
+#deprecated
 pub fn PDFAnnotationLink::debug_description() -> String?
+#deprecated
 pub fn PDFAnnotationLink::description() -> String?
+#deprecated
 pub fn PDFAnnotationLink::destination(Self) -> PDFDestination?
 pub fn PDFAnnotationLink::equal(Self, Self) -> Bool
 pub fn PDFAnnotationLink::from_object(@Objc2Runtime.Object) -> Self
+#deprecated
 pub fn PDFAnnotationLink::hash() -> UInt64
 pub fn PDFAnnotationLink::hash_combine(Self, Hasher) -> Unit
+#deprecated
 pub fn PDFAnnotationLink::init(Self) -> Self
+#deprecated
 pub fn PDFAnnotationLink::init_with_bounds(Self, @CoreFoundation.CGRect) -> Self
+#deprecated
 pub fn[S : @Foundation.ToNSString] PDFAnnotationLink::init_with_bounds_for_type(Self, @CoreFoundation.CGRect, S, with_properties? : @Foundation.NSDictionary) -> Self
+#deprecated
 pub fn PDFAnnotationLink::init_with_dictionary(Self, @Foundation.NSDictionary, for_page? : PDFPage) -> Self
+#deprecated
 pub fn PDFAnnotationLink::initialize() -> Unit
+#deprecated
 pub fn PDFAnnotationLink::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+#deprecated
 pub fn PDFAnnotationLink::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+#deprecated
 pub fn PDFAnnotationLink::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+#deprecated
 pub fn[S : @Foundation.ToNSString] PDFAnnotationLink::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+#deprecated
 pub fn[S : @Foundation.ToNSString] PDFAnnotationLink::line_style_from_name(S) -> PDFLineStyle
+#deprecated
 pub fn PDFAnnotationLink::load() -> Unit
+#deprecated
 pub fn PDFAnnotationLink::name_for_line_style(PDFLineStyle) -> String
+#deprecated
 pub fn PDFAnnotationLink::new() -> Self
+#deprecated
 pub fn PDFAnnotationLink::new_with_bounds(@CoreFoundation.CGRect) -> Self
 pub fn[S : @Foundation.ToNSString] PDFAnnotationLink::new_with_bounds_for_type(@CoreFoundation.CGRect, S, with_properties? : @Foundation.NSDictionary) -> Self
 pub fn PDFAnnotationLink::new_with_dictionary(@Foundation.NSDictionary, for_page? : PDFPage) -> Self
 pub fn PDFAnnotationLink::not_equal(Self, Self) -> Bool
 pub fn PDFAnnotationLink::output(Self, &Logger) -> Unit
+#deprecated
 pub fn PDFAnnotationLink::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+#deprecated
 pub fn PDFAnnotationLink::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+#deprecated
 pub fn PDFAnnotationLink::set_destination(Self, PDFDestination) -> Unit
+#deprecated
 pub fn[S : @Foundation.ToNSString] PDFAnnotationLink::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+#deprecated
 pub fn PDFAnnotationLink::set_url(Self, @Foundation.NSURL) -> Unit
+#deprecated
 pub fn PDFAnnotationLink::set_version(Int64) -> Unit
 pub fn PDFAnnotationLink::static_class() -> @Objc2Runtime.Class?
+#deprecated
 pub fn PDFAnnotationLink::superclass() -> @Objc2Runtime.Class
 pub fn PDFAnnotationLink::tap(Self, (Self) -> Unit) -> Self
 pub fn PDFAnnotationLink::to_string(Self) -> String
+#deprecated
 pub fn PDFAnnotationLink::url(Self) -> @Foundation.NSURL?
+#deprecated
 pub fn PDFAnnotationLink::use_stored_accessor() -> Bool
+#deprecated
 pub fn PDFAnnotationLink::version() -> Int64
 pub impl Eq for PDFAnnotationLink
 pub impl Hash for PDFAnnotationLink
@@ -1514,59 +1810,96 @@ pub impl IsPDFAnnotation for PDFAnnotationLink
 pub impl IsPDFAnnotationLink for PDFAnnotationLink
 
 pub struct PDFAnnotationMarkup(@Objc2Runtime.Object)
+#deprecated
 pub fn PDFAnnotationMarkup::access_instance_variables_directly() -> Bool
 pub fn PDFAnnotationMarkup::adopt(@Objc2Runtime.NullableObject) -> Self?
+#deprecated
 pub fn PDFAnnotationMarkup::alloc() -> Self
 pub fn PDFAnnotationMarkup::as_nscoding(Self) -> @Foundation.NSCoding
 pub fn PDFAnnotationMarkup::as_nsobject(Self) -> @Foundation.NSObject
 pub fn PDFAnnotationMarkup::as_object(Self) -> @Objc2Runtime.Object
 pub fn PDFAnnotationMarkup::as_pdfannotation(Self) -> PDFAnnotation
 pub fn PDFAnnotationMarkup::as_pdfannotationmarkup(Self) -> Self
+#deprecated
 pub fn[S : @Foundation.ToNSString] PDFAnnotationMarkup::automatically_notifies_observers_for_key(S) -> Bool
+#deprecated
 pub fn PDFAnnotationMarkup::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+#deprecated
 pub fn PDFAnnotationMarkup::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
 pub fn[S : @Objc2Runtime.ObjCObject] PDFAnnotationMarkup::cast(S) -> Self?
+#deprecated
 pub fn PDFAnnotationMarkup::class() -> @Objc2Runtime.Class
+#deprecated
 pub fn PDFAnnotationMarkup::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+#deprecated
 pub fn PDFAnnotationMarkup::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+#deprecated
 pub fn PDFAnnotationMarkup::conforms_to_protocol(@Foundation.NSObject) -> Bool
+#deprecated
 pub fn PDFAnnotationMarkup::debug_description() -> String?
+#deprecated
 pub fn PDFAnnotationMarkup::description() -> String?
 pub fn PDFAnnotationMarkup::equal(Self, Self) -> Bool
 pub fn PDFAnnotationMarkup::from_object(@Objc2Runtime.Object) -> Self
+#deprecated
 pub fn PDFAnnotationMarkup::hash() -> UInt64
 pub fn PDFAnnotationMarkup::hash_combine(Self, Hasher) -> Unit
+#deprecated
 pub fn PDFAnnotationMarkup::init(Self) -> Self
+#deprecated
 pub fn PDFAnnotationMarkup::init_with_bounds(Self, @CoreFoundation.CGRect) -> Self
+#deprecated
 pub fn[S : @Foundation.ToNSString] PDFAnnotationMarkup::init_with_bounds_for_type(Self, @CoreFoundation.CGRect, S, with_properties? : @Foundation.NSDictionary) -> Self
+#deprecated
 pub fn PDFAnnotationMarkup::init_with_dictionary(Self, @Foundation.NSDictionary, for_page? : PDFPage) -> Self
+#deprecated
 pub fn PDFAnnotationMarkup::initialize() -> Unit
+#deprecated
 pub fn PDFAnnotationMarkup::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+#deprecated
 pub fn PDFAnnotationMarkup::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+#deprecated
 pub fn PDFAnnotationMarkup::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+#deprecated
 pub fn[S : @Foundation.ToNSString] PDFAnnotationMarkup::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+#deprecated
 pub fn[S : @Foundation.ToNSString] PDFAnnotationMarkup::line_style_from_name(S) -> PDFLineStyle
+#deprecated
 pub fn PDFAnnotationMarkup::load() -> Unit
+#deprecated
 pub fn PDFAnnotationMarkup::markup_type(Self) -> PDFMarkupType
+#deprecated
 pub fn PDFAnnotationMarkup::name_for_line_style(PDFLineStyle) -> String
+#deprecated
 pub fn PDFAnnotationMarkup::new() -> Self
+#deprecated
 pub fn PDFAnnotationMarkup::new_with_bounds(@CoreFoundation.CGRect) -> Self
 pub fn[S : @Foundation.ToNSString] PDFAnnotationMarkup::new_with_bounds_for_type(@CoreFoundation.CGRect, S, with_properties? : @Foundation.NSDictionary) -> Self
 pub fn PDFAnnotationMarkup::new_with_dictionary(@Foundation.NSDictionary, for_page? : PDFPage) -> Self
 pub fn PDFAnnotationMarkup::not_equal(Self, Self) -> Bool
 pub fn PDFAnnotationMarkup::output(Self, &Logger) -> Unit
+#deprecated
 pub fn PDFAnnotationMarkup::quadrilateral_points(Self) -> @Foundation.NSArray?
+#deprecated
 pub fn PDFAnnotationMarkup::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+#deprecated
 pub fn PDFAnnotationMarkup::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+#deprecated
 pub fn[S : @Foundation.ToNSString] PDFAnnotationMarkup::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+#deprecated
 pub fn PDFAnnotationMarkup::set_markup_type(Self, PDFMarkupType) -> Unit
+#deprecated
 pub fn PDFAnnotationMarkup::set_quadrilateral_points(Self, @Foundation.NSArray) -> Unit
+#deprecated
 pub fn PDFAnnotationMarkup::set_version(Int64) -> Unit
 pub fn PDFAnnotationMarkup::static_class() -> @Objc2Runtime.Class?
+#deprecated
 pub fn PDFAnnotationMarkup::superclass() -> @Objc2Runtime.Class
 pub fn PDFAnnotationMarkup::tap(Self, (Self) -> Unit) -> Self
 pub fn PDFAnnotationMarkup::to_string(Self) -> String
+#deprecated
 pub fn PDFAnnotationMarkup::use_stored_accessor() -> Bool
+#deprecated
 pub fn PDFAnnotationMarkup::version() -> Int64
 pub impl Eq for PDFAnnotationMarkup
 pub impl Hash for PDFAnnotationMarkup
@@ -1577,57 +1910,92 @@ pub impl IsPDFAnnotation for PDFAnnotationMarkup
 pub impl IsPDFAnnotationMarkup for PDFAnnotationMarkup
 
 pub struct PDFAnnotationPopup(@Objc2Runtime.Object)
+#deprecated
 pub fn PDFAnnotationPopup::access_instance_variables_directly() -> Bool
 pub fn PDFAnnotationPopup::adopt(@Objc2Runtime.NullableObject) -> Self?
+#deprecated
 pub fn PDFAnnotationPopup::alloc() -> Self
 pub fn PDFAnnotationPopup::as_nscoding(Self) -> @Foundation.NSCoding
 pub fn PDFAnnotationPopup::as_nsobject(Self) -> @Foundation.NSObject
 pub fn PDFAnnotationPopup::as_object(Self) -> @Objc2Runtime.Object
 pub fn PDFAnnotationPopup::as_pdfannotation(Self) -> PDFAnnotation
 pub fn PDFAnnotationPopup::as_pdfannotationpopup(Self) -> Self
+#deprecated
 pub fn[S : @Foundation.ToNSString] PDFAnnotationPopup::automatically_notifies_observers_for_key(S) -> Bool
+#deprecated
 pub fn PDFAnnotationPopup::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+#deprecated
 pub fn PDFAnnotationPopup::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
 pub fn[S : @Objc2Runtime.ObjCObject] PDFAnnotationPopup::cast(S) -> Self?
+#deprecated
 pub fn PDFAnnotationPopup::class() -> @Objc2Runtime.Class
+#deprecated
 pub fn PDFAnnotationPopup::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+#deprecated
 pub fn PDFAnnotationPopup::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+#deprecated
 pub fn PDFAnnotationPopup::conforms_to_protocol(@Foundation.NSObject) -> Bool
+#deprecated
 pub fn PDFAnnotationPopup::debug_description() -> String?
+#deprecated
 pub fn PDFAnnotationPopup::description() -> String?
 pub fn PDFAnnotationPopup::equal(Self, Self) -> Bool
 pub fn PDFAnnotationPopup::from_object(@Objc2Runtime.Object) -> Self
+#deprecated
 pub fn PDFAnnotationPopup::hash() -> UInt64
 pub fn PDFAnnotationPopup::hash_combine(Self, Hasher) -> Unit
+#deprecated
 pub fn PDFAnnotationPopup::init(Self) -> Self
+#deprecated
 pub fn PDFAnnotationPopup::init_with_bounds(Self, @CoreFoundation.CGRect) -> Self
+#deprecated
 pub fn[S : @Foundation.ToNSString] PDFAnnotationPopup::init_with_bounds_for_type(Self, @CoreFoundation.CGRect, S, with_properties? : @Foundation.NSDictionary) -> Self
+#deprecated
 pub fn PDFAnnotationPopup::init_with_dictionary(Self, @Foundation.NSDictionary, for_page? : PDFPage) -> Self
+#deprecated
 pub fn PDFAnnotationPopup::initialize() -> Unit
+#deprecated
 pub fn PDFAnnotationPopup::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+#deprecated
 pub fn PDFAnnotationPopup::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+#deprecated
 pub fn PDFAnnotationPopup::is_open(Self) -> Bool
+#deprecated
 pub fn PDFAnnotationPopup::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+#deprecated
 pub fn[S : @Foundation.ToNSString] PDFAnnotationPopup::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+#deprecated
 pub fn[S : @Foundation.ToNSString] PDFAnnotationPopup::line_style_from_name(S) -> PDFLineStyle
+#deprecated
 pub fn PDFAnnotationPopup::load() -> Unit
+#deprecated
 pub fn PDFAnnotationPopup::name_for_line_style(PDFLineStyle) -> String
+#deprecated
 pub fn PDFAnnotationPopup::new() -> Self
+#deprecated
 pub fn PDFAnnotationPopup::new_with_bounds(@CoreFoundation.CGRect) -> Self
 pub fn[S : @Foundation.ToNSString] PDFAnnotationPopup::new_with_bounds_for_type(@CoreFoundation.CGRect, S, with_properties? : @Foundation.NSDictionary) -> Self
 pub fn PDFAnnotationPopup::new_with_dictionary(@Foundation.NSDictionary, for_page? : PDFPage) -> Self
 pub fn PDFAnnotationPopup::not_equal(Self, Self) -> Bool
 pub fn PDFAnnotationPopup::output(Self, &Logger) -> Unit
+#deprecated
 pub fn PDFAnnotationPopup::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+#deprecated
 pub fn PDFAnnotationPopup::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+#deprecated
 pub fn PDFAnnotationPopup::set_is_open(Self, Bool) -> Unit
+#deprecated
 pub fn[S : @Foundation.ToNSString] PDFAnnotationPopup::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+#deprecated
 pub fn PDFAnnotationPopup::set_version(Int64) -> Unit
 pub fn PDFAnnotationPopup::static_class() -> @Objc2Runtime.Class?
+#deprecated
 pub fn PDFAnnotationPopup::superclass() -> @Objc2Runtime.Class
 pub fn PDFAnnotationPopup::tap(Self, (Self) -> Unit) -> Self
 pub fn PDFAnnotationPopup::to_string(Self) -> String
+#deprecated
 pub fn PDFAnnotationPopup::use_stored_accessor() -> Bool
+#deprecated
 pub fn PDFAnnotationPopup::version() -> Int64
 pub impl Eq for PDFAnnotationPopup
 pub impl Hash for PDFAnnotationPopup
@@ -1638,57 +2006,92 @@ pub impl IsPDFAnnotation for PDFAnnotationPopup
 pub impl IsPDFAnnotationPopup for PDFAnnotationPopup
 
 pub struct PDFAnnotationSquare(@Objc2Runtime.Object)
+#deprecated
 pub fn PDFAnnotationSquare::access_instance_variables_directly() -> Bool
 pub fn PDFAnnotationSquare::adopt(@Objc2Runtime.NullableObject) -> Self?
+#deprecated
 pub fn PDFAnnotationSquare::alloc() -> Self
 pub fn PDFAnnotationSquare::as_nscoding(Self) -> @Foundation.NSCoding
 pub fn PDFAnnotationSquare::as_nsobject(Self) -> @Foundation.NSObject
 pub fn PDFAnnotationSquare::as_object(Self) -> @Objc2Runtime.Object
 pub fn PDFAnnotationSquare::as_pdfannotation(Self) -> PDFAnnotation
 pub fn PDFAnnotationSquare::as_pdfannotationsquare(Self) -> Self
+#deprecated
 pub fn[S : @Foundation.ToNSString] PDFAnnotationSquare::automatically_notifies_observers_for_key(S) -> Bool
+#deprecated
 pub fn PDFAnnotationSquare::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+#deprecated
 pub fn PDFAnnotationSquare::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
 pub fn[S : @Objc2Runtime.ObjCObject] PDFAnnotationSquare::cast(S) -> Self?
+#deprecated
 pub fn PDFAnnotationSquare::class() -> @Objc2Runtime.Class
+#deprecated
 pub fn PDFAnnotationSquare::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+#deprecated
 pub fn PDFAnnotationSquare::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+#deprecated
 pub fn PDFAnnotationSquare::conforms_to_protocol(@Foundation.NSObject) -> Bool
+#deprecated
 pub fn PDFAnnotationSquare::debug_description() -> String?
+#deprecated
 pub fn PDFAnnotationSquare::description() -> String?
 pub fn PDFAnnotationSquare::equal(Self, Self) -> Bool
 pub fn PDFAnnotationSquare::from_object(@Objc2Runtime.Object) -> Self
+#deprecated
 pub fn PDFAnnotationSquare::hash() -> UInt64
 pub fn PDFAnnotationSquare::hash_combine(Self, Hasher) -> Unit
+#deprecated
 pub fn PDFAnnotationSquare::init(Self) -> Self
+#deprecated
 pub fn PDFAnnotationSquare::init_with_bounds(Self, @CoreFoundation.CGRect) -> Self
+#deprecated
 pub fn[S : @Foundation.ToNSString] PDFAnnotationSquare::init_with_bounds_for_type(Self, @CoreFoundation.CGRect, S, with_properties? : @Foundation.NSDictionary) -> Self
+#deprecated
 pub fn PDFAnnotationSquare::init_with_dictionary(Self, @Foundation.NSDictionary, for_page? : PDFPage) -> Self
+#deprecated
 pub fn PDFAnnotationSquare::initialize() -> Unit
+#deprecated
 pub fn PDFAnnotationSquare::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+#deprecated
 pub fn PDFAnnotationSquare::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+#deprecated
 pub fn PDFAnnotationSquare::interior_color(Self) -> @AppKit.NSColor?
+#deprecated
 pub fn PDFAnnotationSquare::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+#deprecated
 pub fn[S : @Foundation.ToNSString] PDFAnnotationSquare::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+#deprecated
 pub fn[S : @Foundation.ToNSString] PDFAnnotationSquare::line_style_from_name(S) -> PDFLineStyle
+#deprecated
 pub fn PDFAnnotationSquare::load() -> Unit
+#deprecated
 pub fn PDFAnnotationSquare::name_for_line_style(PDFLineStyle) -> String
+#deprecated
 pub fn PDFAnnotationSquare::new() -> Self
+#deprecated
 pub fn PDFAnnotationSquare::new_with_bounds(@CoreFoundation.CGRect) -> Self
 pub fn[S : @Foundation.ToNSString] PDFAnnotationSquare::new_with_bounds_for_type(@CoreFoundation.CGRect, S, with_properties? : @Foundation.NSDictionary) -> Self
 pub fn PDFAnnotationSquare::new_with_dictionary(@Foundation.NSDictionary, for_page? : PDFPage) -> Self
 pub fn PDFAnnotationSquare::not_equal(Self, Self) -> Bool
 pub fn PDFAnnotationSquare::output(Self, &Logger) -> Unit
+#deprecated
 pub fn PDFAnnotationSquare::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+#deprecated
 pub fn PDFAnnotationSquare::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+#deprecated
 pub fn PDFAnnotationSquare::set_interior_color(Self, @AppKit.NSColor) -> Unit
+#deprecated
 pub fn[S : @Foundation.ToNSString] PDFAnnotationSquare::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+#deprecated
 pub fn PDFAnnotationSquare::set_version(Int64) -> Unit
 pub fn PDFAnnotationSquare::static_class() -> @Objc2Runtime.Class?
+#deprecated
 pub fn PDFAnnotationSquare::superclass() -> @Objc2Runtime.Class
 pub fn PDFAnnotationSquare::tap(Self, (Self) -> Unit) -> Self
 pub fn PDFAnnotationSquare::to_string(Self) -> String
+#deprecated
 pub fn PDFAnnotationSquare::use_stored_accessor() -> Bool
+#deprecated
 pub fn PDFAnnotationSquare::version() -> Int64
 pub impl Eq for PDFAnnotationSquare
 pub impl Hash for PDFAnnotationSquare
@@ -1699,57 +2102,92 @@ pub impl IsPDFAnnotation for PDFAnnotationSquare
 pub impl IsPDFAnnotationSquare for PDFAnnotationSquare
 
 pub struct PDFAnnotationStamp(@Objc2Runtime.Object)
+#deprecated
 pub fn PDFAnnotationStamp::access_instance_variables_directly() -> Bool
 pub fn PDFAnnotationStamp::adopt(@Objc2Runtime.NullableObject) -> Self?
+#deprecated
 pub fn PDFAnnotationStamp::alloc() -> Self
 pub fn PDFAnnotationStamp::as_nscoding(Self) -> @Foundation.NSCoding
 pub fn PDFAnnotationStamp::as_nsobject(Self) -> @Foundation.NSObject
 pub fn PDFAnnotationStamp::as_object(Self) -> @Objc2Runtime.Object
 pub fn PDFAnnotationStamp::as_pdfannotation(Self) -> PDFAnnotation
 pub fn PDFAnnotationStamp::as_pdfannotationstamp(Self) -> Self
+#deprecated
 pub fn[S : @Foundation.ToNSString] PDFAnnotationStamp::automatically_notifies_observers_for_key(S) -> Bool
+#deprecated
 pub fn PDFAnnotationStamp::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+#deprecated
 pub fn PDFAnnotationStamp::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
 pub fn[S : @Objc2Runtime.ObjCObject] PDFAnnotationStamp::cast(S) -> Self?
+#deprecated
 pub fn PDFAnnotationStamp::class() -> @Objc2Runtime.Class
+#deprecated
 pub fn PDFAnnotationStamp::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+#deprecated
 pub fn PDFAnnotationStamp::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+#deprecated
 pub fn PDFAnnotationStamp::conforms_to_protocol(@Foundation.NSObject) -> Bool
+#deprecated
 pub fn PDFAnnotationStamp::debug_description() -> String?
+#deprecated
 pub fn PDFAnnotationStamp::description() -> String?
 pub fn PDFAnnotationStamp::equal(Self, Self) -> Bool
 pub fn PDFAnnotationStamp::from_object(@Objc2Runtime.Object) -> Self
+#deprecated
 pub fn PDFAnnotationStamp::hash() -> UInt64
 pub fn PDFAnnotationStamp::hash_combine(Self, Hasher) -> Unit
+#deprecated
 pub fn PDFAnnotationStamp::init(Self) -> Self
+#deprecated
 pub fn PDFAnnotationStamp::init_with_bounds(Self, @CoreFoundation.CGRect) -> Self
+#deprecated
 pub fn[S : @Foundation.ToNSString] PDFAnnotationStamp::init_with_bounds_for_type(Self, @CoreFoundation.CGRect, S, with_properties? : @Foundation.NSDictionary) -> Self
+#deprecated
 pub fn PDFAnnotationStamp::init_with_dictionary(Self, @Foundation.NSDictionary, for_page? : PDFPage) -> Self
+#deprecated
 pub fn PDFAnnotationStamp::initialize() -> Unit
+#deprecated
 pub fn PDFAnnotationStamp::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+#deprecated
 pub fn PDFAnnotationStamp::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+#deprecated
 pub fn PDFAnnotationStamp::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+#deprecated
 pub fn[S : @Foundation.ToNSString] PDFAnnotationStamp::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+#deprecated
 pub fn[S : @Foundation.ToNSString] PDFAnnotationStamp::line_style_from_name(S) -> PDFLineStyle
+#deprecated
 pub fn PDFAnnotationStamp::load() -> Unit
+#deprecated
 pub fn PDFAnnotationStamp::name(Self) -> String?
+#deprecated
 pub fn PDFAnnotationStamp::name_for_line_style(PDFLineStyle) -> String
+#deprecated
 pub fn PDFAnnotationStamp::new() -> Self
+#deprecated
 pub fn PDFAnnotationStamp::new_with_bounds(@CoreFoundation.CGRect) -> Self
 pub fn[S : @Foundation.ToNSString] PDFAnnotationStamp::new_with_bounds_for_type(@CoreFoundation.CGRect, S, with_properties? : @Foundation.NSDictionary) -> Self
 pub fn PDFAnnotationStamp::new_with_dictionary(@Foundation.NSDictionary, for_page? : PDFPage) -> Self
 pub fn PDFAnnotationStamp::not_equal(Self, Self) -> Bool
 pub fn PDFAnnotationStamp::output(Self, &Logger) -> Unit
+#deprecated
 pub fn PDFAnnotationStamp::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+#deprecated
 pub fn PDFAnnotationStamp::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+#deprecated
 pub fn[S : @Foundation.ToNSString] PDFAnnotationStamp::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+#deprecated
 pub fn[S : @Foundation.ToNSString] PDFAnnotationStamp::set_name(Self, S) -> Unit
+#deprecated
 pub fn PDFAnnotationStamp::set_version(Int64) -> Unit
 pub fn PDFAnnotationStamp::static_class() -> @Objc2Runtime.Class?
+#deprecated
 pub fn PDFAnnotationStamp::superclass() -> @Objc2Runtime.Class
 pub fn PDFAnnotationStamp::tap(Self, (Self) -> Unit) -> Self
 pub fn PDFAnnotationStamp::to_string(Self) -> String
+#deprecated
 pub fn PDFAnnotationStamp::use_stored_accessor() -> Bool
+#deprecated
 pub fn PDFAnnotationStamp::version() -> Int64
 pub impl Eq for PDFAnnotationStamp
 pub impl Hash for PDFAnnotationStamp
@@ -1760,57 +2198,92 @@ pub impl IsPDFAnnotation for PDFAnnotationStamp
 pub impl IsPDFAnnotationStamp for PDFAnnotationStamp
 
 pub struct PDFAnnotationText(@Objc2Runtime.Object)
+#deprecated
 pub fn PDFAnnotationText::access_instance_variables_directly() -> Bool
 pub fn PDFAnnotationText::adopt(@Objc2Runtime.NullableObject) -> Self?
+#deprecated
 pub fn PDFAnnotationText::alloc() -> Self
 pub fn PDFAnnotationText::as_nscoding(Self) -> @Foundation.NSCoding
 pub fn PDFAnnotationText::as_nsobject(Self) -> @Foundation.NSObject
 pub fn PDFAnnotationText::as_object(Self) -> @Objc2Runtime.Object
 pub fn PDFAnnotationText::as_pdfannotation(Self) -> PDFAnnotation
 pub fn PDFAnnotationText::as_pdfannotationtext(Self) -> Self
+#deprecated
 pub fn[S : @Foundation.ToNSString] PDFAnnotationText::automatically_notifies_observers_for_key(S) -> Bool
+#deprecated
 pub fn PDFAnnotationText::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+#deprecated
 pub fn PDFAnnotationText::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
 pub fn[S : @Objc2Runtime.ObjCObject] PDFAnnotationText::cast(S) -> Self?
+#deprecated
 pub fn PDFAnnotationText::class() -> @Objc2Runtime.Class
+#deprecated
 pub fn PDFAnnotationText::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+#deprecated
 pub fn PDFAnnotationText::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+#deprecated
 pub fn PDFAnnotationText::conforms_to_protocol(@Foundation.NSObject) -> Bool
+#deprecated
 pub fn PDFAnnotationText::debug_description() -> String?
+#deprecated
 pub fn PDFAnnotationText::description() -> String?
 pub fn PDFAnnotationText::equal(Self, Self) -> Bool
 pub fn PDFAnnotationText::from_object(@Objc2Runtime.Object) -> Self
+#deprecated
 pub fn PDFAnnotationText::hash() -> UInt64
 pub fn PDFAnnotationText::hash_combine(Self, Hasher) -> Unit
+#deprecated
 pub fn PDFAnnotationText::icon_type(Self) -> PDFTextAnnotationIconType
+#deprecated
 pub fn PDFAnnotationText::init(Self) -> Self
+#deprecated
 pub fn PDFAnnotationText::init_with_bounds(Self, @CoreFoundation.CGRect) -> Self
+#deprecated
 pub fn[S : @Foundation.ToNSString] PDFAnnotationText::init_with_bounds_for_type(Self, @CoreFoundation.CGRect, S, with_properties? : @Foundation.NSDictionary) -> Self
+#deprecated
 pub fn PDFAnnotationText::init_with_dictionary(Self, @Foundation.NSDictionary, for_page? : PDFPage) -> Self
+#deprecated
 pub fn PDFAnnotationText::initialize() -> Unit
+#deprecated
 pub fn PDFAnnotationText::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+#deprecated
 pub fn PDFAnnotationText::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+#deprecated
 pub fn PDFAnnotationText::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+#deprecated
 pub fn[S : @Foundation.ToNSString] PDFAnnotationText::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+#deprecated
 pub fn[S : @Foundation.ToNSString] PDFAnnotationText::line_style_from_name(S) -> PDFLineStyle
+#deprecated
 pub fn PDFAnnotationText::load() -> Unit
+#deprecated
 pub fn PDFAnnotationText::name_for_line_style(PDFLineStyle) -> String
+#deprecated
 pub fn PDFAnnotationText::new() -> Self
+#deprecated
 pub fn PDFAnnotationText::new_with_bounds(@CoreFoundation.CGRect) -> Self
 pub fn[S : @Foundation.ToNSString] PDFAnnotationText::new_with_bounds_for_type(@CoreFoundation.CGRect, S, with_properties? : @Foundation.NSDictionary) -> Self
 pub fn PDFAnnotationText::new_with_dictionary(@Foundation.NSDictionary, for_page? : PDFPage) -> Self
 pub fn PDFAnnotationText::not_equal(Self, Self) -> Bool
 pub fn PDFAnnotationText::output(Self, &Logger) -> Unit
+#deprecated
 pub fn PDFAnnotationText::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+#deprecated
 pub fn PDFAnnotationText::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+#deprecated
 pub fn PDFAnnotationText::set_icon_type(Self, PDFTextAnnotationIconType) -> Unit
+#deprecated
 pub fn[S : @Foundation.ToNSString] PDFAnnotationText::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+#deprecated
 pub fn PDFAnnotationText::set_version(Int64) -> Unit
 pub fn PDFAnnotationText::static_class() -> @Objc2Runtime.Class?
+#deprecated
 pub fn PDFAnnotationText::superclass() -> @Objc2Runtime.Class
 pub fn PDFAnnotationText::tap(Self, (Self) -> Unit) -> Self
 pub fn PDFAnnotationText::to_string(Self) -> String
+#deprecated
 pub fn PDFAnnotationText::use_stored_accessor() -> Bool
+#deprecated
 pub fn PDFAnnotationText::version() -> Int64
 pub impl Eq for PDFAnnotationText
 pub impl Hash for PDFAnnotationText
@@ -1821,75 +2294,128 @@ pub impl IsPDFAnnotation for PDFAnnotationText
 pub impl IsPDFAnnotationText for PDFAnnotationText
 
 pub struct PDFAnnotationTextWidget(@Objc2Runtime.Object)
+#deprecated
 pub fn PDFAnnotationTextWidget::access_instance_variables_directly() -> Bool
 pub fn PDFAnnotationTextWidget::adopt(@Objc2Runtime.NullableObject) -> Self?
+#deprecated
 pub fn PDFAnnotationTextWidget::alignment(Self) -> @AppKit.NSTextAlignment
+#deprecated
 pub fn PDFAnnotationTextWidget::alloc() -> Self
 pub fn PDFAnnotationTextWidget::as_nscoding(Self) -> @Foundation.NSCoding
 pub fn PDFAnnotationTextWidget::as_nsobject(Self) -> @Foundation.NSObject
 pub fn PDFAnnotationTextWidget::as_object(Self) -> @Objc2Runtime.Object
 pub fn PDFAnnotationTextWidget::as_pdfannotation(Self) -> PDFAnnotation
 pub fn PDFAnnotationTextWidget::as_pdfannotationtextwidget(Self) -> Self
+#deprecated
 pub fn PDFAnnotationTextWidget::attributed_string_value(Self) -> @Foundation.NSAttributedString?
+#deprecated
 pub fn[S : @Foundation.ToNSString] PDFAnnotationTextWidget::automatically_notifies_observers_for_key(S) -> Bool
+#deprecated
 pub fn PDFAnnotationTextWidget::background_color(Self) -> @AppKit.NSColor?
+#deprecated
 pub fn PDFAnnotationTextWidget::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+#deprecated
 pub fn PDFAnnotationTextWidget::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
 pub fn[S : @Objc2Runtime.ObjCObject] PDFAnnotationTextWidget::cast(S) -> Self?
+#deprecated
 pub fn PDFAnnotationTextWidget::class() -> @Objc2Runtime.Class
+#deprecated
 pub fn PDFAnnotationTextWidget::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+#deprecated
 pub fn PDFAnnotationTextWidget::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+#deprecated
 pub fn PDFAnnotationTextWidget::conforms_to_protocol(@Foundation.NSObject) -> Bool
+#deprecated
 pub fn PDFAnnotationTextWidget::debug_description() -> String?
+#deprecated
 pub fn PDFAnnotationTextWidget::description() -> String?
 pub fn PDFAnnotationTextWidget::equal(Self, Self) -> Bool
+#deprecated
 pub fn PDFAnnotationTextWidget::field_name(Self) -> String?
+#deprecated
 pub fn PDFAnnotationTextWidget::font(Self) -> @AppKit.NSFont?
+#deprecated
 pub fn PDFAnnotationTextWidget::font_color(Self) -> @AppKit.NSColor?
 pub fn PDFAnnotationTextWidget::from_object(@Objc2Runtime.Object) -> Self
+#deprecated
 pub fn PDFAnnotationTextWidget::hash() -> UInt64
 pub fn PDFAnnotationTextWidget::hash_combine(Self, Hasher) -> Unit
+#deprecated
 pub fn PDFAnnotationTextWidget::init(Self) -> Self
+#deprecated
 pub fn PDFAnnotationTextWidget::init_with_bounds(Self, @CoreFoundation.CGRect) -> Self
+#deprecated
 pub fn[S : @Foundation.ToNSString] PDFAnnotationTextWidget::init_with_bounds_for_type(Self, @CoreFoundation.CGRect, S, with_properties? : @Foundation.NSDictionary) -> Self
+#deprecated
 pub fn PDFAnnotationTextWidget::init_with_dictionary(Self, @Foundation.NSDictionary, for_page? : PDFPage) -> Self
+#deprecated
 pub fn PDFAnnotationTextWidget::initialize() -> Unit
+#deprecated
 pub fn PDFAnnotationTextWidget::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+#deprecated
 pub fn PDFAnnotationTextWidget::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+#deprecated
 pub fn PDFAnnotationTextWidget::is_multiline(Self) -> Bool
+#deprecated
 pub fn PDFAnnotationTextWidget::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+#deprecated
 pub fn[S : @Foundation.ToNSString] PDFAnnotationTextWidget::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+#deprecated
 pub fn[S : @Foundation.ToNSString] PDFAnnotationTextWidget::line_style_from_name(S) -> PDFLineStyle
+#deprecated
 pub fn PDFAnnotationTextWidget::load() -> Unit
+#deprecated
 pub fn PDFAnnotationTextWidget::maximum_length(Self) -> UInt64
+#deprecated
 pub fn PDFAnnotationTextWidget::name_for_line_style(PDFLineStyle) -> String
+#deprecated
 pub fn PDFAnnotationTextWidget::new() -> Self
+#deprecated
 pub fn PDFAnnotationTextWidget::new_with_bounds(@CoreFoundation.CGRect) -> Self
 pub fn[S : @Foundation.ToNSString] PDFAnnotationTextWidget::new_with_bounds_for_type(@CoreFoundation.CGRect, S, with_properties? : @Foundation.NSDictionary) -> Self
 pub fn PDFAnnotationTextWidget::new_with_dictionary(@Foundation.NSDictionary, for_page? : PDFPage) -> Self
 pub fn PDFAnnotationTextWidget::not_equal(Self, Self) -> Bool
 pub fn PDFAnnotationTextWidget::output(Self, &Logger) -> Unit
+#deprecated
 pub fn PDFAnnotationTextWidget::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+#deprecated
 pub fn PDFAnnotationTextWidget::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+#deprecated
 pub fn PDFAnnotationTextWidget::rotation(Self) -> Int64
+#deprecated
 pub fn PDFAnnotationTextWidget::set_alignment(Self, @AppKit.NSTextAlignment) -> Unit
+#deprecated
 pub fn PDFAnnotationTextWidget::set_attributed_string_value(Self, @Foundation.NSAttributedString) -> Unit
+#deprecated
 pub fn PDFAnnotationTextWidget::set_background_color(Self, @AppKit.NSColor) -> Unit
+#deprecated
 pub fn[S : @Foundation.ToNSString] PDFAnnotationTextWidget::set_field_name(Self, S) -> Unit
+#deprecated
 pub fn PDFAnnotationTextWidget::set_font(Self, @AppKit.NSFont) -> Unit
+#deprecated
 pub fn PDFAnnotationTextWidget::set_font_color(Self, @AppKit.NSColor) -> Unit
+#deprecated
 pub fn PDFAnnotationTextWidget::set_is_multiline(Self, Bool) -> Unit
+#deprecated
 pub fn[S : @Foundation.ToNSString] PDFAnnotationTextWidget::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+#deprecated
 pub fn PDFAnnotationTextWidget::set_maximum_length(Self, UInt64) -> Unit
+#deprecated
 pub fn PDFAnnotationTextWidget::set_rotation(Self, Int32) -> Unit
+#deprecated
 pub fn[S : @Foundation.ToNSString] PDFAnnotationTextWidget::set_string_value(Self, S) -> Unit
+#deprecated
 pub fn PDFAnnotationTextWidget::set_version(Int64) -> Unit
 pub fn PDFAnnotationTextWidget::static_class() -> @Objc2Runtime.Class?
+#deprecated
 pub fn PDFAnnotationTextWidget::string_value(Self) -> String?
+#deprecated
 pub fn PDFAnnotationTextWidget::superclass() -> @Objc2Runtime.Class
 pub fn PDFAnnotationTextWidget::tap(Self, (Self) -> Unit) -> Self
 pub fn PDFAnnotationTextWidget::to_string(Self) -> String
+#deprecated
 pub fn PDFAnnotationTextWidget::use_stored_accessor() -> Bool
+#deprecated
 pub fn PDFAnnotationTextWidget::version() -> Int64
 pub impl Eq for PDFAnnotationTextWidget
 pub impl Hash for PDFAnnotationTextWidget
@@ -2289,6 +2815,7 @@ pub fn PDFDocumentDelegate::adopt(@Objc2Runtime.NullableObject) -> Self?
 pub fn PDFDocumentDelegate::as_object(Self) -> @Objc2Runtime.Object
 pub fn PDFDocumentDelegate::as_pdfdocumentdelegate(Self) -> Self
 pub fn[S : @Objc2Runtime.ObjCObject] PDFDocumentDelegate::cast(S) -> Self?
+#deprecated
 pub fn PDFDocumentDelegate::class_for_annotation_class(Self, @Objc2Runtime.Class) -> @Objc2Runtime.Class
 pub fn[S : @Foundation.ToNSString] PDFDocumentDelegate::class_for_annotation_type(Self, S) -> @Objc2Runtime.Class
 pub fn PDFDocumentDelegate::class_for_page(Self) -> @Objc2Runtime.Class
@@ -2504,6 +3031,7 @@ pub fn PDFPage::debug_description() -> String?
 pub fn PDFPage::description() -> String?
 pub fn PDFPage::displays_annotations(Self) -> Bool
 pub fn PDFPage::document(Self) -> PDFDocument?
+#deprecated
 pub fn PDFPage::draw_with_box(Self, PDFDisplayBox) -> Unit
 pub fn PDFPage::draw_with_box_to_context(Self, PDFDisplayBox, @CoreGraphics.CGContext) -> Unit
 pub fn PDFPage::equal(Self, Self) -> Bool
@@ -2549,6 +3077,7 @@ pub fn PDFPage::tap(Self, (Self) -> Unit) -> Self
 pub fn PDFPage::thumbnail_of_size(Self, @CoreFoundation.CGSize, for_box~ : PDFDisplayBox) -> @Foundation.NSObject
 pub fn PDFPage::to_string(Self) -> String
 pub fn PDFPage::transform_context(Self, @CoreGraphics.CGContext, for_box~ : PDFDisplayBox) -> Unit
+#deprecated
 pub fn PDFPage::transform_context_for_box_2(Self, PDFDisplayBox) -> Unit
 pub fn PDFPage::transform_for_box(Self, PDFDisplayBox) -> @CoreFoundation.CGAffineTransform
 pub fn PDFPage::use_stored_accessor() -> Bool
@@ -2842,6 +3371,7 @@ pub fn PDFView::adopt(@Objc2Runtime.NullableObject) -> Self?
 pub fn PDFView::alloc() -> Self
 pub fn PDFView::alloc_on_main(@Objc2Runtime.MainThreadMarker) -> Self
 pub fn[S : @Foundation.ToNSString] PDFView::allowed_classes_for_restorable_state_key_path(S) -> @Foundation.NSArray
+#deprecated
 pub fn PDFView::allows_dragging(Self) -> Bool
 pub fn PDFView::annotations_changed_on_page(Self, PDFPage) -> Unit
 pub fn PDFView::area_of_interest_for_mouse(Self, @Foundation.NSObject) -> @Objc2Runtime.Bitflags[PDFAreaOfInterest]
@@ -2898,10 +3428,13 @@ pub fn PDFView::displays_page_breaks(Self) -> Bool
 pub fn PDFView::displays_rtl(Self) -> Bool
 pub fn PDFView::document(Self) -> PDFDocument?
 pub fn PDFView::document_view(Self) -> @Foundation.NSObject?
+#deprecated
 pub fn PDFView::draw_page(Self, PDFPage) -> Unit
+#deprecated
 pub fn PDFView::draw_page_post(Self, PDFPage) -> Unit
 pub fn PDFView::draw_page_post_to_context(Self, PDFPage, @CoreGraphics.CGContext) -> Unit
 pub fn PDFView::draw_page_to_context(Self, PDFPage, @CoreGraphics.CGContext) -> Unit
+#deprecated
 pub fn PDFView::enable_data_detectors(Self) -> Bool
 pub fn PDFView::enable_page_shadows(Self, Bool) -> Unit
 pub fn PDFView::equal(Self, Self) -> Bool
@@ -2918,6 +3451,7 @@ pub fn PDFView::go_to_page(Self, PDFPage) -> Unit
 pub fn PDFView::go_to_previous_page(Self, sender? : @Foundation.NSObject) -> Unit
 pub fn PDFView::go_to_rect(Self, @CoreFoundation.CGRect, on_page~ : PDFPage) -> Unit
 pub fn PDFView::go_to_selection(Self, PDFSelection) -> Unit
+#deprecated
 pub fn PDFView::greeking_threshold(Self) -> Double
 pub fn PDFView::hash() -> UInt64
 pub fn PDFView::hash_combine(Self, Hasher) -> Unit
@@ -2963,6 +3497,7 @@ pub fn PDFView::scale_factor_for_size_to_fit(Self) -> Double
 pub fn PDFView::scroll_selection_to_visible(Self, sender? : @Foundation.NSObject) -> Unit
 pub fn PDFView::select_all(Self, sender? : @Foundation.NSObject) -> Unit
 pub fn PDFView::set_accepts_dragged_files(Self, Bool) -> Unit
+#deprecated
 pub fn PDFView::set_allows_dragging(Self, Bool) -> Unit
 pub fn PDFView::set_auto_scales(Self, Bool) -> Unit
 pub fn PDFView::set_background_color(Self, @Foundation.NSObject) -> Unit
@@ -2977,8 +3512,10 @@ pub fn PDFView::set_displays_as_book(Self, Bool) -> Unit
 pub fn PDFView::set_displays_page_breaks(Self, Bool) -> Unit
 pub fn PDFView::set_displays_rtl(Self, Bool) -> Unit
 pub fn PDFView::set_document(Self, PDFDocument?) -> Unit
+#deprecated
 pub fn PDFView::set_enable_data_detectors(Self, Bool) -> Unit
 pub fn PDFView::set_find_interaction_enabled(Self, Bool) -> Unit
+#deprecated
 pub fn PDFView::set_greeking_threshold(Self, Double) -> Unit
 pub fn PDFView::set_highlighted_selections(Self, @Foundation.NSArrayOf[PDFSelection]?) -> Unit
 pub fn PDFView::set_in_markup_mode(Self, Bool) -> Unit
@@ -2989,12 +3526,16 @@ pub fn PDFView::set_min_scale_factor(Self, Double) -> Unit
 pub fn PDFView::set_page_break_margins(Self, @Foundation.NSEdgeInsets) -> Unit
 pub fn PDFView::set_page_overlay_view_provider(Self, PDFPageOverlayViewProvider?) -> Unit
 pub fn PDFView::set_scale_factor(Self, Double) -> Unit
+#deprecated
 pub fn PDFView::set_should_anti_alias(Self, Bool) -> Unit
 pub fn PDFView::set_version(Int64) -> Unit
+#deprecated
 pub fn PDFView::should_anti_alias(Self) -> Bool
 pub fn PDFView::static_class() -> @Objc2Runtime.Class?
 pub fn PDFView::superclass() -> @Objc2Runtime.Class
+#deprecated
 pub fn PDFView::take_background_color_from(Self, @Foundation.NSObject) -> Unit
+#deprecated
 pub fn PDFView::take_password_from(Self, @Foundation.NSObject) -> Unit
 pub fn PDFView::tap(Self, (Self) -> Unit) -> Self
 pub fn PDFView::to_string(Self) -> String

@@ -1,1 +1,0 @@
-../generated/Accounts/accounts.generated.mbt

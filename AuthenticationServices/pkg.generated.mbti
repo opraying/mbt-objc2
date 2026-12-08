@@ -2220,6 +2220,7 @@ pub fn ASAuthorizationProviderExtensionLoginManager::is_user_registered(Self) ->
 pub fn[S : @Foundation.ToNSString] ASAuthorizationProviderExtensionLoginManager::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
 pub fn ASAuthorizationProviderExtensionLoginManager::load() -> Unit
 pub fn ASAuthorizationProviderExtensionLoginManager::login_configuration(Self) -> ASAuthorizationProviderExtensionLoginConfiguration?
+#deprecated
 pub fn ASAuthorizationProviderExtensionLoginManager::login_user_name(Self) -> String?
 pub fn ASAuthorizationProviderExtensionLoginManager::not_equal(Self, Self) -> Bool
 pub fn ASAuthorizationProviderExtensionLoginManager::output(Self, &Logger) -> Unit
@@ -2236,6 +2237,7 @@ pub fn ASAuthorizationProviderExtensionLoginManager::save_certificate(Self, @Sec
 pub fn ASAuthorizationProviderExtensionLoginManager::save_login_configuration(Self, ASAuthorizationProviderExtensionLoginConfiguration) -> Unit raise @Objc2Runtime.CocoaError
 pub fn ASAuthorizationProviderExtensionLoginManager::save_user_login_configuration(Self, ASAuthorizationProviderExtensionUserLoginConfiguration) -> Unit raise @Objc2Runtime.CocoaError
 pub fn[S : @Foundation.ToNSString] ASAuthorizationProviderExtensionLoginManager::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+#deprecated
 pub fn ASAuthorizationProviderExtensionLoginManager::set_login_user_name(Self, @Foundation.NSString?) -> Unit
 pub fn ASAuthorizationProviderExtensionLoginManager::set_sso_tokens(Self, @Foundation.NSDictionary?) -> Unit
 pub fn ASAuthorizationProviderExtensionLoginManager::set_version(Int64) -> Unit
@@ -4344,13 +4346,17 @@ pub fn ASCredentialIdentityStore::output(Self, &Logger) -> Unit
 pub fn ASCredentialIdentityStore::remove_all_credential_identities(Self, (Bool, @Objc2Runtime.CocoaError?) -> Unit) -> Unit
 pub async fn ASCredentialIdentityStore::remove_all_credential_identities_async(Self) -> Bool raise @Objc2Runtime.CocoaError
 pub fn ASCredentialIdentityStore::remove_all_credential_identities_raw(Self, @Objc2Runtime.Block) -> Unit
+#deprecated
 pub fn ASCredentialIdentityStore::remove_credential_identities(Self, @Foundation.NSArrayOf[ASPasswordCredentialIdentity], (Bool, @Objc2Runtime.CocoaError?) -> Unit) -> Unit
+#deprecated
 pub async fn ASCredentialIdentityStore::remove_credential_identities_async(Self, @Foundation.NSArrayOf[ASPasswordCredentialIdentity]) -> Bool raise @Objc2Runtime.CocoaError
 pub fn ASCredentialIdentityStore::remove_credential_identities_raw(Self, @Foundation.NSArrayOf[ASPasswordCredentialIdentity], @Objc2Runtime.Block) -> Unit
 pub fn ASCredentialIdentityStore::remove_credential_identity_entries(Self, @Foundation.NSArrayOf[ASCredentialIdentity], (Bool, @Objc2Runtime.CocoaError?) -> Unit) -> Unit
 pub async fn ASCredentialIdentityStore::remove_credential_identity_entries_async(Self, @Foundation.NSArrayOf[ASCredentialIdentity]) -> Bool raise @Objc2Runtime.CocoaError
 pub fn ASCredentialIdentityStore::remove_credential_identity_entries_raw(Self, @Foundation.NSArrayOf[ASCredentialIdentity], @Objc2Runtime.Block) -> Unit
+#deprecated
 pub fn ASCredentialIdentityStore::replace_credential_identities_with_identities(Self, @Foundation.NSArrayOf[ASPasswordCredentialIdentity], (Bool, @Objc2Runtime.CocoaError?) -> Unit) -> Unit
+#deprecated
 pub async fn ASCredentialIdentityStore::replace_credential_identities_with_identities_async(Self, @Foundation.NSArrayOf[ASPasswordCredentialIdentity]) -> Bool raise @Objc2Runtime.CocoaError
 pub fn ASCredentialIdentityStore::replace_credential_identities_with_identities_raw(Self, @Foundation.NSArrayOf[ASPasswordCredentialIdentity], @Objc2Runtime.Block) -> Unit
 pub fn ASCredentialIdentityStore::replace_credential_identity_entries(Self, @Foundation.NSArrayOf[ASCredentialIdentity], (Bool, @Objc2Runtime.CocoaError?) -> Unit) -> Unit
@@ -4358,7 +4364,9 @@ pub async fn ASCredentialIdentityStore::replace_credential_identity_entries_asyn
 pub fn ASCredentialIdentityStore::replace_credential_identity_entries_raw(Self, @Foundation.NSArrayOf[ASCredentialIdentity], @Objc2Runtime.Block) -> Unit
 pub fn ASCredentialIdentityStore::resolve_class_method(@Objc2Runtime.Sel) -> Bool
 pub fn ASCredentialIdentityStore::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+#deprecated
 pub fn ASCredentialIdentityStore::save_credential_identities(Self, @Foundation.NSArrayOf[ASPasswordCredentialIdentity], (Bool, @Objc2Runtime.CocoaError?) -> Unit) -> Unit
+#deprecated
 pub async fn ASCredentialIdentityStore::save_credential_identities_async(Self, @Foundation.NSArrayOf[ASPasswordCredentialIdentity]) -> Bool raise @Objc2Runtime.CocoaError
 pub fn ASCredentialIdentityStore::save_credential_identities_raw(Self, @Foundation.NSArrayOf[ASPasswordCredentialIdentity], @Objc2Runtime.Block) -> Unit
 pub fn ASCredentialIdentityStore::save_credential_identity_entries(Self, @Foundation.NSArrayOf[ASCredentialIdentity], (Bool, @Objc2Runtime.CocoaError?) -> Unit) -> Unit
@@ -4600,10 +4608,12 @@ pub fn ASCredentialProviderViewController::prepare_interface_for_save_password_r
 pub fn ASCredentialProviderViewController::prepare_interface_for_save_password_request_available() -> Bool
 pub fn ASCredentialProviderViewController::prepare_interface_for_user_choosing_text_to_insert(Self) -> Unit raise @Objc2Runtime.CocoaError
 pub fn ASCredentialProviderViewController::prepare_interface_for_user_choosing_text_to_insert_available() -> Bool
+#deprecated
 pub fn ASCredentialProviderViewController::prepare_interface_to_provide_credential_for_identity(Self, ASPasswordCredentialIdentity) -> Unit
 pub fn ASCredentialProviderViewController::prepare_interface_to_provide_credential_for_request(Self, ASCredentialRequest) -> Unit
 pub fn ASCredentialProviderViewController::prepare_one_time_code_credential_list_for_service_identifiers(Self, @Foundation.NSArrayOf[ASCredentialServiceIdentifier]) -> Unit raise @Objc2Runtime.CocoaError
 pub fn ASCredentialProviderViewController::prepare_one_time_code_credential_list_for_service_identifiers_available() -> Bool
+#deprecated
 pub fn ASCredentialProviderViewController::provide_credential_without_user_interaction_for_identity(Self, ASPasswordCredentialIdentity) -> Unit
 pub fn ASCredentialProviderViewController::provide_credential_without_user_interaction_for_request(Self, ASCredentialRequest) -> Unit
 pub fn[S : @Foundation.ToNSString] ASCredentialProviderViewController::report_all_accepted_public_key_credentials_for_relying_party(Self, S, user_handle~ : @Foundation.NSData, accepted_credential_ids~ : @Foundation.NSArrayOf[@Foundation.NSData]) -> Unit

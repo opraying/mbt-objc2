@@ -1349,52 +1349,82 @@ pub impl @Foundation.IsNSObject for MLModelAsset
 pub impl @Objc2Runtime.ObjCObject for MLModelAsset
 
 pub struct MLModelCollection(@Objc2Runtime.Object)
+#deprecated
 pub fn MLModelCollection::access_instance_variables_directly() -> Bool
 pub fn MLModelCollection::adopt(@Objc2Runtime.NullableObject) -> Self?
+#deprecated
 pub fn MLModelCollection::alloc() -> Self
 pub fn MLModelCollection::as_mlmodelcollection(Self) -> Self
 pub fn MLModelCollection::as_nsobject(Self) -> @Foundation.NSObject
 pub fn MLModelCollection::as_object(Self) -> @Objc2Runtime.Object
+#deprecated
 pub fn[S : @Foundation.ToNSString] MLModelCollection::automatically_notifies_observers_for_key(S) -> Bool
+#deprecated
 pub fn[S : @Foundation.ToNSString] MLModelCollection::begin_accessing_model_collection_with_identifier(S, (Self?, @Objc2Runtime.CocoaError?) -> Unit) -> @Foundation.NSProgress
 pub async fn[S : @Foundation.ToNSString] MLModelCollection::begin_accessing_model_collection_with_identifier_async(S) -> Self? raise @Objc2Runtime.CocoaError
 pub fn[S : @Foundation.ToNSString] MLModelCollection::begin_accessing_model_collection_with_identifier_raw(S, @Objc2Runtime.Block) -> @Foundation.NSProgress
+#deprecated
 pub fn MLModelCollection::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+#deprecated
 pub fn MLModelCollection::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
 pub fn[S : @Objc2Runtime.ObjCObject] MLModelCollection::cast(S) -> Self?
+#deprecated
 pub fn MLModelCollection::class() -> @Objc2Runtime.Class
+#deprecated
 pub fn MLModelCollection::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+#deprecated
 pub fn MLModelCollection::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+#deprecated
 pub fn MLModelCollection::conforms_to_protocol(@Foundation.NSObject) -> Bool
+#deprecated
 pub fn MLModelCollection::debug_description() -> String?
+#deprecated
 pub fn MLModelCollection::deployment_id(Self) -> String
+#deprecated
 pub fn MLModelCollection::description() -> String?
+#deprecated
 pub fn[S : @Foundation.ToNSString] MLModelCollection::end_accessing_model_collection_with_identifier(S, (Bool, @Objc2Runtime.CocoaError?) -> Unit) -> Unit
 pub async fn[S : @Foundation.ToNSString] MLModelCollection::end_accessing_model_collection_with_identifier_async(S) -> Bool raise @Objc2Runtime.CocoaError
 pub fn[S : @Foundation.ToNSString] MLModelCollection::end_accessing_model_collection_with_identifier_raw(S, @Objc2Runtime.Block) -> Unit
+#deprecated
 pub fn MLModelCollection::entries(Self) -> @Foundation.NSDictionaryOf[@Foundation.NSString, MLModelCollectionEntry]
 pub fn MLModelCollection::equal(Self, Self) -> Bool
 pub fn MLModelCollection::from_object(@Objc2Runtime.Object) -> Self
+#deprecated
 pub fn MLModelCollection::hash() -> UInt64
 pub fn MLModelCollection::hash_combine(Self, Hasher) -> Unit
+#deprecated
 pub fn MLModelCollection::identifier(Self) -> String
+#deprecated
 pub fn MLModelCollection::initialize() -> Unit
+#deprecated
 pub fn MLModelCollection::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+#deprecated
 pub fn MLModelCollection::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+#deprecated
 pub fn MLModelCollection::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+#deprecated
 pub fn[S : @Foundation.ToNSString] MLModelCollection::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+#deprecated
 pub fn MLModelCollection::load() -> Unit
 pub fn MLModelCollection::not_equal(Self, Self) -> Bool
 pub fn MLModelCollection::output(Self, &Logger) -> Unit
+#deprecated
 pub fn MLModelCollection::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+#deprecated
 pub fn MLModelCollection::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+#deprecated
 pub fn[S : @Foundation.ToNSString] MLModelCollection::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+#deprecated
 pub fn MLModelCollection::set_version(Int64) -> Unit
 pub fn MLModelCollection::static_class() -> @Objc2Runtime.Class?
+#deprecated
 pub fn MLModelCollection::superclass() -> @Objc2Runtime.Class
 pub fn MLModelCollection::tap(Self, (Self) -> Unit) -> Self
 pub fn MLModelCollection::to_string(Self) -> String
+#deprecated
 pub fn MLModelCollection::use_stored_accessor() -> Bool
+#deprecated
 pub fn MLModelCollection::version() -> Int64
 pub impl Eq for MLModelCollection
 pub impl Hash for MLModelCollection
@@ -1404,46 +1434,74 @@ pub impl @Foundation.IsNSObject for MLModelCollection
 pub impl @Objc2Runtime.ObjCObject for MLModelCollection
 
 pub struct MLModelCollectionEntry(@Objc2Runtime.Object)
+#deprecated
 pub fn MLModelCollectionEntry::access_instance_variables_directly() -> Bool
 pub fn MLModelCollectionEntry::adopt(@Objc2Runtime.NullableObject) -> Self?
+#deprecated
 pub fn MLModelCollectionEntry::alloc() -> Self
 pub fn MLModelCollectionEntry::as_mlmodelcollectionentry(Self) -> Self
 pub fn MLModelCollectionEntry::as_nsobject(Self) -> @Foundation.NSObject
 pub fn MLModelCollectionEntry::as_object(Self) -> @Objc2Runtime.Object
+#deprecated
 pub fn[S : @Foundation.ToNSString] MLModelCollectionEntry::automatically_notifies_observers_for_key(S) -> Bool
+#deprecated
 pub fn MLModelCollectionEntry::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+#deprecated
 pub fn MLModelCollectionEntry::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
 pub fn[S : @Objc2Runtime.ObjCObject] MLModelCollectionEntry::cast(S) -> Self?
+#deprecated
 pub fn MLModelCollectionEntry::class() -> @Objc2Runtime.Class
+#deprecated
 pub fn MLModelCollectionEntry::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+#deprecated
 pub fn MLModelCollectionEntry::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+#deprecated
 pub fn MLModelCollectionEntry::conforms_to_protocol(@Foundation.NSObject) -> Bool
+#deprecated
 pub fn MLModelCollectionEntry::debug_description() -> String?
+#deprecated
 pub fn MLModelCollectionEntry::description() -> String?
 pub fn MLModelCollectionEntry::equal(Self, Self) -> Bool
 pub fn MLModelCollectionEntry::from_object(@Objc2Runtime.Object) -> Self
+#deprecated
 pub fn MLModelCollectionEntry::hash() -> UInt64
 pub fn MLModelCollectionEntry::hash_combine(Self, Hasher) -> Unit
+#deprecated
 pub fn MLModelCollectionEntry::initialize() -> Unit
+#deprecated
 pub fn MLModelCollectionEntry::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+#deprecated
 pub fn MLModelCollectionEntry::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+#deprecated
 pub fn MLModelCollectionEntry::is_equal_to_model_collection_entry(Self, Self) -> Bool
+#deprecated
 pub fn MLModelCollectionEntry::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+#deprecated
 pub fn[S : @Foundation.ToNSString] MLModelCollectionEntry::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+#deprecated
 pub fn MLModelCollectionEntry::load() -> Unit
+#deprecated
 pub fn MLModelCollectionEntry::model_identifier(Self) -> String
+#deprecated
 pub fn MLModelCollectionEntry::model_url(Self) -> @Foundation.NSURL
 pub fn MLModelCollectionEntry::not_equal(Self, Self) -> Bool
 pub fn MLModelCollectionEntry::output(Self, &Logger) -> Unit
+#deprecated
 pub fn MLModelCollectionEntry::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+#deprecated
 pub fn MLModelCollectionEntry::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+#deprecated
 pub fn[S : @Foundation.ToNSString] MLModelCollectionEntry::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+#deprecated
 pub fn MLModelCollectionEntry::set_version(Int64) -> Unit
 pub fn MLModelCollectionEntry::static_class() -> @Objc2Runtime.Class?
+#deprecated
 pub fn MLModelCollectionEntry::superclass() -> @Objc2Runtime.Class
 pub fn MLModelCollectionEntry::tap(Self, (Self) -> Unit) -> Self
 pub fn MLModelCollectionEntry::to_string(Self) -> String
+#deprecated
 pub fn MLModelCollectionEntry::use_stored_accessor() -> Bool
+#deprecated
 pub fn MLModelCollectionEntry::version() -> Int64
 pub impl Eq for MLModelCollectionEntry
 pub impl Hash for MLModelCollectionEntry
@@ -3174,6 +3232,7 @@ pub fn MLPredictionOptions::resolve_class_method(@Objc2Runtime.Sel) -> Bool
 pub fn MLPredictionOptions::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
 pub fn[S : @Foundation.ToNSString] MLPredictionOptions::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
 pub fn MLPredictionOptions::set_output_backings(Self, @Foundation.NSDictionary) -> Unit
+#deprecated
 pub fn MLPredictionOptions::set_uses_cpu_only(Self, Bool) -> Unit
 pub fn MLPredictionOptions::set_version(Int64) -> Unit
 pub fn MLPredictionOptions::static_class() -> @Objc2Runtime.Class?
@@ -3181,6 +3240,7 @@ pub fn MLPredictionOptions::superclass() -> @Objc2Runtime.Class
 pub fn MLPredictionOptions::tap(Self, (Self) -> Unit) -> Self
 pub fn MLPredictionOptions::to_string(Self) -> String
 pub fn MLPredictionOptions::use_stored_accessor() -> Bool
+#deprecated
 pub fn MLPredictionOptions::uses_cpu_only(Self) -> Bool
 pub fn MLPredictionOptions::version() -> Int64
 pub impl Eq for MLPredictionOptions

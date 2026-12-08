@@ -157,6 +157,7 @@ pub fn[S : @CoreFoundation.AsCFDictionary] io_bluetooth_add_sco_audio_device(IOB
 
 pub fn io_bluetooth_add_sco_audio_device_available() -> Bool
 
+#deprecated
 pub fn[S : @CoreFoundation.AsCFDictionary] io_bluetooth_add_sco_audio_device_status(IOBluetoothDeviceRef, S) -> Int32
 
 pub fn io_bluetooth_find_number_of_registry_entries_of_class_name(String) -> Int64 raise @Objc2Runtime.CocoaError
@@ -237,12 +238,16 @@ pub fn io_bluetooth_number_of_pointing_hid_devices() -> Int64
 
 pub fn io_bluetooth_number_of_tablet_hid_devices() -> Int64
 
+#deprecated
 pub fn io_bluetooth_obex_session_create_with_incoming_io_bluetooth_rfcomm_channel(IOBluetoothRFCOMMChannelRef, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> OBEXSessionRef
 
+#deprecated
 pub fn io_bluetooth_obex_session_create_with_io_bluetooth_device_ref_and_channel_number(IOBluetoothDeviceRef, Int32) -> OBEXSessionRef
 
+#deprecated
 pub fn io_bluetooth_obex_session_create_with_io_bluetooth_sdp_service_record_ref(IOBluetoothSDPServiceRecordRef) -> OBEXSessionRef
 
+#deprecated
 pub fn io_bluetooth_obex_session_open_transport_connection(OBEXSessionRef, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> Int32
 
 pub fn io_bluetooth_pdu_encoding() -> String?
@@ -269,6 +274,7 @@ pub fn io_bluetooth_remove_sco_audio_device(IOBluetoothDeviceRef) -> Unit raise
 
 pub fn io_bluetooth_remove_sco_audio_device_available() -> Bool
 
+#deprecated
 pub fn io_bluetooth_remove_sco_audio_device_status(IOBluetoothDeviceRef) -> Int32
 
 pub fn io_bluetooth_user_notification_unregister(IOBluetoothUserNotificationRef) -> Unit
@@ -4295,6 +4301,7 @@ pub fn ns_mutable_dictionary_dictionary_with_obex_headers_data_headers_data_size
 
 pub fn ns_mutable_dictionary_get_header_bytes(@Foundation.NSMutableDictionary) -> @Foundation.NSMutableData?
 
+#deprecated
 pub fn ns_mutable_dictionary_with_obex_headers_data_headers_data_size(Bytes, UInt64) -> @Foundation.NSMutableDictionary?
 
 pub fn ns_object_file_transfer_services_abort_complete_error(@Foundation.NSObject, OBEXFileTransferServices, Int32) -> Unit
@@ -4321,16 +4328,20 @@ pub fn ns_object_file_transfer_services_send_file_complete_error(@Foundation.NSO
 
 pub fn ns_object_file_transfer_services_send_file_progress_transfer_progress(@Foundation.NSObject, OBEXFileTransferServices, @Foundation.NSDictionary) -> Unit
 
+#deprecated
 pub fn ns_object_get_l2_cap_channel_ref(@Foundation.NSObject) -> IOBluetoothL2CAPChannelRef
 
 pub fn ns_object_read_link_quality_for_device_complete_device_info_error(@Foundation.NSObject, @Foundation.NSObject, IOBluetoothDevice, Int32) -> (UInt16, Byte)
 
 pub fn ns_object_read_rssi_for_device_complete_device_info_error(@Foundation.NSObject, @Foundation.NSObject, IOBluetoothDevice, Int32) -> (UInt16, Int32)
 
+#deprecated
 pub fn ns_object_register_incoming_data_listener_ref_con(@Foundation.NSObject, @Objc2Runtime.Ptr, Bytes) -> Int32
 
+#deprecated
 pub fn ns_object_with_l2_cap_channel_ref(IOBluetoothL2CAPChannelRef) -> IOBluetoothL2CAPChannel?
 
+#deprecated
 pub fn ns_object_write_length(@Foundation.NSObject, Bytes, UInt16) -> Int32
 
 pub fn null_iobluetoothdeviceref() -> IOBluetoothDeviceRef
@@ -4415,10 +4426,12 @@ pub fn obex_add_who_header(Bytes, UInt32, @CoreFoundation.CFMutableDictionary) -
 
 pub fn obex_add_who_header_available() -> Bool
 
+#deprecated
 pub fn obex_create_v_card(@Objc2Runtime.Ptr, UInt32, @Objc2Runtime.Ptr, UInt32, @Objc2Runtime.Ptr, UInt32, @Objc2Runtime.Ptr, UInt32, @Objc2Runtime.Ptr, UInt32, @Objc2Runtime.Ptr, UInt32, @Objc2Runtime.Ptr, UInt32, @Objc2Runtime.Ptr, UInt32, @Objc2Runtime.Ptr, UInt32, @Objc2Runtime.Ptr, UInt32, @Objc2Runtime.Ptr, UInt32, @Objc2Runtime.Ptr, UInt32, @Objc2Runtime.Ptr, UInt32, @Objc2Runtime.Ptr, UInt32) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFData]? raise @Objc2Runtime.CocoaError
 
 pub fn obex_create_v_card_available() -> Bool
 
+#deprecated
 pub fn obex_create_v_event(Bytes, UInt32, Bytes, UInt32, Bytes, UInt32, Bytes, UInt32, Bytes, UInt32, Bytes, UInt32, Bytes, UInt32, Bytes, UInt32, Bytes, UInt32) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFData]? raise @Objc2Runtime.CocoaError
 
 pub fn obex_create_v_event_available() -> Bool
@@ -4429,72 +4442,90 @@ pub fn obex_get_headers_available() -> Bool
 
 pub fn[S : @CoreFoundation.AsCFDictionary] obex_headers_to_bytes(S) -> @CoreFoundation.CFMutableData
 
+#deprecated
 pub fn obex_session_abort(OBEXSessionRef, @Objc2Runtime.Ptr, UInt64, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> Int32 raise @Objc2Runtime.CocoaError
 
 pub fn obex_session_abort_available() -> Bool
 
+#deprecated
 pub fn obex_session_abort_response(OBEXSessionRef, Int32, @Objc2Runtime.Ptr, UInt64, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> Int32 raise @Objc2Runtime.CocoaError
 
 pub fn obex_session_abort_response_available() -> Bool
 
+#deprecated
 pub fn obex_session_connect(OBEXSessionRef, Int32, UInt16, @Objc2Runtime.Ptr, UInt64, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> Int32 raise @Objc2Runtime.CocoaError
 
 pub fn obex_session_connect_available() -> Bool
 
+#deprecated
 pub fn obex_session_connect_response(OBEXSessionRef, Int32, Int32, UInt16, @Objc2Runtime.Ptr, UInt64, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> Int32 raise @Objc2Runtime.CocoaError
 
 pub fn obex_session_connect_response_available() -> Bool
 
+#deprecated
 pub fn obex_session_delete(OBEXSessionRef) -> Int32
 
+#deprecated
 pub fn obex_session_disconnect(OBEXSessionRef, @Objc2Runtime.Ptr, UInt64, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> Int32 raise @Objc2Runtime.CocoaError
 
 pub fn obex_session_disconnect_available() -> Bool
 
+#deprecated
 pub fn obex_session_disconnect_response(OBEXSessionRef, Int32, @Objc2Runtime.Ptr, UInt64, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> Int32 raise @Objc2Runtime.CocoaError
 
 pub fn obex_session_disconnect_response_available() -> Bool
 
+#deprecated
 pub fn obex_session_get(OBEXSessionRef, Bool, Bytes, UInt64, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> Int32 raise @Objc2Runtime.CocoaError
 
 pub fn obex_session_get_available() -> Bool
 
+#deprecated
 pub fn obex_session_get_available_command_payload_length(OBEXSessionRef, Int32) -> (Int32, UInt16) raise @Objc2Runtime.CocoaError
 
 pub fn obex_session_get_available_command_payload_length_available() -> Bool
 
+#deprecated
 pub fn obex_session_get_available_command_response_payload_length(OBEXSessionRef, Int32) -> (Int32, UInt16) raise @Objc2Runtime.CocoaError
 
 pub fn obex_session_get_available_command_response_payload_length_available() -> Bool
 
+#deprecated
 pub fn obex_session_get_max_packet_length(OBEXSessionRef) -> (Int32, UInt16) raise @Objc2Runtime.CocoaError
 
 pub fn obex_session_get_max_packet_length_available() -> Bool
 
+#deprecated
 pub fn obex_session_get_response(OBEXSessionRef, Int32, @Objc2Runtime.Ptr, UInt64, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> Int32 raise @Objc2Runtime.CocoaError
 
 pub fn obex_session_get_response_available() -> Bool
 
+#deprecated
 pub fn obex_session_has_open_obex_connection(OBEXSessionRef) -> (Int32, Bool) raise @Objc2Runtime.CocoaError
 
 pub fn obex_session_has_open_obex_connection_available() -> Bool
 
+#deprecated
 pub fn obex_session_put(OBEXSessionRef, Bool, Bytes, UInt64, Bytes, UInt64, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> Int32 raise @Objc2Runtime.CocoaError
 
 pub fn obex_session_put_available() -> Bool
 
+#deprecated
 pub fn obex_session_put_response(OBEXSessionRef, Int32, @Objc2Runtime.Ptr, UInt64, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> Int32 raise @Objc2Runtime.CocoaError
 
 pub fn obex_session_put_response_available() -> Bool
 
+#deprecated
 pub fn obex_session_set_path(OBEXSessionRef, Int32, Int32, @Objc2Runtime.Ptr, UInt64, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> Int32 raise @Objc2Runtime.CocoaError
 
 pub fn obex_session_set_path_available() -> Bool
 
+#deprecated
 pub fn obex_session_set_path_response(OBEXSessionRef, Int32, @Objc2Runtime.Ptr, UInt64, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> Int32 raise @Objc2Runtime.CocoaError
 
 pub fn obex_session_set_path_response_available() -> Bool
 
+#deprecated
 pub fn obex_session_set_server_callback(OBEXSessionRef, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> Int32
 
 // Errors
@@ -6811,28 +6842,41 @@ pub fn IOBluetoothDevice::equal(Self, Self) -> Bool
 pub fn IOBluetoothDevice::favorite_devices() -> @Foundation.NSArray?
 pub fn IOBluetoothDevice::from_object(@Objc2Runtime.Object) -> Self
 pub fn IOBluetoothDevice::get_address(Self) -> @Objc2Runtime.Ptr
+#deprecated
 pub fn IOBluetoothDevice::get_address_string(Self) -> String?
+#deprecated
 pub fn IOBluetoothDevice::get_class_of_device(Self) -> UInt32
 pub fn IOBluetoothDevice::get_clock_offset(Self) -> UInt16
+#deprecated
 pub fn IOBluetoothDevice::get_connection_handle(Self) -> UInt16
+#deprecated
 pub fn IOBluetoothDevice::get_device_class_major(Self) -> BluetoothDeviceClassMajor
+#deprecated
 pub fn IOBluetoothDevice::get_device_class_minor(Self) -> BluetoothDeviceClassMinor
+#deprecated
 pub fn IOBluetoothDevice::get_device_ref(Self) -> IOBluetoothDeviceRef
 pub fn IOBluetoothDevice::get_encryption_mode(Self) -> Int32
 pub fn IOBluetoothDevice::get_last_inquiry_update(Self) -> @Foundation.NSDate?
+#deprecated
 pub fn IOBluetoothDevice::get_last_name_update(Self) -> @Foundation.NSDate?
 pub fn IOBluetoothDevice::get_last_services_update(Self) -> @Foundation.NSDate?
 pub fn IOBluetoothDevice::get_link_type(Self) -> Int32
+#deprecated
 pub fn IOBluetoothDevice::get_name(Self) -> String?
+#deprecated
 pub fn IOBluetoothDevice::get_name_or_address(Self) -> String?
 pub fn IOBluetoothDevice::get_page_scan_mode(Self) -> Int32
 pub fn IOBluetoothDevice::get_page_scan_period_mode(Self) -> Int32
 pub fn IOBluetoothDevice::get_page_scan_repetition_mode(Self) -> Int32
+#deprecated
 pub fn IOBluetoothDevice::get_service_class_major(Self) -> BluetoothServiceClassMajor
 pub fn IOBluetoothDevice::get_service_record_for_uuid(Self, IOBluetoothSDPUUID) -> IOBluetoothSDPServiceRecord?
+#deprecated
 pub fn IOBluetoothDevice::get_services(Self) -> @Foundation.NSArray?
+#deprecated
 pub fn IOBluetoothDevice::hands_free_audio_gateway_driver_id(Self) -> String?
 pub fn IOBluetoothDevice::hands_free_audio_gateway_service_record(Self) -> IOBluetoothSDPServiceRecord?
+#deprecated
 pub fn IOBluetoothDevice::hands_free_device_driver_id(Self) -> String?
 pub fn IOBluetoothDevice::hands_free_device_service_record(Self) -> IOBluetoothSDPServiceRecord?
 pub fn IOBluetoothDevice::hash() -> UInt64
@@ -6858,11 +6902,13 @@ pub fn IOBluetoothDevice::not_equal(Self, Self) -> Bool
 pub fn IOBluetoothDevice::open_connection(Self) -> Int32
 pub fn IOBluetoothDevice::open_connection_2(Self, @Foundation.NSObject) -> Int32
 pub fn IOBluetoothDevice::open_connection_with_page_timeout(Self, @Foundation.NSObject, UInt16, authentication_required~ : Bool) -> Int32
+#deprecated
 pub fn IOBluetoothDevice::open_l2_cap_channel(Self, UInt16, find_existing~ : Bool, new_channel~ : @Objc2Runtime.Out[IOBluetoothL2CAPChannel]) -> Int32
 pub fn IOBluetoothDevice::open_l2_cap_channel_async(Self, @Objc2Runtime.Out[IOBluetoothL2CAPChannel], with_psm~ : UInt16, delegate~ : @Foundation.NSObject) -> Int32
 pub fn IOBluetoothDevice::open_l2_cap_channel_async_with_psm(Self, @Objc2Runtime.Out[IOBluetoothL2CAPChannel], UInt16, with_configuration~ : @Foundation.NSDictionary, delegate~ : @Foundation.NSObject) -> Int32
 pub fn IOBluetoothDevice::open_l2_cap_channel_sync(Self, @Objc2Runtime.Out[IOBluetoothL2CAPChannel], with_psm~ : UInt16, delegate~ : @Foundation.NSObject) -> Int32
 pub fn IOBluetoothDevice::open_l2_cap_channel_sync_with_psm(Self, @Objc2Runtime.Out[IOBluetoothL2CAPChannel], UInt16, with_configuration~ : @Foundation.NSDictionary, delegate~ : @Foundation.NSObject) -> Int32
+#deprecated
 pub fn IOBluetoothDevice::open_rfcomm_channel(Self, Int32, channel~ : @Objc2Runtime.Out[IOBluetoothRFCOMMChannel]) -> Int32
 pub fn IOBluetoothDevice::open_rfcomm_channel_async(Self, @Objc2Runtime.Out[IOBluetoothRFCOMMChannel], with_channel_id~ : Int32, delegate~ : @Foundation.NSObject) -> Int32
 pub fn IOBluetoothDevice::open_rfcomm_channel_sync(Self, @Objc2Runtime.Out[IOBluetoothRFCOMMChannel], with_channel_id~ : Int32, delegate~ : @Foundation.NSObject) -> Int32
@@ -6895,7 +6941,9 @@ pub fn IOBluetoothDevice::tap(Self, (Self) -> Unit) -> Self
 pub fn IOBluetoothDevice::to_string(Self) -> String
 pub fn IOBluetoothDevice::use_stored_accessor() -> Bool
 pub fn IOBluetoothDevice::version() -> Int64
+#deprecated
 pub fn IOBluetoothDevice::with_address((Byte, Byte, Byte, Byte, Byte, Byte)) -> Self?
+#deprecated
 pub fn IOBluetoothDevice::with_device_ref(IOBluetoothDeviceRef) -> Self?
 pub impl Eq for IOBluetoothDevice
 pub impl Hash for IOBluetoothDevice
@@ -7691,12 +7739,19 @@ pub fn IOBluetoothL2CAPChannel::description() -> String?
 pub fn IOBluetoothL2CAPChannel::device(Self) -> IOBluetoothDevice?
 pub fn IOBluetoothL2CAPChannel::equal(Self, Self) -> Bool
 pub fn IOBluetoothL2CAPChannel::from_object(@Objc2Runtime.Object) -> Self
+#deprecated
 pub fn IOBluetoothL2CAPChannel::get_device(Self) -> IOBluetoothDevice?
+#deprecated
 pub fn IOBluetoothL2CAPChannel::get_incoming_mtu(Self) -> UInt16
+#deprecated
 pub fn IOBluetoothL2CAPChannel::get_local_channel_id(Self) -> UInt16
+#deprecated
 pub fn IOBluetoothL2CAPChannel::get_object_id(Self) -> UInt64
+#deprecated
 pub fn IOBluetoothL2CAPChannel::get_outgoing_mtu(Self) -> UInt16
+#deprecated
 pub fn IOBluetoothL2CAPChannel::get_psm(Self) -> UInt16
+#deprecated
 pub fn IOBluetoothL2CAPChannel::get_remote_channel_id(Self) -> UInt16
 pub fn IOBluetoothL2CAPChannel::hash() -> UInt64
 pub fn IOBluetoothL2CAPChannel::hash_combine(Self, Hasher) -> Unit
@@ -7992,8 +8047,10 @@ pub fn IOBluetoothRFCOMMChannel::use_stored_accessor() -> Bool
 pub fn IOBluetoothRFCOMMChannel::version() -> Int64
 pub fn IOBluetoothRFCOMMChannel::with_object_id(UInt64) -> Self?
 pub fn IOBluetoothRFCOMMChannel::with_rfcomm_channel_ref(IOBluetoothRFCOMMChannelRef) -> Self?
+#deprecated
 pub fn IOBluetoothRFCOMMChannel::write(Self, Bytes, length~ : UInt16, sleep~ : Bool) -> Int32
 pub fn IOBluetoothRFCOMMChannel::write_async(Self, Bytes, length~ : UInt16, refcon~ : Bytes) -> Int32
+#deprecated
 pub fn IOBluetoothRFCOMMChannel::write_simple(Self, Bytes, length~ : UInt16, sleep~ : Bool, bytes_sent~ : @ref.Ref[UInt32]) -> Int32
 pub fn IOBluetoothRFCOMMChannel::write_sync(Self, Bytes, length~ : UInt16) -> Int32
 pub impl Eq for IOBluetoothRFCOMMChannel
@@ -8211,7 +8268,9 @@ pub fn IOBluetoothSDPServiceRecord::device(Self) -> IOBluetoothDevice?
 pub fn IOBluetoothSDPServiceRecord::equal(Self, Self) -> Bool
 pub fn IOBluetoothSDPServiceRecord::from_object(@Objc2Runtime.Object) -> Self
 pub fn IOBluetoothSDPServiceRecord::get_attribute_data_element(Self, UInt16) -> IOBluetoothSDPDataElement?
+#deprecated
 pub fn IOBluetoothSDPServiceRecord::get_attributes(Self) -> @Foundation.NSDictionary?
+#deprecated
 pub fn IOBluetoothSDPServiceRecord::get_device(Self) -> IOBluetoothDevice?
 pub fn IOBluetoothSDPServiceRecord::get_l2_cappsm(Self) -> (Int32, UInt16)
 pub fn IOBluetoothSDPServiceRecord::get_rfcomm_channel_id(Self, Bytes) -> Int32
@@ -8301,6 +8360,7 @@ pub fn IOBluetoothSDPUUID::debug_description() -> String?
 pub fn IOBluetoothSDPUUID::description() -> String?
 pub fn IOBluetoothSDPUUID::equal(Self, Self) -> Bool
 pub fn IOBluetoothSDPUUID::from_object(@Objc2Runtime.Object) -> Self
+#deprecated
 pub fn IOBluetoothSDPUUID::get_sdpuuid_ref(Self) -> IOBluetoothSDPUUIDRef
 pub fn IOBluetoothSDPUUID::get_uuid_with_length(Self, UInt32) -> Self?
 pub fn IOBluetoothSDPUUID::hash() -> UInt64
@@ -8359,6 +8419,7 @@ pub fn IOBluetoothSDPUUID::uuid32(UInt32) -> Self?
 pub fn IOBluetoothSDPUUID::uuid_with_bytes(Bytes, length~ : UInt32) -> Self?
 pub fn IOBluetoothSDPUUID::uuid_with_data(@Foundation.NSData) -> Self?
 pub fn IOBluetoothSDPUUID::version() -> Int64
+#deprecated
 pub fn IOBluetoothSDPUUID::with_sdpuuid_ref(IOBluetoothSDPUUIDRef) -> Self?
 pub impl Eq for IOBluetoothSDPUUID
 pub impl Hash for IOBluetoothSDPUUID

@@ -100,47 +100,76 @@ pub let kCTErrorDomainPOSIX : UInt32
 
 // Types and methods
 pub struct CTCall(@Objc2Runtime.Object)
+#deprecated
 pub fn CTCall::access_instance_variables_directly() -> Bool
 pub fn CTCall::adopt(@Objc2Runtime.NullableObject) -> Self?
+#deprecated
 pub fn CTCall::alloc() -> Self
 pub fn CTCall::as_ctcall(Self) -> Self
 pub fn CTCall::as_nsobject(Self) -> @Foundation.NSObject
 pub fn CTCall::as_object(Self) -> @Objc2Runtime.Object
+#deprecated
 pub fn[S : @Foundation.ToNSString] CTCall::automatically_notifies_observers_for_key(S) -> Bool
+#deprecated
 pub fn CTCall::call_id(Self) -> String
+#deprecated
 pub fn CTCall::call_state(Self) -> String
+#deprecated
 pub fn CTCall::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+#deprecated
 pub fn CTCall::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
 pub fn[S : @Objc2Runtime.ObjCObject] CTCall::cast(S) -> Self?
+#deprecated
 pub fn CTCall::class() -> @Objc2Runtime.Class
+#deprecated
 pub fn CTCall::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+#deprecated
 pub fn CTCall::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+#deprecated
 pub fn CTCall::conforms_to_protocol(@Foundation.NSObject) -> Bool
+#deprecated
 pub fn CTCall::debug_description() -> String?
+#deprecated
 pub fn CTCall::description() -> String?
 pub fn CTCall::equal(Self, Self) -> Bool
 pub fn CTCall::from_object(@Objc2Runtime.Object) -> Self
+#deprecated
 pub fn CTCall::hash() -> UInt64
 pub fn CTCall::hash_combine(Self, Hasher) -> Unit
+#deprecated
 pub fn CTCall::init(Self) -> Self
+#deprecated
 pub fn CTCall::initialize() -> Unit
+#deprecated
 pub fn CTCall::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+#deprecated
 pub fn CTCall::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+#deprecated
 pub fn CTCall::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+#deprecated
 pub fn[S : @Foundation.ToNSString] CTCall::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+#deprecated
 pub fn CTCall::load() -> Unit
+#deprecated
 pub fn CTCall::new() -> Self
 pub fn CTCall::not_equal(Self, Self) -> Bool
 pub fn CTCall::output(Self, &Logger) -> Unit
+#deprecated
 pub fn CTCall::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+#deprecated
 pub fn CTCall::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+#deprecated
 pub fn[S : @Foundation.ToNSString] CTCall::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+#deprecated
 pub fn CTCall::set_version(Int64) -> Unit
 pub fn CTCall::static_class() -> @Objc2Runtime.Class?
+#deprecated
 pub fn CTCall::superclass() -> @Objc2Runtime.Class
 pub fn CTCall::tap(Self, (Self) -> Unit) -> Self
 pub fn CTCall::to_string(Self) -> String
+#deprecated
 pub fn CTCall::use_stored_accessor() -> Bool
+#deprecated
 pub fn CTCall::version() -> Int64
 pub impl Eq for CTCall
 pub impl Hash for CTCall
@@ -150,49 +179,79 @@ pub impl @Foundation.IsNSObject for CTCall
 pub impl @Objc2Runtime.ObjCObject for CTCall
 
 pub struct CTCallCenter(@Objc2Runtime.Object)
+#deprecated
 pub fn CTCallCenter::access_instance_variables_directly() -> Bool
 pub fn CTCallCenter::adopt(@Objc2Runtime.NullableObject) -> Self?
+#deprecated
 pub fn CTCallCenter::alloc() -> Self
 pub fn CTCallCenter::as_ctcallcenter(Self) -> Self
 pub fn CTCallCenter::as_nsobject(Self) -> @Foundation.NSObject
 pub fn CTCallCenter::as_object(Self) -> @Objc2Runtime.Object
+#deprecated
 pub fn[S : @Foundation.ToNSString] CTCallCenter::automatically_notifies_observers_for_key(S) -> Bool
+#deprecated
 pub fn CTCallCenter::call_event_handler(Self) -> @Objc2Runtime.Block?
+#deprecated
 pub fn CTCallCenter::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+#deprecated
 pub fn CTCallCenter::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
 pub fn[S : @Objc2Runtime.ObjCObject] CTCallCenter::cast(S) -> Self?
+#deprecated
 pub fn CTCallCenter::class() -> @Objc2Runtime.Class
+#deprecated
 pub fn CTCallCenter::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+#deprecated
 pub fn CTCallCenter::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+#deprecated
 pub fn CTCallCenter::conforms_to_protocol(@Foundation.NSObject) -> Bool
+#deprecated
 pub fn CTCallCenter::current_calls(Self) -> @Foundation.NSSetOf[CTCall]?
+#deprecated
 pub fn CTCallCenter::debug_description() -> String?
+#deprecated
 pub fn CTCallCenter::description() -> String?
 pub fn CTCallCenter::equal(Self, Self) -> Bool
 pub fn CTCallCenter::from_object(@Objc2Runtime.Object) -> Self
+#deprecated
 pub fn CTCallCenter::hash() -> UInt64
 pub fn CTCallCenter::hash_combine(Self, Hasher) -> Unit
+#deprecated
 pub fn CTCallCenter::init(Self) -> Self
+#deprecated
 pub fn CTCallCenter::initialize() -> Unit
+#deprecated
 pub fn CTCallCenter::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+#deprecated
 pub fn CTCallCenter::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+#deprecated
 pub fn CTCallCenter::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+#deprecated
 pub fn[S : @Foundation.ToNSString] CTCallCenter::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+#deprecated
 pub fn CTCallCenter::load() -> Unit
+#deprecated
 pub fn CTCallCenter::new() -> Self
 pub fn CTCallCenter::not_equal(Self, Self) -> Bool
 pub fn CTCallCenter::output(Self, &Logger) -> Unit
+#deprecated
 pub fn CTCallCenter::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+#deprecated
 pub fn CTCallCenter::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+#deprecated
 pub fn CTCallCenter::set_call_event_handler(Self, (CTCall) -> Unit) -> Unit
 pub fn CTCallCenter::set_call_event_handler_raw(Self, @Objc2Runtime.Block) -> Unit
+#deprecated
 pub fn[S : @Foundation.ToNSString] CTCallCenter::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+#deprecated
 pub fn CTCallCenter::set_version(Int64) -> Unit
 pub fn CTCallCenter::static_class() -> @Objc2Runtime.Class?
+#deprecated
 pub fn CTCallCenter::superclass() -> @Objc2Runtime.Class
 pub fn CTCallCenter::tap(Self, (Self) -> Unit) -> Self
 pub fn CTCallCenter::to_string(Self) -> String
+#deprecated
 pub fn CTCallCenter::use_stored_accessor() -> Bool
+#deprecated
 pub fn CTCallCenter::version() -> Int64
 pub impl Eq for CTCallCenter
 pub impl Hash for CTCallCenter
@@ -202,50 +261,82 @@ pub impl @Foundation.IsNSObject for CTCallCenter
 pub impl @Objc2Runtime.ObjCObject for CTCallCenter
 
 pub struct CTCarrier(@Objc2Runtime.Object)
+#deprecated
 pub fn CTCarrier::access_instance_variables_directly() -> Bool
 pub fn CTCarrier::adopt(@Objc2Runtime.NullableObject) -> Self?
+#deprecated
 pub fn CTCarrier::alloc() -> Self
+#deprecated
 pub fn CTCarrier::allows_voip(Self) -> Bool
 pub fn CTCarrier::as_ctcarrier(Self) -> Self
 pub fn CTCarrier::as_nsobject(Self) -> @Foundation.NSObject
 pub fn CTCarrier::as_object(Self) -> @Objc2Runtime.Object
+#deprecated
 pub fn[S : @Foundation.ToNSString] CTCarrier::automatically_notifies_observers_for_key(S) -> Bool
+#deprecated
 pub fn CTCarrier::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+#deprecated
 pub fn CTCarrier::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+#deprecated
 pub fn CTCarrier::carrier_name(Self) -> String?
 pub fn[S : @Objc2Runtime.ObjCObject] CTCarrier::cast(S) -> Self?
+#deprecated
 pub fn CTCarrier::class() -> @Objc2Runtime.Class
+#deprecated
 pub fn CTCarrier::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+#deprecated
 pub fn CTCarrier::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+#deprecated
 pub fn CTCarrier::conforms_to_protocol(@Foundation.NSObject) -> Bool
+#deprecated
 pub fn CTCarrier::debug_description() -> String?
+#deprecated
 pub fn CTCarrier::description() -> String?
 pub fn CTCarrier::equal(Self, Self) -> Bool
 pub fn CTCarrier::from_object(@Objc2Runtime.Object) -> Self
+#deprecated
 pub fn CTCarrier::hash() -> UInt64
 pub fn CTCarrier::hash_combine(Self, Hasher) -> Unit
+#deprecated
 pub fn CTCarrier::init(Self) -> Self
+#deprecated
 pub fn CTCarrier::initialize() -> Unit
+#deprecated
 pub fn CTCarrier::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+#deprecated
 pub fn CTCarrier::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+#deprecated
 pub fn CTCarrier::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+#deprecated
 pub fn CTCarrier::iso_country_code(Self) -> String?
+#deprecated
 pub fn[S : @Foundation.ToNSString] CTCarrier::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+#deprecated
 pub fn CTCarrier::load() -> Unit
+#deprecated
 pub fn CTCarrier::mobile_country_code(Self) -> String?
+#deprecated
 pub fn CTCarrier::mobile_network_code(Self) -> String?
+#deprecated
 pub fn CTCarrier::new() -> Self
 pub fn CTCarrier::not_equal(Self, Self) -> Bool
 pub fn CTCarrier::output(Self, &Logger) -> Unit
+#deprecated
 pub fn CTCarrier::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+#deprecated
 pub fn CTCarrier::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+#deprecated
 pub fn[S : @Foundation.ToNSString] CTCarrier::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+#deprecated
 pub fn CTCarrier::set_version(Int64) -> Unit
 pub fn CTCarrier::static_class() -> @Objc2Runtime.Class?
+#deprecated
 pub fn CTCarrier::superclass() -> @Objc2Runtime.Class
 pub fn CTCarrier::tap(Self, (Self) -> Unit) -> Self
 pub fn CTCarrier::to_string(Self) -> String
+#deprecated
 pub fn CTCarrier::use_stored_accessor() -> Bool
+#deprecated
 pub fn CTCarrier::version() -> Int64
 pub impl Eq for CTCarrier
 pub impl Hash for CTCarrier
@@ -1098,6 +1189,7 @@ pub fn CTSubscriberInfo::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
 pub fn[S : @Foundation.ToNSString] CTSubscriberInfo::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
 pub fn CTSubscriberInfo::set_version(Int64) -> Unit
 pub fn CTSubscriberInfo::static_class() -> @Objc2Runtime.Class?
+#deprecated
 pub fn CTSubscriberInfo::subscriber() -> CTSubscriber
 pub fn CTSubscriberInfo::subscribers() -> @Foundation.NSArrayOf[CTSubscriber]
 pub fn CTSubscriberInfo::superclass() -> @Objc2Runtime.Class
@@ -1127,6 +1219,7 @@ pub fn CTTelephonyNetworkInfo::class() -> @Objc2Runtime.Class
 pub fn CTTelephonyNetworkInfo::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
 pub fn CTTelephonyNetworkInfo::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
 pub fn CTTelephonyNetworkInfo::conforms_to_protocol(@Foundation.NSObject) -> Bool
+#deprecated
 pub fn CTTelephonyNetworkInfo::current_radio_access_technology(Self) -> String?
 pub fn CTTelephonyNetworkInfo::data_service_identifier(Self) -> String?
 pub fn CTTelephonyNetworkInfo::debug_description() -> String?
@@ -1149,17 +1242,23 @@ pub fn CTTelephonyNetworkInfo::output(Self, &Logger) -> Unit
 pub fn CTTelephonyNetworkInfo::resolve_class_method(@Objc2Runtime.Sel) -> Bool
 pub fn CTTelephonyNetworkInfo::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
 pub fn CTTelephonyNetworkInfo::service_current_radio_access_technology(Self) -> @Foundation.NSDictionaryOf[@Foundation.NSString, @Foundation.NSString]?
+#deprecated
 pub fn CTTelephonyNetworkInfo::service_subscriber_cellular_providers(Self) -> @Foundation.NSDictionaryOf[@Foundation.NSString, CTCarrier]?
+#deprecated
 pub fn CTTelephonyNetworkInfo::service_subscriber_cellular_providers_did_update_notifier(Self) -> @Objc2Runtime.Block?
 pub fn CTTelephonyNetworkInfo::set_delegate(Self, CTTelephonyNetworkInfoDelegate?) -> Unit
 pub fn[S : @Foundation.ToNSString] CTTelephonyNetworkInfo::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+#deprecated
 pub fn CTTelephonyNetworkInfo::set_service_subscriber_cellular_providers_did_update_notifier(Self, (@Foundation.NSString) -> Unit) -> Unit
 pub fn CTTelephonyNetworkInfo::set_service_subscriber_cellular_providers_did_update_notifier_raw(Self, @Objc2Runtime.Block) -> Unit
+#deprecated
 pub fn CTTelephonyNetworkInfo::set_subscriber_cellular_provider_did_update_notifier(Self, (CTCarrier) -> Unit) -> Unit
 pub fn CTTelephonyNetworkInfo::set_subscriber_cellular_provider_did_update_notifier_raw(Self, @Objc2Runtime.Block) -> Unit
 pub fn CTTelephonyNetworkInfo::set_version(Int64) -> Unit
 pub fn CTTelephonyNetworkInfo::static_class() -> @Objc2Runtime.Class?
+#deprecated
 pub fn CTTelephonyNetworkInfo::subscriber_cellular_provider(Self) -> CTCarrier?
+#deprecated
 pub fn CTTelephonyNetworkInfo::subscriber_cellular_provider_did_update_notifier(Self) -> @Objc2Runtime.Block?
 pub fn CTTelephonyNetworkInfo::superclass() -> @Objc2Runtime.Class
 pub fn CTTelephonyNetworkInfo::tap(Self, (Self) -> Unit) -> Self

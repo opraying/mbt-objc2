@@ -1285,11 +1285,14 @@ pub fn HMAccessory::hap_instance_id_available() -> Bool
 pub fn HMAccessory::hash() -> UInt64
 pub fn HMAccessory::hash_combine(Self, Hasher) -> Unit
 pub fn HMAccessory::home(Self) -> HMHome?
+#deprecated
 pub fn HMAccessory::identifier(Self) -> @Foundation.NSUUID
+#deprecated
 pub fn HMAccessory::identifiers_for_bridged_accessories(Self) -> @Foundation.NSArrayOf[@Foundation.NSUUID]?
 pub fn HMAccessory::identify(Self, (@Objc2Runtime.CocoaError?) -> Unit) -> Unit
 pub async fn HMAccessory::identify_async(Self) -> Unit raise @Objc2Runtime.CocoaError
 pub fn HMAccessory::identify_raw(Self, @Objc2Runtime.Block) -> Unit
+#deprecated
 pub fn HMAccessory::init(Self) -> Self
 pub fn HMAccessory::initialize() -> Unit
 pub fn HMAccessory::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
@@ -1955,6 +1958,7 @@ pub fn HMAction::equal(Self, Self) -> Bool
 pub fn HMAction::from_object(@Objc2Runtime.Object) -> Self
 pub fn HMAction::hash() -> UInt64
 pub fn HMAction::hash_combine(Self, Hasher) -> Unit
+#deprecated
 pub fn HMAction::init(Self) -> Self
 pub fn HMAction::initialize() -> Unit
 pub fn HMAction::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
@@ -1962,6 +1966,7 @@ pub fn HMAction::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
 pub fn HMAction::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
 pub fn[S : @Foundation.ToNSString] HMAction::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
 pub fn HMAction::load() -> Unit
+#deprecated
 pub fn HMAction::new() -> Self
 pub fn HMAction::not_equal(Self, Self) -> Bool
 pub fn HMAction::output(Self, &Logger) -> Unit
@@ -2067,6 +2072,7 @@ pub fn HMAddAccessoryRequest::from_object(@Objc2Runtime.Object) -> Self
 pub fn HMAddAccessoryRequest::hash() -> UInt64
 pub fn HMAddAccessoryRequest::hash_combine(Self, Hasher) -> Unit
 pub fn HMAddAccessoryRequest::home(Self) -> HMHome
+#deprecated
 pub fn HMAddAccessoryRequest::init(Self) -> Self
 pub fn HMAddAccessoryRequest::initialize() -> Unit
 pub fn HMAddAccessoryRequest::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
@@ -2079,6 +2085,7 @@ pub fn HMAddAccessoryRequest::not_equal(Self, Self) -> Bool
 pub fn HMAddAccessoryRequest::output(Self, &Logger) -> Unit
 pub fn HMAddAccessoryRequest::payload_with_ownership_token(Self, HMAccessoryOwnershipToken) -> HMAccessorySetupPayload?
 pub fn HMAddAccessoryRequest::payload_with_url(Self, @Foundation.NSURL, ownership_token~ : HMAccessoryOwnershipToken) -> HMAccessorySetupPayload?
+#deprecated
 pub fn HMAddAccessoryRequest::requires_ownership_token(Self) -> Bool
 pub fn HMAddAccessoryRequest::requires_setup_payload_url(Self) -> Bool
 pub fn HMAddAccessoryRequest::resolve_class_method(@Objc2Runtime.Sel) -> Bool
@@ -2244,6 +2251,7 @@ pub fn HMCameraControl::equal(Self, Self) -> Bool
 pub fn HMCameraControl::from_object(@Objc2Runtime.Object) -> Self
 pub fn HMCameraControl::hash() -> UInt64
 pub fn HMCameraControl::hash_combine(Self, Hasher) -> Unit
+#deprecated
 pub fn HMCameraControl::init(Self) -> Self
 pub fn HMCameraControl::initialize() -> Unit
 pub fn HMCameraControl::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
@@ -2403,6 +2411,7 @@ pub fn HMCameraSnapshot::equal(Self, Self) -> Bool
 pub fn HMCameraSnapshot::from_object(@Objc2Runtime.Object) -> Self
 pub fn HMCameraSnapshot::hash() -> UInt64
 pub fn HMCameraSnapshot::hash_combine(Self, Hasher) -> Unit
+#deprecated
 pub fn HMCameraSnapshot::init(Self) -> Self
 pub fn HMCameraSnapshot::initialize() -> Unit
 pub fn HMCameraSnapshot::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
@@ -2453,6 +2462,7 @@ pub fn HMCameraSnapshotControl::equal(Self, Self) -> Bool
 pub fn HMCameraSnapshotControl::from_object(@Objc2Runtime.Object) -> Self
 pub fn HMCameraSnapshotControl::hash() -> UInt64
 pub fn HMCameraSnapshotControl::hash_combine(Self, Hasher) -> Unit
+#deprecated
 pub fn HMCameraSnapshotControl::init(Self) -> Self
 pub fn HMCameraSnapshotControl::initialize() -> Unit
 pub fn HMCameraSnapshotControl::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
@@ -2530,6 +2540,7 @@ pub fn HMCameraSource::equal(Self, Self) -> Bool
 pub fn HMCameraSource::from_object(@Objc2Runtime.Object) -> Self
 pub fn HMCameraSource::hash() -> UInt64
 pub fn HMCameraSource::hash_combine(Self, Hasher) -> Unit
+#deprecated
 pub fn HMCameraSource::init(Self) -> Self
 pub fn HMCameraSource::initialize() -> Unit
 pub fn HMCameraSource::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
@@ -2579,6 +2590,7 @@ pub fn HMCameraStream::equal(Self, Self) -> Bool
 pub fn HMCameraStream::from_object(@Objc2Runtime.Object) -> Self
 pub fn HMCameraStream::hash() -> UInt64
 pub fn HMCameraStream::hash_combine(Self, Hasher) -> Unit
+#deprecated
 pub fn HMCameraStream::init(Self) -> Self
 pub fn HMCameraStream::initialize() -> Unit
 pub fn HMCameraStream::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
@@ -2591,6 +2603,7 @@ pub fn HMCameraStream::not_equal(Self, Self) -> Bool
 pub fn HMCameraStream::output(Self, &Logger) -> Unit
 pub fn HMCameraStream::resolve_class_method(@Objc2Runtime.Sel) -> Bool
 pub fn HMCameraStream::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+#deprecated
 pub fn HMCameraStream::set_audio_stream_setting(Self, HMCameraAudioStreamSetting) -> Unit
 pub fn HMCameraStream::set_version(Int64) -> Unit
 pub fn HMCameraStream::static_class() -> @Objc2Runtime.Class?
@@ -2634,6 +2647,7 @@ pub fn HMCameraStreamControl::equal(Self, Self) -> Bool
 pub fn HMCameraStreamControl::from_object(@Objc2Runtime.Object) -> Self
 pub fn HMCameraStreamControl::hash() -> UInt64
 pub fn HMCameraStreamControl::hash_combine(Self, Hasher) -> Unit
+#deprecated
 pub fn HMCameraStreamControl::init(Self) -> Self
 pub fn HMCameraStreamControl::initialize() -> Unit
 pub fn HMCameraStreamControl::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
@@ -2856,6 +2870,7 @@ pub fn HMCharacteristic::equal(Self, Self) -> Bool
 pub fn HMCharacteristic::from_object(@Objc2Runtime.Object) -> Self
 pub fn HMCharacteristic::hash() -> UInt64
 pub fn HMCharacteristic::hash_combine(Self, Hasher) -> Unit
+#deprecated
 pub fn HMCharacteristic::init(Self) -> Self
 pub fn HMCharacteristic::initialize() -> Unit
 pub fn HMCharacteristic::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
@@ -2941,7 +2956,9 @@ pub fn HMCharacteristicEvent::superclass() -> @Objc2Runtime.Class
 pub fn HMCharacteristicEvent::tap(Self, (Self) -> Unit) -> Self
 pub fn HMCharacteristicEvent::to_string(Self) -> String
 pub fn HMCharacteristicEvent::trigger_value(Self) -> @Foundation.NSObject?
+#deprecated
 pub fn HMCharacteristicEvent::update_trigger_value(Self, @Foundation.NSObject?, (@Objc2Runtime.CocoaError?) -> Unit) -> Unit
+#deprecated
 pub async fn HMCharacteristicEvent::update_trigger_value_async(Self, @Foundation.NSObject?) -> Unit raise @Objc2Runtime.CocoaError
 pub fn HMCharacteristicEvent::update_trigger_value_raw(Self, @Foundation.NSObject?, @Objc2Runtime.Block) -> Unit
 pub fn HMCharacteristicEvent::use_stored_accessor() -> Bool
@@ -4669,6 +4686,7 @@ pub fn HMEvent::equal(Self, Self) -> Bool
 pub fn HMEvent::from_object(@Objc2Runtime.Object) -> Self
 pub fn HMEvent::hash() -> UInt64
 pub fn HMEvent::hash_combine(Self, Hasher) -> Unit
+#deprecated
 pub fn HMEvent::init(Self) -> Self
 pub fn HMEvent::initialize() -> Unit
 pub fn HMEvent::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
@@ -4677,6 +4695,7 @@ pub fn HMEvent::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
 pub fn HMEvent::is_supported_for_home(HMHome) -> Bool
 pub fn[S : @Foundation.ToNSString] HMEvent::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
 pub fn HMEvent::load() -> Unit
+#deprecated
 pub fn HMEvent::new() -> Self
 pub fn HMEvent::not_equal(Self, Self) -> Bool
 pub fn HMEvent::output(Self, &Logger) -> Unit
@@ -4699,7 +4718,9 @@ pub impl @Objc2Runtime.ObjCObject for HMEvent
 
 pub struct HMEventTrigger(@Objc2Runtime.Object)
 pub fn HMEventTrigger::access_instance_variables_directly() -> Bool
+#deprecated
 pub fn HMEventTrigger::add_event(Self, HMEvent, (@Objc2Runtime.CocoaError?) -> Unit) -> Unit
+#deprecated
 pub async fn HMEventTrigger::add_event_async(Self, HMEvent) -> Unit raise @Objc2Runtime.CocoaError
 pub fn HMEventTrigger::add_event_raw(Self, HMEvent, @Objc2Runtime.Block) -> Unit
 pub fn HMEventTrigger::adopt(@Objc2Runtime.NullableObject) -> Self?
@@ -4741,9 +4762,11 @@ pub fn HMEventTrigger::output(Self, &Logger) -> Unit
 pub fn HMEventTrigger::predicate(Self) -> @Foundation.NSPredicate?
 pub fn HMEventTrigger::predicate_for_evaluating_trigger_occurring_after_date_with_components(@Foundation.NSDateComponents) -> @Foundation.NSPredicate
 pub fn HMEventTrigger::predicate_for_evaluating_trigger_occurring_after_significant_event(HMSignificantTimeEvent) -> @Foundation.NSPredicate
+#deprecated
 pub fn[S : @Foundation.ToNSString] HMEventTrigger::predicate_for_evaluating_trigger_occurring_after_significant_event_applying_offset(S, offset? : @Foundation.NSDateComponents) -> @Foundation.NSPredicate
 pub fn HMEventTrigger::predicate_for_evaluating_trigger_occurring_before_date_with_components(@Foundation.NSDateComponents) -> @Foundation.NSPredicate
 pub fn HMEventTrigger::predicate_for_evaluating_trigger_occurring_before_significant_event(HMSignificantTimeEvent) -> @Foundation.NSPredicate
+#deprecated
 pub fn[S : @Foundation.ToNSString] HMEventTrigger::predicate_for_evaluating_trigger_occurring_before_significant_event_applying_offset(S, offset? : @Foundation.NSDateComponents) -> @Foundation.NSPredicate
 pub fn HMEventTrigger::predicate_for_evaluating_trigger_occurring_between_date_with_components(@Foundation.NSDateComponents, second_date_with_components~ : @Foundation.NSDateComponents) -> @Foundation.NSPredicate
 pub fn HMEventTrigger::predicate_for_evaluating_trigger_occurring_between_significant_event(HMSignificantTimeEvent, second_significant_event~ : HMSignificantTimeEvent) -> @Foundation.NSPredicate
@@ -4751,7 +4774,9 @@ pub fn HMEventTrigger::predicate_for_evaluating_trigger_occurring_on_date_with_c
 pub fn HMEventTrigger::predicate_for_evaluating_trigger_with_characteristic(HMCharacteristic, related_by~ : @Foundation.NSPredicateOperatorType, to_value~ : @Foundation.NSObject) -> @Foundation.NSPredicate
 pub fn HMEventTrigger::predicate_for_evaluating_trigger_with_presence(HMPresenceEvent) -> @Foundation.NSPredicate
 pub fn HMEventTrigger::recurrences(Self) -> @Foundation.NSArrayOf[@Foundation.NSDateComponents]?
+#deprecated
 pub fn HMEventTrigger::remove_event(Self, HMEvent, (@Objc2Runtime.CocoaError?) -> Unit) -> Unit
+#deprecated
 pub async fn HMEventTrigger::remove_event_async(Self, HMEvent) -> Unit raise @Objc2Runtime.CocoaError
 pub fn HMEventTrigger::remove_event_raw(Self, HMEvent, @Objc2Runtime.Block) -> Unit
 pub fn HMEventTrigger::resolve_class_method(@Objc2Runtime.Sel) -> Bool
@@ -4821,10 +4846,14 @@ pub fn HMHome::add_accessory_raw(Self, HMAccessory, @Objc2Runtime.Block) -> Unit
 pub fn[S : @Foundation.ToNSString] HMHome::add_action_set_with_name(Self, S, (HMActionSet?, @Objc2Runtime.CocoaError?) -> Unit) -> Unit
 pub async fn[S : @Foundation.ToNSString] HMHome::add_action_set_with_name_async(Self, S) -> HMActionSet? raise @Objc2Runtime.CocoaError
 pub fn[S : @Foundation.ToNSString] HMHome::add_action_set_with_name_raw(Self, S, @Objc2Runtime.Block) -> Unit
+#deprecated
 pub fn HMHome::add_and_setup_accessories(Self, (@Objc2Runtime.CocoaError?) -> Unit) -> Unit
+#deprecated
 pub async fn HMHome::add_and_setup_accessories_async(Self) -> Unit raise @Objc2Runtime.CocoaError
 pub fn HMHome::add_and_setup_accessories_raw(Self, @Objc2Runtime.Block) -> Unit
+#deprecated
 pub fn HMHome::add_and_setup_accessories_with_payload(Self, HMAccessorySetupPayload, (@Foundation.NSArray?, @Objc2Runtime.CocoaError?) -> Unit) -> Unit
+#deprecated
 pub async fn HMHome::add_and_setup_accessories_with_payload_async(Self, HMAccessorySetupPayload) -> @Foundation.NSArray? raise @Objc2Runtime.CocoaError
 pub fn HMHome::add_and_setup_accessories_with_payload_raw(Self, HMAccessorySetupPayload, @Objc2Runtime.Block) -> Unit
 pub fn[S : @Foundation.ToNSString] HMHome::add_room_with_name(Self, S, (HMRoom?, @Objc2Runtime.CocoaError?) -> Unit) -> Unit
@@ -4836,7 +4865,9 @@ pub fn[S : @Foundation.ToNSString] HMHome::add_service_group_with_name_raw(Self,
 pub fn HMHome::add_trigger(Self, HMTrigger, (@Objc2Runtime.CocoaError?) -> Unit) -> Unit
 pub async fn HMHome::add_trigger_async(Self, HMTrigger) -> Unit raise @Objc2Runtime.CocoaError
 pub fn HMHome::add_trigger_raw(Self, HMTrigger, @Objc2Runtime.Block) -> Unit
+#deprecated
 pub fn HMHome::add_user(Self, (HMUser?, @Objc2Runtime.CocoaError?) -> Unit) -> Unit
+#deprecated
 pub async fn HMHome::add_user_async(Self) -> HMUser? raise @Objc2Runtime.CocoaError
 pub fn HMHome::add_user_raw(Self, @Objc2Runtime.Block) -> Unit
 pub fn[S : @Foundation.ToNSString] HMHome::add_zone_with_name(Self, S, (HMZone?, @Objc2Runtime.CocoaError?) -> Unit) -> Unit
@@ -4905,7 +4936,9 @@ pub fn HMHome::remove_service_group_raw(Self, HMServiceGroup, @Objc2Runtime.Bloc
 pub fn HMHome::remove_trigger(Self, HMTrigger, (@Objc2Runtime.CocoaError?) -> Unit) -> Unit
 pub async fn HMHome::remove_trigger_async(Self, HMTrigger) -> Unit raise @Objc2Runtime.CocoaError
 pub fn HMHome::remove_trigger_raw(Self, HMTrigger, @Objc2Runtime.Block) -> Unit
+#deprecated
 pub fn HMHome::remove_user(Self, HMUser, (@Objc2Runtime.CocoaError?) -> Unit) -> Unit
+#deprecated
 pub async fn HMHome::remove_user_async(Self, HMUser) -> Unit raise @Objc2Runtime.CocoaError
 pub fn HMHome::remove_user_raw(Self, HMUser, @Objc2Runtime.Block) -> Unit
 pub fn HMHome::remove_zone(Self, HMZone, (@Objc2Runtime.CocoaError?) -> Unit) -> Unit
@@ -4933,6 +4966,7 @@ pub fn[S : @Foundation.ToNSString] HMHome::update_name(Self, S, (@Objc2Runtime.C
 pub async fn[S : @Foundation.ToNSString] HMHome::update_name_async(Self, S) -> Unit raise @Objc2Runtime.CocoaError
 pub fn[S : @Foundation.ToNSString] HMHome::update_name_raw(Self, S, @Objc2Runtime.Block) -> Unit
 pub fn HMHome::use_stored_accessor() -> Bool
+#deprecated
 pub fn HMHome::users(Self) -> @Foundation.NSArrayOf[HMUser]
 pub fn HMHome::version() -> Int64
 pub fn HMHome::zones(Self) -> @Foundation.NSArrayOf[HMZone]
@@ -5141,6 +5175,7 @@ pub fn HMHomeManager::load() -> Unit
 pub fn HMHomeManager::new() -> Self
 pub fn HMHomeManager::not_equal(Self, Self) -> Bool
 pub fn HMHomeManager::output(Self, &Logger) -> Unit
+#deprecated
 pub fn HMHomeManager::primary_home(Self) -> HMHome?
 pub fn HMHomeManager::remove_home(Self, HMHome, (@Objc2Runtime.CocoaError?) -> Unit) -> Unit
 pub async fn HMHomeManager::remove_home_async(Self, HMHome) -> Unit raise @Objc2Runtime.CocoaError
@@ -5153,7 +5188,9 @@ pub fn HMHomeManager::static_class() -> @Objc2Runtime.Class?
 pub fn HMHomeManager::superclass() -> @Objc2Runtime.Class
 pub fn HMHomeManager::tap(Self, (Self) -> Unit) -> Self
 pub fn HMHomeManager::to_string(Self) -> String
+#deprecated
 pub fn HMHomeManager::update_primary_home(Self, HMHome, (@Objc2Runtime.CocoaError?) -> Unit) -> Unit
+#deprecated
 pub async fn HMHomeManager::update_primary_home_async(Self, HMHome) -> Unit raise @Objc2Runtime.CocoaError
 pub fn HMHomeManager::update_primary_home_raw(Self, HMHome, @Objc2Runtime.Block) -> Unit
 pub fn HMHomeManager::use_stored_accessor() -> Bool
@@ -5246,7 +5283,9 @@ pub fn HMLocationEvent::static_class() -> @Objc2Runtime.Class?
 pub fn HMLocationEvent::superclass() -> @Objc2Runtime.Class
 pub fn HMLocationEvent::tap(Self, (Self) -> Unit) -> Self
 pub fn HMLocationEvent::to_string(Self) -> String
+#deprecated
 pub fn HMLocationEvent::update_region(Self, @CoreLocation.CLRegion, (@Objc2Runtime.CocoaError?) -> Unit) -> Unit
+#deprecated
 pub async fn HMLocationEvent::update_region_async(Self, @CoreLocation.CLRegion) -> Unit raise @Objc2Runtime.CocoaError
 pub fn HMLocationEvent::update_region_raw(Self, @CoreLocation.CLRegion, @Objc2Runtime.Block) -> Unit
 pub fn HMLocationEvent::use_stored_accessor() -> Bool
@@ -5960,6 +5999,7 @@ pub fn HMService::equal(Self, Self) -> Bool
 pub fn HMService::from_object(@Objc2Runtime.Object) -> Self
 pub fn HMService::hash() -> UInt64
 pub fn HMService::hash_combine(Self, Hasher) -> Unit
+#deprecated
 pub fn HMService::init(Self) -> Self
 pub fn HMService::initialize() -> Unit
 pub fn HMService::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
@@ -6188,6 +6228,7 @@ pub fn HMTimerTrigger::from_object(@Objc2Runtime.Object) -> Self
 pub fn HMTimerTrigger::hash() -> UInt64
 pub fn HMTimerTrigger::hash_combine(Self, Hasher) -> Unit
 pub fn[S : @Foundation.ToNSString] HMTimerTrigger::init_with_name(Self, S, fire_date~ : @Foundation.NSDate, recurrence? : @Foundation.NSDateComponents) -> Self
+#deprecated
 pub fn[S : @Foundation.ToNSString] HMTimerTrigger::init_with_name_fire_date(Self, S, @Foundation.NSDate, time_zone? : @Foundation.NSTimeZone, recurrence? : @Foundation.NSDateComponents, recurrence_calendar? : @Foundation.NSCalendar) -> Self
 pub fn HMTimerTrigger::initialize() -> Unit
 pub fn HMTimerTrigger::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
@@ -6201,6 +6242,7 @@ pub fn[S : @Foundation.ToNSString] HMTimerTrigger::new_with_name_fire_date(S, @F
 pub fn HMTimerTrigger::not_equal(Self, Self) -> Bool
 pub fn HMTimerTrigger::output(Self, &Logger) -> Unit
 pub fn HMTimerTrigger::recurrence(Self) -> @Foundation.NSDateComponents?
+#deprecated
 pub fn HMTimerTrigger::recurrence_calendar(Self) -> @Foundation.NSCalendar?
 pub fn HMTimerTrigger::resolve_class_method(@Objc2Runtime.Sel) -> Bool
 pub fn HMTimerTrigger::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
@@ -6208,6 +6250,7 @@ pub fn HMTimerTrigger::set_version(Int64) -> Unit
 pub fn HMTimerTrigger::static_class() -> @Objc2Runtime.Class?
 pub fn HMTimerTrigger::superclass() -> @Objc2Runtime.Class
 pub fn HMTimerTrigger::tap(Self, (Self) -> Unit) -> Self
+#deprecated
 pub fn HMTimerTrigger::time_zone(Self) -> @Foundation.NSTimeZone?
 pub fn HMTimerTrigger::to_string(Self) -> String
 pub fn HMTimerTrigger::update_fire_date(Self, @Foundation.NSDate, (@Objc2Runtime.CocoaError?) -> Unit) -> Unit
@@ -6216,7 +6259,9 @@ pub fn HMTimerTrigger::update_fire_date_raw(Self, @Foundation.NSDate, @Objc2Runt
 pub fn HMTimerTrigger::update_recurrence(Self, @Foundation.NSDateComponents?, (@Objc2Runtime.CocoaError?) -> Unit) -> Unit
 pub async fn HMTimerTrigger::update_recurrence_async(Self, @Foundation.NSDateComponents?) -> Unit raise @Objc2Runtime.CocoaError
 pub fn HMTimerTrigger::update_recurrence_raw(Self, @Foundation.NSDateComponents?, @Objc2Runtime.Block) -> Unit
+#deprecated
 pub fn HMTimerTrigger::update_time_zone(Self, @Foundation.NSTimeZone?, (@Objc2Runtime.CocoaError?) -> Unit) -> Unit
+#deprecated
 pub async fn HMTimerTrigger::update_time_zone_async(Self, @Foundation.NSTimeZone?) -> Unit raise @Objc2Runtime.CocoaError
 pub fn HMTimerTrigger::update_time_zone_raw(Self, @Foundation.NSTimeZone?, @Objc2Runtime.Block) -> Unit
 pub fn HMTimerTrigger::use_stored_accessor() -> Bool
@@ -6263,6 +6308,7 @@ pub fn HMTrigger::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
 pub fn HMTrigger::is_enabled(Self) -> Bool
 pub fn HMTrigger::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
 pub fn[S : @Foundation.ToNSString] HMTrigger::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+#deprecated
 pub fn HMTrigger::last_fire_date(Self) -> @Foundation.NSDate?
 pub fn HMTrigger::load() -> Unit
 pub fn HMTrigger::name(Self) -> String

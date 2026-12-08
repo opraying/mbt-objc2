@@ -243,8 +243,8 @@ fn set_status_title(app : App, text : String) -> Unit {
     Some(item) =>
       match item.button() {
         Some(button) => button.as_nsbutton().set_title(text)
-        // Fallback: the deprecated NSStatusItem.title setter.
-        None => item.set_title(Some(ns(text)))
+        // Always present since macOS 10.10 (the deployment floor is 14).
+        None => ()
       }
   }
 }
@@ -256,7 +256,7 @@ fn status_title(app : App) -> String {
     Some(item) =>
       match item.button() {
         Some(button) => button.as_nsbutton().title()
-        None => item.title().unwrap_or("")
+        None => ""
       }
   }
 }

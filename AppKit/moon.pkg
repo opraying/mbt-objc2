@@ -3,7 +3,6 @@
 import {
   "opraying/objc2/Objc2Runtime",
   "opraying/objc2/Foundation",
-  "opraying/objc2/OpenGL",
   "opraying/objc2/Symbols",
   "opraying/objc2/CloudKit",
   "opraying/objc2/CoreData",
@@ -17,6 +16,8 @@ import {
 }
 
 supported_targets = "native"
+
+warnings = "-deprecated"
 
 options(
   "native-stub": [ "app-kit.generated.m", "appkit_hotkey.c" ],

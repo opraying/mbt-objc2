@@ -475,6 +475,8 @@ fn translate_sdk_unit(
   }
   cfg.doc_links = true
   let t_emit = @env.now()
+  set_avail_pkg_platforms(cfg.platforms.keys().collect())
+  set_avail_presence(parsed.map(fn(p) { { target: p.target, ir: p.ir, } }))
   let un = merge_union(parsed, framework)
   // Introduced above the deployment floor: no strong link reference (dyld
   // would refuse to load the binary on the floor OS); resolved at run time
@@ -540,6 +542,11 @@ fn translate_sdk_unit(
   let mbt_text = rewrite_nsstring_params(mbt_text)
   let mbt_text = rewrite_cftype_params(mbt_text)
   let mbt_text = localize_pkg_refs(pkg, mbt_text)
+  let mbt_text = apply_sdk_deprecations(mbt_text)
+  let mbt_text = match cfg.unit.get("deprecated") {
+    Some(m) => apply_pkg_deprecation(mbt_text, m)
+    None => mbt_text
+  }
   let t_write = @env.now()
   write_out(u.c_out, c_text)
   write_out(u.mbt_out, mbt_text)

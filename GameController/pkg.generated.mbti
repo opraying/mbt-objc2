@@ -128,10 +128,13 @@ pub fn gc_current_extended_gamepad_snapshot_data_version() -> Int64
 
 pub fn gc_current_micro_gamepad_snapshot_data_version() -> Int64
 
+#deprecated
 pub fn gc_extended_gamepad_snap_shot_data_v100_from_ns_data(@Foundation.NSData?) -> (Bool, (UInt16, UInt16, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double))
 
+#deprecated
 pub fn gc_extended_gamepad_snapshot_data_from_ns_data(@Objc2Runtime.Ptr, @Foundation.NSData?) -> Bool
 
+#deprecated
 pub fn gc_gamepad_snap_shot_data_v100_from_ns_data(@Foundation.NSData?) -> (Bool, (UInt16, UInt16, Double, Double, Double, Double, Double, Double, Double, Double))
 
 pub fn gc_haptic_duration_infinite() -> Double
@@ -802,8 +805,10 @@ pub fn gc_keyboard_did_connect_notification() -> String?
 
 pub fn gc_keyboard_did_disconnect_notification() -> String?
 
+#deprecated
 pub fn gc_micro_gamepad_snap_shot_data_v100_from_ns_data(@Foundation.NSData?) -> (Bool, (UInt16, UInt16, Double, Double, Double, Double))
 
+#deprecated
 pub fn gc_micro_gamepad_snapshot_data_from_ns_data(@Foundation.NSData?) -> (Bool, (UInt16, UInt16, Double, Double, Double, Double))
 
 pub fn gc_mouse_did_become_current_notification() -> String?
@@ -858,14 +863,19 @@ pub fn gc_stylus_did_disconnect_notification() -> String?
 
 pub let kIOHIDGCSyntheticDeviceKey : String
 
+#deprecated
 pub fn ns_data_from_gc_extended_gamepad_snap_shot_data_v100() -> (@Objc2Runtime.Object?, (UInt16, UInt16, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double))
 
+#deprecated
 pub fn ns_data_from_gc_extended_gamepad_snapshot_data(@Objc2Runtime.Ptr) -> @Foundation.NSData?
 
+#deprecated
 pub fn ns_data_from_gc_gamepad_snap_shot_data_v100() -> (@Objc2Runtime.Object?, (UInt16, UInt16, Double, Double, Double, Double, Double, Double, Double, Double))
 
+#deprecated
 pub fn ns_data_from_gc_micro_gamepad_snap_shot_data_v100() -> (@Objc2Runtime.Object?, (UInt16, UInt16, Double, Double, Double, Double))
 
+#deprecated
 pub fn ns_data_from_gc_micro_gamepad_snapshot_data() -> (@Objc2Runtime.Object?, (UInt16, UInt16, Double, Double, Double, Double))
 
 pub fn ns_string_from_gc_point2((Double, Double)) -> String raise @Objc2Runtime.CocoaError
@@ -1095,6 +1105,7 @@ pub fn GCController::class() -> @Objc2Runtime.Class
 pub fn GCController::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
 pub fn GCController::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
 pub fn GCController::conforms_to_protocol(@Foundation.NSObject) -> Bool
+#deprecated
 pub fn GCController::controller_paused_handler(Self) -> @Objc2Runtime.Block?
 pub fn GCController::controller_with_extended_gamepad() -> Self
 pub fn GCController::controller_with_micro_gamepad() -> Self
@@ -1105,6 +1116,7 @@ pub fn GCController::description() -> String?
 pub fn GCController::equal(Self, Self) -> Bool
 pub fn GCController::extended_gamepad(Self) -> GCExtendedGamepad?
 pub fn GCController::from_object(@Objc2Runtime.Object) -> Self
+#deprecated
 pub fn GCController::gamepad(Self) -> GCGamepad?
 pub fn GCController::haptics(Self) -> GCDeviceHaptics?
 pub fn GCController::hash() -> UInt64
@@ -1129,6 +1141,7 @@ pub fn GCController::physical_input_profile(Self) -> GCPhysicalInputProfile
 pub fn GCController::player_index(Self) -> GCControllerPlayerIndex
 pub fn GCController::resolve_class_method(@Objc2Runtime.Sel) -> Bool
 pub fn GCController::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+#deprecated
 pub fn GCController::set_controller_paused_handler(Self, (Self) -> Unit) -> Unit
 pub fn GCController::set_controller_paused_handler_raw(Self, @Objc2Runtime.Block) -> Unit
 pub fn[S : @Foundation.ToNSString] GCController::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
@@ -1784,6 +1797,7 @@ pub fn GCDevice::on_product_category(@Objc2Runtime.ClassDecl, (Self) -> @Foundat
 pub fn GCDevice::on_set_handler_queue(@Objc2Runtime.ClassDecl, (Self, @Dispatch.DispatchQueue) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn GCDevice::on_vendor_name(@Objc2Runtime.ClassDecl, (Self) -> @Foundation.NSString?) -> @Objc2Runtime.ClassDecl
 pub fn GCDevice::output(Self, &Logger) -> Unit
+#deprecated
 pub fn GCDevice::physical_input_profile(Self) -> GCPhysicalInputProfile
 pub fn GCDevice::product_category(Self) -> String
 pub fn GCDevice::set_handler_queue(Self, @Dispatch.DispatchQueue) -> Unit
@@ -2748,6 +2762,7 @@ pub fn GCExtendedGamepad::right_shoulder(Self) -> GCControllerButtonInput
 pub fn GCExtendedGamepad::right_thumbstick(Self) -> GCControllerDirectionPad
 pub fn GCExtendedGamepad::right_thumbstick_button(Self) -> GCControllerButtonInput?
 pub fn GCExtendedGamepad::right_trigger(Self) -> GCControllerButtonInput
+#deprecated
 pub fn GCExtendedGamepad::save_snapshot(Self) -> GCExtendedGamepadSnapshot
 pub fn[S : @Foundation.ToNSString] GCExtendedGamepad::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
 pub fn GCExtendedGamepad::set_state_from_extended_gamepad(Self, Self) -> Unit
@@ -2770,53 +2785,85 @@ pub impl IsGCPhysicalInputProfile for GCExtendedGamepad
 pub impl @Objc2Runtime.ObjCObject for GCExtendedGamepad
 
 pub struct GCExtendedGamepadSnapshot(@Objc2Runtime.Object)
+#deprecated
 pub fn GCExtendedGamepadSnapshot::access_instance_variables_directly() -> Bool
 pub fn GCExtendedGamepadSnapshot::adopt(@Objc2Runtime.NullableObject) -> Self?
+#deprecated
 pub fn GCExtendedGamepadSnapshot::alloc() -> Self
 pub fn GCExtendedGamepadSnapshot::as_gcextendedgamepad(Self) -> GCExtendedGamepad
 pub fn GCExtendedGamepadSnapshot::as_gcextendedgamepadsnapshot(Self) -> Self
 pub fn GCExtendedGamepadSnapshot::as_gcphysicalinputprofile(Self) -> GCPhysicalInputProfile
 pub fn GCExtendedGamepadSnapshot::as_nsobject(Self) -> @Foundation.NSObject
 pub fn GCExtendedGamepadSnapshot::as_object(Self) -> @Objc2Runtime.Object
+#deprecated
 pub fn[S : @Foundation.ToNSString] GCExtendedGamepadSnapshot::automatically_notifies_observers_for_key(S) -> Bool
+#deprecated
 pub fn GCExtendedGamepadSnapshot::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+#deprecated
 pub fn GCExtendedGamepadSnapshot::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
 pub fn[S : @Objc2Runtime.ObjCObject] GCExtendedGamepadSnapshot::cast(S) -> Self?
+#deprecated
 pub fn GCExtendedGamepadSnapshot::class() -> @Objc2Runtime.Class
+#deprecated
 pub fn GCExtendedGamepadSnapshot::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+#deprecated
 pub fn GCExtendedGamepadSnapshot::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+#deprecated
 pub fn GCExtendedGamepadSnapshot::conforms_to_protocol(@Foundation.NSObject) -> Bool
+#deprecated
 pub fn GCExtendedGamepadSnapshot::debug_description() -> String?
+#deprecated
 pub fn GCExtendedGamepadSnapshot::description() -> String?
 pub fn GCExtendedGamepadSnapshot::equal(Self, Self) -> Bool
 pub fn GCExtendedGamepadSnapshot::from_object(@Objc2Runtime.Object) -> Self
+#deprecated
 pub fn GCExtendedGamepadSnapshot::hash() -> UInt64
 pub fn GCExtendedGamepadSnapshot::hash_combine(Self, Hasher) -> Unit
+#deprecated
 pub fn GCExtendedGamepadSnapshot::init(Self) -> Self
+#deprecated
 pub fn GCExtendedGamepadSnapshot::init_with_controller(Self, GCController, snapshot_data~ : @Foundation.NSData) -> Self
+#deprecated
 pub fn GCExtendedGamepadSnapshot::init_with_snapshot_data(Self, @Foundation.NSData) -> Self
+#deprecated
 pub fn GCExtendedGamepadSnapshot::initialize() -> Unit
+#deprecated
 pub fn GCExtendedGamepadSnapshot::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+#deprecated
 pub fn GCExtendedGamepadSnapshot::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+#deprecated
 pub fn GCExtendedGamepadSnapshot::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+#deprecated
 pub fn[S : @Foundation.ToNSString] GCExtendedGamepadSnapshot::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+#deprecated
 pub fn GCExtendedGamepadSnapshot::load() -> Unit
+#deprecated
 pub fn GCExtendedGamepadSnapshot::new() -> Self
 pub fn GCExtendedGamepadSnapshot::new_with_controller(GCController, snapshot_data~ : @Foundation.NSData) -> Self
+#deprecated
 pub fn GCExtendedGamepadSnapshot::new_with_snapshot_data(@Foundation.NSData) -> Self
 pub fn GCExtendedGamepadSnapshot::not_equal(Self, Self) -> Bool
 pub fn GCExtendedGamepadSnapshot::output(Self, &Logger) -> Unit
+#deprecated
 pub fn GCExtendedGamepadSnapshot::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+#deprecated
 pub fn GCExtendedGamepadSnapshot::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+#deprecated
 pub fn[S : @Foundation.ToNSString] GCExtendedGamepadSnapshot::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+#deprecated
 pub fn GCExtendedGamepadSnapshot::set_snapshot_data(Self, @Foundation.NSData) -> Unit
+#deprecated
 pub fn GCExtendedGamepadSnapshot::set_version(Int64) -> Unit
+#deprecated
 pub fn GCExtendedGamepadSnapshot::snapshot_data(Self) -> @Foundation.NSData
 pub fn GCExtendedGamepadSnapshot::static_class() -> @Objc2Runtime.Class?
+#deprecated
 pub fn GCExtendedGamepadSnapshot::superclass() -> @Objc2Runtime.Class
 pub fn GCExtendedGamepadSnapshot::tap(Self, (Self) -> Unit) -> Self
 pub fn GCExtendedGamepadSnapshot::to_string(Self) -> String
+#deprecated
 pub fn GCExtendedGamepadSnapshot::use_stored_accessor() -> Bool
+#deprecated
 pub fn GCExtendedGamepadSnapshot::version() -> Int64
 pub impl Eq for GCExtendedGamepadSnapshot
 pub impl Hash for GCExtendedGamepadSnapshot
@@ -2948,58 +2995,96 @@ pub impl IsGCGameControllerSceneDelegate for GCGameControllerSceneDelegate
 pub impl @Objc2Runtime.ObjCObject for GCGameControllerSceneDelegate
 
 pub struct GCGamepad(@Objc2Runtime.Object)
+#deprecated
 pub fn GCGamepad::access_instance_variables_directly() -> Bool
 pub fn GCGamepad::adopt(@Objc2Runtime.NullableObject) -> Self?
+#deprecated
 pub fn GCGamepad::alloc() -> Self
 pub fn GCGamepad::as_gcgamepad(Self) -> Self
 pub fn GCGamepad::as_gcphysicalinputprofile(Self) -> GCPhysicalInputProfile
 pub fn GCGamepad::as_nsobject(Self) -> @Foundation.NSObject
 pub fn GCGamepad::as_object(Self) -> @Objc2Runtime.Object
+#deprecated
 pub fn[S : @Foundation.ToNSString] GCGamepad::automatically_notifies_observers_for_key(S) -> Bool
+#deprecated
 pub fn GCGamepad::button_a(Self) -> GCControllerButtonInput
+#deprecated
 pub fn GCGamepad::button_b(Self) -> GCControllerButtonInput
+#deprecated
 pub fn GCGamepad::button_x(Self) -> GCControllerButtonInput
+#deprecated
 pub fn GCGamepad::button_y(Self) -> GCControllerButtonInput
+#deprecated
 pub fn GCGamepad::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+#deprecated
 pub fn GCGamepad::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
 pub fn[S : @Objc2Runtime.ObjCObject] GCGamepad::cast(S) -> Self?
+#deprecated
 pub fn GCGamepad::class() -> @Objc2Runtime.Class
+#deprecated
 pub fn GCGamepad::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+#deprecated
 pub fn GCGamepad::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+#deprecated
 pub fn GCGamepad::conforms_to_protocol(@Foundation.NSObject) -> Bool
+#deprecated
 pub fn GCGamepad::controller(Self) -> GCController?
+#deprecated
 pub fn GCGamepad::debug_description() -> String?
+#deprecated
 pub fn GCGamepad::description() -> String?
+#deprecated
 pub fn GCGamepad::dpad(Self) -> GCControllerDirectionPad
 pub fn GCGamepad::equal(Self, Self) -> Bool
 pub fn GCGamepad::from_object(@Objc2Runtime.Object) -> Self
+#deprecated
 pub fn GCGamepad::hash() -> UInt64
 pub fn GCGamepad::hash_combine(Self, Hasher) -> Unit
+#deprecated
 pub fn GCGamepad::init(Self) -> Self
+#deprecated
 pub fn GCGamepad::initialize() -> Unit
+#deprecated
 pub fn GCGamepad::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+#deprecated
 pub fn GCGamepad::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+#deprecated
 pub fn GCGamepad::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+#deprecated
 pub fn[S : @Foundation.ToNSString] GCGamepad::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+#deprecated
 pub fn GCGamepad::left_shoulder(Self) -> GCControllerButtonInput
+#deprecated
 pub fn GCGamepad::load() -> Unit
+#deprecated
 pub fn GCGamepad::new() -> Self
 pub fn GCGamepad::not_equal(Self, Self) -> Bool
 pub fn GCGamepad::output(Self, &Logger) -> Unit
+#deprecated
 pub fn GCGamepad::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+#deprecated
 pub fn GCGamepad::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+#deprecated
 pub fn GCGamepad::right_shoulder(Self) -> GCControllerButtonInput
+#deprecated
 pub fn GCGamepad::save_snapshot(Self) -> GCGamepadSnapshot
+#deprecated
 pub fn[S : @Foundation.ToNSString] GCGamepad::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+#deprecated
 pub fn GCGamepad::set_value_changed_handler(Self, (Self, GCControllerElement) -> Unit) -> Unit
 pub fn GCGamepad::set_value_changed_handler_raw(Self, @Objc2Runtime.Block) -> Unit
+#deprecated
 pub fn GCGamepad::set_version(Int64) -> Unit
 pub fn GCGamepad::static_class() -> @Objc2Runtime.Class?
+#deprecated
 pub fn GCGamepad::superclass() -> @Objc2Runtime.Class
 pub fn GCGamepad::tap(Self, (Self) -> Unit) -> Self
 pub fn GCGamepad::to_string(Self) -> String
+#deprecated
 pub fn GCGamepad::use_stored_accessor() -> Bool
+#deprecated
 pub fn GCGamepad::value_changed_handler(Self) -> @Objc2Runtime.Block?
+#deprecated
 pub fn GCGamepad::version() -> Int64
 pub impl Eq for GCGamepad
 pub impl Hash for GCGamepad
@@ -3010,53 +3095,85 @@ pub impl IsGCPhysicalInputProfile for GCGamepad
 pub impl @Objc2Runtime.ObjCObject for GCGamepad
 
 pub struct GCGamepadSnapshot(@Objc2Runtime.Object)
+#deprecated
 pub fn GCGamepadSnapshot::access_instance_variables_directly() -> Bool
 pub fn GCGamepadSnapshot::adopt(@Objc2Runtime.NullableObject) -> Self?
+#deprecated
 pub fn GCGamepadSnapshot::alloc() -> Self
 pub fn GCGamepadSnapshot::as_gcgamepad(Self) -> GCGamepad
 pub fn GCGamepadSnapshot::as_gcgamepadsnapshot(Self) -> Self
 pub fn GCGamepadSnapshot::as_gcphysicalinputprofile(Self) -> GCPhysicalInputProfile
 pub fn GCGamepadSnapshot::as_nsobject(Self) -> @Foundation.NSObject
 pub fn GCGamepadSnapshot::as_object(Self) -> @Objc2Runtime.Object
+#deprecated
 pub fn[S : @Foundation.ToNSString] GCGamepadSnapshot::automatically_notifies_observers_for_key(S) -> Bool
+#deprecated
 pub fn GCGamepadSnapshot::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+#deprecated
 pub fn GCGamepadSnapshot::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
 pub fn[S : @Objc2Runtime.ObjCObject] GCGamepadSnapshot::cast(S) -> Self?
+#deprecated
 pub fn GCGamepadSnapshot::class() -> @Objc2Runtime.Class
+#deprecated
 pub fn GCGamepadSnapshot::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+#deprecated
 pub fn GCGamepadSnapshot::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+#deprecated
 pub fn GCGamepadSnapshot::conforms_to_protocol(@Foundation.NSObject) -> Bool
+#deprecated
 pub fn GCGamepadSnapshot::debug_description() -> String?
+#deprecated
 pub fn GCGamepadSnapshot::description() -> String?
 pub fn GCGamepadSnapshot::equal(Self, Self) -> Bool
 pub fn GCGamepadSnapshot::from_object(@Objc2Runtime.Object) -> Self
+#deprecated
 pub fn GCGamepadSnapshot::hash() -> UInt64
 pub fn GCGamepadSnapshot::hash_combine(Self, Hasher) -> Unit
+#deprecated
 pub fn GCGamepadSnapshot::init(Self) -> Self
+#deprecated
 pub fn GCGamepadSnapshot::init_with_controller(Self, GCController, snapshot_data~ : @Foundation.NSData) -> Self
+#deprecated
 pub fn GCGamepadSnapshot::init_with_snapshot_data(Self, @Foundation.NSData) -> Self
+#deprecated
 pub fn GCGamepadSnapshot::initialize() -> Unit
+#deprecated
 pub fn GCGamepadSnapshot::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+#deprecated
 pub fn GCGamepadSnapshot::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+#deprecated
 pub fn GCGamepadSnapshot::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+#deprecated
 pub fn[S : @Foundation.ToNSString] GCGamepadSnapshot::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+#deprecated
 pub fn GCGamepadSnapshot::load() -> Unit
+#deprecated
 pub fn GCGamepadSnapshot::new() -> Self
 pub fn GCGamepadSnapshot::new_with_controller(GCController, snapshot_data~ : @Foundation.NSData) -> Self
+#deprecated
 pub fn GCGamepadSnapshot::new_with_snapshot_data(@Foundation.NSData) -> Self
 pub fn GCGamepadSnapshot::not_equal(Self, Self) -> Bool
 pub fn GCGamepadSnapshot::output(Self, &Logger) -> Unit
+#deprecated
 pub fn GCGamepadSnapshot::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+#deprecated
 pub fn GCGamepadSnapshot::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+#deprecated
 pub fn[S : @Foundation.ToNSString] GCGamepadSnapshot::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+#deprecated
 pub fn GCGamepadSnapshot::set_snapshot_data(Self, @Foundation.NSData) -> Unit
+#deprecated
 pub fn GCGamepadSnapshot::set_version(Int64) -> Unit
+#deprecated
 pub fn GCGamepadSnapshot::snapshot_data(Self) -> @Foundation.NSData
 pub fn GCGamepadSnapshot::static_class() -> @Objc2Runtime.Class?
+#deprecated
 pub fn GCGamepadSnapshot::superclass() -> @Objc2Runtime.Class
 pub fn GCGamepadSnapshot::tap(Self, (Self) -> Unit) -> Self
 pub fn GCGamepadSnapshot::to_string(Self) -> String
+#deprecated
 pub fn GCGamepadSnapshot::use_stored_accessor() -> Bool
+#deprecated
 pub fn GCGamepadSnapshot::version() -> Int64
 pub impl Eq for GCGamepadSnapshot
 pub impl Hash for GCGamepadSnapshot
@@ -3305,6 +3422,7 @@ pub fn GCMicroGamepad::output(Self, &Logger) -> Unit
 pub fn GCMicroGamepad::reports_absolute_dpad_values(Self) -> Bool
 pub fn GCMicroGamepad::resolve_class_method(@Objc2Runtime.Sel) -> Bool
 pub fn GCMicroGamepad::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+#deprecated
 pub fn GCMicroGamepad::save_snapshot(Self) -> GCMicroGamepadSnapshot
 pub fn GCMicroGamepad::set_allows_rotation(Self, Bool) -> Unit
 pub fn[S : @Foundation.ToNSString] GCMicroGamepad::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
@@ -3329,53 +3447,85 @@ pub impl IsGCPhysicalInputProfile for GCMicroGamepad
 pub impl @Objc2Runtime.ObjCObject for GCMicroGamepad
 
 pub struct GCMicroGamepadSnapshot(@Objc2Runtime.Object)
+#deprecated
 pub fn GCMicroGamepadSnapshot::access_instance_variables_directly() -> Bool
 pub fn GCMicroGamepadSnapshot::adopt(@Objc2Runtime.NullableObject) -> Self?
+#deprecated
 pub fn GCMicroGamepadSnapshot::alloc() -> Self
 pub fn GCMicroGamepadSnapshot::as_gcmicrogamepad(Self) -> GCMicroGamepad
 pub fn GCMicroGamepadSnapshot::as_gcmicrogamepadsnapshot(Self) -> Self
 pub fn GCMicroGamepadSnapshot::as_gcphysicalinputprofile(Self) -> GCPhysicalInputProfile
 pub fn GCMicroGamepadSnapshot::as_nsobject(Self) -> @Foundation.NSObject
 pub fn GCMicroGamepadSnapshot::as_object(Self) -> @Objc2Runtime.Object
+#deprecated
 pub fn[S : @Foundation.ToNSString] GCMicroGamepadSnapshot::automatically_notifies_observers_for_key(S) -> Bool
+#deprecated
 pub fn GCMicroGamepadSnapshot::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+#deprecated
 pub fn GCMicroGamepadSnapshot::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
 pub fn[S : @Objc2Runtime.ObjCObject] GCMicroGamepadSnapshot::cast(S) -> Self?
+#deprecated
 pub fn GCMicroGamepadSnapshot::class() -> @Objc2Runtime.Class
+#deprecated
 pub fn GCMicroGamepadSnapshot::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+#deprecated
 pub fn GCMicroGamepadSnapshot::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+#deprecated
 pub fn GCMicroGamepadSnapshot::conforms_to_protocol(@Foundation.NSObject) -> Bool
+#deprecated
 pub fn GCMicroGamepadSnapshot::debug_description() -> String?
+#deprecated
 pub fn GCMicroGamepadSnapshot::description() -> String?
 pub fn GCMicroGamepadSnapshot::equal(Self, Self) -> Bool
 pub fn GCMicroGamepadSnapshot::from_object(@Objc2Runtime.Object) -> Self
+#deprecated
 pub fn GCMicroGamepadSnapshot::hash() -> UInt64
 pub fn GCMicroGamepadSnapshot::hash_combine(Self, Hasher) -> Unit
+#deprecated
 pub fn GCMicroGamepadSnapshot::init(Self) -> Self
+#deprecated
 pub fn GCMicroGamepadSnapshot::init_with_controller(Self, GCController, snapshot_data~ : @Foundation.NSData) -> Self
+#deprecated
 pub fn GCMicroGamepadSnapshot::init_with_snapshot_data(Self, @Foundation.NSData) -> Self
+#deprecated
 pub fn GCMicroGamepadSnapshot::initialize() -> Unit
+#deprecated
 pub fn GCMicroGamepadSnapshot::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+#deprecated
 pub fn GCMicroGamepadSnapshot::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+#deprecated
 pub fn GCMicroGamepadSnapshot::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+#deprecated
 pub fn[S : @Foundation.ToNSString] GCMicroGamepadSnapshot::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+#deprecated
 pub fn GCMicroGamepadSnapshot::load() -> Unit
+#deprecated
 pub fn GCMicroGamepadSnapshot::new() -> Self
 pub fn GCMicroGamepadSnapshot::new_with_controller(GCController, snapshot_data~ : @Foundation.NSData) -> Self
+#deprecated
 pub fn GCMicroGamepadSnapshot::new_with_snapshot_data(@Foundation.NSData) -> Self
 pub fn GCMicroGamepadSnapshot::not_equal(Self, Self) -> Bool
 pub fn GCMicroGamepadSnapshot::output(Self, &Logger) -> Unit
+#deprecated
 pub fn GCMicroGamepadSnapshot::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+#deprecated
 pub fn GCMicroGamepadSnapshot::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+#deprecated
 pub fn[S : @Foundation.ToNSString] GCMicroGamepadSnapshot::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+#deprecated
 pub fn GCMicroGamepadSnapshot::set_snapshot_data(Self, @Foundation.NSData) -> Unit
+#deprecated
 pub fn GCMicroGamepadSnapshot::set_version(Int64) -> Unit
+#deprecated
 pub fn GCMicroGamepadSnapshot::snapshot_data(Self) -> @Foundation.NSData
 pub fn GCMicroGamepadSnapshot::static_class() -> @Objc2Runtime.Class?
+#deprecated
 pub fn GCMicroGamepadSnapshot::superclass() -> @Objc2Runtime.Class
 pub fn GCMicroGamepadSnapshot::tap(Self, (Self) -> Unit) -> Self
 pub fn GCMicroGamepadSnapshot::to_string(Self) -> String
+#deprecated
 pub fn GCMicroGamepadSnapshot::use_stored_accessor() -> Bool
+#deprecated
 pub fn GCMicroGamepadSnapshot::version() -> Int64
 pub impl Eq for GCMicroGamepadSnapshot
 pub impl Hash for GCMicroGamepadSnapshot
@@ -3430,6 +3580,7 @@ pub fn GCMotion::equal(Self, Self) -> Bool
 pub fn GCMotion::from_object(@Objc2Runtime.Object) -> Self
 pub fn GCMotion::gravity(Self) -> (Double, Double, Double)
 pub fn GCMotion::has_attitude(Self) -> Bool
+#deprecated
 pub fn GCMotion::has_attitude_and_rotation_rate(Self) -> Bool
 pub fn GCMotion::has_gravity_and_user_acceleration(Self) -> Bool
 pub fn GCMotion::has_rotation_rate(Self) -> Bool

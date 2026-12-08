@@ -174,3 +174,239 @@ test "O5: member inherits class floor, emits _available twin, and weak_fns raise
     content="true",
   )
 }
+
+///|
+test "sdk_dep: full, partial, to-be-deprecated, platform-less, class member" {
+  set_avail_pkg_platforms(["macos", "ios"])
+  defer set_avail_pkg_platforms([])
+  let docs : Map[String, String] = Map([
+    ("avail:fn:Gone", "macos=100000,101400,0;ios=20000,120000,0"),
+    ("depmsg:fn:Gone", "Use \"Metal\" instead"),
+    ("avail:fn:MacOnly", "macos=100000,101400,0"),
+    ("avail:fn:MacDepIosOut", "macos=100000,101400,0;ios=0,0,1"),
+    ("avail:fn:Soon", "macos=100000,1000000000,0;ios=20000,1000000000,0"),
+    ("depall:fn:Attr", "1"),
+    ("avail:class:Old", "macos=100000,270000,0;ios=20000,270000,0"),
+    ("depmsg:class:Old", "Use Network framework instead"),
+    ("avail:method:Old -m", "macos=101000,0,0"),
+  ])
+  let gone = avail_req(docs, "fn:Gone", None).unwrap()
+  inspect(
+    gone.doc().unwrap(),
+    content="Deprecated (SDK): macOS 10.14, iOS 12.0. Use \"Metal\" instead.",
+  )
+  // iOS has the function and does not deprecate it.
+  let mac = avail_req(docs, "fn:MacOnly", None).unwrap().sdk_dep.unwrap()
+  inspect(mac.full, content="false")
+  inspect(
+    mac.doc(),
+    content="Deprecated on macOS 10.14; still current on the other platforms.",
+  )
+  inspect(
+    avail_req(docs, "fn:MacDepIosOut", None).unwrap().sdk_dep.unwrap().full,
+    content="true",
+  )
+  // API_TO_BE_DEPRECATED is not a deprecation yet.
+  inspect(avail_req(docs, "fn:Soon", None) is None, content="true")
+  inspect(
+    avail_req(docs, "fn:Attr", None).unwrap().doc().unwrap(),
+    content="Deprecated (SDK).",
+  )
+  // A member inherits its class's deprecation and message.
+  inspect(
+    avail_req(docs, "method:Old -m", Some("class:Old")).unwrap().doc().unwrap(),
+    content="Deprecated (SDK): macOS 27.0, iOS 27.0. Use Network framework instead.",
+  )
+  inspect(
+    class_avail_doc(docs, "Old").unwrap(),
+    content="Deprecated in the SDK: macOS 27.0, iOS 27.0. Use Network framework instead.",
+  )
+}
+
+///|
+test "apply_sdk_deprecations: #deprecated on documented public fns only" {
+  let text =
+    #|///|
+    #|/// Draws.
+    #|/// Deprecated (SDK): macOS 10.14. Use "Metal" \ now.
+    #|#borrow(a)
+    #|pub fn A::draw(self : A) -> Unit {
+    #|  ()
+    #|}
+    #|
+    #|///|
+    #|/// Deprecated on macOS 10.14; still current on the other platforms.
+    #|pub fn A::partial(self : A) -> Unit {
+    #|  ()
+    #|}
+    #|
+    #|///|
+    #|/// Deprecated (SDK): iOS 12.0.
+    #|#deprecated("Use `b` with labelled arguments.")
+    #|pub fn a() -> Unit {
+    #|  b()
+    #|}
+    #|
+    #|///|
+    #|/// Deprecated (SDK): macOS 13.0.
+    #|///
+    #|/// Docs: https://developer.apple.com/documentation/x/c_fn
+    #|pub extern "C" fn c_fn() -> Int = "objc2_c_fn"
+    #|
+    #|///|
+    #|pub fn plain() -> Unit {
+    #|  ()
+    #|}
+  inspect(
+    apply_sdk_deprecations(text),
+    content=(
+      #|///|
+      #|/// Draws.
+      #|/// Deprecated (SDK): macOS 10.14. Use "Metal" \ now.
+      #|#borrow(a)
+      #|#deprecated("Apple SDK: macOS 10.14. Use \"Metal\" \\ now.")
+      #|pub fn A::draw(self : A) -> Unit {
+      #|  ()
+      #|}
+      #|
+      #|///|
+      #|/// Deprecated on macOS 10.14; still current on the other platforms.
+      #|pub fn A::partial(self : A) -> Unit {
+      #|  ()
+      #|}
+      #|
+      #|///|
+      #|/// Deprecated (SDK): iOS 12.0.
+      #|#deprecated("Use `b` with labelled arguments.")
+      #|pub fn a() -> Unit {
+      #|  b()
+      #|}
+      #|
+      #|///|
+      #|/// Deprecated (SDK): macOS 13.0.
+      #|///
+      #|/// Docs: https://developer.apple.com/documentation/x/c_fn
+      #|#deprecated("Apple SDK: macOS 13.0.")
+      #|pub extern "C" fn c_fn() -> Int = "objc2_c_fn"
+      #|
+      #|///|
+      #|pub fn plain() -> Unit {
+      #|  ()
+      #|}
+    ),
+  )
+}
+
+///|
+test "sdk_dep: a declaration absent from a platform's slice is not live there" {
+  set_avail_pkg_platforms(["macos", "ios"])
+  active_presence.val = Map([
+    ("fn:MacOnly", ["macos"]),
+    ("fn:Both", ["macos", "ios"]),
+  ])
+  active_presence_platforms.val = ["macos", "ios"]
+  defer {
+    set_avail_pkg_platforms([])
+    active_presence.val = Map([])
+    active_presence_platforms.val = []
+  }
+  let docs : Map[String, String] = Map([
+    ("avail:fn:MacOnly", "macos=100000,101400,0"),
+    ("avail:fn:Both", "macos=100000,101400,0"),
+  ])
+  inspect(
+    avail_req(docs, "fn:MacOnly", None).unwrap().sdk_dep.unwrap().full,
+    content="true",
+  )
+  inspect(
+    avail_req(docs, "fn:Both", None).unwrap().sdk_dep.unwrap().full,
+    content="false",
+  )
+}
+
+///|
+test "apply_pkg_deprecation marks every public fn once" {
+  let text =
+    #|///|
+    #|#deprecated("Apple SDK: macOS 10.14.")
+    #|pub fn a() -> Unit {
+    #|  ()
+    #|}
+    #|
+    #|///|
+    #|#borrow(x)
+    #|pub fn A::b(x : A) -> Unit {
+    #|  ()
+    #|}
+    #|
+    #|fn private() -> Unit {
+    #|  ()
+    #|}
+  inspect(
+    apply_pkg_deprecation(text, "iOS 27.0. Use AVSystemRouting instead."),
+    content=(
+      #|///|
+      #|#deprecated("Apple SDK: macOS 10.14.")
+      #|pub fn a() -> Unit {
+      #|  ()
+      #|}
+      #|
+      #|///|
+      #|#borrow(x)
+      #|#deprecated("Apple SDK: iOS 27.0. Use AVSystemRouting instead.")
+      #|pub fn A::b(x : A) -> Unit {
+      #|  ()
+      #|}
+      #|
+      #|fn private() -> Unit {
+      #|  ()
+      #|}
+    ),
+  )
+}
+
+///|
+test "apply_sdk_deprecations: new_with_* inherits its initializer's deprecation" {
+  let text =
+    #|///|
+    #|/// Deprecated (SDK): macOS 10.14.
+    #|pub fn L::init_with_layer(self : L, layer : O) -> L {
+    #|  self
+    #|}
+    #|
+    #|///|
+    #|/// `L::alloc()` then `L::init_with_layer`.
+    #|pub fn L::new_with_layer(layer : O) -> L {
+    #|  L::init_with_layer(L::alloc(), layer)
+    #|}
+    #|
+    #|///|
+    #|/// `L::alloc()` then `L::init_fresh`.
+    #|pub fn L::new_fresh() -> L {
+    #|  L::init_fresh(L::alloc())
+    #|}
+  inspect(
+    apply_sdk_deprecations(text),
+    content=(
+      #|///|
+      #|/// Deprecated (SDK): macOS 10.14.
+      #|#deprecated("Apple SDK: macOS 10.14.")
+      #|pub fn L::init_with_layer(self : L, layer : O) -> L {
+      #|  self
+      #|}
+      #|
+      #|///|
+      #|/// `L::alloc()` then `L::init_with_layer`.
+      #|#deprecated("Apple SDK: macOS 10.14.")
+      #|pub fn L::new_with_layer(layer : O) -> L {
+      #|  L::init_with_layer(L::alloc(), layer)
+      #|}
+      #|
+      #|///|
+      #|/// `L::alloc()` then `L::init_fresh`.
+      #|pub fn L::new_fresh() -> L {
+      #|  L::init_fresh(L::alloc())
+      #|}
+    ),
+  )
+}

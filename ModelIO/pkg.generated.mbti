@@ -1159,6 +1159,7 @@ pub fn MDLAsset::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
 pub fn[S : @Foundation.ToNSString] MDLAsset::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
 pub fn MDLAsset::load() -> Unit
 pub fn MDLAsset::load_textures(Self) -> Unit
+#deprecated
 pub fn MDLAsset::masters(Self) -> MDLObjectContainerComponent
 pub fn MDLAsset::new() -> Self
 pub fn MDLAsset::new_with_allocator(MDLMeshBufferDataAllocator) -> Self
@@ -1181,6 +1182,7 @@ pub fn MDLAsset::set_animations(Self, MDLObjectContainerComponent) -> Unit
 pub fn MDLAsset::set_end_time(Self, Double) -> Unit
 pub fn MDLAsset::set_frame_interval(Self, Double) -> Unit
 pub fn[S : @Foundation.ToNSString] MDLAsset::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+#deprecated
 pub fn MDLAsset::set_masters(Self, MDLObjectContainerComponent) -> Unit
 pub fn MDLAsset::set_originals(Self, MDLObjectContainerComponent) -> Unit
 pub fn MDLAsset::set_resolver(Self, MDLAssetResolver?) -> Unit
@@ -2396,6 +2398,7 @@ pub fn MDLMesh::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
 pub fn MDLMesh::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
 pub fn[S : @Foundation.ToNSString] MDLMesh::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
 pub fn MDLMesh::load() -> Unit
+#deprecated
 pub fn MDLMesh::make_vertices_unique(Self) -> Unit
 pub fn MDLMesh::make_vertices_unique_and_return_error(Self) -> Unit raise @Objc2Runtime.CocoaError
 pub fn MDLMesh::new() -> Self
@@ -4102,6 +4105,7 @@ pub fn MDLTransform::global_transform_with_object(MDLObject, at_time~ : Double) 
 pub fn MDLTransform::hash() -> UInt64
 pub fn MDLTransform::hash_combine(Self, Hasher) -> Unit
 pub fn MDLTransform::init(Self) -> Self
+#deprecated
 pub fn MDLTransform::init_with_identity(Self) -> Self
 pub fn MDLTransform::init_with_matrix(Self, (Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double)) -> Self
 pub fn MDLTransform::init_with_matrix_resets_transform(Self, (Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double), Bool) -> Self
@@ -4114,6 +4118,7 @@ pub fn MDLTransform::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
 pub fn[S : @Foundation.ToNSString] MDLTransform::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
 pub fn MDLTransform::load() -> Unit
 pub fn MDLTransform::new() -> Self
+#deprecated
 pub fn MDLTransform::new_with_identity() -> Self
 pub fn MDLTransform::new_with_matrix((Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double)) -> Self
 pub fn MDLTransform::new_with_matrix_resets_transform((Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double), Bool) -> Self

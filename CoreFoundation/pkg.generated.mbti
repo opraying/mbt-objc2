@@ -281,18 +281,24 @@ pub fn adopt_cfxmltree(CFXMLTree) -> CFXMLTree?
 
 pub fn adopt_cfxmltree_retained(CFXMLTree) -> @Objc2Runtime.CFRetained[CFXMLTree]?
 
+#deprecated
 pub fn cf_absolute_time_add_gregorian_units(Double, CFTimeZone, (Int32, Int32, Int32, Int32, Int32, Double)) -> Double
 
 pub fn cf_absolute_time_get_current() -> Double
 
+#deprecated
 pub fn cf_absolute_time_get_day_of_week(Double, CFTimeZone) -> Int32
 
+#deprecated
 pub fn cf_absolute_time_get_day_of_year(Double, CFTimeZone) -> Int32
 
+#deprecated
 pub fn cf_absolute_time_get_difference_as_gregorian_units(Double, Double, CFTimeZone, UInt64) -> (Int32, Int32, Int32, Int32, Int32, Double)
 
+#deprecated
 pub fn cf_absolute_time_get_gregorian_date(Double, CFTimeZone) -> (Int32, Int32, Int32, Int32, Int32, Double)
 
+#deprecated
 pub fn cf_absolute_time_get_week_of_year(Double, CFTimeZone) -> Int32
 
 pub fn cf_allocator_allocate(allocator? : CFAllocator, Int64, UInt64) -> @Objc2Runtime.Ptr
@@ -933,8 +939,10 @@ pub fn[S : @Objc2Runtime.IsCFType] cf_get_retain_count(S) -> Int64
 
 pub fn[S : @Objc2Runtime.IsCFType] cf_get_type_id(S) -> UInt64
 
+#deprecated
 pub fn cf_gregorian_date_get_absolute_time((Int32, Int32, Int32, Int32, Int32, Double), CFTimeZone) -> Double
 
+#deprecated
 pub fn cf_gregorian_date_is_valid((Int32, Int32, Int32, Int32, Int32, Double), UInt64) -> Bool
 
 pub fn[S : @Objc2Runtime.IsCFType] cf_hash(S) -> UInt64
@@ -1123,14 +1131,19 @@ pub fn cf_plug_in_get_type_id() -> UInt64
 
 pub fn cf_plug_in_instance_create(allocator? : CFAllocator, CFUUID, CFUUID) -> @Objc2Runtime.Ptr
 
+#deprecated
 pub fn[S : AsCFString] cf_plug_in_instance_create_with_instance_data_size(allocator? : CFAllocator, Int64, @Objc2Runtime.Ptr, S, @Objc2Runtime.Ptr) -> @Objc2Runtime.CFRetained[CFPlugInInstance]?
 
+#deprecated
 pub fn cf_plug_in_instance_get_factory_name(CFPlugInInstance) -> @Objc2Runtime.CFRetained[CFString]?
 
+#deprecated
 pub fn cf_plug_in_instance_get_instance_data(CFPlugInInstance) -> @Objc2Runtime.Ptr
 
+#deprecated
 pub fn[S : AsCFString] cf_plug_in_instance_get_interface_function_table(CFPlugInInstance, S) -> @Objc2Runtime.Ptr
 
+#deprecated
 pub fn cf_plug_in_instance_get_type_id() -> UInt64
 
 pub fn cf_plug_in_is_load_on_demand(CFPlugIn) -> Bool
@@ -1157,6 +1170,7 @@ pub fn[S : AsCFString, S2 : AsCFString] cf_preferences_app_value_is_forced(S, S2
 
 pub fn[S : AsCFString, S2 : AsCFString] cf_preferences_copy_app_value(S, S2) -> @Objc2Runtime.CFRetained[@Objc2Runtime.CFType]?
 
+#deprecated
 pub fn[S : AsCFString, S2 : AsCFString] cf_preferences_copy_application_list(S, S2) -> @Objc2Runtime.CFRetained[CFArray]?
 
 pub fn[S : AsCFString, S2 : AsCFString, S3 : AsCFString] cf_preferences_copy_key_list(S, S2, S3) -> @Objc2Runtime.CFRetained[CFArray]?
@@ -1183,20 +1197,24 @@ pub fn[S : @Objc2Runtime.IsCFType] cf_property_list_create_data(allocator? : CFA
 
 pub fn[S : @Objc2Runtime.IsCFType] cf_property_list_create_deep_copy(allocator? : CFAllocator, S, UInt64) -> @Objc2Runtime.CFRetained[@Objc2Runtime.CFType]?
 
+#deprecated
 pub fn cf_property_list_create_from_stream(allocator? : CFAllocator, CFReadStream, Int64, UInt64, @ref.Ref[CFPropertyListFormat]) -> @Objc2Runtime.CFRetained[@Objc2Runtime.CFType]?
 
+#deprecated
 pub fn[S : AsCFData] cf_property_list_create_from_xml_data(allocator? : CFAllocator, S, UInt64) -> @Objc2Runtime.CFRetained[@Objc2Runtime.CFType]?
 
 pub fn[S : AsCFData] cf_property_list_create_with_data(allocator? : CFAllocator, S, UInt64, @ref.Ref[CFPropertyListFormat]) -> @Objc2Runtime.CFRetained[@Objc2Runtime.CFType]? raise @Objc2Runtime.CocoaError
 
 pub fn cf_property_list_create_with_stream(allocator? : CFAllocator, CFReadStream, Int64, UInt64, @ref.Ref[CFPropertyListFormat]) -> @Objc2Runtime.CFRetained[@Objc2Runtime.CFType]? raise @Objc2Runtime.CocoaError
 
+#deprecated
 pub fn[S : @Objc2Runtime.IsCFType] cf_property_list_create_xml_data(allocator? : CFAllocator, S) -> @Objc2Runtime.CFRetained[CFData]?
 
 pub fn[S : @Objc2Runtime.IsCFType] cf_property_list_is_valid(S, CFPropertyListFormat) -> Bool
 
 pub fn[S : @Objc2Runtime.IsCFType] cf_property_list_write(S, CFWriteStream, CFPropertyListFormat, UInt64) -> Int64 raise @Objc2Runtime.CocoaError
 
+#deprecated
 pub fn[S : @Objc2Runtime.IsCFType] cf_property_list_write_to_stream(S, CFWriteStream, CFPropertyListFormat) -> Int64
 
 pub fn cf_read_stream_close(CFReadStream) -> Unit
@@ -1807,6 +1825,7 @@ pub fn cfurl_copy_last_path_component(CFURL) -> @Objc2Runtime.CFRetained[CFStrin
 
 pub fn cfurl_copy_net_location(CFURL) -> @Objc2Runtime.CFRetained[CFString]?
 
+#deprecated
 pub fn[S : AsCFString] cfurl_copy_parameter_string(CFURL, S) -> @Objc2Runtime.CFRetained[CFString]?
 
 pub fn cfurl_copy_password(CFURL) -> @Objc2Runtime.CFRetained[CFString]?
@@ -1851,6 +1870,7 @@ pub fn cfurl_create_copy_deleting_path_extension(allocator? : CFAllocator, CFURL
 
 pub fn cfurl_create_data(allocator? : CFAllocator, CFURL, UInt32, Bool) -> @Objc2Runtime.CFRetained[CFData]?
 
+#deprecated
 pub fn[S : AsCFArray] cfurl_create_data_and_properties_from_resource(allocator? : CFAllocator, CFURL, S, @ref.Ref[Int32]) -> (@Objc2Runtime.CFRetained[CFData]?, @Objc2Runtime.CFRetained[CFDictionary]?)
 
 pub fn cfurl_create_file_path_url(allocator? : CFAllocator, CFURL) -> @Objc2Runtime.CFRetained[CFURL]? raise @Objc2Runtime.CocoaError
@@ -1861,16 +1881,19 @@ pub fn cfurl_create_from_file_system_representation(allocator? : CFAllocator, By
 
 pub fn cfurl_create_from_file_system_representation_relative_to_base(allocator? : CFAllocator, Bytes, Int64, Bool, CFURL) -> @Objc2Runtime.CFRetained[CFURL]?
 
+#deprecated
 pub fn[S : AsCFString] cfurl_create_property_from_resource(allocator? : CFAllocator, CFURL, S, @ref.Ref[Int32]) -> @Objc2Runtime.CFRetained[@Objc2Runtime.CFType]?
 
 pub fn[S : AsCFArray, S2 : AsCFData] cfurl_create_resource_properties_for_keys_from_bookmark_data(allocator? : CFAllocator, S, S2) -> @Objc2Runtime.CFRetained[CFDictionary]?
 
 pub fn[S : AsCFString, S2 : AsCFData] cfurl_create_resource_property_for_key_from_bookmark_data(allocator? : CFAllocator, S, S2) -> @Objc2Runtime.CFRetained[@Objc2Runtime.CFType]?
 
+#deprecated
 pub fn[S : AsCFString, S2 : AsCFString, S3 : AsCFString] cfurl_create_string_by_adding_percent_escapes(allocator? : CFAllocator, S, S2, S3, UInt32) -> @Objc2Runtime.CFRetained[CFString]?
 
 pub fn[S : AsCFString, S2 : AsCFString] cfurl_create_string_by_replacing_percent_escapes(allocator? : CFAllocator, S, S2) -> @Objc2Runtime.CFRetained[CFString]?
 
+#deprecated
 pub fn[S : AsCFString, S2 : AsCFString] cfurl_create_string_by_replacing_percent_escapes_using_encoding(allocator? : CFAllocator, S, S2, UInt32) -> @Objc2Runtime.CFRetained[CFString]?
 
 pub fn cfurl_create_with_bytes(allocator? : CFAllocator, Bytes, Int64, UInt32, CFURL) -> @Objc2Runtime.CFRetained[CFURL]?
@@ -1881,6 +1904,7 @@ pub fn[S : AsCFString] cfurl_create_with_file_system_path_relative_to_base(alloc
 
 pub fn[S : AsCFString] cfurl_create_with_string(allocator? : CFAllocator, S, CFURL) -> @Objc2Runtime.CFRetained[CFURL]?
 
+#deprecated
 pub fn cfurl_destroy_resource(CFURL, @ref.Ref[Int32]) -> Bool
 
 pub fn[S : AsCFArray] cfurl_enumerator_create_for_directory_url(allocator? : CFAllocator, CFURL, @Objc2Runtime.Bitflags[CFURLEnumeratorOptions], S) -> @Objc2Runtime.CFRetained[CFURLEnumerator]?
@@ -1891,6 +1915,7 @@ pub fn cfurl_enumerator_get_descendent_level(CFURLEnumerator) -> Int64
 
 pub fn cfurl_enumerator_get_next_url(CFURLEnumerator) -> CFURL raise @Objc2Runtime.CocoaError
 
+#deprecated
 pub fn cfurl_enumerator_get_source_did_change(CFURLEnumerator) -> Bool
 
 pub fn cfurl_enumerator_get_type_id() -> UInt64
@@ -1929,6 +1954,7 @@ pub fn cfurl_stop_accessing_security_scoped_resource(CFURL) -> Unit
 
 pub fn[S : AsCFData] cfurl_write_bookmark_data_to_file(S, CFURL, UInt64) -> Bool raise @Objc2Runtime.CocoaError
 
+#deprecated
 pub fn[S : AsCFData, S2 : AsCFDictionary] cfurl_write_data_and_properties_to_resource(CFURL, S, S2, @ref.Ref[Int32]) -> Bool
 
 pub fn cfuuid_create(allocator? : CFAllocator) -> @Objc2Runtime.CFRetained[CFUUID]?
@@ -1955,84 +1981,110 @@ pub fn[S : AsCFString, S2 : AsCFDictionary] cfxml_create_string_by_unescaping_en
 
 pub fn cfxml_create_string_by_unescaping_entities_available() -> Bool
 
+#deprecated
 pub fn[S : AsCFString] cfxml_node_create(allocator? : CFAllocator, CFXMLNodeTypeCode, S, @Objc2Runtime.Ptr, Int64) -> @Objc2Runtime.CFRetained[CFXMLNode]? raise @Objc2Runtime.CocoaError
 
 pub fn cfxml_node_create_available() -> Bool
 
+#deprecated
 pub fn cfxml_node_create_copy(allocator? : CFAllocator, CFXMLNode) -> @Objc2Runtime.CFRetained[CFXMLNode]? raise @Objc2Runtime.CocoaError
 
 pub fn cfxml_node_create_copy_available() -> Bool
 
+#deprecated
 pub fn cfxml_node_get_info_ptr(CFXMLNode) -> @Objc2Runtime.Ptr
 
+#deprecated
 pub fn cfxml_node_get_string(CFXMLNode) -> CFString
 
+#deprecated
 pub fn cfxml_node_get_type_code(CFXMLNode) -> CFXMLNodeTypeCode raise @Objc2Runtime.CocoaError
 
 pub fn cfxml_node_get_type_code_available() -> Bool
 
+#deprecated
 pub fn cfxml_node_get_type_id() -> UInt64 raise @Objc2Runtime.CocoaError
 
 pub fn cfxml_node_get_type_id_available() -> Bool
 
+#deprecated
 pub fn cfxml_node_get_version(CFXMLNode) -> Int64
 
+#deprecated
 pub fn[S : AsCFString] cfxml_parser_abort(CFXMLParser, @Objc2Runtime.Bitflags[CFXMLParserStatusCode], S) -> Unit raise @Objc2Runtime.CocoaError
 
 pub fn cfxml_parser_abort_available() -> Bool
 
+#deprecated
 pub fn cfxml_parser_copy_error_description(CFXMLParser) -> @Objc2Runtime.CFRetained[CFString]? raise @Objc2Runtime.CocoaError
 
 pub fn cfxml_parser_copy_error_description_available() -> Bool
 
+#deprecated
 pub fn[S : AsCFData] cfxml_parser_create(allocator? : CFAllocator, S, CFURL, UInt64, Int64, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> @Objc2Runtime.CFRetained[CFXMLParser]? raise @Objc2Runtime.CocoaError
 
 pub fn cfxml_parser_create_available() -> Bool
 
+#deprecated
 pub fn cfxml_parser_create_with_data_from_url(allocator? : CFAllocator, CFURL, UInt64, Int64, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> @Objc2Runtime.CFRetained[CFXMLParser]? raise @Objc2Runtime.CocoaError
 
 pub fn cfxml_parser_create_with_data_from_url_available() -> Bool
 
+#deprecated
 pub fn cfxml_parser_get_call_backs(CFXMLParser, @Objc2Runtime.Ptr) -> Unit
 
+#deprecated
 pub fn cfxml_parser_get_context(CFXMLParser, @Objc2Runtime.Ptr) -> Unit
 
+#deprecated
 pub fn cfxml_parser_get_document(CFXMLParser) -> @Objc2Runtime.Ptr
 
+#deprecated
 pub fn cfxml_parser_get_line_number(CFXMLParser) -> Int64
 
+#deprecated
 pub fn cfxml_parser_get_location(CFXMLParser) -> Int64
 
+#deprecated
 pub fn cfxml_parser_get_source_url(CFXMLParser) -> CFURL
 
+#deprecated
 pub fn cfxml_parser_get_status_code(CFXMLParser) -> Int64
 
+#deprecated
 pub fn cfxml_parser_get_type_id() -> UInt64 raise @Objc2Runtime.CocoaError
 
 pub fn cfxml_parser_get_type_id_available() -> Bool
 
+#deprecated
 pub fn cfxml_parser_parse(CFXMLParser) -> Bool
 
+#deprecated
 pub fn[S : AsCFData] cfxml_tree_create_from_data(allocator? : CFAllocator, S, CFURL, UInt64, Int64) -> @Objc2Runtime.CFRetained[CFXMLTree]? raise @Objc2Runtime.CocoaError
 
 pub fn cfxml_tree_create_from_data_available() -> Bool
 
+#deprecated
 pub fn[S : AsCFData] cfxml_tree_create_from_data_with_error(allocator? : CFAllocator, S, CFURL, UInt64, Int64) -> @Objc2Runtime.CFRetained[CFXMLTree]? raise @Objc2Runtime.CocoaError
 
 pub fn cfxml_tree_create_from_data_with_error_available() -> Bool
 
+#deprecated
 pub fn cfxml_tree_create_with_data_from_url(allocator? : CFAllocator, CFURL, UInt64, Int64) -> @Objc2Runtime.CFRetained[CFXMLTree]? raise @Objc2Runtime.CocoaError
 
 pub fn cfxml_tree_create_with_data_from_url_available() -> Bool
 
+#deprecated
 pub fn cfxml_tree_create_with_node(allocator? : CFAllocator, CFXMLNode) -> @Objc2Runtime.CFRetained[CFXMLTree]? raise @Objc2Runtime.CocoaError
 
 pub fn cfxml_tree_create_with_node_available() -> Bool
 
+#deprecated
 pub fn cfxml_tree_create_xml_data(allocator? : CFAllocator, CFXMLTree) -> @Objc2Runtime.CFRetained[CFData]? raise @Objc2Runtime.CocoaError
 
 pub fn cfxml_tree_create_xml_data_available() -> Bool
 
+#deprecated
 pub fn cfxml_tree_get_node(CFXMLTree) -> CFXMLNode
 
 pub let kCFBundleExecutableArchitectureARM64 : UInt32
@@ -4624,6 +4676,7 @@ pub type CFPlugInInstance
 pub fn CFPlugInInstance::as_cftype(Self) -> @Objc2Runtime.CFType
 pub fn CFPlugInInstance::as_ptr(Self) -> @Objc2Runtime.Ptr
 pub fn CFPlugInInstance::equal(Self, Self) -> Bool
+#deprecated
 pub fn CFPlugInInstance::factory_name(Self) -> @Objc2Runtime.CFRetained[CFString]?
 pub fn CFPlugInInstance::from_cftype(@Objc2Runtime.CFType) -> Self
 pub fn CFPlugInInstance::from_ptr(@Objc2Runtime.Ptr) -> Self
@@ -5335,6 +5388,7 @@ pub fn[S : AsCFString] CFURL::copy_fragment(Self, S) -> @Objc2Runtime.CFRetained
 pub fn CFURL::copy_host_name(Self) -> @Objc2Runtime.CFRetained[CFString]?
 pub fn CFURL::copy_last_path_component(Self) -> @Objc2Runtime.CFRetained[CFString]?
 pub fn CFURL::copy_net_location(Self) -> @Objc2Runtime.CFRetained[CFString]?
+#deprecated
 pub fn[S : AsCFString] CFURL::copy_parameter_string(Self, S) -> @Objc2Runtime.CFRetained[CFString]?
 pub fn CFURL::copy_password(Self) -> @Objc2Runtime.CFRetained[CFString]?
 pub fn CFURL::copy_path(Self) -> @Objc2Runtime.CFRetained[CFString]?
@@ -5346,6 +5400,7 @@ pub fn CFURL::copy_resource_specifier(Self) -> @Objc2Runtime.CFRetained[CFString
 pub fn CFURL::copy_scheme(Self) -> @Objc2Runtime.CFRetained[CFString]?
 pub fn CFURL::copy_strict_path(Self) -> (CFString, Bool)
 pub fn CFURL::copy_user_name(Self) -> @Objc2Runtime.CFRetained[CFString]?
+#deprecated
 pub fn CFURL::destroy_resource(Self, @ref.Ref[Int32]) -> Bool
 pub fn CFURL::equal(Self, Self) -> Bool
 pub fn CFURL::file_system_representation(Self, Bool, Bytes, Int64) -> Bool
@@ -5363,6 +5418,7 @@ pub fn CFURL::start_accessing_security_scoped_resource(Self) -> Bool
 pub fn CFURL::stop_accessing_security_scoped_resource(Self) -> Unit
 pub fn CFURL::string(Self) -> CFString
 pub fn CFURL::try_from_cftype(@Objc2Runtime.CFType) -> Self?
+#deprecated
 pub fn[S : AsCFData, S2 : AsCFDictionary] CFURL::write_data_and_properties_to_resource(Self, S, S2, @ref.Ref[Int32]) -> Bool
 pub impl Eq for CFURL
 pub impl @Objc2Runtime.IsCFType for CFURL
@@ -5607,6 +5663,7 @@ pub fn CFXMLNode::info_ptr(Self) -> @Objc2Runtime.Ptr
 pub fn CFXMLNode::not_equal(Self, Self) -> Bool
 pub fn CFXMLNode::string(Self) -> CFString
 pub fn CFXMLNode::try_from_cftype(@Objc2Runtime.CFType) -> Self?
+#deprecated
 pub fn CFXMLNode::type_code(Self) -> CFXMLNodeTypeCode raise @Objc2Runtime.CocoaError
 pub fn CFXMLNode::version(Self) -> Int64
 pub impl Eq for CFXMLNode
@@ -5648,11 +5705,13 @@ pub impl @Objc2Runtime.CEnum for CFXMLNodeTypeCode
 
 #external
 pub type CFXMLParser
+#deprecated
 pub fn[S : AsCFString] CFXMLParser::abort(Self, @Objc2Runtime.Bitflags[CFXMLParserStatusCode], S) -> Unit raise @Objc2Runtime.CocoaError
 pub fn CFXMLParser::as_cftype(Self) -> @Objc2Runtime.CFType
 pub fn CFXMLParser::as_ptr(Self) -> @Objc2Runtime.Ptr
 pub fn CFXMLParser::call_backs(Self, @Objc2Runtime.Ptr) -> Unit
 pub fn CFXMLParser::context(Self, @Objc2Runtime.Ptr) -> Unit
+#deprecated
 pub fn CFXMLParser::copy_error_description(Self) -> @Objc2Runtime.CFRetained[CFString]? raise @Objc2Runtime.CocoaError
 pub fn CFXMLParser::document(Self) -> @Objc2Runtime.Ptr
 pub fn CFXMLParser::equal(Self, Self) -> Bool

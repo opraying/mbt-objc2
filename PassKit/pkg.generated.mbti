@@ -1455,6 +1455,7 @@ pub impl @UIKit.IsUIResponder for PKAddSecureElementPassViewController
 pub impl @UIKit.IsUIViewController for PKAddSecureElementPassViewController
 
 pub struct PKAddSecureElementPassViewControllerDelegate(@Objc2Runtime.Object)
+#deprecated
 pub fn PKAddSecureElementPassViewControllerDelegate::add_secure_element_pass_view_controller_did_finish_adding_secure_element_pass(Self, PKAddSecureElementPassViewController, pass? : PKSecureElementPass, error? : @Foundation.NSError) -> Unit
 pub fn PKAddSecureElementPassViewControllerDelegate::add_secure_element_pass_view_controller_did_finish_adding_secure_element_passes(Self, PKAddSecureElementPassViewController, passes? : @Foundation.NSArrayOf[PKSecureElementPass], error? : @Foundation.NSError) -> Unit
 pub fn PKAddSecureElementPassViewControllerDelegate::adopt(@Objc2Runtime.NullableObject) -> Self?
@@ -3951,6 +3952,7 @@ pub fn PKPass::pass_type(Self) -> PKPassType
 pub fn PKPass::pass_type_identifier(Self) -> String
 pub fn PKPass::pass_url(Self) -> @Foundation.NSURL?
 pub fn PKPass::payment_pass(Self) -> PKPaymentPass?
+#deprecated
 pub fn PKPass::relevant_date(Self) -> @Foundation.NSDate?
 pub fn PKPass::resolve_class_method(@Objc2Runtime.Sel) -> Bool
 pub fn PKPass::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
@@ -4450,6 +4452,7 @@ pub fn PKPayment::as_nsobject(Self) -> @Foundation.NSObject
 pub fn PKPayment::as_object(Self) -> @Objc2Runtime.Object
 pub fn PKPayment::as_pkpayment(Self) -> Self
 pub fn[S : @Foundation.ToNSString] PKPayment::automatically_notifies_observers_for_key(S) -> Bool
+#deprecated
 pub fn PKPayment::billing_address(Self) -> @Objc2Runtime.ABRecord
 pub fn PKPayment::billing_contact(Self) -> PKContact?
 pub fn PKPayment::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
@@ -4479,6 +4482,7 @@ pub fn PKPayment::resolve_class_method(@Objc2Runtime.Sel) -> Bool
 pub fn PKPayment::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
 pub fn[S : @Foundation.ToNSString] PKPayment::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
 pub fn PKPayment::set_version(Int64) -> Unit
+#deprecated
 pub fn PKPayment::shipping_address(Self) -> @Objc2Runtime.ABRecord
 pub fn PKPayment::shipping_contact(Self) -> PKContact?
 pub fn PKPayment::shipping_method(Self) -> PKShippingMethod?
@@ -4837,6 +4841,7 @@ pub fn PKPaymentAuthorizationViewControllerDelegate::payment_authorization_view_
 pub async fn PKPaymentAuthorizationViewControllerDelegate::payment_authorization_view_controller_did_select_payment_method_handler_async(Self, PKPaymentAuthorizationViewController, PKPaymentMethod) -> PKPaymentRequestPaymentMethodUpdate? raise @Objc2Runtime.CocoaError
 pub fn PKPaymentAuthorizationViewControllerDelegate::payment_authorization_view_controller_did_select_payment_method_handler_raw(Self, PKPaymentAuthorizationViewController, PKPaymentMethod, @Objc2Runtime.Block) -> Unit
 pub fn PKPaymentAuthorizationViewControllerDelegate::payment_authorization_view_controller_did_select_payment_method_raw(Self, PKPaymentAuthorizationViewController, PKPaymentMethod, @Objc2Runtime.Block) -> Unit
+#deprecated
 pub fn PKPaymentAuthorizationViewControllerDelegate::payment_authorization_view_controller_did_select_shipping_address(Self, PKPaymentAuthorizationViewController, @Objc2Runtime.ABRecord, (PKPaymentAuthorizationStatus, @Foundation.NSArray, @Foundation.NSArray) -> Unit) -> Unit
 pub fn PKPaymentAuthorizationViewControllerDelegate::payment_authorization_view_controller_did_select_shipping_address_raw(Self, PKPaymentAuthorizationViewController, @Objc2Runtime.ABRecord, @Objc2Runtime.Block) -> Unit
 pub fn PKPaymentAuthorizationViewControllerDelegate::payment_authorization_view_controller_did_select_shipping_contact(Self, PKPaymentAuthorizationViewController, PKContact, (PKPaymentAuthorizationStatus, @Foundation.NSArray, @Foundation.NSArray) -> Unit) -> Unit
@@ -5399,6 +5404,7 @@ pub fn PKPaymentRequest::attribution_identifier_available() -> Bool
 pub fn PKPaymentRequest::automatic_reload_payment_request(Self) -> PKAutomaticReloadPaymentRequest?
 pub fn[S : @Foundation.ToNSString] PKPaymentRequest::automatically_notifies_observers_for_key(S) -> Bool
 pub fn PKPaymentRequest::available_networks() -> @Foundation.NSArrayOf[@Foundation.NSString]
+#deprecated
 pub fn PKPaymentRequest::billing_address(Self) -> @Objc2Runtime.ABRecord
 pub fn PKPaymentRequest::billing_contact(Self) -> PKContact?
 pub fn PKPaymentRequest::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
@@ -5454,6 +5460,7 @@ pub fn PKPaymentRequest::set_application_data(Self, @Foundation.NSData?) -> Unit
 pub fn PKPaymentRequest::set_attribution_identifier(Self, @Foundation.NSString?) -> Unit raise @Objc2Runtime.CocoaError
 pub fn PKPaymentRequest::set_attribution_identifier_available() -> Bool
 pub fn PKPaymentRequest::set_automatic_reload_payment_request(Self, PKAutomaticReloadPaymentRequest?) -> Unit
+#deprecated
 pub fn PKPaymentRequest::set_billing_address(Self, @Objc2Runtime.ABRecord?) -> Unit
 pub fn PKPaymentRequest::set_billing_contact(Self, PKContact?) -> Unit
 pub fn[S : @Foundation.ToNSString] PKPaymentRequest::set_country_code(Self, S) -> Unit
@@ -5474,6 +5481,7 @@ pub fn PKPaymentRequest::set_required_billing_address_fields(Self, @Objc2Runtime
 pub fn PKPaymentRequest::set_required_billing_contact_fields(Self, @Foundation.NSSetOf[@Foundation.NSString]) -> Unit
 pub fn PKPaymentRequest::set_required_shipping_address_fields(Self, @Objc2Runtime.Bitflags[PKAddressField]) -> Unit
 pub fn PKPaymentRequest::set_required_shipping_contact_fields(Self, @Foundation.NSSetOf[@Foundation.NSString]) -> Unit
+#deprecated
 pub fn PKPaymentRequest::set_shipping_address(Self, @Objc2Runtime.ABRecord?) -> Unit
 pub fn PKPaymentRequest::set_shipping_contact(Self, PKContact?) -> Unit
 pub fn PKPaymentRequest::set_shipping_contact_editing_mode(Self, PKShippingContactEditingMode) -> Unit
@@ -5485,6 +5493,7 @@ pub fn PKPaymentRequest::set_supports_coupon_code(Self, Bool) -> Unit
 pub fn PKPaymentRequest::set_unsupported_primary_account_identifiers(Self, @Foundation.NSArrayOf[@Foundation.NSString]) -> Unit raise @Objc2Runtime.CocoaError
 pub fn PKPaymentRequest::set_unsupported_primary_account_identifiers_available() -> Bool
 pub fn PKPaymentRequest::set_version(Int64) -> Unit
+#deprecated
 pub fn PKPaymentRequest::shipping_address(Self) -> @Objc2Runtime.ABRecord
 pub fn PKPaymentRequest::shipping_contact(Self) -> PKContact?
 pub fn PKPaymentRequest::shipping_contact_editing_mode(Self) -> PKShippingContactEditingMode
@@ -6699,6 +6708,7 @@ pub fn PKStoredValuePassProperties::init(Self) -> Self
 pub fn PKStoredValuePassProperties::initialize() -> Unit
 pub fn PKStoredValuePassProperties::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
 pub fn PKStoredValuePassProperties::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+#deprecated
 pub fn PKStoredValuePassProperties::is_blacklisted(Self) -> Bool
 pub fn PKStoredValuePassProperties::is_blocked(Self) -> Bool
 pub fn PKStoredValuePassProperties::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
@@ -6813,6 +6823,7 @@ pub fn PKTransitPassProperties::init(Self) -> Self
 pub fn PKTransitPassProperties::initialize() -> Unit
 pub fn PKTransitPassProperties::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
 pub fn PKTransitPassProperties::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+#deprecated
 pub fn PKTransitPassProperties::is_blacklisted(Self) -> Bool
 pub fn PKTransitPassProperties::is_blocked(Self) -> Bool
 pub fn PKTransitPassProperties::is_in_station(Self) -> Bool
@@ -6831,7 +6842,9 @@ pub fn PKTransitPassProperties::static_class() -> @Objc2Runtime.Class?
 pub fn PKTransitPassProperties::superclass() -> @Objc2Runtime.Class
 pub fn PKTransitPassProperties::tap(Self, (Self) -> Unit) -> Self
 pub fn PKTransitPassProperties::to_string(Self) -> String
+#deprecated
 pub fn PKTransitPassProperties::transit_balance(Self) -> @Foundation.NSDecimalNumber
+#deprecated
 pub fn PKTransitPassProperties::transit_balance_currency_code(Self) -> String
 pub fn PKTransitPassProperties::use_stored_accessor() -> Bool
 pub fn PKTransitPassProperties::version() -> Int64

@@ -456,6 +456,15 @@ fn docs_from_object(obj : Map[String, Json]) -> Map[String, String] {
         docs.set(k, av)
       }
     }
+    if o.get("depall") is Some(Number(n, ..)) && n != 0.0 {
+      docs.set(depall_doc_key(key), "1")
+    }
+    if o.get("depmsg") is Some(String(m)) && !m.trim().is_empty() {
+      let k = depmsg_doc_key(key)
+      if !docs.contains(k) {
+        docs.set(k, m.trim().to_owned())
+      }
+    }
     match o.get("doc") {
       Some(String(raw)) => {
         let t = clean_doc_text(raw)

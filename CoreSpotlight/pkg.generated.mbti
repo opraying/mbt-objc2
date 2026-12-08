@@ -472,6 +472,7 @@ pub fn CSSearchQuery::found_items_handler(Self) -> @Objc2Runtime.Block?
 pub fn CSSearchQuery::from_object(@Objc2Runtime.Object) -> Self
 pub fn CSSearchQuery::hash() -> UInt64
 pub fn CSSearchQuery::hash_combine(Self, Hasher) -> Unit
+#deprecated
 pub fn[S : @Foundation.ToNSString] CSSearchQuery::init_with_query_string_attributes(Self, S, attributes? : @Foundation.NSArrayOf[@Foundation.NSString]) -> Self
 pub fn[S : @Foundation.ToNSString] CSSearchQuery::init_with_query_string_query_context(Self, S, query_context? : CSSearchQueryContext) -> Self
 pub fn CSSearchQuery::initialize() -> Unit
@@ -482,6 +483,7 @@ pub fn CSSearchQuery::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
 pub fn[S : @Foundation.ToNSString] CSSearchQuery::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
 pub fn CSSearchQuery::load() -> Unit
 pub fn CSSearchQuery::new() -> Self
+#deprecated
 pub fn[S : @Foundation.ToNSString] CSSearchQuery::new_with_query_string_attributes(S, attributes? : @Foundation.NSArrayOf[@Foundation.NSString]) -> Self
 pub fn[S : @Foundation.ToNSString] CSSearchQuery::new_with_query_string_query_context(S, query_context? : CSSearchQueryContext) -> Self
 pub fn CSSearchQuery::not_equal(Self, Self) -> Bool

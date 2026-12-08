@@ -4,9 +4,7 @@ import {
   "opraying/objc2/Objc2Runtime",
   "opraying/objc2/Foundation",
   "opraying/objc2/Metal",
-  "opraying/objc2/OpenGL",
   "opraying/objc2/ImageIO",
-  "opraying/objc2/OpenGLES",
   "opraying/objc2/CoreVideo",
   "opraying/objc2/IOSurface",
   "opraying/objc2/CoreGraphics",
@@ -15,6 +13,8 @@ import {
 }
 
 supported_targets = "native"
+
+warnings = "-deprecated"
 
 options(
   "native-stub": [ "core-image.generated.m" ],

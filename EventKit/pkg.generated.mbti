@@ -416,6 +416,7 @@ pub fn EKCalendar::as_object(Self) -> @Objc2Runtime.Object
 pub fn[S : @Foundation.ToNSString] EKCalendar::automatically_notifies_observers_for_key(S) -> Bool
 pub fn EKCalendar::calendar_for_entity_type(EKEntityType, event_store~ : EKEventStore) -> Self
 pub fn EKCalendar::calendar_identifier(Self) -> String
+#deprecated
 pub fn EKCalendar::calendar_with_event_store(EKEventStore) -> Self
 pub fn EKCalendar::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
 pub fn EKCalendar::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
@@ -548,6 +549,7 @@ pub fn EKCalendarItem::title(Self) -> String?
 pub fn EKCalendarItem::to_string(Self) -> String
 pub fn EKCalendarItem::url(Self) -> @Foundation.NSURL?
 pub fn EKCalendarItem::use_stored_accessor() -> Bool
+#deprecated
 pub fn EKCalendarItem::uuid(Self) -> String
 pub fn EKCalendarItem::version() -> Int64
 pub impl Eq for EKCalendarItem
@@ -677,6 +679,7 @@ pub fn EKEvent::as_object(Self) -> @Objc2Runtime.Object
 pub fn[S : @Foundation.ToNSString] EKEvent::automatically_notifies_observers_for_key(S) -> Bool
 pub fn EKEvent::availability(Self) -> EKEventAvailability
 pub fn EKEvent::birthday_contact_identifier(Self) -> String?
+#deprecated
 pub fn EKEvent::birthday_person_id(Self) -> Int64
 pub fn EKEvent::birthday_person_unique_id(Self) -> String?
 pub fn EKEvent::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
@@ -797,6 +800,7 @@ pub fn[S : @Foundation.ToNSString] EKEventStore::automatically_notifies_observer
 pub fn[S : @Foundation.ToNSString] EKEventStore::calendar_item_with_identifier(Self, S) -> EKCalendarItem?
 pub fn[S : @Foundation.ToNSString] EKEventStore::calendar_items_with_external_identifier(Self, S) -> @Foundation.NSArrayOf[EKCalendarItem]
 pub fn[S : @Foundation.ToNSString] EKEventStore::calendar_with_identifier(Self, S) -> EKCalendar?
+#deprecated
 pub fn EKEventStore::calendars(Self) -> @Foundation.NSArrayOf[EKCalendar]
 pub fn EKEventStore::calendars_for_entity_type(Self, EKEntityType) -> @Foundation.NSArrayOf[EKCalendar]
 pub fn EKEventStore::cancel_fetch_request(Self, @Foundation.NSObject) -> Unit
@@ -847,7 +851,9 @@ pub fn EKEventStore::remove_calendar(Self, EKCalendar, commit~ : Bool) -> Unit r
 pub fn EKEventStore::remove_event(Self, EKEvent, span~ : EKSpan) -> Unit raise @Objc2Runtime.CocoaError
 pub fn EKEventStore::remove_event_span_commit(Self, EKEvent, EKSpan, Bool) -> Unit raise @Objc2Runtime.CocoaError
 pub fn EKEventStore::remove_reminder(Self, EKReminder, commit~ : Bool) -> Unit raise @Objc2Runtime.CocoaError
+#deprecated
 pub fn EKEventStore::request_access_to_entity_type(Self, EKEntityType, (Bool, @Objc2Runtime.CocoaError?) -> Unit) -> Unit
+#deprecated
 pub async fn EKEventStore::request_access_to_entity_type_async(Self, EKEntityType) -> Bool raise @Objc2Runtime.CocoaError
 pub fn EKEventStore::request_access_to_entity_type_raw(Self, EKEntityType, @Objc2Runtime.Block) -> Unit
 pub fn EKEventStore::request_full_access_to_events(Self, (Bool, @Objc2Runtime.CocoaError?) -> Unit) -> Unit
@@ -1391,6 +1397,7 @@ pub fn EKSource::as_eksource(Self) -> Self
 pub fn EKSource::as_nsobject(Self) -> @Foundation.NSObject
 pub fn EKSource::as_object(Self) -> @Objc2Runtime.Object
 pub fn[S : @Foundation.ToNSString] EKSource::automatically_notifies_observers_for_key(S) -> Bool
+#deprecated
 pub fn EKSource::calendars(Self) -> @Foundation.NSSetOf[EKCalendar]
 pub fn EKSource::calendars_for_entity_type(Self, EKEntityType) -> @Foundation.NSSetOf[EKCalendar]
 pub fn EKSource::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit

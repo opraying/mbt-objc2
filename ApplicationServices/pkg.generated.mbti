@@ -406,6 +406,7 @@ pub fn ax_is_process_trusted_with_options(@CoreFoundation.CFDictionary?) -> Bool
 
 pub fn ax_is_process_trusted_with_options_available() -> Bool
 
+#deprecated
 pub fn[S : @CoreFoundation.AsCFString] ax_make_process_trusted(S) -> AXError raise @Objc2Runtime.CocoaError
 
 pub fn ax_make_process_trusted_available() -> Bool
@@ -480,6 +481,7 @@ pub fn ax_value_get_value(AXValue, AXValueType, Bytes) -> Bool raise @Objc2Runti
 
 pub fn ax_value_get_value_available() -> Bool
 
+#deprecated
 pub fn axapi_enabled() -> Bool
 
 pub fn[S : @CoreFoundation.AsCFString] axui_element_copy_action_description(AXUIElement, S) -> AXError raise @Objc2Runtime.CocoaError
@@ -546,6 +548,7 @@ pub fn[S : @CoreFoundation.AsCFString] axui_element_perform_action(AXUIElement, 
 
 pub fn axui_element_perform_action_available() -> Bool
 
+#deprecated
 pub fn axui_element_post_keyboard_event(AXUIElement, UInt16, UInt16, Bool) -> AXError raise @Objc2Runtime.CocoaError
 
 pub fn axui_element_post_keyboard_event_available() -> Bool
@@ -1348,10 +1351,12 @@ pub fn continue_speech(@Objc2Runtime.Ptr) -> Unit raise
 
 pub fn continue_speech_available() -> Bool
 
+#deprecated
 pub fn continue_speech_status(@Objc2Runtime.Ptr) -> Int32
 
 pub let copyDev : UInt32
 
+#deprecated
 pub fn[S : @CoreFoundation.AsCFString] copy_phonemes_from_text(@Objc2Runtime.Ptr, S) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFString]? raise
 
 pub fn copy_phonemes_from_text_available() -> Bool
@@ -1360,6 +1365,7 @@ pub fn[S : @CoreFoundation.AsCFString] copy_phonemes_from_text_status(@Objc2Runt
 
 pub fn copy_phonemes_from_text_status_available() -> Bool
 
+#deprecated
 pub fn copy_process_name((UInt32, UInt32)) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFString]? raise
 
 pub fn copy_process_name_available() -> Bool
@@ -1368,6 +1374,7 @@ pub fn copy_process_name_status((UInt32, UInt32)) -> (Int32, @Objc2Runtime.CFRet
 
 pub fn copy_process_name_status_available() -> Bool
 
+#deprecated
 pub fn[S : @CoreFoundation.AsCFString] copy_speech_property(@Objc2Runtime.Ptr, S) -> @Objc2Runtime.CFRetained[@Objc2Runtime.CFType]? raise
 
 pub fn copy_speech_property_available() -> Bool
@@ -1376,10 +1383,12 @@ pub fn[S : @CoreFoundation.AsCFString] copy_speech_property_status(@Objc2Runtime
 
 pub fn copy_speech_property_status_available() -> Bool
 
+#deprecated
 pub fn count_voices(@ref.Ref[Int32]) -> Unit raise
 
 pub fn count_voices_available() -> Bool
 
+#deprecated
 pub fn count_voices_status(@ref.Ref[Int32]) -> Int32 raise @Objc2Runtime.CocoaError
 
 pub fn count_voices_status_available() -> Bool
@@ -1398,38 +1407,50 @@ pub fn dispose_speech_channel(@Objc2Runtime.Ptr) -> Unit raise
 
 pub fn dispose_speech_channel_available() -> Bool
 
+#deprecated
 pub fn dispose_speech_channel_status(@Objc2Runtime.Ptr) -> Int32
 
+#deprecated
 pub fn dispose_speech_done_upp(@Objc2Runtime.Ptr) -> Unit
 
+#deprecated
 pub fn dispose_speech_error_upp(@Objc2Runtime.Ptr) -> Unit
 
+#deprecated
 pub fn dispose_speech_phoneme_upp(@Objc2Runtime.Ptr) -> Unit
 
+#deprecated
 pub fn dispose_speech_sync_upp(@Objc2Runtime.Ptr) -> Unit
 
+#deprecated
 pub fn dispose_speech_text_done_upp(@Objc2Runtime.Ptr) -> Unit
 
+#deprecated
 pub fn dispose_speech_word_upp(@Objc2Runtime.Ptr) -> Unit
 
 pub let duplicatePasteboardFlavorErr : Int32
 
+#deprecated
 pub fn exit_to_shell() -> Unit
 
 pub let extendedBlock : UInt32
 
+#deprecated
 pub fn get_current_process() -> (UInt32, UInt32) raise
 
 pub fn get_current_process_available() -> Bool
 
+#deprecated
 pub fn get_current_process_status() -> (Int32, (UInt32, UInt32)) raise @Objc2Runtime.CocoaError
 
 pub fn get_current_process_status_available() -> Bool
 
+#deprecated
 pub fn get_front_process() -> (UInt32, UInt32) raise
 
 pub fn get_front_process_available() -> Bool
 
+#deprecated
 pub fn get_front_process_status() -> (Int32, (UInt32, UInt32)) raise @Objc2Runtime.CocoaError
 
 pub fn get_front_process_status_available() -> Bool
@@ -1446,74 +1467,92 @@ pub fn get_icon_ref_variant(@CoreServices.Icon, UInt32) -> (@CoreServices.Icon, 
 
 pub fn get_icon_ref_variant_available() -> Bool
 
+#deprecated
 pub fn get_ind_voice(Int32) -> (UInt32, UInt32) raise
 
 pub fn get_ind_voice_available() -> Bool
 
+#deprecated
 pub fn get_ind_voice_status(Int32) -> (Int32, (UInt32, UInt32)) raise @Objc2Runtime.CocoaError
 
 pub fn get_ind_voice_status_available() -> Bool
 
+#deprecated
 pub fn get_next_process() -> (UInt32, UInt32) raise
 
 pub fn get_next_process_available() -> Bool
 
+#deprecated
 pub fn get_next_process_status() -> (Int32, (UInt32, UInt32)) raise @Objc2Runtime.CocoaError
 
 pub fn get_next_process_status_available() -> Bool
 
+#deprecated
 pub fn get_process_for_pid(Int32) -> (UInt32, UInt32) raise
 
 pub fn get_process_for_pid_available() -> Bool
 
+#deprecated
 pub fn get_process_for_pid_status(Int32) -> (Int32, (UInt32, UInt32)) raise @Objc2Runtime.CocoaError
 
 pub fn get_process_for_pid_status_available() -> Bool
 
+#deprecated
 pub fn get_process_pid((UInt32, UInt32), @ref.Ref[Int32]) -> Unit raise
 
 pub fn get_process_pid_available() -> Bool
 
+#deprecated
 pub fn get_process_pid_status((UInt32, UInt32), @ref.Ref[Int32]) -> Int32 raise @Objc2Runtime.CocoaError
 
 pub fn get_process_pid_status_available() -> Bool
 
+#deprecated
 pub fn get_speech_info(@Objc2Runtime.Ptr, UInt32, @Objc2Runtime.Ptr) -> Unit raise
 
 pub fn get_speech_info_available() -> Bool
 
+#deprecated
 pub fn get_speech_info_status(@Objc2Runtime.Ptr, UInt32, @Objc2Runtime.Ptr) -> Int32 raise @Objc2Runtime.CocoaError
 
 pub fn get_speech_info_status_available() -> Bool
 
+#deprecated
 pub fn get_speech_pitch(@Objc2Runtime.Ptr, @ref.Ref[Int32]) -> Unit raise
 
 pub fn get_speech_pitch_available() -> Bool
 
+#deprecated
 pub fn get_speech_pitch_status(@Objc2Runtime.Ptr, @ref.Ref[Int32]) -> Int32 raise @Objc2Runtime.CocoaError
 
 pub fn get_speech_pitch_status_available() -> Bool
 
+#deprecated
 pub fn get_speech_rate(@Objc2Runtime.Ptr, @ref.Ref[Int32]) -> Unit raise
 
 pub fn get_speech_rate_available() -> Bool
 
+#deprecated
 pub fn get_speech_rate_status(@Objc2Runtime.Ptr, @ref.Ref[Int32]) -> Int32 raise @Objc2Runtime.CocoaError
 
 pub fn get_speech_rate_status_available() -> Bool
 
+#deprecated
 pub fn get_voice_description((UInt32, UInt32)?, @Objc2Runtime.Ptr, Int64) -> Unit raise
 
 pub fn get_voice_description_available() -> Bool
 
+#deprecated
 pub fn get_voice_description_status((UInt32, UInt32)?, @Objc2Runtime.Ptr, Int64) -> Int32 raise @Objc2Runtime.CocoaError
 
 pub fn get_voice_description_status_available() -> Bool
 
+#deprecated
 pub fn get_voice_info((UInt32, UInt32)?, UInt32, @Objc2Runtime.Ptr) -> Unit raise
 
 pub fn get_voice_info_available() -> Bool
 
+#deprecated
 pub fn get_voice_info_status((UInt32, UInt32)?, UInt32, @Objc2Runtime.Ptr) -> Int32 raise @Objc2Runtime.CocoaError
 
 pub fn get_voice_info_status_available() -> Bool
@@ -1680,12 +1719,15 @@ pub fn ic_add_map_entry(ICInstance, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> Uni
 
 pub fn ic_add_map_entry_available() -> Bool
 
+#deprecated
 pub fn ic_add_map_entry_status(ICInstance, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> Int32
 
+#deprecated
 pub fn ic_add_profile(ICInstance, Int32, @ref.Ref[Int32]) -> Unit raise
 
 pub fn ic_add_profile_available() -> Bool
 
+#deprecated
 pub fn ic_add_profile_status(ICInstance, Int32, @ref.Ref[Int32]) -> Int32 raise @Objc2Runtime.CocoaError
 
 pub fn ic_add_profile_status_available() -> Bool
@@ -1694,36 +1736,45 @@ pub fn ic_begin(ICInstance, Int32) -> Unit raise
 
 pub fn ic_begin_available() -> Bool
 
+#deprecated
 pub fn ic_begin_status(ICInstance, Int32) -> Int32
 
+#deprecated
 pub fn ic_count_map_entries(ICInstance, @Objc2Runtime.Ptr, @ref.Ref[Int64]) -> Unit raise
 
 pub fn ic_count_map_entries_available() -> Bool
 
+#deprecated
 pub fn ic_count_map_entries_status(ICInstance, @Objc2Runtime.Ptr, @ref.Ref[Int64]) -> Int32 raise @Objc2Runtime.CocoaError
 
 pub fn ic_count_map_entries_status_available() -> Bool
 
+#deprecated
 pub fn ic_count_pref(ICInstance, @ref.Ref[Int64]) -> Unit raise
 
 pub fn ic_count_pref_available() -> Bool
 
+#deprecated
 pub fn ic_count_pref_status(ICInstance, @ref.Ref[Int64]) -> Int32 raise @Objc2Runtime.CocoaError
 
 pub fn ic_count_pref_status_available() -> Bool
 
+#deprecated
 pub fn ic_count_profiles(ICInstance, @ref.Ref[Int64]) -> Unit raise
 
 pub fn ic_count_profiles_available() -> Bool
 
+#deprecated
 pub fn ic_count_profiles_status(ICInstance, @ref.Ref[Int64]) -> Int32 raise @Objc2Runtime.CocoaError
 
 pub fn ic_count_profiles_status_available() -> Bool
 
+#deprecated
 pub fn ic_create_gurl_event(ICInstance, UInt32, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> Unit raise
 
 pub fn ic_create_gurl_event_available() -> Bool
 
+#deprecated
 pub fn ic_create_gurl_event_status(ICInstance, UInt32, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> Int32 raise @Objc2Runtime.CocoaError
 
 pub fn ic_create_gurl_event_status_available() -> Bool
@@ -1732,36 +1783,43 @@ pub fn ic_delete_map_entry(ICInstance, @Objc2Runtime.Ptr, Int64) -> Unit raise
 
 pub fn ic_delete_map_entry_available() -> Bool
 
+#deprecated
 pub fn ic_delete_map_entry_status(ICInstance, @Objc2Runtime.Ptr, Int64) -> Int32
 
 pub fn ic_delete_pref(ICInstance, Bytes) -> Unit raise
 
 pub fn ic_delete_pref_available() -> Bool
 
+#deprecated
 pub fn ic_delete_pref_status(ICInstance, Bytes) -> Int32
 
 pub fn ic_delete_profile(ICInstance, Int32) -> Unit raise
 
 pub fn ic_delete_profile_available() -> Bool
 
+#deprecated
 pub fn ic_delete_profile_status(ICInstance, Int32) -> Int32
 
 pub fn ic_edit_preferences(ICInstance, Bytes) -> Unit raise
 
 pub fn ic_edit_preferences_available() -> Bool
 
+#deprecated
 pub fn ic_edit_preferences_status(ICInstance, Bytes) -> Int32
 
 pub fn ic_end(ICInstance) -> Unit raise
 
 pub fn ic_end_available() -> Bool
 
+#deprecated
 pub fn ic_end_status(ICInstance) -> Int32
 
+#deprecated
 pub fn ic_find_pref_handle(ICInstance, Bytes, @ref.Ref[ICAttr], @Objc2Runtime.Ptr) -> Unit raise
 
 pub fn ic_find_pref_handle_available() -> Bool
 
+#deprecated
 pub fn ic_find_pref_handle_status(ICInstance, Bytes, @ref.Ref[ICAttr], @Objc2Runtime.Ptr) -> Int32 raise @Objc2Runtime.CocoaError
 
 pub fn ic_find_pref_handle_status_available() -> Bool
@@ -1770,12 +1828,15 @@ pub fn ic_get_config_name(ICInstance, Bool, Bytes) -> Unit raise
 
 pub fn ic_get_config_name_available() -> Bool
 
+#deprecated
 pub fn ic_get_config_name_status(ICInstance, Bool, Bytes) -> Int32
 
+#deprecated
 pub fn ic_get_current_profile(ICInstance, @ref.Ref[Int32]) -> Unit raise
 
 pub fn ic_get_current_profile_available() -> Bool
 
+#deprecated
 pub fn ic_get_current_profile_status(ICInstance, @ref.Ref[Int32]) -> Int32 raise @Objc2Runtime.CocoaError
 
 pub fn ic_get_current_profile_status_available() -> Bool
@@ -1784,24 +1845,29 @@ pub fn ic_get_default_pref(ICInstance, Bytes, @Objc2Runtime.Ptr) -> Unit raise
 
 pub fn ic_get_default_pref_available() -> Bool
 
+#deprecated
 pub fn ic_get_default_pref_status(ICInstance, Bytes, @Objc2Runtime.Ptr) -> Int32
 
 pub fn ic_get_ind_map_entry(ICInstance, @Objc2Runtime.Ptr, Int64, Bytes, @Objc2Runtime.Ptr) -> Unit raise
 
 pub fn ic_get_ind_map_entry_available() -> Bool
 
+#deprecated
 pub fn ic_get_ind_map_entry_status(ICInstance, @Objc2Runtime.Ptr, Int64, Bytes, @Objc2Runtime.Ptr) -> Int32
 
 pub fn ic_get_ind_pref(ICInstance, Int64, Bytes) -> Unit raise
 
 pub fn ic_get_ind_pref_available() -> Bool
 
+#deprecated
 pub fn ic_get_ind_pref_status(ICInstance, Int64, Bytes) -> Int32
 
+#deprecated
 pub fn ic_get_ind_profile(ICInstance, Int64, @ref.Ref[Int32]) -> Unit raise
 
 pub fn ic_get_ind_profile_available() -> Bool
 
+#deprecated
 pub fn ic_get_ind_profile_status(ICInstance, Int64, @ref.Ref[Int32]) -> Int32 raise @Objc2Runtime.CocoaError
 
 pub fn ic_get_ind_profile_status_available() -> Bool
@@ -1810,18 +1876,22 @@ pub fn ic_get_map_entry(ICInstance, @Objc2Runtime.Ptr, Int64, @Objc2Runtime.Ptr)
 
 pub fn ic_get_map_entry_available() -> Bool
 
+#deprecated
 pub fn ic_get_map_entry_status(ICInstance, @Objc2Runtime.Ptr, Int64, @Objc2Runtime.Ptr) -> Int32
 
 pub fn ic_get_perm(ICInstance, Bytes) -> Unit raise
 
 pub fn ic_get_perm_available() -> Bool
 
+#deprecated
 pub fn ic_get_perm_status(ICInstance, Bytes) -> Int32
 
+#deprecated
 pub fn ic_get_pref(ICInstance, Bytes, @ref.Ref[ICAttr], Bytes, @ref.Ref[Int64]) -> Unit raise
 
 pub fn ic_get_pref_available() -> Bool
 
+#deprecated
 pub fn ic_get_pref_handle(ICInstance, Bytes, @ref.Ref[ICAttr]) -> @Objc2Runtime.Ptr raise
 
 pub fn ic_get_pref_handle_available() -> Bool
@@ -1830,6 +1900,7 @@ pub fn ic_get_pref_handle_status(ICInstance, Bytes, @ref.Ref[ICAttr]) -> (Int32,
 
 pub fn ic_get_pref_handle_status_available() -> Bool
 
+#deprecated
 pub fn ic_get_pref_status(ICInstance, Bytes, @ref.Ref[ICAttr], Bytes, @ref.Ref[Int64]) -> Int32 raise @Objc2Runtime.CocoaError
 
 pub fn ic_get_pref_status_available() -> Bool
@@ -1838,28 +1909,35 @@ pub fn ic_get_profile_name(ICInstance, Int32, Bytes) -> Unit raise
 
 pub fn ic_get_profile_name_available() -> Bool
 
+#deprecated
 pub fn ic_get_profile_name_status(ICInstance, Int32, Bytes) -> Int32
 
+#deprecated
 pub fn ic_get_seed(ICInstance, @ref.Ref[Int64]) -> Unit raise
 
 pub fn ic_get_seed_available() -> Bool
 
+#deprecated
 pub fn ic_get_seed_status(ICInstance, @ref.Ref[Int64]) -> Int32 raise @Objc2Runtime.CocoaError
 
 pub fn ic_get_seed_status_available() -> Bool
 
+#deprecated
 pub fn ic_get_version(ICInstance, Int64, @ref.Ref[UInt32]) -> Unit raise
 
 pub fn ic_get_version_available() -> Bool
 
+#deprecated
 pub fn ic_get_version_status(ICInstance, Int64, @ref.Ref[UInt32]) -> Int32 raise @Objc2Runtime.CocoaError
 
 pub fn ic_get_version_status_available() -> Bool
 
+#deprecated
 pub fn ic_launch_url(ICInstance, Bytes, Bytes, Int64, Bytes, @ref.Ref[Int64]) -> Unit raise
 
 pub fn ic_launch_url_available() -> Bool
 
+#deprecated
 pub fn ic_launch_url_status(ICInstance, Bytes, Bytes, Int64, Bytes, @ref.Ref[Int64]) -> Int32 raise @Objc2Runtime.CocoaError
 
 pub fn ic_launch_url_status_available() -> Bool
@@ -1868,12 +1946,15 @@ pub fn ic_map_entries_filename(ICInstance, @Objc2Runtime.Ptr, Bytes, @Objc2Runti
 
 pub fn ic_map_entries_filename_available() -> Bool
 
+#deprecated
 pub fn ic_map_entries_filename_status(ICInstance, @Objc2Runtime.Ptr, Bytes, @Objc2Runtime.Ptr) -> Int32
 
+#deprecated
 pub fn ic_map_entries_type_creator(ICInstance, @Objc2Runtime.Ptr, UInt32, UInt32, Bytes, @Objc2Runtime.Ptr) -> Unit raise
 
 pub fn ic_map_entries_type_creator_available() -> Bool
 
+#deprecated
 pub fn ic_map_entries_type_creator_status(ICInstance, @Objc2Runtime.Ptr, UInt32, UInt32, Bytes, @Objc2Runtime.Ptr) -> Int32 raise @Objc2Runtime.CocoaError
 
 pub fn ic_map_entries_type_creator_status_available() -> Bool
@@ -1882,20 +1963,25 @@ pub fn ic_map_filename(ICInstance, Bytes, @Objc2Runtime.Ptr) -> Unit raise
 
 pub fn ic_map_filename_available() -> Bool
 
+#deprecated
 pub fn ic_map_filename_status(ICInstance, Bytes, @Objc2Runtime.Ptr) -> Int32
 
+#deprecated
 pub fn ic_map_type_creator(ICInstance, UInt32, UInt32, Bytes, @Objc2Runtime.Ptr) -> Unit raise
 
 pub fn ic_map_type_creator_available() -> Bool
 
+#deprecated
 pub fn ic_map_type_creator_status(ICInstance, UInt32, UInt32, Bytes, @Objc2Runtime.Ptr) -> Int32 raise @Objc2Runtime.CocoaError
 
 pub fn ic_map_type_creator_status_available() -> Bool
 
+#deprecated
 pub fn ic_parse_url(ICInstance, Bytes, Bytes, Int64, Bytes, @ref.Ref[Int64], @Objc2Runtime.Ptr) -> Unit raise
 
 pub fn ic_parse_url_available() -> Bool
 
+#deprecated
 pub fn ic_parse_url_status(ICInstance, Bytes, Bytes, Int64, Bytes, @ref.Ref[Int64], @Objc2Runtime.Ptr) -> Int32 raise @Objc2Runtime.CocoaError
 
 pub fn ic_parse_url_status_available() -> Bool
@@ -1904,32 +1990,39 @@ pub fn ic_send_gurl_event(ICInstance, @Objc2Runtime.Ptr) -> Unit raise
 
 pub fn ic_send_gurl_event_available() -> Bool
 
+#deprecated
 pub fn ic_send_gurl_event_status(ICInstance, @Objc2Runtime.Ptr) -> Int32
 
 pub fn ic_set_current_profile(ICInstance, Int32) -> Unit raise
 
 pub fn ic_set_current_profile_available() -> Bool
 
+#deprecated
 pub fn ic_set_current_profile_status(ICInstance, Int32) -> Int32
 
 pub fn ic_set_map_entry(ICInstance, @Objc2Runtime.Ptr, Int64, @Objc2Runtime.Ptr) -> Unit raise
 
 pub fn ic_set_map_entry_available() -> Bool
 
+#deprecated
 pub fn ic_set_map_entry_status(ICInstance, @Objc2Runtime.Ptr, Int64, @Objc2Runtime.Ptr) -> Int32
 
+#deprecated
 pub fn ic_set_pref(ICInstance, Bytes, ICAttr, Bytes, Int64) -> Unit raise
 
 pub fn ic_set_pref_available() -> Bool
 
+#deprecated
 pub fn ic_set_pref_handle(ICInstance, Bytes, ICAttr, @Objc2Runtime.Ptr) -> Unit raise
 
 pub fn ic_set_pref_handle_available() -> Bool
 
+#deprecated
 pub fn ic_set_pref_handle_status(ICInstance, Bytes, ICAttr, @Objc2Runtime.Ptr) -> Int32 raise @Objc2Runtime.CocoaError
 
 pub fn ic_set_pref_handle_status_available() -> Bool
 
+#deprecated
 pub fn ic_set_pref_status(ICInstance, Bytes, ICAttr, Bytes, Int64) -> Int32 raise @Objc2Runtime.CocoaError
 
 pub fn ic_set_pref_status_available() -> Bool
@@ -1938,8 +2031,10 @@ pub fn ic_set_profile_name(ICInstance, Int32, Bytes) -> Unit raise
 
 pub fn ic_set_profile_name_available() -> Bool
 
+#deprecated
 pub fn ic_set_profile_name_status(ICInstance, Int32, Bytes) -> Int32
 
+#deprecated
 pub fn ic_start(UInt32) -> ICInstance raise
 
 pub fn ic_start_available() -> Bool
@@ -1952,6 +2047,7 @@ pub fn ic_stop(ICInstance) -> Unit raise
 
 pub fn ic_stop_available() -> Bool
 
+#deprecated
 pub fn ic_stop_status(ICInstance) -> Int32
 
 pub fn icon_ref_contains_cg_point(@CoreFoundation.CGPoint, @CoreFoundation.CGRect, Int32, UInt32, @CoreServices.Icon) -> Bool raise @Objc2Runtime.CocoaError
@@ -1988,26 +2084,33 @@ pub fn invoke_icon_getter_upp(UInt32, Bytes, @Objc2Runtime.Ptr) -> @Objc2Runtime
 
 pub fn invoke_icon_getter_upp_available() -> Bool
 
+#deprecated
 pub fn invoke_speech_done_upp(@Objc2Runtime.Ptr, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> Unit
 
+#deprecated
 pub fn invoke_speech_error_upp(@Objc2Runtime.Ptr, @Objc2Runtime.Ptr, Int32, Int64, @Objc2Runtime.Ptr) -> Unit
 
+#deprecated
 pub fn invoke_speech_phoneme_upp(@Objc2Runtime.Ptr, @Objc2Runtime.Ptr, Int32, @Objc2Runtime.Ptr) -> Unit
 
+#deprecated
 pub fn invoke_speech_sync_upp(@Objc2Runtime.Ptr, @Objc2Runtime.Ptr, UInt32, @Objc2Runtime.Ptr) -> Unit raise @Objc2Runtime.CocoaError
 
 pub fn invoke_speech_sync_upp_available() -> Bool
 
+#deprecated
 pub fn invoke_speech_text_done_upp(@Objc2Runtime.Ptr, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr, @ref.Ref[UInt64], Bytes, @Objc2Runtime.Ptr) -> Unit raise @Objc2Runtime.CocoaError
 
 pub fn invoke_speech_text_done_upp_available() -> Bool
 
+#deprecated
 pub fn invoke_speech_word_upp(@Objc2Runtime.Ptr, @Objc2Runtime.Ptr, UInt64, UInt16, @Objc2Runtime.Ptr) -> Unit raise @Objc2Runtime.CocoaError
 
 pub fn invoke_speech_word_upp_available() -> Bool
 
 pub fn is_icon_ref_mask_empty(@CoreServices.Icon) -> Bool
 
+#deprecated
 pub fn is_process_visible(Int32, Int32) -> Bool
 
 pub let k16BE555PixelFormat : UInt32
@@ -3682,10 +3785,12 @@ pub let keyEvtDev : UInt32
 
 pub let keyICEditPreferenceDestination : UInt32
 
+#deprecated
 pub fn kill_process(Int32, Int32) -> Unit raise
 
 pub fn kill_process_available() -> Bool
 
+#deprecated
 pub fn kill_process_status(Int32, Int32) -> Int32
 
 pub let launchAllow24Bit : UInt32
@@ -3702,10 +3807,12 @@ pub let launchUseMinimum : UInt32
 
 pub let macDev : UInt32
 
+#deprecated
 pub fn make_voice_spec(UInt32, UInt32) -> (UInt32, UInt32) raise
 
 pub fn make_voice_spec_available() -> Bool
 
+#deprecated
 pub fn make_voice_spec_status(UInt32, UInt32) -> (Int32, (UInt32, UInt32)) raise @Objc2Runtime.CocoaError
 
 pub fn make_voice_spec_status_available() -> Bool
@@ -3758,6 +3865,7 @@ pub fn new_icon_action_upp(@Objc2Runtime.Ptr) -> @Objc2Runtime.Ptr
 
 pub fn new_icon_getter_upp(@Objc2Runtime.Ptr) -> @Objc2Runtime.Ptr
 
+#deprecated
 pub fn new_speech_channel() -> (@Objc2Runtime.SpeechChannel, (UInt32, UInt32)) raise
 
 pub fn new_speech_channel_available() -> Bool
@@ -3766,16 +3874,22 @@ pub fn new_speech_channel_status() -> (Int32, (@Objc2Runtime.SpeechChannel, (UIn
 
 pub fn new_speech_channel_status_available() -> Bool
 
+#deprecated
 pub fn new_speech_done_upp(@Objc2Runtime.Ptr) -> @Objc2Runtime.Ptr
 
+#deprecated
 pub fn new_speech_error_upp(@Objc2Runtime.Ptr) -> @Objc2Runtime.Ptr
 
+#deprecated
 pub fn new_speech_phoneme_upp(@Objc2Runtime.Ptr) -> @Objc2Runtime.Ptr
 
+#deprecated
 pub fn new_speech_sync_upp(@Objc2Runtime.Ptr) -> @Objc2Runtime.Ptr
 
+#deprecated
 pub fn new_speech_text_done_upp(@Objc2Runtime.Ptr) -> @Objc2Runtime.Ptr
 
+#deprecated
 pub fn new_speech_word_upp(@Objc2Runtime.Ptr) -> @Objc2Runtime.Ptr
 
 pub let noPasteboardPromiseKeeperErr : Int32
@@ -3938,6 +4052,7 @@ pub fn pause_speech_at(@Objc2Runtime.Ptr, Int32) -> Unit raise
 
 pub fn pause_speech_at_available() -> Bool
 
+#deprecated
 pub fn pause_speech_at_status(@Objc2Runtime.Ptr, Int32) -> Int32
 
 pub fn pm_copy_available_ppds(UInt16) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFArray]? raise
@@ -4504,10 +4619,12 @@ pub fn pm_printer_set_output_resolution_available() -> Bool
 
 pub fn pm_printer_set_output_resolution_status(PMPrinter, PMPrintSettings, Double, Double) -> Int32
 
+#deprecated
 pub fn pm_printer_write_post_script_to_url(PMPrinter, PMPrintSettings, PMPageFormat?, @CoreFoundation.CFString?, @CoreFoundation.CFURL, @CoreFoundation.CFURL) -> Unit raise
 
 pub fn pm_printer_write_post_script_to_url_available() -> Bool
 
+#deprecated
 pub fn pm_printer_write_post_script_to_url_status(PMPrinter, PMPrintSettings, PMPageFormat?, @CoreFoundation.CFString?, @CoreFoundation.CFURL, @CoreFoundation.CFURL) -> Int32 raise @Objc2Runtime.CocoaError
 
 pub fn pm_printer_write_post_script_to_url_status_available() -> Bool
@@ -4784,10 +4901,12 @@ pub fn pm_workflow_submit_pdf_with_settings_available() -> Bool
 
 pub fn pm_workflow_submit_pdf_with_settings_status(@CoreFoundation.CFURL, PMPrintSettings, @CoreFoundation.CFURL) -> Int32
 
+#deprecated
 pub fn pmcg_image_create_with_eps_data_provider(@CoreGraphics.CGDataProvider?, @CoreGraphics.CGImage) -> @Objc2Runtime.CFRetained[@CoreGraphics.CGImage]? raise @Objc2Runtime.CocoaError
 
 pub fn pmcg_image_create_with_eps_data_provider_available() -> Bool
 
+#deprecated
 pub fn process_information_copy_dictionary((UInt32, UInt32), UInt32) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFDictionary]? raise @Objc2Runtime.CocoaError
 
 pub fn process_information_copy_dictionary_available() -> Bool
@@ -4810,24 +4929,30 @@ pub fn retain_pasteboard(Pasteboard) -> @Objc2Runtime.CFRetained[Pasteboard]?
 
 pub fn retain_translation(Translation) -> @Objc2Runtime.CFRetained[Translation]?
 
+#deprecated
 pub fn same_process((UInt32, UInt32), (UInt32, UInt32)) -> Bool raise
 
 pub fn same_process_available() -> Bool
 
+#deprecated
 pub fn same_process_status((UInt32, UInt32), (UInt32, UInt32)) -> (Int32, Bool) raise @Objc2Runtime.CocoaError
 
 pub fn same_process_status_available() -> Bool
 
+#deprecated
 pub fn set_front_process(Int32, Int32) -> Unit raise
 
 pub fn set_front_process_available() -> Bool
 
+#deprecated
 pub fn set_front_process_status(Int32, Int32) -> Int32
 
+#deprecated
 pub fn set_front_process_with_options((UInt32, UInt32), UInt32) -> Unit raise
 
 pub fn set_front_process_with_options_available() -> Bool
 
+#deprecated
 pub fn set_front_process_with_options_status((UInt32, UInt32), UInt32) -> Int32 raise @Objc2Runtime.CocoaError
 
 pub fn set_front_process_with_options_status_available() -> Bool
@@ -4840,10 +4965,12 @@ pub fn[S : @Objc2Runtime.IsCFType] set_icon_family_data_status(S, UInt32, @Objc2
 
 pub fn set_icon_family_data_status_available() -> Bool
 
+#deprecated
 pub fn set_speech_info(@Objc2Runtime.Ptr, UInt32, @Objc2Runtime.Ptr) -> Unit raise
 
 pub fn set_speech_info_available() -> Bool
 
+#deprecated
 pub fn set_speech_info_status(@Objc2Runtime.Ptr, UInt32, @Objc2Runtime.Ptr) -> Int32 raise @Objc2Runtime.CocoaError
 
 pub fn set_speech_info_status_available() -> Bool
@@ -4852,12 +4979,15 @@ pub fn set_speech_pitch(@Objc2Runtime.Ptr, Int32) -> Unit raise
 
 pub fn set_speech_pitch_available() -> Bool
 
+#deprecated
 pub fn set_speech_pitch_status(@Objc2Runtime.Ptr, Int32) -> Int32
 
+#deprecated
 pub fn[S : @CoreFoundation.AsCFString] set_speech_property(@Objc2Runtime.Ptr, S, @Objc2Runtime.CFType?) -> Unit raise
 
 pub fn set_speech_property_available() -> Bool
 
+#deprecated
 pub fn[S : @CoreFoundation.AsCFString] set_speech_property_status(@Objc2Runtime.Ptr, S, @Objc2Runtime.CFType?) -> Int32 raise @Objc2Runtime.CocoaError
 
 pub fn set_speech_property_status_available() -> Bool
@@ -4866,12 +4996,15 @@ pub fn set_speech_rate(@Objc2Runtime.Ptr, Int32) -> Unit raise
 
 pub fn set_speech_rate_available() -> Bool
 
+#deprecated
 pub fn set_speech_rate_status(@Objc2Runtime.Ptr, Int32) -> Int32
 
+#deprecated
 pub fn show_hide_process(Int32, Int32, Bool) -> Unit raise
 
 pub fn show_hide_process_available() -> Bool
 
+#deprecated
 pub fn show_hide_process_status(Int32, Int32, Bool) -> Int32
 
 pub let soCharacterMode : UInt32
@@ -4936,18 +5069,22 @@ pub let soVolume : UInt32
 
 pub let soWordCallBack : UInt32
 
+#deprecated
 pub fn speak_buffer(@Objc2Runtime.Ptr, Bytes, UInt64, Int32) -> Unit raise
 
 pub fn speak_buffer_available() -> Bool
 
+#deprecated
 pub fn speak_buffer_status(@Objc2Runtime.Ptr, Bytes, UInt64, Int32) -> Int32 raise @Objc2Runtime.CocoaError
 
 pub fn speak_buffer_status_available() -> Bool
 
+#deprecated
 pub fn[S : @CoreFoundation.AsCFString] speak_cf_string(@Objc2Runtime.Ptr, S, @CoreFoundation.CFDictionary?) -> Unit raise
 
 pub fn speak_cf_string_available() -> Bool
 
+#deprecated
 pub fn[S : @CoreFoundation.AsCFString] speak_cf_string_status(@Objc2Runtime.Ptr, S, @CoreFoundation.CFDictionary?) -> Int32 raise @Objc2Runtime.CocoaError
 
 pub fn speak_cf_string_status_available() -> Bool
@@ -4956,20 +5093,26 @@ pub fn speak_string(Bytes) -> Unit raise
 
 pub fn speak_string_available() -> Bool
 
+#deprecated
 pub fn speak_string_status(Bytes) -> Int32
 
+#deprecated
 pub fn speak_text(@Objc2Runtime.Ptr, Bytes, UInt64) -> Unit raise
 
 pub fn speak_text_available() -> Bool
 
+#deprecated
 pub fn speak_text_status(@Objc2Runtime.Ptr, Bytes, UInt64) -> Int32 raise @Objc2Runtime.CocoaError
 
 pub fn speak_text_status_available() -> Bool
 
+#deprecated
 pub fn speech_busy() -> Int32
 
+#deprecated
 pub fn speech_busy_system_wide() -> Int32
 
+#deprecated
 pub fn speech_manager_version() -> (Byte, Byte, Byte, Byte) raise @Objc2Runtime.CocoaError
 
 pub fn speech_manager_version_available() -> Bool
@@ -4978,12 +5121,14 @@ pub fn speech_synthesis_register_module_url(@CoreFoundation.CFURL) -> Unit raise
 
 pub fn speech_synthesis_register_module_url_available() -> Bool
 
+#deprecated
 pub fn speech_synthesis_register_module_url_status(@CoreFoundation.CFURL) -> Int32
 
 pub fn speech_synthesis_unregister_module_url(@CoreFoundation.CFURL) -> Unit raise
 
 pub fn speech_synthesis_unregister_module_url_available() -> Bool
 
+#deprecated
 pub fn speech_synthesis_unregister_module_url_status(@CoreFoundation.CFURL) -> Int32
 
 pub let srcCopy : UInt32
@@ -4994,10 +5139,12 @@ pub fn stop_speech_at(@Objc2Runtime.Ptr, Int32) -> Unit raise
 
 pub fn stop_speech_at_available() -> Bool
 
+#deprecated
 pub fn stop_speech_at_status(@Objc2Runtime.Ptr, Int32) -> Int32
 
 pub fn stop_speech_available() -> Bool
 
+#deprecated
 pub fn stop_speech_status(@Objc2Runtime.Ptr) -> Int32
 
 pub let svAll1BitData : UInt32
@@ -5032,10 +5179,12 @@ pub let svSmall4Bit : UInt32
 
 pub let svSmall8Bit : UInt32
 
+#deprecated
 pub fn text_to_phonemes(@Objc2Runtime.Ptr, Bytes, UInt64, @Objc2Runtime.Ptr, Bytes) -> Unit raise
 
 pub fn text_to_phonemes_available() -> Bool
 
+#deprecated
 pub fn text_to_phonemes_status(@Objc2Runtime.Ptr, Bytes, UInt64, @Objc2Runtime.Ptr, Bytes) -> Int32 raise @Objc2Runtime.CocoaError
 
 pub fn text_to_phonemes_status_available() -> Bool
@@ -5150,18 +5299,22 @@ pub fn use_dictionary(@Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> Unit raise
 
 pub fn use_dictionary_available() -> Bool
 
+#deprecated
 pub fn use_dictionary_status(@Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> Int32
 
 pub fn[S : @CoreFoundation.AsCFDictionary] use_speech_dictionary(@Objc2Runtime.Ptr, S) -> Unit raise
 
 pub fn use_speech_dictionary_available() -> Bool
 
+#deprecated
 pub fn[S : @CoreFoundation.AsCFDictionary] use_speech_dictionary_status(@Objc2Runtime.Ptr, S) -> Int32
 
+#deprecated
 pub fn wake_up_process(Int32, Int32) -> Unit raise
 
 pub fn wake_up_process_available() -> Bool
 
+#deprecated
 pub fn wake_up_process_status(Int32, Int32) -> Int32
 
 // Errors
@@ -5470,6 +5623,7 @@ pub fn[S : @CoreFoundation.AsCFString] AXUIElement::is_attribute_settable(Self, 
 pub fn AXUIElement::not_equal(Self, Self) -> Bool
 pub fn[S : @CoreFoundation.AsCFString] AXUIElement::perform_action(Self, S) -> AXError raise @Objc2Runtime.CocoaError
 pub fn AXUIElement::pid(Self, @ref.Ref[Int32]) -> AXError raise @Objc2Runtime.CocoaError
+#deprecated
 pub fn AXUIElement::post_keyboard_event(Self, UInt16, UInt16, Bool) -> AXError raise @Objc2Runtime.CocoaError
 pub fn[S : @CoreFoundation.AsCFString, S2 : @Objc2Runtime.IsCFType] AXUIElement::set_attribute_value(Self, S, S2) -> AXError raise @Objc2Runtime.CocoaError
 pub fn AXUIElement::set_messaging_timeout(Self, Double) -> AXError raise @Objc2Runtime.CocoaError
@@ -5883,6 +6037,7 @@ pub fn[S : @CoreFoundation.AsCFString] PMPrinter::send_command(Self, S, @CoreFou
 pub fn PMPrinter::set_default(Self) -> Unit raise
 pub fn PMPrinter::set_output_resolution(Self, PMPrintSettings, Double, Double) -> Unit raise
 pub fn PMPrinter::state(Self, @ref.Ref[UInt16]) -> Unit raise
+#deprecated
 pub fn PMPrinter::write_post_script_to_url(Self, PMPrintSettings, PMPageFormat?, @CoreFoundation.CFString?, @CoreFoundation.CFURL, @CoreFoundation.CFURL) -> Unit raise
 pub impl Eq for PMPrinter
 

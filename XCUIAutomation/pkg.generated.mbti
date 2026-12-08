@@ -684,6 +684,7 @@ pub fn XCUIDevice::from_object(@Objc2Runtime.Object) -> Self
 pub fn XCUIDevice::has_hardware_button(Self, XCUIDeviceButton) -> Bool
 pub fn XCUIDevice::hash() -> UInt64
 pub fn XCUIDevice::hash_combine(Self, Hasher) -> Unit
+#deprecated
 pub fn XCUIDevice::init(Self) -> Self
 pub fn XCUIDevice::initialize() -> Unit
 pub fn XCUIDevice::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
@@ -952,6 +953,7 @@ pub fn XCUIElementQuery::debug_description(Self) -> String
 pub fn XCUIElementQuery::descendants_matching_type(Self, XCUIElementType) -> Self
 pub fn XCUIElementQuery::description() -> String?
 pub fn XCUIElementQuery::element(Self) -> XCUIElement
+#deprecated
 pub fn XCUIElementQuery::element_at_index(Self, UInt64) -> XCUIElement
 pub fn XCUIElementQuery::element_bound_by_index(Self, UInt64) -> XCUIElement
 pub fn XCUIElementQuery::element_matching_predicate(Self, @Foundation.NSPredicate) -> XCUIElement

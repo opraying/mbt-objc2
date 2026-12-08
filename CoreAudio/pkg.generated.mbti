@@ -30,18 +30,22 @@ pub fn audio_default_input_device() -> UInt32?
 
 pub fn audio_default_output_device() -> UInt32?
 
+#deprecated
 pub fn audio_device_add_io_proc(UInt32, @Objc2Runtime.Ptr, Bytes) -> Unit raise
 
 pub fn audio_device_add_io_proc_available() -> Bool
 
+#deprecated
 pub fn audio_device_add_io_proc_status(UInt32, @Objc2Runtime.Ptr, Bytes) -> Int32 raise @Objc2Runtime.CocoaError
 
 pub fn audio_device_add_io_proc_status_available() -> Bool
 
+#deprecated
 pub fn audio_device_add_property_listener(UInt32, UInt32, Bool, UInt32, @Objc2Runtime.Ptr, Bytes) -> Unit raise
 
 pub fn audio_device_add_property_listener_available() -> Bool
 
+#deprecated
 pub fn audio_device_add_property_listener_status(UInt32, UInt32, Bool, UInt32, @Objc2Runtime.Ptr, Bytes) -> Int32 raise @Objc2Runtime.CocoaError
 
 pub fn audio_device_add_property_listener_status_available() -> Bool
@@ -94,18 +98,22 @@ pub fn audio_device_get_nearest_start_time_status(UInt32, (Double, UInt64, Doubl
 
 pub fn audio_device_get_nearest_start_time_status_available() -> Bool
 
+#deprecated
 pub fn audio_device_get_property(UInt32, UInt32, Bool, UInt32, @ref.Ref[UInt32], Bytes) -> Unit raise
 
 pub fn audio_device_get_property_available() -> Bool
 
+#deprecated
 pub fn audio_device_get_property_info(UInt32, UInt32, Bool, UInt32) -> (UInt32, Bool) raise
 
 pub fn audio_device_get_property_info_available() -> Bool
 
+#deprecated
 pub fn audio_device_get_property_info_status(UInt32, UInt32, Bool, UInt32) -> (Int32, UInt32, Bool) raise @Objc2Runtime.CocoaError
 
 pub fn audio_device_get_property_info_status_available() -> Bool
 
+#deprecated
 pub fn audio_device_get_property_status(UInt32, UInt32, Bool, UInt32, @ref.Ref[UInt32], Bytes) -> Int32 raise @Objc2Runtime.CocoaError
 
 pub fn audio_device_get_property_status_available() -> Bool
@@ -114,34 +122,42 @@ pub fn audio_device_ids() -> Array[UInt32]
 
 pub fn audio_device_name(UInt32) -> String?
 
+#deprecated
 pub fn audio_device_read(UInt32, (Double, UInt64, Double, UInt64, Int32, Int32, UInt32, UInt32, UInt32, Int32, Int32, Int32, Int32, UInt32, UInt32), @Objc2Runtime.Ptr) -> Unit raise
 
 pub fn audio_device_read_available() -> Bool
 
+#deprecated
 pub fn audio_device_read_status(UInt32, (Double, UInt64, Double, UInt64, Int32, Int32, UInt32, UInt32, UInt32, Int32, Int32, Int32, Int32, UInt32, UInt32), @Objc2Runtime.Ptr) -> Int32 raise @Objc2Runtime.CocoaError
 
 pub fn audio_device_read_status_available() -> Bool
 
+#deprecated
 pub fn audio_device_remove_io_proc(UInt32, @Objc2Runtime.Ptr) -> Unit raise
 
 pub fn audio_device_remove_io_proc_available() -> Bool
 
+#deprecated
 pub fn audio_device_remove_io_proc_status(UInt32, @Objc2Runtime.Ptr) -> Int32 raise @Objc2Runtime.CocoaError
 
 pub fn audio_device_remove_io_proc_status_available() -> Bool
 
+#deprecated
 pub fn audio_device_remove_property_listener(UInt32, UInt32, Bool, UInt32, @Objc2Runtime.Ptr) -> Unit raise
 
 pub fn audio_device_remove_property_listener_available() -> Bool
 
+#deprecated
 pub fn audio_device_remove_property_listener_status(UInt32, UInt32, Bool, UInt32, @Objc2Runtime.Ptr) -> Int32 raise @Objc2Runtime.CocoaError
 
 pub fn audio_device_remove_property_listener_status_available() -> Bool
 
+#deprecated
 pub fn audio_device_set_property(UInt32, (Double, UInt64, Double, UInt64, Int32, Int32, UInt32, UInt32, UInt32, Int32, Int32, Int32, Int32, UInt32, UInt32)?, UInt32, Bool, UInt32, UInt32, Bytes) -> Unit raise
 
 pub fn audio_device_set_property_available() -> Bool
 
+#deprecated
 pub fn audio_device_set_property_status(UInt32, (Double, UInt64, Double, UInt64, Int32, Int32, UInt32, UInt32, UInt32, Int32, Int32, Int32, Int32, UInt32, UInt32)?, UInt32, Bool, UInt32, UInt32, Bytes) -> Int32 raise @Objc2Runtime.CocoaError
 
 pub fn audio_device_set_property_status_available() -> Bool
@@ -198,10 +214,12 @@ pub fn audio_get_property_u32(UInt32, AudioObjectPropertyAddress) -> UInt32?
 
 pub fn audio_get_property_u32_array(UInt32, AudioObjectPropertyAddress) -> Array[UInt32]
 
+#deprecated
 pub fn audio_hardware_add_property_listener(UInt32, @Objc2Runtime.Ptr, Bytes) -> Unit raise
 
 pub fn audio_hardware_add_property_listener_available() -> Bool
 
+#deprecated
 pub fn audio_hardware_add_property_listener_status(UInt32, @Objc2Runtime.Ptr, Bytes) -> Int32 raise @Objc2Runtime.CocoaError
 
 pub fn audio_hardware_add_property_listener_status_available() -> Bool
@@ -210,6 +228,7 @@ pub fn audio_hardware_add_run_loop_source(@CoreFoundation.CFRunLoopSource) -> Un
 
 pub fn audio_hardware_add_run_loop_source_available() -> Bool
 
+#deprecated
 pub fn audio_hardware_add_run_loop_source_status(@CoreFoundation.CFRunLoopSource) -> Int32
 
 pub fn[S : @CoreFoundation.AsCFDictionary] audio_hardware_create_aggregate_device(S) -> UInt32 raise
@@ -228,26 +247,32 @@ pub fn audio_hardware_destroy_aggregate_device_status(UInt32) -> Int32 raise @Ob
 
 pub fn audio_hardware_destroy_aggregate_device_status_available() -> Bool
 
+#deprecated
 pub fn audio_hardware_get_property(UInt32, @ref.Ref[UInt32], Bytes) -> Unit raise
 
 pub fn audio_hardware_get_property_available() -> Bool
 
+#deprecated
 pub fn audio_hardware_get_property_info(UInt32) -> (UInt32, Bool) raise
 
 pub fn audio_hardware_get_property_info_available() -> Bool
 
+#deprecated
 pub fn audio_hardware_get_property_info_status(UInt32) -> (Int32, UInt32, Bool) raise @Objc2Runtime.CocoaError
 
 pub fn audio_hardware_get_property_info_status_available() -> Bool
 
+#deprecated
 pub fn audio_hardware_get_property_status(UInt32, @ref.Ref[UInt32], Bytes) -> Int32 raise @Objc2Runtime.CocoaError
 
 pub fn audio_hardware_get_property_status_available() -> Bool
 
+#deprecated
 pub fn audio_hardware_remove_property_listener(UInt32, @Objc2Runtime.Ptr) -> Unit raise
 
 pub fn audio_hardware_remove_property_listener_available() -> Bool
 
+#deprecated
 pub fn audio_hardware_remove_property_listener_status(UInt32, @Objc2Runtime.Ptr) -> Int32 raise @Objc2Runtime.CocoaError
 
 pub fn audio_hardware_remove_property_listener_status_available() -> Bool
@@ -256,12 +281,15 @@ pub fn audio_hardware_remove_run_loop_source(@CoreFoundation.CFRunLoopSource) ->
 
 pub fn audio_hardware_remove_run_loop_source_available() -> Bool
 
+#deprecated
 pub fn audio_hardware_remove_run_loop_source_status(@CoreFoundation.CFRunLoopSource) -> Int32
 
+#deprecated
 pub fn audio_hardware_set_property(UInt32, UInt32, Bytes) -> Unit raise
 
 pub fn audio_hardware_set_property_available() -> Bool
 
+#deprecated
 pub fn audio_hardware_set_property_status(UInt32, UInt32, Bytes) -> Int32 raise @Objc2Runtime.CocoaError
 
 pub fn audio_hardware_set_property_status_available() -> Bool
@@ -360,42 +388,52 @@ pub fn audio_set_property_u32(UInt32, AudioObjectPropertyAddress, UInt32) -> Int
 
 pub fn audio_set_property_u32_async(UInt32, AudioObjectPropertyAddress, UInt32) -> Unit
 
+#deprecated
 pub fn audio_stream_add_property_listener(UInt32, UInt32, UInt32, @Objc2Runtime.Ptr, Bytes) -> Unit raise
 
 pub fn audio_stream_add_property_listener_available() -> Bool
 
+#deprecated
 pub fn audio_stream_add_property_listener_status(UInt32, UInt32, UInt32, @Objc2Runtime.Ptr, Bytes) -> Int32 raise @Objc2Runtime.CocoaError
 
 pub fn audio_stream_add_property_listener_status_available() -> Bool
 
+#deprecated
 pub fn audio_stream_get_property(UInt32, UInt32, UInt32, @ref.Ref[UInt32], Bytes) -> Unit raise
 
 pub fn audio_stream_get_property_available() -> Bool
 
+#deprecated
 pub fn audio_stream_get_property_info(UInt32, UInt32, UInt32) -> (UInt32, Bool) raise
 
 pub fn audio_stream_get_property_info_available() -> Bool
 
+#deprecated
 pub fn audio_stream_get_property_info_status(UInt32, UInt32, UInt32) -> (Int32, UInt32, Bool) raise @Objc2Runtime.CocoaError
 
 pub fn audio_stream_get_property_info_status_available() -> Bool
 
+#deprecated
 pub fn audio_stream_get_property_status(UInt32, UInt32, UInt32, @ref.Ref[UInt32], Bytes) -> Int32 raise @Objc2Runtime.CocoaError
 
 pub fn audio_stream_get_property_status_available() -> Bool
 
+#deprecated
 pub fn audio_stream_remove_property_listener(UInt32, UInt32, UInt32, @Objc2Runtime.Ptr) -> Unit raise
 
 pub fn audio_stream_remove_property_listener_available() -> Bool
 
+#deprecated
 pub fn audio_stream_remove_property_listener_status(UInt32, UInt32, UInt32, @Objc2Runtime.Ptr) -> Int32 raise @Objc2Runtime.CocoaError
 
 pub fn audio_stream_remove_property_listener_status_available() -> Bool
 
+#deprecated
 pub fn audio_stream_set_property(UInt32, (Double, UInt64, Double, UInt64, Int32, Int32, UInt32, UInt32, UInt32, Int32, Int32, Int32, Int32, UInt32, UInt32)?, UInt32, UInt32, UInt32, Bytes) -> Unit raise
 
 pub fn audio_stream_set_property_available() -> Bool
 
+#deprecated
 pub fn audio_stream_set_property_status(UInt32, (Double, UInt64, Double, UInt64, Int32, Int32, UInt32, UInt32, UInt32, Int32, Int32, Int32, Int32, UInt32, UInt32)?, UInt32, UInt32, UInt32, Bytes) -> Int32 raise @Objc2Runtime.CocoaError
 
 pub fn audio_stream_set_property_status_available() -> Bool

@@ -8,7 +8,6 @@ import {
   "opraying/objc2/AppKit",
   "opraying/objc2/AVFAudio",
   "opraying/objc2/Dispatch",
-  "opraying/objc2/OpenGLES",
   "opraying/objc2/CoreImage",
   "opraying/objc2/QuartzCore",
   "opraying/objc2/CoreGraphics",
@@ -18,6 +17,8 @@ import {
 }
 
 supported_targets = "native"
+
+warnings = "-deprecated"
 
 options(
   "native-stub": [ "scene-kit.generated.m" ],

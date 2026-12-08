@@ -468,6 +468,7 @@ pub fn PHAsset::equal(Self, Self) -> Bool
 pub fn PHAsset::extended_metadata(Self) -> PHAssetExtendedMetadata raise @Objc2Runtime.CocoaError
 pub fn PHAsset::extended_metadata_available() -> Bool
 pub fn PHAsset::fetch_assets_in_asset_collection(PHAssetCollection, options? : PHFetchOptions) -> PHFetchResult
+#deprecated
 pub fn PHAsset::fetch_assets_with_al_asset_urls(@Foundation.NSArrayOf[@Foundation.NSURL], options? : PHFetchOptions) -> PHFetchResult
 pub fn[S : @Foundation.ToNSString] PHAsset::fetch_assets_with_burst_identifier(S, options? : PHFetchOptions) -> PHFetchResult
 pub fn PHAsset::fetch_assets_with_local_identifiers(@Foundation.NSArrayOf[@Foundation.NSString], options? : PHFetchOptions) -> PHFetchResult
@@ -662,11 +663,14 @@ pub fn PHAssetCollection::end_date(Self) -> @Foundation.NSDate?
 pub fn PHAssetCollection::equal(Self, Self) -> Bool
 pub fn PHAssetCollection::estimated_asset_count(Self) -> UInt64
 pub fn PHAssetCollection::fetch_asset_collections_containing_asset(PHAsset, with_type~ : PHAssetCollectionType, options? : PHFetchOptions) -> PHFetchResult
+#deprecated
 pub fn PHAssetCollection::fetch_asset_collections_with_al_asset_group_urls(@Foundation.NSArrayOf[@Foundation.NSURL], options? : PHFetchOptions) -> PHFetchResult
 pub fn PHAssetCollection::fetch_asset_collections_with_local_identifiers(@Foundation.NSArrayOf[@Foundation.NSString], options? : PHFetchOptions) -> PHFetchResult
 pub fn PHAssetCollection::fetch_asset_collections_with_type(PHAssetCollectionType, subtype~ : PHAssetCollectionSubtype, options? : PHFetchOptions) -> PHFetchResult
 pub fn PHAssetCollection::fetch_collections_in_collection_list(PHCollectionList, options? : PHFetchOptions) -> PHFetchResult
+#deprecated
 pub fn PHAssetCollection::fetch_moments_in_moment_list(PHCollectionList, options? : PHFetchOptions) -> PHFetchResult
+#deprecated
 pub fn PHAssetCollection::fetch_moments_with_options(PHFetchOptions?) -> PHFetchResult
 pub fn PHAssetCollection::fetch_top_level_user_collections_with_options(PHFetchOptions?) -> PHFetchResult
 pub fn PHAssetCollection::from_object(@Objc2Runtime.Object) -> Self
@@ -1159,6 +1163,7 @@ pub fn[S : @Foundation.ToNSString] PHAssetResource::key_paths_for_values_affecti
 pub fn PHAssetResource::load() -> Unit
 pub fn PHAssetResource::new() -> Self
 pub fn PHAssetResource::not_equal(Self, Self) -> Bool
+#deprecated
 pub fn PHAssetResource::original_filename(Self) -> String
 pub fn PHAssetResource::output(Self, &Logger) -> Unit
 pub fn PHAssetResource::pixel_height(Self) -> Int64
@@ -1747,6 +1752,7 @@ pub struct PHCachingImageManager(@Objc2Runtime.Object)
 pub fn PHCachingImageManager::access_instance_variables_directly() -> Bool
 pub fn PHCachingImageManager::adopt(@Objc2Runtime.NullableObject) -> Self?
 pub fn PHCachingImageManager::alloc() -> Self
+#deprecated
 pub fn PHCachingImageManager::allows_caching_high_quality_images(Self) -> Bool
 pub fn PHCachingImageManager::as_nsobject(Self) -> @Foundation.NSObject
 pub fn PHCachingImageManager::as_object(Self) -> @Objc2Runtime.Object
@@ -1779,6 +1785,7 @@ pub fn PHCachingImageManager::not_equal(Self, Self) -> Bool
 pub fn PHCachingImageManager::output(Self, &Logger) -> Unit
 pub fn PHCachingImageManager::resolve_class_method(@Objc2Runtime.Sel) -> Bool
 pub fn PHCachingImageManager::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+#deprecated
 pub fn PHCachingImageManager::set_allows_caching_high_quality_images(Self, Bool) -> Unit
 pub fn[S : @Foundation.ToNSString] PHCachingImageManager::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
 pub fn PHCachingImageManager::set_version(Int64) -> Unit
@@ -1924,6 +1931,7 @@ pub fn PHCloudIdentifier::hash_combine(Self, Hasher) -> Unit
 pub fn PHCloudIdentifier::init(Self) -> Self
 pub fn[S : @Foundation.ToNSString] PHCloudIdentifier::init_with_archival_string_value(Self, S) -> Self? raise @Objc2Runtime.CocoaError
 pub fn PHCloudIdentifier::init_with_archival_string_value_available() -> Bool
+#deprecated
 pub fn[S : @Foundation.ToNSString] PHCloudIdentifier::init_with_string_value(Self, S) -> Self
 pub fn PHCloudIdentifier::initialize() -> Unit
 pub fn PHCloudIdentifier::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
@@ -1934,6 +1942,7 @@ pub fn PHCloudIdentifier::load() -> Unit
 pub fn PHCloudIdentifier::new() -> Self
 pub fn[S : @Foundation.ToNSString] PHCloudIdentifier::new_with_archival_string_value(S) -> Self? raise @Objc2Runtime.CocoaError
 pub fn PHCloudIdentifier::new_with_archival_string_value_available() -> Bool
+#deprecated
 pub fn[S : @Foundation.ToNSString] PHCloudIdentifier::new_with_string_value(S) -> Self
 pub fn PHCloudIdentifier::not_equal(Self, Self) -> Bool
 pub fn PHCloudIdentifier::not_found_identifier() -> Self
@@ -1943,6 +1952,7 @@ pub fn PHCloudIdentifier::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
 pub fn[S : @Foundation.ToNSString] PHCloudIdentifier::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
 pub fn PHCloudIdentifier::set_version(Int64) -> Unit
 pub fn PHCloudIdentifier::static_class() -> @Objc2Runtime.Class?
+#deprecated
 pub fn PHCloudIdentifier::string_value(Self) -> String
 pub fn PHCloudIdentifier::superclass() -> @Objc2Runtime.Class
 pub fn PHCloudIdentifier::supports_secure_coding() -> Bool
@@ -2118,7 +2128,9 @@ pub fn PHCollectionList::fetch_collection_lists_containing_collection(PHCollecti
 pub fn PHCollectionList::fetch_collection_lists_with_local_identifiers(@Foundation.NSArrayOf[@Foundation.NSString], options? : PHFetchOptions) -> PHFetchResult
 pub fn PHCollectionList::fetch_collection_lists_with_type(PHCollectionListType, subtype~ : PHCollectionListSubtype, options? : PHFetchOptions) -> PHFetchResult
 pub fn PHCollectionList::fetch_collections_in_collection_list(Self, options? : PHFetchOptions) -> PHFetchResult
+#deprecated
 pub fn PHCollectionList::fetch_moment_lists_with_subtype(PHCollectionListSubtype, options? : PHFetchOptions) -> PHFetchResult
+#deprecated
 pub fn PHCollectionList::fetch_moment_lists_with_subtype_containing_moment(PHCollectionListSubtype, PHAssetCollection, options? : PHFetchOptions) -> PHFetchResult
 pub fn PHCollectionList::fetch_top_level_user_collections_with_options(PHFetchOptions?) -> PHFetchResult
 pub fn PHCollectionList::from_object(@Objc2Runtime.Object) -> Self
@@ -3612,6 +3624,7 @@ pub fn PHPhotoLibrary::request_authorization_raw(@Objc2Runtime.Block) -> Unit
 pub fn PHPhotoLibrary::resolve_class_method(@Objc2Runtime.Sel) -> Bool
 pub fn PHPhotoLibrary::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
 pub fn[S : @Foundation.ToNSString] PHPhotoLibrary::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+#deprecated
 pub fn PHPhotoLibrary::set_upload_job_extension_enabled(Self, Bool) -> Unit raise @Objc2Runtime.CocoaError
 pub fn PHPhotoLibrary::set_upload_job_extension_enabled_available() -> Bool
 pub fn PHPhotoLibrary::set_upload_job_extension_options(Self, PHAssetResourceUploadJobOptions) -> Unit raise @Objc2Runtime.CocoaError

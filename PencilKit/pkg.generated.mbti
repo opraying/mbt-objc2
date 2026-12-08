@@ -75,6 +75,7 @@ pub fn PKCanvasView::add_keyframe_with_relative_start_time_raw(Double, relative_
 pub fn PKCanvasView::adopt(@Objc2Runtime.NullableObject) -> Self?
 pub fn PKCanvasView::alloc() -> Self
 pub fn PKCanvasView::alloc_on_main(@Objc2Runtime.MainThreadMarker) -> Self
+#deprecated
 pub fn PKCanvasView::allows_finger_drawing(Self) -> Bool
 pub fn PKCanvasView::animate_keyframes_with_duration(Double, delay~ : Double, options~ : @Objc2Runtime.Bitflags[@UIKit.UIViewKeyframeAnimationOptions], animations~ : () -> Unit, completion~ : (Bool) -> Unit) -> Unit
 pub async fn PKCanvasView::animate_keyframes_with_duration_async(Double, delay~ : Double, options~ : @Objc2Runtime.Bitflags[@UIKit.UIViewKeyframeAnimationOptions], animations~ : () -> Unit) -> Bool raise @Objc2Runtime.CocoaError
@@ -160,6 +161,7 @@ pub fn PKCanvasView::resolve_class_method(@Objc2Runtime.Sel) -> Bool
 pub fn PKCanvasView::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
 pub fn PKCanvasView::selected_stroke_ids(Self) -> @Foundation.NSSetOf[@Foundation.NSUUID] raise @Objc2Runtime.CocoaError
 pub fn PKCanvasView::selected_stroke_ids_available() -> Bool
+#deprecated
 pub fn PKCanvasView::set_allows_finger_drawing(Self, Bool) -> Unit
 pub fn PKCanvasView::set_animation_begins_from_current_state(Bool) -> Unit
 pub fn PKCanvasView::set_animation_curve(@UIKit.UIViewAnimationCurve) -> Unit
@@ -1234,6 +1236,7 @@ pub fn PKToolPicker::prefers_dismiss_control_visible_available() -> Bool
 pub fn PKToolPicker::remove_observer(Self, PKToolPickerObserver) -> Unit
 pub fn PKToolPicker::resolve_class_method(@Objc2Runtime.Sel) -> Bool
 pub fn PKToolPicker::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+#deprecated
 pub fn PKToolPicker::selected_tool(Self) -> PKTool
 pub fn PKToolPicker::selected_tool_item(Self) -> PKToolPickerItem raise @Objc2Runtime.CocoaError
 pub fn PKToolPicker::selected_tool_item_available() -> Bool
@@ -1252,6 +1255,7 @@ pub fn PKToolPicker::set_override_user_interface_style(Self, @UIKit.UIUserInterf
 pub fn PKToolPicker::set_prefers_dismiss_control_visible(Self, Bool) -> Unit raise @Objc2Runtime.CocoaError
 pub fn PKToolPicker::set_prefers_dismiss_control_visible_available() -> Bool
 pub fn PKToolPicker::set_ruler_active(Self, Bool) -> Unit
+#deprecated
 pub fn PKToolPicker::set_selected_tool(Self, PKTool) -> Unit
 pub fn PKToolPicker::set_selected_tool_item(Self, PKToolPickerItem) -> Unit raise @Objc2Runtime.CocoaError
 pub fn PKToolPicker::set_selected_tool_item_available() -> Bool
@@ -1261,6 +1265,7 @@ pub fn PKToolPicker::set_shows_drawing_policy_controls(Self, Bool) -> Unit
 pub fn PKToolPicker::set_state_autosave_name(Self, @Foundation.NSString?) -> Unit
 pub fn PKToolPicker::set_version(Int64) -> Unit
 pub fn PKToolPicker::set_visible(Self, Bool, for_first_responder~ : @UIKit.UIResponder) -> Unit
+#deprecated
 pub fn PKToolPicker::shared_tool_picker_for_window(@UIKit.UIWindow) -> Self?
 pub fn PKToolPicker::shows_drawing_policy_controls(Self) -> Bool
 pub fn PKToolPicker::state_autosave_name(Self) -> String?
@@ -1873,6 +1878,7 @@ pub fn PKToolPickerObserver::tap(Self, (Self) -> Unit) -> Self
 pub fn PKToolPickerObserver::to_string(Self) -> String
 pub fn PKToolPickerObserver::tool_picker_frames_obscured_did_change(Self, PKToolPicker) -> Unit
 pub fn PKToolPickerObserver::tool_picker_is_ruler_active_did_change(Self, PKToolPicker) -> Unit
+#deprecated
 pub fn PKToolPickerObserver::tool_picker_selected_tool_did_change(Self, PKToolPicker) -> Unit
 pub fn PKToolPickerObserver::tool_picker_selected_tool_item_did_change(Self, PKToolPicker) -> Unit raise @Objc2Runtime.CocoaError
 pub fn PKToolPickerObserver::tool_picker_selected_tool_item_did_change_available() -> Bool

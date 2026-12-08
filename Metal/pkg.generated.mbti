@@ -1744,6 +1744,7 @@ pub fn mtl_copy_all_devices() -> @Foundation.NSArrayOf[MTLDevice] raise @Objc2Ru
 
 pub fn mtl_copy_all_devices_available() -> Bool
 
+#deprecated
 pub fn mtl_copy_all_devices_with_observer(@Objc2Runtime.Ptr, (MTLDevice, @Objc2Runtime.Object) -> Unit) -> @Foundation.NSArrayOf[MTLDevice] raise @Objc2Runtime.CocoaError
 
 pub fn mtl_copy_all_devices_with_observer_available() -> Bool
@@ -1776,6 +1777,7 @@ pub fn mtl_library_error_domain() -> String?
 
 pub fn mtl_log_state_error_domain() -> String?
 
+#deprecated
 pub fn mtl_remove_device_observer(@Objc2Runtime.Object) -> Unit
 
 #deprecated
@@ -7789,61 +7791,104 @@ pub impl IsMTLArchitecture for MTLArchitecture
 pub impl @Objc2Runtime.ObjCObject for MTLArchitecture
 
 pub struct MTLArgument(@Objc2Runtime.Object)
+#deprecated
 pub fn MTLArgument::access(Self) -> MTLBindingAccess
+#deprecated
 pub fn MTLArgument::access_instance_variables_directly() -> Bool
 pub fn MTLArgument::adopt(@Objc2Runtime.NullableObject) -> Self?
+#deprecated
 pub fn MTLArgument::alloc() -> Self
+#deprecated
 pub fn MTLArgument::array_length(Self) -> UInt64
 pub fn MTLArgument::as_mtlargument(Self) -> Self
 pub fn MTLArgument::as_nsobject(Self) -> @Foundation.NSObject
 pub fn MTLArgument::as_object(Self) -> @Objc2Runtime.Object
+#deprecated
 pub fn[S : @Foundation.ToNSString] MTLArgument::automatically_notifies_observers_for_key(S) -> Bool
+#deprecated
 pub fn MTLArgument::buffer_alignment(Self) -> UInt64
+#deprecated
 pub fn MTLArgument::buffer_data_size(Self) -> UInt64
+#deprecated
 pub fn MTLArgument::buffer_data_type(Self) -> MTLDataType
+#deprecated
 pub fn MTLArgument::buffer_pointer_type(Self) -> MTLPointerType?
+#deprecated
 pub fn MTLArgument::buffer_struct_type(Self) -> MTLStructType?
+#deprecated
 pub fn MTLArgument::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+#deprecated
 pub fn MTLArgument::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
 pub fn[S : @Objc2Runtime.ObjCObject] MTLArgument::cast(S) -> Self?
+#deprecated
 pub fn MTLArgument::class() -> @Objc2Runtime.Class
+#deprecated
 pub fn MTLArgument::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+#deprecated
 pub fn MTLArgument::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+#deprecated
 pub fn MTLArgument::conforms_to_protocol(@Foundation.NSObject) -> Bool
+#deprecated
 pub fn MTLArgument::debug_description() -> String?
+#deprecated
 pub fn MTLArgument::description() -> String?
 pub fn MTLArgument::equal(Self, Self) -> Bool
 pub fn MTLArgument::from_object(@Objc2Runtime.Object) -> Self
+#deprecated
 pub fn MTLArgument::hash() -> UInt64
 pub fn MTLArgument::hash_combine(Self, Hasher) -> Unit
+#deprecated
 pub fn MTLArgument::index(Self) -> UInt64
+#deprecated
 pub fn MTLArgument::init(Self) -> Self
+#deprecated
 pub fn MTLArgument::initialize() -> Unit
+#deprecated
 pub fn MTLArgument::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+#deprecated
 pub fn MTLArgument::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+#deprecated
 pub fn MTLArgument::is_active(Self) -> Bool
+#deprecated
 pub fn MTLArgument::is_depth_texture(Self) -> Bool
+#deprecated
 pub fn MTLArgument::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+#deprecated
 pub fn[S : @Foundation.ToNSString] MTLArgument::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+#deprecated
 pub fn MTLArgument::load() -> Unit
+#deprecated
 pub fn MTLArgument::name(Self) -> String
+#deprecated
 pub fn MTLArgument::new() -> Self
 pub fn MTLArgument::not_equal(Self, Self) -> Bool
 pub fn MTLArgument::output(Self, &Logger) -> Unit
+#deprecated
 pub fn MTLArgument::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+#deprecated
 pub fn MTLArgument::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+#deprecated
 pub fn[S : @Foundation.ToNSString] MTLArgument::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+#deprecated
 pub fn MTLArgument::set_version(Int64) -> Unit
 pub fn MTLArgument::static_class() -> @Objc2Runtime.Class?
+#deprecated
 pub fn MTLArgument::superclass() -> @Objc2Runtime.Class
 pub fn MTLArgument::tap(Self, (Self) -> Unit) -> Self
+#deprecated
 pub fn MTLArgument::texture_data_type(Self) -> MTLDataType
+#deprecated
 pub fn MTLArgument::texture_type(Self) -> MTLTextureType
+#deprecated
 pub fn MTLArgument::threadgroup_memory_alignment(Self) -> UInt64
+#deprecated
 pub fn MTLArgument::threadgroup_memory_data_size(Self) -> UInt64
 pub fn MTLArgument::to_string(Self) -> String
+#deprecated
 pub fn MTLArgument::type_(Self) -> MTLArgumentType
+#deprecated
 pub fn MTLArgument::use_stored_accessor() -> Bool
+#deprecated
 pub fn MTLArgument::version() -> Int64
 pub impl Eq for MTLArgument
 pub impl Hash for MTLArgument
@@ -8631,6 +8676,7 @@ pub fn MTLBlitCommandEncoder::equal(Self, Self) -> Bool
 pub fn MTLBlitCommandEncoder::fill_buffer(Self, MTLBuffer, range~ : @Foundation.NSRange, value~ : Int32) -> Unit
 pub fn MTLBlitCommandEncoder::from_object(@Objc2Runtime.Object) -> Self
 pub fn MTLBlitCommandEncoder::generate_mipmaps_for_texture(Self, MTLTexture) -> Unit
+#deprecated
 pub fn MTLBlitCommandEncoder::get_texture_access_counters(Self, MTLTexture, region~ : MTLRegion, mip_level~ : UInt64, slice~ : UInt64, reset_counters~ : Bool, counters_buffer~ : MTLBuffer, counters_buffer_offset~ : UInt64) -> Unit
 pub fn MTLBlitCommandEncoder::hash(Self) -> Int32
 pub fn MTLBlitCommandEncoder::hash_combine(Self, Hasher) -> Unit
@@ -8657,6 +8703,7 @@ pub fn MTLBlitCommandEncoder::optimize_contents_for_gpu_access_slice(Self, MTLTe
 pub fn MTLBlitCommandEncoder::optimize_indirect_command_buffer(Self, MTLIndirectCommandBuffer, with_range~ : @Foundation.NSRange) -> Unit
 pub fn MTLBlitCommandEncoder::output(Self, &Logger) -> Unit
 pub fn MTLBlitCommandEncoder::reset_commands_in_buffer(Self, MTLIndirectCommandBuffer, with_range~ : @Foundation.NSRange) -> Unit
+#deprecated
 pub fn MTLBlitCommandEncoder::reset_texture_access_counters(Self, MTLTexture, region~ : MTLRegion, mip_level~ : UInt64, slice~ : UInt64) -> Unit
 pub fn MTLBlitCommandEncoder::resolve_counters(Self, MTLCounterSampleBuffer, in_range~ : @Foundation.NSRange, destination_buffer~ : MTLBuffer, destination_offset~ : UInt64) -> Unit
 pub fn MTLBlitCommandEncoder::sample_counters_in_buffer(Self, MTLCounterSampleBuffer, at_sample_index~ : UInt64, with_barrier~ : Bool) -> Unit
@@ -8850,6 +8897,7 @@ pub fn MTLBuffer::hash(Self) -> Int32
 pub fn MTLBuffer::hash_combine(Self, Hasher) -> Unit
 pub fn MTLBuffer::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
 pub fn MTLBuffer::length(Self) -> UInt64
+#deprecated
 pub fn MTLBuffer::new_remote_buffer_view_for_device(Self, MTLDevice) -> Self?
 pub fn MTLBuffer::new_tensor_with_descriptor(Self, MTLTensorDescriptor, offset~ : UInt64) -> MTLTensor raise @Objc2Runtime.CocoaError
 pub fn MTLBuffer::new_tensor_with_descriptor_available() -> Bool
@@ -8865,6 +8913,7 @@ pub fn MTLBuffer::on_remove_all_debug_markers(@Objc2Runtime.ClassDecl, (Self) ->
 pub fn MTLBuffer::on_sparse_buffer_tier(@Objc2Runtime.ClassDecl, (Self) -> MTLBufferSparseTier) -> @Objc2Runtime.ClassDecl
 pub fn MTLBuffer::output(Self, &Logger) -> Unit
 pub fn MTLBuffer::read_bytes(Self, Int32, offset? : Int32) -> Bytes
+#deprecated
 pub fn MTLBuffer::remote_storage_buffer(Self) -> Self?
 pub fn MTLBuffer::remove_all_debug_markers(Self) -> Unit
 pub fn MTLBuffer::sparse_buffer_tier(Self) -> MTLBufferSparseTier raise @Objc2Runtime.CocoaError
@@ -9197,9 +9246,12 @@ pub fn MTLCaptureManager::set_default_capture_scope(Self, MTLCaptureScope?) -> U
 pub fn[S : @Foundation.ToNSString] MTLCaptureManager::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
 pub fn MTLCaptureManager::set_version(Int64) -> Unit
 pub fn MTLCaptureManager::shared_capture_manager() -> Self
+#deprecated
 pub fn MTLCaptureManager::start_capture_with_command_queue(Self, MTLCommandQueue) -> Unit
 pub fn MTLCaptureManager::start_capture_with_descriptor(Self, MTLCaptureDescriptor) -> Unit raise @Objc2Runtime.CocoaError
+#deprecated
 pub fn MTLCaptureManager::start_capture_with_device(Self, MTLDevice) -> Unit
+#deprecated
 pub fn MTLCaptureManager::start_capture_with_scope(Self, MTLCaptureScope) -> Unit
 pub fn MTLCaptureManager::static_class() -> @Objc2Runtime.Class?
 pub fn MTLCaptureManager::stop_capture(Self) -> Unit
@@ -9606,6 +9658,7 @@ pub fn MTLCommandQueue::from_object(@Objc2Runtime.Object) -> Self
 pub fn MTLCommandQueue::hash(Self) -> Int32
 pub fn MTLCommandQueue::hash_combine(Self, Hasher) -> Unit
 pub fn MTLCommandQueue::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
+#deprecated
 pub fn MTLCommandQueue::insert_debug_capture_boundary(Self) -> Unit
 pub fn MTLCommandQueue::label(Self) -> String?
 pub fn MTLCommandQueue::not_equal(Self, Self) -> Bool
@@ -9767,6 +9820,7 @@ pub fn MTLCompileOptions::description() -> String?
 pub fn MTLCompileOptions::enable_logging(Self) -> Bool raise @Objc2Runtime.CocoaError
 pub fn MTLCompileOptions::enable_logging_available() -> Bool
 pub fn MTLCompileOptions::equal(Self, Self) -> Bool
+#deprecated
 pub fn MTLCompileOptions::fast_math_enabled(Self) -> Bool
 pub fn MTLCompileOptions::floating_point_conversion_rounding_mode(Self) -> MTLFloatingPointConversionRoundingMode raise @Objc2Runtime.CocoaError
 pub fn MTLCompileOptions::floating_point_conversion_rounding_mode_available() -> Bool
@@ -9803,6 +9857,7 @@ pub fn MTLCompileOptions::set_allow_referencing_undefined_symbols(Self, Bool) ->
 pub fn MTLCompileOptions::set_compile_symbol_visibility(Self, MTLCompileSymbolVisibility) -> Unit
 pub fn MTLCompileOptions::set_enable_logging(Self, Bool) -> Unit raise @Objc2Runtime.CocoaError
 pub fn MTLCompileOptions::set_enable_logging_available() -> Bool
+#deprecated
 pub fn MTLCompileOptions::set_fast_math_enabled(Self, Bool) -> Unit
 pub fn MTLCompileOptions::set_floating_point_conversion_rounding_mode(Self, MTLFloatingPointConversionRoundingMode) -> Unit raise @Objc2Runtime.CocoaError
 pub fn MTLCompileOptions::set_floating_point_conversion_rounding_mode_available() -> Bool
@@ -10138,6 +10193,7 @@ pub fn MTLComputePipelineDescriptor::hash() -> UInt64
 pub fn MTLComputePipelineDescriptor::hash_combine(Self, Hasher) -> Unit
 pub fn MTLComputePipelineDescriptor::init(Self) -> Self
 pub fn MTLComputePipelineDescriptor::initialize() -> Unit
+#deprecated
 pub fn MTLComputePipelineDescriptor::insert_libraries(Self) -> @Foundation.NSArrayOf[MTLDynamicLibrary]?
 pub fn MTLComputePipelineDescriptor::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
 pub fn MTLComputePipelineDescriptor::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
@@ -10165,6 +10221,7 @@ pub fn MTLComputePipelineDescriptor::set_contention_relief(Self, MTLContentionRe
 pub fn MTLComputePipelineDescriptor::set_contention_relief_available() -> Bool
 pub fn MTLComputePipelineDescriptor::set_forward_progress_usage(Self, MTLForwardProgressUsage) -> Unit raise @Objc2Runtime.CocoaError
 pub fn MTLComputePipelineDescriptor::set_forward_progress_usage_available() -> Bool
+#deprecated
 pub fn MTLComputePipelineDescriptor::set_insert_libraries(Self, @Foundation.NSArrayOf[MTLDynamicLibrary]?) -> Unit
 pub fn[S : @Foundation.ToNSString] MTLComputePipelineDescriptor::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
 pub fn MTLComputePipelineDescriptor::set_label(Self, @Foundation.NSString?) -> Unit
@@ -10206,6 +10263,7 @@ pub struct MTLComputePipelineReflection(@Objc2Runtime.Object)
 pub fn MTLComputePipelineReflection::access_instance_variables_directly() -> Bool
 pub fn MTLComputePipelineReflection::adopt(@Objc2Runtime.NullableObject) -> Self?
 pub fn MTLComputePipelineReflection::alloc() -> Self
+#deprecated
 pub fn MTLComputePipelineReflection::arguments(Self) -> @Foundation.NSArrayOf[MTLArgument]
 pub fn MTLComputePipelineReflection::as_mtlcomputepipelinereflection(Self) -> Self
 pub fn MTLComputePipelineReflection::as_nsobject(Self) -> @Foundation.NSObject
@@ -10828,6 +10886,7 @@ pub struct MTLDevice(@Objc2Runtime.Object)
 pub fn MTLDevice::acceleration_structure_sizes_with_descriptor(Self, MTLAccelerationStructureDescriptor) -> (UInt64, UInt64, UInt64)
 pub fn MTLDevice::adopt(@Objc2Runtime.NullableObject) -> Self?
 pub fn MTLDevice::architecture(Self) -> MTLArchitecture
+#deprecated
 pub fn MTLDevice::are_barycentric_coords_supported(Self) -> Bool
 pub fn MTLDevice::are_programmable_sample_positions_supported(Self) -> Bool
 pub fn MTLDevice::are_raster_order_groups_supported(Self) -> Bool
@@ -10858,12 +10917,15 @@ pub fn MTLDevice::is_depth24_stencil8_pixel_format_supported(Self) -> Bool
 pub fn MTLDevice::is_headless(Self) -> Bool
 pub fn MTLDevice::is_low_power(Self) -> Bool
 pub fn MTLDevice::is_removable(Self) -> Bool
+#deprecated
 pub fn MTLDevice::location(Self) -> MTLDeviceLocation
+#deprecated
 pub fn MTLDevice::location_number(Self) -> UInt64
 pub fn MTLDevice::max_argument_buffer_sampler_count(Self) -> UInt64
 pub fn MTLDevice::max_buffer_length(Self) -> UInt64
 pub fn MTLDevice::max_threadgroup_memory_length(Self) -> UInt64
 pub fn MTLDevice::max_threads_per_threadgroup(Self) -> MTLSize
+#deprecated
 pub fn MTLDevice::max_transfer_rate(Self) -> UInt64
 pub fn MTLDevice::maximum_concurrent_compilation_task_count(Self) -> UInt64 raise @Objc2Runtime.CocoaError
 pub fn MTLDevice::maximum_concurrent_compilation_task_count_available() -> Bool
@@ -10924,9 +10986,12 @@ pub fn MTLDevice::new_indirect_command_buffer_with_descriptor(Self, MTLIndirectC
 pub fn MTLDevice::new_io_command_queue_with_descriptor(Self, MTLIOCommandQueueDescriptor) -> MTLIOCommandQueue raise @Objc2Runtime.CocoaError
 pub fn MTLDevice::new_io_file_handle_with_url(Self, @Foundation.NSURL) -> MTLIOFileHandle raise @Objc2Runtime.CocoaError
 pub fn MTLDevice::new_io_file_handle_with_url_compression_method(Self, @Foundation.NSURL, MTLIOCompressionMethod) -> MTLIOFileHandle raise @Objc2Runtime.CocoaError
+#deprecated
 pub fn MTLDevice::new_io_handle_with_url(Self, @Foundation.NSURL) -> MTLIOFileHandle raise @Objc2Runtime.CocoaError
+#deprecated
 pub fn MTLDevice::new_io_handle_with_url_compression_method(Self, @Foundation.NSURL, MTLIOCompressionMethod) -> MTLIOFileHandle raise @Objc2Runtime.CocoaError
 pub fn MTLDevice::new_library_with_data(Self, @Dispatch.DispatchData) -> MTLLibrary raise @Objc2Runtime.CocoaError
+#deprecated
 pub fn[S : @Foundation.ToNSString] MTLDevice::new_library_with_file(Self, S) -> MTLLibrary raise @Objc2Runtime.CocoaError
 pub fn[S : @Foundation.ToNSString] MTLDevice::new_library_with_source(Self, S, options? : MTLCompileOptions) -> MTLLibrary raise @Objc2Runtime.CocoaError
 pub async fn[S : @Foundation.ToNSString] MTLDevice::new_library_with_source_async(Self, S, options? : MTLCompileOptions) -> MTLLibrary? raise @Objc2Runtime.CocoaError
@@ -11038,8 +11103,11 @@ pub fn MTLDevice::on_supports_shader_barycentric_coordinates(@Objc2Runtime.Class
 pub fn MTLDevice::on_supports_texture_sample_count(@Objc2Runtime.ClassDecl, (Self, UInt64) -> Bool) -> @Objc2Runtime.ClassDecl
 pub fn MTLDevice::on_supports_vertex_amplification_count(@Objc2Runtime.ClassDecl, (Self, UInt64) -> Bool) -> @Objc2Runtime.ClassDecl
 pub fn MTLDevice::output(Self, &Logger) -> Unit
+#deprecated
 pub fn MTLDevice::peer_count(Self) -> UInt32
+#deprecated
 pub fn MTLDevice::peer_group_id(Self) -> UInt64
+#deprecated
 pub fn MTLDevice::peer_index(Self) -> UInt32
 pub fn MTLDevice::query_timestamp_frequency(Self) -> UInt64 raise @Objc2Runtime.CocoaError
 pub fn MTLDevice::query_timestamp_frequency_available() -> Bool
@@ -11062,6 +11130,7 @@ pub fn MTLDevice::supports_bc_texture_compression(Self) -> Bool
 pub fn MTLDevice::supports_counter_sampling(Self, MTLCounterSamplingPoint) -> Bool
 pub fn MTLDevice::supports_dynamic_libraries(Self) -> Bool
 pub fn MTLDevice::supports_family(Self, MTLGPUFamily) -> Bool
+#deprecated
 pub fn MTLDevice::supports_feature_set(Self, MTLFeatureSet) -> Bool
 pub fn MTLDevice::supports_function_pointers(Self) -> Bool
 pub fn MTLDevice::supports_function_pointers_from_render(Self) -> Bool
@@ -11407,6 +11476,7 @@ pub fn MTLFunction::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDe
 pub fn MTLFunction::label(Self) -> String?
 pub fn MTLFunction::name(Self) -> String
 pub fn MTLFunction::new_argument_encoder_with_buffer_index(Self, UInt64) -> MTLArgumentEncoder
+#deprecated
 pub fn MTLFunction::new_argument_encoder_with_buffer_index_reflection(Self, UInt64, @Objc2Runtime.Out[@Foundation.NSObject]) -> MTLArgumentEncoder
 pub fn MTLFunction::not_equal(Self, Self) -> Bool
 pub fn MTLFunction::on_device(@Objc2Runtime.ClassDecl, (Self) -> MTLDevice?) -> @Objc2Runtime.ClassDecl
@@ -14038,10 +14108,13 @@ pub fn MTLParallelRenderCommandEncoder::on_set_stencil_store_action_options(@Obj
 pub fn MTLParallelRenderCommandEncoder::output(Self, &Logger) -> Unit
 pub fn MTLParallelRenderCommandEncoder::render_command_encoder(Self) -> MTLRenderCommandEncoder?
 pub fn MTLParallelRenderCommandEncoder::set_color_store_action(Self, MTLStoreAction, at_index~ : UInt64) -> Unit
+#deprecated
 pub fn MTLParallelRenderCommandEncoder::set_color_store_action_options(Self, @Objc2Runtime.Bitflags[MTLStoreActionOptions], at_index~ : UInt64) -> Unit
 pub fn MTLParallelRenderCommandEncoder::set_depth_store_action(Self, MTLStoreAction) -> Unit
+#deprecated
 pub fn MTLParallelRenderCommandEncoder::set_depth_store_action_options(Self, @Objc2Runtime.Bitflags[MTLStoreActionOptions]) -> Unit
 pub fn MTLParallelRenderCommandEncoder::set_stencil_store_action(Self, MTLStoreAction) -> Unit
+#deprecated
 pub fn MTLParallelRenderCommandEncoder::set_stencil_store_action_options(Self, @Objc2Runtime.Bitflags[MTLStoreActionOptions]) -> Unit
 pub fn MTLParallelRenderCommandEncoder::static_class() -> @Objc2Runtime.Class?
 pub fn MTLParallelRenderCommandEncoder::tap(Self, (Self) -> Unit) -> Self
@@ -14993,12 +15066,14 @@ pub fn MTLRenderCommandEncoder::set_blend_color_red(Self, Double, green~ : Doubl
 pub fn MTLRenderCommandEncoder::set_color_attachment_map(Self, MTLLogicalToPhysicalColorAttachmentMap?) -> Unit raise @Objc2Runtime.CocoaError
 pub fn MTLRenderCommandEncoder::set_color_attachment_map_available() -> Bool
 pub fn MTLRenderCommandEncoder::set_color_store_action(Self, MTLStoreAction, at_index~ : UInt64) -> Unit
+#deprecated
 pub fn MTLRenderCommandEncoder::set_color_store_action_options(Self, @Objc2Runtime.Bitflags[MTLStoreActionOptions], at_index~ : UInt64) -> Unit
 pub fn MTLRenderCommandEncoder::set_cull_mode(Self, MTLCullMode) -> Unit
 pub fn MTLRenderCommandEncoder::set_depth_bias(Self, Double, slope_scale~ : Double, clamp~ : Double) -> Unit
 pub fn MTLRenderCommandEncoder::set_depth_clip_mode(Self, MTLDepthClipMode) -> Unit
 pub fn MTLRenderCommandEncoder::set_depth_stencil_state(Self, MTLDepthStencilState?) -> Unit
 pub fn MTLRenderCommandEncoder::set_depth_store_action(Self, MTLStoreAction) -> Unit
+#deprecated
 pub fn MTLRenderCommandEncoder::set_depth_store_action_options(Self, @Objc2Runtime.Bitflags[MTLStoreActionOptions]) -> Unit
 pub fn MTLRenderCommandEncoder::set_depth_test_min_bound(Self, Double, max_bound~ : Double) -> Unit raise @Objc2Runtime.CocoaError
 pub fn MTLRenderCommandEncoder::set_depth_test_min_bound_available() -> Bool
@@ -15046,6 +15121,7 @@ pub fn MTLRenderCommandEncoder::set_scissor_rects_count(Self, ArrayView[(UInt64,
 pub fn MTLRenderCommandEncoder::set_stencil_front_reference_value(Self, UInt32, back_reference_value~ : UInt32) -> Unit
 pub fn MTLRenderCommandEncoder::set_stencil_reference_value(Self, UInt32) -> Unit
 pub fn MTLRenderCommandEncoder::set_stencil_store_action(Self, MTLStoreAction) -> Unit
+#deprecated
 pub fn MTLRenderCommandEncoder::set_stencil_store_action_options(Self, @Objc2Runtime.Bitflags[MTLStoreActionOptions]) -> Unit
 pub fn MTLRenderCommandEncoder::set_tessellation_factor_buffer(Self, MTLBuffer?, offset~ : UInt64, instance_stride~ : UInt64) -> Unit
 pub fn MTLRenderCommandEncoder::set_tessellation_factor_scale(Self, Double) -> Unit
@@ -15097,12 +15173,16 @@ pub fn MTLRenderCommandEncoder::tile_height(Self) -> UInt64
 pub fn MTLRenderCommandEncoder::tile_width(Self) -> UInt64
 pub fn MTLRenderCommandEncoder::to_string(Self) -> String
 pub fn MTLRenderCommandEncoder::update_fence(Self, MTLFence, after_stages? : @Objc2Runtime.Bitflags[MTLRenderStages]) -> Unit
+#deprecated
 pub fn MTLRenderCommandEncoder::use_heap(Self, MTLHeap) -> Unit
 pub fn MTLRenderCommandEncoder::use_heap_stages(Self, MTLHeap, stages? : @Objc2Runtime.Bitflags[MTLRenderStages]) -> Unit
+#deprecated
 pub fn MTLRenderCommandEncoder::use_heaps_count(Self, ArrayView[MTLHeap]) -> Unit
 pub fn MTLRenderCommandEncoder::use_heaps_count_stages(Self, ArrayView[MTLHeap], stages? : @Objc2Runtime.Bitflags[MTLRenderStages]) -> Unit
 pub fn MTLRenderCommandEncoder::use_resource(Self, MTLResource, usage? : @Objc2Runtime.Bitflags[MTLResourceUsage], stages? : @Objc2Runtime.Bitflags[MTLRenderStages]) -> Unit
+#deprecated
 pub fn MTLRenderCommandEncoder::use_resource_usage(Self, MTLResource, usage? : @Objc2Runtime.Bitflags[MTLResourceUsage]) -> Unit
+#deprecated
 pub fn MTLRenderCommandEncoder::use_resources_count_usage(Self, ArrayView[MTLResource], usage? : @Objc2Runtime.Bitflags[MTLResourceUsage]) -> Unit
 pub fn MTLRenderCommandEncoder::use_resources_count_usage_stages(Self, ArrayView[MTLResource], usage? : @Objc2Runtime.Bitflags[MTLResourceUsage], stages? : @Objc2Runtime.Bitflags[MTLRenderStages]) -> Unit
 pub fn MTLRenderCommandEncoder::wait_for_fence(Self, MTLFence, before_stages? : @Objc2Runtime.Bitflags[MTLRenderStages]) -> Unit
@@ -15162,12 +15242,14 @@ pub fn MTLRenderPassAttachmentDescriptor::set_resolve_slice(Self, UInt64) -> Uni
 pub fn MTLRenderPassAttachmentDescriptor::set_resolve_texture(Self, MTLTexture?) -> Unit
 pub fn MTLRenderPassAttachmentDescriptor::set_slice(Self, UInt64) -> Unit
 pub fn MTLRenderPassAttachmentDescriptor::set_store_action(Self, MTLStoreAction) -> Unit
+#deprecated
 pub fn MTLRenderPassAttachmentDescriptor::set_store_action_options(Self, @Objc2Runtime.Bitflags[MTLStoreActionOptions]) -> Unit
 pub fn MTLRenderPassAttachmentDescriptor::set_texture(Self, MTLTexture?) -> Unit
 pub fn MTLRenderPassAttachmentDescriptor::set_version(Int64) -> Unit
 pub fn MTLRenderPassAttachmentDescriptor::slice(Self) -> UInt64
 pub fn MTLRenderPassAttachmentDescriptor::static_class() -> @Objc2Runtime.Class?
 pub fn MTLRenderPassAttachmentDescriptor::store_action(Self) -> MTLStoreAction
+#deprecated
 pub fn MTLRenderPassAttachmentDescriptor::store_action_options(Self) -> @Objc2Runtime.Bitflags[MTLStoreActionOptions]
 pub fn MTLRenderPassAttachmentDescriptor::superclass() -> @Objc2Runtime.Class
 pub fn MTLRenderPassAttachmentDescriptor::tap(Self, (Self) -> Unit) -> Self
@@ -15753,6 +15835,7 @@ pub fn MTLRenderPipelineDescriptor::raster_sample_count(Self) -> UInt64
 pub fn MTLRenderPipelineDescriptor::reset(Self) -> Unit
 pub fn MTLRenderPipelineDescriptor::resolve_class_method(@Objc2Runtime.Sel) -> Bool
 pub fn MTLRenderPipelineDescriptor::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+#deprecated
 pub fn MTLRenderPipelineDescriptor::sample_count(Self) -> UInt64
 pub fn MTLRenderPipelineDescriptor::set_alpha_to_coverage_enabled(Self, Bool) -> Unit
 pub fn MTLRenderPipelineDescriptor::set_alpha_to_one_enabled(Self, Bool) -> Unit
@@ -15770,6 +15853,7 @@ pub fn MTLRenderPipelineDescriptor::set_max_vertex_amplification_count(Self, UIn
 pub fn MTLRenderPipelineDescriptor::set_max_vertex_call_stack_depth(Self, UInt64) -> Unit
 pub fn MTLRenderPipelineDescriptor::set_raster_sample_count(Self, UInt64) -> Unit
 pub fn MTLRenderPipelineDescriptor::set_rasterization_enabled(Self, Bool) -> Unit
+#deprecated
 pub fn MTLRenderPipelineDescriptor::set_sample_count(Self, UInt64) -> Unit
 pub fn MTLRenderPipelineDescriptor::set_shader_validation(Self, MTLShaderValidation) -> Unit raise @Objc2Runtime.CocoaError
 pub fn MTLRenderPipelineDescriptor::set_shader_validation_available() -> Bool
@@ -15889,6 +15973,7 @@ pub fn MTLRenderPipelineReflection::conforms_to_protocol(@Foundation.NSObject) -
 pub fn MTLRenderPipelineReflection::debug_description() -> String?
 pub fn MTLRenderPipelineReflection::description() -> String?
 pub fn MTLRenderPipelineReflection::equal(Self, Self) -> Bool
+#deprecated
 pub fn MTLRenderPipelineReflection::fragment_arguments(Self) -> @Foundation.NSArrayOf[MTLArgument]?
 pub fn MTLRenderPipelineReflection::fragment_bindings(Self) -> @Foundation.NSArrayOf[MTLBinding]
 pub fn MTLRenderPipelineReflection::from_object(@Objc2Runtime.Object) -> Self
@@ -15913,11 +15998,13 @@ pub fn MTLRenderPipelineReflection::set_version(Int64) -> Unit
 pub fn MTLRenderPipelineReflection::static_class() -> @Objc2Runtime.Class?
 pub fn MTLRenderPipelineReflection::superclass() -> @Objc2Runtime.Class
 pub fn MTLRenderPipelineReflection::tap(Self, (Self) -> Unit) -> Self
+#deprecated
 pub fn MTLRenderPipelineReflection::tile_arguments(Self) -> @Foundation.NSArrayOf[MTLArgument]?
 pub fn MTLRenderPipelineReflection::tile_bindings(Self) -> @Foundation.NSArrayOf[MTLBinding]
 pub fn MTLRenderPipelineReflection::to_string(Self) -> String
 pub fn MTLRenderPipelineReflection::use_stored_accessor() -> Bool
 pub fn MTLRenderPipelineReflection::version() -> Int64
+#deprecated
 pub fn MTLRenderPipelineReflection::vertex_arguments(Self) -> @Foundation.NSArrayOf[MTLArgument]?
 pub fn MTLRenderPipelineReflection::vertex_bindings(Self) -> @Foundation.NSArrayOf[MTLBinding]
 pub impl Eq for MTLRenderPipelineReflection
@@ -18415,6 +18502,7 @@ pub fn MTLTexture::is_sparse(Self) -> Bool
 pub fn MTLTexture::min_lod(Self) -> Double raise @Objc2Runtime.CocoaError
 pub fn MTLTexture::min_lod_available() -> Bool
 pub fn MTLTexture::mipmap_level_count(Self) -> UInt64
+#deprecated
 pub fn MTLTexture::new_remote_texture_view_for_device(Self, MTLDevice) -> Self?
 pub fn MTLTexture::new_shared_texture_handle(Self) -> MTLSharedTextureHandle?
 pub fn MTLTexture::new_texture_view_with_descriptor(Self, MTLTextureViewDescriptor) -> Self? raise @Objc2Runtime.CocoaError
@@ -18456,9 +18544,11 @@ pub fn MTLTexture::parent_relative_level(Self) -> UInt64
 pub fn MTLTexture::parent_relative_slice(Self) -> UInt64
 pub fn MTLTexture::parent_texture(Self) -> Self?
 pub fn MTLTexture::pixel_format(Self) -> MTLPixelFormat
+#deprecated
 pub fn MTLTexture::remote_storage_texture(Self) -> Self?
 pub fn MTLTexture::replace_region(Self, MTLRegion, mipmap_level~ : UInt64, with_bytes~ : Bytes, bytes_per_row~ : UInt64) -> Unit
 pub fn MTLTexture::replace_region_mipmap_level(Self, MTLRegion, UInt64, slice~ : UInt64, with_bytes~ : Bytes, bytes_per_row~ : UInt64, bytes_per_image~ : UInt64) -> Unit
+#deprecated
 pub fn MTLTexture::root_resource(Self) -> MTLResource?
 pub fn MTLTexture::sample_count(Self) -> UInt64
 pub fn MTLTexture::sparse_texture_tier(Self) -> MTLTextureSparseTier raise @Objc2Runtime.CocoaError

@@ -953,6 +953,7 @@ pub fn VNClassifyImageRequest::instance_method_signature_for_selector(@Objc2Runt
 pub fn VNClassifyImageRequest::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
 pub fn VNClassifyImageRequest::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
 pub fn[S : @Foundation.ToNSString] VNClassifyImageRequest::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+#deprecated
 pub fn VNClassifyImageRequest::known_classifications_for_revision(UInt64) -> @Foundation.NSArrayOf[VNClassificationObservation] raise @Objc2Runtime.CocoaError
 pub fn VNClassifyImageRequest::load() -> Unit
 pub fn VNClassifyImageRequest::new() -> Self
@@ -1379,6 +1380,7 @@ pub fn VNDetectBarcodesRequest::set_version(Int64) -> Unit
 pub fn VNDetectBarcodesRequest::static_class() -> @Objc2Runtime.Class?
 pub fn VNDetectBarcodesRequest::superclass() -> @Objc2Runtime.Class
 pub fn VNDetectBarcodesRequest::supported_revisions() -> @Foundation.NSIndexSet
+#deprecated
 pub fn VNDetectBarcodesRequest::supported_symbologies() -> @Foundation.NSArrayOf[@Foundation.NSString]
 pub fn VNDetectBarcodesRequest::supported_symbologies_and_return_error(Self) -> @Foundation.NSArrayOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
 pub fn VNDetectBarcodesRequest::symbologies(Self) -> @Foundation.NSArrayOf[@Foundation.NSString]
@@ -1418,6 +1420,7 @@ pub fn VNDetectContoursRequest::current_revision() -> UInt64
 pub fn VNDetectContoursRequest::debug_description() -> String?
 pub fn VNDetectContoursRequest::default_revision() -> UInt64
 pub fn VNDetectContoursRequest::description() -> String?
+#deprecated
 pub fn VNDetectContoursRequest::detect_dark_on_light(Self) -> Bool
 pub fn VNDetectContoursRequest::detects_dark_on_light(Self) -> Bool
 pub fn VNDetectContoursRequest::equal(Self, Self) -> Bool
@@ -1444,6 +1447,7 @@ pub fn VNDetectContoursRequest::resolve_instance_method(@Objc2Runtime.Sel) -> Bo
 pub fn VNDetectContoursRequest::results(Self) -> @Foundation.NSArrayOf[VNContoursObservation]?
 pub fn VNDetectContoursRequest::set_contrast_adjustment(Self, Double) -> Unit
 pub fn VNDetectContoursRequest::set_contrast_pivot(Self, @Foundation.NSNumber?) -> Unit
+#deprecated
 pub fn VNDetectContoursRequest::set_detect_dark_on_light(Self, Bool) -> Unit
 pub fn VNDetectContoursRequest::set_detects_dark_on_light(Self, Bool) -> Unit
 pub fn[S : @Foundation.ToNSString] VNDetectContoursRequest::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
@@ -1885,8 +1889,10 @@ pub fn VNDetectHumanBodyPoseRequest::set_version(Int64) -> Unit
 pub fn VNDetectHumanBodyPoseRequest::static_class() -> @Objc2Runtime.Class?
 pub fn VNDetectHumanBodyPoseRequest::superclass() -> @Objc2Runtime.Class
 pub fn VNDetectHumanBodyPoseRequest::supported_joint_names(Self) -> @Foundation.NSArrayOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+#deprecated
 pub fn VNDetectHumanBodyPoseRequest::supported_joint_names_for_revision(UInt64) -> @Foundation.NSArrayOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
 pub fn VNDetectHumanBodyPoseRequest::supported_joints_group_names(Self) -> @Foundation.NSArrayOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+#deprecated
 pub fn VNDetectHumanBodyPoseRequest::supported_joints_group_names_for_revision(UInt64) -> @Foundation.NSArrayOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
 pub fn VNDetectHumanBodyPoseRequest::supported_revisions() -> @Foundation.NSIndexSet
 pub fn VNDetectHumanBodyPoseRequest::tap(Self, (Self) -> Unit) -> Self
@@ -1951,8 +1957,10 @@ pub fn VNDetectHumanHandPoseRequest::set_version(Int64) -> Unit
 pub fn VNDetectHumanHandPoseRequest::static_class() -> @Objc2Runtime.Class?
 pub fn VNDetectHumanHandPoseRequest::superclass() -> @Objc2Runtime.Class
 pub fn VNDetectHumanHandPoseRequest::supported_joint_names(Self) -> @Foundation.NSArrayOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+#deprecated
 pub fn VNDetectHumanHandPoseRequest::supported_joint_names_for_revision(UInt64) -> @Foundation.NSArrayOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
 pub fn VNDetectHumanHandPoseRequest::supported_joints_group_names(Self) -> @Foundation.NSArrayOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+#deprecated
 pub fn VNDetectHumanHandPoseRequest::supported_joints_group_names_for_revision(UInt64) -> @Foundation.NSArrayOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
 pub fn VNDetectHumanHandPoseRequest::supported_revisions() -> @Foundation.NSIndexSet
 pub fn VNDetectHumanHandPoseRequest::tap(Self, (Self) -> Unit) -> Self
@@ -2201,7 +2209,9 @@ pub fn VNDetectTrajectoriesRequest::instances_respond_to_selector(@Objc2Runtime.
 pub fn VNDetectTrajectoriesRequest::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
 pub fn[S : @Foundation.ToNSString] VNDetectTrajectoriesRequest::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
 pub fn VNDetectTrajectoriesRequest::load() -> Unit
+#deprecated
 pub fn VNDetectTrajectoriesRequest::maximum_object_size(Self) -> Double
+#deprecated
 pub fn VNDetectTrajectoriesRequest::minimum_object_size(Self) -> Double
 pub fn VNDetectTrajectoriesRequest::new() -> Self
 pub fn VNDetectTrajectoriesRequest::new_with_completion_handler((VNRequest, @Objc2Runtime.CocoaError?) -> Unit) -> Self
@@ -2216,7 +2226,9 @@ pub fn VNDetectTrajectoriesRequest::resolve_class_method(@Objc2Runtime.Sel) -> B
 pub fn VNDetectTrajectoriesRequest::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
 pub fn VNDetectTrajectoriesRequest::results(Self) -> @Foundation.NSArrayOf[VNTrajectoryObservation]?
 pub fn[S : @Foundation.ToNSString] VNDetectTrajectoriesRequest::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+#deprecated
 pub fn VNDetectTrajectoriesRequest::set_maximum_object_size(Self, Double) -> Unit
+#deprecated
 pub fn VNDetectTrajectoriesRequest::set_minimum_object_size(Self, Double) -> Unit
 pub fn VNDetectTrajectoriesRequest::set_object_maximum_normalized_radius(Self, Double) -> Unit
 pub fn VNDetectTrajectoriesRequest::set_object_minimum_normalized_radius(Self, Double) -> Unit
@@ -2667,6 +2679,7 @@ pub fn VNFaceObservation::description() -> String?
 pub fn VNFaceObservation::equal(Self, Self) -> Bool
 pub fn VNFaceObservation::face_capture_quality(Self) -> @Foundation.NSNumber?
 pub fn VNFaceObservation::face_observation_with_request_revision(UInt64, bounding_box~ : @CoreFoundation.CGRect, roll? : @Foundation.NSNumber, yaw? : @Foundation.NSNumber, pitch? : @Foundation.NSNumber) -> Self
+#deprecated
 pub fn VNFaceObservation::face_observation_with_request_revision_bounding_box_roll_yaw(UInt64, @CoreFoundation.CGRect, roll? : @Foundation.NSNumber, yaw? : @Foundation.NSNumber) -> Self
 pub fn VNFaceObservation::from_object(@Objc2Runtime.Object) -> Self
 pub fn VNFaceObservation::hash() -> UInt64
@@ -4637,6 +4650,7 @@ pub fn VNPoint::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
 pub fn VNPoint::conforms_to_protocol(@Foundation.NSObject) -> Bool
 pub fn VNPoint::debug_description() -> String?
 pub fn VNPoint::description() -> String?
+#deprecated
 pub fn VNPoint::distance_between_point(Self, point~ : Self) -> Double
 pub fn VNPoint::distance_to_point(Self, Self) -> Double
 pub fn VNPoint::equal(Self, Self) -> Bool
@@ -4787,6 +4801,7 @@ pub fn VNRecognizeAnimalsRequest::instance_method_signature_for_selector(@Objc2R
 pub fn VNRecognizeAnimalsRequest::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
 pub fn VNRecognizeAnimalsRequest::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
 pub fn[S : @Foundation.ToNSString] VNRecognizeAnimalsRequest::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+#deprecated
 pub fn VNRecognizeAnimalsRequest::known_animal_identifiers_for_revision(UInt64) -> @Foundation.NSArrayOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
 pub fn VNRecognizeAnimalsRequest::load() -> Unit
 pub fn VNRecognizeAnimalsRequest::new() -> Self
@@ -4875,6 +4890,7 @@ pub fn VNRecognizeTextRequest::set_version(Int64) -> Unit
 pub fn VNRecognizeTextRequest::static_class() -> @Objc2Runtime.Class?
 pub fn VNRecognizeTextRequest::superclass() -> @Objc2Runtime.Class
 pub fn VNRecognizeTextRequest::supported_recognition_languages(Self) -> @Foundation.NSArrayOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
+#deprecated
 pub fn VNRecognizeTextRequest::supported_recognition_languages_for_text_recognition_level(VNRequestTextRecognitionLevel, revision~ : UInt64) -> @Foundation.NSArrayOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
 pub fn VNRecognizeTextRequest::supported_revisions() -> @Foundation.NSIndexSet
 pub fn VNRecognizeTextRequest::tap(Self, (Self) -> Unit) -> Self
@@ -5329,6 +5345,7 @@ pub fn VNRectangleObservation::not_equal(Self, Self) -> Bool
 pub fn VNRectangleObservation::observation_with_bounding_box(@CoreFoundation.CGRect) -> Self
 pub fn VNRectangleObservation::observation_with_request_revision(UInt64, bounding_box~ : @CoreFoundation.CGRect) -> Self
 pub fn VNRectangleObservation::output(Self, &Logger) -> Unit
+#deprecated
 pub fn VNRectangleObservation::rectangle_observation_with_request_revision_top_left_bottom_left(UInt64, @CoreFoundation.CGPoint, @CoreFoundation.CGPoint, bottom_right~ : @CoreFoundation.CGPoint, top_right~ : @CoreFoundation.CGPoint) -> Self
 pub fn VNRectangleObservation::rectangle_observation_with_request_revision_top_left_top_right(UInt64, @CoreFoundation.CGPoint, @CoreFoundation.CGPoint, bottom_right~ : @CoreFoundation.CGPoint, bottom_left~ : @CoreFoundation.CGPoint) -> Self
 pub fn VNRectangleObservation::resolve_class_method(@Objc2Runtime.Sel) -> Bool
@@ -5402,6 +5419,7 @@ pub fn[S : @Foundation.ToNSString] VNRequest::set_compute_device(Self, @Foundati
 pub fn[S : @Foundation.ToNSString] VNRequest::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
 pub fn VNRequest::set_prefer_background_processing(Self, Bool) -> Unit
 pub fn VNRequest::set_revision(Self, UInt64) -> Unit
+#deprecated
 pub fn VNRequest::set_uses_cpu_only(Self, Bool) -> Unit
 pub fn VNRequest::set_version(Int64) -> Unit
 pub fn VNRequest::static_class() -> @Objc2Runtime.Class?
@@ -5411,6 +5429,7 @@ pub fn VNRequest::supported_revisions() -> @Foundation.NSIndexSet
 pub fn VNRequest::tap(Self, (Self) -> Unit) -> Self
 pub fn VNRequest::to_string(Self) -> String
 pub fn VNRequest::use_stored_accessor() -> Bool
+#deprecated
 pub fn VNRequest::uses_cpu_only(Self) -> Bool
 pub fn VNRequest::version() -> Int64
 pub impl Eq for VNRequest
@@ -6572,10 +6591,12 @@ pub impl IsVNVector for VNVector
 pub struct VNVideoProcessor(@Objc2Runtime.Object)
 pub fn VNVideoProcessor::access_instance_variables_directly() -> Bool
 pub fn VNVideoProcessor::add_request_processing_options(Self, VNRequest, VNVideoProcessorRequestProcessingOptions) -> Unit raise @Objc2Runtime.CocoaError
+#deprecated
 pub fn VNVideoProcessor::add_request_with_processing_options(Self, VNRequest, @Foundation.NSDictionary) -> Unit raise @Objc2Runtime.CocoaError
 pub fn VNVideoProcessor::adopt(@Objc2Runtime.NullableObject) -> Self?
 pub fn VNVideoProcessor::alloc() -> Self
 pub fn VNVideoProcessor::analyze_time_range(Self, @CoreMedia.CMTimeRange) -> Unit raise @Objc2Runtime.CocoaError
+#deprecated
 pub fn VNVideoProcessor::analyze_with_time_range(Self, @CoreMedia.CMTimeRange) -> Unit raise @Objc2Runtime.CocoaError
 pub fn VNVideoProcessor::as_nsobject(Self) -> @Foundation.NSObject
 pub fn VNVideoProcessor::as_object(Self) -> @Objc2Runtime.Object

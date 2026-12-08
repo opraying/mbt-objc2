@@ -311,11 +311,14 @@ pub fn BAAssetPackManager::equal(Self, Self) -> Bool
 pub fn[S : @Foundation.ToNSString, S2 : @Foundation.ToNSString] BAAssetPackManager::file_descriptor_for_path(Self, S, as_localized_for_language~ : S2) -> Int32 raise @Objc2Runtime.CocoaError
 pub fn BAAssetPackManager::file_descriptor_for_path_available() -> Bool
 pub fn BAAssetPackManager::from_object(@Objc2Runtime.Object) -> Self
+#deprecated
 pub fn BAAssetPackManager::get_all_asset_packs(Self, (@Foundation.NSSet?, @Objc2Runtime.CocoaError?) -> Unit) -> Unit raise @Objc2Runtime.CocoaError
+#deprecated
 pub async fn BAAssetPackManager::get_all_asset_packs_async(Self) -> @Foundation.NSSet? raise @Objc2Runtime.CocoaError
 pub fn BAAssetPackManager::get_all_asset_packs_async_available() -> Bool
 pub fn BAAssetPackManager::get_all_asset_packs_raw(Self, @Objc2Runtime.Block) -> Unit raise @Objc2Runtime.CocoaError
 pub fn BAAssetPackManager::get_all_asset_packs_raw_available() -> Bool
+#deprecated
 pub fn[S : @Foundation.ToNSString] BAAssetPackManager::get_asset_pack_with_identifier(Self, S, (BAAssetPack?, @Objc2Runtime.CocoaError?) -> Unit) -> Unit raise @Objc2Runtime.CocoaError
 pub async fn[S : @Foundation.ToNSString] BAAssetPackManager::get_asset_pack_with_identifier_async(Self, S) -> BAAssetPack? raise @Objc2Runtime.CocoaError
 pub fn BAAssetPackManager::get_asset_pack_with_identifier_async_available() -> Bool
@@ -336,6 +339,7 @@ pub async fn BAAssetPackManager::get_manifest_async(Self) -> BAAssetPackManifest
 pub fn BAAssetPackManager::get_manifest_async_available() -> Bool
 pub fn BAAssetPackManager::get_manifest_raw(Self, @Objc2Runtime.Block) -> Unit raise @Objc2Runtime.CocoaError
 pub fn BAAssetPackManager::get_manifest_raw_available() -> Bool
+#deprecated
 pub fn[S : @Foundation.ToNSString] BAAssetPackManager::get_status_of_asset_pack_with_identifier(Self, S, (@Objc2Runtime.Bitflags[BAAssetPackStatus], @Objc2Runtime.CocoaError?) -> Unit) -> Unit raise @Objc2Runtime.CocoaError
 pub async fn[S : @Foundation.ToNSString] BAAssetPackManager::get_status_of_asset_pack_with_identifier_async(Self, S) -> UInt64 raise @Objc2Runtime.CocoaError
 pub fn BAAssetPackManager::get_status_of_asset_pack_with_identifier_async_available() -> Bool
@@ -797,6 +801,7 @@ pub fn[S : @Objc2Runtime.ObjCObject] BADownloaderExtension::cast(S) -> Self?
 pub fn BADownloaderExtension::downloads_for_request(Self, BAContentRequest, manifest_url~ : @Foundation.NSURL, extension_info~ : BAAppExtensionInfo) -> @Foundation.NSSetOf[BADownload] raise @Objc2Runtime.CocoaError
 pub fn BADownloaderExtension::downloads_for_request_available() -> Bool
 pub fn BADownloaderExtension::equal(Self, Self) -> Bool
+#deprecated
 pub fn BADownloaderExtension::extension_will_terminate(Self) -> Unit
 pub fn BADownloaderExtension::from_object(@Objc2Runtime.Object) -> Self
 pub fn BADownloaderExtension::hash(Self) -> Int32
@@ -973,7 +978,9 @@ pub fn BAURLDownload::from_object(@Objc2Runtime.Object) -> Self
 pub fn BAURLDownload::hash() -> UInt64 raise @Objc2Runtime.CocoaError
 pub fn BAURLDownload::hash_available() -> Bool
 pub fn BAURLDownload::hash_combine(Self, Hasher) -> Unit
+#deprecated
 pub fn[S : @Foundation.ToNSString, S2 : @Foundation.ToNSString] BAURLDownload::init_with_identifier(Self, S, request~ : @Foundation.NSURLRequest, application_group_identifier~ : S2) -> Self?
+#deprecated
 pub fn[S : @Foundation.ToNSString, S2 : @Foundation.ToNSString] BAURLDownload::init_with_identifier_request_application_group_identifier_priority(Self, S, @Foundation.NSURLRequest, S2, Int64) -> Self?
 pub fn[S : @Foundation.ToNSString, S2 : @Foundation.ToNSString] BAURLDownload::init_with_identifier_request_essential(Self, S, @Foundation.NSURLRequest, Bool, file_size~ : UInt64, application_group_identifier~ : S2, priority~ : Int64) -> Self? raise @Objc2Runtime.CocoaError
 pub fn BAURLDownload::init_with_identifier_request_essential_available() -> Bool

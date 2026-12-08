@@ -9,8 +9,6 @@ import {
   "opraying/objc2/IOSurface",
   "opraying/objc2/Metal",
   "opraying/objc2/Objc2Runtime",
-  "opraying/objc2/OpenGL",
-  "opraying/objc2/OpenGLES",
 }
 
 // Values
@@ -92,8 +90,10 @@ pub fn[S : @CoreFoundation.AsCFString] cv_buffer_copy_attachment(CVBuffer, S, @r
 
 pub fn cv_buffer_copy_attachments(CVBuffer, CVAttachmentMode) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFDictionary]?
 
+#deprecated
 pub fn[S : @CoreFoundation.AsCFString] cv_buffer_get_attachment(CVBuffer, S, @ref.Ref[CVAttachmentMode]?) -> @Objc2Runtime.CFType?
 
+#deprecated
 pub fn cv_buffer_get_attachments(CVBuffer, CVAttachmentMode) -> @CoreFoundation.CFDictionary?
 
 pub fn[S : @CoreFoundation.AsCFString] cv_buffer_has_attachment(CVBuffer, S) -> Bool
@@ -120,6 +120,7 @@ pub fn cv_default_metal_device() -> @Metal.MTLDevice?
 
 pub fn cv_display_link_bind_waker(CVDisplayLink, @Objc2Runtime.MainLoopWaker) -> Int32
 
+#deprecated
 pub fn cv_display_link_create_with_active_cg_displays() -> @Objc2Runtime.CFRetained[CVDisplayLink]? raise
 
 pub fn cv_display_link_create_with_active_cg_displays_available() -> Bool
@@ -128,6 +129,7 @@ pub fn cv_display_link_create_with_active_cg_displays_status() -> (Int32, @Objc2
 
 pub fn cv_display_link_create_with_active_cg_displays_status_available() -> Bool
 
+#deprecated
 pub fn cv_display_link_create_with_cg_display(UInt32) -> @Objc2Runtime.CFRetained[CVDisplayLink]? raise
 
 pub fn cv_display_link_create_with_cg_display_available() -> Bool
@@ -136,6 +138,7 @@ pub fn cv_display_link_create_with_cg_display_status(UInt32) -> (Int32, @Objc2Ru
 
 pub fn cv_display_link_create_with_cg_display_status_available() -> Bool
 
+#deprecated
 pub fn cv_display_link_create_with_cg_displays(Bytes, Int64) -> @Objc2Runtime.CFRetained[CVDisplayLink]? raise
 
 pub fn cv_display_link_create_with_cg_displays_available() -> Bool
@@ -144,6 +147,7 @@ pub fn cv_display_link_create_with_cg_displays_status(Bytes, Int64) -> (Int32, @
 
 pub fn cv_display_link_create_with_cg_displays_status_available() -> Bool
 
+#deprecated
 pub fn cv_display_link_create_with_open_gl_display_mask(UInt32) -> @Objc2Runtime.CFRetained[CVDisplayLink]? raise
 
 pub fn cv_display_link_create_with_open_gl_display_mask_available() -> Bool
@@ -152,8 +156,10 @@ pub fn cv_display_link_create_with_open_gl_display_mask_status(UInt32) -> (Int32
 
 pub fn cv_display_link_create_with_open_gl_display_mask_status_available() -> Bool
 
+#deprecated
 pub fn cv_display_link_get_actual_output_video_refresh_period(CVDisplayLink) -> Double
 
+#deprecated
 pub fn cv_display_link_get_current_cg_display(CVDisplayLink) -> UInt32 raise @Objc2Runtime.CocoaError
 
 pub fn cv_display_link_get_current_cg_display_available() -> Bool
@@ -162,36 +168,45 @@ pub fn cv_display_link_get_current_time(CVDisplayLink, @Objc2Runtime.Ptr) -> Uni
 
 pub fn cv_display_link_get_current_time_available() -> Bool
 
+#deprecated
 pub fn cv_display_link_get_current_time_status(CVDisplayLink, @Objc2Runtime.Ptr) -> Int32
 
+#deprecated
 pub fn cv_display_link_get_nominal_output_video_refresh_period(CVDisplayLink) -> (Int64, Int32, Int32) raise @Objc2Runtime.CocoaError
 
 pub fn cv_display_link_get_nominal_output_video_refresh_period_available() -> Bool
 
+#deprecated
 pub fn cv_display_link_get_output_video_latency(CVDisplayLink) -> (Int64, Int32, Int32) raise @Objc2Runtime.CocoaError
 
 pub fn cv_display_link_get_output_video_latency_available() -> Bool
 
+#deprecated
 pub fn cv_display_link_get_type_id() -> UInt64 raise @Objc2Runtime.CocoaError
 
 pub fn cv_display_link_get_type_id_available() -> Bool
 
+#deprecated
 pub fn cv_display_link_is_running(CVDisplayLink) -> Bool
 
+#deprecated
 pub fn cv_display_link_retain(CVDisplayLink?) -> CVDisplayLink raise @Objc2Runtime.CocoaError
 
 pub fn cv_display_link_retain_available() -> Bool
 
+#deprecated
 pub fn cv_display_link_set_current_cg_display(CVDisplayLink, UInt32) -> Unit raise
 
 pub fn cv_display_link_set_current_cg_display_available() -> Bool
 
-pub fn cv_display_link_set_current_cg_display_from_open_gl_context(CVDisplayLink, @OpenGL.CGLContextObj, @OpenGL.CGLPixelFormatObj) -> Unit raise
+pub fn cv_display_link_set_current_cg_display_from_open_gl_context(CVDisplayLink, @Objc2Runtime.CGLContextObj, @Objc2Runtime.CGLPixelFormatObj) -> Unit raise
 
 pub fn cv_display_link_set_current_cg_display_from_open_gl_context_available() -> Bool
 
-pub fn cv_display_link_set_current_cg_display_from_open_gl_context_status(CVDisplayLink, @OpenGL.CGLContextObj, @OpenGL.CGLPixelFormatObj) -> Int32
+#deprecated
+pub fn cv_display_link_set_current_cg_display_from_open_gl_context_status(CVDisplayLink, @Objc2Runtime.CGLContextObj, @Objc2Runtime.CGLPixelFormatObj) -> Int32
 
+#deprecated
 pub fn cv_display_link_set_current_cg_display_status(CVDisplayLink, UInt32) -> Int32 raise @Objc2Runtime.CocoaError
 
 pub fn cv_display_link_set_current_cg_display_status_available() -> Bool
@@ -200,8 +215,10 @@ pub fn cv_display_link_set_output_callback(CVDisplayLink, @Objc2Runtime.Ptr, @Ob
 
 pub fn cv_display_link_set_output_callback_available() -> Bool
 
+#deprecated
 pub fn cv_display_link_set_output_callback_status(CVDisplayLink, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> Int32
 
+#deprecated
 pub fn cv_display_link_set_output_handler(CVDisplayLink, (CVDisplayLink, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr, UInt64, @Objc2Runtime.Ptr) -> Int32) -> Unit raise
 
 pub fn cv_display_link_set_output_handler_available() -> Bool
@@ -216,18 +233,21 @@ pub fn cv_display_link_start(CVDisplayLink) -> Unit raise
 
 pub fn cv_display_link_start_available() -> Bool
 
+#deprecated
 pub fn cv_display_link_start_status(CVDisplayLink) -> Int32
 
 pub fn cv_display_link_stop(CVDisplayLink) -> Unit raise
 
 pub fn cv_display_link_stop_available() -> Bool
 
+#deprecated
 pub fn cv_display_link_stop_status(CVDisplayLink) -> Int32
 
 pub fn cv_display_link_translate_time(CVDisplayLink, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> Unit raise
 
 pub fn cv_display_link_translate_time_available() -> Bool
 
+#deprecated
 pub fn cv_display_link_translate_time_status(CVDisplayLink, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> Int32
 
 pub fn cv_get_current_host_time() -> UInt64 raise @Objc2Runtime.CocoaError
@@ -324,14 +344,17 @@ pub fn cv_metal_texture_get_type_id_available() -> Bool
 
 pub fn cv_metal_texture_is_flipped(CVMetalTexture) -> Bool
 
-pub fn cv_open_gl_buffer_attach(CVOpenGLBuffer, @OpenGL.CGLContextObj, UInt32, Int32, Int32) -> Unit raise
+#deprecated
+pub fn cv_open_gl_buffer_attach(CVOpenGLBuffer, @Objc2Runtime.CGLContextObj, UInt32, Int32, Int32) -> Unit raise
 
 pub fn cv_open_gl_buffer_attach_available() -> Bool
 
-pub fn cv_open_gl_buffer_attach_status(CVOpenGLBuffer, @OpenGL.CGLContextObj, UInt32, Int32, Int32) -> Int32 raise @Objc2Runtime.CocoaError
+#deprecated
+pub fn cv_open_gl_buffer_attach_status(CVOpenGLBuffer, @Objc2Runtime.CGLContextObj, UInt32, Int32, Int32) -> Int32 raise @Objc2Runtime.CocoaError
 
 pub fn cv_open_gl_buffer_attach_status_available() -> Bool
 
+#deprecated
 pub fn cv_open_gl_buffer_create(allocator? : @CoreFoundation.CFAllocator, UInt64, UInt64, @CoreFoundation.CFDictionary?) -> @Objc2Runtime.CFRetained[CVOpenGLBuffer]? raise
 
 pub fn cv_open_gl_buffer_create_available() -> Bool
@@ -340,18 +363,22 @@ pub fn cv_open_gl_buffer_create_status(allocator? : @CoreFoundation.CFAllocator,
 
 pub fn cv_open_gl_buffer_create_status_available() -> Bool
 
+#deprecated
 pub fn cv_open_gl_buffer_get_attributes(CVOpenGLBuffer) -> @CoreFoundation.CFDictionary? raise @Objc2Runtime.CocoaError
 
 pub fn cv_open_gl_buffer_get_attributes_available() -> Bool
 
+#deprecated
 pub fn cv_open_gl_buffer_get_type_id() -> UInt64 raise @Objc2Runtime.CocoaError
 
 pub fn cv_open_gl_buffer_get_type_id_available() -> Bool
 
+#deprecated
 pub fn cv_open_gl_buffer_pool_create(allocator? : @CoreFoundation.CFAllocator, @CoreFoundation.CFDictionary?, @CoreFoundation.CFDictionary?) -> @Objc2Runtime.CFRetained[CVOpenGLBufferPool]? raise
 
 pub fn cv_open_gl_buffer_pool_create_available() -> Bool
 
+#deprecated
 pub fn cv_open_gl_buffer_pool_create_open_gl_buffer(allocator? : @CoreFoundation.CFAllocator, CVOpenGLBufferPool) -> @Objc2Runtime.CFRetained[CVOpenGLBuffer]? raise
 
 pub fn cv_open_gl_buffer_pool_create_open_gl_buffer_available() -> Bool
@@ -364,34 +391,41 @@ pub fn cv_open_gl_buffer_pool_create_status(allocator? : @CoreFoundation.CFAlloc
 
 pub fn cv_open_gl_buffer_pool_create_status_available() -> Bool
 
+#deprecated
 pub fn cv_open_gl_buffer_pool_get_attributes(CVOpenGLBufferPool) -> @CoreFoundation.CFDictionary? raise @Objc2Runtime.CocoaError
 
 pub fn cv_open_gl_buffer_pool_get_attributes_available() -> Bool
 
+#deprecated
 pub fn cv_open_gl_buffer_pool_get_open_gl_buffer_attributes(CVOpenGLBufferPool) -> @CoreFoundation.CFDictionary? raise @Objc2Runtime.CocoaError
 
 pub fn cv_open_gl_buffer_pool_get_open_gl_buffer_attributes_available() -> Bool
 
+#deprecated
 pub fn cv_open_gl_buffer_pool_get_type_id() -> UInt64 raise @Objc2Runtime.CocoaError
 
 pub fn cv_open_gl_buffer_pool_get_type_id_available() -> Bool
 
+#deprecated
 pub fn cv_open_gl_buffer_pool_retain(CVOpenGLBufferPool?) -> CVOpenGLBufferPool raise @Objc2Runtime.CocoaError
 
 pub fn cv_open_gl_buffer_pool_retain_available() -> Bool
 
+#deprecated
 pub fn cv_open_gl_buffer_retain(CVOpenGLBuffer?) -> CVOpenGLBuffer raise @Objc2Runtime.CocoaError
 
 pub fn cv_open_gl_buffer_retain_available() -> Bool
 
-pub fn cv_open_gl_texture_cache_create(allocator? : @CoreFoundation.CFAllocator, @CoreFoundation.CFDictionary?, @OpenGL.CGLContextObj, @OpenGL.CGLPixelFormatObj, @CoreFoundation.CFDictionary?) -> @Objc2Runtime.CFRetained[CVOpenGLTextureCache]? raise
+#deprecated
+pub fn cv_open_gl_texture_cache_create(allocator? : @CoreFoundation.CFAllocator, @CoreFoundation.CFDictionary?, @Objc2Runtime.CGLContextObj, @Objc2Runtime.CGLPixelFormatObj, @CoreFoundation.CFDictionary?) -> @Objc2Runtime.CFRetained[CVOpenGLTextureCache]? raise
 
 pub fn cv_open_gl_texture_cache_create_available() -> Bool
 
-pub fn cv_open_gl_texture_cache_create_status(allocator? : @CoreFoundation.CFAllocator, @CoreFoundation.CFDictionary?, @OpenGL.CGLContextObj, @OpenGL.CGLPixelFormatObj, @CoreFoundation.CFDictionary?) -> (Int32, @Objc2Runtime.CFRetained[CVOpenGLTextureCache]?) raise @Objc2Runtime.CocoaError
+pub fn cv_open_gl_texture_cache_create_status(allocator? : @CoreFoundation.CFAllocator, @CoreFoundation.CFDictionary?, @Objc2Runtime.CGLContextObj, @Objc2Runtime.CGLPixelFormatObj, @CoreFoundation.CFDictionary?) -> (Int32, @Objc2Runtime.CFRetained[CVOpenGLTextureCache]?) raise @Objc2Runtime.CocoaError
 
 pub fn cv_open_gl_texture_cache_create_status_available() -> Bool
 
+#deprecated
 pub fn cv_open_gl_texture_cache_create_texture_from_image(allocator? : @CoreFoundation.CFAllocator, CVOpenGLTextureCache, CVImageBuffer, @CoreFoundation.CFDictionary?) -> @Objc2Runtime.CFRetained[CVOpenGLTexture]? raise
 
 pub fn cv_open_gl_texture_cache_create_texture_from_image_available() -> Bool
@@ -400,44 +434,54 @@ pub fn cv_open_gl_texture_cache_create_texture_from_image_status(allocator? : @C
 
 pub fn cv_open_gl_texture_cache_create_texture_from_image_status_available() -> Bool
 
+#deprecated
 pub fn cv_open_gl_texture_cache_flush(CVOpenGLTextureCache, UInt64) -> Unit raise @Objc2Runtime.CocoaError
 
 pub fn cv_open_gl_texture_cache_flush_available() -> Bool
 
+#deprecated
 pub fn cv_open_gl_texture_cache_get_type_id() -> UInt64 raise @Objc2Runtime.CocoaError
 
 pub fn cv_open_gl_texture_cache_get_type_id_available() -> Bool
 
+#deprecated
 pub fn cv_open_gl_texture_cache_retain(CVOpenGLTextureCache?) -> CVOpenGLTextureCache raise @Objc2Runtime.CocoaError
 
 pub fn cv_open_gl_texture_cache_retain_available() -> Bool
 
+#deprecated
 pub fn cv_open_gl_texture_get_name(CVOpenGLTexture) -> UInt32 raise @Objc2Runtime.CocoaError
 
 pub fn cv_open_gl_texture_get_name_available() -> Bool
 
+#deprecated
 pub fn cv_open_gl_texture_get_target(CVOpenGLTexture) -> UInt32 raise @Objc2Runtime.CocoaError
 
 pub fn cv_open_gl_texture_get_target_available() -> Bool
 
+#deprecated
 pub fn cv_open_gl_texture_get_type_id() -> UInt64 raise @Objc2Runtime.CocoaError
 
 pub fn cv_open_gl_texture_get_type_id_available() -> Bool
 
+#deprecated
 pub fn cv_open_gl_texture_is_flipped(CVOpenGLTexture) -> Bool
 
+#deprecated
 pub fn cv_open_gl_texture_retain(CVOpenGLTexture?) -> CVOpenGLTexture raise @Objc2Runtime.CocoaError
 
 pub fn cv_open_gl_texture_retain_available() -> Bool
 
-pub fn cv_open_gles_texture_cache_create(allocator? : @CoreFoundation.CFAllocator, @CoreFoundation.CFDictionary?, @OpenGLES.EAGLContext, @CoreFoundation.CFDictionary?) -> @Objc2Runtime.CFRetained[CVOpenGLESTextureCache]? raise
+#deprecated
+pub fn cv_open_gles_texture_cache_create(allocator? : @CoreFoundation.CFAllocator, @CoreFoundation.CFDictionary?, @Objc2Runtime.Object, @CoreFoundation.CFDictionary?) -> @Objc2Runtime.CFRetained[CVOpenGLESTextureCache]? raise
 
 pub fn cv_open_gles_texture_cache_create_available() -> Bool
 
-pub fn cv_open_gles_texture_cache_create_status(allocator? : @CoreFoundation.CFAllocator, @CoreFoundation.CFDictionary?, @OpenGLES.EAGLContext, @CoreFoundation.CFDictionary?) -> (Int32, @Objc2Runtime.CFRetained[CVOpenGLESTextureCache]?) raise @Objc2Runtime.CocoaError
+pub fn cv_open_gles_texture_cache_create_status(allocator? : @CoreFoundation.CFAllocator, @CoreFoundation.CFDictionary?, @Objc2Runtime.Object, @CoreFoundation.CFDictionary?) -> (Int32, @Objc2Runtime.CFRetained[CVOpenGLESTextureCache]?) raise @Objc2Runtime.CocoaError
 
 pub fn cv_open_gles_texture_cache_create_status_available() -> Bool
 
+#deprecated
 pub fn cv_open_gles_texture_cache_create_texture_from_image(allocator? : @CoreFoundation.CFAllocator, CVOpenGLESTextureCache, CVImageBuffer, @CoreFoundation.CFDictionary?, UInt32, Int32, Int32, Int32, UInt32, UInt32, UInt64) -> @Objc2Runtime.CFRetained[CVOpenGLESTexture]? raise
 
 pub fn cv_open_gles_texture_cache_create_texture_from_image_available() -> Bool
@@ -446,26 +490,32 @@ pub fn cv_open_gles_texture_cache_create_texture_from_image_status(allocator? : 
 
 pub fn cv_open_gles_texture_cache_create_texture_from_image_status_available() -> Bool
 
+#deprecated
 pub fn cv_open_gles_texture_cache_flush(CVOpenGLESTextureCache, UInt64) -> Unit raise @Objc2Runtime.CocoaError
 
 pub fn cv_open_gles_texture_cache_flush_available() -> Bool
 
+#deprecated
 pub fn cv_open_gles_texture_cache_get_type_id() -> UInt64 raise @Objc2Runtime.CocoaError
 
 pub fn cv_open_gles_texture_cache_get_type_id_available() -> Bool
 
+#deprecated
 pub fn cv_open_gles_texture_get_name(CVOpenGLESTexture) -> UInt32 raise @Objc2Runtime.CocoaError
 
 pub fn cv_open_gles_texture_get_name_available() -> Bool
 
+#deprecated
 pub fn cv_open_gles_texture_get_target(CVOpenGLESTexture) -> UInt32 raise @Objc2Runtime.CocoaError
 
 pub fn cv_open_gles_texture_get_target_available() -> Bool
 
+#deprecated
 pub fn cv_open_gles_texture_get_type_id() -> UInt64 raise @Objc2Runtime.CocoaError
 
 pub fn cv_open_gles_texture_get_type_id_available() -> Bool
 
+#deprecated
 pub fn cv_open_gles_texture_is_flipped(CVOpenGLESTexture) -> Bool
 
 pub fn cv_pixel_buffer_32bgra(Int64, Int64) -> @Objc2Runtime.CFRetained[@Objc2Runtime.CFType]?
@@ -1277,7 +1327,9 @@ pub impl @Objc2Runtime.CEnum for CVAttachmentMode
 #external
 pub type CVBuffer
 pub fn CVBuffer::as_ptr(Self) -> @Objc2Runtime.Ptr
+#deprecated
 pub fn[S : @CoreFoundation.AsCFString] CVBuffer::attachment(Self, S, @ref.Ref[CVAttachmentMode]?) -> @Objc2Runtime.CFType?
+#deprecated
 pub fn CVBuffer::attachments(Self, CVAttachmentMode) -> @CoreFoundation.CFDictionary?
 pub fn[S : @CoreFoundation.AsCFString] CVBuffer::copy_attachment(Self, S, @ref.Ref[CVAttachmentMode]?) -> @Objc2Runtime.CFRetained[@Objc2Runtime.CFType]?
 pub fn CVBuffer::copy_attachments(Self, CVAttachmentMode) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFDictionary]?
@@ -1297,18 +1349,23 @@ pub type CVDisplayLink
 pub fn CVDisplayLink::actual_output_video_refresh_period(Self) -> Double
 pub fn CVDisplayLink::as_cftype(Self) -> @Objc2Runtime.CFType
 pub fn CVDisplayLink::as_ptr(Self) -> @Objc2Runtime.Ptr
+#deprecated
 pub fn CVDisplayLink::current_cg_display(Self) -> UInt32 raise @Objc2Runtime.CocoaError
 pub fn CVDisplayLink::current_time(Self, @Objc2Runtime.Ptr) -> Unit raise
 pub fn CVDisplayLink::equal(Self, Self) -> Bool
 pub fn CVDisplayLink::from_cftype(@Objc2Runtime.CFType) -> Self
 pub fn CVDisplayLink::from_ptr(@Objc2Runtime.Ptr) -> Self
 pub fn CVDisplayLink::is_running(Self) -> Bool
+#deprecated
 pub fn CVDisplayLink::nominal_output_video_refresh_period(Self) -> (Int64, Int32, Int32) raise @Objc2Runtime.CocoaError
 pub fn CVDisplayLink::not_equal(Self, Self) -> Bool
+#deprecated
 pub fn CVDisplayLink::output_video_latency(Self) -> (Int64, Int32, Int32) raise @Objc2Runtime.CocoaError
+#deprecated
 pub fn CVDisplayLink::set_current_cg_display(Self, UInt32) -> Unit raise
-pub fn CVDisplayLink::set_current_cg_display_from_open_gl_context(Self, @OpenGL.CGLContextObj, @OpenGL.CGLPixelFormatObj) -> Unit raise
+pub fn CVDisplayLink::set_current_cg_display_from_open_gl_context(Self, @Objc2Runtime.CGLContextObj, @Objc2Runtime.CGLPixelFormatObj) -> Unit raise
 pub fn CVDisplayLink::set_output_callback(Self, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> Unit raise
+#deprecated
 pub fn CVDisplayLink::set_output_handler(Self, (Self, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr, UInt64, @Objc2Runtime.Ptr) -> Int32) -> Unit raise
 pub fn CVDisplayLink::set_output_handler_raw(Self, @Objc2Runtime.Block) -> Unit raise
 pub fn CVDisplayLink::start(Self) -> Unit raise
@@ -1398,7 +1455,9 @@ pub fn CVOpenGLBuffer::as_cftype(Self) -> @Objc2Runtime.CFType
 pub fn CVOpenGLBuffer::as_cvbuffer(Self) -> CVBuffer
 pub fn CVOpenGLBuffer::as_cvimagebuffer(Self) -> CVImageBuffer
 pub fn CVOpenGLBuffer::as_ptr(Self) -> @Objc2Runtime.Ptr
-pub fn CVOpenGLBuffer::attach(Self, @OpenGL.CGLContextObj, UInt32, Int32, Int32) -> Unit raise
+#deprecated
+pub fn CVOpenGLBuffer::attach(Self, @Objc2Runtime.CGLContextObj, UInt32, Int32, Int32) -> Unit raise
+#deprecated
 pub fn CVOpenGLBuffer::attributes(Self) -> @CoreFoundation.CFDictionary? raise @Objc2Runtime.CocoaError
 pub fn CVOpenGLBuffer::equal(Self, Self) -> Bool
 pub fn CVOpenGLBuffer::from_cftype(@Objc2Runtime.CFType) -> Self
@@ -1412,11 +1471,13 @@ pub impl @Objc2Runtime.IsCFType for CVOpenGLBuffer
 pub type CVOpenGLBufferPool
 pub fn CVOpenGLBufferPool::as_cftype(Self) -> @Objc2Runtime.CFType
 pub fn CVOpenGLBufferPool::as_ptr(Self) -> @Objc2Runtime.Ptr
+#deprecated
 pub fn CVOpenGLBufferPool::attributes(Self) -> @CoreFoundation.CFDictionary? raise @Objc2Runtime.CocoaError
 pub fn CVOpenGLBufferPool::equal(Self, Self) -> Bool
 pub fn CVOpenGLBufferPool::from_cftype(@Objc2Runtime.CFType) -> Self
 pub fn CVOpenGLBufferPool::from_ptr(@Objc2Runtime.Ptr) -> Self
 pub fn CVOpenGLBufferPool::not_equal(Self, Self) -> Bool
+#deprecated
 pub fn CVOpenGLBufferPool::open_gl_buffer_attributes(Self) -> @CoreFoundation.CFDictionary? raise @Objc2Runtime.CocoaError
 pub fn CVOpenGLBufferPool::try_from_cftype(@Objc2Runtime.CFType) -> Self?
 pub impl Eq for CVOpenGLBufferPool
@@ -1432,8 +1493,10 @@ pub fn CVOpenGLESTexture::equal(Self, Self) -> Bool
 pub fn CVOpenGLESTexture::from_cftype(@Objc2Runtime.CFType) -> Self
 pub fn CVOpenGLESTexture::from_ptr(@Objc2Runtime.Ptr) -> Self
 pub fn CVOpenGLESTexture::is_flipped(Self) -> Bool
+#deprecated
 pub fn CVOpenGLESTexture::name(Self) -> UInt32 raise @Objc2Runtime.CocoaError
 pub fn CVOpenGLESTexture::not_equal(Self, Self) -> Bool
+#deprecated
 pub fn CVOpenGLESTexture::target(Self) -> UInt32 raise @Objc2Runtime.CocoaError
 pub fn CVOpenGLESTexture::try_from_cftype(@Objc2Runtime.CFType) -> Self?
 pub impl Eq for CVOpenGLESTexture
@@ -1444,6 +1507,7 @@ pub type CVOpenGLESTextureCache
 pub fn CVOpenGLESTextureCache::as_cftype(Self) -> @Objc2Runtime.CFType
 pub fn CVOpenGLESTextureCache::as_ptr(Self) -> @Objc2Runtime.Ptr
 pub fn CVOpenGLESTextureCache::equal(Self, Self) -> Bool
+#deprecated
 pub fn CVOpenGLESTextureCache::flush(Self, UInt64) -> Unit raise @Objc2Runtime.CocoaError
 pub fn CVOpenGLESTextureCache::from_cftype(@Objc2Runtime.CFType) -> Self
 pub fn CVOpenGLESTextureCache::from_ptr(@Objc2Runtime.Ptr) -> Self
@@ -1462,8 +1526,10 @@ pub fn CVOpenGLTexture::equal(Self, Self) -> Bool
 pub fn CVOpenGLTexture::from_cftype(@Objc2Runtime.CFType) -> Self
 pub fn CVOpenGLTexture::from_ptr(@Objc2Runtime.Ptr) -> Self
 pub fn CVOpenGLTexture::is_flipped(Self) -> Bool
+#deprecated
 pub fn CVOpenGLTexture::name(Self) -> UInt32 raise @Objc2Runtime.CocoaError
 pub fn CVOpenGLTexture::not_equal(Self, Self) -> Bool
+#deprecated
 pub fn CVOpenGLTexture::target(Self) -> UInt32 raise @Objc2Runtime.CocoaError
 pub fn CVOpenGLTexture::try_from_cftype(@Objc2Runtime.CFType) -> Self?
 pub impl Eq for CVOpenGLTexture
@@ -1474,6 +1540,7 @@ pub type CVOpenGLTextureCache
 pub fn CVOpenGLTextureCache::as_cftype(Self) -> @Objc2Runtime.CFType
 pub fn CVOpenGLTextureCache::as_ptr(Self) -> @Objc2Runtime.Ptr
 pub fn CVOpenGLTextureCache::equal(Self, Self) -> Bool
+#deprecated
 pub fn CVOpenGLTextureCache::flush(Self, UInt64) -> Unit raise @Objc2Runtime.CocoaError
 pub fn CVOpenGLTextureCache::from_cftype(@Objc2Runtime.CFType) -> Self
 pub fn CVOpenGLTextureCache::from_ptr(@Objc2Runtime.Ptr) -> Self

@@ -1,1 +1,0 @@
-../generated/GLKit/opaques.generated.mbt

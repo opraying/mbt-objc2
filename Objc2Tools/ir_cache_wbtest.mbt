@@ -9,7 +9,7 @@ test "ir_cache_path is stable for same inputs" {
     "arm64-apple-macos11.0", false, "-DFOO=1",
   )
   inspect(a == b, content="true")
-  inspect(a.has_prefix("_cache/clang-ir/vhir29/"), content="true")
+  inspect(a.has_prefix("_cache/clang-ir/vhir31/"), content="true")
   inspect(a.has_suffix(".hir"), content="true")
 }
 

@@ -10,13 +10,13 @@ pub const CORE_VIDEO_SDK_SRC : String = "#import <CoreVideo/CVMetalTextureCache.
 
 pub const DOC_LINKS_PATH : String = "Objc2Tools/doc-links.tsv"
 
-pub const EMIT_SCHEMA : String = "145"
+pub const EMIT_SCHEMA : String = "146"
 
 pub const FOUNDATION_SDK_SRC : String = "#import <Foundation/Foundation.h>\n"
 
 pub const IO_SURFACE_SDK_SRC : String = "#import <IOSurface/IOSurfaceRef.h>\n"
 
-pub const IR_CACHE_SCHEMA : String = "hir29"
+pub const IR_CACHE_SCHEMA : String = "hir31"
 
 pub const METAL_SDK_SRC : String = "#import <Metal/Metal.h>\n"
 
@@ -35,6 +35,10 @@ pub fn add_dispatch_externals(TranslationConfig, String) -> Unit
 pub fn add_labelled_forms(String, String) -> String
 
 pub fn add_object_handles(String, String, Map[String, String]) -> String
+
+pub fn apply_pkg_deprecation(String, String) -> String
+
+pub fn apply_sdk_deprecations(String) -> String
 
 pub fn clean_doc(String) -> Array[String]
 
@@ -254,6 +258,10 @@ pub fn sdk_root() -> String?
 
 pub fn sdk_root_for(String) -> String?
 
+pub fn set_avail_pkg_platforms(Array[String]) -> Unit
+
+pub fn set_avail_presence(Array[SliceIr]) -> Unit
+
 pub fn set_doc_links(Map[String, String], String) -> Unit
 
 pub fn set_opaque_renames(Map[String, String]) -> Unit
@@ -406,6 +414,8 @@ pub(all) enum RetainFamily {
   Init
   Other
 }
+
+type SdkDep
 
 type SendTrampoline
 

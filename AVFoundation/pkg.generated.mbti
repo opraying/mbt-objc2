@@ -2980,45 +2980,71 @@ pub fn ns_value_with_cm_time(@CoreMedia.CMTime) -> @Foundation.NSValue?
 
 // Types and methods
 pub struct AVAggregateAssetDownloadTask(@Objc2Runtime.Object)
+#deprecated
 pub fn AVAggregateAssetDownloadTask::access_instance_variables_directly() -> Bool
 pub fn AVAggregateAssetDownloadTask::adopt(@Objc2Runtime.NullableObject) -> Self?
+#deprecated
 pub fn AVAggregateAssetDownloadTask::alloc() -> Self
 pub fn AVAggregateAssetDownloadTask::as_avaggregateassetdownloadtask(Self) -> Self
 pub fn AVAggregateAssetDownloadTask::as_nsobject(Self) -> @Foundation.NSObject
 pub fn AVAggregateAssetDownloadTask::as_nsurlsessiontask(Self) -> @Foundation.NSURLSessionTask
 pub fn AVAggregateAssetDownloadTask::as_object(Self) -> @Objc2Runtime.Object
+#deprecated
 pub fn[S : @Foundation.ToNSString] AVAggregateAssetDownloadTask::automatically_notifies_observers_for_key(S) -> Bool
+#deprecated
 pub fn AVAggregateAssetDownloadTask::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+#deprecated
 pub fn AVAggregateAssetDownloadTask::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
 pub fn[S : @Objc2Runtime.ObjCObject] AVAggregateAssetDownloadTask::cast(S) -> Self?
+#deprecated
 pub fn AVAggregateAssetDownloadTask::class() -> @Objc2Runtime.Class
+#deprecated
 pub fn AVAggregateAssetDownloadTask::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+#deprecated
 pub fn AVAggregateAssetDownloadTask::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+#deprecated
 pub fn AVAggregateAssetDownloadTask::conforms_to_protocol(@Foundation.NSObject) -> Bool
+#deprecated
 pub fn AVAggregateAssetDownloadTask::debug_description() -> String?
+#deprecated
 pub fn AVAggregateAssetDownloadTask::description() -> String?
 pub fn AVAggregateAssetDownloadTask::equal(Self, Self) -> Bool
 pub fn AVAggregateAssetDownloadTask::from_object(@Objc2Runtime.Object) -> Self
+#deprecated
 pub fn AVAggregateAssetDownloadTask::hash() -> UInt64
 pub fn AVAggregateAssetDownloadTask::hash_combine(Self, Hasher) -> Unit
+#deprecated
 pub fn AVAggregateAssetDownloadTask::initialize() -> Unit
+#deprecated
 pub fn AVAggregateAssetDownloadTask::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+#deprecated
 pub fn AVAggregateAssetDownloadTask::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+#deprecated
 pub fn AVAggregateAssetDownloadTask::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+#deprecated
 pub fn[S : @Foundation.ToNSString] AVAggregateAssetDownloadTask::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+#deprecated
 pub fn AVAggregateAssetDownloadTask::load() -> Unit
 pub fn AVAggregateAssetDownloadTask::not_equal(Self, Self) -> Bool
 pub fn AVAggregateAssetDownloadTask::output(Self, &Logger) -> Unit
+#deprecated
 pub fn AVAggregateAssetDownloadTask::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+#deprecated
 pub fn AVAggregateAssetDownloadTask::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+#deprecated
 pub fn[S : @Foundation.ToNSString] AVAggregateAssetDownloadTask::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+#deprecated
 pub fn AVAggregateAssetDownloadTask::set_version(Int64) -> Unit
 pub fn AVAggregateAssetDownloadTask::static_class() -> @Objc2Runtime.Class?
+#deprecated
 pub fn AVAggregateAssetDownloadTask::superclass() -> @Objc2Runtime.Class
 pub fn AVAggregateAssetDownloadTask::tap(Self, (Self) -> Unit) -> Self
 pub fn AVAggregateAssetDownloadTask::to_string(Self) -> String
+#deprecated
 pub fn AVAggregateAssetDownloadTask::url_asset(Self) -> AVURLAsset
+#deprecated
 pub fn AVAggregateAssetDownloadTask::use_stored_accessor() -> Bool
+#deprecated
 pub fn AVAggregateAssetDownloadTask::version() -> Int64
 pub impl Eq for AVAggregateAssetDownloadTask
 pub impl Hash for AVAggregateAssetDownloadTask
@@ -3047,7 +3073,9 @@ pub fn AVAsset::cancel_loading(Self) -> Unit
 pub fn AVAsset::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
 pub fn AVAsset::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
 pub fn[S : @Objc2Runtime.ObjCObject] AVAsset::cast(S) -> Self?
+#deprecated
 pub fn AVAsset::chapter_metadata_groups_best_matching_preferred_languages(Self, @Foundation.NSArrayOf[@Foundation.NSString]) -> @Foundation.NSArrayOf[AVTimedMetadataGroup]
+#deprecated
 pub fn AVAsset::chapter_metadata_groups_with_title_locale(Self, @Foundation.NSLocale, containing_items_with_common_keys? : @Foundation.NSArrayOf[@Foundation.NSString]) -> @Foundation.NSArrayOf[AVTimedMetadataGroup]
 pub fn AVAsset::class() -> @Objc2Runtime.Class
 pub fn AVAsset::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
@@ -3104,10 +3132,13 @@ pub async fn[S : @Foundation.ToNSString] AVAsset::load_tracks_with_media_type_as
 pub fn[S : @Foundation.ToNSString] AVAsset::load_tracks_with_media_type_raw(Self, S, @Objc2Runtime.Block) -> Unit
 pub async fn AVAsset::load_values_for_keys_async(Self, Array[String]) -> Unit
 pub fn AVAsset::lyrics(Self) -> String?
+#deprecated
 pub fn[S : @Foundation.ToNSString] AVAsset::media_selection_group_for_media_characteristic(Self, S) -> AVMediaSelectionGroup?
 pub fn AVAsset::metadata(Self) -> @Foundation.NSArrayOf[AVMetadataItem]
+#deprecated
 pub fn[S : @Foundation.ToNSString] AVAsset::metadata_for_format(Self, S) -> @Foundation.NSArrayOf[AVMetadataItem]
 pub fn AVAsset::minimum_time_offset_from_live(Self) -> @CoreMedia.CMTime
+#deprecated
 pub fn AVAsset::natural_size(Self) -> @CoreFoundation.CGSize
 pub fn AVAsset::new() -> Self
 pub fn AVAsset::not_equal(Self, Self) -> Bool
@@ -3129,10 +3160,14 @@ pub fn AVAsset::superclass() -> @Objc2Runtime.Class
 pub fn AVAsset::tap(Self, (Self) -> Unit) -> Self
 pub fn AVAsset::to_string(Self) -> String
 pub fn AVAsset::track_groups(Self) -> @Foundation.NSArrayOf[AVAssetTrackGroup]
+#deprecated
 pub fn AVAsset::track_with_track_id(Self, Int32) -> AVAssetTrack?
 pub fn AVAsset::tracks(Self) -> @Foundation.NSArrayOf[AVAssetTrack]
+#deprecated
 pub fn[S : @Foundation.ToNSString] AVAsset::tracks_with_media_characteristic(Self, S) -> @Foundation.NSArrayOf[AVAssetTrack]
+#deprecated
 pub fn[S : @Foundation.ToNSString] AVAsset::tracks_with_media_type(Self, S) -> @Foundation.NSArrayOf[AVAssetTrack]
+#deprecated
 pub fn AVAsset::unused_track_id(Self) -> Int32
 pub fn AVAsset::use_stored_accessor() -> Bool
 pub fn AVAsset::version() -> Int64
@@ -3330,10 +3365,15 @@ pub fn AVAssetDownloadDelegate::output(Self, &Logger) -> Unit
 pub fn AVAssetDownloadDelegate::static_class() -> @Objc2Runtime.Class?
 pub fn AVAssetDownloadDelegate::tap(Self, (Self) -> Unit) -> Self
 pub fn AVAssetDownloadDelegate::to_string(Self) -> String
+#deprecated
 pub fn AVAssetDownloadDelegate::url_session_aggregate_asset_download_task_did_complete_for_media_selection(Self, @Foundation.NSURLSession, AVAggregateAssetDownloadTask, AVMediaSelection) -> Unit
+#deprecated
 pub fn AVAssetDownloadDelegate::url_session_aggregate_asset_download_task_did_load_time_range(Self, @Foundation.NSURLSession, AVAggregateAssetDownloadTask, @CoreMedia.CMTimeRange, total_time_ranges_loaded~ : @Foundation.NSArrayOf[@Foundation.NSValue], time_range_expected_to_load~ : @CoreMedia.CMTimeRange, for_media_selection~ : AVMediaSelection) -> Unit
+#deprecated
 pub fn AVAssetDownloadDelegate::url_session_aggregate_asset_download_task_will_download_to_url(Self, @Foundation.NSURLSession, AVAggregateAssetDownloadTask, @Foundation.NSURL) -> Unit
+#deprecated
 pub fn AVAssetDownloadDelegate::url_session_asset_download_task_did_finish_downloading_to_url(Self, @Foundation.NSURLSession, AVAssetDownloadTask, @Foundation.NSURL) -> Unit
+#deprecated
 pub fn AVAssetDownloadDelegate::url_session_asset_download_task_did_load_time_range(Self, @Foundation.NSURLSession, AVAssetDownloadTask, @CoreMedia.CMTimeRange, total_time_ranges_loaded~ : @Foundation.NSArrayOf[@Foundation.NSValue], time_range_expected_to_load~ : @CoreMedia.CMTimeRange) -> Unit
 pub fn AVAssetDownloadDelegate::url_session_asset_download_task_did_receive_metric_event(Self, @Foundation.NSURLSession, AVAssetDownloadTask, AVMetricEvent) -> Unit raise @Objc2Runtime.CocoaError
 pub fn AVAssetDownloadDelegate::url_session_asset_download_task_did_receive_metric_event_available() -> Bool
@@ -3466,6 +3506,7 @@ pub fn AVAssetDownloadTask::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
 pub fn AVAssetDownloadTask::conforms_to_protocol(@Foundation.NSObject) -> Bool
 pub fn AVAssetDownloadTask::debug_description() -> String?
 pub fn AVAssetDownloadTask::description() -> String?
+#deprecated
 pub fn AVAssetDownloadTask::destination_url(Self) -> @Foundation.NSURL
 pub fn AVAssetDownloadTask::equal(Self, Self) -> Bool
 pub fn AVAssetDownloadTask::from_object(@Objc2Runtime.Object) -> Self
@@ -3477,8 +3518,10 @@ pub fn AVAssetDownloadTask::instances_respond_to_selector(@Objc2Runtime.Sel) -> 
 pub fn AVAssetDownloadTask::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
 pub fn[S : @Foundation.ToNSString] AVAssetDownloadTask::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
 pub fn AVAssetDownloadTask::load() -> Unit
+#deprecated
 pub fn AVAssetDownloadTask::loaded_time_ranges(Self) -> @Foundation.NSArrayOf[@Foundation.NSValue]
 pub fn AVAssetDownloadTask::not_equal(Self, Self) -> Bool
+#deprecated
 pub fn AVAssetDownloadTask::options(Self) -> @Foundation.NSDictionaryOf[@Foundation.NSString, @Foundation.NSObject]?
 pub fn AVAssetDownloadTask::output(Self, &Logger) -> Unit
 pub fn AVAssetDownloadTask::resolve_class_method(@Objc2Runtime.Sel) -> Bool
@@ -3503,6 +3546,7 @@ pub impl @Objc2Runtime.ObjCObject for AVAssetDownloadTask
 pub struct AVAssetDownloadURLSession(@Objc2Runtime.Object)
 pub fn AVAssetDownloadURLSession::access_instance_variables_directly() -> Bool
 pub fn AVAssetDownloadURLSession::adopt(@Objc2Runtime.NullableObject) -> Self?
+#deprecated
 pub fn[S : @Foundation.ToNSString] AVAssetDownloadURLSession::aggregate_asset_download_task_with_url_asset(Self, AVURLAsset, media_selections~ : @Foundation.NSArrayOf[AVMediaSelection], asset_title~ : S, asset_artwork_data? : @Foundation.NSData, options? : @Foundation.NSDictionary) -> AVAggregateAssetDownloadTask?
 pub fn AVAssetDownloadURLSession::alloc() -> Self
 pub fn AVAssetDownloadURLSession::as_avassetdownloadurlsession(Self) -> Self
@@ -3510,7 +3554,9 @@ pub fn AVAssetDownloadURLSession::as_nsobject(Self) -> @Foundation.NSObject
 pub fn AVAssetDownloadURLSession::as_nsurlsession(Self) -> @Foundation.NSURLSession
 pub fn AVAssetDownloadURLSession::as_object(Self) -> @Objc2Runtime.Object
 pub fn AVAssetDownloadURLSession::asset_download_task_with_configuration(Self, AVAssetDownloadConfiguration) -> AVAssetDownloadTask
+#deprecated
 pub fn AVAssetDownloadURLSession::asset_download_task_with_url_asset(Self, AVURLAsset, destination_url~ : @Foundation.NSURL, options? : @Foundation.NSDictionary) -> AVAssetDownloadTask?
+#deprecated
 pub fn[S : @Foundation.ToNSString] AVAssetDownloadURLSession::asset_download_task_with_url_asset_asset_title(Self, AVURLAsset, S, asset_artwork_data? : @Foundation.NSData, options? : @Foundation.NSDictionary) -> AVAssetDownloadTask?
 pub fn[S : @Foundation.ToNSString] AVAssetDownloadURLSession::automatically_notifies_observers_for_key(S) -> Bool
 pub fn AVAssetDownloadURLSession::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
@@ -3598,10 +3644,12 @@ pub fn AVAssetExportSession::estimate_maximum_duration_raw(Self, @Objc2Runtime.B
 pub fn AVAssetExportSession::estimate_output_file_length(Self, (Int64, @Objc2Runtime.CocoaError?) -> Unit) -> Unit
 pub async fn AVAssetExportSession::estimate_output_file_length_async(Self) -> Int64 raise @Objc2Runtime.CocoaError
 pub fn AVAssetExportSession::estimate_output_file_length_raw(Self, @Objc2Runtime.Block) -> Unit
+#deprecated
 pub fn AVAssetExportSession::estimated_output_file_length(Self) -> Int64
 pub fn AVAssetExportSession::export_asynchronously(Self, () -> Unit) -> Unit
 pub async fn AVAssetExportSession::export_asynchronously_async(Self) -> Unit raise @Objc2Runtime.CocoaError
 pub fn AVAssetExportSession::export_asynchronously_raw(Self, @Objc2Runtime.Block) -> Unit
+#deprecated
 pub fn AVAssetExportSession::export_presets_compatible_with_asset(AVAsset) -> @Foundation.NSArrayOf[@Foundation.NSString]
 pub fn[S : @Foundation.ToNSString] AVAssetExportSession::export_session_with_asset(AVAsset, preset_name~ : S) -> Self?
 pub fn AVAssetExportSession::file_length_limit(Self) -> Int64
@@ -3615,6 +3663,7 @@ pub fn AVAssetExportSession::instances_respond_to_selector(@Objc2Runtime.Sel) ->
 pub fn AVAssetExportSession::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
 pub fn[S : @Foundation.ToNSString] AVAssetExportSession::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
 pub fn AVAssetExportSession::load() -> Unit
+#deprecated
 pub fn AVAssetExportSession::max_duration(Self) -> @CoreMedia.CMTime
 pub fn AVAssetExportSession::metadata(Self) -> @Foundation.NSArrayOf[AVMetadataItem]?
 pub fn AVAssetExportSession::metadata_item_filter(Self) -> AVMetadataItemFilter?
@@ -3787,6 +3836,7 @@ pub fn AVAssetImageGenerator::class() -> @Objc2Runtime.Class
 pub fn AVAssetImageGenerator::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
 pub fn AVAssetImageGenerator::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
 pub fn AVAssetImageGenerator::conforms_to_protocol(@Foundation.NSObject) -> Bool
+#deprecated
 pub fn AVAssetImageGenerator::copy_cg_image_at_time_actual_time(Self, @CoreMedia.CMTime) -> (@CoreGraphics.CGImage, @CoreMedia.CMTime) raise @Objc2Runtime.CocoaError
 pub fn AVAssetImageGenerator::custom_video_compositor(Self) -> AVVideoCompositing?
 pub fn AVAssetImageGenerator::debug_description() -> String?
@@ -4658,6 +4708,7 @@ pub fn AVAssetResourceLoadingRequest::description() -> String?
 pub fn AVAssetResourceLoadingRequest::equal(Self, Self) -> Bool
 pub fn AVAssetResourceLoadingRequest::finish_loading(Self) -> Unit
 pub fn AVAssetResourceLoadingRequest::finish_loading_with_error(Self, @Foundation.NSError?) -> Unit
+#deprecated
 pub fn AVAssetResourceLoadingRequest::finish_loading_with_response(Self, response? : @Foundation.NSURLResponse, data? : @Foundation.NSData, redirect? : @Foundation.NSURLRequest) -> Unit
 pub fn AVAssetResourceLoadingRequest::from_object(@Objc2Runtime.Object) -> Self
 pub fn AVAssetResourceLoadingRequest::hash() -> UInt64
@@ -4672,6 +4723,7 @@ pub fn[S : @Foundation.ToNSString] AVAssetResourceLoadingRequest::key_paths_for_
 pub fn AVAssetResourceLoadingRequest::load() -> Unit
 pub fn AVAssetResourceLoadingRequest::not_equal(Self, Self) -> Bool
 pub fn AVAssetResourceLoadingRequest::output(Self, &Logger) -> Unit
+#deprecated
 pub fn AVAssetResourceLoadingRequest::persistent_content_key_from_key_vendor_response(Self, @Foundation.NSData, options? : @Foundation.NSDictionary) -> @Foundation.NSData raise @Objc2Runtime.CocoaError
 pub fn AVAssetResourceLoadingRequest::redirect(Self) -> @Foundation.NSURLRequest?
 pub fn AVAssetResourceLoadingRequest::request(Self) -> @Foundation.NSURLRequest
@@ -4684,6 +4736,7 @@ pub fn AVAssetResourceLoadingRequest::set_redirect(Self, @Foundation.NSURLReques
 pub fn AVAssetResourceLoadingRequest::set_response(Self, @Foundation.NSURLResponse?) -> Unit
 pub fn AVAssetResourceLoadingRequest::set_version(Int64) -> Unit
 pub fn AVAssetResourceLoadingRequest::static_class() -> @Objc2Runtime.Class?
+#deprecated
 pub fn AVAssetResourceLoadingRequest::streaming_content_key_request_data_for_app(Self, @Foundation.NSData, content_identifier~ : @Foundation.NSData, options? : @Foundation.NSDictionary) -> @Foundation.NSData raise @Objc2Runtime.CocoaError
 pub fn AVAssetResourceLoadingRequest::superclass() -> @Objc2Runtime.Class
 pub fn AVAssetResourceLoadingRequest::tap(Self, (Self) -> Unit) -> Self
@@ -4973,6 +5026,7 @@ pub fn AVAssetTrack::as_avasynchronouskeyvalueloading(Self) -> AVAsynchronousKey
 pub fn AVAssetTrack::as_nsobject(Self) -> @Foundation.NSObject
 pub fn AVAssetTrack::as_object(Self) -> @Objc2Runtime.Object
 pub fn AVAssetTrack::asset(Self) -> AVAsset?
+#deprecated
 pub fn[S : @Foundation.ToNSString] AVAssetTrack::associated_tracks_of_type(Self, S) -> @Foundation.NSArrayOf[Self]
 pub fn[S : @Foundation.ToNSString] AVAssetTrack::automatically_notifies_observers_for_key(S) -> Bool
 pub fn AVAssetTrack::available_metadata_formats(Self) -> @Foundation.NSArrayOf[@Foundation.NSString]
@@ -5024,6 +5078,7 @@ pub fn AVAssetTrack::make_sample_cursor_at_last_sample_in_decode_order(Self) -> 
 pub fn AVAssetTrack::make_sample_cursor_with_presentation_time_stamp(Self, @CoreMedia.CMTime) -> AVSampleCursor?
 pub fn AVAssetTrack::media_type(Self) -> String
 pub fn AVAssetTrack::metadata(Self) -> @Foundation.NSArrayOf[AVMetadataItem]
+#deprecated
 pub fn[S : @Foundation.ToNSString] AVAssetTrack::metadata_for_format(Self, S) -> @Foundation.NSArrayOf[AVMetadataItem]
 pub fn AVAssetTrack::min_frame_duration(Self) -> @CoreMedia.CMTime
 pub fn AVAssetTrack::natural_size(Self) -> @CoreFoundation.CGSize
@@ -5036,7 +5091,9 @@ pub fn AVAssetTrack::preferred_volume(Self) -> Double
 pub fn AVAssetTrack::requires_frame_reordering(Self) -> Bool
 pub fn AVAssetTrack::resolve_class_method(@Objc2Runtime.Sel) -> Bool
 pub fn AVAssetTrack::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+#deprecated
 pub fn AVAssetTrack::sample_presentation_time_for_track_time(Self, @CoreMedia.CMTime) -> @CoreMedia.CMTime
+#deprecated
 pub fn AVAssetTrack::segment_for_track_time(Self, @CoreMedia.CMTime) -> AVAssetTrackSegment?
 pub fn AVAssetTrack::segments(Self) -> @Foundation.NSArrayOf[AVAssetTrackSegment]
 pub fn[S : @Foundation.ToNSString] AVAssetTrack::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
@@ -5665,6 +5722,7 @@ pub fn AVAssetWriter::directory_for_temporary_files(Self) -> @Foundation.NSURL?
 pub fn AVAssetWriter::end_session_at_source_time(Self, @CoreMedia.CMTime) -> Unit
 pub fn AVAssetWriter::equal(Self, Self) -> Bool
 pub fn AVAssetWriter::error(Self) -> @Foundation.NSError?
+#deprecated
 pub fn AVAssetWriter::finish_writing(Self) -> Bool
 pub async fn AVAssetWriter::finish_writing_async(Self) -> Unit raise @Objc2Runtime.CocoaError
 pub fn AVAssetWriter::finish_writing_with_completion_handler(Self, () -> Unit) -> Unit
@@ -8766,6 +8824,7 @@ pub fn AVCaptureConnection::connection_with_input_ports(@Foundation.NSArrayOf[AV
 pub fn AVCaptureConnection::connection_with_input_ports_available() -> Bool
 pub fn AVCaptureConnection::debug_description() -> String?
 pub fn AVCaptureConnection::description() -> String?
+#deprecated
 pub fn AVCaptureConnection::enables_video_stabilization_when_available(Self) -> Bool
 pub fn AVCaptureConnection::equal(Self, Self) -> Bool
 pub fn AVCaptureConnection::from_object(@Objc2Runtime.Object) -> Self
@@ -8793,8 +8852,10 @@ pub fn AVCaptureConnection::is_video_max_frame_duration_supported(Self) -> Bool
 pub fn AVCaptureConnection::is_video_min_frame_duration_supported(Self) -> Bool
 pub fn AVCaptureConnection::is_video_mirrored(Self) -> Bool
 pub fn AVCaptureConnection::is_video_mirroring_supported(Self) -> Bool
+#deprecated
 pub fn AVCaptureConnection::is_video_orientation_supported(Self) -> Bool
 pub fn AVCaptureConnection::is_video_rotation_angle_supported(Self, Double) -> Bool
+#deprecated
 pub fn AVCaptureConnection::is_video_stabilization_enabled(Self) -> Bool
 pub fn AVCaptureConnection::is_video_stabilization_supported(Self) -> Bool
 pub fn[S : @Foundation.ToNSString] AVCaptureConnection::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
@@ -8813,6 +8874,7 @@ pub fn AVCaptureConnection::set_automatically_enables_low_light_video_noise_redu
 pub fn AVCaptureConnection::set_automatically_enables_low_light_video_noise_reduction_available() -> Bool
 pub fn AVCaptureConnection::set_camera_intrinsic_matrix_delivery_enabled(Self, Bool) -> Unit
 pub fn AVCaptureConnection::set_enabled(Self, Bool) -> Unit
+#deprecated
 pub fn AVCaptureConnection::set_enables_video_stabilization_when_available(Self, Bool) -> Unit
 pub fn[S : @Foundation.ToNSString] AVCaptureConnection::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
 pub fn AVCaptureConnection::set_low_light_video_noise_reduction_enabled(Self, Bool) -> Unit raise @Objc2Runtime.CocoaError
@@ -8823,6 +8885,7 @@ pub fn AVCaptureConnection::set_video_field_mode(Self, AVVideoFieldMode) -> Unit
 pub fn AVCaptureConnection::set_video_max_frame_duration(Self, @CoreMedia.CMTime) -> Unit
 pub fn AVCaptureConnection::set_video_min_frame_duration(Self, @CoreMedia.CMTime) -> Unit
 pub fn AVCaptureConnection::set_video_mirrored(Self, Bool) -> Unit
+#deprecated
 pub fn AVCaptureConnection::set_video_orientation(Self, AVCaptureVideoOrientation) -> Unit
 pub fn AVCaptureConnection::set_video_rotation_angle(Self, Double) -> Unit
 pub fn AVCaptureConnection::set_video_scale_and_crop_factor(Self, Double) -> Unit
@@ -8836,6 +8899,7 @@ pub fn AVCaptureConnection::video_field_mode(Self) -> AVVideoFieldMode
 pub fn AVCaptureConnection::video_max_frame_duration(Self) -> @CoreMedia.CMTime
 pub fn AVCaptureConnection::video_max_scale_and_crop_factor(Self) -> Double
 pub fn AVCaptureConnection::video_min_frame_duration(Self) -> @CoreMedia.CMTime
+#deprecated
 pub fn AVCaptureConnection::video_orientation(Self) -> AVCaptureVideoOrientation
 pub fn AVCaptureConnection::video_preview_layer(Self) -> AVCaptureVideoPreviewLayer?
 pub fn AVCaptureConnection::video_rotation_angle(Self) -> Double
@@ -9309,10 +9373,13 @@ pub fn AVCaptureDevice::device_white_balance_gains_for_chromaticity_values(Self,
 pub fn AVCaptureDevice::device_white_balance_gains_for_temperature_and_tint_values(Self, (Double, Double)) -> (Double, Double, Double)
 pub fn[S : @Foundation.ToNSString] AVCaptureDevice::device_with_unique_id(S) -> Self? raise @Objc2Runtime.CocoaError
 pub fn AVCaptureDevice::device_with_unique_id_available() -> Bool
+#deprecated
 pub fn AVCaptureDevice::devices() -> @Foundation.NSArrayOf[Self]
+#deprecated
 pub fn[S : @Foundation.ToNSString] AVCaptureDevice::devices_with_media_type(S) -> @Foundation.NSArrayOf[Self]
 pub fn AVCaptureDevice::display_video_zoom_factor_multiplier(Self) -> Double raise @Objc2Runtime.CocoaError
 pub fn AVCaptureDevice::display_video_zoom_factor_multiplier_available() -> Bool
+#deprecated
 pub fn AVCaptureDevice::dual_camera_switch_over_video_zoom_factor(Self) -> Double
 pub fn AVCaptureDevice::dynamic_aspect_ratio(Self) -> String? raise @Objc2Runtime.CocoaError
 pub fn AVCaptureDevice::dynamic_aspect_ratio_available() -> Bool
@@ -9381,6 +9448,7 @@ pub fn AVCaptureDevice::is_exposure_rect_of_interest_supported(Self) -> Bool rai
 pub fn AVCaptureDevice::is_exposure_rect_of_interest_supported_available() -> Bool
 pub fn AVCaptureDevice::is_face_driven_auto_exposure_enabled(Self) -> Bool
 pub fn AVCaptureDevice::is_face_driven_auto_focus_enabled(Self) -> Bool
+#deprecated
 pub fn AVCaptureDevice::is_flash_active(Self) -> Bool
 pub fn AVCaptureDevice::is_flash_available(Self) -> Bool
 pub fn AVCaptureDevice::is_flash_mode_supported(Self, AVCaptureFlashMode) -> Bool
@@ -9689,6 +9757,7 @@ pub fn AVCaptureDeviceFormat::from_object(@Objc2Runtime.Object) -> Self
 pub fn AVCaptureDeviceFormat::geometric_distortion_corrected_video_field_of_view(Self) -> Double
 pub fn AVCaptureDeviceFormat::hash() -> UInt64
 pub fn AVCaptureDeviceFormat::hash_combine(Self, Hasher) -> Unit
+#deprecated
 pub fn AVCaptureDeviceFormat::high_resolution_still_image_dimensions(Self) -> (Int32, Int32)
 pub fn AVCaptureDeviceFormat::initialize() -> Unit
 pub fn AVCaptureDeviceFormat::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
@@ -9725,6 +9794,7 @@ pub fn AVCaptureDeviceFormat::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
 pub fn AVCaptureDeviceFormat::is_video_binned(Self) -> Bool
 pub fn AVCaptureDeviceFormat::is_video_hdr_supported(Self) -> Bool
 pub fn AVCaptureDeviceFormat::is_video_stabilization_mode_supported(Self, AVCaptureVideoStabilizationMode) -> Bool
+#deprecated
 pub fn AVCaptureDeviceFormat::is_video_stabilization_supported(Self) -> Bool
 pub fn[S : @Foundation.ToNSString] AVCaptureDeviceFormat::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
 pub fn AVCaptureDeviceFormat::load() -> Unit
@@ -9758,6 +9828,7 @@ pub fn AVCaptureDeviceFormat::supported_depth_data_formats(Self) -> @Foundation.
 pub fn AVCaptureDeviceFormat::supported_dynamic_aspect_ratios(Self) -> @Foundation.NSArrayOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError
 pub fn AVCaptureDeviceFormat::supported_dynamic_aspect_ratios_available() -> Bool
 pub fn AVCaptureDeviceFormat::supported_max_photo_dimensions(Self) -> @Foundation.NSArrayOf[@Foundation.NSValue]
+#deprecated
 pub fn AVCaptureDeviceFormat::supported_video_zoom_factors_for_depth_data_delivery(Self) -> @Foundation.NSArrayOf[@Foundation.NSNumber]
 pub fn AVCaptureDeviceFormat::supported_video_zoom_ranges_for_depth_data_delivery(Self) -> @Foundation.NSArrayOf[AVZoomRange] raise @Objc2Runtime.CocoaError
 pub fn AVCaptureDeviceFormat::supported_video_zoom_ranges_for_depth_data_delivery_available() -> Bool
@@ -9787,10 +9858,12 @@ pub fn AVCaptureDeviceFormat::video_max_zoom_factor(Self) -> Double
 pub fn AVCaptureDeviceFormat::video_max_zoom_factor_for_center_stage(Self) -> Double
 pub fn AVCaptureDeviceFormat::video_max_zoom_factor_for_cinematic_video(Self) -> Double raise @Objc2Runtime.CocoaError
 pub fn AVCaptureDeviceFormat::video_max_zoom_factor_for_cinematic_video_available() -> Bool
+#deprecated
 pub fn AVCaptureDeviceFormat::video_max_zoom_factor_for_depth_data_delivery(Self) -> Double
 pub fn AVCaptureDeviceFormat::video_min_zoom_factor_for_center_stage(Self) -> Double
 pub fn AVCaptureDeviceFormat::video_min_zoom_factor_for_cinematic_video(Self) -> Double raise @Objc2Runtime.CocoaError
 pub fn AVCaptureDeviceFormat::video_min_zoom_factor_for_cinematic_video_available() -> Bool
+#deprecated
 pub fn AVCaptureDeviceFormat::video_min_zoom_factor_for_depth_data_delivery(Self) -> Double
 pub fn AVCaptureDeviceFormat::video_supported_frame_rate_ranges(Self) -> @Foundation.NSArrayOf[AVFrameRateRange]
 pub fn AVCaptureDeviceFormat::video_zoom_factor_upscale_threshold(Self) -> Double
@@ -11240,6 +11313,7 @@ pub fn AVCapturePhoto::embedded_thumbnail_photo_format(Self) -> @Foundation.NSDi
 pub fn AVCapturePhoto::equal(Self, Self) -> Bool
 pub fn AVCapturePhoto::file_data_representation(Self) -> @Foundation.NSData?
 pub fn AVCapturePhoto::file_data_representation_with_customizer(Self, AVCapturePhotoFileDataRepresentationCustomizer) -> @Foundation.NSData?
+#deprecated
 pub fn AVCapturePhoto::file_data_representation_with_replacement_metadata(Self, replacement_metadata? : @Foundation.NSDictionary, replacement_embedded_thumbnail_photo_format? : @Foundation.NSDictionary, replacement_embedded_thumbnail_pixel_buffer? : @CoreVideo.CVPixelBuffer, replacement_depth_data? : AVDepthData) -> @Foundation.NSData?
 pub fn AVCapturePhoto::from_object(@Objc2Runtime.Object) -> Self
 pub fn AVCapturePhoto::hash() -> UInt64
@@ -11354,7 +11428,9 @@ pub fn AVCapturePhotoCaptureDelegate::capture_output_did_finish_capture_for_reso
 pub fn AVCapturePhotoCaptureDelegate::capture_output_did_finish_capturing_deferred_photo_proxy(Self, AVCapturePhotoOutput, deferred_photo_proxy? : AVCaptureDeferredPhotoProxy, error? : @Foundation.NSError) -> Unit
 pub fn AVCapturePhotoCaptureDelegate::capture_output_did_finish_processing_live_photo_to_movie_file_at_url(Self, AVCapturePhotoOutput, @Foundation.NSURL, duration~ : @CoreMedia.CMTime, photo_display_time~ : @CoreMedia.CMTime, resolved_settings~ : AVCaptureResolvedPhotoSettings, error? : @Foundation.NSError) -> Unit
 pub fn AVCapturePhotoCaptureDelegate::capture_output_did_finish_processing_photo(Self, AVCapturePhotoOutput, AVCapturePhoto, error? : @Foundation.NSError) -> Unit
+#deprecated
 pub fn AVCapturePhotoCaptureDelegate::capture_output_did_finish_processing_photo_sample_buffer(Self, AVCapturePhotoOutput, @CoreMedia.CMSampleBuffer?, preview_photo_sample_buffer~ : @CoreMedia.CMSampleBuffer?, resolved_settings~ : AVCaptureResolvedPhotoSettings, bracket_settings? : AVCaptureBracketedStillImageSettings, error? : @Foundation.NSError) -> Unit
+#deprecated
 pub fn AVCapturePhotoCaptureDelegate::capture_output_did_finish_processing_raw_photo_sample_buffer(Self, AVCapturePhotoOutput, @CoreMedia.CMSampleBuffer?, preview_photo_sample_buffer~ : @CoreMedia.CMSampleBuffer?, resolved_settings~ : AVCaptureResolvedPhotoSettings, bracket_settings? : AVCaptureBracketedStillImageSettings, error? : @Foundation.NSError) -> Unit
 pub fn AVCapturePhotoCaptureDelegate::capture_output_did_finish_recording_live_photo_movie_for_eventual_file_at_url(Self, AVCapturePhotoOutput, @Foundation.NSURL, resolved_settings~ : AVCaptureResolvedPhotoSettings) -> Unit
 pub fn AVCapturePhotoCaptureDelegate::capture_output_will_begin_capture_for_resolved_settings(Self, AVCapturePhotoOutput, AVCaptureResolvedPhotoSettings) -> Unit
@@ -11447,6 +11523,7 @@ pub fn AVCapturePhotoOutput::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
 pub fn AVCapturePhotoOutput::conforms_to_protocol(@Foundation.NSObject) -> Bool
 pub fn AVCapturePhotoOutput::debug_description() -> String?
 pub fn AVCapturePhotoOutput::description() -> String?
+#deprecated
 pub fn AVCapturePhotoOutput::dng_photo_data_representation_for_raw_sample_buffer(@CoreMedia.CMSampleBuffer, preview_photo_sample_buffer? : @CoreMedia.CMSampleBuffer) -> @Foundation.NSData?
 pub fn AVCapturePhotoOutput::enabled_semantic_segmentation_matte_types(Self) -> @Foundation.NSArrayOf[@Foundation.NSString]
 pub fn AVCapturePhotoOutput::equal(Self, Self) -> Bool
@@ -11477,12 +11554,16 @@ pub fn AVCapturePhotoOutput::is_content_aware_distortion_correction_enabled(Self
 pub fn AVCapturePhotoOutput::is_content_aware_distortion_correction_supported(Self) -> Bool
 pub fn AVCapturePhotoOutput::is_depth_data_delivery_enabled(Self) -> Bool
 pub fn AVCapturePhotoOutput::is_depth_data_delivery_supported(Self) -> Bool
+#deprecated
 pub fn AVCapturePhotoOutput::is_dual_camera_dual_photo_delivery_enabled(Self) -> Bool
+#deprecated
 pub fn AVCapturePhotoOutput::is_dual_camera_dual_photo_delivery_supported(Self) -> Bool
+#deprecated
 pub fn AVCapturePhotoOutput::is_dual_camera_fusion_supported(Self) -> Bool
 pub fn AVCapturePhotoOutput::is_fast_capture_prioritization_enabled(Self) -> Bool
 pub fn AVCapturePhotoOutput::is_fast_capture_prioritization_supported(Self) -> Bool
 pub fn AVCapturePhotoOutput::is_flash_scene(Self) -> Bool
+#deprecated
 pub fn AVCapturePhotoOutput::is_high_resolution_capture_enabled(Self) -> Bool
 pub fn AVCapturePhotoOutput::is_lens_stabilization_during_bracketed_capture_supported(Self) -> Bool
 pub fn AVCapturePhotoOutput::is_live_photo_auto_trimming_enabled(Self) -> Bool
@@ -11495,7 +11576,9 @@ pub fn AVCapturePhotoOutput::is_responsive_capture_enabled(Self) -> Bool
 pub fn AVCapturePhotoOutput::is_responsive_capture_supported(Self) -> Bool
 pub fn AVCapturePhotoOutput::is_shutter_sound_suppression_supported(Self) -> Bool raise @Objc2Runtime.CocoaError
 pub fn AVCapturePhotoOutput::is_shutter_sound_suppression_supported_available() -> Bool
+#deprecated
 pub fn AVCapturePhotoOutput::is_still_image_stabilization_scene(Self) -> Bool
+#deprecated
 pub fn AVCapturePhotoOutput::is_still_image_stabilization_supported(Self) -> Bool
 pub fn AVCapturePhotoOutput::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
 pub fn AVCapturePhotoOutput::is_virtual_device_constituent_photo_delivery_enabled(Self) -> Bool
@@ -11503,6 +11586,7 @@ pub fn AVCapturePhotoOutput::is_virtual_device_constituent_photo_delivery_suppor
 pub fn AVCapturePhotoOutput::is_virtual_device_fusion_supported(Self) -> Bool
 pub fn AVCapturePhotoOutput::is_zero_shutter_lag_enabled(Self) -> Bool
 pub fn AVCapturePhotoOutput::is_zero_shutter_lag_supported(Self) -> Bool
+#deprecated
 pub fn AVCapturePhotoOutput::jpeg_photo_data_representation_for_jpeg_sample_buffer(@CoreMedia.CMSampleBuffer, preview_photo_sample_buffer? : @CoreMedia.CMSampleBuffer) -> @Foundation.NSData?
 pub fn[S : @Foundation.ToNSString] AVCapturePhotoOutput::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
 pub fn AVCapturePhotoOutput::load() -> Unit
@@ -11525,10 +11609,12 @@ pub fn AVCapturePhotoOutput::set_constant_color_enabled(Self, Bool) -> Unit rais
 pub fn AVCapturePhotoOutput::set_constant_color_enabled_available() -> Bool
 pub fn AVCapturePhotoOutput::set_content_aware_distortion_correction_enabled(Self, Bool) -> Unit
 pub fn AVCapturePhotoOutput::set_depth_data_delivery_enabled(Self, Bool) -> Unit
+#deprecated
 pub fn AVCapturePhotoOutput::set_dual_camera_dual_photo_delivery_enabled(Self, Bool) -> Unit
 pub fn AVCapturePhotoOutput::set_enabled_semantic_segmentation_matte_types(Self, @Foundation.NSArrayOf[@Foundation.NSString]) -> Unit
 pub fn AVCapturePhotoOutput::set_fast_capture_prioritization_enabled(Self, Bool) -> Unit
 pub fn AVCapturePhotoOutput::set_fast_capture_prioritization_supported(Self, Bool) -> Unit
+#deprecated
 pub fn AVCapturePhotoOutput::set_high_resolution_capture_enabled(Self, Bool) -> Unit
 pub fn[S : @Foundation.ToNSString] AVCapturePhotoOutput::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
 pub fn AVCapturePhotoOutput::set_live_photo_auto_trimming_enabled(Self, Bool) -> Unit
@@ -11724,8 +11810,10 @@ pub fn AVCapturePhotoSettings::initialize() -> Unit
 pub fn AVCapturePhotoSettings::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
 pub fn AVCapturePhotoSettings::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
 pub fn AVCapturePhotoSettings::is_auto_content_aware_distortion_correction_enabled(Self) -> Bool
+#deprecated
 pub fn AVCapturePhotoSettings::is_auto_dual_camera_fusion_enabled(Self) -> Bool
 pub fn AVCapturePhotoSettings::is_auto_red_eye_reduction_enabled(Self) -> Bool
+#deprecated
 pub fn AVCapturePhotoSettings::is_auto_still_image_stabilization_enabled(Self) -> Bool
 pub fn AVCapturePhotoSettings::is_auto_virtual_device_fusion_enabled(Self) -> Bool
 pub fn AVCapturePhotoSettings::is_camera_calibration_data_delivery_enabled(Self) -> Bool
@@ -11735,7 +11823,9 @@ pub fn AVCapturePhotoSettings::is_constant_color_fallback_photo_delivery_enabled
 pub fn AVCapturePhotoSettings::is_constant_color_fallback_photo_delivery_enabled_available() -> Bool
 pub fn AVCapturePhotoSettings::is_depth_data_delivery_enabled(Self) -> Bool
 pub fn AVCapturePhotoSettings::is_depth_data_filtered(Self) -> Bool
+#deprecated
 pub fn AVCapturePhotoSettings::is_dual_camera_dual_photo_delivery_enabled(Self) -> Bool
+#deprecated
 pub fn AVCapturePhotoSettings::is_high_resolution_photo_enabled(Self) -> Bool
 pub fn AVCapturePhotoSettings::is_portrait_effects_matte_delivery_enabled(Self) -> Bool
 pub fn AVCapturePhotoSettings::is_shutter_sound_suppression_enabled(Self) -> Bool raise @Objc2Runtime.CocoaError
@@ -11768,8 +11858,10 @@ pub fn AVCapturePhotoSettings::raw_photo_pixel_format_type(Self) -> UInt32
 pub fn AVCapturePhotoSettings::resolve_class_method(@Objc2Runtime.Sel) -> Bool
 pub fn AVCapturePhotoSettings::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
 pub fn AVCapturePhotoSettings::set_auto_content_aware_distortion_correction_enabled(Self, Bool) -> Unit
+#deprecated
 pub fn AVCapturePhotoSettings::set_auto_dual_camera_fusion_enabled(Self, Bool) -> Unit
 pub fn AVCapturePhotoSettings::set_auto_red_eye_reduction_enabled(Self, Bool) -> Unit
+#deprecated
 pub fn AVCapturePhotoSettings::set_auto_still_image_stabilization_enabled(Self, Bool) -> Unit
 pub fn AVCapturePhotoSettings::set_auto_virtual_device_fusion_enabled(Self, Bool) -> Unit
 pub fn AVCapturePhotoSettings::set_camera_calibration_data_delivery_enabled(Self, Bool) -> Unit
@@ -11779,6 +11871,7 @@ pub fn AVCapturePhotoSettings::set_constant_color_fallback_photo_delivery_enable
 pub fn AVCapturePhotoSettings::set_constant_color_fallback_photo_delivery_enabled_available() -> Bool
 pub fn AVCapturePhotoSettings::set_depth_data_delivery_enabled(Self, Bool) -> Unit
 pub fn AVCapturePhotoSettings::set_depth_data_filtered(Self, Bool) -> Unit
+#deprecated
 pub fn AVCapturePhotoSettings::set_dual_camera_dual_photo_delivery_enabled(Self, Bool) -> Unit
 pub fn AVCapturePhotoSettings::set_embedded_thumbnail_photo_format(Self, @Foundation.NSDictionary?) -> Unit
 pub fn AVCapturePhotoSettings::set_embeds_depth_data_in_photo(Self, Bool) -> Unit
@@ -11786,6 +11879,7 @@ pub fn AVCapturePhotoSettings::set_embeds_portrait_effects_matte_in_photo(Self, 
 pub fn AVCapturePhotoSettings::set_embeds_semantic_segmentation_mattes_in_photo(Self, Bool) -> Unit
 pub fn AVCapturePhotoSettings::set_enabled_semantic_segmentation_matte_types(Self, @Foundation.NSArrayOf[@Foundation.NSString]) -> Unit
 pub fn AVCapturePhotoSettings::set_flash_mode(Self, AVCaptureFlashMode) -> Unit
+#deprecated
 pub fn AVCapturePhotoSettings::set_high_resolution_photo_enabled(Self, Bool) -> Unit
 pub fn[S : @Foundation.ToNSString] AVCapturePhotoSettings::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
 pub fn AVCapturePhotoSettings::set_live_photo_movie_file_url(Self, @Foundation.NSURL?) -> Unit
@@ -11928,10 +12022,12 @@ pub fn AVCaptureResolvedPhotoSettings::initialize() -> Unit
 pub fn AVCaptureResolvedPhotoSettings::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
 pub fn AVCaptureResolvedPhotoSettings::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
 pub fn AVCaptureResolvedPhotoSettings::is_content_aware_distortion_correction_enabled(Self) -> Bool
+#deprecated
 pub fn AVCaptureResolvedPhotoSettings::is_dual_camera_fusion_enabled(Self) -> Bool
 pub fn AVCaptureResolvedPhotoSettings::is_fast_capture_prioritization_enabled(Self) -> Bool
 pub fn AVCaptureResolvedPhotoSettings::is_flash_enabled(Self) -> Bool
 pub fn AVCaptureResolvedPhotoSettings::is_red_eye_reduction_enabled(Self) -> Bool
+#deprecated
 pub fn AVCaptureResolvedPhotoSettings::is_still_image_stabilization_enabled(Self) -> Bool
 pub fn AVCaptureResolvedPhotoSettings::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
 pub fn AVCaptureResolvedPhotoSettings::is_virtual_device_fusion_enabled(Self) -> Bool
@@ -12002,6 +12098,7 @@ pub fn AVCaptureScreenInput::new() -> Self
 pub fn AVCaptureScreenInput::new_with_display_id(UInt32) -> Self?
 pub fn AVCaptureScreenInput::not_equal(Self, Self) -> Bool
 pub fn AVCaptureScreenInput::output(Self, &Logger) -> Unit
+#deprecated
 pub fn AVCaptureScreenInput::removes_duplicate_frames(Self) -> Bool
 pub fn AVCaptureScreenInput::resolve_class_method(@Objc2Runtime.Sel) -> Bool
 pub fn AVCaptureScreenInput::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
@@ -12011,6 +12108,7 @@ pub fn AVCaptureScreenInput::set_captures_mouse_clicks(Self, Bool) -> Unit
 pub fn AVCaptureScreenInput::set_crop_rect(Self, @CoreFoundation.CGRect) -> Unit
 pub fn[S : @Foundation.ToNSString] AVCaptureScreenInput::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
 pub fn AVCaptureScreenInput::set_min_frame_duration(Self, @CoreMedia.CMTime) -> Unit
+#deprecated
 pub fn AVCaptureScreenInput::set_removes_duplicate_frames(Self, Bool) -> Unit
 pub fn AVCaptureScreenInput::set_scale_factor(Self, Double) -> Unit
 pub fn AVCaptureScreenInput::set_version(Int64) -> Unit
@@ -12102,6 +12200,7 @@ pub fn AVCaptureSession::is_running(Self) -> Bool
 pub fn AVCaptureSession::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
 pub fn[S : @Foundation.ToNSString] AVCaptureSession::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
 pub fn AVCaptureSession::load() -> Unit
+#deprecated
 pub fn AVCaptureSession::master_clock(Self) -> @CoreMedia.CMClock
 pub fn AVCaptureSession::max_controls_count(Self) -> Int64 raise @Objc2Runtime.CocoaError
 pub fn AVCaptureSession::max_controls_count_available() -> Bool
@@ -12516,75 +12615,118 @@ pub impl @Foundation.IsNSObject for AVCaptureSpatialAudioMetadataSampleGenerator
 pub impl @Objc2Runtime.ObjCObject for AVCaptureSpatialAudioMetadataSampleGenerator
 
 pub struct AVCaptureStillImageOutput(@Objc2Runtime.Object)
+#deprecated
 pub fn AVCaptureStillImageOutput::access_instance_variables_directly() -> Bool
 pub fn AVCaptureStillImageOutput::adopt(@Objc2Runtime.NullableObject) -> Self?
+#deprecated
 pub fn AVCaptureStillImageOutput::alloc() -> Self
 pub fn AVCaptureStillImageOutput::as_avcaptureoutput(Self) -> AVCaptureOutput
 pub fn AVCaptureStillImageOutput::as_avcapturestillimageoutput(Self) -> Self
 pub fn AVCaptureStillImageOutput::as_nsobject(Self) -> @Foundation.NSObject
 pub fn AVCaptureStillImageOutput::as_object(Self) -> @Objc2Runtime.Object
 pub fn AVCaptureStillImageOutput::automatically_enables_still_image_stabilization_when_available(Self) -> Bool
+#deprecated
 pub fn[S : @Foundation.ToNSString] AVCaptureStillImageOutput::automatically_notifies_observers_for_key(S) -> Bool
+#deprecated
 pub fn AVCaptureStillImageOutput::available_image_data_codec_types(Self) -> @Foundation.NSArrayOf[@Foundation.NSString]
+#deprecated
 pub fn AVCaptureStillImageOutput::available_image_data_cv_pixel_format_types(Self) -> @Foundation.NSArrayOf[@Foundation.NSNumber]
+#deprecated
 pub fn AVCaptureStillImageOutput::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
+#deprecated
 pub fn AVCaptureStillImageOutput::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
+#deprecated
 pub fn AVCaptureStillImageOutput::capture_still_image_asynchronously_from_connection(Self, AVCaptureConnection, (@CoreMedia.CMSampleBuffer, @Objc2Runtime.CocoaError?) -> Unit) -> Unit
 pub fn AVCaptureStillImageOutput::capture_still_image_asynchronously_from_connection_raw(Self, AVCaptureConnection, @Objc2Runtime.Block) -> Unit
+#deprecated
 pub fn AVCaptureStillImageOutput::capture_still_image_bracket_asynchronously_from_connection(Self, AVCaptureConnection, with_settings_array~ : @Foundation.NSArrayOf[AVCaptureBracketedStillImageSettings], completion_handler~ : (@CoreMedia.CMSampleBuffer, AVCaptureBracketedStillImageSettings?, @Objc2Runtime.CocoaError?) -> Unit) -> Unit
 pub fn AVCaptureStillImageOutput::capture_still_image_bracket_asynchronously_from_connection_raw(Self, AVCaptureConnection, with_settings_array~ : @Foundation.NSArrayOf[AVCaptureBracketedStillImageSettings], completion_handler~ : @Objc2Runtime.Block) -> Unit
 pub fn[S : @Objc2Runtime.ObjCObject] AVCaptureStillImageOutput::cast(S) -> Self?
+#deprecated
 pub fn AVCaptureStillImageOutput::class() -> @Objc2Runtime.Class
+#deprecated
 pub fn AVCaptureStillImageOutput::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
+#deprecated
 pub fn AVCaptureStillImageOutput::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+#deprecated
 pub fn AVCaptureStillImageOutput::conforms_to_protocol(@Foundation.NSObject) -> Bool
+#deprecated
 pub fn AVCaptureStillImageOutput::debug_description() -> String?
+#deprecated
 pub fn AVCaptureStillImageOutput::description() -> String?
 pub fn AVCaptureStillImageOutput::equal(Self, Self) -> Bool
 pub fn AVCaptureStillImageOutput::from_object(@Objc2Runtime.Object) -> Self
+#deprecated
 pub fn AVCaptureStillImageOutput::hash() -> UInt64
 pub fn AVCaptureStillImageOutput::hash_combine(Self, Hasher) -> Unit
+#deprecated
 pub fn AVCaptureStillImageOutput::init(Self) -> Self
+#deprecated
 pub fn AVCaptureStillImageOutput::initialize() -> Unit
+#deprecated
 pub fn AVCaptureStillImageOutput::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
+#deprecated
 pub fn AVCaptureStillImageOutput::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+#deprecated
 pub fn AVCaptureStillImageOutput::is_camera_sensor_orientation_compensation_enabled(Self) -> Bool raise @Objc2Runtime.CocoaError
 pub fn AVCaptureStillImageOutput::is_camera_sensor_orientation_compensation_enabled_available() -> Bool
+#deprecated
 pub fn AVCaptureStillImageOutput::is_camera_sensor_orientation_compensation_supported(Self) -> Bool raise @Objc2Runtime.CocoaError
 pub fn AVCaptureStillImageOutput::is_camera_sensor_orientation_compensation_supported_available() -> Bool
 pub fn AVCaptureStillImageOutput::is_capturing_still_image(Self) -> Bool
 pub fn AVCaptureStillImageOutput::is_high_resolution_still_image_output_enabled(Self) -> Bool
+#deprecated
 pub fn AVCaptureStillImageOutput::is_lens_stabilization_during_bracketed_capture_enabled(Self) -> Bool
+#deprecated
 pub fn AVCaptureStillImageOutput::is_lens_stabilization_during_bracketed_capture_supported(Self) -> Bool
 pub fn AVCaptureStillImageOutput::is_still_image_stabilization_active(Self) -> Bool
 pub fn AVCaptureStillImageOutput::is_still_image_stabilization_supported(Self) -> Bool
+#deprecated
 pub fn AVCaptureStillImageOutput::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+#deprecated
 pub fn AVCaptureStillImageOutput::jpeg_still_image_ns_data_representation(@CoreMedia.CMSampleBuffer) -> @Foundation.NSData?
+#deprecated
 pub fn[S : @Foundation.ToNSString] AVCaptureStillImageOutput::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
+#deprecated
 pub fn AVCaptureStillImageOutput::load() -> Unit
+#deprecated
 pub fn AVCaptureStillImageOutput::max_bracketed_capture_still_image_count(Self) -> UInt64
+#deprecated
 pub fn AVCaptureStillImageOutput::new() -> Self
 pub fn AVCaptureStillImageOutput::not_equal(Self, Self) -> Bool
 pub fn AVCaptureStillImageOutput::output(Self, &Logger) -> Unit
+#deprecated
 pub fn AVCaptureStillImageOutput::output_settings(Self) -> @Foundation.NSDictionaryOf[@Foundation.NSString, @Foundation.NSObject]
+#deprecated
 pub fn AVCaptureStillImageOutput::prepare_to_capture_still_image_bracket_from_connection(Self, AVCaptureConnection, with_settings_array~ : @Foundation.NSArrayOf[AVCaptureBracketedStillImageSettings], completion_handler~ : (Bool, @Objc2Runtime.CocoaError?) -> Unit) -> Unit
+#deprecated
 pub async fn AVCaptureStillImageOutput::prepare_to_capture_still_image_bracket_from_connection_async(Self, AVCaptureConnection, with_settings_array~ : @Foundation.NSArrayOf[AVCaptureBracketedStillImageSettings]) -> Bool raise @Objc2Runtime.CocoaError
 pub fn AVCaptureStillImageOutput::prepare_to_capture_still_image_bracket_from_connection_raw(Self, AVCaptureConnection, with_settings_array~ : @Foundation.NSArrayOf[AVCaptureBracketedStillImageSettings], completion_handler~ : @Objc2Runtime.Block) -> Unit
+#deprecated
 pub fn AVCaptureStillImageOutput::resolve_class_method(@Objc2Runtime.Sel) -> Bool
+#deprecated
 pub fn AVCaptureStillImageOutput::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
 pub fn AVCaptureStillImageOutput::set_automatically_enables_still_image_stabilization_when_available(Self, Bool) -> Unit
+#deprecated
 pub fn AVCaptureStillImageOutput::set_camera_sensor_orientation_compensation_enabled(Self, Bool) -> Unit raise @Objc2Runtime.CocoaError
 pub fn AVCaptureStillImageOutput::set_camera_sensor_orientation_compensation_enabled_available() -> Bool
 pub fn AVCaptureStillImageOutput::set_high_resolution_still_image_output_enabled(Self, Bool) -> Unit
+#deprecated
 pub fn[S : @Foundation.ToNSString] AVCaptureStillImageOutput::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+#deprecated
 pub fn AVCaptureStillImageOutput::set_lens_stabilization_during_bracketed_capture_enabled(Self, Bool) -> Unit
+#deprecated
 pub fn AVCaptureStillImageOutput::set_output_settings(Self, @Foundation.NSDictionary) -> Unit
+#deprecated
 pub fn AVCaptureStillImageOutput::set_version(Int64) -> Unit
 pub fn AVCaptureStillImageOutput::static_class() -> @Objc2Runtime.Class?
+#deprecated
 pub fn AVCaptureStillImageOutput::superclass() -> @Objc2Runtime.Class
 pub fn AVCaptureStillImageOutput::tap(Self, (Self) -> Unit) -> Self
 pub fn AVCaptureStillImageOutput::to_string(Self) -> String
+#deprecated
 pub fn AVCaptureStillImageOutput::use_stored_accessor() -> Bool
+#deprecated
 pub fn AVCaptureStillImageOutput::version() -> Int64
 pub impl Eq for AVCaptureStillImageOutput
 pub impl Hash for AVCaptureStillImageOutput
@@ -13411,6 +13553,7 @@ pub fn AVCaptureVideoDataOutput::instances_respond_to_selector(@Objc2Runtime.Sel
 pub fn AVCaptureVideoDataOutput::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
 pub fn[S : @Foundation.ToNSString] AVCaptureVideoDataOutput::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
 pub fn AVCaptureVideoDataOutput::load() -> Unit
+#deprecated
 pub fn AVCaptureVideoDataOutput::min_frame_duration(Self) -> @CoreMedia.CMTime
 pub fn AVCaptureVideoDataOutput::new() -> Self
 pub fn AVCaptureVideoDataOutput::not_equal(Self, Self) -> Bool
@@ -13434,6 +13577,7 @@ pub fn AVCaptureVideoDataOutput::set_always_discards_late_video_frames(Self, Boo
 pub fn AVCaptureVideoDataOutput::set_automatically_configures_output_buffer_dimensions(Self, Bool) -> Unit
 pub fn AVCaptureVideoDataOutput::set_delivers_preview_sized_output_buffers(Self, Bool) -> Unit
 pub fn[S : @Foundation.ToNSString] AVCaptureVideoDataOutput::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+#deprecated
 pub fn AVCaptureVideoDataOutput::set_min_frame_duration(Self, @CoreMedia.CMTime) -> Unit
 pub fn AVCaptureVideoDataOutput::set_prepares_cellular_radio_for_network_connection(Self, Bool) -> Unit raise @Objc2Runtime.CocoaError
 pub fn AVCaptureVideoDataOutput::set_prepares_cellular_radio_for_network_connection_available() -> Bool
@@ -13513,6 +13657,7 @@ pub fn AVCaptureVideoPreviewLayer::as_avcapturevideopreviewlayer(Self) -> Self
 pub fn AVCaptureVideoPreviewLayer::as_calayer(Self) -> @QuartzCore.CALayer
 pub fn AVCaptureVideoPreviewLayer::as_nsobject(Self) -> @Foundation.NSObject
 pub fn AVCaptureVideoPreviewLayer::as_object(Self) -> @Objc2Runtime.Object
+#deprecated
 pub fn AVCaptureVideoPreviewLayer::automatically_adjusts_mirroring(Self) -> Bool
 pub fn[S : @Foundation.ToNSString] AVCaptureVideoPreviewLayer::automatically_notifies_observers_for_key(S) -> Bool
 pub fn AVCaptureVideoPreviewLayer::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
@@ -13544,8 +13689,11 @@ pub fn AVCaptureVideoPreviewLayer::is_deferred_start_enabled(Self) -> Bool raise
 pub fn AVCaptureVideoPreviewLayer::is_deferred_start_enabled_available() -> Bool
 pub fn AVCaptureVideoPreviewLayer::is_deferred_start_supported(Self) -> Bool raise @Objc2Runtime.CocoaError
 pub fn AVCaptureVideoPreviewLayer::is_deferred_start_supported_available() -> Bool
+#deprecated
 pub fn AVCaptureVideoPreviewLayer::is_mirrored(Self) -> Bool
+#deprecated
 pub fn AVCaptureVideoPreviewLayer::is_mirroring_supported(Self) -> Bool
+#deprecated
 pub fn AVCaptureVideoPreviewLayer::is_orientation_supported(Self) -> Bool
 pub fn AVCaptureVideoPreviewLayer::is_previewing(Self) -> Bool
 pub fn AVCaptureVideoPreviewLayer::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
@@ -13562,6 +13710,7 @@ pub fn AVCaptureVideoPreviewLayer::new_with_layer(@Foundation.NSObject) -> Self
 pub fn AVCaptureVideoPreviewLayer::new_with_session(AVCaptureSession) -> Self
 pub fn AVCaptureVideoPreviewLayer::new_with_session_with_no_connection(AVCaptureSession) -> Self
 pub fn AVCaptureVideoPreviewLayer::not_equal(Self, Self) -> Bool
+#deprecated
 pub fn AVCaptureVideoPreviewLayer::orientation(Self) -> AVCaptureVideoOrientation
 pub fn AVCaptureVideoPreviewLayer::output(Self, &Logger) -> Unit
 pub fn AVCaptureVideoPreviewLayer::point_for_capture_device_point_of_interest(Self, @CoreFoundation.CGPoint) -> @CoreFoundation.CGPoint
@@ -13569,11 +13718,14 @@ pub fn AVCaptureVideoPreviewLayer::rect_for_metadata_output_rect_of_interest(Sel
 pub fn AVCaptureVideoPreviewLayer::resolve_class_method(@Objc2Runtime.Sel) -> Bool
 pub fn AVCaptureVideoPreviewLayer::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
 pub fn AVCaptureVideoPreviewLayer::session(Self) -> AVCaptureSession?
+#deprecated
 pub fn AVCaptureVideoPreviewLayer::set_automatically_adjusts_mirroring(Self, Bool) -> Unit
 pub fn AVCaptureVideoPreviewLayer::set_deferred_start_enabled(Self, Bool) -> Unit raise @Objc2Runtime.CocoaError
 pub fn AVCaptureVideoPreviewLayer::set_deferred_start_enabled_available() -> Bool
 pub fn[S : @Foundation.ToNSString] AVCaptureVideoPreviewLayer::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+#deprecated
 pub fn AVCaptureVideoPreviewLayer::set_mirrored(Self, Bool) -> Unit
+#deprecated
 pub fn AVCaptureVideoPreviewLayer::set_orientation(Self, AVCaptureVideoOrientation) -> Unit
 pub fn AVCaptureVideoPreviewLayer::set_session(Self, AVCaptureSession?) -> Unit
 pub fn AVCaptureVideoPreviewLayer::set_session_with_no_connection(Self, AVCaptureSession) -> Unit
@@ -14045,6 +14197,7 @@ pub fn AVContentKeyRequest::process_content_key_response_error(Self, @Foundation
 pub fn AVContentKeyRequest::renews_expiring_response_data(Self) -> Bool
 pub fn AVContentKeyRequest::resolve_class_method(@Objc2Runtime.Sel) -> Bool
 pub fn AVContentKeyRequest::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+#deprecated
 pub fn AVContentKeyRequest::respond_by_requesting_persistable_content_key_request(Self) -> Unit
 pub fn AVContentKeyRequest::respond_by_requesting_persistable_content_key_request_and_return_error(Self) -> Unit raise @Objc2Runtime.CocoaError
 pub fn[S : @Foundation.ToNSString] AVContentKeyRequest::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
@@ -15306,6 +15459,7 @@ pub fn AVExternalStorageDevice::initialize() -> Unit
 pub fn AVExternalStorageDevice::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
 pub fn AVExternalStorageDevice::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
 pub fn AVExternalStorageDevice::is_connected(Self) -> Bool
+#deprecated
 pub fn AVExternalStorageDevice::is_not_recommended_for_capture_use(Self) -> Bool
 pub fn AVExternalStorageDevice::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
 pub fn[S : @Foundation.ToNSString] AVExternalStorageDevice::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
@@ -15690,9 +15844,12 @@ pub fn AVFragmentedAsset::static_class() -> @Objc2Runtime.Class?
 pub fn AVFragmentedAsset::superclass() -> @Objc2Runtime.Class
 pub fn AVFragmentedAsset::tap(Self, (Self) -> Unit) -> Self
 pub fn AVFragmentedAsset::to_string(Self) -> String
+#deprecated
 pub fn AVFragmentedAsset::track_with_track_id(Self, Int32) -> AVFragmentedAssetTrack?
 pub fn AVFragmentedAsset::tracks(Self) -> @Foundation.NSArrayOf[AVFragmentedAssetTrack]
+#deprecated
 pub fn[S : @Foundation.ToNSString] AVFragmentedAsset::tracks_with_media_characteristic(Self, S) -> @Foundation.NSArrayOf[AVFragmentedAssetTrack]
+#deprecated
 pub fn[S : @Foundation.ToNSString] AVFragmentedAsset::tracks_with_media_type(Self, S) -> @Foundation.NSArrayOf[AVFragmentedAssetTrack]
 pub fn AVFragmentedAsset::url_asset_with_url(@Foundation.NSURL, options? : @Foundation.NSDictionary) -> Self
 pub fn AVFragmentedAsset::use_stored_accessor() -> Bool
@@ -15874,9 +16031,12 @@ pub fn AVFragmentedMovie::static_class() -> @Objc2Runtime.Class?
 pub fn AVFragmentedMovie::superclass() -> @Objc2Runtime.Class
 pub fn AVFragmentedMovie::tap(Self, (Self) -> Unit) -> Self
 pub fn AVFragmentedMovie::to_string(Self) -> String
+#deprecated
 pub fn AVFragmentedMovie::track_with_track_id(Self, Int32) -> AVFragmentedMovieTrack?
 pub fn AVFragmentedMovie::tracks(Self) -> @Foundation.NSArrayOf[AVFragmentedMovieTrack]
+#deprecated
 pub fn[S : @Foundation.ToNSString] AVFragmentedMovie::tracks_with_media_characteristic(Self, S) -> @Foundation.NSArrayOf[AVFragmentedMovieTrack]
+#deprecated
 pub fn[S : @Foundation.ToNSString] AVFragmentedMovie::tracks_with_media_type(Self, S) -> @Foundation.NSArrayOf[AVFragmentedMovieTrack]
 pub fn AVFragmentedMovie::use_stored_accessor() -> Bool
 pub fn AVFragmentedMovie::version() -> Int64
@@ -19280,9 +19440,12 @@ pub fn AVMovie::static_class() -> @Objc2Runtime.Class?
 pub fn AVMovie::superclass() -> @Objc2Runtime.Class
 pub fn AVMovie::tap(Self, (Self) -> Unit) -> Self
 pub fn AVMovie::to_string(Self) -> String
+#deprecated
 pub fn AVMovie::track_with_track_id(Self, Int32) -> AVMovieTrack?
 pub fn AVMovie::tracks(Self) -> @Foundation.NSArrayOf[AVMovieTrack]
+#deprecated
 pub fn[S : @Foundation.ToNSString] AVMovie::tracks_with_media_characteristic(Self, S) -> @Foundation.NSArrayOf[AVMovieTrack]
+#deprecated
 pub fn[S : @Foundation.ToNSString] AVMovie::tracks_with_media_type(Self, S) -> @Foundation.NSArrayOf[AVMovieTrack]
 pub fn AVMovie::url(Self) -> @Foundation.NSURL?
 pub fn AVMovie::use_stored_accessor() -> Bool
@@ -19796,6 +19959,7 @@ pub fn AVMutableComposition::hash_combine(Self, Hasher) -> Unit
 pub fn AVMutableComposition::init(Self) -> Self
 pub fn AVMutableComposition::initialize() -> Unit
 pub fn AVMutableComposition::insert_empty_time_range(Self, @CoreMedia.CMTimeRange) -> Unit
+#deprecated
 pub fn AVMutableComposition::insert_time_range(Self, @CoreMedia.CMTimeRange, of_asset~ : AVAsset, at_time~ : @CoreMedia.CMTime) -> Unit raise @Objc2Runtime.CocoaError
 pub async fn AVMutableComposition::insert_time_range_async(Self, @CoreMedia.CMTimeRange, of_asset~ : AVAsset, at_time~ : @CoreMedia.CMTime) -> Unit raise @Objc2Runtime.CocoaError
 pub fn AVMutableComposition::insert_time_range_of_asset(Self, @CoreMedia.CMTimeRange, AVAsset, at_time~ : @CoreMedia.CMTime, completion_handler~ : (@Objc2Runtime.CocoaError?) -> Unit) -> Unit
@@ -20466,15 +20630,18 @@ pub fn AVMutableVideoComposition::to_string(Self) -> String
 pub fn AVMutableVideoComposition::use_stored_accessor() -> Bool
 pub fn AVMutableVideoComposition::version() -> Int64
 pub fn AVMutableVideoComposition::video_composition() -> Self
+#deprecated
 pub fn AVMutableVideoComposition::video_composition_with_asset(AVAsset, applying_ci_filters_with_handler~ : (AVAsynchronousCIImageFilteringRequest) -> Unit) -> Self
 pub async fn AVMutableVideoComposition::video_composition_with_asset_applying_ci_filters_with_handler_async(AVAsset, (AVAsynchronousCIImageFilteringRequest) -> Unit) -> Self? raise @Objc2Runtime.CocoaError
 pub fn AVMutableVideoComposition::video_composition_with_asset_applying_ci_filters_with_handler_completion_handler(AVAsset, (AVAsynchronousCIImageFilteringRequest) -> Unit, (Self?, @Objc2Runtime.CocoaError?) -> Unit) -> Unit
 pub fn AVMutableVideoComposition::video_composition_with_asset_applying_ci_filters_with_handler_completion_handler_raw(AVAsset, @Objc2Runtime.Block, @Objc2Runtime.Block) -> Unit
 pub fn AVMutableVideoComposition::video_composition_with_asset_raw(AVAsset, applying_ci_filters_with_handler~ : @Objc2Runtime.Block) -> Self
+#deprecated
 pub fn AVMutableVideoComposition::video_composition_with_properties_of_asset(AVAsset) -> Self
 pub async fn AVMutableVideoComposition::video_composition_with_properties_of_asset_async(AVAsset) -> Self? raise @Objc2Runtime.CocoaError
 pub fn AVMutableVideoComposition::video_composition_with_properties_of_asset_completion_handler(AVAsset, (Self?, @Objc2Runtime.CocoaError?) -> Unit) -> Unit
 pub fn AVMutableVideoComposition::video_composition_with_properties_of_asset_completion_handler_raw(AVAsset, @Objc2Runtime.Block) -> Unit
+#deprecated
 pub fn AVMutableVideoComposition::video_composition_with_properties_of_asset_prototype_instruction(AVAsset, AVVideoCompositionInstruction) -> Self
 pub async fn AVMutableVideoComposition::video_composition_with_properties_of_asset_prototype_instruction_async(AVAsset, AVVideoCompositionInstruction) -> Self? raise @Objc2Runtime.CocoaError
 pub fn AVMutableVideoComposition::video_composition_with_properties_of_asset_prototype_instruction_completion_handler(AVAsset, AVVideoCompositionInstruction, (Self?, @Objc2Runtime.CocoaError?) -> Unit) -> Unit
@@ -21227,6 +21394,7 @@ pub fn AVPlayer::add_periodic_time_observer_for_interval(Self, @CoreMedia.CMTime
 pub fn AVPlayer::add_periodic_time_observer_for_interval_raw(Self, @CoreMedia.CMTime, queue~ : @Dispatch.DispatchQueue?, using_block~ : @Objc2Runtime.Block) -> @Foundation.NSObject
 pub fn AVPlayer::adopt(@Objc2Runtime.NullableObject) -> Self?
 pub fn AVPlayer::alloc() -> Self
+#deprecated
 pub fn AVPlayer::allows_air_play_video(Self) -> Bool
 pub fn AVPlayer::allows_capture_of_clear_key_video(Self) -> Bool raise @Objc2Runtime.CocoaError
 pub fn AVPlayer::allows_capture_of_clear_key_video_available() -> Bool
@@ -21241,6 +21409,7 @@ pub fn AVPlayer::audio_output_suppressed_due_to_non_mixable_audio_route_availabl
 pub fn AVPlayer::audiovisual_background_playback_policy(Self) -> AVPlayerAudiovisualBackgroundPlaybackPolicy
 pub fn[S : @Foundation.ToNSString] AVPlayer::automatically_notifies_observers_for_key(S) -> Bool
 pub fn AVPlayer::automatically_waits_to_minimize_stalling(Self) -> Bool
+#deprecated
 pub fn AVPlayer::available_hdr_modes() -> @Objc2Runtime.Bitflags[AVPlayerHDRMode]
 pub fn AVPlayer::cancel_pending_prerolls(Self) -> Unit
 pub fn AVPlayer::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
@@ -21270,7 +21439,9 @@ pub fn AVPlayer::init_with_url(Self, @Foundation.NSURL) -> Self
 pub fn AVPlayer::initialize() -> Unit
 pub fn AVPlayer::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
 pub fn AVPlayer::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+#deprecated
 pub fn AVPlayer::is_air_play_video_active(Self) -> Bool
+#deprecated
 pub fn AVPlayer::is_closed_caption_display_enabled(Self) -> Bool
 pub fn AVPlayer::is_external_playback_active(Self) -> Bool
 pub fn AVPlayer::is_muted(Self) -> Bool
@@ -21279,6 +21450,7 @@ pub fn AVPlayer::is_observation_enabled_available() -> Bool
 pub fn AVPlayer::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
 pub fn[S : @Foundation.ToNSString] AVPlayer::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
 pub fn AVPlayer::load() -> Unit
+#deprecated
 pub fn AVPlayer::master_clock(Self) -> @CoreMedia.CMClock
 pub fn[S : @Foundation.ToNSString] AVPlayer::media_selection_criteria_for_media_characteristic(Self, S) -> AVPlayerMediaSelectionCriteria?
 pub fn AVPlayer::network_resource_priority(Self) -> AVPlayerNetworkResourcePriority raise @Objc2Runtime.CocoaError
@@ -21320,6 +21492,7 @@ pub async fn AVPlayer::seek_to_time_tolerance_before_tolerance_after_async(Self,
 pub fn AVPlayer::seek_to_time_tolerance_before_tolerance_after_completion_handler(Self, @CoreMedia.CMTime, @CoreMedia.CMTime, @CoreMedia.CMTime, (Bool) -> Unit) -> Unit
 pub fn AVPlayer::seek_to_time_tolerance_before_tolerance_after_completion_handler_raw(Self, @CoreMedia.CMTime, @CoreMedia.CMTime, @CoreMedia.CMTime, @Objc2Runtime.Block) -> Unit
 pub fn AVPlayer::set_action_at_item_end(Self, AVPlayerActionAtItemEnd) -> Unit
+#deprecated
 pub fn AVPlayer::set_allows_air_play_video(Self, Bool) -> Unit
 pub fn AVPlayer::set_allows_capture_of_clear_key_video(Self, Bool) -> Unit raise @Objc2Runtime.CocoaError
 pub fn AVPlayer::set_allows_capture_of_clear_key_video_available() -> Bool
@@ -21328,6 +21501,7 @@ pub fn AVPlayer::set_applies_media_selection_criteria_automatically(Self, Bool) 
 pub fn AVPlayer::set_audio_output_device_unique_id(Self, @Foundation.NSString?) -> Unit
 pub fn AVPlayer::set_audiovisual_background_playback_policy(Self, AVPlayerAudiovisualBackgroundPlaybackPolicy) -> Unit
 pub fn AVPlayer::set_automatically_waits_to_minimize_stalling(Self, Bool) -> Unit
+#deprecated
 pub fn AVPlayer::set_closed_caption_display_enabled(Self, Bool) -> Unit
 pub fn AVPlayer::set_default_rate(Self, Double) -> Unit
 pub fn AVPlayer::set_disconnected_from_system_audio(Self, Bool, () -> Unit) -> Unit raise @Objc2Runtime.CocoaError
@@ -21337,6 +21511,7 @@ pub fn AVPlayer::set_disconnected_from_system_audio_raw(Self, Bool, @Objc2Runtim
 pub fn AVPlayer::set_disconnected_from_system_audio_raw_available() -> Bool
 pub fn[S : @Foundation.ToNSString] AVPlayer::set_external_playback_video_gravity(Self, S) -> Unit
 pub fn[S : @Foundation.ToNSString] AVPlayer::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
+#deprecated
 pub fn AVPlayer::set_master_clock(Self, @CoreMedia.CMClock?) -> Unit
 pub fn[S : @Foundation.ToNSString] AVPlayer::set_media_selection_criteria(Self, AVPlayerMediaSelectionCriteria?, for_media_characteristic~ : S) -> Unit
 pub fn AVPlayer::set_muted(Self, Bool) -> Unit
@@ -21350,6 +21525,7 @@ pub fn AVPlayer::set_prevents_display_sleep_during_video_playback(Self, Bool) ->
 pub fn AVPlayer::set_rate(Self, Double) -> Unit
 pub fn AVPlayer::set_rate_time(Self, Double, @CoreMedia.CMTime, at_host_time~ : @CoreMedia.CMTime) -> Unit
 pub fn AVPlayer::set_source_clock(Self, @CoreMedia.CMClock?) -> Unit
+#deprecated
 pub fn AVPlayer::set_uses_air_play_video_while_air_play_screen_is_active(Self, Bool) -> Unit
 pub fn AVPlayer::set_uses_external_playback_while_external_screen_is_active(Self, Bool) -> Unit
 pub fn AVPlayer::set_version(Int64) -> Unit
@@ -21364,6 +21540,7 @@ pub fn AVPlayer::tap(Self, (Self) -> Unit) -> Self
 pub fn AVPlayer::time_control_status(Self) -> AVPlayerTimeControlStatus
 pub fn AVPlayer::to_string(Self) -> String
 pub fn AVPlayer::use_stored_accessor() -> Bool
+#deprecated
 pub fn AVPlayer::uses_air_play_video_while_air_play_screen_is_active(Self) -> Bool
 pub fn AVPlayer::uses_external_playback_while_external_screen_is_active(Self) -> Bool
 pub fn AVPlayer::version() -> Int64
@@ -21460,7 +21637,9 @@ pub fn AVPlayerInterstitialEvent::initialize() -> Unit
 pub fn AVPlayerInterstitialEvent::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
 pub fn AVPlayerInterstitialEvent::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
 pub fn AVPlayerInterstitialEvent::interstitial_event_with_primary_item_date(AVPlayerItem, @Foundation.NSDate) -> Self
+#deprecated
 pub fn AVPlayerInterstitialEvent::interstitial_event_with_primary_item_identifier_date(AVPlayerItem, @Foundation.NSString?, @Foundation.NSDate, template_items~ : @Foundation.NSArrayOf[AVPlayerItem], restrictions~ : @Objc2Runtime.Bitflags[AVPlayerInterstitialEventRestrictions], resumption_offset~ : @CoreMedia.CMTime, playout_limit~ : @CoreMedia.CMTime, user_defined_attributes? : @Foundation.NSDictionary) -> Self
+#deprecated
 pub fn AVPlayerInterstitialEvent::interstitial_event_with_primary_item_identifier_time(AVPlayerItem, @Foundation.NSString?, @CoreMedia.CMTime, template_items~ : @Foundation.NSArrayOf[AVPlayerItem], restrictions~ : @Objc2Runtime.Bitflags[AVPlayerInterstitialEventRestrictions], resumption_offset~ : @CoreMedia.CMTime, playout_limit~ : @CoreMedia.CMTime, user_defined_attributes? : @Foundation.NSDictionary) -> Self
 pub fn AVPlayerInterstitialEvent::interstitial_event_with_primary_item_time(AVPlayerItem, @CoreMedia.CMTime) -> Self
 pub fn AVPlayerInterstitialEvent::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
@@ -21731,6 +21910,7 @@ pub impl @Objc2Runtime.CEnum for AVPlayerInterstitialEventTimelineOccupancy
 
 pub struct AVPlayerItem(@Objc2Runtime.Object)
 pub fn AVPlayerItem::access_instance_variables_directly() -> Bool
+#deprecated
 pub fn AVPlayerItem::access_log(Self) -> AVPlayerItemAccessLog?
 pub fn AVPlayerItem::add_media_data_collector(Self, AVPlayerItemMediaDataCollector) -> Unit
 pub fn AVPlayerItem::add_output(Self, AVPlayerItemOutput) -> Unit
@@ -21779,6 +21959,7 @@ pub fn AVPlayerItem::effective_media_presentation_settings_for_media_selection_g
 pub fn AVPlayerItem::effective_media_presentation_settings_for_media_selection_group_available() -> Bool
 pub fn AVPlayerItem::equal(Self, Self) -> Bool
 pub fn AVPlayerItem::error(Self) -> @Foundation.NSError?
+#deprecated
 pub fn AVPlayerItem::error_log(Self) -> AVPlayerItemErrorLog?
 pub fn AVPlayerItem::fetch_access_log(Self, (AVPlayerItemAccessLog?) -> Unit) -> Unit raise @Objc2Runtime.CocoaError
 pub async fn AVPlayerItem::fetch_access_log_async(Self) -> AVPlayerItemAccessLog? raise @Objc2Runtime.CocoaError
@@ -21805,6 +21986,7 @@ pub fn AVPlayerItem::integrated_timeline_available() -> Bool
 pub fn AVPlayerItem::interstitial_event_identifier(Self) -> String? raise @Objc2Runtime.CocoaError
 pub fn AVPlayerItem::interstitial_event_identifier_available() -> Bool
 pub fn AVPlayerItem::is_application_authorized_for_playback(Self) -> Bool
+#deprecated
 pub fn AVPlayerItem::is_audio_spatialization_allowed(Self) -> Bool
 pub fn AVPlayerItem::is_authorization_required_for_playback(Self) -> Bool
 pub fn AVPlayerItem::is_content_authorized_for_playback(Self) -> Bool
@@ -21842,13 +22024,16 @@ pub fn AVPlayerItem::request_content_authorization_asynchronously_with_timeout_i
 pub fn AVPlayerItem::resolve_class_method(@Objc2Runtime.Sel) -> Bool
 pub fn AVPlayerItem::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
 pub fn AVPlayerItem::reverse_playback_end_time(Self) -> @CoreMedia.CMTime
+#deprecated
 pub fn AVPlayerItem::seek_to_date(Self, @Foundation.NSDate) -> Bool
 pub fn AVPlayerItem::seek_to_date_completion_handler(Self, @Foundation.NSDate, (Bool) -> Unit) -> Bool
 pub fn AVPlayerItem::seek_to_date_completion_handler_raw(Self, @Foundation.NSDate, @Objc2Runtime.Block) -> Bool
+#deprecated
 pub fn AVPlayerItem::seek_to_time(Self, @CoreMedia.CMTime) -> Unit
 pub async fn AVPlayerItem::seek_to_time_async(Self, @CoreMedia.CMTime) -> Bool raise @Objc2Runtime.CocoaError
 pub fn AVPlayerItem::seek_to_time_completion_handler(Self, @CoreMedia.CMTime, (Bool) -> Unit) -> Unit
 pub fn AVPlayerItem::seek_to_time_completion_handler_raw(Self, @CoreMedia.CMTime, @Objc2Runtime.Block) -> Unit
+#deprecated
 pub fn AVPlayerItem::seek_to_time_tolerance_before(Self, @CoreMedia.CMTime, @CoreMedia.CMTime, tolerance_after~ : @CoreMedia.CMTime) -> Unit
 pub async fn AVPlayerItem::seek_to_time_tolerance_before_tolerance_after_async(Self, @CoreMedia.CMTime, @CoreMedia.CMTime, @CoreMedia.CMTime) -> Bool raise @Objc2Runtime.CocoaError
 pub fn AVPlayerItem::seek_to_time_tolerance_before_tolerance_after_completion_handler(Self, @CoreMedia.CMTime, @CoreMedia.CMTime, @CoreMedia.CMTime, (Bool) -> Unit) -> Unit
@@ -21863,6 +22048,7 @@ pub fn AVPlayerItem::select_media_presentation_setting(Self, AVMediaPresentation
 pub fn AVPlayerItem::select_media_presentation_setting_available() -> Bool
 pub fn AVPlayerItem::selectable_media_selection_options_in_media_selection_group(Self, AVMediaSelectionGroup) -> @Foundation.NSArrayOf[AVMediaSelectionOption] raise @Objc2Runtime.CocoaError
 pub fn AVPlayerItem::selectable_media_selection_options_in_media_selection_group_available() -> Bool
+#deprecated
 pub fn AVPlayerItem::selected_media_option_in_media_selection_group(Self, AVMediaSelectionGroup) -> AVMediaSelectionOption?
 pub fn AVPlayerItem::selected_media_presentation_language_for_media_selection_group(Self, AVMediaSelectionGroup) -> String? raise @Objc2Runtime.CocoaError
 pub fn AVPlayerItem::selected_media_presentation_language_for_media_selection_group_available() -> Bool
@@ -21871,6 +22057,7 @@ pub fn AVPlayerItem::selected_media_presentation_settings_for_media_selection_gr
 pub fn AVPlayerItem::set_allowed_audio_spatialization_formats(Self, @Objc2Runtime.Bitflags[AVAudioSpatializationFormats]) -> Unit
 pub fn AVPlayerItem::set_applies_per_frame_hdr_display_metadata(Self, Bool) -> Unit
 pub fn AVPlayerItem::set_audio_mix(Self, AVAudioMix?) -> Unit
+#deprecated
 pub fn AVPlayerItem::set_audio_spatialization_allowed(Self, Bool) -> Unit
 pub fn[S : @Foundation.ToNSString] AVPlayerItem::set_audio_time_pitch_algorithm(Self, S) -> Unit
 pub fn AVPlayerItem::set_automatically_handles_interstitial_events(Self, Bool) -> Unit
@@ -21903,6 +22090,7 @@ pub fn AVPlayerItem::tap(Self, (Self) -> Unit) -> Self
 pub fn AVPlayerItem::template_player_item(Self) -> Self?
 pub fn AVPlayerItem::text_style_rules(Self) -> @Foundation.NSArrayOf[AVTextStyleRule]?
 pub fn AVPlayerItem::timebase(Self) -> @CoreMedia.CMTimebase
+#deprecated
 pub fn AVPlayerItem::timed_metadata(Self) -> @Foundation.NSArrayOf[AVMetadataItem]?
 pub fn AVPlayerItem::to_string(Self) -> String
 pub fn AVPlayerItem::tracks(Self) -> @Foundation.NSArrayOf[AVPlayerItemTrack]
@@ -22005,12 +22193,15 @@ pub fn AVPlayerItemAccessLogEvent::not_equal(Self, Self) -> Bool
 pub fn AVPlayerItemAccessLogEvent::number_of_bytes_transferred(Self) -> Int64
 pub fn AVPlayerItemAccessLogEvent::number_of_dropped_video_frames(Self) -> Int64
 pub fn AVPlayerItemAccessLogEvent::number_of_media_requests(Self) -> Int64
+#deprecated
 pub fn AVPlayerItemAccessLogEvent::number_of_segments_downloaded(Self) -> Int64
 pub fn AVPlayerItemAccessLogEvent::number_of_server_address_changes(Self) -> Int64
 pub fn AVPlayerItemAccessLogEvent::number_of_stalls(Self) -> Int64
 pub fn AVPlayerItemAccessLogEvent::observed_bitrate(Self) -> Double
 pub fn AVPlayerItemAccessLogEvent::observed_bitrate_standard_deviation(Self) -> Double
+#deprecated
 pub fn AVPlayerItemAccessLogEvent::observed_max_bitrate(Self) -> Double
+#deprecated
 pub fn AVPlayerItemAccessLogEvent::observed_min_bitrate(Self) -> Double
 pub fn AVPlayerItemAccessLogEvent::output(Self, &Logger) -> Unit
 pub fn AVPlayerItemAccessLogEvent::playback_session_id(Self) -> String?
@@ -24225,6 +24416,7 @@ pub fn AVRouteDetector::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
 pub fn AVRouteDetector::conforms_to_protocol(@Foundation.NSObject) -> Bool
 pub fn AVRouteDetector::debug_description() -> String?
 pub fn AVRouteDetector::description() -> String?
+#deprecated
 pub fn AVRouteDetector::detects_custom_routes(Self) -> Bool
 pub fn AVRouteDetector::equal(Self, Self) -> Bool
 pub fn AVRouteDetector::from_object(@Objc2Runtime.Object) -> Self
@@ -24244,6 +24436,7 @@ pub fn AVRouteDetector::not_equal(Self, Self) -> Bool
 pub fn AVRouteDetector::output(Self, &Logger) -> Unit
 pub fn AVRouteDetector::resolve_class_method(@Objc2Runtime.Sel) -> Bool
 pub fn AVRouteDetector::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+#deprecated
 pub fn AVRouteDetector::set_detects_custom_routes(Self, Bool) -> Unit
 pub fn[S : @Foundation.ToNSString] AVRouteDetector::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
 pub fn AVRouteDetector::set_route_detection_enabled(Self, Bool) -> Unit
@@ -24355,12 +24548,17 @@ pub fn AVSampleBufferDisplayLayer::debug_description() -> String?
 pub fn[S : @Foundation.ToNSString] AVSampleBufferDisplayLayer::default_action_for_key(S) -> @QuartzCore.CAAction?
 pub fn[S : @Foundation.ToNSString] AVSampleBufferDisplayLayer::default_value_for_key(S) -> @Foundation.NSObject?
 pub fn AVSampleBufferDisplayLayer::description() -> String?
+#deprecated
 pub fn AVSampleBufferDisplayLayer::enqueue_sample_buffer(Self, @CoreMedia.CMSampleBuffer) -> Unit
 pub fn AVSampleBufferDisplayLayer::equal(Self, Self) -> Bool
+#deprecated
 pub fn AVSampleBufferDisplayLayer::error(Self) -> @Foundation.NSError?
+#deprecated
 pub fn AVSampleBufferDisplayLayer::flush(Self) -> Unit
+#deprecated
 pub fn AVSampleBufferDisplayLayer::flush_and_remove_image(Self) -> Unit
 pub fn AVSampleBufferDisplayLayer::from_object(@Objc2Runtime.Object) -> Self
+#deprecated
 pub fn AVSampleBufferDisplayLayer::has_sufficient_media_data_for_reliable_playback_start(Self) -> Bool
 pub fn AVSampleBufferDisplayLayer::hash() -> UInt64
 pub fn AVSampleBufferDisplayLayer::hash_combine(Self, Hasher) -> Unit
@@ -24371,6 +24569,7 @@ pub fn AVSampleBufferDisplayLayer::instance_method_signature_for_selector(@Objc2
 pub fn AVSampleBufferDisplayLayer::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
 pub fn AVSampleBufferDisplayLayer::is_ready_for_display(Self) -> Bool raise @Objc2Runtime.CocoaError
 pub fn AVSampleBufferDisplayLayer::is_ready_for_display_available() -> Bool
+#deprecated
 pub fn AVSampleBufferDisplayLayer::is_ready_for_more_media_data(Self) -> Bool
 pub fn AVSampleBufferDisplayLayer::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
 pub fn[S : @Foundation.ToNSString] AVSampleBufferDisplayLayer::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
@@ -24386,8 +24585,10 @@ pub fn AVSampleBufferDisplayLayer::output_obscured_due_to_insufficient_external_
 pub fn AVSampleBufferDisplayLayer::prevents_automatic_backgrounding_during_video_playback(Self) -> Bool
 pub fn AVSampleBufferDisplayLayer::prevents_capture(Self) -> Bool
 pub fn AVSampleBufferDisplayLayer::prevents_display_sleep_during_video_playback(Self) -> Bool
+#deprecated
 pub fn AVSampleBufferDisplayLayer::request_media_data_when_ready_on_queue(Self, @Dispatch.DispatchQueue, using_block~ : () -> Unit) -> Unit
 pub fn AVSampleBufferDisplayLayer::request_media_data_when_ready_on_queue_raw(Self, @Dispatch.DispatchQueue, using_block~ : @Objc2Runtime.Block) -> Unit
+#deprecated
 pub fn AVSampleBufferDisplayLayer::requires_flush_to_resume_decoding(Self) -> Bool
 pub fn AVSampleBufferDisplayLayer::resolve_class_method(@Objc2Runtime.Sel) -> Bool
 pub fn AVSampleBufferDisplayLayer::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
@@ -24400,11 +24601,14 @@ pub fn AVSampleBufferDisplayLayer::set_prevents_display_sleep_during_video_playb
 pub fn AVSampleBufferDisplayLayer::set_version(Int64) -> Unit
 pub fn[S : @Foundation.ToNSString] AVSampleBufferDisplayLayer::set_video_gravity(Self, S) -> Unit
 pub fn AVSampleBufferDisplayLayer::static_class() -> @Objc2Runtime.Class?
+#deprecated
 pub fn AVSampleBufferDisplayLayer::status(Self) -> AVQueuedSampleBufferRenderingStatus
+#deprecated
 pub fn AVSampleBufferDisplayLayer::stop_requesting_media_data(Self) -> Unit
 pub fn AVSampleBufferDisplayLayer::superclass() -> @Objc2Runtime.Class
 pub fn AVSampleBufferDisplayLayer::supports_secure_coding() -> Bool
 pub fn AVSampleBufferDisplayLayer::tap(Self, (Self) -> Unit) -> Self
+#deprecated
 pub fn AVSampleBufferDisplayLayer::timebase(Self) -> @CoreMedia.CMTimebase
 pub fn AVSampleBufferDisplayLayer::to_string(Self) -> String
 pub fn AVSampleBufferDisplayLayer::use_stored_accessor() -> Bool
@@ -24433,6 +24637,7 @@ pub fn AVSampleBufferGenerator::class() -> @Objc2Runtime.Class
 pub fn AVSampleBufferGenerator::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
 pub fn AVSampleBufferGenerator::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
 pub fn AVSampleBufferGenerator::conforms_to_protocol(@Foundation.NSObject) -> Bool
+#deprecated
 pub fn AVSampleBufferGenerator::create_sample_buffer_for_request(Self, AVSampleBufferRequest) -> @CoreMedia.CMSampleBuffer
 pub fn AVSampleBufferGenerator::create_sample_buffer_for_request_adding_to_batch(Self, AVSampleBufferRequest, AVSampleBufferGeneratorBatch) -> @CoreMedia.CMSampleBuffer raise @Objc2Runtime.CocoaError
 pub fn AVSampleBufferGenerator::create_sample_buffer_for_request_error(Self, AVSampleBufferRequest) -> @CoreMedia.CMSampleBuffer raise @Objc2Runtime.CocoaError
@@ -25176,6 +25381,7 @@ pub fn AVURLAsset::asset_with_url(@Foundation.NSURL) -> Self
 pub fn AVURLAsset::audiovisual_content_types() -> @Foundation.NSArrayOf[@UniformTypeIdentifiers.UTType] raise @Objc2Runtime.CocoaError
 pub fn AVURLAsset::audiovisual_content_types_available() -> Bool
 pub fn AVURLAsset::audiovisual_mime_types() -> @Foundation.NSArrayOf[@Foundation.NSString]
+#deprecated
 pub fn AVURLAsset::audiovisual_types() -> @Foundation.NSArrayOf[@Foundation.NSString]
 pub fn[S : @Foundation.ToNSString] AVURLAsset::automatically_notifies_observers_for_key(S) -> Bool
 pub fn AVURLAsset::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
@@ -25184,6 +25390,7 @@ pub fn[S : @Objc2Runtime.ObjCObject] AVURLAsset::cast(S) -> Self?
 pub fn AVURLAsset::class() -> @Objc2Runtime.Class
 pub fn AVURLAsset::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
 pub fn AVURLAsset::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+#deprecated
 pub fn AVURLAsset::compatible_track_for_composition_track(Self, AVCompositionTrack) -> AVAssetTrack?
 pub fn AVURLAsset::conforms_to_protocol(@Foundation.NSObject) -> Bool
 pub fn AVURLAsset::debug_description() -> String?
@@ -25309,7 +25516,9 @@ pub fn AVVideoComposition::conforms_to_protocol(@Foundation.NSObject) -> Bool
 pub fn AVVideoComposition::custom_video_compositor_class(Self) -> @Objc2Runtime.Class
 pub fn AVVideoComposition::debug_description() -> String?
 pub fn AVVideoComposition::description() -> String?
+#deprecated
 pub fn AVVideoComposition::determine_validity_for_asset(Self, AVAsset?, time_range~ : @CoreMedia.CMTimeRange, validation_delegate~ : AVVideoCompositionValidationHandling?, completion_handler~ : (Bool, @Objc2Runtime.CocoaError?) -> Unit) -> Unit
+#deprecated
 pub async fn AVVideoComposition::determine_validity_for_asset_async(Self, AVAsset?, time_range~ : @CoreMedia.CMTimeRange, validation_delegate? : AVVideoCompositionValidationHandling) -> Bool raise @Objc2Runtime.CocoaError
 pub fn AVVideoComposition::determine_validity_for_asset_raw(Self, AVAsset?, time_range~ : @CoreMedia.CMTimeRange, validation_delegate~ : AVVideoCompositionValidationHandling?, completion_handler~ : @Objc2Runtime.Block) -> Unit
 pub fn AVVideoComposition::equal(Self, Self) -> Bool
@@ -25323,6 +25532,7 @@ pub fn AVVideoComposition::instance_method_signature_for_selector(@Objc2Runtime.
 pub fn AVVideoComposition::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
 pub fn AVVideoComposition::instructions(Self) -> @Foundation.NSArrayOf[AVVideoCompositionInstruction]
 pub fn AVVideoComposition::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
+#deprecated
 pub fn AVVideoComposition::is_valid_for_asset(Self, AVAsset?, time_range~ : @CoreMedia.CMTimeRange, validation_delegate? : AVVideoCompositionValidationHandling) -> Bool
 pub fn AVVideoComposition::is_valid_for_tracks(Self, @Foundation.NSArrayOf[AVAssetTrack], asset_duration~ : @CoreMedia.CMTime, time_range~ : @CoreMedia.CMTimeRange, validation_delegate? : AVVideoCompositionValidationHandling) -> Bool raise @Objc2Runtime.CocoaError
 pub fn AVVideoComposition::is_valid_for_tracks_available() -> Bool
@@ -25350,11 +25560,13 @@ pub fn AVVideoComposition::tap(Self, (Self) -> Unit) -> Self
 pub fn AVVideoComposition::to_string(Self) -> String
 pub fn AVVideoComposition::use_stored_accessor() -> Bool
 pub fn AVVideoComposition::version() -> Int64
+#deprecated
 pub fn AVVideoComposition::video_composition_with_asset(AVAsset, applying_ci_filters_with_handler~ : (AVAsynchronousCIImageFilteringRequest) -> Unit) -> Self
 pub async fn AVVideoComposition::video_composition_with_asset_applying_ci_filters_with_handler_async(AVAsset, (AVAsynchronousCIImageFilteringRequest) -> Unit) -> Self? raise @Objc2Runtime.CocoaError
 pub fn AVVideoComposition::video_composition_with_asset_applying_ci_filters_with_handler_completion_handler(AVAsset, (AVAsynchronousCIImageFilteringRequest) -> Unit, (Self?, @Objc2Runtime.CocoaError?) -> Unit) -> Unit
 pub fn AVVideoComposition::video_composition_with_asset_applying_ci_filters_with_handler_completion_handler_raw(AVAsset, @Objc2Runtime.Block, @Objc2Runtime.Block) -> Unit
 pub fn AVVideoComposition::video_composition_with_asset_raw(AVAsset, applying_ci_filters_with_handler~ : @Objc2Runtime.Block) -> Self
+#deprecated
 pub fn AVVideoComposition::video_composition_with_properties_of_asset(AVAsset) -> Self
 pub async fn AVVideoComposition::video_composition_with_properties_of_asset_async(AVAsset) -> Self? raise @Objc2Runtime.CocoaError
 pub fn AVVideoComposition::video_composition_with_properties_of_asset_completion_handler(AVAsset, (Self?, @Objc2Runtime.CocoaError?) -> Unit) -> Unit
@@ -25714,6 +25926,7 @@ pub fn AVVideoOutputSpecification::debug_description() -> String? raise @Objc2Ru
 pub fn AVVideoOutputSpecification::debug_description_available() -> Bool
 pub fn AVVideoOutputSpecification::default_output_settings(Self) -> @Foundation.NSDictionaryOf[@Foundation.NSString, @Foundation.NSObject]? raise @Objc2Runtime.CocoaError
 pub fn AVVideoOutputSpecification::default_output_settings_available() -> Bool
+#deprecated
 pub fn AVVideoOutputSpecification::default_pixel_buffer_attributes(Self) -> @Foundation.NSDictionaryOf[@Foundation.NSString, @Foundation.NSObject]? raise @Objc2Runtime.CocoaError
 pub fn AVVideoOutputSpecification::default_pixel_buffer_attributes_available() -> Bool
 pub fn AVVideoOutputSpecification::description() -> String? raise @Objc2Runtime.CocoaError
@@ -25747,10 +25960,12 @@ pub fn AVVideoOutputSpecification::resolve_instance_method(@Objc2Runtime.Sel) ->
 pub fn AVVideoOutputSpecification::resolve_instance_method_available() -> Bool
 pub fn AVVideoOutputSpecification::set_default_output_settings(Self, @Foundation.NSDictionary?) -> Unit raise @Objc2Runtime.CocoaError
 pub fn AVVideoOutputSpecification::set_default_output_settings_available() -> Bool
+#deprecated
 pub fn AVVideoOutputSpecification::set_default_pixel_buffer_attributes(Self, @Foundation.NSDictionary?) -> Unit raise @Objc2Runtime.CocoaError
 pub fn AVVideoOutputSpecification::set_default_pixel_buffer_attributes_available() -> Bool
 pub fn[S : @Foundation.ToNSString] AVVideoOutputSpecification::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit raise @Objc2Runtime.CocoaError
 pub fn AVVideoOutputSpecification::set_keys_available() -> Bool
+#deprecated
 pub fn AVVideoOutputSpecification::set_output_pixel_buffer_attributes(Self, @Foundation.NSDictionary?, for_tag_collection~ : @CoreMedia.CMTagCollection) -> Unit raise @Objc2Runtime.CocoaError
 pub fn AVVideoOutputSpecification::set_output_pixel_buffer_attributes_available() -> Bool
 pub fn AVVideoOutputSpecification::set_output_settings(Self, @Foundation.NSDictionary?, for_tag_collection~ : @CoreMedia.CMTagCollection) -> Unit raise @Objc2Runtime.CocoaError

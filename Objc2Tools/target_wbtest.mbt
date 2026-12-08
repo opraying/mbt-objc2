@@ -394,6 +394,8 @@ test "render_target_moon_pkg keeps test-only imports" {
       #|
       #|supported_targets = "native"
       #|
+      #|warnings = "-deprecated"
+      #|
       #|options(
       #|  "native-stub": [ "cv.generated.m" ],
       #|)

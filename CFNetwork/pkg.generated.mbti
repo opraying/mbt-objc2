@@ -78,18 +78,23 @@ pub fn cf_host_start_info_resolution_available() -> Bool
 
 pub fn[S : @CoreFoundation.AsCFString] cf_host_unschedule_from_run_loop(CFHost, @CoreFoundation.CFRunLoop, S) -> Unit
 
+#deprecated
 pub fn cf_net_diagnostic_copy_network_status_passively(CFNetDiagnostic) -> Int64
 
+#deprecated
 pub fn cf_net_diagnostic_create_with_streams(allocator? : @CoreFoundation.CFAllocator, @CoreFoundation.CFReadStream?, @CoreFoundation.CFWriteStream?) -> @Objc2Runtime.CFRetained[CFNetDiagnostic]? raise @Objc2Runtime.CocoaError
 
 pub fn cf_net_diagnostic_create_with_streams_available() -> Bool
 
+#deprecated
 pub fn cf_net_diagnostic_create_with_url(@CoreFoundation.CFAllocator, @CoreFoundation.CFURL) -> @Objc2Runtime.CFRetained[CFNetDiagnostic]? raise @Objc2Runtime.CocoaError
 
 pub fn cf_net_diagnostic_create_with_url_available() -> Bool
 
+#deprecated
 pub fn cf_net_diagnostic_diagnose_problem_interactively(CFNetDiagnostic) -> Int64
 
+#deprecated
 pub fn[S : @CoreFoundation.AsCFString] cf_net_diagnostic_set_name(CFNetDiagnostic, S) -> Unit
 
 pub fn cf_net_service_browser_create(allocator? : @CoreFoundation.CFAllocator, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> @Objc2Runtime.CFRetained[CFNetServiceBrowser]? raise @Objc2Runtime.CocoaError
@@ -226,14 +231,17 @@ pub fn cf_network_execute_proxy_auto_configuration_url(@CoreFoundation.CFURL, @C
 
 pub fn cf_network_execute_proxy_auto_configuration_url_available() -> Bool
 
+#deprecated
 pub fn cf_read_stream_create_for_http_request(allocator? : @CoreFoundation.CFAllocator, CFHTTPMessage) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFReadStream]? raise @Objc2Runtime.CocoaError
 
 pub fn cf_read_stream_create_for_http_request_available() -> Bool
 
+#deprecated
 pub fn cf_read_stream_create_for_streamed_http_request(allocator? : @CoreFoundation.CFAllocator, CFHTTPMessage, @CoreFoundation.CFReadStream) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFReadStream]? raise @Objc2Runtime.CocoaError
 
 pub fn cf_read_stream_create_for_streamed_http_request_available() -> Bool
 
+#deprecated
 pub fn cf_read_stream_create_with_ftpurl(allocator? : @CoreFoundation.CFAllocator, @CoreFoundation.CFURL) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFReadStream]? raise @Objc2Runtime.CocoaError
 
 pub fn cf_read_stream_create_with_ftpurl_available() -> Bool
@@ -246,10 +254,12 @@ pub fn cf_stream_create_pair_with_socket_to_net_service(allocator? : @CoreFounda
 
 pub fn cf_stream_create_pair_with_socket_to_net_service_available() -> Bool
 
+#deprecated
 pub fn cf_write_stream_create_with_ftpurl(allocator? : @CoreFoundation.CFAllocator, @CoreFoundation.CFURL) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFWriteStream]? raise @Objc2Runtime.CocoaError
 
 pub fn cf_write_stream_create_with_ftpurl_available() -> Bool
 
+#deprecated
 pub fn cfftp_create_parsed_resource_listing(allocator? : @CoreFoundation.CFAllocator, Bytes, Int64) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFDictionary]? raise @Objc2Runtime.CocoaError
 
 pub fn cfftp_create_parsed_resource_listing_available() -> Bool

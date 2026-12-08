@@ -1,1 +1,0 @@
-../generated/OpenGL/opaques.generated.mbt

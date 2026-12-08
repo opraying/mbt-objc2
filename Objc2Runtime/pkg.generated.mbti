@@ -28,7 +28,19 @@ pub fn adopt_cfpropertylist(CFPropertyList) -> CFPropertyList?
 
 pub fn adopt_cftype(CFType) -> CFType?
 
+pub fn adopt_cglcontextobj(CGLContextObj) -> CGLContextObj?
+
+pub fn adopt_cglpbufferobj(CGLPBufferObj) -> CGLPBufferObj?
+
+pub fn adopt_cglpixelformatobj(CGLPixelFormatObj) -> CGLPixelFormatObj?
+
+pub fn adopt_cglrendererinfoobj(CGLRendererInfoObj) -> CGLRendererInfoObj?
+
+pub fn adopt_cglsharegroupobj(CGLShareGroupObj) -> CGLShareGroupObj?
+
 pub fn adopt_class(Class) -> Class?
+
+pub fn adopt_cldeviceid(ClDeviceId) -> ClDeviceId?
 
 pub fn adopt_componentinstance(ComponentInstance) -> ComponentInstance?
 
@@ -75,6 +87,12 @@ pub fn adopt_dyldkernelimageinfoarray(DyldKernelImageInfoArray) -> DyldKernelIma
 pub fn adopt_exception(NullableObject) -> Exception?
 
 pub fn adopt_filesec(Filesec) -> Filesec?
+
+pub fn adopt_glkmatrixstack(GLKMatrixStack) -> GLKMatrixStack?
+
+pub fn adopt_glkmatrixstack_retained(GLKMatrixStack) -> CFRetained[GLKMatrixStack]?
+
+pub fn adopt_glsync(GLsync) -> GLsync?
 
 pub fn adopt_hashinfobucketarray(HashInfoBucketArray) -> HashInfoBucketArray?
 
@@ -1008,6 +1026,18 @@ pub fn null_cfpropertylist() -> CFPropertyList
 
 pub fn null_cftype() -> CFType
 
+pub fn null_cglcontextobj() -> CGLContextObj
+
+pub fn null_cglpbufferobj() -> CGLPBufferObj
+
+pub fn null_cglpixelformatobj() -> CGLPixelFormatObj
+
+pub fn null_cglrendererinfoobj() -> CGLRendererInfoObj
+
+pub fn null_cglsharegroupobj() -> CGLShareGroupObj
+
+pub fn null_cldeviceid() -> ClDeviceId
+
 pub fn null_componentinstance() -> ComponentInstance
 
 pub fn null_cssmaclentryinfoptr() -> CSSMACLENTRYINFOPTR
@@ -1051,6 +1081,10 @@ pub fn null_dnsserviceattribute() -> DNSServiceAttribute
 pub fn null_dyldkernelimageinfoarray() -> DyldKernelImageInfoArray
 
 pub fn null_filesec() -> Filesec
+
+pub fn null_glkmatrixstack() -> GLKMatrixStack
+
+pub fn null_glsync() -> GLsync
 
 pub fn null_hashinfobucketarray() -> HashInfoBucketArray
 
@@ -1231,6 +1265,8 @@ pub fn require_os(String, Int32, Int32, Int32, Int32, Int32, Int32) -> Unit rais
 pub fn require_symbol(String, Bytes) -> Unit raise CocoaError
 
 pub fn[T : ObjCObject] retain_count(T) -> Int64
+
+pub fn retain_glkmatrixstack(GLKMatrixStack) -> CFRetained[GLKMatrixStack]?
 
 pub fn root_class_add_method(Class, Sel, RootImp) -> Bool
 
@@ -1620,6 +1656,46 @@ pub impl Eq for CFType
 pub impl IsCFType for CFType
 
 #external
+pub type CGLContextObj
+pub fn CGLContextObj::as_ptr(Self) -> Ptr
+pub fn CGLContextObj::equal(Self, Self) -> Bool
+pub fn CGLContextObj::from_ptr(Ptr) -> Self
+pub fn CGLContextObj::not_equal(Self, Self) -> Bool
+pub impl Eq for CGLContextObj
+
+#external
+pub type CGLPBufferObj
+pub fn CGLPBufferObj::as_ptr(Self) -> Ptr
+pub fn CGLPBufferObj::equal(Self, Self) -> Bool
+pub fn CGLPBufferObj::from_ptr(Ptr) -> Self
+pub fn CGLPBufferObj::not_equal(Self, Self) -> Bool
+pub impl Eq for CGLPBufferObj
+
+#external
+pub type CGLPixelFormatObj
+pub fn CGLPixelFormatObj::as_ptr(Self) -> Ptr
+pub fn CGLPixelFormatObj::equal(Self, Self) -> Bool
+pub fn CGLPixelFormatObj::from_ptr(Ptr) -> Self
+pub fn CGLPixelFormatObj::not_equal(Self, Self) -> Bool
+pub impl Eq for CGLPixelFormatObj
+
+#external
+pub type CGLRendererInfoObj
+pub fn CGLRendererInfoObj::as_ptr(Self) -> Ptr
+pub fn CGLRendererInfoObj::equal(Self, Self) -> Bool
+pub fn CGLRendererInfoObj::from_ptr(Ptr) -> Self
+pub fn CGLRendererInfoObj::not_equal(Self, Self) -> Bool
+pub impl Eq for CGLRendererInfoObj
+
+#external
+pub type CGLShareGroupObj
+pub fn CGLShareGroupObj::as_ptr(Self) -> Ptr
+pub fn CGLShareGroupObj::equal(Self, Self) -> Bool
+pub fn CGLShareGroupObj::from_ptr(Ptr) -> Self
+pub fn CGLShareGroupObj::not_equal(Self, Self) -> Bool
+pub impl Eq for CGLShareGroupObj
+
+#external
 pub type CSSMACLENTRYINFOPTR
 pub fn CSSMACLENTRYINFOPTR::as_ptr(Self) -> Ptr
 pub fn CSSMACLENTRYINFOPTR::equal(Self, Self) -> Bool
@@ -1738,6 +1814,14 @@ pub fn CSSMTUPLEGROUPPTR::equal(Self, Self) -> Bool
 pub fn CSSMTUPLEGROUPPTR::from_ptr(Ptr) -> Self
 pub fn CSSMTUPLEGROUPPTR::not_equal(Self, Self) -> Bool
 pub impl Eq for CSSMTUPLEGROUPPTR
+
+#external
+pub type ClDeviceId
+pub fn ClDeviceId::as_ptr(Self) -> Ptr
+pub fn ClDeviceId::equal(Self, Self) -> Bool
+pub fn ClDeviceId::from_ptr(Ptr) -> Self
+pub fn ClDeviceId::not_equal(Self, Self) -> Bool
+pub impl Eq for ClDeviceId
 
 #external
 pub type Class
@@ -1929,6 +2013,26 @@ pub fn Filesec::equal(Self, Self) -> Bool
 pub fn Filesec::from_ptr(Ptr) -> Self
 pub fn Filesec::not_equal(Self, Self) -> Bool
 pub impl Eq for Filesec
+
+#external
+pub type GLKMatrixStack
+pub fn GLKMatrixStack::as_cftype(Self) -> CFType
+pub fn GLKMatrixStack::as_ptr(Self) -> Ptr
+pub fn GLKMatrixStack::equal(Self, Self) -> Bool
+pub fn GLKMatrixStack::from_cftype(CFType) -> Self
+pub fn GLKMatrixStack::from_ptr(Ptr) -> Self
+pub fn GLKMatrixStack::not_equal(Self, Self) -> Bool
+pub fn GLKMatrixStack::try_from_cftype(CFType) -> Self?
+pub impl Eq for GLKMatrixStack
+pub impl IsCFType for GLKMatrixStack
+
+#external
+pub type GLsync
+pub fn GLsync::as_ptr(Self) -> Ptr
+pub fn GLsync::equal(Self, Self) -> Bool
+pub fn GLsync::from_ptr(Ptr) -> Self
+pub fn GLsync::not_equal(Self, Self) -> Bool
+pub impl Eq for GLsync
 
 pub struct GilReleaseToken {
   // private fields

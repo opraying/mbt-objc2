@@ -5,14 +5,14 @@ import {
   "opraying/objc2/Objc2Runtime",
   "opraying/objc2/CoreFoundation",
   "opraying/objc2/Metal",
-  "opraying/objc2/OpenGL",
-  "opraying/objc2/OpenGLES",
   "opraying/objc2/IOSurface",
   "opraying/objc2/CoreGraphics",
   "moonbitlang/core/debug",
 }
 
 supported_targets = "native"
+
+warnings = "-deprecated"
 
 options(
   "native-stub": [ "cv.generated.m", "cv_helpers.m" ],

@@ -1284,6 +1284,7 @@ pub fn vtraw_processing_session_process_frame_raw_status(VTRAWProcessingSession,
 
 pub fn vtraw_processing_session_process_frame_raw_status_available() -> Bool
 
+#deprecated
 pub fn vtraw_processing_session_set_parameter_changed_hander(VTRAWProcessingSession, (@CoreFoundation.CFArray) -> Unit) -> Unit raise
 
 pub fn vtraw_processing_session_set_parameter_changed_hander_available() -> Bool
@@ -1810,6 +1811,7 @@ pub fn VTFrameRateConversionConfiguration::minimum_dimensions() -> (Int32, Int32
 pub fn VTFrameRateConversionConfiguration::minimum_dimensions_available() -> Bool
 pub fn VTFrameRateConversionConfiguration::not_equal(Self, Self) -> Bool
 pub fn VTFrameRateConversionConfiguration::output(Self, &Logger) -> Unit
+#deprecated
 pub fn VTFrameRateConversionConfiguration::processor_supported() -> Bool raise @Objc2Runtime.CocoaError
 pub fn VTFrameRateConversionConfiguration::processor_supported_available() -> Bool
 pub fn VTFrameRateConversionConfiguration::quality_prioritization(Self) -> VTFrameRateConversionConfigurationQualityPrioritization raise @Objc2Runtime.CocoaError
@@ -2452,6 +2454,7 @@ pub fn VTMotionBlurConfiguration::minimum_dimensions() -> (Int32, Int32) raise @
 pub fn VTMotionBlurConfiguration::minimum_dimensions_available() -> Bool
 pub fn VTMotionBlurConfiguration::not_equal(Self, Self) -> Bool
 pub fn VTMotionBlurConfiguration::output(Self, &Logger) -> Unit
+#deprecated
 pub fn VTMotionBlurConfiguration::processor_supported() -> Bool raise @Objc2Runtime.CocoaError
 pub fn VTMotionBlurConfiguration::processor_supported_available() -> Bool
 pub fn VTMotionBlurConfiguration::quality_prioritization(Self) -> VTMotionBlurConfigurationQualityPrioritization raise @Objc2Runtime.CocoaError
@@ -2744,6 +2747,7 @@ pub fn VTOpticalFlowConfiguration::minimum_dimensions() -> (Int32, Int32) raise 
 pub fn VTOpticalFlowConfiguration::minimum_dimensions_available() -> Bool
 pub fn VTOpticalFlowConfiguration::not_equal(Self, Self) -> Bool
 pub fn VTOpticalFlowConfiguration::output(Self, &Logger) -> Unit
+#deprecated
 pub fn VTOpticalFlowConfiguration::processor_supported() -> Bool raise @Objc2Runtime.CocoaError
 pub fn VTOpticalFlowConfiguration::processor_supported_available() -> Bool
 pub fn VTOpticalFlowConfiguration::quality_prioritization(Self) -> VTOpticalFlowConfigurationQualityPrioritization raise @Objc2Runtime.CocoaError
@@ -2963,6 +2967,7 @@ pub fn VTRAWProcessingSession::invalidate(Self) -> Unit raise @Objc2Runtime.Coco
 pub fn VTRAWProcessingSession::not_equal(Self, Self) -> Bool
 pub fn VTRAWProcessingSession::process_frame(Self, @CoreVideo.CVPixelBuffer, @CoreFoundation.CFDictionary?, (Int32, @CoreVideo.CVPixelBuffer) -> Unit) -> Unit raise
 pub fn VTRAWProcessingSession::process_frame_raw(Self, @CoreVideo.CVPixelBuffer, @CoreFoundation.CFDictionary?, @Objc2Runtime.Block) -> Unit raise
+#deprecated
 pub fn VTRAWProcessingSession::set_parameter_changed_hander(Self, (@CoreFoundation.CFArray) -> Unit) -> Unit raise
 pub fn VTRAWProcessingSession::set_parameter_changed_hander_raw(Self, @Objc2Runtime.Block) -> Unit raise
 pub fn VTRAWProcessingSession::set_parameter_changed_handler(Self, (@CoreFoundation.CFArray) -> Unit) -> Unit raise

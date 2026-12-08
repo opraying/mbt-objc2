@@ -508,6 +508,7 @@ pub fn cg_color_space_copy_base_color_space_available() -> Bool
 
 pub fn cg_color_space_copy_icc_data(CGColorSpace?) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFData]?
 
+#deprecated
 pub fn cg_color_space_copy_icc_profile(CGColorSpace?) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFData]?
 
 pub fn cg_color_space_copy_name(CGColorSpace?) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFString]?
@@ -542,10 +543,12 @@ pub fn cg_color_space_create_pattern(CGColorSpace?) -> @Objc2Runtime.CFRetained[
 
 pub fn cg_color_space_create_with_icc_data(@Objc2Runtime.CFType?) -> @Objc2Runtime.CFRetained[CGColorSpace]?
 
+#deprecated
 pub fn cg_color_space_create_with_icc_profile(@CoreFoundation.CFData?) -> @Objc2Runtime.CFRetained[CGColorSpace]?
 
 pub fn cg_color_space_create_with_name(@CoreFoundation.CFString?) -> @Objc2Runtime.CFRetained[CGColorSpace]?
 
+#deprecated
 pub fn cg_color_space_create_with_platform_color_space(@Objc2Runtime.Ptr) -> @Objc2Runtime.CFRetained[CGColorSpace]?
 
 pub fn[S : @Objc2Runtime.IsCFType] cg_color_space_create_with_property_list(S) -> @Objc2Runtime.CFRetained[CGColorSpace]?
@@ -606,10 +609,12 @@ pub fn cg_configure_display_mirror_of_display_status(CGDisplayConfig?, UInt32, U
 
 pub fn cg_configure_display_mirror_of_display_status_available() -> Bool
 
+#deprecated
 pub fn cg_configure_display_mode(CGDisplayConfig?, UInt32, @CoreFoundation.CFDictionary?) -> Unit raise
 
 pub fn cg_configure_display_mode_available() -> Bool
 
+#deprecated
 pub fn cg_configure_display_mode_status(CGDisplayConfig?, UInt32, @CoreFoundation.CFDictionary?) -> CGError raise @Objc2Runtime.CocoaError
 
 pub fn cg_configure_display_mode_status_available() -> Bool
@@ -916,8 +921,10 @@ pub fn cg_context_translate_ctm(CGContext?, Double, Double) -> Unit
 
 pub fn[S : @CoreFoundation.AsCFDictionary] cg_convert_color_data_with_format(UInt64, UInt64, Bytes, (UInt32, @Objc2Runtime.Ptr, @Objc2Runtime.Bitflags[CGBitmapInfo], UInt64, UInt64, CGColorRenderingIntent, @Objc2Runtime.Ptr), Bytes, (UInt32, @Objc2Runtime.Ptr, @Objc2Runtime.Bitflags[CGBitmapInfo], UInt64, UInt64, CGColorRenderingIntent, @Objc2Runtime.Ptr), S) -> Bool
 
+#deprecated
 pub fn cg_cursor_is_drawn_in_framebuffer() -> Int32
 
+#deprecated
 pub fn cg_cursor_is_visible() -> Int32
 
 pub fn cg_data_consumer_create(@Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> @Objc2Runtime.CFRetained[CGDataConsumer]?
@@ -962,12 +969,15 @@ pub fn cg_direct_display_copy_current_metal_device(UInt32) -> @Metal.MTLDevice? 
 
 pub fn cg_direct_display_copy_current_metal_device_available() -> Bool
 
+#deprecated
 pub fn cg_display_available_modes(UInt32) -> @CoreFoundation.CFArray? raise @Objc2Runtime.CocoaError
 
 pub fn cg_display_available_modes_available() -> Bool
 
+#deprecated
 pub fn cg_display_best_mode_for_parameters(UInt32, UInt64, UInt64, UInt64, @ref.Ref[Int32]?) -> @CoreFoundation.CFDictionary? raise @Objc2Runtime.CocoaError
 
+#deprecated
 pub fn cg_display_best_mode_for_parameters_and_refresh_rate(UInt32, UInt64, UInt64, UInt64, Double, @ref.Ref[Int32]?) -> @CoreFoundation.CFDictionary? raise @Objc2Runtime.CocoaError
 
 pub fn cg_display_best_mode_for_parameters_and_refresh_rate_available() -> Bool
@@ -1006,14 +1016,17 @@ pub fn cg_display_copy_display_mode(UInt32) -> @Objc2Runtime.CFRetained[CGDispla
 
 pub fn cg_display_copy_display_mode_available() -> Bool
 
+#deprecated
 pub fn cg_display_create_image(UInt32) -> @Objc2Runtime.CFRetained[CGImage]? raise @Objc2Runtime.CocoaError
 
 pub fn cg_display_create_image_available() -> Bool
 
+#deprecated
 pub fn cg_display_create_image_for_rect(UInt32, @CoreFoundation.CGRect) -> @Objc2Runtime.CFRetained[CGImage]? raise @Objc2Runtime.CocoaError
 
 pub fn cg_display_create_image_for_rect_available() -> Bool
 
+#deprecated
 pub fn cg_display_current_mode(UInt32) -> @CoreFoundation.CFDictionary? raise @Objc2Runtime.CocoaError
 
 pub fn cg_display_current_mode_available() -> Bool
@@ -1022,6 +1035,7 @@ pub fn cg_display_fade(UInt32, Double, Double, Double, Double, Double, Double, I
 
 pub fn cg_display_fade_available() -> Bool
 
+#deprecated
 pub fn cg_display_fade_operation_in_progress() -> Int32
 
 pub fn cg_display_fade_status(UInt32, Double, Double, Double, Double, Double, Double, Int32) -> CGError raise @Objc2Runtime.CocoaError
@@ -1064,6 +1078,7 @@ pub fn cg_display_is_builtin(UInt32) -> Int32 raise @Objc2Runtime.CocoaError
 
 pub fn cg_display_is_builtin_available() -> Bool
 
+#deprecated
 pub fn cg_display_is_captured(UInt32) -> Int32 raise @Objc2Runtime.CocoaError
 
 pub fn cg_display_is_captured_available() -> Bool
@@ -1092,6 +1107,7 @@ pub fn cg_display_mirrors_display(UInt32) -> UInt32 raise @Objc2Runtime.CocoaErr
 
 pub fn cg_display_mirrors_display_available() -> Bool
 
+#deprecated
 pub fn cg_display_mode_copy_pixel_encoding(CGDisplayMode?) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFString]? raise @Objc2Runtime.CocoaError
 
 pub fn cg_display_mode_copy_pixel_encoding_available() -> Bool
@@ -1226,6 +1242,7 @@ pub fn cg_display_show_cursor_status(UInt32) -> CGError raise @Objc2Runtime.Coco
 
 pub fn cg_display_show_cursor_status_available() -> Bool
 
+#deprecated
 pub fn cg_display_stream_create(UInt32, UInt64, UInt64, Int32, @CoreFoundation.CFDictionary?, (CGDisplayStreamFrameStatus, UInt64, @IOSurface.IOSurface, CGDisplayStreamUpdate) -> Unit) -> @Objc2Runtime.CFRetained[CGDisplayStream]? raise @Objc2Runtime.CocoaError
 
 pub fn cg_display_stream_create_available() -> Bool
@@ -1234,6 +1251,7 @@ pub fn cg_display_stream_create_raw(UInt32, UInt64, UInt64, Int32, @CoreFoundati
 
 pub fn cg_display_stream_create_raw_available() -> Bool
 
+#deprecated
 pub fn cg_display_stream_create_with_dispatch_queue(UInt32, UInt64, UInt64, Int32, @CoreFoundation.CFDictionary?, @Dispatch.DispatchQueue, (CGDisplayStreamFrameStatus, UInt64, @IOSurface.IOSurface, CGDisplayStreamUpdate) -> Unit) -> @Objc2Runtime.CFRetained[CGDisplayStream]? raise @Objc2Runtime.CocoaError
 
 pub fn cg_display_stream_create_with_dispatch_queue_available() -> Bool
@@ -1242,54 +1260,67 @@ pub fn cg_display_stream_create_with_dispatch_queue_raw(UInt32, UInt64, UInt64, 
 
 pub fn cg_display_stream_create_with_dispatch_queue_raw_available() -> Bool
 
+#deprecated
 pub fn cg_display_stream_get_run_loop_source(CGDisplayStream?) -> @CoreFoundation.CFRunLoopSource? raise @Objc2Runtime.CocoaError
 
 pub fn cg_display_stream_get_run_loop_source_available() -> Bool
 
+#deprecated
 pub fn cg_display_stream_get_type_id() -> UInt64 raise @Objc2Runtime.CocoaError
 
 pub fn cg_display_stream_get_type_id_available() -> Bool
 
+#deprecated
 pub fn cg_display_stream_start(CGDisplayStream?) -> Unit raise
 
 pub fn cg_display_stream_start_available() -> Bool
 
+#deprecated
 pub fn cg_display_stream_start_status(CGDisplayStream?) -> CGError raise @Objc2Runtime.CocoaError
 
 pub fn cg_display_stream_start_status_available() -> Bool
 
+#deprecated
 pub fn cg_display_stream_stop(CGDisplayStream?) -> Unit raise
 
 pub fn cg_display_stream_stop_available() -> Bool
 
+#deprecated
 pub fn cg_display_stream_stop_status(CGDisplayStream?) -> CGError raise @Objc2Runtime.CocoaError
 
 pub fn cg_display_stream_stop_status_available() -> Bool
 
+#deprecated
 pub fn cg_display_stream_update_create_merged_update(CGDisplayStreamUpdate?, CGDisplayStreamUpdate?) -> @Objc2Runtime.CFRetained[CGDisplayStreamUpdate]? raise @Objc2Runtime.CocoaError
 
 pub fn cg_display_stream_update_create_merged_update_available() -> Bool
 
+#deprecated
 pub fn cg_display_stream_update_get_drop_count(CGDisplayStreamUpdate?) -> UInt64 raise @Objc2Runtime.CocoaError
 
 pub fn cg_display_stream_update_get_drop_count_available() -> Bool
 
+#deprecated
 pub fn cg_display_stream_update_get_moved_rects_delta(CGDisplayStreamUpdate?) -> (Double, Double) raise @Objc2Runtime.CocoaError
 
 pub fn cg_display_stream_update_get_moved_rects_delta_available() -> Bool
 
+#deprecated
 pub fn cg_display_stream_update_get_rects(CGDisplayStreamUpdate?, CGDisplayStreamUpdateRectType, @ref.Ref[UInt64]) -> @Objc2Runtime.Ptr raise @Objc2Runtime.CocoaError
 
 pub fn cg_display_stream_update_get_rects_available() -> Bool
 
+#deprecated
 pub fn cg_display_stream_update_get_type_id() -> UInt64 raise @Objc2Runtime.CocoaError
 
 pub fn cg_display_stream_update_get_type_id_available() -> Bool
 
+#deprecated
 pub fn cg_display_switch_to_mode(UInt32, @CoreFoundation.CFDictionary?) -> Unit raise
 
 pub fn cg_display_switch_to_mode_available() -> Bool
 
+#deprecated
 pub fn cg_display_switch_to_mode_status(UInt32, @CoreFoundation.CFDictionary?) -> CGError raise @Objc2Runtime.CocoaError
 
 pub fn cg_display_switch_to_mode_status_available() -> Bool
@@ -1306,10 +1337,12 @@ pub fn cg_display_vendor_number(UInt32) -> UInt32 raise @Objc2Runtime.CocoaError
 
 pub fn cg_display_vendor_number_available() -> Bool
 
+#deprecated
 pub fn cg_enable_event_state_combining(Int32) -> Unit raise
 
 pub fn cg_enable_event_state_combining_available() -> Bool
 
+#deprecated
 pub fn cg_enable_event_state_combining_status(Int32) -> CGError raise @Objc2Runtime.CocoaError
 
 pub fn cg_enable_event_state_combining_status_available() -> Bool
@@ -1772,10 +1805,12 @@ pub fn cg_image_should_tone_map(CGImage?) -> Bool raise @Objc2Runtime.CocoaError
 
 pub fn cg_image_should_tone_map_available() -> Bool
 
+#deprecated
 pub fn cg_inhibit_local_events(Int32) -> Unit raise
 
 pub fn cg_inhibit_local_events_available() -> Bool
 
+#deprecated
 pub fn cg_inhibit_local_events_status(Int32) -> CGError raise @Objc2Runtime.CocoaError
 
 pub fn cg_inhibit_local_events_status_available() -> Bool
@@ -1918,10 +1953,12 @@ pub fn cg_point_make_with_dictionary_representation(@CoreFoundation.CFDictionary
 
 pub fn cg_post_key_combo(UInt16, @Objc2Runtime.Bitflags[CGEventFlags]) -> Bool
 
+#deprecated
 pub fn cg_post_keyboard_event(UInt16, UInt16, Int32) -> Unit raise
 
 pub fn cg_post_keyboard_event_available() -> Bool
 
+#deprecated
 pub fn cg_post_keyboard_event_status(UInt16, UInt16, Int32) -> CGError raise @Objc2Runtime.CocoaError
 
 pub fn cg_post_keyboard_event_status_available() -> Bool
@@ -1982,10 +2019,12 @@ pub fn cg_rect_standardize(@CoreFoundation.CGRect) -> @CoreFoundation.CGRect
 
 pub fn cg_rect_union(@CoreFoundation.CGRect, @CoreFoundation.CGRect) -> @CoreFoundation.CGRect
 
+#deprecated
 pub fn cg_register_screen_refresh_callback(@Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> Unit raise
 
 pub fn cg_register_screen_refresh_callback_available() -> Bool
 
+#deprecated
 pub fn cg_register_screen_refresh_callback_status(@Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> CGError raise @Objc2Runtime.CocoaError
 
 pub fn cg_register_screen_refresh_callback_status_available() -> Bool
@@ -2006,6 +2045,7 @@ pub fn cg_release_display_fade_reservation_status(UInt32) -> CGError raise @Objc
 
 pub fn cg_release_display_fade_reservation_status_available() -> Bool
 
+#deprecated
 pub fn cg_release_screen_refresh_rects(@Objc2Runtime.Ptr) -> Unit
 
 pub fn cg_rendering_buffer_lock_byte_ptr(CGRenderingBufferProvider) -> @Objc2Runtime.Ptr raise @Objc2Runtime.CocoaError
@@ -2044,14 +2084,17 @@ pub fn cg_request_screen_capture_access() -> Bool
 
 pub fn cg_restore_permanent_display_configuration() -> Unit
 
+#deprecated
 pub fn cg_screen_register_move_callback(@Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> Unit raise
 
 pub fn cg_screen_register_move_callback_available() -> Bool
 
+#deprecated
 pub fn cg_screen_register_move_callback_status(@Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> CGError raise @Objc2Runtime.CocoaError
 
 pub fn cg_screen_register_move_callback_status_available() -> Bool
 
+#deprecated
 pub fn cg_screen_unregister_move_callback(@Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> Unit
 
 pub fn cg_session_copy_current_dictionary() -> @Objc2Runtime.CFRetained[@CoreFoundation.CFDictionary]? raise @Objc2Runtime.CocoaError
@@ -2082,18 +2125,22 @@ pub fn cg_set_display_transfer_by_table_status(UInt32, UInt32, ArrayView[Double]
 
 pub fn cg_set_display_transfer_by_table_status_available() -> Bool
 
+#deprecated
 pub fn cg_set_local_events_filter_during_suppression_state(@Objc2Runtime.Bitflags[CGEventFilterMask], CGEventSuppressionState) -> Unit raise
 
 pub fn cg_set_local_events_filter_during_suppression_state_available() -> Bool
 
+#deprecated
 pub fn cg_set_local_events_filter_during_suppression_state_status(@Objc2Runtime.Bitflags[CGEventFilterMask], CGEventSuppressionState) -> CGError raise @Objc2Runtime.CocoaError
 
 pub fn cg_set_local_events_filter_during_suppression_state_status_available() -> Bool
 
+#deprecated
 pub fn cg_set_local_events_suppression_interval(Double) -> Unit raise
 
 pub fn cg_set_local_events_suppression_interval_available() -> Bool
 
+#deprecated
 pub fn cg_set_local_events_suppression_interval_status(Double) -> CGError raise @Objc2Runtime.CocoaError
 
 pub fn cg_set_local_events_suppression_interval_status_available() -> Bool
@@ -2134,8 +2181,10 @@ pub fn cg_size_equal_to_size(@CoreFoundation.CGSize, @CoreFoundation.CGSize) -> 
 
 pub fn cg_size_make_with_dictionary_representation(@CoreFoundation.CFDictionary?) -> (Bool, @CoreFoundation.CGSize)
 
+#deprecated
 pub fn cg_unregister_screen_refresh_callback(@Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> Unit
 
+#deprecated
 pub fn cg_wait_for_screen_refresh_rects(@ref.Ref[UInt32]?) -> @Objc2Runtime.CFType raise
 
 pub fn cg_wait_for_screen_refresh_rects_available() -> Bool
@@ -2144,6 +2193,7 @@ pub fn cg_wait_for_screen_refresh_rects_status(@ref.Ref[UInt32]?) -> (Int32, @Ob
 
 pub fn cg_wait_for_screen_refresh_rects_status_available() -> Bool
 
+#deprecated
 pub fn cg_wait_for_screen_update_rects(@Objc2Runtime.Bitflags[CGScreenUpdateOperation], @ref.Ref[@Objc2Runtime.Bitflags[CGScreenUpdateOperation]]?, @ref.Ref[UInt64]?) -> (@Objc2Runtime.CFType, (Int32, Int32)) raise
 
 pub fn cg_wait_for_screen_update_rects_available() -> Bool
@@ -2176,14 +2226,17 @@ pub fn cg_window_list_create_description_from_array(@CoreFoundation.CFArray?) ->
 
 pub fn cg_window_list_create_description_from_array_available() -> Bool
 
+#deprecated
 pub fn cg_window_list_create_image(@CoreFoundation.CGRect, @Objc2Runtime.Bitflags[CGWindowListOption], UInt32, @Objc2Runtime.Bitflags[CGWindowImageOption]) -> @Objc2Runtime.CFRetained[CGImage]? raise @Objc2Runtime.CocoaError
 
 pub fn cg_window_list_create_image_available() -> Bool
 
+#deprecated
 pub fn[S : @CoreFoundation.AsCFArray] cg_window_list_create_image_from_array(@CoreFoundation.CGRect, S, @Objc2Runtime.Bitflags[CGWindowImageOption]) -> @Objc2Runtime.CFRetained[CGImage]? raise @Objc2Runtime.CocoaError
 
 pub fn cg_window_list_create_image_from_array_available() -> Bool
 
+#deprecated
 pub fn cg_window_server_cf_mach_port() -> @Objc2Runtime.CFRetained[@CoreFoundation.CFMachPort]? raise @Objc2Runtime.CocoaError
 
 pub fn cg_window_server_cf_mach_port_available() -> Bool
@@ -3727,6 +3780,7 @@ pub fn CGColorSpace::color_table(Self, Bytes) -> Unit
 pub fn CGColorSpace::color_table_count(Self) -> UInt64
 pub fn CGColorSpace::copy_base_color_space(Self) -> @Objc2Runtime.CFRetained[Self]? raise @Objc2Runtime.CocoaError
 pub fn CGColorSpace::copy_icc_data(Self) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFData]?
+#deprecated
 pub fn CGColorSpace::copy_icc_profile(Self) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFData]?
 pub fn CGColorSpace::copy_name(Self) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFString]?
 pub fn CGColorSpace::copy_property_list(Self) -> @Objc2Runtime.CFRetained[@Objc2Runtime.CFType]?
@@ -4010,6 +4064,7 @@ pub impl Eq for CGDisplayConfig
 pub type CGDisplayMode
 pub fn CGDisplayMode::as_cftype(Self) -> @Objc2Runtime.CFType
 pub fn CGDisplayMode::as_ptr(Self) -> @Objc2Runtime.Ptr
+#deprecated
 pub fn CGDisplayMode::copy_pixel_encoding(Self) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFString]? raise @Objc2Runtime.CocoaError
 pub fn CGDisplayMode::equal(Self, Self) -> Bool
 pub fn CGDisplayMode::from_cftype(@Objc2Runtime.CFType) -> Self
@@ -4035,8 +4090,11 @@ pub fn CGDisplayStream::equal(Self, Self) -> Bool
 pub fn CGDisplayStream::from_cftype(@Objc2Runtime.CFType) -> Self
 pub fn CGDisplayStream::from_ptr(@Objc2Runtime.Ptr) -> Self
 pub fn CGDisplayStream::not_equal(Self, Self) -> Bool
+#deprecated
 pub fn CGDisplayStream::run_loop_source(Self) -> @CoreFoundation.CFRunLoopSource? raise @Objc2Runtime.CocoaError
+#deprecated
 pub fn CGDisplayStream::start(Self) -> Unit raise
+#deprecated
 pub fn CGDisplayStream::stop(Self) -> Unit raise
 pub fn CGDisplayStream::try_from_cftype(@Objc2Runtime.CFType) -> Self?
 pub impl Eq for CGDisplayStream
@@ -4069,13 +4127,17 @@ pub impl @Objc2Runtime.CEnum for CGDisplayStreamFrameStatus
 pub type CGDisplayStreamUpdate
 pub fn CGDisplayStreamUpdate::as_cftype(Self) -> @Objc2Runtime.CFType
 pub fn CGDisplayStreamUpdate::as_ptr(Self) -> @Objc2Runtime.Ptr
+#deprecated
 pub fn CGDisplayStreamUpdate::create_merged_update(Self, Self?) -> @Objc2Runtime.CFRetained[Self]? raise @Objc2Runtime.CocoaError
+#deprecated
 pub fn CGDisplayStreamUpdate::drop_count(Self) -> UInt64 raise @Objc2Runtime.CocoaError
 pub fn CGDisplayStreamUpdate::equal(Self, Self) -> Bool
 pub fn CGDisplayStreamUpdate::from_cftype(@Objc2Runtime.CFType) -> Self
 pub fn CGDisplayStreamUpdate::from_ptr(@Objc2Runtime.Ptr) -> Self
+#deprecated
 pub fn CGDisplayStreamUpdate::moved_rects_delta(Self) -> (Double, Double) raise @Objc2Runtime.CocoaError
 pub fn CGDisplayStreamUpdate::not_equal(Self, Self) -> Bool
+#deprecated
 pub fn CGDisplayStreamUpdate::rects(Self, CGDisplayStreamUpdateRectType, @ref.Ref[UInt64]) -> @Objc2Runtime.Ptr raise @Objc2Runtime.CocoaError
 pub fn CGDisplayStreamUpdate::try_from_cftype(@Objc2Runtime.CFType) -> Self?
 pub impl Eq for CGDisplayStreamUpdate

@@ -132,10 +132,12 @@ pub fn au_graph_connect_node_input(AUGraph, Int32, UInt32, Int32, UInt32) -> Uni
 
 pub fn au_graph_connect_node_input_status(AUGraph, Int32, UInt32, Int32, UInt32) -> Int32
 
+#deprecated
 pub fn au_graph_count_node_connections(AUGraph, Int32, @ref.Ref[UInt32]) -> Unit raise
 
 pub fn au_graph_count_node_connections_available() -> Bool
 
+#deprecated
 pub fn au_graph_count_node_connections_status(AUGraph, Int32, @ref.Ref[UInt32]) -> Int32 raise @Objc2Runtime.CocoaError
 
 pub fn au_graph_count_node_connections_status_available() -> Bool
@@ -148,10 +150,12 @@ pub fn au_graph_disconnect_node_input(AUGraph, Int32, UInt32) -> Unit raise @Obj
 
 pub fn au_graph_disconnect_node_input_status(AUGraph, Int32, UInt32) -> Int32
 
+#deprecated
 pub fn au_graph_get_connection_info(AUGraph, UInt32) -> (Int32, UInt32, Int32, UInt32) raise
 
 pub fn au_graph_get_connection_info_available() -> Bool
 
+#deprecated
 pub fn au_graph_get_connection_info_status(AUGraph, UInt32) -> (Int32, Int32, UInt32, Int32, UInt32) raise @Objc2Runtime.CocoaError
 
 pub fn au_graph_get_connection_info_status_available() -> Bool
@@ -172,10 +176,12 @@ pub fn au_graph_get_max_cpu_load(AUGraph) -> Double raise @Objc2Runtime.StatusEr
 
 pub fn au_graph_get_max_cpu_load_status(AUGraph) -> (Int32, Double)
 
+#deprecated
 pub fn au_graph_get_node_connections(AUGraph, Int32, @Objc2Runtime.Ptr, @ref.Ref[UInt32]) -> Unit raise
 
 pub fn au_graph_get_node_connections_available() -> Bool
 
+#deprecated
 pub fn au_graph_get_node_connections_status(AUGraph, Int32, @Objc2Runtime.Ptr, @ref.Ref[UInt32]) -> Int32 raise @Objc2Runtime.CocoaError
 
 pub fn au_graph_get_node_connections_status_available() -> Bool
@@ -196,10 +202,12 @@ pub fn au_graph_get_node_interactions(AUGraph, Int32, @ref.Ref[UInt32], @Objc2Ru
 
 pub fn au_graph_get_node_interactions_status(AUGraph, Int32, @ref.Ref[UInt32], @Objc2Runtime.Ptr) -> Int32
 
+#deprecated
 pub fn au_graph_get_number_of_connections(AUGraph, @ref.Ref[UInt32]) -> Unit raise
 
 pub fn au_graph_get_number_of_connections_available() -> Bool
 
+#deprecated
 pub fn au_graph_get_number_of_connections_status(AUGraph, @ref.Ref[UInt32]) -> Int32 raise @Objc2Runtime.CocoaError
 
 pub fn au_graph_get_number_of_connections_status_available() -> Bool
@@ -372,6 +380,7 @@ pub fn audio_component_get_description(AudioComponent) -> (UInt32, UInt32, UInt3
 
 pub fn audio_component_get_description_status(AudioComponent) -> (Int32, (UInt32, UInt32, UInt32, UInt32, UInt32))
 
+#deprecated
 pub fn audio_component_get_last_active_time(AudioComponent) -> Double
 
 pub fn audio_component_get_version(AudioComponent) -> UInt32 raise @Objc2Runtime.StatusError
@@ -428,10 +437,12 @@ pub fn audio_converter_dispose(AudioConverter) -> Unit raise @Objc2Runtime.Statu
 
 pub fn audio_converter_dispose_status(AudioConverter) -> Int32
 
+#deprecated
 pub fn audio_converter_fill_buffer(AudioConverter, @Objc2Runtime.Ptr, Bytes, @ref.Ref[UInt32], Bytes) -> Unit raise
 
 pub fn audio_converter_fill_buffer_available() -> Bool
 
+#deprecated
 pub fn audio_converter_fill_buffer_status(AudioConverter, @Objc2Runtime.Ptr, Bytes, @ref.Ref[UInt32], Bytes) -> Int32 raise @Objc2Runtime.CocoaError
 
 pub fn audio_converter_fill_buffer_status_available() -> Bool
@@ -522,10 +533,12 @@ pub fn audio_file_component_create_url_status(@Objc2Runtime.Ptr, @CoreFoundation
 
 pub fn audio_file_component_create_url_status_available() -> Bool
 
+#deprecated
 pub fn audio_file_component_data_is_this_format(@Objc2Runtime.Ptr, Bytes, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> UInt32 raise
 
 pub fn audio_file_component_data_is_this_format_available() -> Bool
 
+#deprecated
 pub fn audio_file_component_data_is_this_format_status(@Objc2Runtime.Ptr, Bytes, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> (Int32, UInt32) raise @Objc2Runtime.CocoaError
 
 pub fn audio_file_component_data_is_this_format_status_available() -> Bool
@@ -546,10 +559,12 @@ pub fn audio_file_component_file_data_is_this_format_status(@Objc2Runtime.Ptr, U
 
 pub fn audio_file_component_file_data_is_this_format_status_available() -> Bool
 
+#deprecated
 pub fn audio_file_component_file_is_this_format(@Objc2Runtime.Ptr, Int32) -> UInt32 raise
 
 pub fn audio_file_component_file_is_this_format_available() -> Bool
 
+#deprecated
 pub fn audio_file_component_file_is_this_format_status(@Objc2Runtime.Ptr, Int32) -> (Int32, UInt32) raise @Objc2Runtime.CocoaError
 
 pub fn audio_file_component_file_is_this_format_status_available() -> Bool
@@ -772,10 +787,12 @@ pub fn audio_file_read_packet_data(AudioFileID, Bool, @ref.Ref[UInt32], @Objc2Ru
 
 pub fn audio_file_read_packet_data_status(AudioFileID, Bool, @ref.Ref[UInt32], @Objc2Runtime.Ptr, Int64, @ref.Ref[UInt32], Bytes) -> Int32
 
+#deprecated
 pub fn audio_file_read_packets(AudioFileID, Bool, @ref.Ref[UInt32], @Objc2Runtime.Ptr, Int64, @ref.Ref[UInt32], Bytes) -> Unit raise
 
 pub fn audio_file_read_packets_available() -> Bool
 
+#deprecated
 pub fn audio_file_read_packets_status(AudioFileID, Bool, @ref.Ref[UInt32], @Objc2Runtime.Ptr, Int64, @ref.Ref[UInt32], Bytes) -> Int32 raise @Objc2Runtime.CocoaError
 
 pub fn audio_file_read_packets_status_available() -> Bool
@@ -844,60 +861,75 @@ pub fn audio_format_get_property_info_status(UInt32, UInt32, @Objc2Runtime.Ptr, 
 
 pub fn audio_format_get_property_status(UInt32, UInt32, @Objc2Runtime.Ptr, @ref.Ref[UInt32]?, Bytes) -> Int32
 
+#deprecated
 pub fn audio_hardware_service_add_property_listener(UInt32, (UInt32, UInt32, UInt32), @Objc2Runtime.Ptr, Bytes) -> Unit raise
 
 pub fn audio_hardware_service_add_property_listener_available() -> Bool
 
+#deprecated
 pub fn audio_hardware_service_add_property_listener_status(UInt32, (UInt32, UInt32, UInt32), @Objc2Runtime.Ptr, Bytes) -> Int32 raise @Objc2Runtime.CocoaError
 
 pub fn audio_hardware_service_add_property_listener_status_available() -> Bool
 
+#deprecated
 pub fn audio_hardware_service_get_property_data(UInt32, (UInt32, UInt32, UInt32), UInt32, Bytes, @ref.Ref[UInt32], Bytes) -> Unit raise
 
 pub fn audio_hardware_service_get_property_data_available() -> Bool
 
+#deprecated
 pub fn audio_hardware_service_get_property_data_size(UInt32, (UInt32, UInt32, UInt32), UInt32, Bytes, @ref.Ref[UInt32]) -> Unit raise
 
 pub fn audio_hardware_service_get_property_data_size_available() -> Bool
 
+#deprecated
 pub fn audio_hardware_service_get_property_data_size_status(UInt32, (UInt32, UInt32, UInt32), UInt32, Bytes, @ref.Ref[UInt32]) -> Int32 raise @Objc2Runtime.CocoaError
 
 pub fn audio_hardware_service_get_property_data_size_status_available() -> Bool
 
+#deprecated
 pub fn audio_hardware_service_get_property_data_status(UInt32, (UInt32, UInt32, UInt32), UInt32, Bytes, @ref.Ref[UInt32], Bytes) -> Int32 raise @Objc2Runtime.CocoaError
 
 pub fn audio_hardware_service_get_property_data_status_available() -> Bool
 
+#deprecated
 pub fn audio_hardware_service_has_property(UInt32, (UInt32, UInt32, UInt32)) -> Bool raise @Objc2Runtime.CocoaError
 
 pub fn audio_hardware_service_has_property_available() -> Bool
 
+#deprecated
 pub fn audio_hardware_service_is_property_settable(UInt32, (UInt32, UInt32, UInt32)) -> Bool raise
 
 pub fn audio_hardware_service_is_property_settable_available() -> Bool
 
+#deprecated
 pub fn audio_hardware_service_is_property_settable_status(UInt32, (UInt32, UInt32, UInt32)) -> (Int32, Bool) raise @Objc2Runtime.CocoaError
 
 pub fn audio_hardware_service_is_property_settable_status_available() -> Bool
 
+#deprecated
 pub fn audio_hardware_service_remove_property_listener(UInt32, (UInt32, UInt32, UInt32), @Objc2Runtime.Ptr, Bytes) -> Unit raise
 
 pub fn audio_hardware_service_remove_property_listener_available() -> Bool
 
+#deprecated
 pub fn audio_hardware_service_remove_property_listener_status(UInt32, (UInt32, UInt32, UInt32), @Objc2Runtime.Ptr, Bytes) -> Int32 raise @Objc2Runtime.CocoaError
 
 pub fn audio_hardware_service_remove_property_listener_status_available() -> Bool
 
+#deprecated
 pub fn audio_hardware_service_set_property_data(UInt32, (UInt32, UInt32, UInt32), UInt32, Bytes, UInt32, Bytes) -> Unit raise
 
 pub fn audio_hardware_service_set_property_data_available() -> Bool
 
+#deprecated
 pub fn audio_hardware_service_set_property_data_status(UInt32, (UInt32, UInt32, UInt32), UInt32, Bytes, UInt32, Bytes) -> Int32 raise @Objc2Runtime.CocoaError
 
 pub fn audio_hardware_service_set_property_data_status_available() -> Bool
 
+#deprecated
 pub fn[S : @CoreFoundation.AsCFString] audio_output_unit_publish((UInt32, UInt32, UInt32, UInt32, UInt32), S, UInt32, @Objc2Runtime.Ptr) -> Unit raise @Objc2Runtime.StatusError
 
+#deprecated
 pub fn[S : @CoreFoundation.AsCFString] audio_output_unit_publish_status((UInt32, UInt32, UInt32, UInt32, UInt32), S, UInt32, @Objc2Runtime.Ptr) -> Int32
 
 pub fn audio_output_unit_start(@Objc2Runtime.Ptr) -> Unit raise @Objc2Runtime.StatusError
@@ -1106,26 +1138,32 @@ pub fn audio_services_set_property(UInt32, UInt32, @Objc2Runtime.Ptr, UInt32, By
 
 pub fn audio_services_set_property_status(UInt32, UInt32, @Objc2Runtime.Ptr, UInt32, Bytes) -> Int32
 
+#deprecated
 pub fn audio_session_add_property_listener(UInt32, @Objc2Runtime.Ptr, Bytes) -> Unit raise
 
 pub fn audio_session_add_property_listener_available() -> Bool
 
+#deprecated
 pub fn audio_session_add_property_listener_status(UInt32, @Objc2Runtime.Ptr, Bytes) -> Int32 raise @Objc2Runtime.CocoaError
 
 pub fn audio_session_add_property_listener_status_available() -> Bool
 
+#deprecated
 pub fn audio_session_get_property(UInt32, @ref.Ref[UInt32], Bytes) -> Unit raise
 
 pub fn audio_session_get_property_available() -> Bool
 
+#deprecated
 pub fn audio_session_get_property_size(UInt32, @ref.Ref[UInt32]) -> Unit raise
 
 pub fn audio_session_get_property_size_available() -> Bool
 
+#deprecated
 pub fn audio_session_get_property_size_status(UInt32, @ref.Ref[UInt32]) -> Int32 raise @Objc2Runtime.CocoaError
 
 pub fn audio_session_get_property_size_status_available() -> Bool
 
+#deprecated
 pub fn audio_session_get_property_status(UInt32, @ref.Ref[UInt32], Bytes) -> Int32 raise @Objc2Runtime.CocoaError
 
 pub fn audio_session_get_property_status_available() -> Bool
@@ -1134,42 +1172,53 @@ pub fn[S : @CoreFoundation.AsCFString] audio_session_initialize(@CoreFoundation.
 
 pub fn audio_session_initialize_available() -> Bool
 
+#deprecated
 pub fn[S : @CoreFoundation.AsCFString] audio_session_initialize_status(@CoreFoundation.CFRunLoop, S, @Objc2Runtime.Ptr, Bytes) -> Int32
 
+#deprecated
 pub fn audio_session_remove_property_listener(UInt32) -> Unit raise
 
 pub fn audio_session_remove_property_listener_available() -> Bool
 
+#deprecated
 pub fn audio_session_remove_property_listener_status(UInt32) -> Int32 raise @Objc2Runtime.CocoaError
 
 pub fn audio_session_remove_property_listener_status_available() -> Bool
 
+#deprecated
 pub fn audio_session_remove_property_listener_with_user_data(UInt32, @Objc2Runtime.Ptr, Bytes) -> Unit raise
 
 pub fn audio_session_remove_property_listener_with_user_data_available() -> Bool
 
+#deprecated
 pub fn audio_session_remove_property_listener_with_user_data_status(UInt32, @Objc2Runtime.Ptr, Bytes) -> Int32 raise @Objc2Runtime.CocoaError
 
 pub fn audio_session_remove_property_listener_with_user_data_status_available() -> Bool
 
+#deprecated
 pub fn audio_session_set_active(Bool) -> Unit raise
 
 pub fn audio_session_set_active_available() -> Bool
 
+#deprecated
 pub fn audio_session_set_active_status(Bool) -> Int32
 
+#deprecated
 pub fn audio_session_set_active_with_flags(Bool, UInt32) -> Unit raise
 
 pub fn audio_session_set_active_with_flags_available() -> Bool
 
+#deprecated
 pub fn audio_session_set_active_with_flags_status(Bool, UInt32) -> Int32 raise @Objc2Runtime.CocoaError
 
 pub fn audio_session_set_active_with_flags_status_available() -> Bool
 
+#deprecated
 pub fn audio_session_set_property(UInt32, UInt32, Bytes) -> Unit raise
 
 pub fn audio_session_set_property_available() -> Bool
 
+#deprecated
 pub fn audio_session_set_property_status(UInt32, UInt32, Bytes) -> Int32 raise @Objc2Runtime.CocoaError
 
 pub fn audio_session_set_property_status_available() -> Bool
@@ -5018,6 +5067,7 @@ pub fn music_track_new_extended_control_event(MusicTrack, Double, Int32, Int32, 
 
 pub fn music_track_new_extended_control_event_available() -> Bool
 
+#deprecated
 pub fn music_track_new_extended_control_event_status(MusicTrack, Double, Int32, Int32, Double) -> Int32
 
 pub fn music_track_new_extended_note_event(MusicTrack, Double, Int32, Int32, Double, Int32, Double, Double, Int32, Double) -> Unit raise @Objc2Runtime.StatusError
@@ -5651,7 +5701,9 @@ pub fn AUGraph::as_ptr(Self) -> @Objc2Runtime.Ptr
 pub fn AUGraph::clear_connections(Self) -> Unit raise @Objc2Runtime.StatusError
 pub fn AUGraph::close(Self) -> Unit raise @Objc2Runtime.StatusError
 pub fn AUGraph::connect_node_input(Self, Int32, UInt32, Int32, UInt32) -> Unit raise @Objc2Runtime.StatusError
+#deprecated
 pub fn AUGraph::connection_info(Self, UInt32) -> (Int32, UInt32, Int32, UInt32) raise
+#deprecated
 pub fn AUGraph::count_node_connections(Self, Int32, @ref.Ref[UInt32]) -> Unit raise
 pub fn AUGraph::count_node_interactions(Self, Int32, @ref.Ref[UInt32]) -> Unit raise @Objc2Runtime.StatusError
 pub fn AUGraph::cpu_load(Self) -> Double raise @Objc2Runtime.StatusError
@@ -5666,11 +5718,13 @@ pub fn AUGraph::is_open(Self) -> Bool raise @Objc2Runtime.StatusError
 pub fn AUGraph::is_running(Self) -> Bool raise @Objc2Runtime.StatusError
 pub fn AUGraph::max_cpu_load(Self) -> Double raise @Objc2Runtime.StatusError
 pub fn AUGraph::new_node_sub_graph(Self) -> Int32 raise
+#deprecated
 pub fn AUGraph::node_connections(Self, Int32, @Objc2Runtime.Ptr, @ref.Ref[UInt32]) -> Unit raise
 pub fn AUGraph::node_count(Self, @ref.Ref[UInt32]) -> Unit raise @Objc2Runtime.StatusError
 pub fn AUGraph::node_info(Self, Int32) -> (AudioUnit, (UInt32, UInt32, UInt32, UInt32, UInt32)) raise @Objc2Runtime.StatusError
 pub fn AUGraph::node_interactions(Self, Int32, @ref.Ref[UInt32], @Objc2Runtime.Ptr) -> Unit raise @Objc2Runtime.StatusError
 pub fn AUGraph::not_equal(Self, Self) -> Bool
+#deprecated
 pub fn AUGraph::number_of_connections(Self, @ref.Ref[UInt32]) -> Unit raise
 pub fn AUGraph::number_of_interactions(Self, @ref.Ref[UInt32]) -> Unit raise @Objc2Runtime.StatusError
 pub fn AUGraph::open(Self) -> Unit raise @Objc2Runtime.StatusError
@@ -6463,6 +6517,7 @@ pub fn AudioConverter::convert_buffer(Self, UInt32, Bytes, @ref.Ref[UInt32], Byt
 pub fn AudioConverter::convert_complex_buffer(Self, UInt32, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> Unit raise @Objc2Runtime.StatusError
 pub fn AudioConverter::dispose(Self) -> Unit raise @Objc2Runtime.StatusError
 pub fn AudioConverter::equal(Self, Self) -> Bool
+#deprecated
 pub fn AudioConverter::fill_buffer(Self, @Objc2Runtime.Ptr, Bytes, @ref.Ref[UInt32], Bytes) -> Unit raise
 pub fn AudioConverter::fill_complex_buffer(Self, @Objc2Runtime.Ptr, Bytes, @ref.Ref[UInt32], @Objc2Runtime.Ptr) -> (Int64, UInt32, UInt32) raise @Objc2Runtime.StatusError
 pub fn AudioConverter::fill_complex_buffer_realtime_safe(Self, @Objc2Runtime.Ptr, Bytes, @ref.Ref[UInt32], @Objc2Runtime.Ptr) -> (Int64, UInt32, UInt32) raise

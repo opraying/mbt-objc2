@@ -5,11 +5,16 @@
 ///|
 test "every copied crate has translation-config.toml" {
   let cfgs = list_translation_configs()
-  inspect(cfgs.length(), content="195")
+  inspect(
+    cfgs.length(),
+    content=(
+      #|184
+    ),
+  )
 }
 
 ///|
-test "translate_units includes all 195 SDK packages" {
+test "translate_units includes all 184 SDK packages" {
   let units = translate_units()
   let mut nsdk = 0
   for u in units {
@@ -17,7 +22,12 @@ test "translate_units includes all 195 SDK packages" {
       nsdk = nsdk + 1
     }
   }
-  inspect(nsdk, content="195")
+  inspect(
+    nsdk,
+    content=(
+      #|184
+    ),
+  )
 }
 
 ///|
@@ -29,5 +39,10 @@ test "every Apple package has moon.pkg and *_test.mbt" {
     inspect(pkg_has_test_mbt(pkg), content="true")
     n = n + 1
   }
-  inspect(n, content="195")
+  inspect(
+    n,
+    content=(
+      #|184
+    ),
+  )
 }

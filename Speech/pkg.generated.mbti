@@ -217,9 +217,11 @@ pub fn SFSpeechLanguageModel::not_equal(Self, Self) -> Bool
 pub fn SFSpeechLanguageModel::output(Self, &Logger) -> Unit
 pub fn SFSpeechLanguageModel::prepare_custom_language_model_for_url(@Foundation.NSURL, configuration~ : SFSpeechLanguageModelConfiguration, completion~ : (@Objc2Runtime.CocoaError?) -> Unit) -> Unit
 pub async fn SFSpeechLanguageModel::prepare_custom_language_model_for_url_async(@Foundation.NSURL, configuration~ : SFSpeechLanguageModelConfiguration) -> Unit raise @Objc2Runtime.CocoaError
+#deprecated
 pub fn[S : @Foundation.ToNSString] SFSpeechLanguageModel::prepare_custom_language_model_for_url_client_identifier(@Foundation.NSURL, S, configuration~ : SFSpeechLanguageModelConfiguration, completion~ : (@Objc2Runtime.CocoaError?) -> Unit) -> Unit raise @Objc2Runtime.CocoaError
 pub async fn[S : @Foundation.ToNSString] SFSpeechLanguageModel::prepare_custom_language_model_for_url_client_identifier_async(@Foundation.NSURL, S, configuration~ : SFSpeechLanguageModelConfiguration) -> Unit raise @Objc2Runtime.CocoaError
 pub fn SFSpeechLanguageModel::prepare_custom_language_model_for_url_client_identifier_async_available() -> Bool
+#deprecated
 pub fn[S : @Foundation.ToNSString] SFSpeechLanguageModel::prepare_custom_language_model_for_url_client_identifier_configuration_ignores_cache(@Foundation.NSURL, S, SFSpeechLanguageModelConfiguration, Bool, (@Objc2Runtime.CocoaError?) -> Unit) -> Unit raise @Objc2Runtime.CocoaError
 pub async fn[S : @Foundation.ToNSString] SFSpeechLanguageModel::prepare_custom_language_model_for_url_client_identifier_configuration_ignores_cache_async(@Foundation.NSURL, S, SFSpeechLanguageModelConfiguration, Bool) -> Unit raise @Objc2Runtime.CocoaError
 pub fn SFSpeechLanguageModel::prepare_custom_language_model_for_url_client_identifier_configuration_ignores_cache_async_available() -> Bool
@@ -393,6 +395,7 @@ pub fn SFSpeechRecognitionRequest::init(Self) -> Self
 pub fn SFSpeechRecognitionRequest::initialize() -> Unit
 pub fn SFSpeechRecognitionRequest::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
 pub fn SFSpeechRecognitionRequest::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+#deprecated
 pub fn SFSpeechRecognitionRequest::interaction_identifier(Self) -> String?
 pub fn SFSpeechRecognitionRequest::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
 pub fn[S : @Foundation.ToNSString] SFSpeechRecognitionRequest::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
@@ -406,6 +409,7 @@ pub fn SFSpeechRecognitionRequest::resolve_instance_method(@Objc2Runtime.Sel) ->
 pub fn SFSpeechRecognitionRequest::set_adds_punctuation(Self, Bool) -> Unit
 pub fn SFSpeechRecognitionRequest::set_contextual_strings(Self, @Foundation.NSArrayOf[@Foundation.NSString]) -> Unit
 pub fn SFSpeechRecognitionRequest::set_customized_language_model(Self, SFSpeechLanguageModelConfiguration?) -> Unit
+#deprecated
 pub fn SFSpeechRecognitionRequest::set_interaction_identifier(Self, @Foundation.NSString?) -> Unit
 pub fn[S : @Foundation.ToNSString] SFSpeechRecognitionRequest::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
 pub fn SFSpeechRecognitionRequest::set_requires_on_device_recognition(Self, Bool) -> Unit
@@ -791,6 +795,7 @@ pub fn SFTranscription::as_nssecurecoding(Self) -> @Foundation.NSSecureCoding
 pub fn SFTranscription::as_object(Self) -> @Objc2Runtime.Object
 pub fn SFTranscription::as_sftranscription(Self) -> Self
 pub fn[S : @Foundation.ToNSString] SFTranscription::automatically_notifies_observers_for_key(S) -> Bool
+#deprecated
 pub fn SFTranscription::average_pause_duration(Self) -> Double
 pub fn SFTranscription::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
 pub fn SFTranscription::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
@@ -821,6 +826,7 @@ pub fn SFTranscription::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
 pub fn SFTranscription::segments(Self) -> @Foundation.NSArrayOf[SFTranscriptionSegment]
 pub fn[S : @Foundation.ToNSString] SFTranscription::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
 pub fn SFTranscription::set_version(Int64) -> Unit
+#deprecated
 pub fn SFTranscription::speaking_rate(Self) -> Double
 pub fn SFTranscription::static_class() -> @Objc2Runtime.Class?
 pub fn SFTranscription::superclass() -> @Objc2Runtime.Class
@@ -885,6 +891,7 @@ pub fn SFTranscriptionSegment::timestamp(Self) -> Double
 pub fn SFTranscriptionSegment::to_string(Self) -> String
 pub fn SFTranscriptionSegment::use_stored_accessor() -> Bool
 pub fn SFTranscriptionSegment::version() -> Int64
+#deprecated
 pub fn SFTranscriptionSegment::voice_analytics(Self) -> SFVoiceAnalytics?
 pub impl Eq for SFTranscriptionSegment
 pub impl Hash for SFTranscriptionSegment

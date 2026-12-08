@@ -934,6 +934,7 @@ pub fn NSBatchInsertRequest::equal(Self, Self) -> Bool
 pub fn NSBatchInsertRequest::from_object(@Objc2Runtime.Object) -> Self
 pub fn NSBatchInsertRequest::hash() -> UInt64
 pub fn NSBatchInsertRequest::hash_combine(Self, Hasher) -> Unit
+#deprecated
 pub fn NSBatchInsertRequest::init(Self) -> Self
 pub fn NSBatchInsertRequest::init_with_entity_dictionary_handler(Self, NSEntityDescription, (@Foundation.NSMutableDictionary) -> Bool) -> Self
 pub fn NSBatchInsertRequest::init_with_entity_dictionary_handler_raw(Self, NSEntityDescription, @Objc2Runtime.Block) -> Self
@@ -1343,6 +1344,7 @@ pub fn NSCoreDataCoreSpotlightDelegate::hash() -> UInt64
 pub fn NSCoreDataCoreSpotlightDelegate::hash_combine(Self, Hasher) -> Unit
 pub fn NSCoreDataCoreSpotlightDelegate::index_name(Self) -> String?
 pub fn NSCoreDataCoreSpotlightDelegate::init_for_store_with_description_coordinator(Self, NSPersistentStoreDescription, NSPersistentStoreCoordinator) -> Self
+#deprecated
 pub fn NSCoreDataCoreSpotlightDelegate::init_for_store_with_description_model(Self, NSPersistentStoreDescription, NSManagedObjectModel) -> Self
 pub fn NSCoreDataCoreSpotlightDelegate::initialize() -> Unit
 pub fn NSCoreDataCoreSpotlightDelegate::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
@@ -1353,6 +1355,7 @@ pub fn[S : @Foundation.ToNSString] NSCoreDataCoreSpotlightDelegate::key_paths_fo
 pub fn NSCoreDataCoreSpotlightDelegate::load() -> Unit
 pub fn NSCoreDataCoreSpotlightDelegate::new() -> Self
 pub fn NSCoreDataCoreSpotlightDelegate::new_for_store_with_description_coordinator(NSPersistentStoreDescription, NSPersistentStoreCoordinator) -> Self
+#deprecated
 pub fn NSCoreDataCoreSpotlightDelegate::new_for_store_with_description_model(NSPersistentStoreDescription, NSManagedObjectModel) -> Self
 pub fn NSCoreDataCoreSpotlightDelegate::not_equal(Self, Self) -> Bool
 pub fn NSCoreDataCoreSpotlightDelegate::output(Self, &Logger) -> Unit
@@ -1533,6 +1536,7 @@ pub fn[S : @Objc2Runtime.ObjCObject] NSEntityDescription::cast(S) -> Self?
 pub fn NSEntityDescription::class() -> @Objc2Runtime.Class
 pub fn NSEntityDescription::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
 pub fn NSEntityDescription::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
+#deprecated
 pub fn NSEntityDescription::compound_indexes(Self) -> @Foundation.NSArray
 pub fn NSEntityDescription::conforms_to_protocol(@Foundation.NSObject) -> Bool
 pub fn NSEntityDescription::core_spotlight_display_name_expression(Self) -> @Foundation.NSExpression
@@ -1568,6 +1572,7 @@ pub fn NSEntityDescription::renaming_identifier(Self) -> String?
 pub fn NSEntityDescription::resolve_class_method(@Objc2Runtime.Sel) -> Bool
 pub fn NSEntityDescription::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
 pub fn NSEntityDescription::set_abstract(Self, Bool) -> Unit
+#deprecated
 pub fn NSEntityDescription::set_compound_indexes(Self, @Foundation.NSArray) -> Unit
 pub fn NSEntityDescription::set_core_spotlight_display_name_expression(Self, @Foundation.NSExpression) -> Unit
 pub fn NSEntityDescription::set_indexes(Self, @Foundation.NSArrayOf[NSFetchIndexDescription]) -> Unit
@@ -2624,6 +2629,7 @@ pub fn NSManagedObjectContext::from_object(@Objc2Runtime.Object) -> Self
 pub fn NSManagedObjectContext::has_changes(Self) -> Bool
 pub fn NSManagedObjectContext::hash() -> UInt64
 pub fn NSManagedObjectContext::hash_combine(Self, Hasher) -> Unit
+#deprecated
 pub fn NSManagedObjectContext::init(Self) -> Self
 pub fn NSManagedObjectContext::init_with_concurrency_type(Self, NSManagedObjectContextConcurrencyType) -> Self
 pub fn NSManagedObjectContext::initialize() -> Unit
@@ -2634,11 +2640,13 @@ pub fn NSManagedObjectContext::instances_respond_to_selector(@Objc2Runtime.Sel) 
 pub fn NSManagedObjectContext::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
 pub fn[S : @Foundation.ToNSString] NSManagedObjectContext::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
 pub fn NSManagedObjectContext::load() -> Unit
+#deprecated
 pub fn NSManagedObjectContext::lock(Self) -> Unit
 pub fn NSManagedObjectContext::merge_changes_from_context_did_save_notification(Self, @Foundation.NSNotification) -> Unit
 pub fn NSManagedObjectContext::merge_changes_from_remote_context_save(@Foundation.NSDictionary, into_contexts~ : @Foundation.NSArrayOf[Self]) -> Unit
 pub fn NSManagedObjectContext::merge_policy(Self) -> @Foundation.NSObject
 pub fn NSManagedObjectContext::name(Self) -> String?
+#deprecated
 pub fn NSManagedObjectContext::new() -> Self
 pub fn NSManagedObjectContext::new_with_concurrency_type(NSManagedObjectContextConcurrencyType) -> Self
 pub fn NSManagedObjectContext::not_equal(Self, Self) -> Bool
@@ -2688,9 +2696,11 @@ pub fn NSManagedObjectContext::superclass() -> @Objc2Runtime.Class
 pub fn NSManagedObjectContext::tap(Self, (Self) -> Unit) -> Self
 pub fn NSManagedObjectContext::to_string(Self) -> String
 pub fn NSManagedObjectContext::transaction_author(Self) -> String?
+#deprecated
 pub fn NSManagedObjectContext::try_lock(Self) -> Bool
 pub fn NSManagedObjectContext::undo(Self) -> Unit
 pub fn NSManagedObjectContext::undo_manager(Self) -> @Foundation.NSUndoManager?
+#deprecated
 pub fn NSManagedObjectContext::unlock(Self) -> Unit
 pub fn NSManagedObjectContext::updated_objects(Self) -> @Foundation.NSSetOf[NSManagedObject]
 pub fn NSManagedObjectContext::use_stored_accessor() -> Bool
@@ -4090,6 +4100,7 @@ pub fn NSPersistentStoreCoordinator::current_persistent_history_token_from_store
 pub fn NSPersistentStoreCoordinator::debug_description() -> String?
 pub fn NSPersistentStoreCoordinator::description() -> String?
 pub fn[S : @Foundation.ToNSString] NSPersistentStoreCoordinator::destroy_persistent_store_at_url(Self, @Foundation.NSURL, with_type~ : S, options? : @Foundation.NSDictionary) -> Unit raise @Objc2Runtime.CocoaError
+#deprecated
 pub fn NSPersistentStoreCoordinator::elements_derived_from_external_record_url(@Foundation.NSURL) -> @Foundation.NSDictionary
 pub fn NSPersistentStoreCoordinator::equal(Self, Self) -> Bool
 pub fn NSPersistentStoreCoordinator::execute_request(Self, NSPersistentStoreRequest, with_context~ : NSManagedObjectContext) -> @Foundation.NSObject raise @Objc2Runtime.CocoaError
@@ -4098,6 +4109,7 @@ pub fn NSPersistentStoreCoordinator::finish_deferred_lightweight_migration_task(
 pub fn NSPersistentStoreCoordinator::from_object(@Objc2Runtime.Object) -> Self
 pub fn NSPersistentStoreCoordinator::hash() -> UInt64
 pub fn NSPersistentStoreCoordinator::hash_combine(Self, Hasher) -> Unit
+#deprecated
 pub fn[S : @Foundation.ToNSString] NSPersistentStoreCoordinator::import_store_with_identifier(Self, @Foundation.NSString?, from_external_records_directory~ : @Foundation.NSURL, to_url~ : @Foundation.NSURL, options~ : @Foundation.NSDictionary?, with_type~ : S) -> NSPersistentStore raise @Objc2Runtime.CocoaError
 pub fn NSPersistentStoreCoordinator::init(Self) -> Self
 pub fn NSPersistentStoreCoordinator::init_with_managed_object_model(Self, NSManagedObjectModel) -> Self
@@ -4107,13 +4119,16 @@ pub fn NSPersistentStoreCoordinator::instances_respond_to_selector(@Objc2Runtime
 pub fn NSPersistentStoreCoordinator::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
 pub fn[S : @Foundation.ToNSString] NSPersistentStoreCoordinator::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
 pub fn NSPersistentStoreCoordinator::load() -> Unit
+#deprecated
 pub fn NSPersistentStoreCoordinator::lock(Self) -> Unit
 pub fn NSPersistentStoreCoordinator::managed_object_id_for_uri_representation(Self, @Foundation.NSURL) -> NSManagedObjectID?
 pub fn NSPersistentStoreCoordinator::managed_object_id_from_utf8_string(Self, Bytes, length~ : UInt64) -> NSManagedObjectID
 pub fn NSPersistentStoreCoordinator::managed_object_model(Self) -> NSManagedObjectModel
 pub fn NSPersistentStoreCoordinator::metadata_for_persistent_store(Self, NSPersistentStore) -> @Foundation.NSDictionaryOf[@Foundation.NSString, @Foundation.NSObject]
 pub fn[S : @Foundation.ToNSString] NSPersistentStoreCoordinator::metadata_for_persistent_store_of_type(S, url~ : @Foundation.NSURL, options? : @Foundation.NSDictionary) -> @Foundation.NSDictionaryOf[@Foundation.NSString, @Foundation.NSObject] raise @Objc2Runtime.CocoaError
+#deprecated
 pub fn NSPersistentStoreCoordinator::metadata_for_persistent_store_of_type_url(@Foundation.NSString?, @Foundation.NSURL) -> @Foundation.NSDictionaryOf[@Foundation.NSString, @Foundation.NSObject] raise @Objc2Runtime.CocoaError
+#deprecated
 pub fn NSPersistentStoreCoordinator::metadata_for_persistent_store_with_url(@Foundation.NSURL) -> @Foundation.NSDictionary raise @Objc2Runtime.CocoaError
 pub fn[S : @Foundation.ToNSString] NSPersistentStoreCoordinator::migrate_persistent_store(Self, NSPersistentStore, to_url~ : @Foundation.NSURL, options~ : @Foundation.NSDictionary?, with_type~ : S) -> NSPersistentStore raise @Objc2Runtime.CocoaError
 pub fn NSPersistentStoreCoordinator::name(Self) -> String?
@@ -4131,6 +4146,7 @@ pub fn NSPersistentStoreCoordinator::persistent_stores(Self) -> @Foundation.NSAr
 pub fn[S : @Foundation.ToNSString] NSPersistentStoreCoordinator::register_store_class(@Objc2Runtime.Class, for_store_type~ : S) -> Unit
 pub fn NSPersistentStoreCoordinator::registered_store_types() -> @Foundation.NSDictionaryOf[@Foundation.NSString, @Foundation.NSValue]
 pub fn NSPersistentStoreCoordinator::remove_persistent_store(Self, NSPersistentStore) -> Unit raise @Objc2Runtime.CocoaError
+#deprecated
 pub fn NSPersistentStoreCoordinator::remove_ubiquitous_content_and_persistent_store_at_url(@Foundation.NSURL, options? : @Foundation.NSDictionary) -> Unit raise @Objc2Runtime.CocoaError
 pub fn[S : @Foundation.ToNSString] NSPersistentStoreCoordinator::replace_persistent_store_at_url(Self, @Foundation.NSURL, destination_options~ : @Foundation.NSDictionary?, with_persistent_store_from_url~ : @Foundation.NSURL, source_options~ : @Foundation.NSDictionary?, store_type~ : S) -> Unit raise @Objc2Runtime.CocoaError
 pub fn NSPersistentStoreCoordinator::resolve_class_method(@Objc2Runtime.Sel) -> Bool
@@ -4138,6 +4154,7 @@ pub fn NSPersistentStoreCoordinator::resolve_instance_method(@Objc2Runtime.Sel) 
 pub fn[S : @Foundation.ToNSString] NSPersistentStoreCoordinator::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
 pub fn NSPersistentStoreCoordinator::set_metadata(Self, @Foundation.NSDictionary?, for_persistent_store~ : NSPersistentStore) -> Unit
 pub fn[S : @Foundation.ToNSString] NSPersistentStoreCoordinator::set_metadata_for_persistent_store_of_type(@Foundation.NSDictionary?, S, url~ : @Foundation.NSURL, options? : @Foundation.NSDictionary) -> Unit raise @Objc2Runtime.CocoaError
+#deprecated
 pub fn NSPersistentStoreCoordinator::set_metadata_for_persistent_store_of_type_url(@Foundation.NSDictionary?, @Foundation.NSString?, @Foundation.NSURL) -> Unit raise @Objc2Runtime.CocoaError
 pub fn NSPersistentStoreCoordinator::set_name(Self, @Foundation.NSString?) -> Unit
 pub fn NSPersistentStoreCoordinator::set_url(Self, @Foundation.NSURL, for_persistent_store~ : NSPersistentStore) -> Bool
@@ -4146,7 +4163,9 @@ pub fn NSPersistentStoreCoordinator::static_class() -> @Objc2Runtime.Class?
 pub fn NSPersistentStoreCoordinator::superclass() -> @Objc2Runtime.Class
 pub fn NSPersistentStoreCoordinator::tap(Self, (Self) -> Unit) -> Self
 pub fn NSPersistentStoreCoordinator::to_string(Self) -> String
+#deprecated
 pub fn NSPersistentStoreCoordinator::try_lock(Self) -> Bool
+#deprecated
 pub fn NSPersistentStoreCoordinator::unlock(Self) -> Unit
 pub fn NSPersistentStoreCoordinator::url_for_persistent_store(Self, NSPersistentStore) -> @Foundation.NSURL
 pub fn NSPersistentStoreCoordinator::use_stored_accessor() -> Bool
@@ -4404,9 +4423,11 @@ pub fn NSPropertyDescription::init(Self) -> Self
 pub fn NSPropertyDescription::initialize() -> Unit
 pub fn NSPropertyDescription::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> @Foundation.NSMethodSignature?
 pub fn NSPropertyDescription::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
+#deprecated
 pub fn NSPropertyDescription::is_indexed(Self) -> Bool
 pub fn NSPropertyDescription::is_indexed_by_spotlight(Self) -> Bool
 pub fn NSPropertyDescription::is_optional(Self) -> Bool
+#deprecated
 pub fn NSPropertyDescription::is_stored_in_external_record(Self) -> Bool
 pub fn NSPropertyDescription::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
 pub fn NSPropertyDescription::is_transient(Self) -> Bool
@@ -4419,12 +4440,14 @@ pub fn NSPropertyDescription::output(Self, &Logger) -> Unit
 pub fn NSPropertyDescription::renaming_identifier(Self) -> String?
 pub fn NSPropertyDescription::resolve_class_method(@Objc2Runtime.Sel) -> Bool
 pub fn NSPropertyDescription::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
+#deprecated
 pub fn NSPropertyDescription::set_indexed(Self, Bool) -> Unit
 pub fn NSPropertyDescription::set_indexed_by_spotlight(Self, Bool) -> Unit
 pub fn[S : @Foundation.ToNSString] NSPropertyDescription::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
 pub fn[S : @Foundation.ToNSString] NSPropertyDescription::set_name(Self, S) -> Unit
 pub fn NSPropertyDescription::set_optional(Self, Bool) -> Unit
 pub fn NSPropertyDescription::set_renaming_identifier(Self, @Foundation.NSString?) -> Unit
+#deprecated
 pub fn NSPropertyDescription::set_stored_in_external_record(Self, Bool) -> Unit
 pub fn NSPropertyDescription::set_transient(Self, Bool) -> Unit
 pub fn NSPropertyDescription::set_user_info(Self, @Foundation.NSDictionary?) -> Unit
