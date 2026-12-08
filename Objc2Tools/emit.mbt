@@ -1663,12 +1663,44 @@ fn named_opaque_bare(ty : TypeIr) -> String? {
 }
 
 ///|
+/// `es_client_t * _Nonnull` where `es_client_t` is a `typedef struct
+/// es_client_s es_client_t` over an incomplete struct: the caller only
+/// ever holds the pointer, so it is the same named opaque as a pointer
+/// typedef (`EsClient`). Only lower-case `snake_t` names, one `*`.
+fn snake_struct_typedef_ptr(spelling : String) -> String? {
+  let mut s = spelling
+  for
+    q in [
+      "_Nonnull", "_Nullable", "_Null_unspecified", "__nonnull", "__nullable", "const ",
+      "struct ",
+    ] {
+    s = s.replace_all(old=q, new="")
+  }
+  let s = s.replace_all(old=" ", new="")
+  if !s.has_suffix("*") {
+    return None
+  }
+  let base = s[:s.length() - 1].to_owned()
+  if base.is_empty() || base.contains("*") || !base.has_suffix("_t") {
+    return None
+  }
+  let c0 = base.to_array()[0]
+  if c0 < 'a' || c0 > 'z' {
+    return None
+  }
+  Some(base)
+}
+
+///|
 /// Plain C struct-pointer typedef without a `Ref` suffix over an empty
 /// struct (`CGLContextObj` = `^{_CGLContextObject=}`, `cp_drawable_t` =
 /// `^{cp_drawable_s=}`): a named opaque, not `CFType`. `snake_t` names
 /// become PascalCase (`CpDrawable`). The `CF*` family stays `CFType`.
 fn typedef_opaque_name(spelling : String) -> String? {
-  let s = spelling.trim().to_owned()
+  let s = match snake_struct_typedef_ptr(spelling) {
+    Some(base) => base
+    None => spelling.trim().to_owned()
+  }
   if s.is_empty() || s.has_prefix("CF") {
     return None
   }
@@ -2473,6 +2505,27 @@ fn camel_words(s : String) -> Array[String] {
 /// `ReadOnly`, `PHASESpatialPipelineFlagEarlyReflections` /
 /// `PHASESpatialPipelineFlags` → `EarlyReflections`).
 fn options_case_rest(raw : String, group : String) -> String {
+  // Renamed snake groups (`nw_connection_state_t` → `NwConnectionState`):
+  // strip the snake prefix (`nw_connection_state_ready` → `ready`,
+  // `ES_RETURN_SUCCESS` → `SUCCESS`).
+  if raw.contains("_") && renamed_enum_groups.val.contains(group) {
+    let rw = raw.to_lower().split("_").map(fn(v) { v.to_owned() }).collect()
+    let gw = camel_to_snake(group)
+      .split("_")
+      .map(fn(v) { v.to_owned() })
+      .collect()
+    let mut n = 0
+    while n < rw.length() - 1 && n < gw.length() && rw[n] == gw[n] {
+      n = n + 1
+    }
+    if n > 0 {
+      let rest = rw[n:].to_owned().join("_")
+      let c0 = rest.to_array()
+      if c0.length() > 0 && c0[0] >= 'a' && c0[0] <= 'z' {
+        return rest
+      }
+    }
+  }
   let mut words = camel_words(raw)
   let gw = camel_words(group)
   if words.length() > 1 && words[0] == "k" && (gw.length() == 0 || gw[0] != "k") {
@@ -2503,7 +2556,52 @@ fn options_type_name(ty : TypeIr) -> String? {
   } else {
     ty.spelling
   }
-  option_groups.val.get(spell)
+  match option_groups.val.get(spell) {
+    Some(g) => Some(g)
+    None =>
+      match snake_group_pascal(spell) {
+        Some(p) => option_groups.val.get(p)
+        None => None
+      }
+  }
+}
+
+///|
+/// Groups `snake_group_pascal` renamed (`TranslationConfig::apply`).
+let renamed_enum_groups : Ref[Set[String]] = { val: Set([]), }
+
+///|
+/// MoonBit name of a lower-case C enum typedef (`nw_connection_state_t` →
+/// `NwConnectionState`, `es_return_t` → `EsReturn`), so plain-C enums get
+/// the same newtype / `Bitflags` treatment as `NS_ENUM`s. `None` for
+/// names that are already upper-case or have no `_`.
+pub fn snake_group_pascal(s : String) -> String? {
+  let chars = s.to_array()
+  if chars.length() < 3 || chars[0] < 'a' || chars[0] > 'z' || !s.contains("_") {
+    return None
+  }
+  if !chars.iter().all(is_ident_cont) {
+    return None
+  }
+  let base = if s.has_suffix("_t") { s[:s.length() - 2].to_owned() } else { s }
+  let buf = StringBuilder()
+  let mut up = true
+  for c in base {
+    if c == '_' {
+      up = true
+    } else if up {
+      buf.write_char(c.to_ascii_uppercase())
+      up = false
+    } else {
+      buf.write_char(c)
+    }
+  }
+  let out = buf.to_string()
+  if out.length() >= 3 {
+    Some(out)
+  } else {
+    None
+  }
 }
 
 ///|
@@ -2700,6 +2798,7 @@ fn is_mbt_reserved(name : String) -> Bool {
     | "inherit"
     | "override"
     | "super"
+    | "virtual"
     | "volatile" => true
     _ => false
   }
@@ -4167,6 +4266,12 @@ fn enum_type_name(ty : TypeIr, ffi_ty : String) -> (String, String)? {
   }
   if spell.has_prefix("enum ") {
     spell = spell[5:].to_owned()
+  }
+  if !enum_groups.val.contains(spell) {
+    match snake_group_pascal(spell) {
+      Some(p) => spell = p
+      None => ()
+    }
   }
   match enum_groups.val.get(spell) {
     Some(t) => Some((t, ffi_ty))

@@ -1032,13 +1032,13 @@ pub fn bnns_apply_multihead_attention(@Objc2Runtime.Ptr, UInt64, @Objc2Runtime.P
 
 pub fn bnns_apply_multihead_attention_backward(@Objc2Runtime.Ptr, UInt64, @Objc2Runtime.Ptr, UInt64, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr, UInt64, @Objc2Runtime.Ptr, UInt64, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr, UInt64, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr, UInt64, @Objc2Runtime.Ptr, UInt64, @Objc2Runtime.Ptr, @ref.Ref[UInt64]?, @Objc2Runtime.Ptr) -> Int32
 
-pub fn bnns_arithmetic_filter_apply_backward_batch(@Objc2Runtime.Ptr, UInt64, UInt64, @Objc2Runtime.Ptr, Bytes, Bytes, @Objc2Runtime.Ptr, UInt64, @Objc2Runtime.Ptr, UInt64) -> @Objc2Runtime.CFType
+pub fn bnns_arithmetic_filter_apply_backward_batch(@Objc2Runtime.Ptr, UInt64, UInt64, @Objc2Runtime.Ptr, Bytes, @Objc2Runtime.Ptr, Bytes, @Objc2Runtime.Ptr, UInt64, @Objc2Runtime.Ptr, UInt64) -> Int32
 
 pub fn bnns_arithmetic_filter_apply_batch(@Objc2Runtime.Ptr, UInt64, UInt64, @Objc2Runtime.Ptr, Bytes, Bytes, UInt64) -> Int32
 
 pub fn bnns_band_part(Int32, Int32, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> Int32
 
-pub fn bnns_clip_by_global_norm(@Objc2Runtime.Ptr, UInt64, Double, Double) -> @Objc2Runtime.CFType
+pub fn bnns_clip_by_global_norm(@Objc2Runtime.Ptr, @Objc2Runtime.Ptr, UInt64, Double, Double) -> Int32
 
 pub fn bnns_clip_by_norm(@Objc2Runtime.Ptr, @Objc2Runtime.Ptr, Double, UInt32) -> Int32
 
@@ -1155,7 +1155,7 @@ pub fn bnns_filter_destroy(@Objc2Runtime.Ptr) -> Unit
 
 pub fn bnns_fused_filter_apply_backward_batch(@Objc2Runtime.Ptr, UInt64, @Objc2Runtime.Ptr, UInt64, @Objc2Runtime.Ptr, UInt64, @Objc2Runtime.Ptr, UInt64, @Objc2Runtime.Ptr, UInt64) -> @Objc2Runtime.CFType
 
-pub fn bnns_fused_filter_apply_backward_multi_input_batch(@Objc2Runtime.Ptr, UInt64, UInt64, @Objc2Runtime.Ptr, Bytes, Bytes, @Objc2Runtime.Ptr, UInt64, @Objc2Runtime.Ptr, UInt64) -> (@Objc2Runtime.CFType, @Objc2Runtime.CFType)
+pub fn bnns_fused_filter_apply_backward_multi_input_batch(@Objc2Runtime.Ptr, UInt64, UInt64, @Objc2Runtime.Ptr, Bytes, @Objc2Runtime.Ptr, Bytes, @Objc2Runtime.Ptr, UInt64, @Objc2Runtime.Ptr, UInt64) -> @Objc2Runtime.CFType
 
 pub fn bnns_fused_filter_apply_batch(@Objc2Runtime.Ptr, UInt64, @Objc2Runtime.Ptr, UInt64, Bytes, UInt64, Bool) -> Int32
 
@@ -1397,7 +1397,7 @@ pub fn bnns_normalization_filter_apply_backward_batch(@Objc2Runtime.Ptr, UInt64,
 
 pub fn bnns_normalization_filter_apply_batch(@Objc2Runtime.Ptr, UInt64, @Objc2Runtime.Ptr, UInt64, Bytes, UInt64, Bool) -> Int32
 
-pub fn bnns_optimizer_step(BNNSOptimizerFunction, @Objc2Runtime.Ptr, UInt64, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> (@Objc2Runtime.CFType, @Objc2Runtime.CFType)
+pub fn bnns_optimizer_step(BNNSOptimizerFunction, @Objc2Runtime.Ptr, UInt64, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> Int32
 
 pub fn bnns_permute_filter_apply_backward_batch(@Objc2Runtime.Ptr, UInt64, @Objc2Runtime.Ptr, UInt64, @Objc2Runtime.Ptr, UInt64) -> Int32
 
@@ -4809,7 +4809,7 @@ pub fn null_vdspdftsetupd() -> VDSPDFTSetupD
 
 pub fn null_vimagemultidimensionaltable() -> VImageMultidimensionalTable
 
-pub fn quadrature_integrate(@Objc2Runtime.Ptr, Double, Double, @Objc2Runtime.Ptr, @ref.Ref[Int32]?, Bytes, UInt64, @Objc2Runtime.Ptr) -> Double
+pub fn quadrature_integrate(@Objc2Runtime.Ptr, Double, Double, @Objc2Runtime.Ptr, @ref.Ref[QuadratureStatus]?, Bytes, UInt64, @Objc2Runtime.Ptr) -> Double
 
 #deprecated
 pub fn sasum_(FixedArray[Int32], FixedArray[Float], FixedArray[Int32]) -> Double
@@ -5606,53 +5606,53 @@ pub fn sormrz_(Bytes, Bytes, @ref.Ref[Int32], @ref.Ref[Int32], @ref.Ref[Int32], 
 #deprecated
 pub fn sormtr_(Bytes, Bytes, Bytes, @ref.Ref[Int32], @ref.Ref[Int32], @ref.Ref[Double], @ref.Ref[Int32], @ref.Ref[Double], @ref.Ref[Double], @ref.Ref[Int32], @ref.Ref[Double], @ref.Ref[Int32], @ref.Ref[Int32]) -> Int32
 
-pub fn sparse_commit(@Objc2Runtime.Ptr) -> Int32
+pub fn sparse_commit(@Objc2Runtime.Ptr) -> SparseStatus
 
-pub fn sparse_elementwise_norm_double(SparseMatrixDouble, Int32) -> Double
+pub fn sparse_elementwise_norm_double(SparseMatrixDouble, SparseNorm) -> Double
 
-pub fn sparse_elementwise_norm_double_complex(SparseMatrixDoubleComplex, Int32) -> Double raise @Objc2Runtime.CocoaError
+pub fn sparse_elementwise_norm_double_complex(SparseMatrixDoubleComplex, SparseNorm) -> Double raise @Objc2Runtime.CocoaError
 
 pub fn sparse_elementwise_norm_double_complex_available() -> Bool
 
-pub fn sparse_elementwise_norm_float(SparseMatrixFloat, Int32) -> Double
+pub fn sparse_elementwise_norm_float(SparseMatrixFloat, SparseNorm) -> Double
 
-pub fn sparse_elementwise_norm_float_complex(SparseMatrixFloatComplex, Int32) -> Double raise @Objc2Runtime.CocoaError
+pub fn sparse_elementwise_norm_float_complex(SparseMatrixFloatComplex, SparseNorm) -> Double raise @Objc2Runtime.CocoaError
 
 pub fn sparse_elementwise_norm_float_complex_available() -> Bool
 
-pub fn sparse_extract_block_double(SparseMatrixDouble, Int64, Int64, UInt64, UInt64, @ref.Ref[Double]) -> Int32
+pub fn sparse_extract_block_double(SparseMatrixDouble, Int64, Int64, UInt64, UInt64, @ref.Ref[Double]) -> SparseStatus
 
-pub fn sparse_extract_block_double_complex(SparseMatrixDoubleComplex, Int64, Int64, UInt64, UInt64, @Objc2Runtime.Ptr) -> Int32 raise @Objc2Runtime.CocoaError
+pub fn sparse_extract_block_double_complex(SparseMatrixDoubleComplex, Int64, Int64, UInt64, UInt64, @Objc2Runtime.Ptr) -> SparseStatus raise @Objc2Runtime.CocoaError
 
 pub fn sparse_extract_block_double_complex_available() -> Bool
 
-pub fn sparse_extract_block_float(SparseMatrixFloat, Int64, Int64, UInt64, UInt64, @ref.Ref[Double]) -> Int32
+pub fn sparse_extract_block_float(SparseMatrixFloat, Int64, Int64, UInt64, UInt64, @ref.Ref[Double]) -> SparseStatus
 
-pub fn sparse_extract_block_float_complex(SparseMatrixFloatComplex, Int64, Int64, UInt64, UInt64, @Objc2Runtime.Ptr) -> Int32 raise @Objc2Runtime.CocoaError
+pub fn sparse_extract_block_float_complex(SparseMatrixFloatComplex, Int64, Int64, UInt64, UInt64, @Objc2Runtime.Ptr) -> SparseStatus raise @Objc2Runtime.CocoaError
 
 pub fn sparse_extract_block_float_complex_available() -> Bool
 
-pub fn sparse_extract_sparse_column_double(SparseMatrixDouble, Int64, Int64, @ref.Ref[Int64], UInt64) -> (Int32, Double, Int64)
+pub fn sparse_extract_sparse_column_double(SparseMatrixDouble, Int64, Int64, @ref.Ref[Int64], UInt64) -> (SparseStatus, Double, Int64)
 
-pub fn sparse_extract_sparse_column_double_complex(SparseMatrixDoubleComplex, Int64, Int64, @ref.Ref[Int64], UInt64, @Objc2Runtime.Ptr, @ref.Ref[Int64]) -> Int32 raise @Objc2Runtime.CocoaError
+pub fn sparse_extract_sparse_column_double_complex(SparseMatrixDoubleComplex, Int64, Int64, @ref.Ref[Int64], UInt64, @Objc2Runtime.Ptr, @ref.Ref[Int64]) -> SparseStatus raise @Objc2Runtime.CocoaError
 
 pub fn sparse_extract_sparse_column_double_complex_available() -> Bool
 
-pub fn sparse_extract_sparse_column_float(SparseMatrixFloat, Int64, Int64, @ref.Ref[Int64], UInt64) -> (Int32, Double, Int64)
+pub fn sparse_extract_sparse_column_float(SparseMatrixFloat, Int64, Int64, @ref.Ref[Int64], UInt64) -> (SparseStatus, Double, Int64)
 
-pub fn sparse_extract_sparse_column_float_complex(SparseMatrixFloatComplex, Int64, Int64, @ref.Ref[Int64], UInt64, @Objc2Runtime.Ptr, @ref.Ref[Int64]) -> Int32 raise @Objc2Runtime.CocoaError
+pub fn sparse_extract_sparse_column_float_complex(SparseMatrixFloatComplex, Int64, Int64, @ref.Ref[Int64], UInt64, @Objc2Runtime.Ptr, @ref.Ref[Int64]) -> SparseStatus raise @Objc2Runtime.CocoaError
 
 pub fn sparse_extract_sparse_column_float_complex_available() -> Bool
 
-pub fn sparse_extract_sparse_row_double(SparseMatrixDouble, Int64, Int64, @ref.Ref[Int64], UInt64) -> (Int32, Double, Int64)
+pub fn sparse_extract_sparse_row_double(SparseMatrixDouble, Int64, Int64, @ref.Ref[Int64], UInt64) -> (SparseStatus, Double, Int64)
 
-pub fn sparse_extract_sparse_row_double_complex(SparseMatrixDoubleComplex, Int64, Int64, @ref.Ref[Int64], UInt64, @Objc2Runtime.Ptr, @ref.Ref[Int64]) -> Int32 raise @Objc2Runtime.CocoaError
+pub fn sparse_extract_sparse_row_double_complex(SparseMatrixDoubleComplex, Int64, Int64, @ref.Ref[Int64], UInt64, @Objc2Runtime.Ptr, @ref.Ref[Int64]) -> SparseStatus raise @Objc2Runtime.CocoaError
 
 pub fn sparse_extract_sparse_row_double_complex_available() -> Bool
 
-pub fn sparse_extract_sparse_row_float(SparseMatrixFloat, Int64, Int64, @ref.Ref[Int64], UInt64) -> (Int32, Double, Int64)
+pub fn sparse_extract_sparse_row_float(SparseMatrixFloat, Int64, Int64, @ref.Ref[Int64], UInt64) -> (SparseStatus, Double, Int64)
 
-pub fn sparse_extract_sparse_row_float_complex(SparseMatrixFloatComplex, Int64, Int64, @ref.Ref[Int64], UInt64, @Objc2Runtime.Ptr, @ref.Ref[Int64]) -> Int32 raise @Objc2Runtime.CocoaError
+pub fn sparse_extract_sparse_row_float_complex(SparseMatrixFloatComplex, Int64, Int64, @ref.Ref[Int64], UInt64, @Objc2Runtime.Ptr, @ref.Ref[Int64]) -> SparseStatus raise @Objc2Runtime.CocoaError
 
 pub fn sparse_extract_sparse_row_float_complex_available() -> Bool
 
@@ -5670,7 +5670,7 @@ pub fn sparse_get_matrix_number_of_columns(@Objc2Runtime.Ptr) -> UInt64
 
 pub fn sparse_get_matrix_number_of_rows(@Objc2Runtime.Ptr) -> UInt64
 
-pub fn sparse_get_matrix_property(@Objc2Runtime.Ptr, Int32) -> Int64
+pub fn sparse_get_matrix_property(@Objc2Runtime.Ptr, SparseMatrixProperty) -> Int64
 
 pub fn sparse_get_vector_nonzero_count_double(UInt64, FixedArray[Double], Int64) -> Int64
 
@@ -5692,55 +5692,55 @@ pub fn sparse_inner_product_sparse_double(UInt64, UInt64, FixedArray[Double], Fi
 
 pub fn sparse_inner_product_sparse_float(UInt64, UInt64, FixedArray[Float], FixedArray[Int64], FixedArray[Float], FixedArray[Int64]) -> Float
 
-pub fn sparse_insert_block_double(SparseMatrixDouble, ArrayView[Double], UInt64, UInt64, Int64, Int64) -> Int32
+pub fn sparse_insert_block_double(SparseMatrixDouble, ArrayView[Double], UInt64, UInt64, Int64, Int64) -> SparseStatus
 
-pub fn sparse_insert_block_double_complex(SparseMatrixDoubleComplex, @Objc2Runtime.Ptr, UInt64, UInt64, Int64, Int64) -> Int32 raise @Objc2Runtime.CocoaError
+pub fn sparse_insert_block_double_complex(SparseMatrixDoubleComplex, @Objc2Runtime.Ptr, UInt64, UInt64, Int64, Int64) -> SparseStatus raise @Objc2Runtime.CocoaError
 
 pub fn sparse_insert_block_double_complex_available() -> Bool
 
-pub fn sparse_insert_block_float(SparseMatrixFloat, ArrayView[Double], UInt64, UInt64, Int64, Int64) -> Int32
+pub fn sparse_insert_block_float(SparseMatrixFloat, ArrayView[Double], UInt64, UInt64, Int64, Int64) -> SparseStatus
 
-pub fn sparse_insert_block_float_complex(SparseMatrixFloatComplex, @Objc2Runtime.Ptr, UInt64, UInt64, Int64, Int64) -> Int32 raise @Objc2Runtime.CocoaError
+pub fn sparse_insert_block_float_complex(SparseMatrixFloatComplex, @Objc2Runtime.Ptr, UInt64, UInt64, Int64, Int64) -> SparseStatus raise @Objc2Runtime.CocoaError
 
 pub fn sparse_insert_block_float_complex_available() -> Bool
 
-pub fn sparse_insert_col_double(SparseMatrixDouble, Int64, UInt64, ArrayView[Double], Bytes) -> Int32
+pub fn sparse_insert_col_double(SparseMatrixDouble, Int64, UInt64, ArrayView[Double], Bytes) -> SparseStatus
 
-pub fn sparse_insert_col_double_complex(SparseMatrixDoubleComplex, Int64, UInt64, @Objc2Runtime.Ptr, Bytes) -> Int32 raise @Objc2Runtime.CocoaError
+pub fn sparse_insert_col_double_complex(SparseMatrixDoubleComplex, Int64, UInt64, @Objc2Runtime.Ptr, Bytes) -> SparseStatus raise @Objc2Runtime.CocoaError
 
 pub fn sparse_insert_col_double_complex_available() -> Bool
 
-pub fn sparse_insert_col_float(SparseMatrixFloat, Int64, UInt64, ArrayView[Double], Bytes) -> Int32
+pub fn sparse_insert_col_float(SparseMatrixFloat, Int64, UInt64, ArrayView[Double], Bytes) -> SparseStatus
 
-pub fn sparse_insert_col_float_complex(SparseMatrixFloatComplex, Int64, UInt64, @Objc2Runtime.Ptr, Bytes) -> Int32 raise @Objc2Runtime.CocoaError
+pub fn sparse_insert_col_float_complex(SparseMatrixFloatComplex, Int64, UInt64, @Objc2Runtime.Ptr, Bytes) -> SparseStatus raise @Objc2Runtime.CocoaError
 
 pub fn sparse_insert_col_float_complex_available() -> Bool
 
-pub fn sparse_insert_entries_double(SparseMatrixDouble, UInt64, ArrayView[Double], Bytes, Bytes) -> Int32
+pub fn sparse_insert_entries_double(SparseMatrixDouble, UInt64, ArrayView[Double], Bytes, Bytes) -> SparseStatus
 
-pub fn sparse_insert_entries_double_complex(SparseMatrixDoubleComplex, UInt64, @Objc2Runtime.Ptr, Bytes, Bytes) -> Int32 raise @Objc2Runtime.CocoaError
+pub fn sparse_insert_entries_double_complex(SparseMatrixDoubleComplex, UInt64, @Objc2Runtime.Ptr, Bytes, Bytes) -> SparseStatus raise @Objc2Runtime.CocoaError
 
 pub fn sparse_insert_entries_double_complex_available() -> Bool
 
-pub fn sparse_insert_entries_float(SparseMatrixFloat, UInt64, ArrayView[Double], Bytes, Bytes) -> Int32
+pub fn sparse_insert_entries_float(SparseMatrixFloat, UInt64, ArrayView[Double], Bytes, Bytes) -> SparseStatus
 
-pub fn sparse_insert_entries_float_complex(SparseMatrixFloatComplex, UInt64, @Objc2Runtime.Ptr, Bytes, Bytes) -> Int32 raise @Objc2Runtime.CocoaError
+pub fn sparse_insert_entries_float_complex(SparseMatrixFloatComplex, UInt64, @Objc2Runtime.Ptr, Bytes, Bytes) -> SparseStatus raise @Objc2Runtime.CocoaError
 
 pub fn sparse_insert_entries_float_complex_available() -> Bool
 
-pub fn sparse_insert_entry_double(SparseMatrixDouble, Double, Int64, Int64) -> Int32
+pub fn sparse_insert_entry_double(SparseMatrixDouble, Double, Int64, Int64) -> SparseStatus
 
-pub fn sparse_insert_entry_float(SparseMatrixFloat, Double, Int64, Int64) -> Int32
+pub fn sparse_insert_entry_float(SparseMatrixFloat, Double, Int64, Int64) -> SparseStatus
 
-pub fn sparse_insert_row_double(SparseMatrixDouble, Int64, UInt64, ArrayView[Double], Bytes) -> Int32
+pub fn sparse_insert_row_double(SparseMatrixDouble, Int64, UInt64, ArrayView[Double], Bytes) -> SparseStatus
 
-pub fn sparse_insert_row_double_complex(SparseMatrixDoubleComplex, Int64, UInt64, @Objc2Runtime.Ptr, Bytes) -> Int32 raise @Objc2Runtime.CocoaError
+pub fn sparse_insert_row_double_complex(SparseMatrixDoubleComplex, Int64, UInt64, @Objc2Runtime.Ptr, Bytes) -> SparseStatus raise @Objc2Runtime.CocoaError
 
 pub fn sparse_insert_row_double_complex_available() -> Bool
 
-pub fn sparse_insert_row_float(SparseMatrixFloat, Int64, UInt64, ArrayView[Double], Bytes) -> Int32
+pub fn sparse_insert_row_float(SparseMatrixFloat, Int64, UInt64, ArrayView[Double], Bytes) -> SparseStatus
 
-pub fn sparse_insert_row_float_complex(SparseMatrixFloatComplex, Int64, UInt64, @Objc2Runtime.Ptr, Bytes) -> Int32 raise @Objc2Runtime.CocoaError
+pub fn sparse_insert_row_float_complex(SparseMatrixFloatComplex, Int64, UInt64, @Objc2Runtime.Ptr, Bytes) -> SparseStatus raise @Objc2Runtime.CocoaError
 
 pub fn sparse_insert_row_float_complex_available() -> Bool
 
@@ -5768,23 +5768,23 @@ pub fn sparse_matrix_create_float_complex(UInt64, UInt64) -> SparseMatrixFloatCo
 
 pub fn sparse_matrix_create_float_complex_available() -> Bool
 
-pub fn sparse_matrix_destroy(@Objc2Runtime.Ptr) -> Int32
+pub fn sparse_matrix_destroy(@Objc2Runtime.Ptr) -> SparseStatus
 
-pub fn sparse_matrix_product_dense_double(CBLAS_ORDER, CBLAS_TRANSPOSE, UInt64, Double, SparseMatrixDouble, ArrayView[Double], UInt64, @ref.Ref[Double], UInt64) -> Int32
+pub fn sparse_matrix_product_dense_double(CBLAS_ORDER, CBLAS_TRANSPOSE, UInt64, Double, SparseMatrixDouble, ArrayView[Double], UInt64, @ref.Ref[Double], UInt64) -> SparseStatus
 
-pub fn sparse_matrix_product_dense_float(CBLAS_ORDER, CBLAS_TRANSPOSE, UInt64, Double, SparseMatrixFloat, ArrayView[Double], UInt64, @ref.Ref[Double], UInt64) -> Int32
+pub fn sparse_matrix_product_dense_float(CBLAS_ORDER, CBLAS_TRANSPOSE, UInt64, Double, SparseMatrixFloat, ArrayView[Double], UInt64, @ref.Ref[Double], UInt64) -> SparseStatus
 
-pub fn sparse_matrix_product_sparse_double(CBLAS_ORDER, CBLAS_TRANSPOSE, Double, SparseMatrixDouble, SparseMatrixDouble, @ref.Ref[Double], UInt64) -> Int32
+pub fn sparse_matrix_product_sparse_double(CBLAS_ORDER, CBLAS_TRANSPOSE, Double, SparseMatrixDouble, SparseMatrixDouble, @ref.Ref[Double], UInt64) -> SparseStatus
 
-pub fn sparse_matrix_product_sparse_float(CBLAS_ORDER, CBLAS_TRANSPOSE, Double, SparseMatrixFloat, SparseMatrixFloat, @ref.Ref[Double], UInt64) -> Int32
+pub fn sparse_matrix_product_sparse_float(CBLAS_ORDER, CBLAS_TRANSPOSE, Double, SparseMatrixFloat, SparseMatrixFloat, @ref.Ref[Double], UInt64) -> SparseStatus
 
 pub fn sparse_matrix_trace_double(SparseMatrixDouble, Int64) -> Double
 
 pub fn sparse_matrix_trace_float(SparseMatrixFloat, Int64) -> Double
 
-pub fn sparse_matrix_triangular_solve_dense_double(CBLAS_ORDER, CBLAS_TRANSPOSE, UInt64, Double, SparseMatrixDouble, @ref.Ref[Double], UInt64) -> Int32
+pub fn sparse_matrix_triangular_solve_dense_double(CBLAS_ORDER, CBLAS_TRANSPOSE, UInt64, Double, SparseMatrixDouble, @ref.Ref[Double], UInt64) -> SparseStatus
 
-pub fn sparse_matrix_triangular_solve_dense_float(CBLAS_ORDER, CBLAS_TRANSPOSE, UInt64, Double, SparseMatrixFloat, @ref.Ref[Double], UInt64) -> Int32
+pub fn sparse_matrix_triangular_solve_dense_float(CBLAS_ORDER, CBLAS_TRANSPOSE, UInt64, Double, SparseMatrixFloat, @ref.Ref[Double], UInt64) -> SparseStatus
 
 pub fn sparse_matrix_variable_block_create_double(UInt64, UInt64, Bytes, Bytes) -> SparseMatrixDouble
 
@@ -5798,19 +5798,19 @@ pub fn sparse_matrix_variable_block_create_float_complex(UInt64, UInt64, Bytes, 
 
 pub fn sparse_matrix_variable_block_create_float_complex_available() -> Bool
 
-pub fn sparse_matrix_vector_product_dense_double(CBLAS_TRANSPOSE, Double, SparseMatrixDouble, ArrayView[Double], Int64, @ref.Ref[Double], Int64) -> Int32
+pub fn sparse_matrix_vector_product_dense_double(CBLAS_TRANSPOSE, Double, SparseMatrixDouble, ArrayView[Double], Int64, @ref.Ref[Double], Int64) -> SparseStatus
 
-pub fn sparse_matrix_vector_product_dense_float(CBLAS_TRANSPOSE, Double, SparseMatrixFloat, ArrayView[Double], Int64, @ref.Ref[Double], Int64) -> Int32
+pub fn sparse_matrix_vector_product_dense_float(CBLAS_TRANSPOSE, Double, SparseMatrixFloat, ArrayView[Double], Int64, @ref.Ref[Double], Int64) -> SparseStatus
 
-pub fn sparse_operator_norm_double(SparseMatrixDouble, Int32) -> Double
+pub fn sparse_operator_norm_double(SparseMatrixDouble, SparseNorm) -> Double
 
-pub fn sparse_operator_norm_double_complex(SparseMatrixDoubleComplex, Int32) -> Double raise @Objc2Runtime.CocoaError
+pub fn sparse_operator_norm_double_complex(SparseMatrixDoubleComplex, SparseNorm) -> Double raise @Objc2Runtime.CocoaError
 
 pub fn sparse_operator_norm_double_complex_available() -> Bool
 
-pub fn sparse_operator_norm_float(SparseMatrixFloat, Int32) -> Double
+pub fn sparse_operator_norm_float(SparseMatrixFloat, SparseNorm) -> Double
 
-pub fn sparse_operator_norm_float_complex(SparseMatrixFloatComplex, Int32) -> Double raise @Objc2Runtime.CocoaError
+pub fn sparse_operator_norm_float_complex(SparseMatrixFloatComplex, SparseNorm) -> Double raise @Objc2Runtime.CocoaError
 
 pub fn sparse_operator_norm_float_complex_available() -> Bool
 
@@ -5830,31 +5830,31 @@ pub fn sparse_pack_vector_float_complex(UInt64, UInt64, @Objc2Runtime.Ptr, Int64
 
 pub fn sparse_pack_vector_float_complex_available() -> Bool
 
-pub fn sparse_permute_cols_double(SparseMatrixDouble, Bytes) -> Int32
+pub fn sparse_permute_cols_double(SparseMatrixDouble, Bytes) -> SparseStatus
 
-pub fn sparse_permute_cols_double_complex(SparseMatrixDoubleComplex, Bytes) -> Int32 raise @Objc2Runtime.CocoaError
+pub fn sparse_permute_cols_double_complex(SparseMatrixDoubleComplex, Bytes) -> SparseStatus raise @Objc2Runtime.CocoaError
 
 pub fn sparse_permute_cols_double_complex_available() -> Bool
 
-pub fn sparse_permute_cols_float(SparseMatrixFloat, Bytes) -> Int32
+pub fn sparse_permute_cols_float(SparseMatrixFloat, Bytes) -> SparseStatus
 
-pub fn sparse_permute_cols_float_complex(SparseMatrixFloatComplex, Bytes) -> Int32 raise @Objc2Runtime.CocoaError
+pub fn sparse_permute_cols_float_complex(SparseMatrixFloatComplex, Bytes) -> SparseStatus raise @Objc2Runtime.CocoaError
 
 pub fn sparse_permute_cols_float_complex_available() -> Bool
 
-pub fn sparse_permute_rows_double(SparseMatrixDouble, Bytes) -> Int32
+pub fn sparse_permute_rows_double(SparseMatrixDouble, Bytes) -> SparseStatus
 
-pub fn sparse_permute_rows_double_complex(SparseMatrixDoubleComplex, Bytes) -> Int32 raise @Objc2Runtime.CocoaError
+pub fn sparse_permute_rows_double_complex(SparseMatrixDoubleComplex, Bytes) -> SparseStatus raise @Objc2Runtime.CocoaError
 
 pub fn sparse_permute_rows_double_complex_available() -> Bool
 
-pub fn sparse_permute_rows_float(SparseMatrixFloat, Bytes) -> Int32
+pub fn sparse_permute_rows_float(SparseMatrixFloat, Bytes) -> SparseStatus
 
-pub fn sparse_permute_rows_float_complex(SparseMatrixFloatComplex, Bytes) -> Int32 raise @Objc2Runtime.CocoaError
+pub fn sparse_permute_rows_float_complex(SparseMatrixFloatComplex, Bytes) -> SparseStatus raise @Objc2Runtime.CocoaError
 
 pub fn sparse_permute_rows_float_complex_available() -> Bool
 
-pub fn sparse_set_matrix_property(@Objc2Runtime.Ptr, Int32) -> Int32
+pub fn sparse_set_matrix_property(@Objc2Runtime.Ptr, SparseMatrixProperty) -> SparseStatus
 
 pub fn sparse_unpack_vector_double(UInt64, UInt64, Bool, ArrayView[Double], Bytes, @ref.Ref[Double], Int64) -> Unit
 
@@ -5874,19 +5874,19 @@ pub fn sparse_vector_add_with_scale_dense_float(UInt64, Float, FixedArray[Float]
 
 pub fn sparse_vector_norm_double(UInt64, FixedArray[Double], FixedArray[Int64], Int32) -> Double
 
-pub fn sparse_vector_norm_double_complex(UInt64, @Objc2Runtime.Ptr, Bytes, Int32) -> Double raise @Objc2Runtime.CocoaError
+pub fn sparse_vector_norm_double_complex(UInt64, @Objc2Runtime.Ptr, Bytes, SparseNorm) -> Double raise @Objc2Runtime.CocoaError
 
 pub fn sparse_vector_norm_double_complex_available() -> Bool
 
 pub fn sparse_vector_norm_float(UInt64, FixedArray[Float], FixedArray[Int64], Int32) -> Float
 
-pub fn sparse_vector_norm_float_complex(UInt64, @Objc2Runtime.Ptr, Bytes, Int32) -> Double raise @Objc2Runtime.CocoaError
+pub fn sparse_vector_norm_float_complex(UInt64, @Objc2Runtime.Ptr, Bytes, SparseNorm) -> Double raise @Objc2Runtime.CocoaError
 
 pub fn sparse_vector_norm_float_complex_available() -> Bool
 
-pub fn sparse_vector_triangular_solve_dense_double(CBLAS_TRANSPOSE, Double, SparseMatrixDouble, @ref.Ref[Double], Int64) -> Int32
+pub fn sparse_vector_triangular_solve_dense_double(CBLAS_TRANSPOSE, Double, SparseMatrixDouble, @ref.Ref[Double], Int64) -> SparseStatus
 
-pub fn sparse_vector_triangular_solve_dense_float(CBLAS_TRANSPOSE, Double, SparseMatrixFloat, @ref.Ref[Double], Int64) -> Int32
+pub fn sparse_vector_triangular_solve_dense_float(CBLAS_TRANSPOSE, Double, SparseMatrixFloat, @ref.Ref[Double], Int64) -> SparseStatus
 
 #deprecated
 pub fn spbcon_(Bytes, @ref.Ref[Int32], @ref.Ref[Int32], @ref.Ref[Double], @ref.Ref[Int32], @ref.Ref[Double], @ref.Ref[Double], @ref.Ref[Double], @ref.Ref[Int32], @ref.Ref[Int32]) -> Int32
@@ -6407,7 +6407,7 @@ pub fn v_dsp_biquad_set_coefficients_double(VDSPBiquadSetup, ArrayView[Double], 
 
 pub fn v_dsp_biquad_set_coefficients_single(VDSPBiquadSetup, ArrayView[Double], UInt64, UInt64) -> Unit
 
-pub fn v_dsp_biquadm(VDSPBiquadmSetup, @Objc2Runtime.Ptr, Int64, Int64, UInt64) -> @Objc2Runtime.Ptr
+pub fn v_dsp_biquadm(VDSPBiquadmSetup, @Objc2Runtime.Ptr, Int64, @Objc2Runtime.Ptr, Int64, UInt64) -> Unit
 
 pub fn[S : @Objc2Runtime.IsCFType] v_dsp_biquadm_copy_state(VDSPBiquadmSetup, S) -> Unit
 
@@ -6417,7 +6417,7 @@ pub fn v_dsp_biquadm_create_setup(ArrayView[Double], UInt64, UInt64) -> VDSPBiqu
 
 pub fn v_dsp_biquadm_create_setup_d(ArrayView[Double], UInt64, UInt64) -> VDSPBiquadmSetupD
 
-pub fn v_dsp_biquadm_d(VDSPBiquadmSetupD, @Objc2Runtime.Ptr, Int64, Int64, UInt64) -> @Objc2Runtime.Ptr
+pub fn v_dsp_biquadm_d(VDSPBiquadmSetupD, @Objc2Runtime.Ptr, Int64, @Objc2Runtime.Ptr, Int64, UInt64) -> Unit
 
 pub fn v_dsp_biquadm_destroy_setup(VDSPBiquadmSetup) -> Unit
 
@@ -6463,7 +6463,7 @@ pub fn v_dsp_ctoz(@Objc2Runtime.Ptr, Int64, @Objc2Runtime.Ptr, Int64, UInt64) ->
 
 pub fn v_dsp_ctoz_d(@Objc2Runtime.Ptr, Int64, @Objc2Runtime.Ptr, Int64, UInt64) -> Unit
 
-pub fn v_dsp_dct_create_setup(VDSPDFTSetup?, UInt64, Int32) -> VDSPDFTSetup
+pub fn v_dsp_dct_create_setup(VDSPDFTSetup?, UInt64, VDSPDCTType) -> VDSPDFTSetup
 
 pub fn[S : @Objc2Runtime.IsCFType] v_dsp_dct_execute(S, ArrayView[Double], @ref.Ref[Double]) -> Unit
 
@@ -6489,9 +6489,9 @@ pub fn[S : @Objc2Runtime.IsCFType] v_dsp_dft_execute(S, ArrayView[Double], Array
 
 pub fn[S : @Objc2Runtime.IsCFType] v_dsp_dft_execute_d(S, ArrayView[Double], ArrayView[Double], @ref.Ref[Double], @ref.Ref[Double]) -> Unit
 
-pub fn v_dsp_dft_interleaved_create_setup(VDSPDFTInterleavedSetup?, UInt64, Int32, Bool) -> VDSPDFTInterleavedSetup
+pub fn v_dsp_dft_interleaved_create_setup(VDSPDFTInterleavedSetup?, UInt64, VDSPDFTDirection, Bool) -> VDSPDFTInterleavedSetup
 
-pub fn v_dsp_dft_interleaved_create_setup_d(VDSPDFTInterleavedSetupD?, UInt64, Int32, Bool) -> VDSPDFTInterleavedSetupD
+pub fn v_dsp_dft_interleaved_create_setup_d(VDSPDFTInterleavedSetupD?, UInt64, VDSPDFTDirection, Bool) -> VDSPDFTInterleavedSetupD
 
 pub fn v_dsp_dft_interleaved_destroy_setup(VDSPDFTInterleavedSetup?) -> Unit
 
@@ -6501,15 +6501,15 @@ pub fn[S : @Objc2Runtime.IsCFType] v_dsp_dft_interleaved_execute(S, (Double, Dou
 
 pub fn[S : @Objc2Runtime.IsCFType] v_dsp_dft_interleaved_execute_d(S, (Double, Double)) -> (Double, Double)
 
-pub fn[S : @Objc2Runtime.IsCFType] v_dsp_dft_zop(S, ArrayView[Double], ArrayView[Double], Int64, @ref.Ref[Double], @ref.Ref[Double], Int64, Int32) -> Unit
+pub fn[S : @Objc2Runtime.IsCFType] v_dsp_dft_zop(S, ArrayView[Double], ArrayView[Double], Int64, @ref.Ref[Double], @ref.Ref[Double], Int64, VDSPDFTDirection) -> Unit
 
-pub fn v_dsp_dft_zop_create_setup(VDSPDFTSetup?, UInt64, Int32) -> VDSPDFTSetup
+pub fn v_dsp_dft_zop_create_setup(VDSPDFTSetup?, UInt64, VDSPDFTDirection) -> VDSPDFTSetup
 
-pub fn v_dsp_dft_zop_create_setup_d(VDSPDFTSetupD?, UInt64, Int32) -> VDSPDFTSetupD
+pub fn v_dsp_dft_zop_create_setup_d(VDSPDFTSetupD?, UInt64, VDSPDFTDirection) -> VDSPDFTSetupD
 
-pub fn v_dsp_dft_zrop_create_setup(VDSPDFTSetup?, UInt64, Int32) -> VDSPDFTSetup
+pub fn v_dsp_dft_zrop_create_setup(VDSPDFTSetup?, UInt64, VDSPDFTDirection) -> VDSPDFTSetup
 
-pub fn v_dsp_dft_zrop_create_setup_d(VDSPDFTSetupD?, UInt64, Int32) -> VDSPDFTSetupD
+pub fn v_dsp_dft_zrop_create_setup_d(VDSPDFTSetupD?, UInt64, VDSPDFTDirection) -> VDSPDFTSetupD
 
 pub fn v_dsp_distancesq(FixedArray[Float], Int64, FixedArray[Float], Int64, FixedArray[Float], UInt64) -> Unit
 
@@ -8163,9 +8163,9 @@ pub fn v_image_min_planar8(@Objc2Runtime.Ptr, @Objc2Runtime.Ptr, Bytes, UInt64, 
 
 pub fn v_image_min_planar_f(@Objc2Runtime.Ptr, @Objc2Runtime.Ptr, Bytes, UInt64, UInt64, UInt64, UInt64, UInt32) -> Int64
 
-pub fn v_image_multi_dimensional_interpolated_lookup_table_planar16_q12(@Objc2Runtime.Ptr, @Objc2Runtime.Ptr, Bytes, VImageMultidimensionalTable, Int32, UInt32) -> Int64
+pub fn v_image_multi_dimensional_interpolated_lookup_table_planar16_q12(@Objc2Runtime.Ptr, @Objc2Runtime.Ptr, Bytes, VImageMultidimensionalTable, VImageInterpolationMethod, UInt32) -> Int64
 
-pub fn v_image_multi_dimensional_interpolated_lookup_table_planar_f(@Objc2Runtime.Ptr, @Objc2Runtime.Ptr, Bytes, VImageMultidimensionalTable, Int32, UInt32) -> Int64
+pub fn v_image_multi_dimensional_interpolated_lookup_table_planar_f(@Objc2Runtime.Ptr, @Objc2Runtime.Ptr, Bytes, VImageMultidimensionalTable, VImageInterpolationMethod, UInt32) -> Int64
 
 pub fn v_image_multidimensional_table_create(ArrayView[Int32], UInt32, Bytes, Int32, UInt32, @ref.Ref[Int64]) -> VImageMultidimensionalTable
 
@@ -11104,6 +11104,54 @@ pub fn FFTSetupD::not_equal(Self, Self) -> Bool
 pub impl Eq for FFTSetupD
 
 #derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct QuadratureIntegrator(UInt32)
+pub fn QuadratureIntegrator::compare(Self, Self) -> Int32
+pub fn QuadratureIntegrator::equal(Self, Self) -> Bool
+pub fn QuadratureIntegrator::from_raw(Int64) -> Self
+pub fn QuadratureIntegrator::hash(Self) -> Int32
+pub fn QuadratureIntegrator::hash_combine(Self, Hasher) -> Unit
+pub fn QuadratureIntegrator::integrate_qag() -> Self
+pub fn QuadratureIntegrator::integrate_qags() -> Self
+pub fn QuadratureIntegrator::integrate_qng() -> Self
+pub fn QuadratureIntegrator::not_equal(Self, Self) -> Bool
+pub fn QuadratureIntegrator::op_ge(Self, Self) -> Bool
+pub fn QuadratureIntegrator::op_gt(Self, Self) -> Bool
+pub fn QuadratureIntegrator::op_le(Self, Self) -> Bool
+pub fn QuadratureIntegrator::op_lt(Self, Self) -> Bool
+pub fn QuadratureIntegrator::output(Self, &Logger) -> Unit
+pub fn QuadratureIntegrator::to_raw(Self) -> Int64
+pub fn QuadratureIntegrator::to_repr(Self) -> @debug.Repr
+pub fn QuadratureIntegrator::to_string(Self) -> String
+pub impl Show for QuadratureIntegrator
+pub impl @Objc2Runtime.CEnum for QuadratureIntegrator
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct QuadratureStatus(Int32)
+pub fn QuadratureStatus::alloc_error() -> Self
+pub fn QuadratureStatus::compare(Self, Self) -> Int32
+pub fn QuadratureStatus::equal(Self, Self) -> Bool
+pub fn QuadratureStatus::error() -> Self
+pub fn QuadratureStatus::from_raw(Int64) -> Self
+pub fn QuadratureStatus::hash(Self) -> Int32
+pub fn QuadratureStatus::hash_combine(Self, Hasher) -> Unit
+pub fn QuadratureStatus::integrate_bad_behaviour_error() -> Self
+pub fn QuadratureStatus::integrate_max_eval_error() -> Self
+pub fn QuadratureStatus::internal_error() -> Self
+pub fn QuadratureStatus::invalid_arg_error() -> Self
+pub fn QuadratureStatus::not_equal(Self, Self) -> Bool
+pub fn QuadratureStatus::op_ge(Self, Self) -> Bool
+pub fn QuadratureStatus::op_gt(Self, Self) -> Bool
+pub fn QuadratureStatus::op_le(Self, Self) -> Bool
+pub fn QuadratureStatus::op_lt(Self, Self) -> Bool
+pub fn QuadratureStatus::output(Self, &Logger) -> Unit
+pub fn QuadratureStatus::success() -> Self
+pub fn QuadratureStatus::to_raw(Self) -> Int64
+pub fn QuadratureStatus::to_repr(Self) -> @debug.Repr
+pub fn QuadratureStatus::to_string(Self) -> String
+pub impl Show for QuadratureStatus
+pub impl @Objc2Runtime.CEnum for QuadratureStatus
+
+#derive(Compare, Eq, Hash, @debug.Debug)
 pub(all) struct SparseControl_t(UInt32)
 pub fn SparseControl_t::compare(Self, Self) -> Int32
 pub fn SparseControl_t::default_control() -> Self
@@ -11225,6 +11273,52 @@ pub fn SparseMatrixFloatComplex::not_equal(Self, Self) -> Bool
 pub impl Eq for SparseMatrixFloatComplex
 
 #derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct SparseMatrixProperty(UInt32)
+pub fn SparseMatrixProperty::compare(Self, Self) -> Int32
+pub fn SparseMatrixProperty::equal(Self, Self) -> Bool
+pub fn SparseMatrixProperty::from_raw(Int64) -> Self
+pub fn SparseMatrixProperty::hash(Self) -> Int32
+pub fn SparseMatrixProperty::hash_combine(Self, Hasher) -> Unit
+pub fn SparseMatrixProperty::lower_symmetric() -> Self
+pub fn SparseMatrixProperty::lower_triangular() -> Self
+pub fn SparseMatrixProperty::not_equal(Self, Self) -> Bool
+pub fn SparseMatrixProperty::op_ge(Self, Self) -> Bool
+pub fn SparseMatrixProperty::op_gt(Self, Self) -> Bool
+pub fn SparseMatrixProperty::op_le(Self, Self) -> Bool
+pub fn SparseMatrixProperty::op_lt(Self, Self) -> Bool
+pub fn SparseMatrixProperty::output(Self, &Logger) -> Unit
+pub fn SparseMatrixProperty::to_raw(Self) -> Int64
+pub fn SparseMatrixProperty::to_repr(Self) -> @debug.Repr
+pub fn SparseMatrixProperty::to_string(Self) -> String
+pub fn SparseMatrixProperty::upper_symmetric() -> Self
+pub fn SparseMatrixProperty::upper_triangular() -> Self
+pub impl Show for SparseMatrixProperty
+pub impl @Objc2Runtime.CEnum for SparseMatrixProperty
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct SparseNorm(UInt32)
+pub fn SparseNorm::compare(Self, Self) -> Int32
+pub fn SparseNorm::equal(Self, Self) -> Bool
+pub fn SparseNorm::from_raw(Int64) -> Self
+pub fn SparseNorm::hash(Self) -> Int32
+pub fn SparseNorm::hash_combine(Self, Hasher) -> Unit
+pub fn SparseNorm::inf() -> Self
+pub fn SparseNorm::not_equal(Self, Self) -> Bool
+pub fn SparseNorm::one() -> Self
+pub fn SparseNorm::op_ge(Self, Self) -> Bool
+pub fn SparseNorm::op_gt(Self, Self) -> Bool
+pub fn SparseNorm::op_le(Self, Self) -> Bool
+pub fn SparseNorm::op_lt(Self, Self) -> Bool
+pub fn SparseNorm::output(Self, &Logger) -> Unit
+pub fn SparseNorm::r1() -> Self
+pub fn SparseNorm::to_raw(Self) -> Int64
+pub fn SparseNorm::to_repr(Self) -> @debug.Repr
+pub fn SparseNorm::to_string(Self) -> String
+pub fn SparseNorm::two() -> Self
+pub impl Show for SparseNorm
+pub impl @Objc2Runtime.CEnum for SparseNorm
+
+#derive(Compare, Eq, Hash, @debug.Debug)
 pub(all) struct SparsePreconditioner_t(Int32)
 pub fn SparsePreconditioner_t::compare(Self, Self) -> Int32
 pub fn SparsePreconditioner_t::diag_scaling() -> Self
@@ -11246,6 +11340,29 @@ pub fn SparsePreconditioner_t::to_string(Self) -> String
 pub fn SparsePreconditioner_t::user() -> Self
 pub impl Show for SparsePreconditioner_t
 pub impl @Objc2Runtime.CEnum for SparsePreconditioner_t
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct SparseStatus(Int32)
+pub fn SparseStatus::cannot_set_property() -> Self
+pub fn SparseStatus::compare(Self, Self) -> Int32
+pub fn SparseStatus::equal(Self, Self) -> Bool
+pub fn SparseStatus::from_raw(Int64) -> Self
+pub fn SparseStatus::hash(Self) -> Int32
+pub fn SparseStatus::hash_combine(Self, Hasher) -> Unit
+pub fn SparseStatus::illegal_parameter() -> Self
+pub fn SparseStatus::not_equal(Self, Self) -> Bool
+pub fn SparseStatus::op_ge(Self, Self) -> Bool
+pub fn SparseStatus::op_gt(Self, Self) -> Bool
+pub fn SparseStatus::op_le(Self, Self) -> Bool
+pub fn SparseStatus::op_lt(Self, Self) -> Bool
+pub fn SparseStatus::output(Self, &Logger) -> Unit
+pub fn SparseStatus::success() -> Self
+pub fn SparseStatus::system_error() -> Self
+pub fn SparseStatus::to_raw(Self) -> Int64
+pub fn SparseStatus::to_repr(Self) -> @debug.Repr
+pub fn SparseStatus::to_string(Self) -> String
+pub impl Show for SparseStatus
+pub impl @Objc2Runtime.CEnum for SparseStatus
 
 #derive(Compare, Eq, Hash, @debug.Debug)
 pub(all) struct SparseStatus_t(Int32)
@@ -11304,6 +11421,49 @@ pub fn VDSPBiquadmSetupD::from_ptr(@Objc2Runtime.Ptr) -> Self
 pub fn VDSPBiquadmSetupD::not_equal(Self, Self) -> Bool
 pub impl Eq for VDSPBiquadmSetupD
 
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct VDSPDCTType(Int32)
+pub fn VDSPDCTType::compare(Self, Self) -> Int32
+pub fn VDSPDCTType::equal(Self, Self) -> Bool
+pub fn VDSPDCTType::from_raw(Int64) -> Self
+pub fn VDSPDCTType::hash(Self) -> Int32
+pub fn VDSPDCTType::hash_combine(Self, Hasher) -> Unit
+pub fn VDSPDCTType::not_equal(Self, Self) -> Bool
+pub fn VDSPDCTType::op_ge(Self, Self) -> Bool
+pub fn VDSPDCTType::op_gt(Self, Self) -> Bool
+pub fn VDSPDCTType::op_le(Self, Self) -> Bool
+pub fn VDSPDCTType::op_lt(Self, Self) -> Bool
+pub fn VDSPDCTType::output(Self, &Logger) -> Unit
+pub fn VDSPDCTType::to_raw(Self) -> Int64
+pub fn VDSPDCTType::to_repr(Self) -> @debug.Repr
+pub fn VDSPDCTType::to_string(Self) -> String
+pub fn VDSPDCTType::v_dsp_dct_ii() -> Self
+pub fn VDSPDCTType::v_dsp_dct_iii() -> Self
+pub fn VDSPDCTType::v_dsp_dct_iv() -> Self
+pub impl Show for VDSPDCTType
+pub impl @Objc2Runtime.CEnum for VDSPDCTType
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct VDSPDFTDirection(Int32)
+pub fn VDSPDFTDirection::compare(Self, Self) -> Int32
+pub fn VDSPDFTDirection::equal(Self, Self) -> Bool
+pub fn VDSPDFTDirection::from_raw(Int64) -> Self
+pub fn VDSPDFTDirection::hash(Self) -> Int32
+pub fn VDSPDFTDirection::hash_combine(Self, Hasher) -> Unit
+pub fn VDSPDFTDirection::not_equal(Self, Self) -> Bool
+pub fn VDSPDFTDirection::op_ge(Self, Self) -> Bool
+pub fn VDSPDFTDirection::op_gt(Self, Self) -> Bool
+pub fn VDSPDFTDirection::op_le(Self, Self) -> Bool
+pub fn VDSPDFTDirection::op_lt(Self, Self) -> Bool
+pub fn VDSPDFTDirection::output(Self, &Logger) -> Unit
+pub fn VDSPDFTDirection::to_raw(Self) -> Int64
+pub fn VDSPDFTDirection::to_repr(Self) -> @debug.Repr
+pub fn VDSPDFTDirection::to_string(Self) -> String
+pub fn VDSPDFTDirection::v_dsp_dft_forward() -> Self
+pub fn VDSPDFTDirection::v_dsp_dft_inverse() -> Self
+pub impl Show for VDSPDFTDirection
+pub impl @Objc2Runtime.CEnum for VDSPDFTDirection
+
 #external
 pub type VDSPDFTInterleavedSetup
 pub fn VDSPDFTInterleavedSetup::as_ptr(Self) -> @Objc2Runtime.Ptr
@@ -11335,6 +11495,28 @@ pub fn VDSPDFTSetupD::equal(Self, Self) -> Bool
 pub fn VDSPDFTSetupD::from_ptr(@Objc2Runtime.Ptr) -> Self
 pub fn VDSPDFTSetupD::not_equal(Self, Self) -> Bool
 pub impl Eq for VDSPDFTSetupD
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct VImageInterpolationMethod(UInt32)
+pub fn VImageInterpolationMethod::compare(Self, Self) -> Int32
+pub fn VImageInterpolationMethod::equal(Self, Self) -> Bool
+pub fn VImageInterpolationMethod::from_raw(Int64) -> Self
+pub fn VImageInterpolationMethod::hash(Self) -> Int32
+pub fn VImageInterpolationMethod::hash_combine(Self, Hasher) -> Unit
+pub fn VImageInterpolationMethod::kv_image_full_interpolation() -> Self
+pub fn VImageInterpolationMethod::kv_image_half_interpolation() -> Self
+pub fn VImageInterpolationMethod::kv_image_no_interpolation() -> Self
+pub fn VImageInterpolationMethod::not_equal(Self, Self) -> Bool
+pub fn VImageInterpolationMethod::op_ge(Self, Self) -> Bool
+pub fn VImageInterpolationMethod::op_gt(Self, Self) -> Bool
+pub fn VImageInterpolationMethod::op_le(Self, Self) -> Bool
+pub fn VImageInterpolationMethod::op_lt(Self, Self) -> Bool
+pub fn VImageInterpolationMethod::output(Self, &Logger) -> Unit
+pub fn VImageInterpolationMethod::to_raw(Self) -> Int64
+pub fn VImageInterpolationMethod::to_repr(Self) -> @debug.Repr
+pub fn VImageInterpolationMethod::to_string(Self) -> String
+pub impl Show for VImageInterpolationMethod
+pub impl @Objc2Runtime.CEnum for VImageInterpolationMethod
 
 #external
 pub type VImageMultidimensionalTable

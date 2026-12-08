@@ -88,13 +88,13 @@ pub const OS_UNFAIR_LOCK_FLAG_ADAPTIVE_SPIN : UInt32 = 262144
 
 pub const OS_UNFAIR_LOCK_FLAG_NONE : UInt32 = 0
 
-pub fn _os_activity_create(@Objc2Runtime.Ptr, String, @Objc2Runtime.Object, UInt32) -> @Foundation.NSObject
+pub fn _os_activity_create(@Objc2Runtime.Ptr, String, @Objc2Runtime.Object, OsActivityFlag) -> @Foundation.NSObject
 
-pub fn _os_activity_initiate(@Objc2Runtime.Ptr, String, UInt32, () -> Unit) -> Unit
+pub fn _os_activity_initiate(@Objc2Runtime.Ptr, String, OsActivityFlag, () -> Unit) -> Unit
 
-pub fn _os_activity_initiate_f(@Objc2Runtime.Ptr, String, UInt32, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> Unit
+pub fn _os_activity_initiate_f(@Objc2Runtime.Ptr, String, OsActivityFlag, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> Unit
 
-pub fn _os_activity_initiate_raw(@Objc2Runtime.Ptr, String, UInt32, @Objc2Runtime.Block) -> Unit
+pub fn _os_activity_initiate_raw(@Objc2Runtime.Ptr, String, OsActivityFlag, @Objc2Runtime.Block) -> Unit
 
 pub fn _os_activity_label_useraction(@Objc2Runtime.Ptr, String) -> Unit
 
@@ -102,7 +102,7 @@ pub fn _os_activity_label_useraction(@Objc2Runtime.Ptr, String) -> Unit
 pub fn _os_activity_set_breadcrumb(@Objc2Runtime.Ptr, String) -> Unit
 
 #deprecated
-pub fn _os_activity_start(@Objc2Runtime.Ptr, String, UInt32) -> @Foundation.NSObject
+pub fn _os_activity_start(@Objc2Runtime.Ptr, String, OsActivityFlag) -> @Foundation.NSObject
 
 pub fn _os_log_create(@Objc2Runtime.Ptr, String, String) -> @Foundation.NSObject?
 
@@ -175,7 +175,7 @@ pub fn os_unfair_lock_assert_owner(Int32) -> Unit
 
 pub fn os_unfair_lock_lock(@Objc2Runtime.Ptr) -> Unit
 
-pub fn os_unfair_lock_lock_with_flags(@Objc2Runtime.Ptr, UInt32) -> Unit raise @Objc2Runtime.CocoaError
+pub fn os_unfair_lock_lock_with_flags(@Objc2Runtime.Ptr, OsUnfairLockFlags) -> Unit raise @Objc2Runtime.CocoaError
 
 pub fn os_unfair_lock_lock_with_flags_available() -> Bool
 
@@ -397,6 +397,69 @@ pub impl IsOS_object for OS_os_workgroup_parallel
 pub impl IsOS_os_workgroup for OS_os_workgroup_parallel
 pub impl IsOS_os_workgroup_parallel for OS_os_workgroup_parallel
 pub impl @Objc2Runtime.ObjCObject for OS_os_workgroup_parallel
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct OsActivityFlag(UInt32)
+pub fn OsActivityFlag::compare(Self, Self) -> Int32
+pub fn OsActivityFlag::default() -> Self
+pub fn OsActivityFlag::detached() -> Self
+pub fn OsActivityFlag::equal(Self, Self) -> Bool
+pub fn OsActivityFlag::from_raw(Int64) -> Self
+pub fn OsActivityFlag::hash(Self) -> Int32
+pub fn OsActivityFlag::hash_combine(Self, Hasher) -> Unit
+pub fn OsActivityFlag::if_none_present() -> Self
+pub fn OsActivityFlag::not_equal(Self, Self) -> Bool
+pub fn OsActivityFlag::op_ge(Self, Self) -> Bool
+pub fn OsActivityFlag::op_gt(Self, Self) -> Bool
+pub fn OsActivityFlag::op_le(Self, Self) -> Bool
+pub fn OsActivityFlag::op_lt(Self, Self) -> Bool
+pub fn OsActivityFlag::output(Self, &@builtin.Logger) -> Unit
+pub fn OsActivityFlag::to_raw(Self) -> Int64
+pub fn OsActivityFlag::to_repr(Self) -> @debug.Repr
+pub fn OsActivityFlag::to_string(Self) -> String
+pub impl Show for OsActivityFlag
+pub impl @Objc2Runtime.CEnum for OsActivityFlag
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct OsClockid(UInt32)
+pub fn OsClockid::clock_mach_absolute_time() -> Self
+pub fn OsClockid::compare(Self, Self) -> Int32
+pub fn OsClockid::equal(Self, Self) -> Bool
+pub fn OsClockid::from_raw(Int64) -> Self
+pub fn OsClockid::hash(Self) -> Int32
+pub fn OsClockid::hash_combine(Self, Hasher) -> Unit
+pub fn OsClockid::not_equal(Self, Self) -> Bool
+pub fn OsClockid::op_ge(Self, Self) -> Bool
+pub fn OsClockid::op_gt(Self, Self) -> Bool
+pub fn OsClockid::op_le(Self, Self) -> Bool
+pub fn OsClockid::op_lt(Self, Self) -> Bool
+pub fn OsClockid::output(Self, &@builtin.Logger) -> Unit
+pub fn OsClockid::to_raw(Self) -> Int64
+pub fn OsClockid::to_repr(Self) -> @debug.Repr
+pub fn OsClockid::to_string(Self) -> String
+pub impl Show for OsClockid
+pub impl @Objc2Runtime.CEnum for OsClockid
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct OsUnfairLockFlags(UInt32)
+pub fn OsUnfairLockFlags::compare(Self, Self) -> Int32
+pub fn OsUnfairLockFlags::equal(Self, Self) -> Bool
+pub fn OsUnfairLockFlags::flag_adaptive_spin() -> Self
+pub fn OsUnfairLockFlags::flag_none() -> Self
+pub fn OsUnfairLockFlags::from_raw(Int64) -> Self
+pub fn OsUnfairLockFlags::hash(Self) -> Int32
+pub fn OsUnfairLockFlags::hash_combine(Self, Hasher) -> Unit
+pub fn OsUnfairLockFlags::not_equal(Self, Self) -> Bool
+pub fn OsUnfairLockFlags::op_ge(Self, Self) -> Bool
+pub fn OsUnfairLockFlags::op_gt(Self, Self) -> Bool
+pub fn OsUnfairLockFlags::op_le(Self, Self) -> Bool
+pub fn OsUnfairLockFlags::op_lt(Self, Self) -> Bool
+pub fn OsUnfairLockFlags::output(Self, &@builtin.Logger) -> Unit
+pub fn OsUnfairLockFlags::to_raw(Self) -> Int64
+pub fn OsUnfairLockFlags::to_repr(Self) -> @debug.Repr
+pub fn OsUnfairLockFlags::to_string(Self) -> String
+pub impl Show for OsUnfairLockFlags
+pub impl @Objc2Runtime.CEnum for OsUnfairLockFlags
 
 #external
 pub type OsWorkgroupMptAttr

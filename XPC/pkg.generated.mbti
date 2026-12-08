@@ -2,6 +2,7 @@
 package "opraying/objc2/XPC"
 
 import {
+  "moonbitlang/core/debug",
   "moonbitlang/core/ref",
   "opraying/objc2/Dispatch",
   "opraying/objc2/Foundation",
@@ -373,11 +374,11 @@ pub fn xpc_listener_cancel(@Objc2Runtime.Object) -> Unit
 
 pub fn xpc_listener_copy_description(@Objc2Runtime.Object) -> Bytes
 
-pub fn xpc_listener_create(String, @Dispatch.DispatchQueue?, UInt64, (@Objc2Runtime.Object) -> Unit, @Objc2Runtime.Ptr) -> @Foundation.NSObject? raise @Objc2Runtime.CocoaError
+pub fn xpc_listener_create(String, @Dispatch.DispatchQueue?, XpcListenerCreateFlags, (@Objc2Runtime.Object) -> Unit, @Objc2Runtime.Ptr) -> @Foundation.NSObject? raise @Objc2Runtime.CocoaError
 
 pub fn xpc_listener_create_available() -> Bool
 
-pub fn xpc_listener_create_raw(String, @Dispatch.DispatchQueue?, UInt64, @Objc2Runtime.Block, @Objc2Runtime.Ptr) -> @Foundation.NSObject? raise @Objc2Runtime.CocoaError
+pub fn xpc_listener_create_raw(String, @Dispatch.DispatchQueue?, XpcListenerCreateFlags, @Objc2Runtime.Block, @Objc2Runtime.Ptr) -> @Foundation.NSObject? raise @Objc2Runtime.CocoaError
 
 pub fn xpc_listener_create_raw_available() -> Bool
 
@@ -435,11 +436,11 @@ pub fn xpc_session_cancel(@Objc2Runtime.Object) -> Unit
 
 pub fn xpc_session_copy_description(@Objc2Runtime.Object) -> Bytes
 
-pub fn xpc_session_create_mach_service(String, @Dispatch.DispatchQueue?, UInt64, @Objc2Runtime.Ptr) -> @Foundation.NSObject? raise @Objc2Runtime.CocoaError
+pub fn xpc_session_create_mach_service(String, @Dispatch.DispatchQueue?, XpcSessionCreateFlags, @Objc2Runtime.Ptr) -> @Foundation.NSObject? raise @Objc2Runtime.CocoaError
 
 pub fn xpc_session_create_mach_service_available() -> Bool
 
-pub fn xpc_session_create_xpc_service(String, @Dispatch.DispatchQueue?, UInt64, @Objc2Runtime.Ptr) -> @Foundation.NSObject? raise @Objc2Runtime.CocoaError
+pub fn xpc_session_create_xpc_service(String, @Dispatch.DispatchQueue?, XpcSessionCreateFlags, @Objc2Runtime.Ptr) -> @Foundation.NSObject? raise @Objc2Runtime.CocoaError
 
 pub fn xpc_session_create_xpc_service_available() -> Bool
 
@@ -506,6 +507,51 @@ pub fn xpc_uuid_get_bytes(@Objc2Runtime.Object) -> @Objc2Runtime.Ptr
 // Errors
 
 // Types and methods
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct XpcListenerCreateFlags(UInt64)
+pub fn XpcListenerCreateFlags::compare(Self, Self) -> Int32
+pub fn XpcListenerCreateFlags::equal(Self, Self) -> Bool
+pub fn XpcListenerCreateFlags::force_mach() -> Self
+pub fn XpcListenerCreateFlags::force_xpcservice() -> Self
+pub fn XpcListenerCreateFlags::from_raw(Int64) -> Self
+pub fn XpcListenerCreateFlags::hash(Self) -> Int32
+pub fn XpcListenerCreateFlags::hash_combine(Self, Hasher) -> Unit
+pub fn XpcListenerCreateFlags::inactive() -> Self
+pub fn XpcListenerCreateFlags::none() -> Self
+pub fn XpcListenerCreateFlags::not_equal(Self, Self) -> Bool
+pub fn XpcListenerCreateFlags::op_ge(Self, Self) -> Bool
+pub fn XpcListenerCreateFlags::op_gt(Self, Self) -> Bool
+pub fn XpcListenerCreateFlags::op_le(Self, Self) -> Bool
+pub fn XpcListenerCreateFlags::op_lt(Self, Self) -> Bool
+pub fn XpcListenerCreateFlags::output(Self, &Logger) -> Unit
+pub fn XpcListenerCreateFlags::to_raw(Self) -> Int64
+pub fn XpcListenerCreateFlags::to_repr(Self) -> @debug.Repr
+pub fn XpcListenerCreateFlags::to_string(Self) -> String
+pub impl Show for XpcListenerCreateFlags
+pub impl @Objc2Runtime.CEnum for XpcListenerCreateFlags
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct XpcSessionCreateFlags(UInt64)
+pub fn XpcSessionCreateFlags::compare(Self, Self) -> Int32
+pub fn XpcSessionCreateFlags::equal(Self, Self) -> Bool
+pub fn XpcSessionCreateFlags::from_raw(Int64) -> Self
+pub fn XpcSessionCreateFlags::hash(Self) -> Int32
+pub fn XpcSessionCreateFlags::hash_combine(Self, Hasher) -> Unit
+pub fn XpcSessionCreateFlags::inactive() -> Self
+pub fn XpcSessionCreateFlags::mach_privileged() -> Self
+pub fn XpcSessionCreateFlags::none() -> Self
+pub fn XpcSessionCreateFlags::not_equal(Self, Self) -> Bool
+pub fn XpcSessionCreateFlags::op_ge(Self, Self) -> Bool
+pub fn XpcSessionCreateFlags::op_gt(Self, Self) -> Bool
+pub fn XpcSessionCreateFlags::op_le(Self, Self) -> Bool
+pub fn XpcSessionCreateFlags::op_lt(Self, Self) -> Bool
+pub fn XpcSessionCreateFlags::output(Self, &Logger) -> Unit
+pub fn XpcSessionCreateFlags::to_raw(Self) -> Int64
+pub fn XpcSessionCreateFlags::to_repr(Self) -> @debug.Repr
+pub fn XpcSessionCreateFlags::to_string(Self) -> String
+pub impl Show for XpcSessionCreateFlags
+pub impl @Objc2Runtime.CEnum for XpcSessionCreateFlags
+
 #external
 pub type XpcType
 pub fn XpcType::as_ptr(Self) -> @Objc2Runtime.Ptr

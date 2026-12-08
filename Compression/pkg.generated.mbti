@@ -2,6 +2,7 @@
 package "opraying/objc2/Compression"
 
 import {
+  "moonbitlang/core/debug",
   "opraying/objc2/Objc2Runtime",
 }
 
@@ -36,23 +37,113 @@ pub const COMPRESSION_STREAM_FINALIZE : UInt32 = 1
 
 pub const COMPRESSION_ZLIB : UInt32 = 517
 
-pub fn compression_decode_buffer(Bytes, UInt64, Bytes, UInt64, @Objc2Runtime.Ptr, Int32) -> UInt64
+pub fn compression_decode_buffer(Bytes, UInt64, Bytes, UInt64, @Objc2Runtime.Ptr, CompressionAlgorithm) -> UInt64
 
-pub fn compression_decode_scratch_buffer_size(Int32) -> UInt64
+pub fn compression_decode_scratch_buffer_size(CompressionAlgorithm) -> UInt64
 
-pub fn compression_encode_buffer(Bytes, UInt64, Bytes, UInt64, @Objc2Runtime.Ptr, Int32) -> UInt64
+pub fn compression_encode_buffer(Bytes, UInt64, Bytes, UInt64, @Objc2Runtime.Ptr, CompressionAlgorithm) -> UInt64
 
-pub fn compression_encode_scratch_buffer_size(Int32) -> UInt64
+pub fn compression_encode_scratch_buffer_size(CompressionAlgorithm) -> UInt64
 
-pub fn compression_stream_destroy(@Objc2Runtime.Ptr) -> Int32
+pub fn compression_stream_destroy(@Objc2Runtime.Ptr) -> CompressionStatus
 
-pub fn compression_stream_init(@Objc2Runtime.Ptr, Int32, Int32) -> Int32
+pub fn compression_stream_init(@Objc2Runtime.Ptr, CompressionStreamOperation, CompressionAlgorithm) -> CompressionStatus
 
-pub fn compression_stream_process(@Objc2Runtime.Ptr, Int32) -> Int32
+pub fn compression_stream_process(@Objc2Runtime.Ptr, Int32) -> CompressionStatus
 
 // Errors
 
 // Types and methods
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct CompressionAlgorithm(UInt32)
+pub fn CompressionAlgorithm::brotli() -> Self
+pub fn CompressionAlgorithm::compare(Self, Self) -> Int32
+pub fn CompressionAlgorithm::equal(Self, Self) -> Bool
+pub fn CompressionAlgorithm::from_raw(Int64) -> Self
+pub fn CompressionAlgorithm::hash(Self) -> Int32
+pub fn CompressionAlgorithm::hash_combine(Self, Hasher) -> Unit
+pub fn CompressionAlgorithm::lz4() -> Self
+pub fn CompressionAlgorithm::lz4_raw() -> Self
+pub fn CompressionAlgorithm::lzbitmap() -> Self
+pub fn CompressionAlgorithm::lzfse() -> Self
+pub fn CompressionAlgorithm::lzma() -> Self
+pub fn CompressionAlgorithm::lzmesh() -> Self
+pub fn CompressionAlgorithm::lzraven() -> Self
+pub fn CompressionAlgorithm::not_equal(Self, Self) -> Bool
+pub fn CompressionAlgorithm::op_ge(Self, Self) -> Bool
+pub fn CompressionAlgorithm::op_gt(Self, Self) -> Bool
+pub fn CompressionAlgorithm::op_le(Self, Self) -> Bool
+pub fn CompressionAlgorithm::op_lt(Self, Self) -> Bool
+pub fn CompressionAlgorithm::output(Self, &Logger) -> Unit
+pub fn CompressionAlgorithm::to_raw(Self) -> Int64
+pub fn CompressionAlgorithm::to_repr(Self) -> @debug.Repr
+pub fn CompressionAlgorithm::to_string(Self) -> String
+pub fn CompressionAlgorithm::zlib() -> Self
+pub impl Show for CompressionAlgorithm
+pub impl @Objc2Runtime.CEnum for CompressionAlgorithm
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct CompressionStatus(Int32)
+pub fn CompressionStatus::compare(Self, Self) -> Int32
+pub fn CompressionStatus::end() -> Self
+pub fn CompressionStatus::equal(Self, Self) -> Bool
+pub fn CompressionStatus::error() -> Self
+pub fn CompressionStatus::from_raw(Int64) -> Self
+pub fn CompressionStatus::hash(Self) -> Int32
+pub fn CompressionStatus::hash_combine(Self, Hasher) -> Unit
+pub fn CompressionStatus::not_equal(Self, Self) -> Bool
+pub fn CompressionStatus::ok() -> Self
+pub fn CompressionStatus::op_ge(Self, Self) -> Bool
+pub fn CompressionStatus::op_gt(Self, Self) -> Bool
+pub fn CompressionStatus::op_le(Self, Self) -> Bool
+pub fn CompressionStatus::op_lt(Self, Self) -> Bool
+pub fn CompressionStatus::output(Self, &Logger) -> Unit
+pub fn CompressionStatus::to_raw(Self) -> Int64
+pub fn CompressionStatus::to_repr(Self) -> @debug.Repr
+pub fn CompressionStatus::to_string(Self) -> String
+pub impl Show for CompressionStatus
+pub impl @Objc2Runtime.CEnum for CompressionStatus
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct CompressionStreamFlags(UInt32)
+pub fn CompressionStreamFlags::compare(Self, Self) -> Int32
+pub fn CompressionStreamFlags::equal(Self, Self) -> Bool
+pub fn CompressionStreamFlags::finalize() -> Self
+pub fn CompressionStreamFlags::from_raw(Int64) -> Self
+pub fn CompressionStreamFlags::hash(Self) -> Int32
+pub fn CompressionStreamFlags::hash_combine(Self, Hasher) -> Unit
+pub fn CompressionStreamFlags::not_equal(Self, Self) -> Bool
+pub fn CompressionStreamFlags::op_ge(Self, Self) -> Bool
+pub fn CompressionStreamFlags::op_gt(Self, Self) -> Bool
+pub fn CompressionStreamFlags::op_le(Self, Self) -> Bool
+pub fn CompressionStreamFlags::op_lt(Self, Self) -> Bool
+pub fn CompressionStreamFlags::output(Self, &Logger) -> Unit
+pub fn CompressionStreamFlags::to_raw(Self) -> Int64
+pub fn CompressionStreamFlags::to_repr(Self) -> @debug.Repr
+pub fn CompressionStreamFlags::to_string(Self) -> String
+pub impl Show for CompressionStreamFlags
+pub impl @Objc2Runtime.CEnum for CompressionStreamFlags
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct CompressionStreamOperation(UInt32)
+pub fn CompressionStreamOperation::compare(Self, Self) -> Int32
+pub fn CompressionStreamOperation::decode() -> Self
+pub fn CompressionStreamOperation::encode() -> Self
+pub fn CompressionStreamOperation::equal(Self, Self) -> Bool
+pub fn CompressionStreamOperation::from_raw(Int64) -> Self
+pub fn CompressionStreamOperation::hash(Self) -> Int32
+pub fn CompressionStreamOperation::hash_combine(Self, Hasher) -> Unit
+pub fn CompressionStreamOperation::not_equal(Self, Self) -> Bool
+pub fn CompressionStreamOperation::op_ge(Self, Self) -> Bool
+pub fn CompressionStreamOperation::op_gt(Self, Self) -> Bool
+pub fn CompressionStreamOperation::op_le(Self, Self) -> Bool
+pub fn CompressionStreamOperation::op_lt(Self, Self) -> Bool
+pub fn CompressionStreamOperation::output(Self, &Logger) -> Unit
+pub fn CompressionStreamOperation::to_raw(Self) -> Int64
+pub fn CompressionStreamOperation::to_repr(Self) -> @debug.Repr
+pub fn CompressionStreamOperation::to_string(Self) -> String
+pub impl Show for CompressionStreamOperation
+pub impl @Objc2Runtime.CEnum for CompressionStreamOperation
 
 // Type aliases
 pub using @Objc2Runtime {type CFType}

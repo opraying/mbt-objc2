@@ -1261,9 +1261,9 @@ pub fn audio_unit_initialize_status(@Objc2Runtime.Ptr) -> Int32
 
 pub fn audio_unit_process(@Objc2Runtime.Ptr, Bytes, (Double, UInt64, Double, UInt64, Int32, Int32, UInt32, UInt32, UInt32, Int32, Int32, Int32, Int32, UInt32, UInt32), UInt32, @Objc2Runtime.Ptr) -> Unit raise @Objc2Runtime.StatusError
 
-pub fn audio_unit_process_multiple(@Objc2Runtime.Ptr, Bytes, (Double, UInt64, Double, UInt64, Int32, Int32, UInt32, UInt32, UInt32, Int32, Int32, Int32, Int32, UInt32, UInt32), UInt32, UInt32, @Objc2Runtime.Ptr, UInt32) -> @Objc2Runtime.CFType raise @Objc2Runtime.StatusError
+pub fn audio_unit_process_multiple(@Objc2Runtime.Ptr, Bytes, (Double, UInt64, Double, UInt64, Int32, Int32, UInt32, UInt32, UInt32, Int32, Int32, Int32, Int32, UInt32, UInt32), UInt32, UInt32, @Objc2Runtime.Ptr, UInt32, @Objc2Runtime.Ptr) -> Unit raise @Objc2Runtime.StatusError
 
-pub fn audio_unit_process_multiple_status(@Objc2Runtime.Ptr, Bytes, (Double, UInt64, Double, UInt64, Int32, Int32, UInt32, UInt32, UInt32, Int32, Int32, Int32, Int32, UInt32, UInt32), UInt32, UInt32, @Objc2Runtime.Ptr, UInt32) -> (Int32, @Objc2Runtime.CFType)
+pub fn audio_unit_process_multiple_status(@Objc2Runtime.Ptr, Bytes, (Double, UInt64, Double, UInt64, Int32, Int32, UInt32, UInt32, UInt32, Int32, Int32, Int32, Int32, UInt32, UInt32), UInt32, UInt32, @Objc2Runtime.Ptr, UInt32, @Objc2Runtime.Ptr) -> Int32
 
 pub fn audio_unit_process_status(@Objc2Runtime.Ptr, Bytes, (Double, UInt64, Double, UInt64, Int32, Int32, UInt32, UInt32, UInt32, Int32, Int32, Int32, Int32, UInt32, UInt32), UInt32, @Objc2Runtime.Ptr) -> Int32
 

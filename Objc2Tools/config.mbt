@@ -168,6 +168,9 @@ pub struct TranslationConfig {
   /// (`objc2_weak_symbol`) and returns a zero result where they are absent,
   /// so one generated tree links on every platform.
   weak_fns : Map[String, Bool]
+  /// `fn.<name>.arguments.<i>.direction = "in"`: a `T **` the caller fills
+  /// (an array of pointers), not an out-param slot. Key `name\ti`.
+  fn_arg_in : Map[String, Bool]
   /// When false, `emit_with_config` skips MoonBit facade text (C only).
   /// Used by `emit_union` for the alternate platform slice.
   mut emit_mbt : Bool
@@ -206,6 +209,7 @@ pub fn TranslationConfig::empty() -> TranslationConfig {
     handwritten_methods: {},
     long_tail: {},
     weak_fns: {},
+    fn_arg_in: {},
     emit_mbt: true,
     doc_links: false,
     strings_bridged: true,
@@ -340,7 +344,7 @@ pub fn TranslationConfig::apply(
   for f in ir.functions {
     if self.belongs(f.framework, sdk_scoped) &&
       self.should_emit_function(f.name) {
-      functions.push(normalize_void_ptr_args(f))
+      functions.push(self.mark_input_ptr_arrays(normalize_void_ptr_args(f)))
     }
   }
   let constants : Array[ConstIr] = []
@@ -350,7 +354,13 @@ pub fn TranslationConfig::apply(
       _ => ()
     }
     if self.belongs(c.framework, sdk_scoped) {
-      constants.push(c)
+      match snake_group_pascal(c.group) {
+        Some(p) => {
+          renamed_enum_groups.val.add(p)
+          constants.push({ ..c, group: p, })
+        }
+        None => constants.push(c)
+      }
     }
   }
   { classes, functions, constants, docs: ir.docs, }
@@ -430,6 +440,51 @@ fn ir_class_markers(cls : ClassIr, kind : String) -> Array[String] {
     }
   }
   out
+}
+
+///|
+/// A non-const `T **` is lifted into the result (`es_client_t **client`).
+/// Input arrays of pointers are not: `in…` / `io…` names with non-null
+/// inner pointers (`AudioBufferList * _Nonnull * _Nonnull
+/// ioOutputBufferLists`, `BNNSNDArrayDescriptor *_Nonnull *_Nonnull
+/// in_delta`), and `fn.<name>.arguments.<i>.direction = "in"`. They are
+/// re-spelled `const …` so `is_out_param` passes them through as a
+/// pointer (the C prototype comes from the encode, not the spelling).
+fn TranslationConfig::mark_input_ptr_arrays(
+  self : TranslationConfig,
+  f : FnIr,
+) -> FnIr {
+  let mut changed = false
+  let args = f.args.mapi(fn(i, a) {
+    if !is_out_param(a.ty) {
+      return a
+    }
+    let pinned = self.fn_arg_in.get("\{f.name}\t\{i}") is Some(true)
+    if pinned || is_input_ptr_array_name(a) {
+      changed = true
+      { ..a, ty: { ..a.ty, spelling: "const \{a.ty.spelling}", }, }
+    } else {
+      a
+    }
+  })
+  if changed {
+    { ..f, args, }
+  } else {
+    f
+  }
+}
+
+///|
+fn is_input_ptr_array_name(a : ArgIr) -> Bool {
+  let compact = a.ty.spelling.replace_all(old=" ", new="")
+  let inner_nonnull = compact.contains("*_Nonnull*") ||
+    compact.contains("*__nonnull*")
+  inner_nonnull &&
+  (
+    a.name.has_prefix("in_") ||
+    has_dir_prefix(a.name, "in") ||
+    has_dir_prefix(a.name, "io")
+  )
 }
 
 ///|
@@ -1352,6 +1407,16 @@ fn apply_fn_key(
         Ok(())
       }
       _ => Err("fn skipped must be a bool")
+    }
+  } else if segs.length() == 5 &&
+    segs[2] == "arguments" &&
+    segs[4] == "direction" {
+    match value {
+      Str("in") => {
+        cfg.fn_arg_in.set("\{segs[1]}\t\{segs[3]}", true)
+        Ok(())
+      }
+      _ => Err("fn argument direction must be \"in\"")
     }
   } else {
     Err("unsupported fn key")

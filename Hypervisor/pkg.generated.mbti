@@ -2,6 +2,7 @@
 package "opraying/objc2/Hypervisor"
 
 import {
+  "moonbitlang/core/debug",
   "moonbitlang/core/ref",
   "opraying/objc2/Foundation",
   "opraying/objc2/Objc2Runtime",
@@ -3862,7 +3863,7 @@ pub fn hv_gic_get_distributor_base_alignment(Bytes) -> Int32 raise @Objc2Runtime
 
 pub fn hv_gic_get_distributor_base_alignment_available() -> Bool
 
-pub fn hv_gic_get_distributor_reg(UInt16, @ref.Ref[UInt64]) -> Int32 raise @Objc2Runtime.CocoaError
+pub fn hv_gic_get_distributor_reg(HvGicDistributorReg, @ref.Ref[UInt64]) -> Int32 raise @Objc2Runtime.CocoaError
 
 pub fn hv_gic_get_distributor_reg_available() -> Bool
 
@@ -3870,23 +3871,23 @@ pub fn hv_gic_get_distributor_size(@ref.Ref[UInt64]) -> Int32 raise @Objc2Runtim
 
 pub fn hv_gic_get_distributor_size_available() -> Bool
 
-pub fn hv_gic_get_icc_reg(UInt64, UInt16, @ref.Ref[UInt64]) -> Int32 raise @Objc2Runtime.CocoaError
+pub fn hv_gic_get_icc_reg(UInt64, HvGicIccReg, @ref.Ref[UInt64]) -> Int32 raise @Objc2Runtime.CocoaError
 
 pub fn hv_gic_get_icc_reg_available() -> Bool
 
-pub fn hv_gic_get_ich_reg(UInt64, UInt16, @ref.Ref[UInt64]) -> Int32 raise @Objc2Runtime.CocoaError
+pub fn hv_gic_get_ich_reg(UInt64, HvGicIchReg, @ref.Ref[UInt64]) -> Int32 raise @Objc2Runtime.CocoaError
 
 pub fn hv_gic_get_ich_reg_available() -> Bool
 
-pub fn hv_gic_get_icv_reg(UInt64, UInt16, @ref.Ref[UInt64]) -> Int32 raise @Objc2Runtime.CocoaError
+pub fn hv_gic_get_icv_reg(UInt64, HvGicIcvReg, @ref.Ref[UInt64]) -> Int32 raise @Objc2Runtime.CocoaError
 
 pub fn hv_gic_get_icv_reg_available() -> Bool
 
-pub fn hv_gic_get_intid(UInt16, @ref.Ref[UInt32]) -> Int32 raise @Objc2Runtime.CocoaError
+pub fn hv_gic_get_intid(HvGicIntid, @ref.Ref[UInt32]) -> Int32 raise @Objc2Runtime.CocoaError
 
 pub fn hv_gic_get_intid_available() -> Bool
 
-pub fn hv_gic_get_msi_reg(UInt16, @ref.Ref[UInt64]) -> Int32 raise @Objc2Runtime.CocoaError
+pub fn hv_gic_get_msi_reg(HvGicMsiReg, @ref.Ref[UInt64]) -> Int32 raise @Objc2Runtime.CocoaError
 
 pub fn hv_gic_get_msi_reg_available() -> Bool
 
@@ -3906,7 +3907,7 @@ pub fn hv_gic_get_redistributor_base_alignment_available() -> Bool
 
 pub fn hv_gic_get_redistributor_base_available() -> Bool
 
-pub fn hv_gic_get_redistributor_reg(UInt64, UInt32, @ref.Ref[UInt64]) -> Int32 raise @Objc2Runtime.CocoaError
+pub fn hv_gic_get_redistributor_reg(UInt64, HvGicRedistributorReg, @ref.Ref[UInt64]) -> Int32 raise @Objc2Runtime.CocoaError
 
 pub fn hv_gic_get_redistributor_reg_available() -> Bool
 
@@ -3930,27 +3931,27 @@ pub fn hv_gic_send_msi(UInt64, UInt32) -> Int32 raise @Objc2Runtime.CocoaError
 
 pub fn hv_gic_send_msi_available() -> Bool
 
-pub fn hv_gic_set_distributor_reg(UInt16, UInt64) -> Int32 raise @Objc2Runtime.CocoaError
+pub fn hv_gic_set_distributor_reg(HvGicDistributorReg, UInt64) -> Int32 raise @Objc2Runtime.CocoaError
 
 pub fn hv_gic_set_distributor_reg_available() -> Bool
 
-pub fn hv_gic_set_icc_reg(UInt64, UInt16, UInt64) -> Int32 raise @Objc2Runtime.CocoaError
+pub fn hv_gic_set_icc_reg(UInt64, HvGicIccReg, UInt64) -> Int32 raise @Objc2Runtime.CocoaError
 
 pub fn hv_gic_set_icc_reg_available() -> Bool
 
-pub fn hv_gic_set_ich_reg(UInt64, UInt16, UInt64) -> Int32 raise @Objc2Runtime.CocoaError
+pub fn hv_gic_set_ich_reg(UInt64, HvGicIchReg, UInt64) -> Int32 raise @Objc2Runtime.CocoaError
 
 pub fn hv_gic_set_ich_reg_available() -> Bool
 
-pub fn hv_gic_set_icv_reg(UInt64, UInt16, UInt64) -> Int32 raise @Objc2Runtime.CocoaError
+pub fn hv_gic_set_icv_reg(UInt64, HvGicIcvReg, UInt64) -> Int32 raise @Objc2Runtime.CocoaError
 
 pub fn hv_gic_set_icv_reg_available() -> Bool
 
-pub fn hv_gic_set_msi_reg(UInt16, UInt64) -> Int32 raise @Objc2Runtime.CocoaError
+pub fn hv_gic_set_msi_reg(HvGicMsiReg, UInt64) -> Int32 raise @Objc2Runtime.CocoaError
 
 pub fn hv_gic_set_msi_reg_available() -> Bool
 
-pub fn hv_gic_set_redistributor_reg(UInt64, UInt32, UInt64) -> Int32 raise @Objc2Runtime.CocoaError
+pub fn hv_gic_set_redistributor_reg(UInt64, HvGicRedistributorReg, UInt64) -> Int32 raise @Objc2Runtime.CocoaError
 
 pub fn hv_gic_set_redistributor_reg_available() -> Bool
 
@@ -3982,15 +3983,15 @@ pub fn hv_vcpu_config_create() -> @Foundation.NSObject raise @Objc2Runtime.Cocoa
 
 pub fn hv_vcpu_config_create_available() -> Bool
 
-pub fn hv_vcpu_config_get_ccsidr_el1_sys_reg_values(@Objc2Runtime.Object, UInt32, Bytes) -> Int32 raise @Objc2Runtime.CocoaError
+pub fn hv_vcpu_config_get_ccsidr_el1_sys_reg_values(@Objc2Runtime.Object, HvCacheType, Bytes) -> Int32 raise @Objc2Runtime.CocoaError
 
 pub fn hv_vcpu_config_get_ccsidr_el1_sys_reg_values_available() -> Bool
 
-pub fn hv_vcpu_config_get_feature_reg(@Objc2Runtime.Object, UInt32, @ref.Ref[UInt64]) -> Int32 raise @Objc2Runtime.CocoaError
+pub fn hv_vcpu_config_get_feature_reg(@Objc2Runtime.Object, HvFeatureReg, @ref.Ref[UInt64]) -> Int32 raise @Objc2Runtime.CocoaError
 
 pub fn hv_vcpu_config_get_feature_reg_available() -> Bool
 
-pub fn hv_vcpu_create(@ref.Ref[UInt64], @Objc2Runtime.Object?) -> @Objc2Runtime.CFType raise @Objc2Runtime.CocoaError
+pub fn hv_vcpu_create(@ref.Ref[UInt64], @Objc2Runtime.Object?) -> @Objc2Runtime.HvVcpuExit raise @Objc2Runtime.CocoaError
 
 pub fn hv_vcpu_create_available() -> Bool
 
@@ -4002,11 +4003,11 @@ pub fn hv_vcpu_get_exec_time(UInt64, @ref.Ref[UInt64]) -> Int32 raise @Objc2Runt
 
 pub fn hv_vcpu_get_exec_time_available() -> Bool
 
-pub fn hv_vcpu_get_pending_interrupt(UInt64, UInt32) -> (Int32, Bool) raise @Objc2Runtime.CocoaError
+pub fn hv_vcpu_get_pending_interrupt(UInt64, HvInterruptType) -> (Int32, Bool) raise @Objc2Runtime.CocoaError
 
 pub fn hv_vcpu_get_pending_interrupt_available() -> Bool
 
-pub fn hv_vcpu_get_reg(UInt64, UInt32, @ref.Ref[UInt64]) -> Int32 raise @Objc2Runtime.CocoaError
+pub fn hv_vcpu_get_reg(UInt64, HvReg, @ref.Ref[UInt64]) -> Int32 raise @Objc2Runtime.CocoaError
 
 pub fn hv_vcpu_get_reg_available() -> Bool
 
@@ -4014,11 +4015,11 @@ pub fn hv_vcpu_get_serror(UInt64) -> (Int32, Bool) raise @Objc2Runtime.CocoaErro
 
 pub fn hv_vcpu_get_serror_available() -> Bool
 
-pub fn hv_vcpu_get_simd_fp_reg(UInt64, UInt32, @Objc2Runtime.Ptr) -> Int32 raise @Objc2Runtime.CocoaError
+pub fn hv_vcpu_get_simd_fp_reg(UInt64, HvSimdFpReg, @Objc2Runtime.Ptr) -> Int32 raise @Objc2Runtime.CocoaError
 
 pub fn hv_vcpu_get_simd_fp_reg_available() -> Bool
 
-pub fn hv_vcpu_get_sme_p_reg(UInt64, UInt32, Bytes, UInt64) -> Int32 raise @Objc2Runtime.CocoaError
+pub fn hv_vcpu_get_sme_p_reg(UInt64, HvSmePReg, Bytes, UInt64) -> Int32 raise @Objc2Runtime.CocoaError
 
 pub fn hv_vcpu_get_sme_p_reg_available() -> Bool
 
@@ -4026,7 +4027,7 @@ pub fn hv_vcpu_get_sme_state(UInt64) -> (Int32, (Bool, Bool)) raise @Objc2Runtim
 
 pub fn hv_vcpu_get_sme_state_available() -> Bool
 
-pub fn hv_vcpu_get_sme_z_reg(UInt64, UInt32, Bytes, UInt64) -> Int32 raise @Objc2Runtime.CocoaError
+pub fn hv_vcpu_get_sme_z_reg(UInt64, HvSmeZReg, Bytes, UInt64) -> Int32 raise @Objc2Runtime.CocoaError
 
 pub fn hv_vcpu_get_sme_z_reg_available() -> Bool
 
@@ -4038,7 +4039,7 @@ pub fn hv_vcpu_get_sme_zt0_reg(UInt64, @Objc2Runtime.Ptr) -> Int32 raise @Objc2R
 
 pub fn hv_vcpu_get_sme_zt0_reg_available() -> Bool
 
-pub fn hv_vcpu_get_sys_reg(UInt64, UInt16, @ref.Ref[UInt64]) -> Int32 raise @Objc2Runtime.CocoaError
+pub fn hv_vcpu_get_sys_reg(UInt64, HvSysReg, @ref.Ref[UInt64]) -> Int32 raise @Objc2Runtime.CocoaError
 
 pub fn hv_vcpu_get_sys_reg_available() -> Bool
 
@@ -4062,7 +4063,7 @@ pub fn hv_vcpu_get_wait_for_interrupt_time(UInt64, @ref.Ref[UInt64]) -> Int32 ra
 
 pub fn hv_vcpu_get_wait_for_interrupt_time_available() -> Bool
 
-pub fn hv_vcpu_invalidate_tlb(UInt64, UInt16, UInt64) -> Int32 raise @Objc2Runtime.CocoaError
+pub fn hv_vcpu_invalidate_tlb(UInt64, HvTlbiOp, UInt64) -> Int32 raise @Objc2Runtime.CocoaError
 
 pub fn hv_vcpu_invalidate_tlb_available() -> Bool
 
@@ -4070,11 +4071,11 @@ pub fn hv_vcpu_run(UInt64) -> Int32 raise @Objc2Runtime.CocoaError
 
 pub fn hv_vcpu_run_available() -> Bool
 
-pub fn hv_vcpu_set_pending_interrupt(UInt64, UInt32, Bool) -> Int32 raise @Objc2Runtime.CocoaError
+pub fn hv_vcpu_set_pending_interrupt(UInt64, HvInterruptType, Bool) -> Int32 raise @Objc2Runtime.CocoaError
 
 pub fn hv_vcpu_set_pending_interrupt_available() -> Bool
 
-pub fn hv_vcpu_set_reg(UInt64, UInt32, UInt64) -> Int32 raise @Objc2Runtime.CocoaError
+pub fn hv_vcpu_set_reg(UInt64, HvReg, UInt64) -> Int32 raise @Objc2Runtime.CocoaError
 
 pub fn hv_vcpu_set_reg_available() -> Bool
 
@@ -4082,7 +4083,7 @@ pub fn hv_vcpu_set_serror(UInt64, Bool) -> Int32 raise @Objc2Runtime.CocoaError
 
 pub fn hv_vcpu_set_serror_available() -> Bool
 
-pub fn hv_vcpu_set_sme_p_reg(UInt64, UInt32, Bytes, UInt64) -> Int32 raise @Objc2Runtime.CocoaError
+pub fn hv_vcpu_set_sme_p_reg(UInt64, HvSmePReg, Bytes, UInt64) -> Int32 raise @Objc2Runtime.CocoaError
 
 pub fn hv_vcpu_set_sme_p_reg_available() -> Bool
 
@@ -4090,7 +4091,7 @@ pub fn hv_vcpu_set_sme_state(UInt64, (Bool, Bool)) -> Int32 raise @Objc2Runtime.
 
 pub fn hv_vcpu_set_sme_state_available() -> Bool
 
-pub fn hv_vcpu_set_sme_z_reg(UInt64, UInt32, Bytes, UInt64) -> Int32 raise @Objc2Runtime.CocoaError
+pub fn hv_vcpu_set_sme_z_reg(UInt64, HvSmeZReg, Bytes, UInt64) -> Int32 raise @Objc2Runtime.CocoaError
 
 pub fn hv_vcpu_set_sme_z_reg_available() -> Bool
 
@@ -4102,7 +4103,7 @@ pub fn hv_vcpu_set_sme_zt0_reg(UInt64, @Objc2Runtime.Ptr) -> Int32 raise @Objc2R
 
 pub fn hv_vcpu_set_sme_zt0_reg_available() -> Bool
 
-pub fn hv_vcpu_set_sys_reg(UInt64, UInt16, UInt64) -> Int32 raise @Objc2Runtime.CocoaError
+pub fn hv_vcpu_set_sys_reg(UInt64, HvSysReg, UInt64) -> Int32 raise @Objc2Runtime.CocoaError
 
 pub fn hv_vcpu_set_sys_reg_available() -> Bool
 
@@ -4134,7 +4135,7 @@ pub fn hv_vm_config_create() -> @Foundation.NSObject raise @Objc2Runtime.CocoaEr
 
 pub fn hv_vm_config_create_available() -> Bool
 
-pub fn hv_vm_config_get_default_ipa_granule(@ref.Ref[UInt32]) -> Int32 raise @Objc2Runtime.CocoaError
+pub fn hv_vm_config_get_default_ipa_granule(@ref.Ref[HvIpaGranule]) -> Int32 raise @Objc2Runtime.CocoaError
 
 pub fn hv_vm_config_get_default_ipa_granule_available() -> Bool
 
@@ -4150,7 +4151,7 @@ pub fn hv_vm_config_get_el2_supported() -> (Int32, Bool) raise @Objc2Runtime.Coc
 
 pub fn hv_vm_config_get_el2_supported_available() -> Bool
 
-pub fn hv_vm_config_get_ipa_granule(@Objc2Runtime.Object, @ref.Ref[UInt32]) -> Int32 raise @Objc2Runtime.CocoaError
+pub fn hv_vm_config_get_ipa_granule(@Objc2Runtime.Object, @ref.Ref[HvIpaGranule]) -> Int32 raise @Objc2Runtime.CocoaError
 
 pub fn hv_vm_config_get_ipa_granule_available() -> Bool
 
@@ -4166,7 +4167,7 @@ pub fn hv_vm_config_set_el2_enabled(@Objc2Runtime.Object, Bool) -> Int32 raise @
 
 pub fn hv_vm_config_set_el2_enabled_available() -> Bool
 
-pub fn hv_vm_config_set_ipa_granule(@Objc2Runtime.Object, UInt32) -> Int32 raise @Objc2Runtime.CocoaError
+pub fn hv_vm_config_set_ipa_granule(@Objc2Runtime.Object, HvIpaGranule) -> Int32 raise @Objc2Runtime.CocoaError
 
 pub fn hv_vm_config_set_ipa_granule_available() -> Bool
 
@@ -4203,6 +4204,2259 @@ pub fn hv_vm_unmap_available() -> Bool
 // Errors
 
 // Types and methods
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct HvCacheType(UInt32)
+pub fn HvCacheType::compare(Self, Self) -> Int32
+pub fn HvCacheType::data() -> Self
+pub fn HvCacheType::equal(Self, Self) -> Bool
+pub fn HvCacheType::from_raw(Int64) -> Self
+pub fn HvCacheType::hash(Self) -> Int32
+pub fn HvCacheType::hash_combine(Self, Hasher) -> Unit
+pub fn HvCacheType::instruction() -> Self
+pub fn HvCacheType::not_equal(Self, Self) -> Bool
+pub fn HvCacheType::op_ge(Self, Self) -> Bool
+pub fn HvCacheType::op_gt(Self, Self) -> Bool
+pub fn HvCacheType::op_le(Self, Self) -> Bool
+pub fn HvCacheType::op_lt(Self, Self) -> Bool
+pub fn HvCacheType::output(Self, &Logger) -> Unit
+pub fn HvCacheType::to_raw(Self) -> Int64
+pub fn HvCacheType::to_repr(Self) -> @debug.Repr
+pub fn HvCacheType::to_string(Self) -> String
+pub impl Show for HvCacheType
+pub impl @Objc2Runtime.CEnum for HvCacheType
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct HvExitReason(UInt32)
+pub fn HvExitReason::canceled() -> Self
+pub fn HvExitReason::compare(Self, Self) -> Int32
+pub fn HvExitReason::equal(Self, Self) -> Bool
+pub fn HvExitReason::exception() -> Self
+pub fn HvExitReason::from_raw(Int64) -> Self
+pub fn HvExitReason::hash(Self) -> Int32
+pub fn HvExitReason::hash_combine(Self, Hasher) -> Unit
+pub fn HvExitReason::not_equal(Self, Self) -> Bool
+pub fn HvExitReason::op_ge(Self, Self) -> Bool
+pub fn HvExitReason::op_gt(Self, Self) -> Bool
+pub fn HvExitReason::op_le(Self, Self) -> Bool
+pub fn HvExitReason::op_lt(Self, Self) -> Bool
+pub fn HvExitReason::output(Self, &Logger) -> Unit
+pub fn HvExitReason::to_raw(Self) -> Int64
+pub fn HvExitReason::to_repr(Self) -> @debug.Repr
+pub fn HvExitReason::to_string(Self) -> String
+pub fn HvExitReason::unknown() -> Self
+pub fn HvExitReason::vtimer_activated() -> Self
+pub impl Show for HvExitReason
+pub impl @Objc2Runtime.CEnum for HvExitReason
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct HvFeatureReg(UInt32)
+pub fn HvFeatureReg::clidr_el1() -> Self
+pub fn HvFeatureReg::compare(Self, Self) -> Int32
+pub fn HvFeatureReg::ctr_el0() -> Self
+pub fn HvFeatureReg::dczid_el0() -> Self
+pub fn HvFeatureReg::equal(Self, Self) -> Bool
+pub fn HvFeatureReg::from_raw(Int64) -> Self
+pub fn HvFeatureReg::hash(Self) -> Int32
+pub fn HvFeatureReg::hash_combine(Self, Hasher) -> Unit
+pub fn HvFeatureReg::id_aa64dfr0_el1() -> Self
+pub fn HvFeatureReg::id_aa64dfr1_el1() -> Self
+pub fn HvFeatureReg::id_aa64isar0_el1() -> Self
+pub fn HvFeatureReg::id_aa64isar1_el1() -> Self
+pub fn HvFeatureReg::id_aa64isar2_el1() -> Self
+pub fn HvFeatureReg::id_aa64mmfr0_el1() -> Self
+pub fn HvFeatureReg::id_aa64mmfr1_el1() -> Self
+pub fn HvFeatureReg::id_aa64mmfr2_el1() -> Self
+pub fn HvFeatureReg::id_aa64mmfr3_el1() -> Self
+pub fn HvFeatureReg::id_aa64mmfr4_el1() -> Self
+pub fn HvFeatureReg::id_aa64pfr0_el1() -> Self
+pub fn HvFeatureReg::id_aa64pfr1_el1() -> Self
+pub fn HvFeatureReg::id_aa64pfr2_el1() -> Self
+pub fn HvFeatureReg::id_aa64smfr0_el1() -> Self
+pub fn HvFeatureReg::id_aa64zfr0_el1() -> Self
+pub fn HvFeatureReg::not_equal(Self, Self) -> Bool
+pub fn HvFeatureReg::op_ge(Self, Self) -> Bool
+pub fn HvFeatureReg::op_gt(Self, Self) -> Bool
+pub fn HvFeatureReg::op_le(Self, Self) -> Bool
+pub fn HvFeatureReg::op_lt(Self, Self) -> Bool
+pub fn HvFeatureReg::output(Self, &Logger) -> Unit
+pub fn HvFeatureReg::to_raw(Self) -> Int64
+pub fn HvFeatureReg::to_repr(Self) -> @debug.Repr
+pub fn HvFeatureReg::to_string(Self) -> String
+pub impl Show for HvFeatureReg
+pub impl @Objc2Runtime.CEnum for HvFeatureReg
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct HvGicDistributorReg(UInt16)
+pub fn HvGicDistributorReg::compare(Self, Self) -> Int32
+pub fn HvGicDistributorReg::equal(Self, Self) -> Bool
+pub fn HvGicDistributorReg::from_raw(Int64) -> Self
+pub fn HvGicDistributorReg::gicd_ctlr() -> Self
+pub fn HvGicDistributorReg::gicd_icactiver0() -> Self
+pub fn HvGicDistributorReg::gicd_icactiver1() -> Self
+pub fn HvGicDistributorReg::gicd_icactiver10() -> Self
+pub fn HvGicDistributorReg::gicd_icactiver11() -> Self
+pub fn HvGicDistributorReg::gicd_icactiver12() -> Self
+pub fn HvGicDistributorReg::gicd_icactiver13() -> Self
+pub fn HvGicDistributorReg::gicd_icactiver14() -> Self
+pub fn HvGicDistributorReg::gicd_icactiver15() -> Self
+pub fn HvGicDistributorReg::gicd_icactiver16() -> Self
+pub fn HvGicDistributorReg::gicd_icactiver17() -> Self
+pub fn HvGicDistributorReg::gicd_icactiver18() -> Self
+pub fn HvGicDistributorReg::gicd_icactiver19() -> Self
+pub fn HvGicDistributorReg::gicd_icactiver2() -> Self
+pub fn HvGicDistributorReg::gicd_icactiver20() -> Self
+pub fn HvGicDistributorReg::gicd_icactiver21() -> Self
+pub fn HvGicDistributorReg::gicd_icactiver22() -> Self
+pub fn HvGicDistributorReg::gicd_icactiver23() -> Self
+pub fn HvGicDistributorReg::gicd_icactiver24() -> Self
+pub fn HvGicDistributorReg::gicd_icactiver25() -> Self
+pub fn HvGicDistributorReg::gicd_icactiver26() -> Self
+pub fn HvGicDistributorReg::gicd_icactiver27() -> Self
+pub fn HvGicDistributorReg::gicd_icactiver28() -> Self
+pub fn HvGicDistributorReg::gicd_icactiver29() -> Self
+pub fn HvGicDistributorReg::gicd_icactiver3() -> Self
+pub fn HvGicDistributorReg::gicd_icactiver30() -> Self
+pub fn HvGicDistributorReg::gicd_icactiver31() -> Self
+pub fn HvGicDistributorReg::gicd_icactiver4() -> Self
+pub fn HvGicDistributorReg::gicd_icactiver5() -> Self
+pub fn HvGicDistributorReg::gicd_icactiver6() -> Self
+pub fn HvGicDistributorReg::gicd_icactiver7() -> Self
+pub fn HvGicDistributorReg::gicd_icactiver8() -> Self
+pub fn HvGicDistributorReg::gicd_icactiver9() -> Self
+pub fn HvGicDistributorReg::gicd_icenabler0() -> Self
+pub fn HvGicDistributorReg::gicd_icenabler1() -> Self
+pub fn HvGicDistributorReg::gicd_icenabler10() -> Self
+pub fn HvGicDistributorReg::gicd_icenabler11() -> Self
+pub fn HvGicDistributorReg::gicd_icenabler12() -> Self
+pub fn HvGicDistributorReg::gicd_icenabler13() -> Self
+pub fn HvGicDistributorReg::gicd_icenabler14() -> Self
+pub fn HvGicDistributorReg::gicd_icenabler15() -> Self
+pub fn HvGicDistributorReg::gicd_icenabler16() -> Self
+pub fn HvGicDistributorReg::gicd_icenabler17() -> Self
+pub fn HvGicDistributorReg::gicd_icenabler18() -> Self
+pub fn HvGicDistributorReg::gicd_icenabler19() -> Self
+pub fn HvGicDistributorReg::gicd_icenabler2() -> Self
+pub fn HvGicDistributorReg::gicd_icenabler20() -> Self
+pub fn HvGicDistributorReg::gicd_icenabler21() -> Self
+pub fn HvGicDistributorReg::gicd_icenabler22() -> Self
+pub fn HvGicDistributorReg::gicd_icenabler23() -> Self
+pub fn HvGicDistributorReg::gicd_icenabler24() -> Self
+pub fn HvGicDistributorReg::gicd_icenabler25() -> Self
+pub fn HvGicDistributorReg::gicd_icenabler26() -> Self
+pub fn HvGicDistributorReg::gicd_icenabler27() -> Self
+pub fn HvGicDistributorReg::gicd_icenabler28() -> Self
+pub fn HvGicDistributorReg::gicd_icenabler29() -> Self
+pub fn HvGicDistributorReg::gicd_icenabler3() -> Self
+pub fn HvGicDistributorReg::gicd_icenabler30() -> Self
+pub fn HvGicDistributorReg::gicd_icenabler31() -> Self
+pub fn HvGicDistributorReg::gicd_icenabler4() -> Self
+pub fn HvGicDistributorReg::gicd_icenabler5() -> Self
+pub fn HvGicDistributorReg::gicd_icenabler6() -> Self
+pub fn HvGicDistributorReg::gicd_icenabler7() -> Self
+pub fn HvGicDistributorReg::gicd_icenabler8() -> Self
+pub fn HvGicDistributorReg::gicd_icenabler9() -> Self
+pub fn HvGicDistributorReg::gicd_icfgr0() -> Self
+pub fn HvGicDistributorReg::gicd_icfgr1() -> Self
+pub fn HvGicDistributorReg::gicd_icfgr10() -> Self
+pub fn HvGicDistributorReg::gicd_icfgr11() -> Self
+pub fn HvGicDistributorReg::gicd_icfgr12() -> Self
+pub fn HvGicDistributorReg::gicd_icfgr13() -> Self
+pub fn HvGicDistributorReg::gicd_icfgr14() -> Self
+pub fn HvGicDistributorReg::gicd_icfgr15() -> Self
+pub fn HvGicDistributorReg::gicd_icfgr16() -> Self
+pub fn HvGicDistributorReg::gicd_icfgr17() -> Self
+pub fn HvGicDistributorReg::gicd_icfgr18() -> Self
+pub fn HvGicDistributorReg::gicd_icfgr19() -> Self
+pub fn HvGicDistributorReg::gicd_icfgr2() -> Self
+pub fn HvGicDistributorReg::gicd_icfgr20() -> Self
+pub fn HvGicDistributorReg::gicd_icfgr21() -> Self
+pub fn HvGicDistributorReg::gicd_icfgr22() -> Self
+pub fn HvGicDistributorReg::gicd_icfgr23() -> Self
+pub fn HvGicDistributorReg::gicd_icfgr24() -> Self
+pub fn HvGicDistributorReg::gicd_icfgr25() -> Self
+pub fn HvGicDistributorReg::gicd_icfgr26() -> Self
+pub fn HvGicDistributorReg::gicd_icfgr27() -> Self
+pub fn HvGicDistributorReg::gicd_icfgr28() -> Self
+pub fn HvGicDistributorReg::gicd_icfgr29() -> Self
+pub fn HvGicDistributorReg::gicd_icfgr3() -> Self
+pub fn HvGicDistributorReg::gicd_icfgr30() -> Self
+pub fn HvGicDistributorReg::gicd_icfgr31() -> Self
+pub fn HvGicDistributorReg::gicd_icfgr32() -> Self
+pub fn HvGicDistributorReg::gicd_icfgr33() -> Self
+pub fn HvGicDistributorReg::gicd_icfgr34() -> Self
+pub fn HvGicDistributorReg::gicd_icfgr35() -> Self
+pub fn HvGicDistributorReg::gicd_icfgr36() -> Self
+pub fn HvGicDistributorReg::gicd_icfgr37() -> Self
+pub fn HvGicDistributorReg::gicd_icfgr38() -> Self
+pub fn HvGicDistributorReg::gicd_icfgr39() -> Self
+pub fn HvGicDistributorReg::gicd_icfgr4() -> Self
+pub fn HvGicDistributorReg::gicd_icfgr40() -> Self
+pub fn HvGicDistributorReg::gicd_icfgr41() -> Self
+pub fn HvGicDistributorReg::gicd_icfgr42() -> Self
+pub fn HvGicDistributorReg::gicd_icfgr43() -> Self
+pub fn HvGicDistributorReg::gicd_icfgr44() -> Self
+pub fn HvGicDistributorReg::gicd_icfgr45() -> Self
+pub fn HvGicDistributorReg::gicd_icfgr46() -> Self
+pub fn HvGicDistributorReg::gicd_icfgr47() -> Self
+pub fn HvGicDistributorReg::gicd_icfgr48() -> Self
+pub fn HvGicDistributorReg::gicd_icfgr49() -> Self
+pub fn HvGicDistributorReg::gicd_icfgr5() -> Self
+pub fn HvGicDistributorReg::gicd_icfgr50() -> Self
+pub fn HvGicDistributorReg::gicd_icfgr51() -> Self
+pub fn HvGicDistributorReg::gicd_icfgr52() -> Self
+pub fn HvGicDistributorReg::gicd_icfgr53() -> Self
+pub fn HvGicDistributorReg::gicd_icfgr54() -> Self
+pub fn HvGicDistributorReg::gicd_icfgr55() -> Self
+pub fn HvGicDistributorReg::gicd_icfgr56() -> Self
+pub fn HvGicDistributorReg::gicd_icfgr57() -> Self
+pub fn HvGicDistributorReg::gicd_icfgr58() -> Self
+pub fn HvGicDistributorReg::gicd_icfgr59() -> Self
+pub fn HvGicDistributorReg::gicd_icfgr6() -> Self
+pub fn HvGicDistributorReg::gicd_icfgr60() -> Self
+pub fn HvGicDistributorReg::gicd_icfgr61() -> Self
+pub fn HvGicDistributorReg::gicd_icfgr62() -> Self
+pub fn HvGicDistributorReg::gicd_icfgr63() -> Self
+pub fn HvGicDistributorReg::gicd_icfgr7() -> Self
+pub fn HvGicDistributorReg::gicd_icfgr8() -> Self
+pub fn HvGicDistributorReg::gicd_icfgr9() -> Self
+pub fn HvGicDistributorReg::gicd_icpendr0() -> Self
+pub fn HvGicDistributorReg::gicd_icpendr1() -> Self
+pub fn HvGicDistributorReg::gicd_icpendr10() -> Self
+pub fn HvGicDistributorReg::gicd_icpendr11() -> Self
+pub fn HvGicDistributorReg::gicd_icpendr12() -> Self
+pub fn HvGicDistributorReg::gicd_icpendr13() -> Self
+pub fn HvGicDistributorReg::gicd_icpendr14() -> Self
+pub fn HvGicDistributorReg::gicd_icpendr15() -> Self
+pub fn HvGicDistributorReg::gicd_icpendr16() -> Self
+pub fn HvGicDistributorReg::gicd_icpendr17() -> Self
+pub fn HvGicDistributorReg::gicd_icpendr18() -> Self
+pub fn HvGicDistributorReg::gicd_icpendr19() -> Self
+pub fn HvGicDistributorReg::gicd_icpendr2() -> Self
+pub fn HvGicDistributorReg::gicd_icpendr20() -> Self
+pub fn HvGicDistributorReg::gicd_icpendr21() -> Self
+pub fn HvGicDistributorReg::gicd_icpendr22() -> Self
+pub fn HvGicDistributorReg::gicd_icpendr23() -> Self
+pub fn HvGicDistributorReg::gicd_icpendr24() -> Self
+pub fn HvGicDistributorReg::gicd_icpendr25() -> Self
+pub fn HvGicDistributorReg::gicd_icpendr26() -> Self
+pub fn HvGicDistributorReg::gicd_icpendr27() -> Self
+pub fn HvGicDistributorReg::gicd_icpendr28() -> Self
+pub fn HvGicDistributorReg::gicd_icpendr29() -> Self
+pub fn HvGicDistributorReg::gicd_icpendr3() -> Self
+pub fn HvGicDistributorReg::gicd_icpendr30() -> Self
+pub fn HvGicDistributorReg::gicd_icpendr31() -> Self
+pub fn HvGicDistributorReg::gicd_icpendr4() -> Self
+pub fn HvGicDistributorReg::gicd_icpendr5() -> Self
+pub fn HvGicDistributorReg::gicd_icpendr6() -> Self
+pub fn HvGicDistributorReg::gicd_icpendr7() -> Self
+pub fn HvGicDistributorReg::gicd_icpendr8() -> Self
+pub fn HvGicDistributorReg::gicd_icpendr9() -> Self
+pub fn HvGicDistributorReg::gicd_igroupr0() -> Self
+pub fn HvGicDistributorReg::gicd_igroupr1() -> Self
+pub fn HvGicDistributorReg::gicd_igroupr10() -> Self
+pub fn HvGicDistributorReg::gicd_igroupr11() -> Self
+pub fn HvGicDistributorReg::gicd_igroupr12() -> Self
+pub fn HvGicDistributorReg::gicd_igroupr13() -> Self
+pub fn HvGicDistributorReg::gicd_igroupr14() -> Self
+pub fn HvGicDistributorReg::gicd_igroupr15() -> Self
+pub fn HvGicDistributorReg::gicd_igroupr16() -> Self
+pub fn HvGicDistributorReg::gicd_igroupr17() -> Self
+pub fn HvGicDistributorReg::gicd_igroupr18() -> Self
+pub fn HvGicDistributorReg::gicd_igroupr19() -> Self
+pub fn HvGicDistributorReg::gicd_igroupr2() -> Self
+pub fn HvGicDistributorReg::gicd_igroupr20() -> Self
+pub fn HvGicDistributorReg::gicd_igroupr21() -> Self
+pub fn HvGicDistributorReg::gicd_igroupr22() -> Self
+pub fn HvGicDistributorReg::gicd_igroupr23() -> Self
+pub fn HvGicDistributorReg::gicd_igroupr24() -> Self
+pub fn HvGicDistributorReg::gicd_igroupr25() -> Self
+pub fn HvGicDistributorReg::gicd_igroupr26() -> Self
+pub fn HvGicDistributorReg::gicd_igroupr27() -> Self
+pub fn HvGicDistributorReg::gicd_igroupr28() -> Self
+pub fn HvGicDistributorReg::gicd_igroupr29() -> Self
+pub fn HvGicDistributorReg::gicd_igroupr3() -> Self
+pub fn HvGicDistributorReg::gicd_igroupr30() -> Self
+pub fn HvGicDistributorReg::gicd_igroupr31() -> Self
+pub fn HvGicDistributorReg::gicd_igroupr4() -> Self
+pub fn HvGicDistributorReg::gicd_igroupr5() -> Self
+pub fn HvGicDistributorReg::gicd_igroupr6() -> Self
+pub fn HvGicDistributorReg::gicd_igroupr7() -> Self
+pub fn HvGicDistributorReg::gicd_igroupr8() -> Self
+pub fn HvGicDistributorReg::gicd_igroupr9() -> Self
+pub fn HvGicDistributorReg::gicd_ipriorityr0() -> Self
+pub fn HvGicDistributorReg::gicd_ipriorityr1() -> Self
+pub fn HvGicDistributorReg::gicd_ipriorityr10() -> Self
+pub fn HvGicDistributorReg::gicd_ipriorityr100() -> Self
+pub fn HvGicDistributorReg::gicd_ipriorityr101() -> Self
+pub fn HvGicDistributorReg::gicd_ipriorityr102() -> Self
+pub fn HvGicDistributorReg::gicd_ipriorityr103() -> Self
+pub fn HvGicDistributorReg::gicd_ipriorityr104() -> Self
+pub fn HvGicDistributorReg::gicd_ipriorityr105() -> Self
+pub fn HvGicDistributorReg::gicd_ipriorityr106() -> Self
+pub fn HvGicDistributorReg::gicd_ipriorityr107() -> Self
+pub fn HvGicDistributorReg::gicd_ipriorityr108() -> Self
+pub fn HvGicDistributorReg::gicd_ipriorityr109() -> Self
+pub fn HvGicDistributorReg::gicd_ipriorityr11() -> Self
+pub fn HvGicDistributorReg::gicd_ipriorityr110() -> Self
+pub fn HvGicDistributorReg::gicd_ipriorityr111() -> Self
+pub fn HvGicDistributorReg::gicd_ipriorityr112() -> Self
+pub fn HvGicDistributorReg::gicd_ipriorityr113() -> Self
+pub fn HvGicDistributorReg::gicd_ipriorityr114() -> Self
+pub fn HvGicDistributorReg::gicd_ipriorityr115() -> Self
+pub fn HvGicDistributorReg::gicd_ipriorityr116() -> Self
+pub fn HvGicDistributorReg::gicd_ipriorityr117() -> Self
+pub fn HvGicDistributorReg::gicd_ipriorityr118() -> Self
+pub fn HvGicDistributorReg::gicd_ipriorityr119() -> Self
+pub fn HvGicDistributorReg::gicd_ipriorityr12() -> Self
+pub fn HvGicDistributorReg::gicd_ipriorityr120() -> Self
+pub fn HvGicDistributorReg::gicd_ipriorityr121() -> Self
+pub fn HvGicDistributorReg::gicd_ipriorityr122() -> Self
+pub fn HvGicDistributorReg::gicd_ipriorityr123() -> Self
+pub fn HvGicDistributorReg::gicd_ipriorityr124() -> Self
+pub fn HvGicDistributorReg::gicd_ipriorityr125() -> Self
+pub fn HvGicDistributorReg::gicd_ipriorityr126() -> Self
+pub fn HvGicDistributorReg::gicd_ipriorityr127() -> Self
+pub fn HvGicDistributorReg::gicd_ipriorityr128() -> Self
+pub fn HvGicDistributorReg::gicd_ipriorityr129() -> Self
+pub fn HvGicDistributorReg::gicd_ipriorityr13() -> Self
+pub fn HvGicDistributorReg::gicd_ipriorityr130() -> Self
+pub fn HvGicDistributorReg::gicd_ipriorityr131() -> Self
+pub fn HvGicDistributorReg::gicd_ipriorityr132() -> Self
+pub fn HvGicDistributorReg::gicd_ipriorityr133() -> Self
+pub fn HvGicDistributorReg::gicd_ipriorityr134() -> Self
+pub fn HvGicDistributorReg::gicd_ipriorityr135() -> Self
+pub fn HvGicDistributorReg::gicd_ipriorityr136() -> Self
+pub fn HvGicDistributorReg::gicd_ipriorityr137() -> Self
+pub fn HvGicDistributorReg::gicd_ipriorityr138() -> Self
+pub fn HvGicDistributorReg::gicd_ipriorityr139() -> Self
+pub fn HvGicDistributorReg::gicd_ipriorityr14() -> Self
+pub fn HvGicDistributorReg::gicd_ipriorityr140() -> Self
+pub fn HvGicDistributorReg::gicd_ipriorityr141() -> Self
+pub fn HvGicDistributorReg::gicd_ipriorityr142() -> Self
+pub fn HvGicDistributorReg::gicd_ipriorityr143() -> Self
+pub fn HvGicDistributorReg::gicd_ipriorityr144() -> Self
+pub fn HvGicDistributorReg::gicd_ipriorityr145() -> Self
+pub fn HvGicDistributorReg::gicd_ipriorityr146() -> Self
+pub fn HvGicDistributorReg::gicd_ipriorityr147() -> Self
+pub fn HvGicDistributorReg::gicd_ipriorityr148() -> Self
+pub fn HvGicDistributorReg::gicd_ipriorityr149() -> Self
+pub fn HvGicDistributorReg::gicd_ipriorityr15() -> Self
+pub fn HvGicDistributorReg::gicd_ipriorityr150() -> Self
+pub fn HvGicDistributorReg::gicd_ipriorityr151() -> Self
+pub fn HvGicDistributorReg::gicd_ipriorityr152() -> Self
+pub fn HvGicDistributorReg::gicd_ipriorityr153() -> Self
+pub fn HvGicDistributorReg::gicd_ipriorityr154() -> Self
+pub fn HvGicDistributorReg::gicd_ipriorityr155() -> Self
+pub fn HvGicDistributorReg::gicd_ipriorityr156() -> Self
+pub fn HvGicDistributorReg::gicd_ipriorityr157() -> Self
+pub fn HvGicDistributorReg::gicd_ipriorityr158() -> Self
+pub fn HvGicDistributorReg::gicd_ipriorityr159() -> Self
+pub fn HvGicDistributorReg::gicd_ipriorityr16() -> Self
+pub fn HvGicDistributorReg::gicd_ipriorityr160() -> Self
+pub fn HvGicDistributorReg::gicd_ipriorityr161() -> Self
+pub fn HvGicDistributorReg::gicd_ipriorityr162() -> Self
+pub fn HvGicDistributorReg::gicd_ipriorityr163() -> Self
+pub fn HvGicDistributorReg::gicd_ipriorityr164() -> Self
+pub fn HvGicDistributorReg::gicd_ipriorityr165() -> Self
+pub fn HvGicDistributorReg::gicd_ipriorityr166() -> Self
+pub fn HvGicDistributorReg::gicd_ipriorityr167() -> Self
+pub fn HvGicDistributorReg::gicd_ipriorityr168() -> Self
+pub fn HvGicDistributorReg::gicd_ipriorityr169() -> Self
+pub fn HvGicDistributorReg::gicd_ipriorityr17() -> Self
+pub fn HvGicDistributorReg::gicd_ipriorityr170() -> Self
+pub fn HvGicDistributorReg::gicd_ipriorityr171() -> Self
+pub fn HvGicDistributorReg::gicd_ipriorityr172() -> Self
+pub fn HvGicDistributorReg::gicd_ipriorityr173() -> Self
+pub fn HvGicDistributorReg::gicd_ipriorityr174() -> Self
+pub fn HvGicDistributorReg::gicd_ipriorityr175() -> Self
+pub fn HvGicDistributorReg::gicd_ipriorityr176() -> Self
+pub fn HvGicDistributorReg::gicd_ipriorityr177() -> Self
+pub fn HvGicDistributorReg::gicd_ipriorityr178() -> Self
+pub fn HvGicDistributorReg::gicd_ipriorityr179() -> Self
+pub fn HvGicDistributorReg::gicd_ipriorityr18() -> Self
+pub fn HvGicDistributorReg::gicd_ipriorityr180() -> Self
+pub fn HvGicDistributorReg::gicd_ipriorityr181() -> Self
+pub fn HvGicDistributorReg::gicd_ipriorityr182() -> Self
+pub fn HvGicDistributorReg::gicd_ipriorityr183() -> Self
+pub fn HvGicDistributorReg::gicd_ipriorityr184() -> Self
+pub fn HvGicDistributorReg::gicd_ipriorityr185() -> Self
+pub fn HvGicDistributorReg::gicd_ipriorityr186() -> Self
+pub fn HvGicDistributorReg::gicd_ipriorityr187() -> Self
+pub fn HvGicDistributorReg::gicd_ipriorityr188() -> Self
+pub fn HvGicDistributorReg::gicd_ipriorityr189() -> Self
+pub fn HvGicDistributorReg::gicd_ipriorityr19() -> Self
+pub fn HvGicDistributorReg::gicd_ipriorityr190() -> Self
+pub fn HvGicDistributorReg::gicd_ipriorityr191() -> Self
+pub fn HvGicDistributorReg::gicd_ipriorityr192() -> Self
+pub fn HvGicDistributorReg::gicd_ipriorityr193() -> Self
+pub fn HvGicDistributorReg::gicd_ipriorityr194() -> Self
+pub fn HvGicDistributorReg::gicd_ipriorityr195() -> Self
+pub fn HvGicDistributorReg::gicd_ipriorityr196() -> Self
+pub fn HvGicDistributorReg::gicd_ipriorityr197() -> Self
+pub fn HvGicDistributorReg::gicd_ipriorityr198() -> Self
+pub fn HvGicDistributorReg::gicd_ipriorityr199() -> Self
+pub fn HvGicDistributorReg::gicd_ipriorityr2() -> Self
+pub fn HvGicDistributorReg::gicd_ipriorityr20() -> Self
+pub fn HvGicDistributorReg::gicd_ipriorityr200() -> Self
+pub fn HvGicDistributorReg::gicd_ipriorityr201() -> Self
+pub fn HvGicDistributorReg::gicd_ipriorityr202() -> Self
+pub fn HvGicDistributorReg::gicd_ipriorityr203() -> Self
+pub fn HvGicDistributorReg::gicd_ipriorityr204() -> Self
+pub fn HvGicDistributorReg::gicd_ipriorityr205() -> Self
+pub fn HvGicDistributorReg::gicd_ipriorityr206() -> Self
+pub fn HvGicDistributorReg::gicd_ipriorityr207() -> Self
+pub fn HvGicDistributorReg::gicd_ipriorityr208() -> Self
+pub fn HvGicDistributorReg::gicd_ipriorityr209() -> Self
+pub fn HvGicDistributorReg::gicd_ipriorityr21() -> Self
+pub fn HvGicDistributorReg::gicd_ipriorityr210() -> Self
+pub fn HvGicDistributorReg::gicd_ipriorityr211() -> Self
+pub fn HvGicDistributorReg::gicd_ipriorityr212() -> Self
+pub fn HvGicDistributorReg::gicd_ipriorityr213() -> Self
+pub fn HvGicDistributorReg::gicd_ipriorityr214() -> Self
+pub fn HvGicDistributorReg::gicd_ipriorityr215() -> Self
+pub fn HvGicDistributorReg::gicd_ipriorityr216() -> Self
+pub fn HvGicDistributorReg::gicd_ipriorityr217() -> Self
+pub fn HvGicDistributorReg::gicd_ipriorityr218() -> Self
+pub fn HvGicDistributorReg::gicd_ipriorityr219() -> Self
+pub fn HvGicDistributorReg::gicd_ipriorityr22() -> Self
+pub fn HvGicDistributorReg::gicd_ipriorityr220() -> Self
+pub fn HvGicDistributorReg::gicd_ipriorityr221() -> Self
+pub fn HvGicDistributorReg::gicd_ipriorityr222() -> Self
+pub fn HvGicDistributorReg::gicd_ipriorityr223() -> Self
+pub fn HvGicDistributorReg::gicd_ipriorityr224() -> Self
+pub fn HvGicDistributorReg::gicd_ipriorityr225() -> Self
+pub fn HvGicDistributorReg::gicd_ipriorityr226() -> Self
+pub fn HvGicDistributorReg::gicd_ipriorityr227() -> Self
+pub fn HvGicDistributorReg::gicd_ipriorityr228() -> Self
+pub fn HvGicDistributorReg::gicd_ipriorityr229() -> Self
+pub fn HvGicDistributorReg::gicd_ipriorityr23() -> Self
+pub fn HvGicDistributorReg::gicd_ipriorityr230() -> Self
+pub fn HvGicDistributorReg::gicd_ipriorityr231() -> Self
+pub fn HvGicDistributorReg::gicd_ipriorityr232() -> Self
+pub fn HvGicDistributorReg::gicd_ipriorityr233() -> Self
+pub fn HvGicDistributorReg::gicd_ipriorityr234() -> Self
+pub fn HvGicDistributorReg::gicd_ipriorityr235() -> Self
+pub fn HvGicDistributorReg::gicd_ipriorityr236() -> Self
+pub fn HvGicDistributorReg::gicd_ipriorityr237() -> Self
+pub fn HvGicDistributorReg::gicd_ipriorityr238() -> Self
+pub fn HvGicDistributorReg::gicd_ipriorityr239() -> Self
+pub fn HvGicDistributorReg::gicd_ipriorityr24() -> Self
+pub fn HvGicDistributorReg::gicd_ipriorityr240() -> Self
+pub fn HvGicDistributorReg::gicd_ipriorityr241() -> Self
+pub fn HvGicDistributorReg::gicd_ipriorityr242() -> Self
+pub fn HvGicDistributorReg::gicd_ipriorityr243() -> Self
+pub fn HvGicDistributorReg::gicd_ipriorityr244() -> Self
+pub fn HvGicDistributorReg::gicd_ipriorityr245() -> Self
+pub fn HvGicDistributorReg::gicd_ipriorityr246() -> Self
+pub fn HvGicDistributorReg::gicd_ipriorityr247() -> Self
+pub fn HvGicDistributorReg::gicd_ipriorityr248() -> Self
+pub fn HvGicDistributorReg::gicd_ipriorityr249() -> Self
+pub fn HvGicDistributorReg::gicd_ipriorityr25() -> Self
+pub fn HvGicDistributorReg::gicd_ipriorityr250() -> Self
+pub fn HvGicDistributorReg::gicd_ipriorityr251() -> Self
+pub fn HvGicDistributorReg::gicd_ipriorityr252() -> Self
+pub fn HvGicDistributorReg::gicd_ipriorityr253() -> Self
+pub fn HvGicDistributorReg::gicd_ipriorityr254() -> Self
+pub fn HvGicDistributorReg::gicd_ipriorityr26() -> Self
+pub fn HvGicDistributorReg::gicd_ipriorityr27() -> Self
+pub fn HvGicDistributorReg::gicd_ipriorityr28() -> Self
+pub fn HvGicDistributorReg::gicd_ipriorityr29() -> Self
+pub fn HvGicDistributorReg::gicd_ipriorityr3() -> Self
+pub fn HvGicDistributorReg::gicd_ipriorityr30() -> Self
+pub fn HvGicDistributorReg::gicd_ipriorityr31() -> Self
+pub fn HvGicDistributorReg::gicd_ipriorityr32() -> Self
+pub fn HvGicDistributorReg::gicd_ipriorityr33() -> Self
+pub fn HvGicDistributorReg::gicd_ipriorityr34() -> Self
+pub fn HvGicDistributorReg::gicd_ipriorityr35() -> Self
+pub fn HvGicDistributorReg::gicd_ipriorityr36() -> Self
+pub fn HvGicDistributorReg::gicd_ipriorityr37() -> Self
+pub fn HvGicDistributorReg::gicd_ipriorityr38() -> Self
+pub fn HvGicDistributorReg::gicd_ipriorityr39() -> Self
+pub fn HvGicDistributorReg::gicd_ipriorityr4() -> Self
+pub fn HvGicDistributorReg::gicd_ipriorityr40() -> Self
+pub fn HvGicDistributorReg::gicd_ipriorityr41() -> Self
+pub fn HvGicDistributorReg::gicd_ipriorityr42() -> Self
+pub fn HvGicDistributorReg::gicd_ipriorityr43() -> Self
+pub fn HvGicDistributorReg::gicd_ipriorityr44() -> Self
+pub fn HvGicDistributorReg::gicd_ipriorityr45() -> Self
+pub fn HvGicDistributorReg::gicd_ipriorityr46() -> Self
+pub fn HvGicDistributorReg::gicd_ipriorityr47() -> Self
+pub fn HvGicDistributorReg::gicd_ipriorityr48() -> Self
+pub fn HvGicDistributorReg::gicd_ipriorityr49() -> Self
+pub fn HvGicDistributorReg::gicd_ipriorityr5() -> Self
+pub fn HvGicDistributorReg::gicd_ipriorityr50() -> Self
+pub fn HvGicDistributorReg::gicd_ipriorityr51() -> Self
+pub fn HvGicDistributorReg::gicd_ipriorityr52() -> Self
+pub fn HvGicDistributorReg::gicd_ipriorityr53() -> Self
+pub fn HvGicDistributorReg::gicd_ipriorityr54() -> Self
+pub fn HvGicDistributorReg::gicd_ipriorityr55() -> Self
+pub fn HvGicDistributorReg::gicd_ipriorityr56() -> Self
+pub fn HvGicDistributorReg::gicd_ipriorityr57() -> Self
+pub fn HvGicDistributorReg::gicd_ipriorityr58() -> Self
+pub fn HvGicDistributorReg::gicd_ipriorityr59() -> Self
+pub fn HvGicDistributorReg::gicd_ipriorityr6() -> Self
+pub fn HvGicDistributorReg::gicd_ipriorityr60() -> Self
+pub fn HvGicDistributorReg::gicd_ipriorityr61() -> Self
+pub fn HvGicDistributorReg::gicd_ipriorityr62() -> Self
+pub fn HvGicDistributorReg::gicd_ipriorityr63() -> Self
+pub fn HvGicDistributorReg::gicd_ipriorityr64() -> Self
+pub fn HvGicDistributorReg::gicd_ipriorityr65() -> Self
+pub fn HvGicDistributorReg::gicd_ipriorityr66() -> Self
+pub fn HvGicDistributorReg::gicd_ipriorityr67() -> Self
+pub fn HvGicDistributorReg::gicd_ipriorityr68() -> Self
+pub fn HvGicDistributorReg::gicd_ipriorityr69() -> Self
+pub fn HvGicDistributorReg::gicd_ipriorityr7() -> Self
+pub fn HvGicDistributorReg::gicd_ipriorityr70() -> Self
+pub fn HvGicDistributorReg::gicd_ipriorityr71() -> Self
+pub fn HvGicDistributorReg::gicd_ipriorityr72() -> Self
+pub fn HvGicDistributorReg::gicd_ipriorityr73() -> Self
+pub fn HvGicDistributorReg::gicd_ipriorityr74() -> Self
+pub fn HvGicDistributorReg::gicd_ipriorityr75() -> Self
+pub fn HvGicDistributorReg::gicd_ipriorityr76() -> Self
+pub fn HvGicDistributorReg::gicd_ipriorityr77() -> Self
+pub fn HvGicDistributorReg::gicd_ipriorityr78() -> Self
+pub fn HvGicDistributorReg::gicd_ipriorityr79() -> Self
+pub fn HvGicDistributorReg::gicd_ipriorityr8() -> Self
+pub fn HvGicDistributorReg::gicd_ipriorityr80() -> Self
+pub fn HvGicDistributorReg::gicd_ipriorityr81() -> Self
+pub fn HvGicDistributorReg::gicd_ipriorityr82() -> Self
+pub fn HvGicDistributorReg::gicd_ipriorityr83() -> Self
+pub fn HvGicDistributorReg::gicd_ipriorityr84() -> Self
+pub fn HvGicDistributorReg::gicd_ipriorityr85() -> Self
+pub fn HvGicDistributorReg::gicd_ipriorityr86() -> Self
+pub fn HvGicDistributorReg::gicd_ipriorityr87() -> Self
+pub fn HvGicDistributorReg::gicd_ipriorityr88() -> Self
+pub fn HvGicDistributorReg::gicd_ipriorityr89() -> Self
+pub fn HvGicDistributorReg::gicd_ipriorityr9() -> Self
+pub fn HvGicDistributorReg::gicd_ipriorityr90() -> Self
+pub fn HvGicDistributorReg::gicd_ipriorityr91() -> Self
+pub fn HvGicDistributorReg::gicd_ipriorityr92() -> Self
+pub fn HvGicDistributorReg::gicd_ipriorityr93() -> Self
+pub fn HvGicDistributorReg::gicd_ipriorityr94() -> Self
+pub fn HvGicDistributorReg::gicd_ipriorityr95() -> Self
+pub fn HvGicDistributorReg::gicd_ipriorityr96() -> Self
+pub fn HvGicDistributorReg::gicd_ipriorityr97() -> Self
+pub fn HvGicDistributorReg::gicd_ipriorityr98() -> Self
+pub fn HvGicDistributorReg::gicd_ipriorityr99() -> Self
+pub fn HvGicDistributorReg::gicd_irouter100() -> Self
+pub fn HvGicDistributorReg::gicd_irouter1000() -> Self
+pub fn HvGicDistributorReg::gicd_irouter1001() -> Self
+pub fn HvGicDistributorReg::gicd_irouter1002() -> Self
+pub fn HvGicDistributorReg::gicd_irouter1003() -> Self
+pub fn HvGicDistributorReg::gicd_irouter1004() -> Self
+pub fn HvGicDistributorReg::gicd_irouter1005() -> Self
+pub fn HvGicDistributorReg::gicd_irouter1006() -> Self
+pub fn HvGicDistributorReg::gicd_irouter1007() -> Self
+pub fn HvGicDistributorReg::gicd_irouter1008() -> Self
+pub fn HvGicDistributorReg::gicd_irouter1009() -> Self
+pub fn HvGicDistributorReg::gicd_irouter101() -> Self
+pub fn HvGicDistributorReg::gicd_irouter1010() -> Self
+pub fn HvGicDistributorReg::gicd_irouter1011() -> Self
+pub fn HvGicDistributorReg::gicd_irouter1012() -> Self
+pub fn HvGicDistributorReg::gicd_irouter1013() -> Self
+pub fn HvGicDistributorReg::gicd_irouter1014() -> Self
+pub fn HvGicDistributorReg::gicd_irouter1015() -> Self
+pub fn HvGicDistributorReg::gicd_irouter1016() -> Self
+pub fn HvGicDistributorReg::gicd_irouter1017() -> Self
+pub fn HvGicDistributorReg::gicd_irouter1018() -> Self
+pub fn HvGicDistributorReg::gicd_irouter1019() -> Self
+pub fn HvGicDistributorReg::gicd_irouter102() -> Self
+pub fn HvGicDistributorReg::gicd_irouter103() -> Self
+pub fn HvGicDistributorReg::gicd_irouter104() -> Self
+pub fn HvGicDistributorReg::gicd_irouter105() -> Self
+pub fn HvGicDistributorReg::gicd_irouter106() -> Self
+pub fn HvGicDistributorReg::gicd_irouter107() -> Self
+pub fn HvGicDistributorReg::gicd_irouter108() -> Self
+pub fn HvGicDistributorReg::gicd_irouter109() -> Self
+pub fn HvGicDistributorReg::gicd_irouter110() -> Self
+pub fn HvGicDistributorReg::gicd_irouter111() -> Self
+pub fn HvGicDistributorReg::gicd_irouter112() -> Self
+pub fn HvGicDistributorReg::gicd_irouter113() -> Self
+pub fn HvGicDistributorReg::gicd_irouter114() -> Self
+pub fn HvGicDistributorReg::gicd_irouter115() -> Self
+pub fn HvGicDistributorReg::gicd_irouter116() -> Self
+pub fn HvGicDistributorReg::gicd_irouter117() -> Self
+pub fn HvGicDistributorReg::gicd_irouter118() -> Self
+pub fn HvGicDistributorReg::gicd_irouter119() -> Self
+pub fn HvGicDistributorReg::gicd_irouter120() -> Self
+pub fn HvGicDistributorReg::gicd_irouter121() -> Self
+pub fn HvGicDistributorReg::gicd_irouter122() -> Self
+pub fn HvGicDistributorReg::gicd_irouter123() -> Self
+pub fn HvGicDistributorReg::gicd_irouter124() -> Self
+pub fn HvGicDistributorReg::gicd_irouter125() -> Self
+pub fn HvGicDistributorReg::gicd_irouter126() -> Self
+pub fn HvGicDistributorReg::gicd_irouter127() -> Self
+pub fn HvGicDistributorReg::gicd_irouter128() -> Self
+pub fn HvGicDistributorReg::gicd_irouter129() -> Self
+pub fn HvGicDistributorReg::gicd_irouter130() -> Self
+pub fn HvGicDistributorReg::gicd_irouter131() -> Self
+pub fn HvGicDistributorReg::gicd_irouter132() -> Self
+pub fn HvGicDistributorReg::gicd_irouter133() -> Self
+pub fn HvGicDistributorReg::gicd_irouter134() -> Self
+pub fn HvGicDistributorReg::gicd_irouter135() -> Self
+pub fn HvGicDistributorReg::gicd_irouter136() -> Self
+pub fn HvGicDistributorReg::gicd_irouter137() -> Self
+pub fn HvGicDistributorReg::gicd_irouter138() -> Self
+pub fn HvGicDistributorReg::gicd_irouter139() -> Self
+pub fn HvGicDistributorReg::gicd_irouter140() -> Self
+pub fn HvGicDistributorReg::gicd_irouter141() -> Self
+pub fn HvGicDistributorReg::gicd_irouter142() -> Self
+pub fn HvGicDistributorReg::gicd_irouter143() -> Self
+pub fn HvGicDistributorReg::gicd_irouter144() -> Self
+pub fn HvGicDistributorReg::gicd_irouter145() -> Self
+pub fn HvGicDistributorReg::gicd_irouter146() -> Self
+pub fn HvGicDistributorReg::gicd_irouter147() -> Self
+pub fn HvGicDistributorReg::gicd_irouter148() -> Self
+pub fn HvGicDistributorReg::gicd_irouter149() -> Self
+pub fn HvGicDistributorReg::gicd_irouter150() -> Self
+pub fn HvGicDistributorReg::gicd_irouter151() -> Self
+pub fn HvGicDistributorReg::gicd_irouter152() -> Self
+pub fn HvGicDistributorReg::gicd_irouter153() -> Self
+pub fn HvGicDistributorReg::gicd_irouter154() -> Self
+pub fn HvGicDistributorReg::gicd_irouter155() -> Self
+pub fn HvGicDistributorReg::gicd_irouter156() -> Self
+pub fn HvGicDistributorReg::gicd_irouter157() -> Self
+pub fn HvGicDistributorReg::gicd_irouter158() -> Self
+pub fn HvGicDistributorReg::gicd_irouter159() -> Self
+pub fn HvGicDistributorReg::gicd_irouter160() -> Self
+pub fn HvGicDistributorReg::gicd_irouter161() -> Self
+pub fn HvGicDistributorReg::gicd_irouter162() -> Self
+pub fn HvGicDistributorReg::gicd_irouter163() -> Self
+pub fn HvGicDistributorReg::gicd_irouter164() -> Self
+pub fn HvGicDistributorReg::gicd_irouter165() -> Self
+pub fn HvGicDistributorReg::gicd_irouter166() -> Self
+pub fn HvGicDistributorReg::gicd_irouter167() -> Self
+pub fn HvGicDistributorReg::gicd_irouter168() -> Self
+pub fn HvGicDistributorReg::gicd_irouter169() -> Self
+pub fn HvGicDistributorReg::gicd_irouter170() -> Self
+pub fn HvGicDistributorReg::gicd_irouter171() -> Self
+pub fn HvGicDistributorReg::gicd_irouter172() -> Self
+pub fn HvGicDistributorReg::gicd_irouter173() -> Self
+pub fn HvGicDistributorReg::gicd_irouter174() -> Self
+pub fn HvGicDistributorReg::gicd_irouter175() -> Self
+pub fn HvGicDistributorReg::gicd_irouter176() -> Self
+pub fn HvGicDistributorReg::gicd_irouter177() -> Self
+pub fn HvGicDistributorReg::gicd_irouter178() -> Self
+pub fn HvGicDistributorReg::gicd_irouter179() -> Self
+pub fn HvGicDistributorReg::gicd_irouter180() -> Self
+pub fn HvGicDistributorReg::gicd_irouter181() -> Self
+pub fn HvGicDistributorReg::gicd_irouter182() -> Self
+pub fn HvGicDistributorReg::gicd_irouter183() -> Self
+pub fn HvGicDistributorReg::gicd_irouter184() -> Self
+pub fn HvGicDistributorReg::gicd_irouter185() -> Self
+pub fn HvGicDistributorReg::gicd_irouter186() -> Self
+pub fn HvGicDistributorReg::gicd_irouter187() -> Self
+pub fn HvGicDistributorReg::gicd_irouter188() -> Self
+pub fn HvGicDistributorReg::gicd_irouter189() -> Self
+pub fn HvGicDistributorReg::gicd_irouter190() -> Self
+pub fn HvGicDistributorReg::gicd_irouter191() -> Self
+pub fn HvGicDistributorReg::gicd_irouter192() -> Self
+pub fn HvGicDistributorReg::gicd_irouter193() -> Self
+pub fn HvGicDistributorReg::gicd_irouter194() -> Self
+pub fn HvGicDistributorReg::gicd_irouter195() -> Self
+pub fn HvGicDistributorReg::gicd_irouter196() -> Self
+pub fn HvGicDistributorReg::gicd_irouter197() -> Self
+pub fn HvGicDistributorReg::gicd_irouter198() -> Self
+pub fn HvGicDistributorReg::gicd_irouter199() -> Self
+pub fn HvGicDistributorReg::gicd_irouter200() -> Self
+pub fn HvGicDistributorReg::gicd_irouter201() -> Self
+pub fn HvGicDistributorReg::gicd_irouter202() -> Self
+pub fn HvGicDistributorReg::gicd_irouter203() -> Self
+pub fn HvGicDistributorReg::gicd_irouter204() -> Self
+pub fn HvGicDistributorReg::gicd_irouter205() -> Self
+pub fn HvGicDistributorReg::gicd_irouter206() -> Self
+pub fn HvGicDistributorReg::gicd_irouter207() -> Self
+pub fn HvGicDistributorReg::gicd_irouter208() -> Self
+pub fn HvGicDistributorReg::gicd_irouter209() -> Self
+pub fn HvGicDistributorReg::gicd_irouter210() -> Self
+pub fn HvGicDistributorReg::gicd_irouter211() -> Self
+pub fn HvGicDistributorReg::gicd_irouter212() -> Self
+pub fn HvGicDistributorReg::gicd_irouter213() -> Self
+pub fn HvGicDistributorReg::gicd_irouter214() -> Self
+pub fn HvGicDistributorReg::gicd_irouter215() -> Self
+pub fn HvGicDistributorReg::gicd_irouter216() -> Self
+pub fn HvGicDistributorReg::gicd_irouter217() -> Self
+pub fn HvGicDistributorReg::gicd_irouter218() -> Self
+pub fn HvGicDistributorReg::gicd_irouter219() -> Self
+pub fn HvGicDistributorReg::gicd_irouter220() -> Self
+pub fn HvGicDistributorReg::gicd_irouter221() -> Self
+pub fn HvGicDistributorReg::gicd_irouter222() -> Self
+pub fn HvGicDistributorReg::gicd_irouter223() -> Self
+pub fn HvGicDistributorReg::gicd_irouter224() -> Self
+pub fn HvGicDistributorReg::gicd_irouter225() -> Self
+pub fn HvGicDistributorReg::gicd_irouter226() -> Self
+pub fn HvGicDistributorReg::gicd_irouter227() -> Self
+pub fn HvGicDistributorReg::gicd_irouter228() -> Self
+pub fn HvGicDistributorReg::gicd_irouter229() -> Self
+pub fn HvGicDistributorReg::gicd_irouter230() -> Self
+pub fn HvGicDistributorReg::gicd_irouter231() -> Self
+pub fn HvGicDistributorReg::gicd_irouter232() -> Self
+pub fn HvGicDistributorReg::gicd_irouter233() -> Self
+pub fn HvGicDistributorReg::gicd_irouter234() -> Self
+pub fn HvGicDistributorReg::gicd_irouter235() -> Self
+pub fn HvGicDistributorReg::gicd_irouter236() -> Self
+pub fn HvGicDistributorReg::gicd_irouter237() -> Self
+pub fn HvGicDistributorReg::gicd_irouter238() -> Self
+pub fn HvGicDistributorReg::gicd_irouter239() -> Self
+pub fn HvGicDistributorReg::gicd_irouter240() -> Self
+pub fn HvGicDistributorReg::gicd_irouter241() -> Self
+pub fn HvGicDistributorReg::gicd_irouter242() -> Self
+pub fn HvGicDistributorReg::gicd_irouter243() -> Self
+pub fn HvGicDistributorReg::gicd_irouter244() -> Self
+pub fn HvGicDistributorReg::gicd_irouter245() -> Self
+pub fn HvGicDistributorReg::gicd_irouter246() -> Self
+pub fn HvGicDistributorReg::gicd_irouter247() -> Self
+pub fn HvGicDistributorReg::gicd_irouter248() -> Self
+pub fn HvGicDistributorReg::gicd_irouter249() -> Self
+pub fn HvGicDistributorReg::gicd_irouter250() -> Self
+pub fn HvGicDistributorReg::gicd_irouter251() -> Self
+pub fn HvGicDistributorReg::gicd_irouter252() -> Self
+pub fn HvGicDistributorReg::gicd_irouter253() -> Self
+pub fn HvGicDistributorReg::gicd_irouter254() -> Self
+pub fn HvGicDistributorReg::gicd_irouter255() -> Self
+pub fn HvGicDistributorReg::gicd_irouter256() -> Self
+pub fn HvGicDistributorReg::gicd_irouter257() -> Self
+pub fn HvGicDistributorReg::gicd_irouter258() -> Self
+pub fn HvGicDistributorReg::gicd_irouter259() -> Self
+pub fn HvGicDistributorReg::gicd_irouter260() -> Self
+pub fn HvGicDistributorReg::gicd_irouter261() -> Self
+pub fn HvGicDistributorReg::gicd_irouter262() -> Self
+pub fn HvGicDistributorReg::gicd_irouter263() -> Self
+pub fn HvGicDistributorReg::gicd_irouter264() -> Self
+pub fn HvGicDistributorReg::gicd_irouter265() -> Self
+pub fn HvGicDistributorReg::gicd_irouter266() -> Self
+pub fn HvGicDistributorReg::gicd_irouter267() -> Self
+pub fn HvGicDistributorReg::gicd_irouter268() -> Self
+pub fn HvGicDistributorReg::gicd_irouter269() -> Self
+pub fn HvGicDistributorReg::gicd_irouter270() -> Self
+pub fn HvGicDistributorReg::gicd_irouter271() -> Self
+pub fn HvGicDistributorReg::gicd_irouter272() -> Self
+pub fn HvGicDistributorReg::gicd_irouter273() -> Self
+pub fn HvGicDistributorReg::gicd_irouter274() -> Self
+pub fn HvGicDistributorReg::gicd_irouter275() -> Self
+pub fn HvGicDistributorReg::gicd_irouter276() -> Self
+pub fn HvGicDistributorReg::gicd_irouter277() -> Self
+pub fn HvGicDistributorReg::gicd_irouter278() -> Self
+pub fn HvGicDistributorReg::gicd_irouter279() -> Self
+pub fn HvGicDistributorReg::gicd_irouter280() -> Self
+pub fn HvGicDistributorReg::gicd_irouter281() -> Self
+pub fn HvGicDistributorReg::gicd_irouter282() -> Self
+pub fn HvGicDistributorReg::gicd_irouter283() -> Self
+pub fn HvGicDistributorReg::gicd_irouter284() -> Self
+pub fn HvGicDistributorReg::gicd_irouter285() -> Self
+pub fn HvGicDistributorReg::gicd_irouter286() -> Self
+pub fn HvGicDistributorReg::gicd_irouter287() -> Self
+pub fn HvGicDistributorReg::gicd_irouter288() -> Self
+pub fn HvGicDistributorReg::gicd_irouter289() -> Self
+pub fn HvGicDistributorReg::gicd_irouter290() -> Self
+pub fn HvGicDistributorReg::gicd_irouter291() -> Self
+pub fn HvGicDistributorReg::gicd_irouter292() -> Self
+pub fn HvGicDistributorReg::gicd_irouter293() -> Self
+pub fn HvGicDistributorReg::gicd_irouter294() -> Self
+pub fn HvGicDistributorReg::gicd_irouter295() -> Self
+pub fn HvGicDistributorReg::gicd_irouter296() -> Self
+pub fn HvGicDistributorReg::gicd_irouter297() -> Self
+pub fn HvGicDistributorReg::gicd_irouter298() -> Self
+pub fn HvGicDistributorReg::gicd_irouter299() -> Self
+pub fn HvGicDistributorReg::gicd_irouter300() -> Self
+pub fn HvGicDistributorReg::gicd_irouter301() -> Self
+pub fn HvGicDistributorReg::gicd_irouter302() -> Self
+pub fn HvGicDistributorReg::gicd_irouter303() -> Self
+pub fn HvGicDistributorReg::gicd_irouter304() -> Self
+pub fn HvGicDistributorReg::gicd_irouter305() -> Self
+pub fn HvGicDistributorReg::gicd_irouter306() -> Self
+pub fn HvGicDistributorReg::gicd_irouter307() -> Self
+pub fn HvGicDistributorReg::gicd_irouter308() -> Self
+pub fn HvGicDistributorReg::gicd_irouter309() -> Self
+pub fn HvGicDistributorReg::gicd_irouter310() -> Self
+pub fn HvGicDistributorReg::gicd_irouter311() -> Self
+pub fn HvGicDistributorReg::gicd_irouter312() -> Self
+pub fn HvGicDistributorReg::gicd_irouter313() -> Self
+pub fn HvGicDistributorReg::gicd_irouter314() -> Self
+pub fn HvGicDistributorReg::gicd_irouter315() -> Self
+pub fn HvGicDistributorReg::gicd_irouter316() -> Self
+pub fn HvGicDistributorReg::gicd_irouter317() -> Self
+pub fn HvGicDistributorReg::gicd_irouter318() -> Self
+pub fn HvGicDistributorReg::gicd_irouter319() -> Self
+pub fn HvGicDistributorReg::gicd_irouter32() -> Self
+pub fn HvGicDistributorReg::gicd_irouter320() -> Self
+pub fn HvGicDistributorReg::gicd_irouter321() -> Self
+pub fn HvGicDistributorReg::gicd_irouter322() -> Self
+pub fn HvGicDistributorReg::gicd_irouter323() -> Self
+pub fn HvGicDistributorReg::gicd_irouter324() -> Self
+pub fn HvGicDistributorReg::gicd_irouter325() -> Self
+pub fn HvGicDistributorReg::gicd_irouter326() -> Self
+pub fn HvGicDistributorReg::gicd_irouter327() -> Self
+pub fn HvGicDistributorReg::gicd_irouter328() -> Self
+pub fn HvGicDistributorReg::gicd_irouter329() -> Self
+pub fn HvGicDistributorReg::gicd_irouter33() -> Self
+pub fn HvGicDistributorReg::gicd_irouter330() -> Self
+pub fn HvGicDistributorReg::gicd_irouter331() -> Self
+pub fn HvGicDistributorReg::gicd_irouter332() -> Self
+pub fn HvGicDistributorReg::gicd_irouter333() -> Self
+pub fn HvGicDistributorReg::gicd_irouter334() -> Self
+pub fn HvGicDistributorReg::gicd_irouter335() -> Self
+pub fn HvGicDistributorReg::gicd_irouter336() -> Self
+pub fn HvGicDistributorReg::gicd_irouter337() -> Self
+pub fn HvGicDistributorReg::gicd_irouter338() -> Self
+pub fn HvGicDistributorReg::gicd_irouter339() -> Self
+pub fn HvGicDistributorReg::gicd_irouter34() -> Self
+pub fn HvGicDistributorReg::gicd_irouter340() -> Self
+pub fn HvGicDistributorReg::gicd_irouter341() -> Self
+pub fn HvGicDistributorReg::gicd_irouter342() -> Self
+pub fn HvGicDistributorReg::gicd_irouter343() -> Self
+pub fn HvGicDistributorReg::gicd_irouter344() -> Self
+pub fn HvGicDistributorReg::gicd_irouter345() -> Self
+pub fn HvGicDistributorReg::gicd_irouter346() -> Self
+pub fn HvGicDistributorReg::gicd_irouter347() -> Self
+pub fn HvGicDistributorReg::gicd_irouter348() -> Self
+pub fn HvGicDistributorReg::gicd_irouter349() -> Self
+pub fn HvGicDistributorReg::gicd_irouter35() -> Self
+pub fn HvGicDistributorReg::gicd_irouter350() -> Self
+pub fn HvGicDistributorReg::gicd_irouter351() -> Self
+pub fn HvGicDistributorReg::gicd_irouter352() -> Self
+pub fn HvGicDistributorReg::gicd_irouter353() -> Self
+pub fn HvGicDistributorReg::gicd_irouter354() -> Self
+pub fn HvGicDistributorReg::gicd_irouter355() -> Self
+pub fn HvGicDistributorReg::gicd_irouter356() -> Self
+pub fn HvGicDistributorReg::gicd_irouter357() -> Self
+pub fn HvGicDistributorReg::gicd_irouter358() -> Self
+pub fn HvGicDistributorReg::gicd_irouter359() -> Self
+pub fn HvGicDistributorReg::gicd_irouter36() -> Self
+pub fn HvGicDistributorReg::gicd_irouter360() -> Self
+pub fn HvGicDistributorReg::gicd_irouter361() -> Self
+pub fn HvGicDistributorReg::gicd_irouter362() -> Self
+pub fn HvGicDistributorReg::gicd_irouter363() -> Self
+pub fn HvGicDistributorReg::gicd_irouter364() -> Self
+pub fn HvGicDistributorReg::gicd_irouter365() -> Self
+pub fn HvGicDistributorReg::gicd_irouter366() -> Self
+pub fn HvGicDistributorReg::gicd_irouter367() -> Self
+pub fn HvGicDistributorReg::gicd_irouter368() -> Self
+pub fn HvGicDistributorReg::gicd_irouter369() -> Self
+pub fn HvGicDistributorReg::gicd_irouter37() -> Self
+pub fn HvGicDistributorReg::gicd_irouter370() -> Self
+pub fn HvGicDistributorReg::gicd_irouter371() -> Self
+pub fn HvGicDistributorReg::gicd_irouter372() -> Self
+pub fn HvGicDistributorReg::gicd_irouter373() -> Self
+pub fn HvGicDistributorReg::gicd_irouter374() -> Self
+pub fn HvGicDistributorReg::gicd_irouter375() -> Self
+pub fn HvGicDistributorReg::gicd_irouter376() -> Self
+pub fn HvGicDistributorReg::gicd_irouter377() -> Self
+pub fn HvGicDistributorReg::gicd_irouter378() -> Self
+pub fn HvGicDistributorReg::gicd_irouter379() -> Self
+pub fn HvGicDistributorReg::gicd_irouter38() -> Self
+pub fn HvGicDistributorReg::gicd_irouter380() -> Self
+pub fn HvGicDistributorReg::gicd_irouter381() -> Self
+pub fn HvGicDistributorReg::gicd_irouter382() -> Self
+pub fn HvGicDistributorReg::gicd_irouter383() -> Self
+pub fn HvGicDistributorReg::gicd_irouter384() -> Self
+pub fn HvGicDistributorReg::gicd_irouter385() -> Self
+pub fn HvGicDistributorReg::gicd_irouter386() -> Self
+pub fn HvGicDistributorReg::gicd_irouter387() -> Self
+pub fn HvGicDistributorReg::gicd_irouter388() -> Self
+pub fn HvGicDistributorReg::gicd_irouter389() -> Self
+pub fn HvGicDistributorReg::gicd_irouter39() -> Self
+pub fn HvGicDistributorReg::gicd_irouter390() -> Self
+pub fn HvGicDistributorReg::gicd_irouter391() -> Self
+pub fn HvGicDistributorReg::gicd_irouter392() -> Self
+pub fn HvGicDistributorReg::gicd_irouter393() -> Self
+pub fn HvGicDistributorReg::gicd_irouter394() -> Self
+pub fn HvGicDistributorReg::gicd_irouter395() -> Self
+pub fn HvGicDistributorReg::gicd_irouter396() -> Self
+pub fn HvGicDistributorReg::gicd_irouter397() -> Self
+pub fn HvGicDistributorReg::gicd_irouter398() -> Self
+pub fn HvGicDistributorReg::gicd_irouter399() -> Self
+pub fn HvGicDistributorReg::gicd_irouter40() -> Self
+pub fn HvGicDistributorReg::gicd_irouter400() -> Self
+pub fn HvGicDistributorReg::gicd_irouter401() -> Self
+pub fn HvGicDistributorReg::gicd_irouter402() -> Self
+pub fn HvGicDistributorReg::gicd_irouter403() -> Self
+pub fn HvGicDistributorReg::gicd_irouter404() -> Self
+pub fn HvGicDistributorReg::gicd_irouter405() -> Self
+pub fn HvGicDistributorReg::gicd_irouter406() -> Self
+pub fn HvGicDistributorReg::gicd_irouter407() -> Self
+pub fn HvGicDistributorReg::gicd_irouter408() -> Self
+pub fn HvGicDistributorReg::gicd_irouter409() -> Self
+pub fn HvGicDistributorReg::gicd_irouter41() -> Self
+pub fn HvGicDistributorReg::gicd_irouter410() -> Self
+pub fn HvGicDistributorReg::gicd_irouter411() -> Self
+pub fn HvGicDistributorReg::gicd_irouter412() -> Self
+pub fn HvGicDistributorReg::gicd_irouter413() -> Self
+pub fn HvGicDistributorReg::gicd_irouter414() -> Self
+pub fn HvGicDistributorReg::gicd_irouter415() -> Self
+pub fn HvGicDistributorReg::gicd_irouter416() -> Self
+pub fn HvGicDistributorReg::gicd_irouter417() -> Self
+pub fn HvGicDistributorReg::gicd_irouter418() -> Self
+pub fn HvGicDistributorReg::gicd_irouter419() -> Self
+pub fn HvGicDistributorReg::gicd_irouter42() -> Self
+pub fn HvGicDistributorReg::gicd_irouter420() -> Self
+pub fn HvGicDistributorReg::gicd_irouter421() -> Self
+pub fn HvGicDistributorReg::gicd_irouter422() -> Self
+pub fn HvGicDistributorReg::gicd_irouter423() -> Self
+pub fn HvGicDistributorReg::gicd_irouter424() -> Self
+pub fn HvGicDistributorReg::gicd_irouter425() -> Self
+pub fn HvGicDistributorReg::gicd_irouter426() -> Self
+pub fn HvGicDistributorReg::gicd_irouter427() -> Self
+pub fn HvGicDistributorReg::gicd_irouter428() -> Self
+pub fn HvGicDistributorReg::gicd_irouter429() -> Self
+pub fn HvGicDistributorReg::gicd_irouter43() -> Self
+pub fn HvGicDistributorReg::gicd_irouter430() -> Self
+pub fn HvGicDistributorReg::gicd_irouter431() -> Self
+pub fn HvGicDistributorReg::gicd_irouter432() -> Self
+pub fn HvGicDistributorReg::gicd_irouter433() -> Self
+pub fn HvGicDistributorReg::gicd_irouter434() -> Self
+pub fn HvGicDistributorReg::gicd_irouter435() -> Self
+pub fn HvGicDistributorReg::gicd_irouter436() -> Self
+pub fn HvGicDistributorReg::gicd_irouter437() -> Self
+pub fn HvGicDistributorReg::gicd_irouter438() -> Self
+pub fn HvGicDistributorReg::gicd_irouter439() -> Self
+pub fn HvGicDistributorReg::gicd_irouter44() -> Self
+pub fn HvGicDistributorReg::gicd_irouter440() -> Self
+pub fn HvGicDistributorReg::gicd_irouter441() -> Self
+pub fn HvGicDistributorReg::gicd_irouter442() -> Self
+pub fn HvGicDistributorReg::gicd_irouter443() -> Self
+pub fn HvGicDistributorReg::gicd_irouter444() -> Self
+pub fn HvGicDistributorReg::gicd_irouter445() -> Self
+pub fn HvGicDistributorReg::gicd_irouter446() -> Self
+pub fn HvGicDistributorReg::gicd_irouter447() -> Self
+pub fn HvGicDistributorReg::gicd_irouter448() -> Self
+pub fn HvGicDistributorReg::gicd_irouter449() -> Self
+pub fn HvGicDistributorReg::gicd_irouter45() -> Self
+pub fn HvGicDistributorReg::gicd_irouter450() -> Self
+pub fn HvGicDistributorReg::gicd_irouter451() -> Self
+pub fn HvGicDistributorReg::gicd_irouter452() -> Self
+pub fn HvGicDistributorReg::gicd_irouter453() -> Self
+pub fn HvGicDistributorReg::gicd_irouter454() -> Self
+pub fn HvGicDistributorReg::gicd_irouter455() -> Self
+pub fn HvGicDistributorReg::gicd_irouter456() -> Self
+pub fn HvGicDistributorReg::gicd_irouter457() -> Self
+pub fn HvGicDistributorReg::gicd_irouter458() -> Self
+pub fn HvGicDistributorReg::gicd_irouter459() -> Self
+pub fn HvGicDistributorReg::gicd_irouter46() -> Self
+pub fn HvGicDistributorReg::gicd_irouter460() -> Self
+pub fn HvGicDistributorReg::gicd_irouter461() -> Self
+pub fn HvGicDistributorReg::gicd_irouter462() -> Self
+pub fn HvGicDistributorReg::gicd_irouter463() -> Self
+pub fn HvGicDistributorReg::gicd_irouter464() -> Self
+pub fn HvGicDistributorReg::gicd_irouter465() -> Self
+pub fn HvGicDistributorReg::gicd_irouter466() -> Self
+pub fn HvGicDistributorReg::gicd_irouter467() -> Self
+pub fn HvGicDistributorReg::gicd_irouter468() -> Self
+pub fn HvGicDistributorReg::gicd_irouter469() -> Self
+pub fn HvGicDistributorReg::gicd_irouter47() -> Self
+pub fn HvGicDistributorReg::gicd_irouter470() -> Self
+pub fn HvGicDistributorReg::gicd_irouter471() -> Self
+pub fn HvGicDistributorReg::gicd_irouter472() -> Self
+pub fn HvGicDistributorReg::gicd_irouter473() -> Self
+pub fn HvGicDistributorReg::gicd_irouter474() -> Self
+pub fn HvGicDistributorReg::gicd_irouter475() -> Self
+pub fn HvGicDistributorReg::gicd_irouter476() -> Self
+pub fn HvGicDistributorReg::gicd_irouter477() -> Self
+pub fn HvGicDistributorReg::gicd_irouter478() -> Self
+pub fn HvGicDistributorReg::gicd_irouter479() -> Self
+pub fn HvGicDistributorReg::gicd_irouter48() -> Self
+pub fn HvGicDistributorReg::gicd_irouter480() -> Self
+pub fn HvGicDistributorReg::gicd_irouter481() -> Self
+pub fn HvGicDistributorReg::gicd_irouter482() -> Self
+pub fn HvGicDistributorReg::gicd_irouter483() -> Self
+pub fn HvGicDistributorReg::gicd_irouter484() -> Self
+pub fn HvGicDistributorReg::gicd_irouter485() -> Self
+pub fn HvGicDistributorReg::gicd_irouter486() -> Self
+pub fn HvGicDistributorReg::gicd_irouter487() -> Self
+pub fn HvGicDistributorReg::gicd_irouter488() -> Self
+pub fn HvGicDistributorReg::gicd_irouter489() -> Self
+pub fn HvGicDistributorReg::gicd_irouter49() -> Self
+pub fn HvGicDistributorReg::gicd_irouter490() -> Self
+pub fn HvGicDistributorReg::gicd_irouter491() -> Self
+pub fn HvGicDistributorReg::gicd_irouter492() -> Self
+pub fn HvGicDistributorReg::gicd_irouter493() -> Self
+pub fn HvGicDistributorReg::gicd_irouter494() -> Self
+pub fn HvGicDistributorReg::gicd_irouter495() -> Self
+pub fn HvGicDistributorReg::gicd_irouter496() -> Self
+pub fn HvGicDistributorReg::gicd_irouter497() -> Self
+pub fn HvGicDistributorReg::gicd_irouter498() -> Self
+pub fn HvGicDistributorReg::gicd_irouter499() -> Self
+pub fn HvGicDistributorReg::gicd_irouter50() -> Self
+pub fn HvGicDistributorReg::gicd_irouter500() -> Self
+pub fn HvGicDistributorReg::gicd_irouter501() -> Self
+pub fn HvGicDistributorReg::gicd_irouter502() -> Self
+pub fn HvGicDistributorReg::gicd_irouter503() -> Self
+pub fn HvGicDistributorReg::gicd_irouter504() -> Self
+pub fn HvGicDistributorReg::gicd_irouter505() -> Self
+pub fn HvGicDistributorReg::gicd_irouter506() -> Self
+pub fn HvGicDistributorReg::gicd_irouter507() -> Self
+pub fn HvGicDistributorReg::gicd_irouter508() -> Self
+pub fn HvGicDistributorReg::gicd_irouter509() -> Self
+pub fn HvGicDistributorReg::gicd_irouter51() -> Self
+pub fn HvGicDistributorReg::gicd_irouter510() -> Self
+pub fn HvGicDistributorReg::gicd_irouter511() -> Self
+pub fn HvGicDistributorReg::gicd_irouter512() -> Self
+pub fn HvGicDistributorReg::gicd_irouter513() -> Self
+pub fn HvGicDistributorReg::gicd_irouter514() -> Self
+pub fn HvGicDistributorReg::gicd_irouter515() -> Self
+pub fn HvGicDistributorReg::gicd_irouter516() -> Self
+pub fn HvGicDistributorReg::gicd_irouter517() -> Self
+pub fn HvGicDistributorReg::gicd_irouter518() -> Self
+pub fn HvGicDistributorReg::gicd_irouter519() -> Self
+pub fn HvGicDistributorReg::gicd_irouter52() -> Self
+pub fn HvGicDistributorReg::gicd_irouter520() -> Self
+pub fn HvGicDistributorReg::gicd_irouter521() -> Self
+pub fn HvGicDistributorReg::gicd_irouter522() -> Self
+pub fn HvGicDistributorReg::gicd_irouter523() -> Self
+pub fn HvGicDistributorReg::gicd_irouter524() -> Self
+pub fn HvGicDistributorReg::gicd_irouter525() -> Self
+pub fn HvGicDistributorReg::gicd_irouter526() -> Self
+pub fn HvGicDistributorReg::gicd_irouter527() -> Self
+pub fn HvGicDistributorReg::gicd_irouter528() -> Self
+pub fn HvGicDistributorReg::gicd_irouter529() -> Self
+pub fn HvGicDistributorReg::gicd_irouter53() -> Self
+pub fn HvGicDistributorReg::gicd_irouter530() -> Self
+pub fn HvGicDistributorReg::gicd_irouter531() -> Self
+pub fn HvGicDistributorReg::gicd_irouter532() -> Self
+pub fn HvGicDistributorReg::gicd_irouter533() -> Self
+pub fn HvGicDistributorReg::gicd_irouter534() -> Self
+pub fn HvGicDistributorReg::gicd_irouter535() -> Self
+pub fn HvGicDistributorReg::gicd_irouter536() -> Self
+pub fn HvGicDistributorReg::gicd_irouter537() -> Self
+pub fn HvGicDistributorReg::gicd_irouter538() -> Self
+pub fn HvGicDistributorReg::gicd_irouter539() -> Self
+pub fn HvGicDistributorReg::gicd_irouter54() -> Self
+pub fn HvGicDistributorReg::gicd_irouter540() -> Self
+pub fn HvGicDistributorReg::gicd_irouter541() -> Self
+pub fn HvGicDistributorReg::gicd_irouter542() -> Self
+pub fn HvGicDistributorReg::gicd_irouter543() -> Self
+pub fn HvGicDistributorReg::gicd_irouter544() -> Self
+pub fn HvGicDistributorReg::gicd_irouter545() -> Self
+pub fn HvGicDistributorReg::gicd_irouter546() -> Self
+pub fn HvGicDistributorReg::gicd_irouter547() -> Self
+pub fn HvGicDistributorReg::gicd_irouter548() -> Self
+pub fn HvGicDistributorReg::gicd_irouter549() -> Self
+pub fn HvGicDistributorReg::gicd_irouter55() -> Self
+pub fn HvGicDistributorReg::gicd_irouter550() -> Self
+pub fn HvGicDistributorReg::gicd_irouter551() -> Self
+pub fn HvGicDistributorReg::gicd_irouter552() -> Self
+pub fn HvGicDistributorReg::gicd_irouter553() -> Self
+pub fn HvGicDistributorReg::gicd_irouter554() -> Self
+pub fn HvGicDistributorReg::gicd_irouter555() -> Self
+pub fn HvGicDistributorReg::gicd_irouter556() -> Self
+pub fn HvGicDistributorReg::gicd_irouter557() -> Self
+pub fn HvGicDistributorReg::gicd_irouter558() -> Self
+pub fn HvGicDistributorReg::gicd_irouter559() -> Self
+pub fn HvGicDistributorReg::gicd_irouter56() -> Self
+pub fn HvGicDistributorReg::gicd_irouter560() -> Self
+pub fn HvGicDistributorReg::gicd_irouter561() -> Self
+pub fn HvGicDistributorReg::gicd_irouter562() -> Self
+pub fn HvGicDistributorReg::gicd_irouter563() -> Self
+pub fn HvGicDistributorReg::gicd_irouter564() -> Self
+pub fn HvGicDistributorReg::gicd_irouter565() -> Self
+pub fn HvGicDistributorReg::gicd_irouter566() -> Self
+pub fn HvGicDistributorReg::gicd_irouter567() -> Self
+pub fn HvGicDistributorReg::gicd_irouter568() -> Self
+pub fn HvGicDistributorReg::gicd_irouter569() -> Self
+pub fn HvGicDistributorReg::gicd_irouter57() -> Self
+pub fn HvGicDistributorReg::gicd_irouter570() -> Self
+pub fn HvGicDistributorReg::gicd_irouter571() -> Self
+pub fn HvGicDistributorReg::gicd_irouter572() -> Self
+pub fn HvGicDistributorReg::gicd_irouter573() -> Self
+pub fn HvGicDistributorReg::gicd_irouter574() -> Self
+pub fn HvGicDistributorReg::gicd_irouter575() -> Self
+pub fn HvGicDistributorReg::gicd_irouter576() -> Self
+pub fn HvGicDistributorReg::gicd_irouter577() -> Self
+pub fn HvGicDistributorReg::gicd_irouter578() -> Self
+pub fn HvGicDistributorReg::gicd_irouter579() -> Self
+pub fn HvGicDistributorReg::gicd_irouter58() -> Self
+pub fn HvGicDistributorReg::gicd_irouter580() -> Self
+pub fn HvGicDistributorReg::gicd_irouter581() -> Self
+pub fn HvGicDistributorReg::gicd_irouter582() -> Self
+pub fn HvGicDistributorReg::gicd_irouter583() -> Self
+pub fn HvGicDistributorReg::gicd_irouter584() -> Self
+pub fn HvGicDistributorReg::gicd_irouter585() -> Self
+pub fn HvGicDistributorReg::gicd_irouter586() -> Self
+pub fn HvGicDistributorReg::gicd_irouter587() -> Self
+pub fn HvGicDistributorReg::gicd_irouter588() -> Self
+pub fn HvGicDistributorReg::gicd_irouter589() -> Self
+pub fn HvGicDistributorReg::gicd_irouter59() -> Self
+pub fn HvGicDistributorReg::gicd_irouter590() -> Self
+pub fn HvGicDistributorReg::gicd_irouter591() -> Self
+pub fn HvGicDistributorReg::gicd_irouter592() -> Self
+pub fn HvGicDistributorReg::gicd_irouter593() -> Self
+pub fn HvGicDistributorReg::gicd_irouter594() -> Self
+pub fn HvGicDistributorReg::gicd_irouter595() -> Self
+pub fn HvGicDistributorReg::gicd_irouter596() -> Self
+pub fn HvGicDistributorReg::gicd_irouter597() -> Self
+pub fn HvGicDistributorReg::gicd_irouter598() -> Self
+pub fn HvGicDistributorReg::gicd_irouter599() -> Self
+pub fn HvGicDistributorReg::gicd_irouter60() -> Self
+pub fn HvGicDistributorReg::gicd_irouter600() -> Self
+pub fn HvGicDistributorReg::gicd_irouter601() -> Self
+pub fn HvGicDistributorReg::gicd_irouter602() -> Self
+pub fn HvGicDistributorReg::gicd_irouter603() -> Self
+pub fn HvGicDistributorReg::gicd_irouter604() -> Self
+pub fn HvGicDistributorReg::gicd_irouter605() -> Self
+pub fn HvGicDistributorReg::gicd_irouter606() -> Self
+pub fn HvGicDistributorReg::gicd_irouter607() -> Self
+pub fn HvGicDistributorReg::gicd_irouter608() -> Self
+pub fn HvGicDistributorReg::gicd_irouter609() -> Self
+pub fn HvGicDistributorReg::gicd_irouter61() -> Self
+pub fn HvGicDistributorReg::gicd_irouter610() -> Self
+pub fn HvGicDistributorReg::gicd_irouter611() -> Self
+pub fn HvGicDistributorReg::gicd_irouter612() -> Self
+pub fn HvGicDistributorReg::gicd_irouter613() -> Self
+pub fn HvGicDistributorReg::gicd_irouter614() -> Self
+pub fn HvGicDistributorReg::gicd_irouter615() -> Self
+pub fn HvGicDistributorReg::gicd_irouter616() -> Self
+pub fn HvGicDistributorReg::gicd_irouter617() -> Self
+pub fn HvGicDistributorReg::gicd_irouter618() -> Self
+pub fn HvGicDistributorReg::gicd_irouter619() -> Self
+pub fn HvGicDistributorReg::gicd_irouter62() -> Self
+pub fn HvGicDistributorReg::gicd_irouter620() -> Self
+pub fn HvGicDistributorReg::gicd_irouter621() -> Self
+pub fn HvGicDistributorReg::gicd_irouter622() -> Self
+pub fn HvGicDistributorReg::gicd_irouter623() -> Self
+pub fn HvGicDistributorReg::gicd_irouter624() -> Self
+pub fn HvGicDistributorReg::gicd_irouter625() -> Self
+pub fn HvGicDistributorReg::gicd_irouter626() -> Self
+pub fn HvGicDistributorReg::gicd_irouter627() -> Self
+pub fn HvGicDistributorReg::gicd_irouter628() -> Self
+pub fn HvGicDistributorReg::gicd_irouter629() -> Self
+pub fn HvGicDistributorReg::gicd_irouter63() -> Self
+pub fn HvGicDistributorReg::gicd_irouter630() -> Self
+pub fn HvGicDistributorReg::gicd_irouter631() -> Self
+pub fn HvGicDistributorReg::gicd_irouter632() -> Self
+pub fn HvGicDistributorReg::gicd_irouter633() -> Self
+pub fn HvGicDistributorReg::gicd_irouter634() -> Self
+pub fn HvGicDistributorReg::gicd_irouter635() -> Self
+pub fn HvGicDistributorReg::gicd_irouter636() -> Self
+pub fn HvGicDistributorReg::gicd_irouter637() -> Self
+pub fn HvGicDistributorReg::gicd_irouter638() -> Self
+pub fn HvGicDistributorReg::gicd_irouter639() -> Self
+pub fn HvGicDistributorReg::gicd_irouter64() -> Self
+pub fn HvGicDistributorReg::gicd_irouter640() -> Self
+pub fn HvGicDistributorReg::gicd_irouter641() -> Self
+pub fn HvGicDistributorReg::gicd_irouter642() -> Self
+pub fn HvGicDistributorReg::gicd_irouter643() -> Self
+pub fn HvGicDistributorReg::gicd_irouter644() -> Self
+pub fn HvGicDistributorReg::gicd_irouter645() -> Self
+pub fn HvGicDistributorReg::gicd_irouter646() -> Self
+pub fn HvGicDistributorReg::gicd_irouter647() -> Self
+pub fn HvGicDistributorReg::gicd_irouter648() -> Self
+pub fn HvGicDistributorReg::gicd_irouter649() -> Self
+pub fn HvGicDistributorReg::gicd_irouter65() -> Self
+pub fn HvGicDistributorReg::gicd_irouter650() -> Self
+pub fn HvGicDistributorReg::gicd_irouter651() -> Self
+pub fn HvGicDistributorReg::gicd_irouter652() -> Self
+pub fn HvGicDistributorReg::gicd_irouter653() -> Self
+pub fn HvGicDistributorReg::gicd_irouter654() -> Self
+pub fn HvGicDistributorReg::gicd_irouter655() -> Self
+pub fn HvGicDistributorReg::gicd_irouter656() -> Self
+pub fn HvGicDistributorReg::gicd_irouter657() -> Self
+pub fn HvGicDistributorReg::gicd_irouter658() -> Self
+pub fn HvGicDistributorReg::gicd_irouter659() -> Self
+pub fn HvGicDistributorReg::gicd_irouter66() -> Self
+pub fn HvGicDistributorReg::gicd_irouter660() -> Self
+pub fn HvGicDistributorReg::gicd_irouter661() -> Self
+pub fn HvGicDistributorReg::gicd_irouter662() -> Self
+pub fn HvGicDistributorReg::gicd_irouter663() -> Self
+pub fn HvGicDistributorReg::gicd_irouter664() -> Self
+pub fn HvGicDistributorReg::gicd_irouter665() -> Self
+pub fn HvGicDistributorReg::gicd_irouter666() -> Self
+pub fn HvGicDistributorReg::gicd_irouter667() -> Self
+pub fn HvGicDistributorReg::gicd_irouter668() -> Self
+pub fn HvGicDistributorReg::gicd_irouter669() -> Self
+pub fn HvGicDistributorReg::gicd_irouter67() -> Self
+pub fn HvGicDistributorReg::gicd_irouter670() -> Self
+pub fn HvGicDistributorReg::gicd_irouter671() -> Self
+pub fn HvGicDistributorReg::gicd_irouter672() -> Self
+pub fn HvGicDistributorReg::gicd_irouter673() -> Self
+pub fn HvGicDistributorReg::gicd_irouter674() -> Self
+pub fn HvGicDistributorReg::gicd_irouter675() -> Self
+pub fn HvGicDistributorReg::gicd_irouter676() -> Self
+pub fn HvGicDistributorReg::gicd_irouter677() -> Self
+pub fn HvGicDistributorReg::gicd_irouter678() -> Self
+pub fn HvGicDistributorReg::gicd_irouter679() -> Self
+pub fn HvGicDistributorReg::gicd_irouter68() -> Self
+pub fn HvGicDistributorReg::gicd_irouter680() -> Self
+pub fn HvGicDistributorReg::gicd_irouter681() -> Self
+pub fn HvGicDistributorReg::gicd_irouter682() -> Self
+pub fn HvGicDistributorReg::gicd_irouter683() -> Self
+pub fn HvGicDistributorReg::gicd_irouter684() -> Self
+pub fn HvGicDistributorReg::gicd_irouter685() -> Self
+pub fn HvGicDistributorReg::gicd_irouter686() -> Self
+pub fn HvGicDistributorReg::gicd_irouter687() -> Self
+pub fn HvGicDistributorReg::gicd_irouter688() -> Self
+pub fn HvGicDistributorReg::gicd_irouter689() -> Self
+pub fn HvGicDistributorReg::gicd_irouter69() -> Self
+pub fn HvGicDistributorReg::gicd_irouter690() -> Self
+pub fn HvGicDistributorReg::gicd_irouter691() -> Self
+pub fn HvGicDistributorReg::gicd_irouter692() -> Self
+pub fn HvGicDistributorReg::gicd_irouter693() -> Self
+pub fn HvGicDistributorReg::gicd_irouter694() -> Self
+pub fn HvGicDistributorReg::gicd_irouter695() -> Self
+pub fn HvGicDistributorReg::gicd_irouter696() -> Self
+pub fn HvGicDistributorReg::gicd_irouter697() -> Self
+pub fn HvGicDistributorReg::gicd_irouter698() -> Self
+pub fn HvGicDistributorReg::gicd_irouter699() -> Self
+pub fn HvGicDistributorReg::gicd_irouter70() -> Self
+pub fn HvGicDistributorReg::gicd_irouter700() -> Self
+pub fn HvGicDistributorReg::gicd_irouter701() -> Self
+pub fn HvGicDistributorReg::gicd_irouter702() -> Self
+pub fn HvGicDistributorReg::gicd_irouter703() -> Self
+pub fn HvGicDistributorReg::gicd_irouter704() -> Self
+pub fn HvGicDistributorReg::gicd_irouter705() -> Self
+pub fn HvGicDistributorReg::gicd_irouter706() -> Self
+pub fn HvGicDistributorReg::gicd_irouter707() -> Self
+pub fn HvGicDistributorReg::gicd_irouter708() -> Self
+pub fn HvGicDistributorReg::gicd_irouter709() -> Self
+pub fn HvGicDistributorReg::gicd_irouter71() -> Self
+pub fn HvGicDistributorReg::gicd_irouter710() -> Self
+pub fn HvGicDistributorReg::gicd_irouter711() -> Self
+pub fn HvGicDistributorReg::gicd_irouter712() -> Self
+pub fn HvGicDistributorReg::gicd_irouter713() -> Self
+pub fn HvGicDistributorReg::gicd_irouter714() -> Self
+pub fn HvGicDistributorReg::gicd_irouter715() -> Self
+pub fn HvGicDistributorReg::gicd_irouter716() -> Self
+pub fn HvGicDistributorReg::gicd_irouter717() -> Self
+pub fn HvGicDistributorReg::gicd_irouter718() -> Self
+pub fn HvGicDistributorReg::gicd_irouter719() -> Self
+pub fn HvGicDistributorReg::gicd_irouter72() -> Self
+pub fn HvGicDistributorReg::gicd_irouter720() -> Self
+pub fn HvGicDistributorReg::gicd_irouter721() -> Self
+pub fn HvGicDistributorReg::gicd_irouter722() -> Self
+pub fn HvGicDistributorReg::gicd_irouter723() -> Self
+pub fn HvGicDistributorReg::gicd_irouter724() -> Self
+pub fn HvGicDistributorReg::gicd_irouter725() -> Self
+pub fn HvGicDistributorReg::gicd_irouter726() -> Self
+pub fn HvGicDistributorReg::gicd_irouter727() -> Self
+pub fn HvGicDistributorReg::gicd_irouter728() -> Self
+pub fn HvGicDistributorReg::gicd_irouter729() -> Self
+pub fn HvGicDistributorReg::gicd_irouter73() -> Self
+pub fn HvGicDistributorReg::gicd_irouter730() -> Self
+pub fn HvGicDistributorReg::gicd_irouter731() -> Self
+pub fn HvGicDistributorReg::gicd_irouter732() -> Self
+pub fn HvGicDistributorReg::gicd_irouter733() -> Self
+pub fn HvGicDistributorReg::gicd_irouter734() -> Self
+pub fn HvGicDistributorReg::gicd_irouter735() -> Self
+pub fn HvGicDistributorReg::gicd_irouter736() -> Self
+pub fn HvGicDistributorReg::gicd_irouter737() -> Self
+pub fn HvGicDistributorReg::gicd_irouter738() -> Self
+pub fn HvGicDistributorReg::gicd_irouter739() -> Self
+pub fn HvGicDistributorReg::gicd_irouter74() -> Self
+pub fn HvGicDistributorReg::gicd_irouter740() -> Self
+pub fn HvGicDistributorReg::gicd_irouter741() -> Self
+pub fn HvGicDistributorReg::gicd_irouter742() -> Self
+pub fn HvGicDistributorReg::gicd_irouter743() -> Self
+pub fn HvGicDistributorReg::gicd_irouter744() -> Self
+pub fn HvGicDistributorReg::gicd_irouter745() -> Self
+pub fn HvGicDistributorReg::gicd_irouter746() -> Self
+pub fn HvGicDistributorReg::gicd_irouter747() -> Self
+pub fn HvGicDistributorReg::gicd_irouter748() -> Self
+pub fn HvGicDistributorReg::gicd_irouter749() -> Self
+pub fn HvGicDistributorReg::gicd_irouter75() -> Self
+pub fn HvGicDistributorReg::gicd_irouter750() -> Self
+pub fn HvGicDistributorReg::gicd_irouter751() -> Self
+pub fn HvGicDistributorReg::gicd_irouter752() -> Self
+pub fn HvGicDistributorReg::gicd_irouter753() -> Self
+pub fn HvGicDistributorReg::gicd_irouter754() -> Self
+pub fn HvGicDistributorReg::gicd_irouter755() -> Self
+pub fn HvGicDistributorReg::gicd_irouter756() -> Self
+pub fn HvGicDistributorReg::gicd_irouter757() -> Self
+pub fn HvGicDistributorReg::gicd_irouter758() -> Self
+pub fn HvGicDistributorReg::gicd_irouter759() -> Self
+pub fn HvGicDistributorReg::gicd_irouter76() -> Self
+pub fn HvGicDistributorReg::gicd_irouter760() -> Self
+pub fn HvGicDistributorReg::gicd_irouter761() -> Self
+pub fn HvGicDistributorReg::gicd_irouter762() -> Self
+pub fn HvGicDistributorReg::gicd_irouter763() -> Self
+pub fn HvGicDistributorReg::gicd_irouter764() -> Self
+pub fn HvGicDistributorReg::gicd_irouter765() -> Self
+pub fn HvGicDistributorReg::gicd_irouter766() -> Self
+pub fn HvGicDistributorReg::gicd_irouter767() -> Self
+pub fn HvGicDistributorReg::gicd_irouter768() -> Self
+pub fn HvGicDistributorReg::gicd_irouter769() -> Self
+pub fn HvGicDistributorReg::gicd_irouter77() -> Self
+pub fn HvGicDistributorReg::gicd_irouter770() -> Self
+pub fn HvGicDistributorReg::gicd_irouter771() -> Self
+pub fn HvGicDistributorReg::gicd_irouter772() -> Self
+pub fn HvGicDistributorReg::gicd_irouter773() -> Self
+pub fn HvGicDistributorReg::gicd_irouter774() -> Self
+pub fn HvGicDistributorReg::gicd_irouter775() -> Self
+pub fn HvGicDistributorReg::gicd_irouter776() -> Self
+pub fn HvGicDistributorReg::gicd_irouter777() -> Self
+pub fn HvGicDistributorReg::gicd_irouter778() -> Self
+pub fn HvGicDistributorReg::gicd_irouter779() -> Self
+pub fn HvGicDistributorReg::gicd_irouter78() -> Self
+pub fn HvGicDistributorReg::gicd_irouter780() -> Self
+pub fn HvGicDistributorReg::gicd_irouter781() -> Self
+pub fn HvGicDistributorReg::gicd_irouter782() -> Self
+pub fn HvGicDistributorReg::gicd_irouter783() -> Self
+pub fn HvGicDistributorReg::gicd_irouter784() -> Self
+pub fn HvGicDistributorReg::gicd_irouter785() -> Self
+pub fn HvGicDistributorReg::gicd_irouter786() -> Self
+pub fn HvGicDistributorReg::gicd_irouter787() -> Self
+pub fn HvGicDistributorReg::gicd_irouter788() -> Self
+pub fn HvGicDistributorReg::gicd_irouter789() -> Self
+pub fn HvGicDistributorReg::gicd_irouter79() -> Self
+pub fn HvGicDistributorReg::gicd_irouter790() -> Self
+pub fn HvGicDistributorReg::gicd_irouter791() -> Self
+pub fn HvGicDistributorReg::gicd_irouter792() -> Self
+pub fn HvGicDistributorReg::gicd_irouter793() -> Self
+pub fn HvGicDistributorReg::gicd_irouter794() -> Self
+pub fn HvGicDistributorReg::gicd_irouter795() -> Self
+pub fn HvGicDistributorReg::gicd_irouter796() -> Self
+pub fn HvGicDistributorReg::gicd_irouter797() -> Self
+pub fn HvGicDistributorReg::gicd_irouter798() -> Self
+pub fn HvGicDistributorReg::gicd_irouter799() -> Self
+pub fn HvGicDistributorReg::gicd_irouter80() -> Self
+pub fn HvGicDistributorReg::gicd_irouter800() -> Self
+pub fn HvGicDistributorReg::gicd_irouter801() -> Self
+pub fn HvGicDistributorReg::gicd_irouter802() -> Self
+pub fn HvGicDistributorReg::gicd_irouter803() -> Self
+pub fn HvGicDistributorReg::gicd_irouter804() -> Self
+pub fn HvGicDistributorReg::gicd_irouter805() -> Self
+pub fn HvGicDistributorReg::gicd_irouter806() -> Self
+pub fn HvGicDistributorReg::gicd_irouter807() -> Self
+pub fn HvGicDistributorReg::gicd_irouter808() -> Self
+pub fn HvGicDistributorReg::gicd_irouter809() -> Self
+pub fn HvGicDistributorReg::gicd_irouter81() -> Self
+pub fn HvGicDistributorReg::gicd_irouter810() -> Self
+pub fn HvGicDistributorReg::gicd_irouter811() -> Self
+pub fn HvGicDistributorReg::gicd_irouter812() -> Self
+pub fn HvGicDistributorReg::gicd_irouter813() -> Self
+pub fn HvGicDistributorReg::gicd_irouter814() -> Self
+pub fn HvGicDistributorReg::gicd_irouter815() -> Self
+pub fn HvGicDistributorReg::gicd_irouter816() -> Self
+pub fn HvGicDistributorReg::gicd_irouter817() -> Self
+pub fn HvGicDistributorReg::gicd_irouter818() -> Self
+pub fn HvGicDistributorReg::gicd_irouter819() -> Self
+pub fn HvGicDistributorReg::gicd_irouter82() -> Self
+pub fn HvGicDistributorReg::gicd_irouter820() -> Self
+pub fn HvGicDistributorReg::gicd_irouter821() -> Self
+pub fn HvGicDistributorReg::gicd_irouter822() -> Self
+pub fn HvGicDistributorReg::gicd_irouter823() -> Self
+pub fn HvGicDistributorReg::gicd_irouter824() -> Self
+pub fn HvGicDistributorReg::gicd_irouter825() -> Self
+pub fn HvGicDistributorReg::gicd_irouter826() -> Self
+pub fn HvGicDistributorReg::gicd_irouter827() -> Self
+pub fn HvGicDistributorReg::gicd_irouter828() -> Self
+pub fn HvGicDistributorReg::gicd_irouter829() -> Self
+pub fn HvGicDistributorReg::gicd_irouter83() -> Self
+pub fn HvGicDistributorReg::gicd_irouter830() -> Self
+pub fn HvGicDistributorReg::gicd_irouter831() -> Self
+pub fn HvGicDistributorReg::gicd_irouter832() -> Self
+pub fn HvGicDistributorReg::gicd_irouter833() -> Self
+pub fn HvGicDistributorReg::gicd_irouter834() -> Self
+pub fn HvGicDistributorReg::gicd_irouter835() -> Self
+pub fn HvGicDistributorReg::gicd_irouter836() -> Self
+pub fn HvGicDistributorReg::gicd_irouter837() -> Self
+pub fn HvGicDistributorReg::gicd_irouter838() -> Self
+pub fn HvGicDistributorReg::gicd_irouter839() -> Self
+pub fn HvGicDistributorReg::gicd_irouter84() -> Self
+pub fn HvGicDistributorReg::gicd_irouter840() -> Self
+pub fn HvGicDistributorReg::gicd_irouter841() -> Self
+pub fn HvGicDistributorReg::gicd_irouter842() -> Self
+pub fn HvGicDistributorReg::gicd_irouter843() -> Self
+pub fn HvGicDistributorReg::gicd_irouter844() -> Self
+pub fn HvGicDistributorReg::gicd_irouter845() -> Self
+pub fn HvGicDistributorReg::gicd_irouter846() -> Self
+pub fn HvGicDistributorReg::gicd_irouter847() -> Self
+pub fn HvGicDistributorReg::gicd_irouter848() -> Self
+pub fn HvGicDistributorReg::gicd_irouter849() -> Self
+pub fn HvGicDistributorReg::gicd_irouter85() -> Self
+pub fn HvGicDistributorReg::gicd_irouter850() -> Self
+pub fn HvGicDistributorReg::gicd_irouter851() -> Self
+pub fn HvGicDistributorReg::gicd_irouter852() -> Self
+pub fn HvGicDistributorReg::gicd_irouter853() -> Self
+pub fn HvGicDistributorReg::gicd_irouter854() -> Self
+pub fn HvGicDistributorReg::gicd_irouter855() -> Self
+pub fn HvGicDistributorReg::gicd_irouter856() -> Self
+pub fn HvGicDistributorReg::gicd_irouter857() -> Self
+pub fn HvGicDistributorReg::gicd_irouter858() -> Self
+pub fn HvGicDistributorReg::gicd_irouter859() -> Self
+pub fn HvGicDistributorReg::gicd_irouter86() -> Self
+pub fn HvGicDistributorReg::gicd_irouter860() -> Self
+pub fn HvGicDistributorReg::gicd_irouter861() -> Self
+pub fn HvGicDistributorReg::gicd_irouter862() -> Self
+pub fn HvGicDistributorReg::gicd_irouter863() -> Self
+pub fn HvGicDistributorReg::gicd_irouter864() -> Self
+pub fn HvGicDistributorReg::gicd_irouter865() -> Self
+pub fn HvGicDistributorReg::gicd_irouter866() -> Self
+pub fn HvGicDistributorReg::gicd_irouter867() -> Self
+pub fn HvGicDistributorReg::gicd_irouter868() -> Self
+pub fn HvGicDistributorReg::gicd_irouter869() -> Self
+pub fn HvGicDistributorReg::gicd_irouter87() -> Self
+pub fn HvGicDistributorReg::gicd_irouter870() -> Self
+pub fn HvGicDistributorReg::gicd_irouter871() -> Self
+pub fn HvGicDistributorReg::gicd_irouter872() -> Self
+pub fn HvGicDistributorReg::gicd_irouter873() -> Self
+pub fn HvGicDistributorReg::gicd_irouter874() -> Self
+pub fn HvGicDistributorReg::gicd_irouter875() -> Self
+pub fn HvGicDistributorReg::gicd_irouter876() -> Self
+pub fn HvGicDistributorReg::gicd_irouter877() -> Self
+pub fn HvGicDistributorReg::gicd_irouter878() -> Self
+pub fn HvGicDistributorReg::gicd_irouter879() -> Self
+pub fn HvGicDistributorReg::gicd_irouter88() -> Self
+pub fn HvGicDistributorReg::gicd_irouter880() -> Self
+pub fn HvGicDistributorReg::gicd_irouter881() -> Self
+pub fn HvGicDistributorReg::gicd_irouter882() -> Self
+pub fn HvGicDistributorReg::gicd_irouter883() -> Self
+pub fn HvGicDistributorReg::gicd_irouter884() -> Self
+pub fn HvGicDistributorReg::gicd_irouter885() -> Self
+pub fn HvGicDistributorReg::gicd_irouter886() -> Self
+pub fn HvGicDistributorReg::gicd_irouter887() -> Self
+pub fn HvGicDistributorReg::gicd_irouter888() -> Self
+pub fn HvGicDistributorReg::gicd_irouter889() -> Self
+pub fn HvGicDistributorReg::gicd_irouter89() -> Self
+pub fn HvGicDistributorReg::gicd_irouter890() -> Self
+pub fn HvGicDistributorReg::gicd_irouter891() -> Self
+pub fn HvGicDistributorReg::gicd_irouter892() -> Self
+pub fn HvGicDistributorReg::gicd_irouter893() -> Self
+pub fn HvGicDistributorReg::gicd_irouter894() -> Self
+pub fn HvGicDistributorReg::gicd_irouter895() -> Self
+pub fn HvGicDistributorReg::gicd_irouter896() -> Self
+pub fn HvGicDistributorReg::gicd_irouter897() -> Self
+pub fn HvGicDistributorReg::gicd_irouter898() -> Self
+pub fn HvGicDistributorReg::gicd_irouter899() -> Self
+pub fn HvGicDistributorReg::gicd_irouter90() -> Self
+pub fn HvGicDistributorReg::gicd_irouter900() -> Self
+pub fn HvGicDistributorReg::gicd_irouter901() -> Self
+pub fn HvGicDistributorReg::gicd_irouter902() -> Self
+pub fn HvGicDistributorReg::gicd_irouter903() -> Self
+pub fn HvGicDistributorReg::gicd_irouter904() -> Self
+pub fn HvGicDistributorReg::gicd_irouter905() -> Self
+pub fn HvGicDistributorReg::gicd_irouter906() -> Self
+pub fn HvGicDistributorReg::gicd_irouter907() -> Self
+pub fn HvGicDistributorReg::gicd_irouter908() -> Self
+pub fn HvGicDistributorReg::gicd_irouter909() -> Self
+pub fn HvGicDistributorReg::gicd_irouter91() -> Self
+pub fn HvGicDistributorReg::gicd_irouter910() -> Self
+pub fn HvGicDistributorReg::gicd_irouter911() -> Self
+pub fn HvGicDistributorReg::gicd_irouter912() -> Self
+pub fn HvGicDistributorReg::gicd_irouter913() -> Self
+pub fn HvGicDistributorReg::gicd_irouter914() -> Self
+pub fn HvGicDistributorReg::gicd_irouter915() -> Self
+pub fn HvGicDistributorReg::gicd_irouter916() -> Self
+pub fn HvGicDistributorReg::gicd_irouter917() -> Self
+pub fn HvGicDistributorReg::gicd_irouter918() -> Self
+pub fn HvGicDistributorReg::gicd_irouter919() -> Self
+pub fn HvGicDistributorReg::gicd_irouter92() -> Self
+pub fn HvGicDistributorReg::gicd_irouter920() -> Self
+pub fn HvGicDistributorReg::gicd_irouter921() -> Self
+pub fn HvGicDistributorReg::gicd_irouter922() -> Self
+pub fn HvGicDistributorReg::gicd_irouter923() -> Self
+pub fn HvGicDistributorReg::gicd_irouter924() -> Self
+pub fn HvGicDistributorReg::gicd_irouter925() -> Self
+pub fn HvGicDistributorReg::gicd_irouter926() -> Self
+pub fn HvGicDistributorReg::gicd_irouter927() -> Self
+pub fn HvGicDistributorReg::gicd_irouter928() -> Self
+pub fn HvGicDistributorReg::gicd_irouter929() -> Self
+pub fn HvGicDistributorReg::gicd_irouter93() -> Self
+pub fn HvGicDistributorReg::gicd_irouter930() -> Self
+pub fn HvGicDistributorReg::gicd_irouter931() -> Self
+pub fn HvGicDistributorReg::gicd_irouter932() -> Self
+pub fn HvGicDistributorReg::gicd_irouter933() -> Self
+pub fn HvGicDistributorReg::gicd_irouter934() -> Self
+pub fn HvGicDistributorReg::gicd_irouter935() -> Self
+pub fn HvGicDistributorReg::gicd_irouter936() -> Self
+pub fn HvGicDistributorReg::gicd_irouter937() -> Self
+pub fn HvGicDistributorReg::gicd_irouter938() -> Self
+pub fn HvGicDistributorReg::gicd_irouter939() -> Self
+pub fn HvGicDistributorReg::gicd_irouter94() -> Self
+pub fn HvGicDistributorReg::gicd_irouter940() -> Self
+pub fn HvGicDistributorReg::gicd_irouter941() -> Self
+pub fn HvGicDistributorReg::gicd_irouter942() -> Self
+pub fn HvGicDistributorReg::gicd_irouter943() -> Self
+pub fn HvGicDistributorReg::gicd_irouter944() -> Self
+pub fn HvGicDistributorReg::gicd_irouter945() -> Self
+pub fn HvGicDistributorReg::gicd_irouter946() -> Self
+pub fn HvGicDistributorReg::gicd_irouter947() -> Self
+pub fn HvGicDistributorReg::gicd_irouter948() -> Self
+pub fn HvGicDistributorReg::gicd_irouter949() -> Self
+pub fn HvGicDistributorReg::gicd_irouter95() -> Self
+pub fn HvGicDistributorReg::gicd_irouter950() -> Self
+pub fn HvGicDistributorReg::gicd_irouter951() -> Self
+pub fn HvGicDistributorReg::gicd_irouter952() -> Self
+pub fn HvGicDistributorReg::gicd_irouter953() -> Self
+pub fn HvGicDistributorReg::gicd_irouter954() -> Self
+pub fn HvGicDistributorReg::gicd_irouter955() -> Self
+pub fn HvGicDistributorReg::gicd_irouter956() -> Self
+pub fn HvGicDistributorReg::gicd_irouter957() -> Self
+pub fn HvGicDistributorReg::gicd_irouter958() -> Self
+pub fn HvGicDistributorReg::gicd_irouter959() -> Self
+pub fn HvGicDistributorReg::gicd_irouter96() -> Self
+pub fn HvGicDistributorReg::gicd_irouter960() -> Self
+pub fn HvGicDistributorReg::gicd_irouter961() -> Self
+pub fn HvGicDistributorReg::gicd_irouter962() -> Self
+pub fn HvGicDistributorReg::gicd_irouter963() -> Self
+pub fn HvGicDistributorReg::gicd_irouter964() -> Self
+pub fn HvGicDistributorReg::gicd_irouter965() -> Self
+pub fn HvGicDistributorReg::gicd_irouter966() -> Self
+pub fn HvGicDistributorReg::gicd_irouter967() -> Self
+pub fn HvGicDistributorReg::gicd_irouter968() -> Self
+pub fn HvGicDistributorReg::gicd_irouter969() -> Self
+pub fn HvGicDistributorReg::gicd_irouter97() -> Self
+pub fn HvGicDistributorReg::gicd_irouter970() -> Self
+pub fn HvGicDistributorReg::gicd_irouter971() -> Self
+pub fn HvGicDistributorReg::gicd_irouter972() -> Self
+pub fn HvGicDistributorReg::gicd_irouter973() -> Self
+pub fn HvGicDistributorReg::gicd_irouter974() -> Self
+pub fn HvGicDistributorReg::gicd_irouter975() -> Self
+pub fn HvGicDistributorReg::gicd_irouter976() -> Self
+pub fn HvGicDistributorReg::gicd_irouter977() -> Self
+pub fn HvGicDistributorReg::gicd_irouter978() -> Self
+pub fn HvGicDistributorReg::gicd_irouter979() -> Self
+pub fn HvGicDistributorReg::gicd_irouter98() -> Self
+pub fn HvGicDistributorReg::gicd_irouter980() -> Self
+pub fn HvGicDistributorReg::gicd_irouter981() -> Self
+pub fn HvGicDistributorReg::gicd_irouter982() -> Self
+pub fn HvGicDistributorReg::gicd_irouter983() -> Self
+pub fn HvGicDistributorReg::gicd_irouter984() -> Self
+pub fn HvGicDistributorReg::gicd_irouter985() -> Self
+pub fn HvGicDistributorReg::gicd_irouter986() -> Self
+pub fn HvGicDistributorReg::gicd_irouter987() -> Self
+pub fn HvGicDistributorReg::gicd_irouter988() -> Self
+pub fn HvGicDistributorReg::gicd_irouter989() -> Self
+pub fn HvGicDistributorReg::gicd_irouter99() -> Self
+pub fn HvGicDistributorReg::gicd_irouter990() -> Self
+pub fn HvGicDistributorReg::gicd_irouter991() -> Self
+pub fn HvGicDistributorReg::gicd_irouter992() -> Self
+pub fn HvGicDistributorReg::gicd_irouter993() -> Self
+pub fn HvGicDistributorReg::gicd_irouter994() -> Self
+pub fn HvGicDistributorReg::gicd_irouter995() -> Self
+pub fn HvGicDistributorReg::gicd_irouter996() -> Self
+pub fn HvGicDistributorReg::gicd_irouter997() -> Self
+pub fn HvGicDistributorReg::gicd_irouter998() -> Self
+pub fn HvGicDistributorReg::gicd_irouter999() -> Self
+pub fn HvGicDistributorReg::gicd_isactiver0() -> Self
+pub fn HvGicDistributorReg::gicd_isactiver1() -> Self
+pub fn HvGicDistributorReg::gicd_isactiver10() -> Self
+pub fn HvGicDistributorReg::gicd_isactiver11() -> Self
+pub fn HvGicDistributorReg::gicd_isactiver12() -> Self
+pub fn HvGicDistributorReg::gicd_isactiver13() -> Self
+pub fn HvGicDistributorReg::gicd_isactiver14() -> Self
+pub fn HvGicDistributorReg::gicd_isactiver15() -> Self
+pub fn HvGicDistributorReg::gicd_isactiver16() -> Self
+pub fn HvGicDistributorReg::gicd_isactiver17() -> Self
+pub fn HvGicDistributorReg::gicd_isactiver18() -> Self
+pub fn HvGicDistributorReg::gicd_isactiver19() -> Self
+pub fn HvGicDistributorReg::gicd_isactiver2() -> Self
+pub fn HvGicDistributorReg::gicd_isactiver20() -> Self
+pub fn HvGicDistributorReg::gicd_isactiver21() -> Self
+pub fn HvGicDistributorReg::gicd_isactiver22() -> Self
+pub fn HvGicDistributorReg::gicd_isactiver23() -> Self
+pub fn HvGicDistributorReg::gicd_isactiver24() -> Self
+pub fn HvGicDistributorReg::gicd_isactiver25() -> Self
+pub fn HvGicDistributorReg::gicd_isactiver26() -> Self
+pub fn HvGicDistributorReg::gicd_isactiver27() -> Self
+pub fn HvGicDistributorReg::gicd_isactiver28() -> Self
+pub fn HvGicDistributorReg::gicd_isactiver29() -> Self
+pub fn HvGicDistributorReg::gicd_isactiver3() -> Self
+pub fn HvGicDistributorReg::gicd_isactiver30() -> Self
+pub fn HvGicDistributorReg::gicd_isactiver31() -> Self
+pub fn HvGicDistributorReg::gicd_isactiver4() -> Self
+pub fn HvGicDistributorReg::gicd_isactiver5() -> Self
+pub fn HvGicDistributorReg::gicd_isactiver6() -> Self
+pub fn HvGicDistributorReg::gicd_isactiver7() -> Self
+pub fn HvGicDistributorReg::gicd_isactiver8() -> Self
+pub fn HvGicDistributorReg::gicd_isactiver9() -> Self
+pub fn HvGicDistributorReg::gicd_isenabler0() -> Self
+pub fn HvGicDistributorReg::gicd_isenabler1() -> Self
+pub fn HvGicDistributorReg::gicd_isenabler10() -> Self
+pub fn HvGicDistributorReg::gicd_isenabler11() -> Self
+pub fn HvGicDistributorReg::gicd_isenabler12() -> Self
+pub fn HvGicDistributorReg::gicd_isenabler13() -> Self
+pub fn HvGicDistributorReg::gicd_isenabler14() -> Self
+pub fn HvGicDistributorReg::gicd_isenabler15() -> Self
+pub fn HvGicDistributorReg::gicd_isenabler16() -> Self
+pub fn HvGicDistributorReg::gicd_isenabler17() -> Self
+pub fn HvGicDistributorReg::gicd_isenabler18() -> Self
+pub fn HvGicDistributorReg::gicd_isenabler19() -> Self
+pub fn HvGicDistributorReg::gicd_isenabler2() -> Self
+pub fn HvGicDistributorReg::gicd_isenabler20() -> Self
+pub fn HvGicDistributorReg::gicd_isenabler21() -> Self
+pub fn HvGicDistributorReg::gicd_isenabler22() -> Self
+pub fn HvGicDistributorReg::gicd_isenabler23() -> Self
+pub fn HvGicDistributorReg::gicd_isenabler24() -> Self
+pub fn HvGicDistributorReg::gicd_isenabler25() -> Self
+pub fn HvGicDistributorReg::gicd_isenabler26() -> Self
+pub fn HvGicDistributorReg::gicd_isenabler27() -> Self
+pub fn HvGicDistributorReg::gicd_isenabler28() -> Self
+pub fn HvGicDistributorReg::gicd_isenabler29() -> Self
+pub fn HvGicDistributorReg::gicd_isenabler3() -> Self
+pub fn HvGicDistributorReg::gicd_isenabler30() -> Self
+pub fn HvGicDistributorReg::gicd_isenabler31() -> Self
+pub fn HvGicDistributorReg::gicd_isenabler4() -> Self
+pub fn HvGicDistributorReg::gicd_isenabler5() -> Self
+pub fn HvGicDistributorReg::gicd_isenabler6() -> Self
+pub fn HvGicDistributorReg::gicd_isenabler7() -> Self
+pub fn HvGicDistributorReg::gicd_isenabler8() -> Self
+pub fn HvGicDistributorReg::gicd_isenabler9() -> Self
+pub fn HvGicDistributorReg::gicd_ispendr0() -> Self
+pub fn HvGicDistributorReg::gicd_ispendr1() -> Self
+pub fn HvGicDistributorReg::gicd_ispendr10() -> Self
+pub fn HvGicDistributorReg::gicd_ispendr11() -> Self
+pub fn HvGicDistributorReg::gicd_ispendr12() -> Self
+pub fn HvGicDistributorReg::gicd_ispendr13() -> Self
+pub fn HvGicDistributorReg::gicd_ispendr14() -> Self
+pub fn HvGicDistributorReg::gicd_ispendr15() -> Self
+pub fn HvGicDistributorReg::gicd_ispendr16() -> Self
+pub fn HvGicDistributorReg::gicd_ispendr17() -> Self
+pub fn HvGicDistributorReg::gicd_ispendr18() -> Self
+pub fn HvGicDistributorReg::gicd_ispendr19() -> Self
+pub fn HvGicDistributorReg::gicd_ispendr2() -> Self
+pub fn HvGicDistributorReg::gicd_ispendr20() -> Self
+pub fn HvGicDistributorReg::gicd_ispendr21() -> Self
+pub fn HvGicDistributorReg::gicd_ispendr22() -> Self
+pub fn HvGicDistributorReg::gicd_ispendr23() -> Self
+pub fn HvGicDistributorReg::gicd_ispendr24() -> Self
+pub fn HvGicDistributorReg::gicd_ispendr25() -> Self
+pub fn HvGicDistributorReg::gicd_ispendr26() -> Self
+pub fn HvGicDistributorReg::gicd_ispendr27() -> Self
+pub fn HvGicDistributorReg::gicd_ispendr28() -> Self
+pub fn HvGicDistributorReg::gicd_ispendr29() -> Self
+pub fn HvGicDistributorReg::gicd_ispendr3() -> Self
+pub fn HvGicDistributorReg::gicd_ispendr30() -> Self
+pub fn HvGicDistributorReg::gicd_ispendr31() -> Self
+pub fn HvGicDistributorReg::gicd_ispendr4() -> Self
+pub fn HvGicDistributorReg::gicd_ispendr5() -> Self
+pub fn HvGicDistributorReg::gicd_ispendr6() -> Self
+pub fn HvGicDistributorReg::gicd_ispendr7() -> Self
+pub fn HvGicDistributorReg::gicd_ispendr8() -> Self
+pub fn HvGicDistributorReg::gicd_ispendr9() -> Self
+pub fn HvGicDistributorReg::gicd_pidr2() -> Self
+pub fn HvGicDistributorReg::gicd_typer() -> Self
+pub fn HvGicDistributorReg::hash(Self) -> Int32
+pub fn HvGicDistributorReg::hash_combine(Self, Hasher) -> Unit
+pub fn HvGicDistributorReg::not_equal(Self, Self) -> Bool
+pub fn HvGicDistributorReg::op_ge(Self, Self) -> Bool
+pub fn HvGicDistributorReg::op_gt(Self, Self) -> Bool
+pub fn HvGicDistributorReg::op_le(Self, Self) -> Bool
+pub fn HvGicDistributorReg::op_lt(Self, Self) -> Bool
+pub fn HvGicDistributorReg::output(Self, &Logger) -> Unit
+pub fn HvGicDistributorReg::to_raw(Self) -> Int64
+pub fn HvGicDistributorReg::to_repr(Self) -> @debug.Repr
+pub fn HvGicDistributorReg::to_string(Self) -> String
+pub impl Show for HvGicDistributorReg
+pub impl @Objc2Runtime.CEnum for HvGicDistributorReg
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct HvGicIccReg(UInt16)
+pub fn HvGicIccReg::ap0r0_el1() -> Self
+pub fn HvGicIccReg::ap1r0_el1() -> Self
+pub fn HvGicIccReg::bpr0_el1() -> Self
+pub fn HvGicIccReg::bpr1_el1() -> Self
+pub fn HvGicIccReg::compare(Self, Self) -> Int32
+pub fn HvGicIccReg::ctlr_el1() -> Self
+pub fn HvGicIccReg::equal(Self, Self) -> Bool
+pub fn HvGicIccReg::from_raw(Int64) -> Self
+pub fn HvGicIccReg::hash(Self) -> Int32
+pub fn HvGicIccReg::hash_combine(Self, Hasher) -> Unit
+pub fn HvGicIccReg::igrpen0_el1() -> Self
+pub fn HvGicIccReg::igrpen1_el1() -> Self
+pub fn HvGicIccReg::not_equal(Self, Self) -> Bool
+pub fn HvGicIccReg::op_ge(Self, Self) -> Bool
+pub fn HvGicIccReg::op_gt(Self, Self) -> Bool
+pub fn HvGicIccReg::op_le(Self, Self) -> Bool
+pub fn HvGicIccReg::op_lt(Self, Self) -> Bool
+pub fn HvGicIccReg::output(Self, &Logger) -> Unit
+pub fn HvGicIccReg::pmr_el1() -> Self
+pub fn HvGicIccReg::rpr_el1() -> Self
+pub fn HvGicIccReg::sre_el1() -> Self
+pub fn HvGicIccReg::sre_el2() -> Self
+pub fn HvGicIccReg::to_raw(Self) -> Int64
+pub fn HvGicIccReg::to_repr(Self) -> @debug.Repr
+pub fn HvGicIccReg::to_string(Self) -> String
+pub impl Show for HvGicIccReg
+pub impl @Objc2Runtime.CEnum for HvGicIccReg
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct HvGicIchReg(UInt16)
+pub fn HvGicIchReg::ap0r0_el2() -> Self
+pub fn HvGicIchReg::ap1r0_el2() -> Self
+pub fn HvGicIchReg::compare(Self, Self) -> Int32
+pub fn HvGicIchReg::eisr_el2() -> Self
+pub fn HvGicIchReg::elrsr_el2() -> Self
+pub fn HvGicIchReg::equal(Self, Self) -> Bool
+pub fn HvGicIchReg::from_raw(Int64) -> Self
+pub fn HvGicIchReg::hash(Self) -> Int32
+pub fn HvGicIchReg::hash_combine(Self, Hasher) -> Unit
+pub fn HvGicIchReg::hcr_el2() -> Self
+pub fn HvGicIchReg::lr0_el2() -> Self
+pub fn HvGicIchReg::lr10_el2() -> Self
+pub fn HvGicIchReg::lr11_el2() -> Self
+pub fn HvGicIchReg::lr12_el2() -> Self
+pub fn HvGicIchReg::lr13_el2() -> Self
+pub fn HvGicIchReg::lr14_el2() -> Self
+pub fn HvGicIchReg::lr15_el2() -> Self
+pub fn HvGicIchReg::lr1_el2() -> Self
+pub fn HvGicIchReg::lr2_el2() -> Self
+pub fn HvGicIchReg::lr3_el2() -> Self
+pub fn HvGicIchReg::lr4_el2() -> Self
+pub fn HvGicIchReg::lr5_el2() -> Self
+pub fn HvGicIchReg::lr6_el2() -> Self
+pub fn HvGicIchReg::lr7_el2() -> Self
+pub fn HvGicIchReg::lr8_el2() -> Self
+pub fn HvGicIchReg::lr9_el2() -> Self
+pub fn HvGicIchReg::misr_el2() -> Self
+pub fn HvGicIchReg::not_equal(Self, Self) -> Bool
+pub fn HvGicIchReg::op_ge(Self, Self) -> Bool
+pub fn HvGicIchReg::op_gt(Self, Self) -> Bool
+pub fn HvGicIchReg::op_le(Self, Self) -> Bool
+pub fn HvGicIchReg::op_lt(Self, Self) -> Bool
+pub fn HvGicIchReg::output(Self, &Logger) -> Unit
+pub fn HvGicIchReg::to_raw(Self) -> Int64
+pub fn HvGicIchReg::to_repr(Self) -> @debug.Repr
+pub fn HvGicIchReg::to_string(Self) -> String
+pub fn HvGicIchReg::vmcr_el2() -> Self
+pub fn HvGicIchReg::vtr_el2() -> Self
+pub impl Show for HvGicIchReg
+pub impl @Objc2Runtime.CEnum for HvGicIchReg
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct HvGicIcvReg(UInt16)
+pub fn HvGicIcvReg::ap0r0_el1() -> Self
+pub fn HvGicIcvReg::ap1r0_el1() -> Self
+pub fn HvGicIcvReg::bpr0_el1() -> Self
+pub fn HvGicIcvReg::bpr1_el1() -> Self
+pub fn HvGicIcvReg::compare(Self, Self) -> Int32
+pub fn HvGicIcvReg::ctlr_el1() -> Self
+pub fn HvGicIcvReg::equal(Self, Self) -> Bool
+pub fn HvGicIcvReg::from_raw(Int64) -> Self
+pub fn HvGicIcvReg::hash(Self) -> Int32
+pub fn HvGicIcvReg::hash_combine(Self, Hasher) -> Unit
+pub fn HvGicIcvReg::igrpen0_el1() -> Self
+pub fn HvGicIcvReg::igrpen1_el1() -> Self
+pub fn HvGicIcvReg::not_equal(Self, Self) -> Bool
+pub fn HvGicIcvReg::op_ge(Self, Self) -> Bool
+pub fn HvGicIcvReg::op_gt(Self, Self) -> Bool
+pub fn HvGicIcvReg::op_le(Self, Self) -> Bool
+pub fn HvGicIcvReg::op_lt(Self, Self) -> Bool
+pub fn HvGicIcvReg::output(Self, &Logger) -> Unit
+pub fn HvGicIcvReg::pmr_el1() -> Self
+pub fn HvGicIcvReg::rpr_el1() -> Self
+pub fn HvGicIcvReg::sre_el1() -> Self
+pub fn HvGicIcvReg::to_raw(Self) -> Int64
+pub fn HvGicIcvReg::to_repr(Self) -> @debug.Repr
+pub fn HvGicIcvReg::to_string(Self) -> String
+pub impl Show for HvGicIcvReg
+pub impl @Objc2Runtime.CEnum for HvGicIcvReg
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct HvGicIntid(UInt16)
+pub fn HvGicIntid::compare(Self, Self) -> Int32
+pub fn HvGicIntid::equal(Self, Self) -> Bool
+pub fn HvGicIntid::from_raw(Int64) -> Self
+pub fn HvGicIntid::hash(Self) -> Int32
+pub fn HvGicIntid::hash_combine(Self, Hasher) -> Unit
+pub fn HvGicIntid::int_el1_physical_timer() -> Self
+pub fn HvGicIntid::int_el1_virtual_timer() -> Self
+pub fn HvGicIntid::int_el2_physical_timer() -> Self
+pub fn HvGicIntid::int_maintenance() -> Self
+pub fn HvGicIntid::int_performance_monitor() -> Self
+pub fn HvGicIntid::not_equal(Self, Self) -> Bool
+pub fn HvGicIntid::op_ge(Self, Self) -> Bool
+pub fn HvGicIntid::op_gt(Self, Self) -> Bool
+pub fn HvGicIntid::op_le(Self, Self) -> Bool
+pub fn HvGicIntid::op_lt(Self, Self) -> Bool
+pub fn HvGicIntid::output(Self, &Logger) -> Unit
+pub fn HvGicIntid::to_raw(Self) -> Int64
+pub fn HvGicIntid::to_repr(Self) -> @debug.Repr
+pub fn HvGicIntid::to_string(Self) -> String
+pub impl Show for HvGicIntid
+pub impl @Objc2Runtime.CEnum for HvGicIntid
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct HvGicMsiReg(UInt16)
+pub fn HvGicMsiReg::compare(Self, Self) -> Int32
+pub fn HvGicMsiReg::equal(Self, Self) -> Bool
+pub fn HvGicMsiReg::from_raw(Int64) -> Self
+pub fn HvGicMsiReg::hash(Self) -> Int32
+pub fn HvGicMsiReg::hash_combine(Self, Hasher) -> Unit
+pub fn HvGicMsiReg::not_equal(Self, Self) -> Bool
+pub fn HvGicMsiReg::op_ge(Self, Self) -> Bool
+pub fn HvGicMsiReg::op_gt(Self, Self) -> Bool
+pub fn HvGicMsiReg::op_le(Self, Self) -> Bool
+pub fn HvGicMsiReg::op_lt(Self, Self) -> Bool
+pub fn HvGicMsiReg::output(Self, &Logger) -> Unit
+pub fn HvGicMsiReg::reg_gicm_set_spi_nsr() -> Self
+pub fn HvGicMsiReg::reg_gicm_typer() -> Self
+pub fn HvGicMsiReg::to_raw(Self) -> Int64
+pub fn HvGicMsiReg::to_repr(Self) -> @debug.Repr
+pub fn HvGicMsiReg::to_string(Self) -> String
+pub impl Show for HvGicMsiReg
+pub impl @Objc2Runtime.CEnum for HvGicMsiReg
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct HvGicRedistributorReg(UInt32)
+pub fn HvGicRedistributorReg::compare(Self, Self) -> Int32
+pub fn HvGicRedistributorReg::equal(Self, Self) -> Bool
+pub fn HvGicRedistributorReg::from_raw(Int64) -> Self
+pub fn HvGicRedistributorReg::gicr_icactiver0() -> Self
+pub fn HvGicRedistributorReg::gicr_icenabler0() -> Self
+pub fn HvGicRedistributorReg::gicr_icfgr0() -> Self
+pub fn HvGicRedistributorReg::gicr_icfgr1() -> Self
+pub fn HvGicRedistributorReg::gicr_icpendr0() -> Self
+pub fn HvGicRedistributorReg::gicr_igroupr0() -> Self
+pub fn HvGicRedistributorReg::gicr_ipriorityr0() -> Self
+pub fn HvGicRedistributorReg::gicr_ipriorityr1() -> Self
+pub fn HvGicRedistributorReg::gicr_ipriorityr2() -> Self
+pub fn HvGicRedistributorReg::gicr_ipriorityr3() -> Self
+pub fn HvGicRedistributorReg::gicr_ipriorityr4() -> Self
+pub fn HvGicRedistributorReg::gicr_ipriorityr5() -> Self
+pub fn HvGicRedistributorReg::gicr_ipriorityr6() -> Self
+pub fn HvGicRedistributorReg::gicr_ipriorityr7() -> Self
+pub fn HvGicRedistributorReg::gicr_isactiver0() -> Self
+pub fn HvGicRedistributorReg::gicr_isenabler0() -> Self
+pub fn HvGicRedistributorReg::gicr_ispendr0() -> Self
+pub fn HvGicRedistributorReg::gicr_pidr2() -> Self
+pub fn HvGicRedistributorReg::gicr_typer() -> Self
+pub fn HvGicRedistributorReg::hash(Self) -> Int32
+pub fn HvGicRedistributorReg::hash_combine(Self, Hasher) -> Unit
+pub fn HvGicRedistributorReg::not_equal(Self, Self) -> Bool
+pub fn HvGicRedistributorReg::op_ge(Self, Self) -> Bool
+pub fn HvGicRedistributorReg::op_gt(Self, Self) -> Bool
+pub fn HvGicRedistributorReg::op_le(Self, Self) -> Bool
+pub fn HvGicRedistributorReg::op_lt(Self, Self) -> Bool
+pub fn HvGicRedistributorReg::output(Self, &Logger) -> Unit
+pub fn HvGicRedistributorReg::to_raw(Self) -> Int64
+pub fn HvGicRedistributorReg::to_repr(Self) -> @debug.Repr
+pub fn HvGicRedistributorReg::to_string(Self) -> String
+pub impl Show for HvGicRedistributorReg
+pub impl @Objc2Runtime.CEnum for HvGicRedistributorReg
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct HvInterruptType(UInt32)
+pub fn HvInterruptType::compare(Self, Self) -> Int32
+pub fn HvInterruptType::equal(Self, Self) -> Bool
+pub fn HvInterruptType::fiq() -> Self
+pub fn HvInterruptType::from_raw(Int64) -> Self
+pub fn HvInterruptType::hash(Self) -> Int32
+pub fn HvInterruptType::hash_combine(Self, Hasher) -> Unit
+pub fn HvInterruptType::irq() -> Self
+pub fn HvInterruptType::not_equal(Self, Self) -> Bool
+pub fn HvInterruptType::op_ge(Self, Self) -> Bool
+pub fn HvInterruptType::op_gt(Self, Self) -> Bool
+pub fn HvInterruptType::op_le(Self, Self) -> Bool
+pub fn HvInterruptType::op_lt(Self, Self) -> Bool
+pub fn HvInterruptType::output(Self, &Logger) -> Unit
+pub fn HvInterruptType::to_raw(Self) -> Int64
+pub fn HvInterruptType::to_repr(Self) -> @debug.Repr
+pub fn HvInterruptType::to_string(Self) -> String
+pub impl Show for HvInterruptType
+pub impl @Objc2Runtime.CEnum for HvInterruptType
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct HvIpaGranule(UInt32)
+pub fn HvIpaGranule::compare(Self, Self) -> Int32
+pub fn HvIpaGranule::equal(Self, Self) -> Bool
+pub fn HvIpaGranule::from_raw(Int64) -> Self
+pub fn HvIpaGranule::hash(Self) -> Int32
+pub fn HvIpaGranule::hash_combine(Self, Hasher) -> Unit
+pub fn HvIpaGranule::hv_ipa_granule_16_kb() -> Self
+pub fn HvIpaGranule::hv_ipa_granule_4_kb() -> Self
+pub fn HvIpaGranule::not_equal(Self, Self) -> Bool
+pub fn HvIpaGranule::op_ge(Self, Self) -> Bool
+pub fn HvIpaGranule::op_gt(Self, Self) -> Bool
+pub fn HvIpaGranule::op_le(Self, Self) -> Bool
+pub fn HvIpaGranule::op_lt(Self, Self) -> Bool
+pub fn HvIpaGranule::output(Self, &Logger) -> Unit
+pub fn HvIpaGranule::to_raw(Self) -> Int64
+pub fn HvIpaGranule::to_repr(Self) -> @debug.Repr
+pub fn HvIpaGranule::to_string(Self) -> String
+pub impl Show for HvIpaGranule
+pub impl @Objc2Runtime.CEnum for HvIpaGranule
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct HvReg(UInt32)
+pub fn HvReg::compare(Self, Self) -> Int32
+pub fn HvReg::cpsr() -> Self
+pub fn HvReg::equal(Self, Self) -> Bool
+pub fn HvReg::fp() -> Self
+pub fn HvReg::fpcr() -> Self
+pub fn HvReg::fpsr() -> Self
+pub fn HvReg::from_raw(Int64) -> Self
+pub fn HvReg::hash(Self) -> Int32
+pub fn HvReg::hash_combine(Self, Hasher) -> Unit
+pub fn HvReg::lr() -> Self
+pub fn HvReg::not_equal(Self, Self) -> Bool
+pub fn HvReg::op_ge(Self, Self) -> Bool
+pub fn HvReg::op_gt(Self, Self) -> Bool
+pub fn HvReg::op_le(Self, Self) -> Bool
+pub fn HvReg::op_lt(Self, Self) -> Bool
+pub fn HvReg::output(Self, &Logger) -> Unit
+pub fn HvReg::pc() -> Self
+pub fn HvReg::to_raw(Self) -> Int64
+pub fn HvReg::to_repr(Self) -> @debug.Repr
+pub fn HvReg::to_string(Self) -> String
+pub fn HvReg::x0() -> Self
+pub fn HvReg::x1() -> Self
+pub fn HvReg::x10() -> Self
+pub fn HvReg::x11() -> Self
+pub fn HvReg::x12() -> Self
+pub fn HvReg::x13() -> Self
+pub fn HvReg::x14() -> Self
+pub fn HvReg::x15() -> Self
+pub fn HvReg::x16() -> Self
+pub fn HvReg::x17() -> Self
+pub fn HvReg::x18() -> Self
+pub fn HvReg::x19() -> Self
+pub fn HvReg::x2() -> Self
+pub fn HvReg::x20() -> Self
+pub fn HvReg::x21() -> Self
+pub fn HvReg::x22() -> Self
+pub fn HvReg::x23() -> Self
+pub fn HvReg::x24() -> Self
+pub fn HvReg::x25() -> Self
+pub fn HvReg::x26() -> Self
+pub fn HvReg::x27() -> Self
+pub fn HvReg::x28() -> Self
+pub fn HvReg::x29() -> Self
+pub fn HvReg::x3() -> Self
+pub fn HvReg::x30() -> Self
+pub fn HvReg::x4() -> Self
+pub fn HvReg::x5() -> Self
+pub fn HvReg::x6() -> Self
+pub fn HvReg::x7() -> Self
+pub fn HvReg::x8() -> Self
+pub fn HvReg::x9() -> Self
+pub impl Show for HvReg
+pub impl @Objc2Runtime.CEnum for HvReg
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct HvSimdFpReg(UInt32)
+pub fn HvSimdFpReg::compare(Self, Self) -> Int32
+pub fn HvSimdFpReg::equal(Self, Self) -> Bool
+pub fn HvSimdFpReg::from_raw(Int64) -> Self
+pub fn HvSimdFpReg::hash(Self) -> Int32
+pub fn HvSimdFpReg::hash_combine(Self, Hasher) -> Unit
+pub fn HvSimdFpReg::not_equal(Self, Self) -> Bool
+pub fn HvSimdFpReg::op_ge(Self, Self) -> Bool
+pub fn HvSimdFpReg::op_gt(Self, Self) -> Bool
+pub fn HvSimdFpReg::op_le(Self, Self) -> Bool
+pub fn HvSimdFpReg::op_lt(Self, Self) -> Bool
+pub fn HvSimdFpReg::output(Self, &Logger) -> Unit
+pub fn HvSimdFpReg::q0() -> Self
+pub fn HvSimdFpReg::q1() -> Self
+pub fn HvSimdFpReg::q10() -> Self
+pub fn HvSimdFpReg::q11() -> Self
+pub fn HvSimdFpReg::q12() -> Self
+pub fn HvSimdFpReg::q13() -> Self
+pub fn HvSimdFpReg::q14() -> Self
+pub fn HvSimdFpReg::q15() -> Self
+pub fn HvSimdFpReg::q16() -> Self
+pub fn HvSimdFpReg::q17() -> Self
+pub fn HvSimdFpReg::q18() -> Self
+pub fn HvSimdFpReg::q19() -> Self
+pub fn HvSimdFpReg::q2() -> Self
+pub fn HvSimdFpReg::q20() -> Self
+pub fn HvSimdFpReg::q21() -> Self
+pub fn HvSimdFpReg::q22() -> Self
+pub fn HvSimdFpReg::q23() -> Self
+pub fn HvSimdFpReg::q24() -> Self
+pub fn HvSimdFpReg::q25() -> Self
+pub fn HvSimdFpReg::q26() -> Self
+pub fn HvSimdFpReg::q27() -> Self
+pub fn HvSimdFpReg::q28() -> Self
+pub fn HvSimdFpReg::q29() -> Self
+pub fn HvSimdFpReg::q3() -> Self
+pub fn HvSimdFpReg::q30() -> Self
+pub fn HvSimdFpReg::q31() -> Self
+pub fn HvSimdFpReg::q4() -> Self
+pub fn HvSimdFpReg::q5() -> Self
+pub fn HvSimdFpReg::q6() -> Self
+pub fn HvSimdFpReg::q7() -> Self
+pub fn HvSimdFpReg::q8() -> Self
+pub fn HvSimdFpReg::q9() -> Self
+pub fn HvSimdFpReg::to_raw(Self) -> Int64
+pub fn HvSimdFpReg::to_repr(Self) -> @debug.Repr
+pub fn HvSimdFpReg::to_string(Self) -> String
+pub impl Show for HvSimdFpReg
+pub impl @Objc2Runtime.CEnum for HvSimdFpReg
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct HvSmePReg(UInt32)
+pub fn HvSmePReg::compare(Self, Self) -> Int32
+pub fn HvSmePReg::equal(Self, Self) -> Bool
+pub fn HvSmePReg::from_raw(Int64) -> Self
+pub fn HvSmePReg::hash(Self) -> Int32
+pub fn HvSmePReg::hash_combine(Self, Hasher) -> Unit
+pub fn HvSmePReg::hv_sme_p_reg_0() -> Self
+pub fn HvSmePReg::hv_sme_p_reg_1() -> Self
+pub fn HvSmePReg::hv_sme_p_reg_10() -> Self
+pub fn HvSmePReg::hv_sme_p_reg_11() -> Self
+pub fn HvSmePReg::hv_sme_p_reg_12() -> Self
+pub fn HvSmePReg::hv_sme_p_reg_13() -> Self
+pub fn HvSmePReg::hv_sme_p_reg_14() -> Self
+pub fn HvSmePReg::hv_sme_p_reg_15() -> Self
+pub fn HvSmePReg::hv_sme_p_reg_2() -> Self
+pub fn HvSmePReg::hv_sme_p_reg_3() -> Self
+pub fn HvSmePReg::hv_sme_p_reg_4() -> Self
+pub fn HvSmePReg::hv_sme_p_reg_5() -> Self
+pub fn HvSmePReg::hv_sme_p_reg_6() -> Self
+pub fn HvSmePReg::hv_sme_p_reg_7() -> Self
+pub fn HvSmePReg::hv_sme_p_reg_8() -> Self
+pub fn HvSmePReg::hv_sme_p_reg_9() -> Self
+pub fn HvSmePReg::not_equal(Self, Self) -> Bool
+pub fn HvSmePReg::op_ge(Self, Self) -> Bool
+pub fn HvSmePReg::op_gt(Self, Self) -> Bool
+pub fn HvSmePReg::op_le(Self, Self) -> Bool
+pub fn HvSmePReg::op_lt(Self, Self) -> Bool
+pub fn HvSmePReg::output(Self, &Logger) -> Unit
+pub fn HvSmePReg::to_raw(Self) -> Int64
+pub fn HvSmePReg::to_repr(Self) -> @debug.Repr
+pub fn HvSmePReg::to_string(Self) -> String
+pub impl Show for HvSmePReg
+pub impl @Objc2Runtime.CEnum for HvSmePReg
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct HvSmeZReg(UInt32)
+pub fn HvSmeZReg::compare(Self, Self) -> Int32
+pub fn HvSmeZReg::equal(Self, Self) -> Bool
+pub fn HvSmeZReg::from_raw(Int64) -> Self
+pub fn HvSmeZReg::hash(Self) -> Int32
+pub fn HvSmeZReg::hash_combine(Self, Hasher) -> Unit
+pub fn HvSmeZReg::hv_sme_z_reg_0() -> Self
+pub fn HvSmeZReg::hv_sme_z_reg_1() -> Self
+pub fn HvSmeZReg::hv_sme_z_reg_10() -> Self
+pub fn HvSmeZReg::hv_sme_z_reg_11() -> Self
+pub fn HvSmeZReg::hv_sme_z_reg_12() -> Self
+pub fn HvSmeZReg::hv_sme_z_reg_13() -> Self
+pub fn HvSmeZReg::hv_sme_z_reg_14() -> Self
+pub fn HvSmeZReg::hv_sme_z_reg_15() -> Self
+pub fn HvSmeZReg::hv_sme_z_reg_16() -> Self
+pub fn HvSmeZReg::hv_sme_z_reg_17() -> Self
+pub fn HvSmeZReg::hv_sme_z_reg_18() -> Self
+pub fn HvSmeZReg::hv_sme_z_reg_19() -> Self
+pub fn HvSmeZReg::hv_sme_z_reg_2() -> Self
+pub fn HvSmeZReg::hv_sme_z_reg_20() -> Self
+pub fn HvSmeZReg::hv_sme_z_reg_21() -> Self
+pub fn HvSmeZReg::hv_sme_z_reg_22() -> Self
+pub fn HvSmeZReg::hv_sme_z_reg_23() -> Self
+pub fn HvSmeZReg::hv_sme_z_reg_24() -> Self
+pub fn HvSmeZReg::hv_sme_z_reg_25() -> Self
+pub fn HvSmeZReg::hv_sme_z_reg_26() -> Self
+pub fn HvSmeZReg::hv_sme_z_reg_27() -> Self
+pub fn HvSmeZReg::hv_sme_z_reg_28() -> Self
+pub fn HvSmeZReg::hv_sme_z_reg_29() -> Self
+pub fn HvSmeZReg::hv_sme_z_reg_3() -> Self
+pub fn HvSmeZReg::hv_sme_z_reg_30() -> Self
+pub fn HvSmeZReg::hv_sme_z_reg_31() -> Self
+pub fn HvSmeZReg::hv_sme_z_reg_4() -> Self
+pub fn HvSmeZReg::hv_sme_z_reg_5() -> Self
+pub fn HvSmeZReg::hv_sme_z_reg_6() -> Self
+pub fn HvSmeZReg::hv_sme_z_reg_7() -> Self
+pub fn HvSmeZReg::hv_sme_z_reg_8() -> Self
+pub fn HvSmeZReg::hv_sme_z_reg_9() -> Self
+pub fn HvSmeZReg::not_equal(Self, Self) -> Bool
+pub fn HvSmeZReg::op_ge(Self, Self) -> Bool
+pub fn HvSmeZReg::op_gt(Self, Self) -> Bool
+pub fn HvSmeZReg::op_le(Self, Self) -> Bool
+pub fn HvSmeZReg::op_lt(Self, Self) -> Bool
+pub fn HvSmeZReg::output(Self, &Logger) -> Unit
+pub fn HvSmeZReg::to_raw(Self) -> Int64
+pub fn HvSmeZReg::to_repr(Self) -> @debug.Repr
+pub fn HvSmeZReg::to_string(Self) -> String
+pub impl Show for HvSmeZReg
+pub impl @Objc2Runtime.CEnum for HvSmeZReg
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct HvSysReg(UInt16)
+pub fn HvSysReg::actlr_el1() -> Self
+pub fn HvSysReg::afsr0_el1() -> Self
+pub fn HvSysReg::afsr1_el1() -> Self
+pub fn HvSysReg::amair_el1() -> Self
+pub fn HvSysReg::apdakeyhi_el1() -> Self
+pub fn HvSysReg::apdakeylo_el1() -> Self
+pub fn HvSysReg::apdbkeyhi_el1() -> Self
+pub fn HvSysReg::apdbkeylo_el1() -> Self
+pub fn HvSysReg::apgakeyhi_el1() -> Self
+pub fn HvSysReg::apgakeylo_el1() -> Self
+pub fn HvSysReg::apiakeyhi_el1() -> Self
+pub fn HvSysReg::apiakeylo_el1() -> Self
+pub fn HvSysReg::apibkeyhi_el1() -> Self
+pub fn HvSysReg::apibkeylo_el1() -> Self
+pub fn HvSysReg::cnthctl_el2() -> Self
+pub fn HvSysReg::cnthp_ctl_el2() -> Self
+pub fn HvSysReg::cnthp_cval_el2() -> Self
+pub fn HvSysReg::cnthp_tval_el2() -> Self
+pub fn HvSysReg::cntkctl_el1() -> Self
+pub fn HvSysReg::cntp_ctl_el0() -> Self
+pub fn HvSysReg::cntp_cval_el0() -> Self
+pub fn HvSysReg::cntp_tval_el0() -> Self
+pub fn HvSysReg::cntv_ctl_el0() -> Self
+pub fn HvSysReg::cntv_cval_el0() -> Self
+pub fn HvSysReg::cntvoff_el2() -> Self
+pub fn HvSysReg::compare(Self, Self) -> Int32
+pub fn HvSysReg::contextidr_el1() -> Self
+pub fn HvSysReg::cpacr_el1() -> Self
+pub fn HvSysReg::cptr_el2() -> Self
+pub fn HvSysReg::csselr_el1() -> Self
+pub fn HvSysReg::dbgbcr0_el1() -> Self
+pub fn HvSysReg::dbgbcr10_el1() -> Self
+pub fn HvSysReg::dbgbcr11_el1() -> Self
+pub fn HvSysReg::dbgbcr12_el1() -> Self
+pub fn HvSysReg::dbgbcr13_el1() -> Self
+pub fn HvSysReg::dbgbcr14_el1() -> Self
+pub fn HvSysReg::dbgbcr15_el1() -> Self
+pub fn HvSysReg::dbgbcr1_el1() -> Self
+pub fn HvSysReg::dbgbcr2_el1() -> Self
+pub fn HvSysReg::dbgbcr3_el1() -> Self
+pub fn HvSysReg::dbgbcr4_el1() -> Self
+pub fn HvSysReg::dbgbcr5_el1() -> Self
+pub fn HvSysReg::dbgbcr6_el1() -> Self
+pub fn HvSysReg::dbgbcr7_el1() -> Self
+pub fn HvSysReg::dbgbcr8_el1() -> Self
+pub fn HvSysReg::dbgbcr9_el1() -> Self
+pub fn HvSysReg::dbgbvr0_el1() -> Self
+pub fn HvSysReg::dbgbvr10_el1() -> Self
+pub fn HvSysReg::dbgbvr11_el1() -> Self
+pub fn HvSysReg::dbgbvr12_el1() -> Self
+pub fn HvSysReg::dbgbvr13_el1() -> Self
+pub fn HvSysReg::dbgbvr14_el1() -> Self
+pub fn HvSysReg::dbgbvr15_el1() -> Self
+pub fn HvSysReg::dbgbvr1_el1() -> Self
+pub fn HvSysReg::dbgbvr2_el1() -> Self
+pub fn HvSysReg::dbgbvr3_el1() -> Self
+pub fn HvSysReg::dbgbvr4_el1() -> Self
+pub fn HvSysReg::dbgbvr5_el1() -> Self
+pub fn HvSysReg::dbgbvr6_el1() -> Self
+pub fn HvSysReg::dbgbvr7_el1() -> Self
+pub fn HvSysReg::dbgbvr8_el1() -> Self
+pub fn HvSysReg::dbgbvr9_el1() -> Self
+pub fn HvSysReg::dbgwcr0_el1() -> Self
+pub fn HvSysReg::dbgwcr10_el1() -> Self
+pub fn HvSysReg::dbgwcr11_el1() -> Self
+pub fn HvSysReg::dbgwcr12_el1() -> Self
+pub fn HvSysReg::dbgwcr13_el1() -> Self
+pub fn HvSysReg::dbgwcr14_el1() -> Self
+pub fn HvSysReg::dbgwcr15_el1() -> Self
+pub fn HvSysReg::dbgwcr1_el1() -> Self
+pub fn HvSysReg::dbgwcr2_el1() -> Self
+pub fn HvSysReg::dbgwcr3_el1() -> Self
+pub fn HvSysReg::dbgwcr4_el1() -> Self
+pub fn HvSysReg::dbgwcr5_el1() -> Self
+pub fn HvSysReg::dbgwcr6_el1() -> Self
+pub fn HvSysReg::dbgwcr7_el1() -> Self
+pub fn HvSysReg::dbgwcr8_el1() -> Self
+pub fn HvSysReg::dbgwcr9_el1() -> Self
+pub fn HvSysReg::dbgwvr0_el1() -> Self
+pub fn HvSysReg::dbgwvr10_el1() -> Self
+pub fn HvSysReg::dbgwvr11_el1() -> Self
+pub fn HvSysReg::dbgwvr12_el1() -> Self
+pub fn HvSysReg::dbgwvr13_el1() -> Self
+pub fn HvSysReg::dbgwvr14_el1() -> Self
+pub fn HvSysReg::dbgwvr15_el1() -> Self
+pub fn HvSysReg::dbgwvr1_el1() -> Self
+pub fn HvSysReg::dbgwvr2_el1() -> Self
+pub fn HvSysReg::dbgwvr3_el1() -> Self
+pub fn HvSysReg::dbgwvr4_el1() -> Self
+pub fn HvSysReg::dbgwvr5_el1() -> Self
+pub fn HvSysReg::dbgwvr6_el1() -> Self
+pub fn HvSysReg::dbgwvr7_el1() -> Self
+pub fn HvSysReg::dbgwvr8_el1() -> Self
+pub fn HvSysReg::dbgwvr9_el1() -> Self
+pub fn HvSysReg::elr_el1() -> Self
+pub fn HvSysReg::elr_el2() -> Self
+pub fn HvSysReg::equal(Self, Self) -> Bool
+pub fn HvSysReg::esr_el1() -> Self
+pub fn HvSysReg::esr_el2() -> Self
+pub fn HvSysReg::far_el1() -> Self
+pub fn HvSysReg::far_el2() -> Self
+pub fn HvSysReg::from_raw(Int64) -> Self
+pub fn HvSysReg::hash(Self) -> Int32
+pub fn HvSysReg::hash_combine(Self, Hasher) -> Unit
+pub fn HvSysReg::hcr_el2() -> Self
+pub fn HvSysReg::hpfar_el2() -> Self
+pub fn HvSysReg::id_aa64dfr0_el1() -> Self
+pub fn HvSysReg::id_aa64dfr1_el1() -> Self
+pub fn HvSysReg::id_aa64isar0_el1() -> Self
+pub fn HvSysReg::id_aa64isar1_el1() -> Self
+pub fn HvSysReg::id_aa64isar2_el1() -> Self
+pub fn HvSysReg::id_aa64mmfr0_el1() -> Self
+pub fn HvSysReg::id_aa64mmfr1_el1() -> Self
+pub fn HvSysReg::id_aa64mmfr2_el1() -> Self
+pub fn HvSysReg::id_aa64mmfr3_el1() -> Self
+pub fn HvSysReg::id_aa64mmfr4_el1() -> Self
+pub fn HvSysReg::id_aa64pfr0_el1() -> Self
+pub fn HvSysReg::id_aa64pfr1_el1() -> Self
+pub fn HvSysReg::id_aa64pfr2_el1() -> Self
+pub fn HvSysReg::id_aa64smfr0_el1() -> Self
+pub fn HvSysReg::id_aa64zfr0_el1() -> Self
+pub fn HvSysReg::mair_el1() -> Self
+pub fn HvSysReg::mair_el2() -> Self
+pub fn HvSysReg::mdccint_el1() -> Self
+pub fn HvSysReg::mdcr_el2() -> Self
+pub fn HvSysReg::mdscr_el1() -> Self
+pub fn HvSysReg::midr_el1() -> Self
+pub fn HvSysReg::mpidr_el1() -> Self
+pub fn HvSysReg::not_equal(Self, Self) -> Bool
+pub fn HvSysReg::op_ge(Self, Self) -> Bool
+pub fn HvSysReg::op_gt(Self, Self) -> Bool
+pub fn HvSysReg::op_le(Self, Self) -> Bool
+pub fn HvSysReg::op_lt(Self, Self) -> Bool
+pub fn HvSysReg::output(Self, &Logger) -> Unit
+pub fn HvSysReg::par_el1() -> Self
+pub fn HvSysReg::sctlr_el1() -> Self
+pub fn HvSysReg::sctlr_el2() -> Self
+pub fn HvSysReg::scxtnum_el0() -> Self
+pub fn HvSysReg::scxtnum_el1() -> Self
+pub fn HvSysReg::smcr_el1() -> Self
+pub fn HvSysReg::smpri_el1() -> Self
+pub fn HvSysReg::sp_el0() -> Self
+pub fn HvSysReg::sp_el1() -> Self
+pub fn HvSysReg::sp_el2() -> Self
+pub fn HvSysReg::spsr_el1() -> Self
+pub fn HvSysReg::spsr_el2() -> Self
+pub fn HvSysReg::tcr_el1() -> Self
+pub fn HvSysReg::tcr_el2() -> Self
+pub fn HvSysReg::to_raw(Self) -> Int64
+pub fn HvSysReg::to_repr(Self) -> @debug.Repr
+pub fn HvSysReg::to_string(Self) -> String
+pub fn HvSysReg::tpidr2_el0() -> Self
+pub fn HvSysReg::tpidr_el0() -> Self
+pub fn HvSysReg::tpidr_el1() -> Self
+pub fn HvSysReg::tpidr_el2() -> Self
+pub fn HvSysReg::tpidrro_el0() -> Self
+pub fn HvSysReg::ttbr0_el1() -> Self
+pub fn HvSysReg::ttbr0_el2() -> Self
+pub fn HvSysReg::ttbr1_el1() -> Self
+pub fn HvSysReg::ttbr1_el2() -> Self
+pub fn HvSysReg::vbar_el1() -> Self
+pub fn HvSysReg::vbar_el2() -> Self
+pub fn HvSysReg::vmpidr_el2() -> Self
+pub fn HvSysReg::vpidr_el2() -> Self
+pub fn HvSysReg::vtcr_el2() -> Self
+pub fn HvSysReg::vttbr_el2() -> Self
+pub impl Show for HvSysReg
+pub impl @Objc2Runtime.CEnum for HvSysReg
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct HvTlbiOp(UInt16)
+pub fn HvTlbiOp::aside1is() -> Self
+pub fn HvTlbiOp::compare(Self, Self) -> Int32
+pub fn HvTlbiOp::equal(Self, Self) -> Bool
+pub fn HvTlbiOp::from_raw(Int64) -> Self
+pub fn HvTlbiOp::hash(Self) -> Int32
+pub fn HvTlbiOp::hash_combine(Self, Hasher) -> Unit
+pub fn HvTlbiOp::not_equal(Self, Self) -> Bool
+pub fn HvTlbiOp::op_ge(Self, Self) -> Bool
+pub fn HvTlbiOp::op_gt(Self, Self) -> Bool
+pub fn HvTlbiOp::op_le(Self, Self) -> Bool
+pub fn HvTlbiOp::op_lt(Self, Self) -> Bool
+pub fn HvTlbiOp::output(Self, &Logger) -> Unit
+pub fn HvTlbiOp::rvaae1is() -> Self
+pub fn HvTlbiOp::rvaale1is() -> Self
+pub fn HvTlbiOp::rvae1is() -> Self
+pub fn HvTlbiOp::rvale1is() -> Self
+pub fn HvTlbiOp::to_raw(Self) -> Int64
+pub fn HvTlbiOp::to_repr(Self) -> @debug.Repr
+pub fn HvTlbiOp::to_string(Self) -> String
+pub fn HvTlbiOp::vaae1is() -> Self
+pub fn HvTlbiOp::vaale1is() -> Self
+pub fn HvTlbiOp::vae1is() -> Self
+pub fn HvTlbiOp::vale1is() -> Self
+pub fn HvTlbiOp::vmalle1is() -> Self
+pub impl Show for HvTlbiOp
+pub impl @Objc2Runtime.CEnum for HvTlbiOp
 
 // Type aliases
 pub using @Objc2Runtime {type CFType}

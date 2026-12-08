@@ -277,7 +277,7 @@ pub fn ar_accessory_anchor_get_accessory(@Objc2Runtime.Object) -> @Foundation.NS
 
 pub fn ar_accessory_anchor_get_accessory_available() -> Bool
 
-pub fn ar_accessory_anchor_get_anchor_from_location_transform_with_correction(@Objc2Runtime.Object, String, Int64) -> (Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double) raise @Objc2Runtime.CocoaError
+pub fn ar_accessory_anchor_get_anchor_from_location_transform_with_correction(@Objc2Runtime.Object, String, ArTransformCorrection) -> (Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double) raise @Objc2Runtime.CocoaError
 
 pub fn ar_accessory_anchor_get_anchor_from_location_transform_with_correction_available() -> Bool
 
@@ -285,7 +285,7 @@ pub fn ar_accessory_anchor_get_angular_velocity(@Objc2Runtime.Object) -> (Double
 
 pub fn ar_accessory_anchor_get_angular_velocity_available() -> Bool
 
-pub fn ar_accessory_anchor_get_held_chirality(@Objc2Runtime.Object) -> Int64 raise @Objc2Runtime.CocoaError
+pub fn ar_accessory_anchor_get_held_chirality(@Objc2Runtime.Object) -> ArAccessoryChirality raise @Objc2Runtime.CocoaError
 
 pub fn ar_accessory_anchor_get_held_chirality_available() -> Bool
 
@@ -297,7 +297,7 @@ pub fn ar_accessory_anchor_get_origin_from_anchor_transform(@Objc2Runtime.Object
 
 pub fn ar_accessory_anchor_get_origin_from_anchor_transform_available() -> Bool
 
-pub fn ar_accessory_anchor_get_origin_from_anchor_transform_with_correction(@Objc2Runtime.Object, Int64) -> (Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double) raise @Objc2Runtime.CocoaError
+pub fn ar_accessory_anchor_get_origin_from_anchor_transform_with_correction(@Objc2Runtime.Object, ArTransformCorrection) -> (Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double) raise @Objc2Runtime.CocoaError
 
 pub fn ar_accessory_anchor_get_origin_from_anchor_transform_with_correction_available() -> Bool
 
@@ -305,7 +305,7 @@ pub fn ar_accessory_anchor_get_timestamp(@Objc2Runtime.Object) -> Double raise @
 
 pub fn ar_accessory_anchor_get_timestamp_available() -> Bool
 
-pub fn ar_accessory_anchor_get_tracking_state(@Objc2Runtime.Object) -> Int64 raise @Objc2Runtime.CocoaError
+pub fn ar_accessory_anchor_get_tracking_state(@Objc2Runtime.Object) -> ArAccessoryAnchorTrackingState raise @Objc2Runtime.CocoaError
 
 pub fn ar_accessory_anchor_get_tracking_state_available() -> Bool
 
@@ -363,7 +363,7 @@ pub fn ar_accessory_get_identifier(@Objc2Runtime.Object, Bytes) -> Unit raise @O
 
 pub fn ar_accessory_get_identifier_available() -> Bool
 
-pub fn ar_accessory_get_inherent_chirality(@Objc2Runtime.Object) -> Int64 raise @Objc2Runtime.CocoaError
+pub fn ar_accessory_get_inherent_chirality(@Objc2Runtime.Object) -> ArAccessoryChirality raise @Objc2Runtime.CocoaError
 
 pub fn ar_accessory_get_inherent_chirality_available() -> Bool
 
@@ -375,7 +375,7 @@ pub fn ar_accessory_get_source_device(@Objc2Runtime.Object) -> @GameController.G
 
 pub fn ar_accessory_get_source_device_available() -> Bool
 
-pub fn ar_accessory_get_source_type(@Objc2Runtime.Object) -> Int64 raise @Objc2Runtime.CocoaError
+pub fn ar_accessory_get_source_type(@Objc2Runtime.Object) -> ArAccessorySourceType raise @Objc2Runtime.CocoaError
 
 pub fn ar_accessory_get_source_type_available() -> Bool
 
@@ -427,7 +427,7 @@ pub fn ar_accessory_tracking_provider_get_latest_anchors(@Objc2Runtime.Object) -
 
 pub fn ar_accessory_tracking_provider_get_latest_anchors_available() -> Bool
 
-pub fn ar_accessory_tracking_provider_get_required_authorization_type() -> UInt64 raise @Objc2Runtime.CocoaError
+pub fn ar_accessory_tracking_provider_get_required_authorization_type() -> ArAuthorizationType raise @Objc2Runtime.CocoaError
 
 pub fn ar_accessory_tracking_provider_get_required_authorization_type_available() -> Bool
 
@@ -477,11 +477,11 @@ pub fn ar_anchor_get_timestamp_available() -> Bool
 
 pub fn ar_anchor_is_nsobject_subclass() -> Bool
 
-pub fn ar_authorization_result_get_authorization_type(@Objc2Runtime.Object) -> UInt64 raise @Objc2Runtime.CocoaError
+pub fn ar_authorization_result_get_authorization_type(@Objc2Runtime.Object) -> ArAuthorizationType raise @Objc2Runtime.CocoaError
 
 pub fn ar_authorization_result_get_authorization_type_available() -> Bool
 
-pub fn ar_authorization_result_get_status(@Objc2Runtime.Object) -> Int64 raise @Objc2Runtime.CocoaError
+pub fn ar_authorization_result_get_status(@Objc2Runtime.Object) -> ArAuthorizationStatus raise @Objc2Runtime.CocoaError
 
 pub fn ar_authorization_result_get_status_available() -> Bool
 
@@ -533,7 +533,7 @@ pub fn ar_barcode_anchor_get_origin_from_anchor_transform(@Objc2Runtime.Object) 
 
 pub fn ar_barcode_anchor_get_origin_from_anchor_transform_available() -> Bool
 
-pub fn ar_barcode_anchor_get_origin_from_anchor_transform_with_correction(@Objc2Runtime.Object, Int64) -> (Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double) raise @Objc2Runtime.CocoaError
+pub fn ar_barcode_anchor_get_origin_from_anchor_transform_with_correction(@Objc2Runtime.Object, ArTransformCorrection) -> (Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double) raise @Objc2Runtime.CocoaError
 
 pub fn ar_barcode_anchor_get_origin_from_anchor_transform_with_correction_available() -> Bool
 
@@ -541,7 +541,7 @@ pub fn ar_barcode_anchor_get_payload_string_value(@Objc2Runtime.Object) -> Bytes
 
 pub fn ar_barcode_anchor_get_payload_string_value_available() -> Bool
 
-pub fn ar_barcode_anchor_get_symbology(@Objc2Runtime.Object) -> UInt64 raise @Objc2Runtime.CocoaError
+pub fn ar_barcode_anchor_get_symbology(@Objc2Runtime.Object) -> ArBarcodeDetectionSymbology raise @Objc2Runtime.CocoaError
 
 pub fn ar_barcode_anchor_get_symbology_available() -> Bool
 
@@ -569,7 +569,7 @@ pub fn ar_barcode_detection_configuration_create() -> @Foundation.NSObject raise
 
 pub fn ar_barcode_detection_configuration_create_available() -> Bool
 
-pub fn ar_barcode_detection_configuration_set_detection_symbology(@Objc2Runtime.Object, UInt64) -> Unit raise @Objc2Runtime.CocoaError
+pub fn ar_barcode_detection_configuration_set_detection_symbology(@Objc2Runtime.Object, ArBarcodeDetectionSymbology) -> Unit raise @Objc2Runtime.CocoaError
 
 pub fn ar_barcode_detection_configuration_set_detection_symbology_available() -> Bool
 
@@ -577,7 +577,7 @@ pub fn ar_barcode_detection_provider_create(@Objc2Runtime.Object) -> @Foundation
 
 pub fn ar_barcode_detection_provider_create_available() -> Bool
 
-pub fn ar_barcode_detection_provider_get_required_authorization_type() -> UInt64 raise @Objc2Runtime.CocoaError
+pub fn ar_barcode_detection_provider_get_required_authorization_type() -> ArAuthorizationType raise @Objc2Runtime.CocoaError
 
 pub fn ar_barcode_detection_provider_get_required_authorization_type_available() -> Bool
 
@@ -751,7 +751,7 @@ pub fn ar_blend_shape_location_nose_sneer_right() -> String?
 
 pub fn ar_blend_shape_location_tongue_out() -> String?
 
-pub fn ar_camera_frame_get_frame_sample(@Objc2Runtime.Object, UInt16) -> @Foundation.NSObject? raise @Objc2Runtime.CocoaError
+pub fn ar_camera_frame_get_frame_sample(@Objc2Runtime.Object, ArCameraPosition) -> @Foundation.NSObject? raise @Objc2Runtime.CocoaError
 
 pub fn ar_camera_frame_get_frame_sample_available() -> Bool
 
@@ -767,11 +767,11 @@ pub fn ar_camera_frame_is_equal_to_camera_frame(@Objc2Runtime.Object?, @Objc2Run
 
 pub fn ar_camera_frame_is_equal_to_camera_frame_available() -> Bool
 
-pub fn ar_camera_frame_parameters_get_camera_position(@Objc2Runtime.Object) -> UInt16 raise @Objc2Runtime.CocoaError
+pub fn ar_camera_frame_parameters_get_camera_position(@Objc2Runtime.Object) -> ArCameraPosition raise @Objc2Runtime.CocoaError
 
 pub fn ar_camera_frame_parameters_get_camera_position_available() -> Bool
 
-pub fn ar_camera_frame_parameters_get_camera_type(@Objc2Runtime.Object) -> Int64 raise @Objc2Runtime.CocoaError
+pub fn ar_camera_frame_parameters_get_camera_type(@Objc2Runtime.Object) -> ArCameraType raise @Objc2Runtime.CocoaError
 
 pub fn ar_camera_frame_parameters_get_camera_type_available() -> Bool
 
@@ -807,7 +807,7 @@ pub fn ar_camera_frame_provider_create() -> @Foundation.NSObject raise @Objc2Run
 
 pub fn ar_camera_frame_provider_create_available() -> Bool
 
-pub fn ar_camera_frame_provider_get_required_authorization_type() -> UInt64 raise @Objc2Runtime.CocoaError
+pub fn ar_camera_frame_provider_get_required_authorization_type() -> ArAuthorizationType raise @Objc2Runtime.CocoaError
 
 pub fn ar_camera_frame_provider_get_required_authorization_type_available() -> Bool
 
@@ -863,11 +863,11 @@ pub let ar_camera_rectification_type_mono : Int64
 
 pub let ar_camera_rectification_type_stereo_corrected : Int64
 
-pub fn ar_camera_region_anchor_create_with_parameters((Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double), Double, Double, Int64) -> @Foundation.NSObject raise @Objc2Runtime.CocoaError
+pub fn ar_camera_region_anchor_create_with_parameters((Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double), Double, Double, ArCameraRegionCameraEnhancement) -> @Foundation.NSObject raise @Objc2Runtime.CocoaError
 
 pub fn ar_camera_region_anchor_create_with_parameters_available() -> Bool
 
-pub fn ar_camera_region_anchor_get_camera_enhancement(@Objc2Runtime.Object) -> Int64 raise @Objc2Runtime.CocoaError
+pub fn ar_camera_region_anchor_get_camera_enhancement(@Objc2Runtime.Object) -> ArCameraRegionCameraEnhancement raise @Objc2Runtime.CocoaError
 
 pub fn ar_camera_region_anchor_get_camera_enhancement_available() -> Bool
 
@@ -883,7 +883,7 @@ pub fn ar_camera_region_anchor_get_origin_from_anchor_transform(@Objc2Runtime.Ob
 
 pub fn ar_camera_region_anchor_get_origin_from_anchor_transform_available() -> Bool
 
-pub fn ar_camera_region_anchor_get_origin_from_anchor_transform_with_correction(@Objc2Runtime.Object, Int64) -> (Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double) raise @Objc2Runtime.CocoaError
+pub fn ar_camera_region_anchor_get_origin_from_anchor_transform_with_correction(@Objc2Runtime.Object, ArTransformCorrection) -> (Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double) raise @Objc2Runtime.CocoaError
 
 pub fn ar_camera_region_anchor_get_origin_from_anchor_transform_with_correction_available() -> Bool
 
@@ -947,7 +947,7 @@ pub fn ar_camera_region_provider_create(@Objc2Runtime.Object) -> @Foundation.NSO
 
 pub fn ar_camera_region_provider_create_available() -> Bool
 
-pub fn ar_camera_region_provider_get_required_authorization_type() -> UInt64 raise @Objc2Runtime.CocoaError
+pub fn ar_camera_region_provider_get_required_authorization_type() -> ArAuthorizationType raise @Objc2Runtime.CocoaError
 
 pub fn ar_camera_region_provider_get_required_authorization_type_available() -> Bool
 
@@ -991,19 +991,19 @@ pub let ar_camera_region_stabilization : Int64
 
 pub let ar_camera_type_main : Int64
 
-pub fn ar_camera_video_format_copy_supported_video_formats(Int64, UInt16) -> @Foundation.NSObject raise @Objc2Runtime.CocoaError
+pub fn ar_camera_video_format_copy_supported_video_formats(ArCameraType, ArCameraPosition) -> @Foundation.NSObject raise @Objc2Runtime.CocoaError
 
 pub fn ar_camera_video_format_copy_supported_video_formats_available() -> Bool
 
-pub fn ar_camera_video_format_get_camera_position(@Objc2Runtime.Object) -> UInt16 raise @Objc2Runtime.CocoaError
+pub fn ar_camera_video_format_get_camera_position(@Objc2Runtime.Object) -> ArCameraPosition raise @Objc2Runtime.CocoaError
 
 pub fn ar_camera_video_format_get_camera_position_available() -> Bool
 
-pub fn ar_camera_video_format_get_camera_rectification_type(@Objc2Runtime.Object) -> Int64 raise @Objc2Runtime.CocoaError
+pub fn ar_camera_video_format_get_camera_rectification_type(@Objc2Runtime.Object) -> ArCameraRectificationType raise @Objc2Runtime.CocoaError
 
 pub fn ar_camera_video_format_get_camera_rectification_type_available() -> Bool
 
-pub fn ar_camera_video_format_get_camera_type(@Objc2Runtime.Object) -> Int64 raise @Objc2Runtime.CocoaError
+pub fn ar_camera_video_format_get_camera_type(@Objc2Runtime.Object) -> ArCameraType raise @Objc2Runtime.CocoaError
 
 pub fn ar_camera_video_format_get_camera_type_available() -> Bool
 
@@ -1067,11 +1067,11 @@ pub fn ar_data_get_length(@Objc2Runtime.Object) -> UInt64 raise @Objc2Runtime.Co
 
 pub fn ar_data_get_length_available() -> Bool
 
-pub fn ar_data_provider_get_required_authorization_type(@Objc2Runtime.Object) -> UInt64 raise @Objc2Runtime.CocoaError
+pub fn ar_data_provider_get_required_authorization_type(@Objc2Runtime.Object) -> ArAuthorizationType raise @Objc2Runtime.CocoaError
 
 pub fn ar_data_provider_get_required_authorization_type_available() -> Bool
 
-pub fn ar_data_provider_get_state(@Objc2Runtime.Object) -> Int64 raise @Objc2Runtime.CocoaError
+pub fn ar_data_provider_get_state(@Objc2Runtime.Object) -> ArDataProviderState raise @Objc2Runtime.CocoaError
 
 pub fn ar_data_provider_get_state_available() -> Bool
 
@@ -1131,7 +1131,7 @@ pub fn ar_device_anchor_get_origin_from_anchor_transform(@Objc2Runtime.Object) -
 
 pub fn ar_device_anchor_get_origin_from_anchor_transform_available() -> Bool
 
-pub fn ar_device_anchor_get_origin_from_anchor_transform_with_correction(@Objc2Runtime.Object, Int64) -> (Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double) raise @Objc2Runtime.CocoaError
+pub fn ar_device_anchor_get_origin_from_anchor_transform_with_correction(@Objc2Runtime.Object, ArTransformCorrection) -> (Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double) raise @Objc2Runtime.CocoaError
 
 pub fn ar_device_anchor_get_origin_from_anchor_transform_with_correction_available() -> Bool
 
@@ -1139,7 +1139,7 @@ pub fn ar_device_anchor_get_timestamp(@Objc2Runtime.Object) -> Double raise @Obj
 
 pub fn ar_device_anchor_get_timestamp_available() -> Bool
 
-pub fn ar_device_anchor_get_tracking_state(@Objc2Runtime.Object) -> Int64 raise @Objc2Runtime.CocoaError
+pub fn ar_device_anchor_get_tracking_state(@Objc2Runtime.Object) -> ArDeviceAnchorTrackingState raise @Objc2Runtime.CocoaError
 
 pub fn ar_device_anchor_get_tracking_state_available() -> Bool
 
@@ -1181,7 +1181,7 @@ pub fn ar_environment_light_estimation_provider_create(@Objc2Runtime.Object) -> 
 
 pub fn ar_environment_light_estimation_provider_create_available() -> Bool
 
-pub fn ar_environment_light_estimation_provider_get_required_authorization_type() -> UInt64 raise @Objc2Runtime.CocoaError
+pub fn ar_environment_light_estimation_provider_get_required_authorization_type() -> ArAuthorizationType raise @Objc2Runtime.CocoaError
 
 pub fn ar_environment_light_estimation_provider_get_required_authorization_type_available() -> Bool
 
@@ -1217,7 +1217,7 @@ pub fn ar_environment_probe_anchor_get_origin_from_anchor_transform(@Objc2Runtim
 
 pub fn ar_environment_probe_anchor_get_origin_from_anchor_transform_available() -> Bool
 
-pub fn ar_environment_probe_anchor_get_origin_from_anchor_transform_with_correction(@Objc2Runtime.Object, Int64) -> (Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double) raise @Objc2Runtime.CocoaError
+pub fn ar_environment_probe_anchor_get_origin_from_anchor_transform_with_correction(@Objc2Runtime.Object, ArTransformCorrection) -> (Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double) raise @Objc2Runtime.CocoaError
 
 pub fn ar_environment_probe_anchor_get_origin_from_anchor_transform_with_correction_available() -> Bool
 
@@ -1269,7 +1269,7 @@ pub fn ar_field_of_view_anchor_get_origin_from_anchor_transform(@Objc2Runtime.Ob
 
 pub fn ar_field_of_view_anchor_get_origin_from_anchor_transform_available() -> Bool
 
-pub fn ar_field_of_view_anchor_get_origin_from_anchor_transform_with_correction(@Objc2Runtime.Object, Int64) -> (Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double) raise @Objc2Runtime.CocoaError
+pub fn ar_field_of_view_anchor_get_origin_from_anchor_transform_with_correction(@Objc2Runtime.Object, ArTransformCorrection) -> (Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double) raise @Objc2Runtime.CocoaError
 
 pub fn ar_field_of_view_anchor_get_origin_from_anchor_transform_with_correction_available() -> Bool
 
@@ -1325,7 +1325,9 @@ pub fn ar_geometry_element_get_index_count_per_primitive(@Objc2Runtime.Object) -
 
 pub fn ar_geometry_element_get_index_count_per_primitive_available() -> Bool
 
-pub fn ar_geometry_element_get_primitive_type(@Objc2Runtime.Object) -> Int64
+pub fn ar_geometry_element_get_primitive_type(@Objc2Runtime.Object) -> ArGeometryPrimitiveType raise @Objc2Runtime.CocoaError
+
+pub fn ar_geometry_element_get_primitive_type_available() -> Bool
 
 pub fn ar_geometry_element_is_equal_to_geometry_element(@Objc2Runtime.Object?, @Objc2Runtime.Object?) -> Bool raise @Objc2Runtime.CocoaError
 
@@ -1367,9 +1369,11 @@ pub fn ar_hand_anchor_create() -> @Foundation.NSObject raise @Objc2Runtime.Cocoa
 
 pub fn ar_hand_anchor_create_available() -> Bool
 
-pub fn ar_hand_anchor_get_chirality(@Objc2Runtime.Object) -> Int64
+pub fn ar_hand_anchor_get_chirality(@Objc2Runtime.Object) -> ArHandChirality raise @Objc2Runtime.CocoaError
 
-pub fn ar_hand_anchor_get_fidelity(@Objc2Runtime.Object) -> Int64 raise @Objc2Runtime.CocoaError
+pub fn ar_hand_anchor_get_chirality_available() -> Bool
+
+pub fn ar_hand_anchor_get_fidelity(@Objc2Runtime.Object) -> ArHandFidelity raise @Objc2Runtime.CocoaError
 
 pub fn ar_hand_anchor_get_fidelity_available() -> Bool
 
@@ -1385,7 +1389,7 @@ pub fn ar_hand_anchor_get_origin_from_anchor_transform(@Objc2Runtime.Object) -> 
 
 pub fn ar_hand_anchor_get_origin_from_anchor_transform_available() -> Bool
 
-pub fn ar_hand_anchor_get_origin_from_anchor_transform_with_correction(@Objc2Runtime.Object, Int64) -> (Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double) raise @Objc2Runtime.CocoaError
+pub fn ar_hand_anchor_get_origin_from_anchor_transform_with_correction(@Objc2Runtime.Object, ArTransformCorrection) -> (Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double) raise @Objc2Runtime.CocoaError
 
 pub fn ar_hand_anchor_get_origin_from_anchor_transform_with_correction_available() -> Bool
 
@@ -1429,7 +1433,7 @@ pub fn ar_hand_skeleton_get_joint_count(@Objc2Runtime.Object) -> UInt64 raise @O
 
 pub fn ar_hand_skeleton_get_joint_count_available() -> Bool
 
-pub fn ar_hand_skeleton_get_joint_named(@Objc2Runtime.Object, UInt64) -> @Foundation.NSObject raise @Objc2Runtime.CocoaError
+pub fn ar_hand_skeleton_get_joint_named(@Objc2Runtime.Object, ArHandSkeletonJointName) -> @Foundation.NSObject raise @Objc2Runtime.CocoaError
 
 pub fn ar_hand_skeleton_get_joint_named_available() -> Bool
 
@@ -1501,13 +1505,13 @@ pub fn ar_hand_tracking_provider_create_available() -> Bool
 
 pub fn ar_hand_tracking_provider_get_latest_anchors(@Objc2Runtime.Object, @Objc2Runtime.Object, @Objc2Runtime.Object) -> Bool
 
-pub fn ar_hand_tracking_provider_get_required_authorization_type() -> UInt64 raise @Objc2Runtime.CocoaError
+pub fn ar_hand_tracking_provider_get_required_authorization_type() -> ArAuthorizationType raise @Objc2Runtime.CocoaError
 
 pub fn ar_hand_tracking_provider_get_required_authorization_type_available() -> Bool
 
 pub fn ar_hand_tracking_provider_is_supported() -> Bool
 
-pub fn ar_hand_tracking_provider_query_anchors_at_timestamp(@Objc2Runtime.Object, Double, @Objc2Runtime.Object, @Objc2Runtime.Object) -> Int64 raise @Objc2Runtime.CocoaError
+pub fn ar_hand_tracking_provider_query_anchors_at_timestamp(@Objc2Runtime.Object, Double, @Objc2Runtime.Object, @Objc2Runtime.Object) -> ArHandAnchorQueryStatus raise @Objc2Runtime.CocoaError
 
 pub fn ar_hand_tracking_provider_query_anchors_at_timestamp_available() -> Bool
 
@@ -1549,7 +1553,7 @@ pub fn ar_image_anchor_get_origin_from_anchor_transform(@Objc2Runtime.Object) ->
 
 pub fn ar_image_anchor_get_origin_from_anchor_transform_available() -> Bool
 
-pub fn ar_image_anchor_get_origin_from_anchor_transform_with_correction(@Objc2Runtime.Object, Int64) -> (Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double) raise @Objc2Runtime.CocoaError
+pub fn ar_image_anchor_get_origin_from_anchor_transform_with_correction(@Objc2Runtime.Object, ArTransformCorrection) -> (Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double) raise @Objc2Runtime.CocoaError
 
 pub fn ar_image_anchor_get_origin_from_anchor_transform_with_correction_available() -> Bool
 
@@ -1595,7 +1599,7 @@ pub fn ar_image_tracking_provider_create(@Objc2Runtime.Object) -> @Foundation.NS
 
 pub fn ar_image_tracking_provider_create_available() -> Bool
 
-pub fn ar_image_tracking_provider_get_required_authorization_type() -> UInt64 raise @Objc2Runtime.CocoaError
+pub fn ar_image_tracking_provider_get_required_authorization_type() -> ArAuthorizationType raise @Objc2Runtime.CocoaError
 
 pub fn ar_image_tracking_provider_get_required_authorization_type_available() -> Bool
 
@@ -1625,7 +1629,7 @@ pub fn ar_mesh_anchor_get_origin_from_anchor_transform(@Objc2Runtime.Object) -> 
 
 pub fn ar_mesh_anchor_get_origin_from_anchor_transform_available() -> Bool
 
-pub fn ar_mesh_anchor_get_origin_from_anchor_transform_with_correction(@Objc2Runtime.Object, Int64) -> (Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double) raise @Objc2Runtime.CocoaError
+pub fn ar_mesh_anchor_get_origin_from_anchor_transform_with_correction(@Objc2Runtime.Object, ArTransformCorrection) -> (Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double) raise @Objc2Runtime.CocoaError
 
 pub fn ar_mesh_anchor_get_origin_from_anchor_transform_with_correction_available() -> Bool
 
@@ -1725,7 +1729,7 @@ pub fn ar_object_anchor_get_origin_from_anchor_transform(@Objc2Runtime.Object) -
 
 pub fn ar_object_anchor_get_origin_from_anchor_transform_available() -> Bool
 
-pub fn ar_object_anchor_get_origin_from_anchor_transform_with_correction(@Objc2Runtime.Object, Int64) -> (Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double) raise @Objc2Runtime.CocoaError
+pub fn ar_object_anchor_get_origin_from_anchor_transform_with_correction(@Objc2Runtime.Object, ArTransformCorrection) -> (Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double) raise @Objc2Runtime.CocoaError
 
 pub fn ar_object_anchor_get_origin_from_anchor_transform_with_correction_available() -> Bool
 
@@ -1839,7 +1843,7 @@ pub fn ar_object_tracking_provider_create(@Objc2Runtime.Object) -> @Foundation.N
 
 pub fn ar_object_tracking_provider_create_available() -> Bool
 
-pub fn ar_object_tracking_provider_get_required_authorization_type() -> UInt64 raise @Objc2Runtime.CocoaError
+pub fn ar_object_tracking_provider_get_required_authorization_type() -> ArAuthorizationType raise @Objc2Runtime.CocoaError
 
 pub fn ar_object_tracking_provider_get_required_authorization_type_available() -> Bool
 
@@ -1867,7 +1871,9 @@ pub let ar_plane_alignment_slanted : Int64
 
 pub let ar_plane_alignment_vertical : Int64
 
-pub fn ar_plane_anchor_get_alignment(@Objc2Runtime.Object) -> Int64
+pub fn ar_plane_anchor_get_alignment(@Objc2Runtime.Object) -> ArPlaneAlignment raise @Objc2Runtime.CocoaError
+
+pub fn ar_plane_anchor_get_alignment_available() -> Bool
 
 pub fn ar_plane_anchor_get_geometry(@Objc2Runtime.Object) -> @Foundation.NSObject raise @Objc2Runtime.CocoaError
 
@@ -1881,13 +1887,15 @@ pub fn ar_plane_anchor_get_origin_from_anchor_transform(@Objc2Runtime.Object) ->
 
 pub fn ar_plane_anchor_get_origin_from_anchor_transform_available() -> Bool
 
-pub fn ar_plane_anchor_get_origin_from_anchor_transform_with_correction(@Objc2Runtime.Object, Int64) -> (Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double) raise @Objc2Runtime.CocoaError
+pub fn ar_plane_anchor_get_origin_from_anchor_transform_with_correction(@Objc2Runtime.Object, ArTransformCorrection) -> (Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double) raise @Objc2Runtime.CocoaError
 
 pub fn ar_plane_anchor_get_origin_from_anchor_transform_with_correction_available() -> Bool
 
-pub fn ar_plane_anchor_get_plane_classification(@Objc2Runtime.Object) -> Int64
+pub fn ar_plane_anchor_get_plane_classification(@Objc2Runtime.Object) -> ArPlaneClassification raise @Objc2Runtime.CocoaError
 
-pub fn ar_plane_anchor_get_surface_classification(@Objc2Runtime.Object) -> Int64 raise @Objc2Runtime.CocoaError
+pub fn ar_plane_anchor_get_plane_classification_available() -> Bool
+
+pub fn ar_plane_anchor_get_surface_classification(@Objc2Runtime.Object) -> ArSurfaceClassification raise @Objc2Runtime.CocoaError
 
 pub fn ar_plane_anchor_get_surface_classification_available() -> Bool
 
@@ -1935,7 +1943,9 @@ pub fn ar_plane_detection_configuration_create() -> @Foundation.NSObject raise @
 
 pub fn ar_plane_detection_configuration_create_available() -> Bool
 
-pub fn ar_plane_detection_configuration_set_alignment(@Objc2Runtime.Object, Int64) -> Unit
+pub fn ar_plane_detection_configuration_set_alignment(@Objc2Runtime.Object, ArPlaneAlignment) -> Unit raise @Objc2Runtime.CocoaError
+
+pub fn ar_plane_detection_configuration_set_alignment_available() -> Bool
 
 pub fn ar_plane_detection_provider_copy_all_plane_anchors(@Objc2Runtime.Object) -> @Foundation.NSObject raise @Objc2Runtime.CocoaError
 
@@ -1945,7 +1955,7 @@ pub fn ar_plane_detection_provider_create(@Objc2Runtime.Object) -> @Foundation.N
 
 pub fn ar_plane_detection_provider_create_available() -> Bool
 
-pub fn ar_plane_detection_provider_get_required_authorization_type() -> UInt64 raise @Objc2Runtime.CocoaError
+pub fn ar_plane_detection_provider_get_required_authorization_type() -> ArAuthorizationType raise @Objc2Runtime.CocoaError
 
 pub fn ar_plane_detection_provider_get_required_authorization_type_available() -> Bool
 
@@ -2197,11 +2207,11 @@ pub fn ar_room_anchor_get_mesh_anchor_identifiers(@Objc2Runtime.Object) -> @Foun
 
 pub fn ar_room_anchor_get_mesh_anchor_identifiers_available() -> Bool
 
-pub fn ar_room_anchor_get_mesh_geometries_for_classification(@Objc2Runtime.Object, Int64) -> @Foundation.NSObject raise @Objc2Runtime.CocoaError
+pub fn ar_room_anchor_get_mesh_geometries_for_classification(@Objc2Runtime.Object, ArMeshClassification) -> @Foundation.NSObject raise @Objc2Runtime.CocoaError
 
 pub fn ar_room_anchor_get_mesh_geometries_for_classification_available() -> Bool
 
-pub fn ar_room_anchor_get_mesh_geometries_for_surface_classification(@Objc2Runtime.Object, Int64) -> @Foundation.NSObject raise @Objc2Runtime.CocoaError
+pub fn ar_room_anchor_get_mesh_geometries_for_surface_classification(@Objc2Runtime.Object, ArSurfaceClassification) -> @Foundation.NSObject raise @Objc2Runtime.CocoaError
 
 pub fn ar_room_anchor_get_mesh_geometries_for_surface_classification_available() -> Bool
 
@@ -2209,7 +2219,7 @@ pub fn ar_room_anchor_get_origin_from_anchor_transform(@Objc2Runtime.Object) -> 
 
 pub fn ar_room_anchor_get_origin_from_anchor_transform_available() -> Bool
 
-pub fn ar_room_anchor_get_origin_from_anchor_transform_with_correction(@Objc2Runtime.Object, Int64) -> (Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double) raise @Objc2Runtime.CocoaError
+pub fn ar_room_anchor_get_origin_from_anchor_transform_with_correction(@Objc2Runtime.Object, ArTransformCorrection) -> (Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double) raise @Objc2Runtime.CocoaError
 
 pub fn ar_room_anchor_get_origin_from_anchor_transform_with_correction_available() -> Bool
 
@@ -2261,7 +2271,7 @@ pub fn ar_room_tracking_provider_create(@Objc2Runtime.Object) -> @Foundation.NSO
 
 pub fn ar_room_tracking_provider_create_available() -> Bool
 
-pub fn ar_room_tracking_provider_get_required_authorization_type() -> UInt64 raise @Objc2Runtime.CocoaError
+pub fn ar_room_tracking_provider_get_required_authorization_type() -> ArAuthorizationType raise @Objc2Runtime.CocoaError
 
 pub fn ar_room_tracking_provider_get_required_authorization_type_available() -> Bool
 
@@ -2285,11 +2295,11 @@ pub fn ar_scene_reconstruction_configuration_create() -> @Foundation.NSObject ra
 
 pub fn ar_scene_reconstruction_configuration_create_available() -> Bool
 
-pub fn ar_scene_reconstruction_configuration_get_scene_reconstruction_mode(@Objc2Runtime.Object) -> UInt64 raise @Objc2Runtime.CocoaError
+pub fn ar_scene_reconstruction_configuration_get_scene_reconstruction_mode(@Objc2Runtime.Object) -> ArSceneReconstructionMode raise @Objc2Runtime.CocoaError
 
 pub fn ar_scene_reconstruction_configuration_get_scene_reconstruction_mode_available() -> Bool
 
-pub fn ar_scene_reconstruction_configuration_set_scene_reconstruction_mode(@Objc2Runtime.Object, UInt64) -> Unit raise @Objc2Runtime.CocoaError
+pub fn ar_scene_reconstruction_configuration_set_scene_reconstruction_mode(@Objc2Runtime.Object, ArSceneReconstructionMode) -> Unit raise @Objc2Runtime.CocoaError
 
 pub fn ar_scene_reconstruction_configuration_set_scene_reconstruction_mode_available() -> Bool
 
@@ -2305,7 +2315,7 @@ pub fn ar_scene_reconstruction_provider_create(@Objc2Runtime.Object) -> @Foundat
 
 pub fn ar_scene_reconstruction_provider_create_available() -> Bool
 
-pub fn ar_scene_reconstruction_provider_get_required_authorization_type() -> UInt64 raise @Objc2Runtime.CocoaError
+pub fn ar_scene_reconstruction_provider_get_required_authorization_type() -> ArAuthorizationType raise @Objc2Runtime.CocoaError
 
 pub fn ar_scene_reconstruction_provider_get_required_authorization_type_available() -> Bool
 
@@ -2335,27 +2345,27 @@ pub let ar_session_error_code_data_provider_failed_to_run : Int64
 
 pub let ar_session_error_code_data_provider_not_authorized : Int64
 
-pub fn ar_session_query_authorization_results(@Objc2Runtime.Object, UInt64, (@Objc2Runtime.Object, @Objc2Runtime.Object?) -> Unit) -> Unit raise @Objc2Runtime.CocoaError
+pub fn ar_session_query_authorization_results(@Objc2Runtime.Object, ArAuthorizationType, (@Objc2Runtime.Object, @Objc2Runtime.Object?) -> Unit) -> Unit raise @Objc2Runtime.CocoaError
 
 pub fn ar_session_query_authorization_results_available() -> Bool
 
-pub fn ar_session_query_authorization_results_f(@Objc2Runtime.Object, UInt64, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> Unit raise @Objc2Runtime.CocoaError
+pub fn ar_session_query_authorization_results_f(@Objc2Runtime.Object, ArAuthorizationType, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> Unit raise @Objc2Runtime.CocoaError
 
 pub fn ar_session_query_authorization_results_f_available() -> Bool
 
-pub fn ar_session_query_authorization_results_raw(@Objc2Runtime.Object, UInt64, @Objc2Runtime.Block) -> Unit raise @Objc2Runtime.CocoaError
+pub fn ar_session_query_authorization_results_raw(@Objc2Runtime.Object, ArAuthorizationType, @Objc2Runtime.Block) -> Unit raise @Objc2Runtime.CocoaError
 
 pub fn ar_session_query_authorization_results_raw_available() -> Bool
 
-pub fn ar_session_request_authorization(@Objc2Runtime.Object, UInt64, (@Objc2Runtime.Object, @Objc2Runtime.Object?) -> Unit) -> Unit raise @Objc2Runtime.CocoaError
+pub fn ar_session_request_authorization(@Objc2Runtime.Object, ArAuthorizationType, (@Objc2Runtime.Object, @Objc2Runtime.Object?) -> Unit) -> Unit raise @Objc2Runtime.CocoaError
 
 pub fn ar_session_request_authorization_available() -> Bool
 
-pub fn ar_session_request_authorization_f(@Objc2Runtime.Object, UInt64, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> Unit raise @Objc2Runtime.CocoaError
+pub fn ar_session_request_authorization_f(@Objc2Runtime.Object, ArAuthorizationType, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> Unit raise @Objc2Runtime.CocoaError
 
 pub fn ar_session_request_authorization_f_available() -> Bool
 
-pub fn ar_session_request_authorization_raw(@Objc2Runtime.Object, UInt64, @Objc2Runtime.Block) -> Unit raise @Objc2Runtime.CocoaError
+pub fn ar_session_request_authorization_raw(@Objc2Runtime.Object, ArAuthorizationType, @Objc2Runtime.Block) -> Unit raise @Objc2Runtime.CocoaError
 
 pub fn ar_session_request_authorization_raw_available() -> Bool
 
@@ -2375,7 +2385,7 @@ pub fn ar_session_set_authorization_update_handler_raw(@Objc2Runtime.Object, @Di
 
 pub fn ar_session_set_authorization_update_handler_raw_available() -> Bool
 
-pub fn ar_session_set_data_provider_state_change_handler(@Objc2Runtime.Object, @Dispatch.DispatchQueue?, (@Objc2Runtime.Object, Int64, @Objc2Runtime.Object?, @Objc2Runtime.Object?) -> Unit) -> Unit raise @Objc2Runtime.CocoaError
+pub fn ar_session_set_data_provider_state_change_handler(@Objc2Runtime.Object, @Dispatch.DispatchQueue?, (@Objc2Runtime.Object, ArDataProviderState, @Objc2Runtime.Object?, @Objc2Runtime.Object?) -> Unit) -> Unit raise @Objc2Runtime.CocoaError
 
 pub fn ar_session_set_data_provider_state_change_handler_available() -> Bool
 
@@ -2411,7 +2421,7 @@ pub fn ar_shared_coordinate_space_provider_get_participant_identifier(@Objc2Runt
 
 pub fn ar_shared_coordinate_space_provider_get_participant_identifier_available() -> Bool
 
-pub fn ar_shared_coordinate_space_provider_get_required_authorization_type() -> UInt64 raise @Objc2Runtime.CocoaError
+pub fn ar_shared_coordinate_space_provider_get_required_authorization_type() -> ArAuthorizationType raise @Objc2Runtime.CocoaError
 
 pub fn ar_shared_coordinate_space_provider_get_required_authorization_type_available() -> Bool
 
@@ -2455,7 +2465,7 @@ pub fn ar_skeleton_joint_get_anchor_from_joint_transform(@Objc2Runtime.Object) -
 
 pub fn ar_skeleton_joint_get_anchor_from_joint_transform_available() -> Bool
 
-pub fn ar_skeleton_joint_get_anchor_from_joint_transform_with_correction(@Objc2Runtime.Object, Int64) -> (Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double) raise @Objc2Runtime.CocoaError
+pub fn ar_skeleton_joint_get_anchor_from_joint_transform_with_correction(@Objc2Runtime.Object, ArTransformCorrection) -> (Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double) raise @Objc2Runtime.CocoaError
 
 pub fn ar_skeleton_joint_get_anchor_from_joint_transform_with_correction_available() -> Bool
 
@@ -2471,7 +2481,7 @@ pub fn ar_skeleton_joint_get_parent_from_joint_transform(@Objc2Runtime.Object) -
 
 pub fn ar_skeleton_joint_get_parent_from_joint_transform_available() -> Bool
 
-pub fn ar_skeleton_joint_get_parent_from_joint_transform_with_correction(@Objc2Runtime.Object, Int64) -> (Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double) raise @Objc2Runtime.CocoaError
+pub fn ar_skeleton_joint_get_parent_from_joint_transform_with_correction(@Objc2Runtime.Object, ArTransformCorrection) -> (Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double) raise @Objc2Runtime.CocoaError
 
 pub fn ar_skeleton_joint_get_parent_from_joint_transform_with_correction_available() -> Bool
 
@@ -2509,7 +2519,7 @@ pub fn ar_stereo_properties_provider_create(@Objc2Runtime.Object) -> @Foundation
 
 pub fn ar_stereo_properties_provider_create_available() -> Bool
 
-pub fn ar_stereo_properties_provider_get_required_authorization_type() -> UInt64 raise @Objc2Runtime.CocoaError
+pub fn ar_stereo_properties_provider_get_required_authorization_type() -> ArAuthorizationType raise @Objc2Runtime.CocoaError
 
 pub fn ar_stereo_properties_provider_get_required_authorization_type_available() -> Bool
 
@@ -2601,7 +2611,7 @@ pub fn ar_visual_fidelity_configuration_set_request_device_fit_updates(@Objc2Run
 
 pub fn ar_visual_fidelity_configuration_set_request_device_fit_updates_available() -> Bool
 
-pub fn ar_visual_fidelity_data_get_device_fit_status(@Objc2Runtime.Object) -> Int64 raise @Objc2Runtime.CocoaError
+pub fn ar_visual_fidelity_data_get_device_fit_status(@Objc2Runtime.Object) -> ArDeviceFitStatus raise @Objc2Runtime.CocoaError
 
 pub fn ar_visual_fidelity_data_get_device_fit_status_available() -> Bool
 
@@ -2621,7 +2631,7 @@ pub fn ar_visual_fidelity_provider_create(@Objc2Runtime.Object) -> @Foundation.N
 
 pub fn ar_visual_fidelity_provider_create_available() -> Bool
 
-pub fn ar_visual_fidelity_provider_get_required_authorization_type() -> UInt64 raise @Objc2Runtime.CocoaError
+pub fn ar_visual_fidelity_provider_get_required_authorization_type() -> ArAuthorizationType raise @Objc2Runtime.CocoaError
 
 pub fn ar_visual_fidelity_provider_get_required_authorization_type_available() -> Bool
 
@@ -2665,7 +2675,7 @@ pub fn ar_world_anchor_get_origin_from_anchor_transform(@Objc2Runtime.Object) ->
 
 pub fn ar_world_anchor_get_origin_from_anchor_transform_available() -> Bool
 
-pub fn ar_world_anchor_get_origin_from_anchor_transform_with_correction(@Objc2Runtime.Object, Int64) -> (Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double) raise @Objc2Runtime.CocoaError
+pub fn ar_world_anchor_get_origin_from_anchor_transform_with_correction(@Objc2Runtime.Object, ArTransformCorrection) -> (Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double) raise @Objc2Runtime.CocoaError
 
 pub fn ar_world_anchor_get_origin_from_anchor_transform_with_correction_available() -> Bool
 
@@ -2739,7 +2749,7 @@ pub fn ar_world_tracking_provider_create(@Objc2Runtime.Object) -> @Foundation.NS
 
 pub fn ar_world_tracking_provider_create_available() -> Bool
 
-pub fn ar_world_tracking_provider_get_required_authorization_type() -> UInt64 raise @Objc2Runtime.CocoaError
+pub fn ar_world_tracking_provider_get_required_authorization_type() -> ArAuthorizationType raise @Objc2Runtime.CocoaError
 
 pub fn ar_world_tracking_provider_get_required_authorization_type_available() -> Bool
 
@@ -2747,7 +2757,7 @@ pub fn ar_world_tracking_provider_is_supported() -> Bool raise @Objc2Runtime.Coc
 
 pub fn ar_world_tracking_provider_is_supported_available() -> Bool
 
-pub fn ar_world_tracking_provider_query_device_anchor_at_timestamp(@Objc2Runtime.Object, Double, @Objc2Runtime.Object) -> Int64 raise @Objc2Runtime.CocoaError
+pub fn ar_world_tracking_provider_query_device_anchor_at_timestamp(@Objc2Runtime.Object, Double, @Objc2Runtime.Object) -> ArDeviceAnchorQueryStatus raise @Objc2Runtime.CocoaError
 
 pub fn ar_world_tracking_provider_query_device_anchor_at_timestamp_available() -> Bool
 
@@ -2797,7 +2807,7 @@ pub fn ar_world_tracking_provider_set_anchor_update_handler_raw(@Objc2Runtime.Ob
 
 pub fn ar_world_tracking_provider_set_anchor_update_handler_raw_available() -> Bool
 
-pub fn ar_world_tracking_provider_set_world_anchor_sharing_availability_update_handler(@Objc2Runtime.Object, @Dispatch.DispatchQueue?, (Int64) -> Unit) -> Unit raise @Objc2Runtime.CocoaError
+pub fn ar_world_tracking_provider_set_world_anchor_sharing_availability_update_handler(@Objc2Runtime.Object, @Dispatch.DispatchQueue?, (ArWorldAnchorSharingAvailability) -> Unit) -> Unit raise @Objc2Runtime.CocoaError
 
 pub fn ar_world_tracking_provider_set_world_anchor_sharing_availability_update_handler_available() -> Bool
 
@@ -6683,6 +6693,754 @@ pub impl IsARConfiguration for ARWorldTrackingConfiguration
 pub impl IsARWorldTrackingConfiguration for ARWorldTrackingConfiguration
 pub impl @Foundation.IsNSObject for ARWorldTrackingConfiguration
 pub impl @Objc2Runtime.ObjCObject for ARWorldTrackingConfiguration
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct ArAccessoryAnchorTrackingState(Int64)
+pub fn ArAccessoryAnchorTrackingState::compare(Self, Self) -> Int32
+pub fn ArAccessoryAnchorTrackingState::equal(Self, Self) -> Bool
+pub fn ArAccessoryAnchorTrackingState::from_raw(Int64) -> Self
+pub fn ArAccessoryAnchorTrackingState::hash(Self) -> Int32
+pub fn ArAccessoryAnchorTrackingState::hash_combine(Self, Hasher) -> Unit
+pub fn ArAccessoryAnchorTrackingState::not_equal(Self, Self) -> Bool
+pub fn ArAccessoryAnchorTrackingState::op_ge(Self, Self) -> Bool
+pub fn ArAccessoryAnchorTrackingState::op_gt(Self, Self) -> Bool
+pub fn ArAccessoryAnchorTrackingState::op_le(Self, Self) -> Bool
+pub fn ArAccessoryAnchorTrackingState::op_lt(Self, Self) -> Bool
+pub fn ArAccessoryAnchorTrackingState::orientation_tracked() -> Self
+pub fn ArAccessoryAnchorTrackingState::output(Self, &Logger) -> Unit
+pub fn ArAccessoryAnchorTrackingState::position_orientation_tracked() -> Self
+pub fn ArAccessoryAnchorTrackingState::position_orientation_tracked_low_accuracy() -> Self
+pub fn ArAccessoryAnchorTrackingState::to_raw(Self) -> Int64
+pub fn ArAccessoryAnchorTrackingState::to_repr(Self) -> @debug.Repr
+pub fn ArAccessoryAnchorTrackingState::to_string(Self) -> String
+pub fn ArAccessoryAnchorTrackingState::untracked() -> Self
+pub impl Show for ArAccessoryAnchorTrackingState
+pub impl @Objc2Runtime.CEnum for ArAccessoryAnchorTrackingState
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct ArAccessoryChirality(Int64)
+pub fn ArAccessoryChirality::compare(Self, Self) -> Int32
+pub fn ArAccessoryChirality::equal(Self, Self) -> Bool
+pub fn ArAccessoryChirality::from_raw(Int64) -> Self
+pub fn ArAccessoryChirality::hash(Self) -> Int32
+pub fn ArAccessoryChirality::hash_combine(Self, Hasher) -> Unit
+pub fn ArAccessoryChirality::left() -> Self
+pub fn ArAccessoryChirality::not_equal(Self, Self) -> Bool
+pub fn ArAccessoryChirality::op_ge(Self, Self) -> Bool
+pub fn ArAccessoryChirality::op_gt(Self, Self) -> Bool
+pub fn ArAccessoryChirality::op_le(Self, Self) -> Bool
+pub fn ArAccessoryChirality::op_lt(Self, Self) -> Bool
+pub fn ArAccessoryChirality::output(Self, &Logger) -> Unit
+pub fn ArAccessoryChirality::right() -> Self
+pub fn ArAccessoryChirality::to_raw(Self) -> Int64
+pub fn ArAccessoryChirality::to_repr(Self) -> @debug.Repr
+pub fn ArAccessoryChirality::to_string(Self) -> String
+pub fn ArAccessoryChirality::unspecified() -> Self
+pub impl Show for ArAccessoryChirality
+pub impl @Objc2Runtime.CEnum for ArAccessoryChirality
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct ArAccessorySourceType(Int64)
+pub fn ArAccessorySourceType::compare(Self, Self) -> Int32
+pub fn ArAccessorySourceType::device() -> Self
+pub fn ArAccessorySourceType::equal(Self, Self) -> Bool
+pub fn ArAccessorySourceType::from_raw(Int64) -> Self
+pub fn ArAccessorySourceType::hash(Self) -> Int32
+pub fn ArAccessorySourceType::hash_combine(Self, Hasher) -> Unit
+pub fn ArAccessorySourceType::not_equal(Self, Self) -> Bool
+pub fn ArAccessorySourceType::op_ge(Self, Self) -> Bool
+pub fn ArAccessorySourceType::op_gt(Self, Self) -> Bool
+pub fn ArAccessorySourceType::op_le(Self, Self) -> Bool
+pub fn ArAccessorySourceType::op_lt(Self, Self) -> Bool
+pub fn ArAccessorySourceType::output(Self, &Logger) -> Unit
+pub fn ArAccessorySourceType::to_raw(Self) -> Int64
+pub fn ArAccessorySourceType::to_repr(Self) -> @debug.Repr
+pub fn ArAccessorySourceType::to_string(Self) -> String
+pub impl Show for ArAccessorySourceType
+pub impl @Objc2Runtime.CEnum for ArAccessorySourceType
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct ArAccessoryTrackingErrorCode(Int64)
+pub fn ArAccessoryTrackingErrorCode::accessory_loading_failed() -> Self
+pub fn ArAccessoryTrackingErrorCode::compare(Self, Self) -> Int32
+pub fn ArAccessoryTrackingErrorCode::equal(Self, Self) -> Bool
+pub fn ArAccessoryTrackingErrorCode::from_raw(Int64) -> Self
+pub fn ArAccessoryTrackingErrorCode::hash(Self) -> Int32
+pub fn ArAccessoryTrackingErrorCode::hash_combine(Self, Hasher) -> Unit
+pub fn ArAccessoryTrackingErrorCode::not_equal(Self, Self) -> Bool
+pub fn ArAccessoryTrackingErrorCode::op_ge(Self, Self) -> Bool
+pub fn ArAccessoryTrackingErrorCode::op_gt(Self, Self) -> Bool
+pub fn ArAccessoryTrackingErrorCode::op_le(Self, Self) -> Bool
+pub fn ArAccessoryTrackingErrorCode::op_lt(Self, Self) -> Bool
+pub fn ArAccessoryTrackingErrorCode::output(Self, &Logger) -> Unit
+pub fn ArAccessoryTrackingErrorCode::to_raw(Self) -> Int64
+pub fn ArAccessoryTrackingErrorCode::to_repr(Self) -> @debug.Repr
+pub fn ArAccessoryTrackingErrorCode::to_string(Self) -> String
+pub fn ArAccessoryTrackingErrorCode::update_accessories_failed() -> Self
+pub impl Show for ArAccessoryTrackingErrorCode
+pub impl @Objc2Runtime.CEnum for ArAccessoryTrackingErrorCode
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct ArAuthorizationStatus(Int64)
+pub fn ArAuthorizationStatus::allowed() -> Self
+pub fn ArAuthorizationStatus::compare(Self, Self) -> Int32
+pub fn ArAuthorizationStatus::denied() -> Self
+pub fn ArAuthorizationStatus::equal(Self, Self) -> Bool
+pub fn ArAuthorizationStatus::from_raw(Int64) -> Self
+pub fn ArAuthorizationStatus::hash(Self) -> Int32
+pub fn ArAuthorizationStatus::hash_combine(Self, Hasher) -> Unit
+pub fn ArAuthorizationStatus::not_determined() -> Self
+pub fn ArAuthorizationStatus::not_equal(Self, Self) -> Bool
+pub fn ArAuthorizationStatus::op_ge(Self, Self) -> Bool
+pub fn ArAuthorizationStatus::op_gt(Self, Self) -> Bool
+pub fn ArAuthorizationStatus::op_le(Self, Self) -> Bool
+pub fn ArAuthorizationStatus::op_lt(Self, Self) -> Bool
+pub fn ArAuthorizationStatus::output(Self, &Logger) -> Unit
+pub fn ArAuthorizationStatus::to_raw(Self) -> Int64
+pub fn ArAuthorizationStatus::to_repr(Self) -> @debug.Repr
+pub fn ArAuthorizationStatus::to_string(Self) -> String
+pub impl Show for ArAuthorizationStatus
+pub impl @Objc2Runtime.CEnum for ArAuthorizationStatus
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct ArAuthorizationType(UInt64)
+pub fn ArAuthorizationType::accessory_tracking() -> Self
+pub fn ArAuthorizationType::camera_access() -> Self
+pub fn ArAuthorizationType::compare(Self, Self) -> Int32
+pub fn ArAuthorizationType::equal(Self, Self) -> Bool
+pub fn ArAuthorizationType::from_raw(Int64) -> Self
+pub fn ArAuthorizationType::hand_tracking() -> Self
+pub fn ArAuthorizationType::hash(Self) -> Int32
+pub fn ArAuthorizationType::hash_combine(Self, Hasher) -> Unit
+pub fn ArAuthorizationType::none() -> Self
+pub fn ArAuthorizationType::not_equal(Self, Self) -> Bool
+pub fn ArAuthorizationType::op_ge(Self, Self) -> Bool
+pub fn ArAuthorizationType::op_gt(Self, Self) -> Bool
+pub fn ArAuthorizationType::op_le(Self, Self) -> Bool
+pub fn ArAuthorizationType::op_lt(Self, Self) -> Bool
+pub fn ArAuthorizationType::output(Self, &Logger) -> Unit
+pub fn ArAuthorizationType::to_raw(Self) -> Int64
+pub fn ArAuthorizationType::to_repr(Self) -> @debug.Repr
+pub fn ArAuthorizationType::to_string(Self) -> String
+pub fn ArAuthorizationType::world_sensing() -> Self
+pub impl Show for ArAuthorizationType
+pub impl @Objc2Runtime.CEnum for ArAuthorizationType
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct ArBarcodeDetectionSymbology(UInt64)
+pub fn ArBarcodeDetectionSymbology::aztec() -> Self
+pub fn ArBarcodeDetectionSymbology::codabar() -> Self
+pub fn ArBarcodeDetectionSymbology::code_128() -> Self
+pub fn ArBarcodeDetectionSymbology::code_39() -> Self
+pub fn ArBarcodeDetectionSymbology::code_39_checksum() -> Self
+pub fn ArBarcodeDetectionSymbology::code_39_full_ascii() -> Self
+pub fn ArBarcodeDetectionSymbology::code_39_full_ascii_checksum() -> Self
+pub fn ArBarcodeDetectionSymbology::code_93() -> Self
+pub fn ArBarcodeDetectionSymbology::code_93i() -> Self
+pub fn ArBarcodeDetectionSymbology::compare(Self, Self) -> Int32
+pub fn ArBarcodeDetectionSymbology::data_matrix() -> Self
+pub fn ArBarcodeDetectionSymbology::ean_13() -> Self
+pub fn ArBarcodeDetectionSymbology::ean_8() -> Self
+pub fn ArBarcodeDetectionSymbology::equal(Self, Self) -> Bool
+pub fn ArBarcodeDetectionSymbology::from_raw(Int64) -> Self
+pub fn ArBarcodeDetectionSymbology::gs1_databar() -> Self
+pub fn ArBarcodeDetectionSymbology::gs1_databar_expanded() -> Self
+pub fn ArBarcodeDetectionSymbology::gs1_databar_limited() -> Self
+pub fn ArBarcodeDetectionSymbology::hash(Self) -> Int32
+pub fn ArBarcodeDetectionSymbology::hash_combine(Self, Hasher) -> Unit
+pub fn ArBarcodeDetectionSymbology::itf() -> Self
+pub fn ArBarcodeDetectionSymbology::itf_14() -> Self
+pub fn ArBarcodeDetectionSymbology::itf_checksum() -> Self
+pub fn ArBarcodeDetectionSymbology::micropdf417() -> Self
+pub fn ArBarcodeDetectionSymbology::microqr() -> Self
+pub fn ArBarcodeDetectionSymbology::msi_plessey() -> Self
+pub fn ArBarcodeDetectionSymbology::none() -> Self
+pub fn ArBarcodeDetectionSymbology::not_equal(Self, Self) -> Bool
+pub fn ArBarcodeDetectionSymbology::op_ge(Self, Self) -> Bool
+pub fn ArBarcodeDetectionSymbology::op_gt(Self, Self) -> Bool
+pub fn ArBarcodeDetectionSymbology::op_le(Self, Self) -> Bool
+pub fn ArBarcodeDetectionSymbology::op_lt(Self, Self) -> Bool
+pub fn ArBarcodeDetectionSymbology::output(Self, &Logger) -> Unit
+pub fn ArBarcodeDetectionSymbology::pdf417() -> Self
+pub fn ArBarcodeDetectionSymbology::qr() -> Self
+pub fn ArBarcodeDetectionSymbology::to_raw(Self) -> Int64
+pub fn ArBarcodeDetectionSymbology::to_repr(Self) -> @debug.Repr
+pub fn ArBarcodeDetectionSymbology::to_string(Self) -> String
+pub fn ArBarcodeDetectionSymbology::upce() -> Self
+pub impl Show for ArBarcodeDetectionSymbology
+pub impl @Objc2Runtime.CEnum for ArBarcodeDetectionSymbology
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct ArCameraPosition(UInt16)
+pub fn ArCameraPosition::compare(Self, Self) -> Int32
+pub fn ArCameraPosition::equal(Self, Self) -> Bool
+pub fn ArCameraPosition::from_raw(Int64) -> Self
+pub fn ArCameraPosition::hash(Self) -> Int32
+pub fn ArCameraPosition::hash_combine(Self, Hasher) -> Unit
+pub fn ArCameraPosition::left() -> Self
+pub fn ArCameraPosition::not_equal(Self, Self) -> Bool
+pub fn ArCameraPosition::op_ge(Self, Self) -> Bool
+pub fn ArCameraPosition::op_gt(Self, Self) -> Bool
+pub fn ArCameraPosition::op_le(Self, Self) -> Bool
+pub fn ArCameraPosition::op_lt(Self, Self) -> Bool
+pub fn ArCameraPosition::output(Self, &Logger) -> Unit
+pub fn ArCameraPosition::right() -> Self
+pub fn ArCameraPosition::to_raw(Self) -> Int64
+pub fn ArCameraPosition::to_repr(Self) -> @debug.Repr
+pub fn ArCameraPosition::to_string(Self) -> String
+pub impl Show for ArCameraPosition
+pub impl @Objc2Runtime.CEnum for ArCameraPosition
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct ArCameraRectificationType(Int64)
+pub fn ArCameraRectificationType::compare(Self, Self) -> Int32
+pub fn ArCameraRectificationType::equal(Self, Self) -> Bool
+pub fn ArCameraRectificationType::from_raw(Int64) -> Self
+pub fn ArCameraRectificationType::hash(Self) -> Int32
+pub fn ArCameraRectificationType::hash_combine(Self, Hasher) -> Unit
+pub fn ArCameraRectificationType::mono() -> Self
+pub fn ArCameraRectificationType::not_equal(Self, Self) -> Bool
+pub fn ArCameraRectificationType::op_ge(Self, Self) -> Bool
+pub fn ArCameraRectificationType::op_gt(Self, Self) -> Bool
+pub fn ArCameraRectificationType::op_le(Self, Self) -> Bool
+pub fn ArCameraRectificationType::op_lt(Self, Self) -> Bool
+pub fn ArCameraRectificationType::output(Self, &Logger) -> Unit
+pub fn ArCameraRectificationType::stereo_corrected() -> Self
+pub fn ArCameraRectificationType::to_raw(Self) -> Int64
+pub fn ArCameraRectificationType::to_repr(Self) -> @debug.Repr
+pub fn ArCameraRectificationType::to_string(Self) -> String
+pub impl Show for ArCameraRectificationType
+pub impl @Objc2Runtime.CEnum for ArCameraRectificationType
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct ArCameraRegionCameraEnhancement(Int64)
+pub fn ArCameraRegionCameraEnhancement::compare(Self, Self) -> Int32
+pub fn ArCameraRegionCameraEnhancement::contrast_and_vibrancy() -> Self
+pub fn ArCameraRegionCameraEnhancement::equal(Self, Self) -> Bool
+pub fn ArCameraRegionCameraEnhancement::from_raw(Int64) -> Self
+pub fn ArCameraRegionCameraEnhancement::hash(Self) -> Int32
+pub fn ArCameraRegionCameraEnhancement::hash_combine(Self, Hasher) -> Unit
+pub fn ArCameraRegionCameraEnhancement::not_equal(Self, Self) -> Bool
+pub fn ArCameraRegionCameraEnhancement::op_ge(Self, Self) -> Bool
+pub fn ArCameraRegionCameraEnhancement::op_gt(Self, Self) -> Bool
+pub fn ArCameraRegionCameraEnhancement::op_le(Self, Self) -> Bool
+pub fn ArCameraRegionCameraEnhancement::op_lt(Self, Self) -> Bool
+pub fn ArCameraRegionCameraEnhancement::output(Self, &Logger) -> Unit
+pub fn ArCameraRegionCameraEnhancement::stabilization() -> Self
+pub fn ArCameraRegionCameraEnhancement::to_raw(Self) -> Int64
+pub fn ArCameraRegionCameraEnhancement::to_repr(Self) -> @debug.Repr
+pub fn ArCameraRegionCameraEnhancement::to_string(Self) -> String
+pub impl Show for ArCameraRegionCameraEnhancement
+pub impl @Objc2Runtime.CEnum for ArCameraRegionCameraEnhancement
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct ArCameraRegionErrorCode(Int64)
+pub fn ArCameraRegionErrorCode::add_anchor_failed() -> Self
+pub fn ArCameraRegionErrorCode::anchor_max_limit_reached() -> Self
+pub fn ArCameraRegionErrorCode::compare(Self, Self) -> Int32
+pub fn ArCameraRegionErrorCode::equal(Self, Self) -> Bool
+pub fn ArCameraRegionErrorCode::from_raw(Int64) -> Self
+pub fn ArCameraRegionErrorCode::hash(Self) -> Int32
+pub fn ArCameraRegionErrorCode::hash_combine(Self, Hasher) -> Unit
+pub fn ArCameraRegionErrorCode::not_equal(Self, Self) -> Bool
+pub fn ArCameraRegionErrorCode::op_ge(Self, Self) -> Bool
+pub fn ArCameraRegionErrorCode::op_gt(Self, Self) -> Bool
+pub fn ArCameraRegionErrorCode::op_le(Self, Self) -> Bool
+pub fn ArCameraRegionErrorCode::op_lt(Self, Self) -> Bool
+pub fn ArCameraRegionErrorCode::output(Self, &Logger) -> Unit
+pub fn ArCameraRegionErrorCode::remove_anchor_failed() -> Self
+pub fn ArCameraRegionErrorCode::to_raw(Self) -> Int64
+pub fn ArCameraRegionErrorCode::to_repr(Self) -> @debug.Repr
+pub fn ArCameraRegionErrorCode::to_string(Self) -> String
+pub impl Show for ArCameraRegionErrorCode
+pub impl @Objc2Runtime.CEnum for ArCameraRegionErrorCode
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct ArCameraType(Int64)
+pub fn ArCameraType::compare(Self, Self) -> Int32
+pub fn ArCameraType::equal(Self, Self) -> Bool
+pub fn ArCameraType::from_raw(Int64) -> Self
+pub fn ArCameraType::hash(Self) -> Int32
+pub fn ArCameraType::hash_combine(Self, Hasher) -> Unit
+pub fn ArCameraType::main() -> Self
+pub fn ArCameraType::not_equal(Self, Self) -> Bool
+pub fn ArCameraType::op_ge(Self, Self) -> Bool
+pub fn ArCameraType::op_gt(Self, Self) -> Bool
+pub fn ArCameraType::op_le(Self, Self) -> Bool
+pub fn ArCameraType::op_lt(Self, Self) -> Bool
+pub fn ArCameraType::output(Self, &Logger) -> Unit
+pub fn ArCameraType::to_raw(Self) -> Int64
+pub fn ArCameraType::to_repr(Self) -> @debug.Repr
+pub fn ArCameraType::to_string(Self) -> String
+pub impl Show for ArCameraType
+pub impl @Objc2Runtime.CEnum for ArCameraType
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct ArDataProviderState(Int64)
+pub fn ArDataProviderState::compare(Self, Self) -> Int32
+pub fn ArDataProviderState::equal(Self, Self) -> Bool
+pub fn ArDataProviderState::from_raw(Int64) -> Self
+pub fn ArDataProviderState::hash(Self) -> Int32
+pub fn ArDataProviderState::hash_combine(Self, Hasher) -> Unit
+pub fn ArDataProviderState::initialized() -> Self
+pub fn ArDataProviderState::not_equal(Self, Self) -> Bool
+pub fn ArDataProviderState::op_ge(Self, Self) -> Bool
+pub fn ArDataProviderState::op_gt(Self, Self) -> Bool
+pub fn ArDataProviderState::op_le(Self, Self) -> Bool
+pub fn ArDataProviderState::op_lt(Self, Self) -> Bool
+pub fn ArDataProviderState::output(Self, &Logger) -> Unit
+pub fn ArDataProviderState::paused() -> Self
+pub fn ArDataProviderState::running() -> Self
+pub fn ArDataProviderState::stopped() -> Self
+pub fn ArDataProviderState::to_raw(Self) -> Int64
+pub fn ArDataProviderState::to_repr(Self) -> @debug.Repr
+pub fn ArDataProviderState::to_string(Self) -> String
+pub impl Show for ArDataProviderState
+pub impl @Objc2Runtime.CEnum for ArDataProviderState
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct ArDeviceAnchorQueryStatus(Int64)
+pub fn ArDeviceAnchorQueryStatus::compare(Self, Self) -> Int32
+pub fn ArDeviceAnchorQueryStatus::equal(Self, Self) -> Bool
+pub fn ArDeviceAnchorQueryStatus::failure() -> Self
+pub fn ArDeviceAnchorQueryStatus::from_raw(Int64) -> Self
+pub fn ArDeviceAnchorQueryStatus::hash(Self) -> Int32
+pub fn ArDeviceAnchorQueryStatus::hash_combine(Self, Hasher) -> Unit
+pub fn ArDeviceAnchorQueryStatus::not_equal(Self, Self) -> Bool
+pub fn ArDeviceAnchorQueryStatus::op_ge(Self, Self) -> Bool
+pub fn ArDeviceAnchorQueryStatus::op_gt(Self, Self) -> Bool
+pub fn ArDeviceAnchorQueryStatus::op_le(Self, Self) -> Bool
+pub fn ArDeviceAnchorQueryStatus::op_lt(Self, Self) -> Bool
+pub fn ArDeviceAnchorQueryStatus::output(Self, &Logger) -> Unit
+pub fn ArDeviceAnchorQueryStatus::success() -> Self
+pub fn ArDeviceAnchorQueryStatus::to_raw(Self) -> Int64
+pub fn ArDeviceAnchorQueryStatus::to_repr(Self) -> @debug.Repr
+pub fn ArDeviceAnchorQueryStatus::to_string(Self) -> String
+pub impl Show for ArDeviceAnchorQueryStatus
+pub impl @Objc2Runtime.CEnum for ArDeviceAnchorQueryStatus
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct ArDeviceAnchorTrackingState(Int64)
+pub fn ArDeviceAnchorTrackingState::compare(Self, Self) -> Int32
+pub fn ArDeviceAnchorTrackingState::equal(Self, Self) -> Bool
+pub fn ArDeviceAnchorTrackingState::from_raw(Int64) -> Self
+pub fn ArDeviceAnchorTrackingState::hash(Self) -> Int32
+pub fn ArDeviceAnchorTrackingState::hash_combine(Self, Hasher) -> Unit
+pub fn ArDeviceAnchorTrackingState::not_equal(Self, Self) -> Bool
+pub fn ArDeviceAnchorTrackingState::op_ge(Self, Self) -> Bool
+pub fn ArDeviceAnchorTrackingState::op_gt(Self, Self) -> Bool
+pub fn ArDeviceAnchorTrackingState::op_le(Self, Self) -> Bool
+pub fn ArDeviceAnchorTrackingState::op_lt(Self, Self) -> Bool
+pub fn ArDeviceAnchorTrackingState::orientation_tracked() -> Self
+pub fn ArDeviceAnchorTrackingState::output(Self, &Logger) -> Unit
+pub fn ArDeviceAnchorTrackingState::to_raw(Self) -> Int64
+pub fn ArDeviceAnchorTrackingState::to_repr(Self) -> @debug.Repr
+pub fn ArDeviceAnchorTrackingState::to_string(Self) -> String
+pub fn ArDeviceAnchorTrackingState::tracked() -> Self
+pub fn ArDeviceAnchorTrackingState::untracked() -> Self
+pub impl Show for ArDeviceAnchorTrackingState
+pub impl @Objc2Runtime.CEnum for ArDeviceAnchorTrackingState
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct ArDeviceFitStatus(Int64)
+pub fn ArDeviceFitStatus::compare(Self, Self) -> Int32
+pub fn ArDeviceFitStatus::equal(Self, Self) -> Bool
+pub fn ArDeviceFitStatus::eyes_above() -> Self
+pub fn ArDeviceFitStatus::eyes_backward() -> Self
+pub fn ArDeviceFitStatus::eyes_below() -> Self
+pub fn ArDeviceFitStatus::eyes_forward() -> Self
+pub fn ArDeviceFitStatus::eyes_left() -> Self
+pub fn ArDeviceFitStatus::eyes_right() -> Self
+pub fn ArDeviceFitStatus::from_raw(Int64) -> Self
+pub fn ArDeviceFitStatus::hash(Self) -> Int32
+pub fn ArDeviceFitStatus::hash_combine(Self, Hasher) -> Unit
+pub fn ArDeviceFitStatus::not_equal(Self, Self) -> Bool
+pub fn ArDeviceFitStatus::op_ge(Self, Self) -> Bool
+pub fn ArDeviceFitStatus::op_gt(Self, Self) -> Bool
+pub fn ArDeviceFitStatus::op_le(Self, Self) -> Bool
+pub fn ArDeviceFitStatus::op_lt(Self, Self) -> Bool
+pub fn ArDeviceFitStatus::output(Self, &Logger) -> Unit
+pub fn ArDeviceFitStatus::to_raw(Self) -> Int64
+pub fn ArDeviceFitStatus::to_repr(Self) -> @debug.Repr
+pub fn ArDeviceFitStatus::to_string(Self) -> String
+pub fn ArDeviceFitStatus::unknown() -> Self
+pub fn ArDeviceFitStatus::valid() -> Self
+pub impl Show for ArDeviceFitStatus
+pub impl @Objc2Runtime.CEnum for ArDeviceFitStatus
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct ArGeometryPrimitiveType(Int64)
+pub fn ArGeometryPrimitiveType::compare(Self, Self) -> Int32
+pub fn ArGeometryPrimitiveType::equal(Self, Self) -> Bool
+pub fn ArGeometryPrimitiveType::from_raw(Int64) -> Self
+pub fn ArGeometryPrimitiveType::hash(Self) -> Int32
+pub fn ArGeometryPrimitiveType::hash_combine(Self, Hasher) -> Unit
+pub fn ArGeometryPrimitiveType::line() -> Self
+pub fn ArGeometryPrimitiveType::not_equal(Self, Self) -> Bool
+pub fn ArGeometryPrimitiveType::op_ge(Self, Self) -> Bool
+pub fn ArGeometryPrimitiveType::op_gt(Self, Self) -> Bool
+pub fn ArGeometryPrimitiveType::op_le(Self, Self) -> Bool
+pub fn ArGeometryPrimitiveType::op_lt(Self, Self) -> Bool
+pub fn ArGeometryPrimitiveType::output(Self, &Logger) -> Unit
+pub fn ArGeometryPrimitiveType::to_raw(Self) -> Int64
+pub fn ArGeometryPrimitiveType::to_repr(Self) -> @debug.Repr
+pub fn ArGeometryPrimitiveType::to_string(Self) -> String
+pub fn ArGeometryPrimitiveType::triangle() -> Self
+pub impl Show for ArGeometryPrimitiveType
+pub impl @Objc2Runtime.CEnum for ArGeometryPrimitiveType
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct ArHandAnchorQueryStatus(Int64)
+pub fn ArHandAnchorQueryStatus::compare(Self, Self) -> Int32
+pub fn ArHandAnchorQueryStatus::equal(Self, Self) -> Bool
+pub fn ArHandAnchorQueryStatus::failure() -> Self
+pub fn ArHandAnchorQueryStatus::from_raw(Int64) -> Self
+pub fn ArHandAnchorQueryStatus::hash(Self) -> Int32
+pub fn ArHandAnchorQueryStatus::hash_combine(Self, Hasher) -> Unit
+pub fn ArHandAnchorQueryStatus::not_equal(Self, Self) -> Bool
+pub fn ArHandAnchorQueryStatus::op_ge(Self, Self) -> Bool
+pub fn ArHandAnchorQueryStatus::op_gt(Self, Self) -> Bool
+pub fn ArHandAnchorQueryStatus::op_le(Self, Self) -> Bool
+pub fn ArHandAnchorQueryStatus::op_lt(Self, Self) -> Bool
+pub fn ArHandAnchorQueryStatus::output(Self, &Logger) -> Unit
+pub fn ArHandAnchorQueryStatus::success() -> Self
+pub fn ArHandAnchorQueryStatus::to_raw(Self) -> Int64
+pub fn ArHandAnchorQueryStatus::to_repr(Self) -> @debug.Repr
+pub fn ArHandAnchorQueryStatus::to_string(Self) -> String
+pub impl Show for ArHandAnchorQueryStatus
+pub impl @Objc2Runtime.CEnum for ArHandAnchorQueryStatus
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct ArHandChirality(Int64)
+pub fn ArHandChirality::compare(Self, Self) -> Int32
+pub fn ArHandChirality::equal(Self, Self) -> Bool
+pub fn ArHandChirality::from_raw(Int64) -> Self
+pub fn ArHandChirality::hash(Self) -> Int32
+pub fn ArHandChirality::hash_combine(Self, Hasher) -> Unit
+pub fn ArHandChirality::left() -> Self
+pub fn ArHandChirality::not_equal(Self, Self) -> Bool
+pub fn ArHandChirality::op_ge(Self, Self) -> Bool
+pub fn ArHandChirality::op_gt(Self, Self) -> Bool
+pub fn ArHandChirality::op_le(Self, Self) -> Bool
+pub fn ArHandChirality::op_lt(Self, Self) -> Bool
+pub fn ArHandChirality::output(Self, &Logger) -> Unit
+pub fn ArHandChirality::right() -> Self
+pub fn ArHandChirality::to_raw(Self) -> Int64
+pub fn ArHandChirality::to_repr(Self) -> @debug.Repr
+pub fn ArHandChirality::to_string(Self) -> String
+pub impl Show for ArHandChirality
+pub impl @Objc2Runtime.CEnum for ArHandChirality
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct ArHandFidelity(Int64)
+pub fn ArHandFidelity::compare(Self, Self) -> Int32
+pub fn ArHandFidelity::equal(Self, Self) -> Bool
+pub fn ArHandFidelity::from_raw(Int64) -> Self
+pub fn ArHandFidelity::hash(Self) -> Int32
+pub fn ArHandFidelity::hash_combine(Self, Hasher) -> Unit
+pub fn ArHandFidelity::high() -> Self
+pub fn ArHandFidelity::nominal() -> Self
+pub fn ArHandFidelity::not_equal(Self, Self) -> Bool
+pub fn ArHandFidelity::op_ge(Self, Self) -> Bool
+pub fn ArHandFidelity::op_gt(Self, Self) -> Bool
+pub fn ArHandFidelity::op_le(Self, Self) -> Bool
+pub fn ArHandFidelity::op_lt(Self, Self) -> Bool
+pub fn ArHandFidelity::output(Self, &Logger) -> Unit
+pub fn ArHandFidelity::to_raw(Self) -> Int64
+pub fn ArHandFidelity::to_repr(Self) -> @debug.Repr
+pub fn ArHandFidelity::to_string(Self) -> String
+pub impl Show for ArHandFidelity
+pub impl @Objc2Runtime.CEnum for ArHandFidelity
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct ArHandSkeletonJointName(UInt64)
+pub fn ArHandSkeletonJointName::compare(Self, Self) -> Int32
+pub fn ArHandSkeletonJointName::equal(Self, Self) -> Bool
+pub fn ArHandSkeletonJointName::forearm_arm() -> Self
+pub fn ArHandSkeletonJointName::forearm_wrist() -> Self
+pub fn ArHandSkeletonJointName::from_raw(Int64) -> Self
+pub fn ArHandSkeletonJointName::hash(Self) -> Int32
+pub fn ArHandSkeletonJointName::hash_combine(Self, Hasher) -> Unit
+pub fn ArHandSkeletonJointName::index_finger_intermediate_base() -> Self
+pub fn ArHandSkeletonJointName::index_finger_intermediate_tip() -> Self
+pub fn ArHandSkeletonJointName::index_finger_knuckle() -> Self
+pub fn ArHandSkeletonJointName::index_finger_metacarpal() -> Self
+pub fn ArHandSkeletonJointName::index_finger_tip() -> Self
+pub fn ArHandSkeletonJointName::little_finger_intermediate_base() -> Self
+pub fn ArHandSkeletonJointName::little_finger_intermediate_tip() -> Self
+pub fn ArHandSkeletonJointName::little_finger_knuckle() -> Self
+pub fn ArHandSkeletonJointName::little_finger_metacarpal() -> Self
+pub fn ArHandSkeletonJointName::little_finger_tip() -> Self
+pub fn ArHandSkeletonJointName::middle_finger_intermediate_base() -> Self
+pub fn ArHandSkeletonJointName::middle_finger_intermediate_tip() -> Self
+pub fn ArHandSkeletonJointName::middle_finger_knuckle() -> Self
+pub fn ArHandSkeletonJointName::middle_finger_metacarpal() -> Self
+pub fn ArHandSkeletonJointName::middle_finger_tip() -> Self
+pub fn ArHandSkeletonJointName::not_equal(Self, Self) -> Bool
+pub fn ArHandSkeletonJointName::op_ge(Self, Self) -> Bool
+pub fn ArHandSkeletonJointName::op_gt(Self, Self) -> Bool
+pub fn ArHandSkeletonJointName::op_le(Self, Self) -> Bool
+pub fn ArHandSkeletonJointName::op_lt(Self, Self) -> Bool
+pub fn ArHandSkeletonJointName::output(Self, &Logger) -> Unit
+pub fn ArHandSkeletonJointName::ring_finger_intermediate_base() -> Self
+pub fn ArHandSkeletonJointName::ring_finger_intermediate_tip() -> Self
+pub fn ArHandSkeletonJointName::ring_finger_knuckle() -> Self
+pub fn ArHandSkeletonJointName::ring_finger_metacarpal() -> Self
+pub fn ArHandSkeletonJointName::ring_finger_tip() -> Self
+pub fn ArHandSkeletonJointName::thumb_intermediate_base() -> Self
+pub fn ArHandSkeletonJointName::thumb_intermediate_tip() -> Self
+pub fn ArHandSkeletonJointName::thumb_knuckle() -> Self
+pub fn ArHandSkeletonJointName::thumb_tip() -> Self
+pub fn ArHandSkeletonJointName::to_raw(Self) -> Int64
+pub fn ArHandSkeletonJointName::to_repr(Self) -> @debug.Repr
+pub fn ArHandSkeletonJointName::to_string(Self) -> String
+pub fn ArHandSkeletonJointName::wrist() -> Self
+pub impl Show for ArHandSkeletonJointName
+pub impl @Objc2Runtime.CEnum for ArHandSkeletonJointName
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct ArMeshClassification(Int64)
+pub fn ArMeshClassification::bed() -> Self
+pub fn ArMeshClassification::cabinet() -> Self
+pub fn ArMeshClassification::ceiling() -> Self
+pub fn ArMeshClassification::compare(Self, Self) -> Int32
+pub fn ArMeshClassification::door() -> Self
+pub fn ArMeshClassification::equal(Self, Self) -> Bool
+pub fn ArMeshClassification::floor() -> Self
+pub fn ArMeshClassification::from_raw(Int64) -> Self
+pub fn ArMeshClassification::hash(Self) -> Int32
+pub fn ArMeshClassification::hash_combine(Self, Hasher) -> Unit
+pub fn ArMeshClassification::home_appliance() -> Self
+pub fn ArMeshClassification::none() -> Self
+pub fn ArMeshClassification::not_equal(Self, Self) -> Bool
+pub fn ArMeshClassification::op_ge(Self, Self) -> Bool
+pub fn ArMeshClassification::op_gt(Self, Self) -> Bool
+pub fn ArMeshClassification::op_le(Self, Self) -> Bool
+pub fn ArMeshClassification::op_lt(Self, Self) -> Bool
+pub fn ArMeshClassification::output(Self, &Logger) -> Unit
+pub fn ArMeshClassification::plant() -> Self
+pub fn ArMeshClassification::seat() -> Self
+pub fn ArMeshClassification::stairs() -> Self
+pub fn ArMeshClassification::table() -> Self
+pub fn ArMeshClassification::to_raw(Self) -> Int64
+pub fn ArMeshClassification::to_repr(Self) -> @debug.Repr
+pub fn ArMeshClassification::to_string(Self) -> String
+pub fn ArMeshClassification::tv() -> Self
+pub fn ArMeshClassification::wall() -> Self
+pub fn ArMeshClassification::window() -> Self
+pub impl Show for ArMeshClassification
+pub impl @Objc2Runtime.CEnum for ArMeshClassification
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct ArObjectTrackingErrorCode(Int64)
+pub fn ArObjectTrackingErrorCode::compare(Self, Self) -> Int32
+pub fn ArObjectTrackingErrorCode::equal(Self, Self) -> Bool
+pub fn ArObjectTrackingErrorCode::from_raw(Int64) -> Self
+pub fn ArObjectTrackingErrorCode::hash(Self) -> Int32
+pub fn ArObjectTrackingErrorCode::hash_combine(Self, Hasher) -> Unit
+pub fn ArObjectTrackingErrorCode::not_equal(Self, Self) -> Bool
+pub fn ArObjectTrackingErrorCode::op_ge(Self, Self) -> Bool
+pub fn ArObjectTrackingErrorCode::op_gt(Self, Self) -> Bool
+pub fn ArObjectTrackingErrorCode::op_le(Self, Self) -> Bool
+pub fn ArObjectTrackingErrorCode::op_lt(Self, Self) -> Bool
+pub fn ArObjectTrackingErrorCode::output(Self, &Logger) -> Unit
+pub fn ArObjectTrackingErrorCode::reference_object_loading_failed() -> Self
+pub fn ArObjectTrackingErrorCode::to_raw(Self) -> Int64
+pub fn ArObjectTrackingErrorCode::to_repr(Self) -> @debug.Repr
+pub fn ArObjectTrackingErrorCode::to_string(Self) -> String
+pub impl Show for ArObjectTrackingErrorCode
+pub impl @Objc2Runtime.CEnum for ArObjectTrackingErrorCode
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct ArPlaneAlignment(Int64)
+pub fn ArPlaneAlignment::compare(Self, Self) -> Int32
+pub fn ArPlaneAlignment::equal(Self, Self) -> Bool
+pub fn ArPlaneAlignment::from_raw(Int64) -> Self
+pub fn ArPlaneAlignment::hash(Self) -> Int32
+pub fn ArPlaneAlignment::hash_combine(Self, Hasher) -> Unit
+pub fn ArPlaneAlignment::horizontal() -> Self
+pub fn ArPlaneAlignment::none() -> Self
+pub fn ArPlaneAlignment::not_equal(Self, Self) -> Bool
+pub fn ArPlaneAlignment::op_ge(Self, Self) -> Bool
+pub fn ArPlaneAlignment::op_gt(Self, Self) -> Bool
+pub fn ArPlaneAlignment::op_le(Self, Self) -> Bool
+pub fn ArPlaneAlignment::op_lt(Self, Self) -> Bool
+pub fn ArPlaneAlignment::output(Self, &Logger) -> Unit
+pub fn ArPlaneAlignment::slanted() -> Self
+pub fn ArPlaneAlignment::to_raw(Self) -> Int64
+pub fn ArPlaneAlignment::to_repr(Self) -> @debug.Repr
+pub fn ArPlaneAlignment::to_string(Self) -> String
+pub fn ArPlaneAlignment::vertical() -> Self
+pub impl Show for ArPlaneAlignment
+pub impl @Objc2Runtime.CEnum for ArPlaneAlignment
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct ArPlaneClassification(Int64)
+pub fn ArPlaneClassification::ceiling() -> Self
+pub fn ArPlaneClassification::compare(Self, Self) -> Int32
+pub fn ArPlaneClassification::door() -> Self
+pub fn ArPlaneClassification::equal(Self, Self) -> Bool
+pub fn ArPlaneClassification::floor() -> Self
+pub fn ArPlaneClassification::from_raw(Int64) -> Self
+pub fn ArPlaneClassification::hash(Self) -> Int32
+pub fn ArPlaneClassification::hash_combine(Self, Hasher) -> Unit
+pub fn ArPlaneClassification::not_equal(Self, Self) -> Bool
+pub fn ArPlaneClassification::op_ge(Self, Self) -> Bool
+pub fn ArPlaneClassification::op_gt(Self, Self) -> Bool
+pub fn ArPlaneClassification::op_le(Self, Self) -> Bool
+pub fn ArPlaneClassification::op_lt(Self, Self) -> Bool
+pub fn ArPlaneClassification::output(Self, &Logger) -> Unit
+pub fn ArPlaneClassification::seat() -> Self
+pub fn ArPlaneClassification::status_not_available() -> Self
+pub fn ArPlaneClassification::status_undetermined() -> Self
+pub fn ArPlaneClassification::status_unknown() -> Self
+pub fn ArPlaneClassification::table() -> Self
+pub fn ArPlaneClassification::to_raw(Self) -> Int64
+pub fn ArPlaneClassification::to_repr(Self) -> @debug.Repr
+pub fn ArPlaneClassification::to_string(Self) -> String
+pub fn ArPlaneClassification::wall() -> Self
+pub fn ArPlaneClassification::window() -> Self
+pub impl Show for ArPlaneClassification
+pub impl @Objc2Runtime.CEnum for ArPlaneClassification
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct ArSceneReconstructionMode(UInt64)
+pub fn ArSceneReconstructionMode::classification() -> Self
+pub fn ArSceneReconstructionMode::compare(Self, Self) -> Int32
+pub fn ArSceneReconstructionMode::default() -> Self
+pub fn ArSceneReconstructionMode::equal(Self, Self) -> Bool
+pub fn ArSceneReconstructionMode::from_raw(Int64) -> Self
+pub fn ArSceneReconstructionMode::hash(Self) -> Int32
+pub fn ArSceneReconstructionMode::hash_combine(Self, Hasher) -> Unit
+pub fn ArSceneReconstructionMode::not_equal(Self, Self) -> Bool
+pub fn ArSceneReconstructionMode::op_ge(Self, Self) -> Bool
+pub fn ArSceneReconstructionMode::op_gt(Self, Self) -> Bool
+pub fn ArSceneReconstructionMode::op_le(Self, Self) -> Bool
+pub fn ArSceneReconstructionMode::op_lt(Self, Self) -> Bool
+pub fn ArSceneReconstructionMode::output(Self, &Logger) -> Unit
+pub fn ArSceneReconstructionMode::to_raw(Self) -> Int64
+pub fn ArSceneReconstructionMode::to_repr(Self) -> @debug.Repr
+pub fn ArSceneReconstructionMode::to_string(Self) -> String
+pub impl Show for ArSceneReconstructionMode
+pub impl @Objc2Runtime.CEnum for ArSceneReconstructionMode
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct ArSessionErrorCode(Int64)
+pub fn ArSessionErrorCode::compare(Self, Self) -> Int32
+pub fn ArSessionErrorCode::data_provider_failed_to_run() -> Self
+pub fn ArSessionErrorCode::data_provider_not_authorized() -> Self
+pub fn ArSessionErrorCode::equal(Self, Self) -> Bool
+pub fn ArSessionErrorCode::from_raw(Int64) -> Self
+pub fn ArSessionErrorCode::hash(Self) -> Int32
+pub fn ArSessionErrorCode::hash_combine(Self, Hasher) -> Unit
+pub fn ArSessionErrorCode::not_equal(Self, Self) -> Bool
+pub fn ArSessionErrorCode::op_ge(Self, Self) -> Bool
+pub fn ArSessionErrorCode::op_gt(Self, Self) -> Bool
+pub fn ArSessionErrorCode::op_le(Self, Self) -> Bool
+pub fn ArSessionErrorCode::op_lt(Self, Self) -> Bool
+pub fn ArSessionErrorCode::output(Self, &Logger) -> Unit
+pub fn ArSessionErrorCode::to_raw(Self) -> Int64
+pub fn ArSessionErrorCode::to_repr(Self) -> @debug.Repr
+pub fn ArSessionErrorCode::to_string(Self) -> String
+pub impl Show for ArSessionErrorCode
+pub impl @Objc2Runtime.CEnum for ArSessionErrorCode
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct ArSurfaceClassification(Int64)
+pub fn ArSurfaceClassification::bed() -> Self
+pub fn ArSurfaceClassification::cabinet() -> Self
+pub fn ArSurfaceClassification::ceiling() -> Self
+pub fn ArSurfaceClassification::compare(Self, Self) -> Int32
+pub fn ArSurfaceClassification::door() -> Self
+pub fn ArSurfaceClassification::equal(Self, Self) -> Bool
+pub fn ArSurfaceClassification::floor() -> Self
+pub fn ArSurfaceClassification::from_raw(Int64) -> Self
+pub fn ArSurfaceClassification::hash(Self) -> Int32
+pub fn ArSurfaceClassification::hash_combine(Self, Hasher) -> Unit
+pub fn ArSurfaceClassification::home_appliance() -> Self
+pub fn ArSurfaceClassification::none() -> Self
+pub fn ArSurfaceClassification::not_equal(Self, Self) -> Bool
+pub fn ArSurfaceClassification::op_ge(Self, Self) -> Bool
+pub fn ArSurfaceClassification::op_gt(Self, Self) -> Bool
+pub fn ArSurfaceClassification::op_le(Self, Self) -> Bool
+pub fn ArSurfaceClassification::op_lt(Self, Self) -> Bool
+pub fn ArSurfaceClassification::output(Self, &Logger) -> Unit
+pub fn ArSurfaceClassification::plant() -> Self
+pub fn ArSurfaceClassification::seat() -> Self
+pub fn ArSurfaceClassification::stairs() -> Self
+pub fn ArSurfaceClassification::table() -> Self
+pub fn ArSurfaceClassification::to_raw(Self) -> Int64
+pub fn ArSurfaceClassification::to_repr(Self) -> @debug.Repr
+pub fn ArSurfaceClassification::to_string(Self) -> String
+pub fn ArSurfaceClassification::tv() -> Self
+pub fn ArSurfaceClassification::wall() -> Self
+pub fn ArSurfaceClassification::window() -> Self
+pub impl Show for ArSurfaceClassification
+pub impl @Objc2Runtime.CEnum for ArSurfaceClassification
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct ArTransformCorrection(Int64)
+pub fn ArTransformCorrection::compare(Self, Self) -> Int32
+pub fn ArTransformCorrection::equal(Self, Self) -> Bool
+pub fn ArTransformCorrection::from_raw(Int64) -> Self
+pub fn ArTransformCorrection::hash(Self) -> Int32
+pub fn ArTransformCorrection::hash_combine(Self, Hasher) -> Unit
+pub fn ArTransformCorrection::none() -> Self
+pub fn ArTransformCorrection::not_equal(Self, Self) -> Bool
+pub fn ArTransformCorrection::op_ge(Self, Self) -> Bool
+pub fn ArTransformCorrection::op_gt(Self, Self) -> Bool
+pub fn ArTransformCorrection::op_le(Self, Self) -> Bool
+pub fn ArTransformCorrection::op_lt(Self, Self) -> Bool
+pub fn ArTransformCorrection::output(Self, &Logger) -> Unit
+pub fn ArTransformCorrection::rendered() -> Self
+pub fn ArTransformCorrection::to_raw(Self) -> Int64
+pub fn ArTransformCorrection::to_repr(Self) -> @debug.Repr
+pub fn ArTransformCorrection::to_string(Self) -> String
+pub impl Show for ArTransformCorrection
+pub impl @Objc2Runtime.CEnum for ArTransformCorrection
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct ArWorldAnchorSharingAvailability(Int64)
+pub fn ArWorldAnchorSharingAvailability::available() -> Self
+pub fn ArWorldAnchorSharingAvailability::compare(Self, Self) -> Int32
+pub fn ArWorldAnchorSharingAvailability::equal(Self, Self) -> Bool
+pub fn ArWorldAnchorSharingAvailability::from_raw(Int64) -> Self
+pub fn ArWorldAnchorSharingAvailability::hash(Self) -> Int32
+pub fn ArWorldAnchorSharingAvailability::hash_combine(Self, Hasher) -> Unit
+pub fn ArWorldAnchorSharingAvailability::not_equal(Self, Self) -> Bool
+pub fn ArWorldAnchorSharingAvailability::op_ge(Self, Self) -> Bool
+pub fn ArWorldAnchorSharingAvailability::op_gt(Self, Self) -> Bool
+pub fn ArWorldAnchorSharingAvailability::op_le(Self, Self) -> Bool
+pub fn ArWorldAnchorSharingAvailability::op_lt(Self, Self) -> Bool
+pub fn ArWorldAnchorSharingAvailability::output(Self, &Logger) -> Unit
+pub fn ArWorldAnchorSharingAvailability::to_raw(Self) -> Int64
+pub fn ArWorldAnchorSharingAvailability::to_repr(Self) -> @debug.Repr
+pub fn ArWorldAnchorSharingAvailability::to_string(Self) -> String
+pub fn ArWorldAnchorSharingAvailability::unavailable() -> Self
+pub impl Show for ArWorldAnchorSharingAvailability
+pub impl @Objc2Runtime.CEnum for ArWorldAnchorSharingAvailability
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct ArWorldTrackingErrorCode(Int64)
+pub fn ArWorldTrackingErrorCode::add_anchor_failed() -> Self
+pub fn ArWorldTrackingErrorCode::anchor_max_limit_reached() -> Self
+pub fn ArWorldTrackingErrorCode::compare(Self, Self) -> Int32
+pub fn ArWorldTrackingErrorCode::equal(Self, Self) -> Bool
+pub fn ArWorldTrackingErrorCode::from_raw(Int64) -> Self
+pub fn ArWorldTrackingErrorCode::hash(Self) -> Int32
+pub fn ArWorldTrackingErrorCode::hash_combine(Self, Hasher) -> Unit
+pub fn ArWorldTrackingErrorCode::not_equal(Self, Self) -> Bool
+pub fn ArWorldTrackingErrorCode::op_ge(Self, Self) -> Bool
+pub fn ArWorldTrackingErrorCode::op_gt(Self, Self) -> Bool
+pub fn ArWorldTrackingErrorCode::op_le(Self, Self) -> Bool
+pub fn ArWorldTrackingErrorCode::op_lt(Self, Self) -> Bool
+pub fn ArWorldTrackingErrorCode::output(Self, &Logger) -> Unit
+pub fn ArWorldTrackingErrorCode::remove_anchor_failed() -> Self
+pub fn ArWorldTrackingErrorCode::to_raw(Self) -> Int64
+pub fn ArWorldTrackingErrorCode::to_repr(Self) -> @debug.Repr
+pub fn ArWorldTrackingErrorCode::to_string(Self) -> String
+pub impl Show for ArWorldTrackingErrorCode
+pub impl @Objc2Runtime.CEnum for ArWorldTrackingErrorCode
 
 // Type aliases
 pub using @Objc2Runtime {type CFType}

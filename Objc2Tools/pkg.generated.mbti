@@ -268,6 +268,8 @@ pub fn set_opaque_renames(Map[String, String]) -> Unit
 
 pub fn set_opaque_table(Map[String, String], Map[String, String]) -> Unit
 
+pub fn snake_group_pascal(String) -> String?
+
 pub fn toml_external_packages(String, Map[String, TranslationConfig]) -> Array[String]
 
 pub fn topo_pkg_waves() -> Array[Array[String]]
@@ -462,6 +464,7 @@ pub struct TranslationConfig {
   handwritten_methods : Map[String, Bool]
   long_tail : Map[String, Bool]
   weak_fns : Map[String, Bool]
+  fn_arg_in : Map[String, Bool]
   mut emit_mbt : Bool
   mut doc_links : Bool
   mut strings_bridged : Bool

@@ -10020,9 +10020,9 @@ pub fn sec_protocol_metadata_get_negotiated_protocol(@Objc2Runtime.Object) -> By
 #deprecated
 pub fn sec_protocol_metadata_get_negotiated_protocol_version(@Objc2Runtime.Object) -> SSLProtocol
 
-pub fn sec_protocol_metadata_get_negotiated_tls_ciphersuite(@Objc2Runtime.Object) -> UInt16
+pub fn sec_protocol_metadata_get_negotiated_tls_ciphersuite(@Objc2Runtime.Object) -> TlsCiphersuite
 
-pub fn sec_protocol_metadata_get_negotiated_tls_protocol_version(@Objc2Runtime.Object) -> UInt16
+pub fn sec_protocol_metadata_get_negotiated_tls_protocol_version(@Objc2Runtime.Object) -> TlsProtocolVersion
 
 pub fn sec_protocol_metadata_get_server_name(@Objc2Runtime.Object) -> Bytes
 
@@ -10036,19 +10036,19 @@ pub fn sec_protocol_options_add_tls_ciphersuite(@Objc2Runtime.Object, UInt16) ->
 #deprecated
 pub fn sec_protocol_options_add_tls_ciphersuite_group(@Objc2Runtime.Object, SSLCiphersuiteGroup) -> Unit
 
-pub fn sec_protocol_options_append_tls_ciphersuite(@Objc2Runtime.Object, UInt16) -> Unit
+pub fn sec_protocol_options_append_tls_ciphersuite(@Objc2Runtime.Object, TlsCiphersuite) -> Unit
 
-pub fn sec_protocol_options_append_tls_ciphersuite_group(@Objc2Runtime.Object, UInt16) -> Unit
+pub fn sec_protocol_options_append_tls_ciphersuite_group(@Objc2Runtime.Object, TlsCiphersuiteGroup) -> Unit
 
 pub fn sec_protocol_options_are_equal(@Objc2Runtime.Object, @Objc2Runtime.Object) -> Bool
 
-pub fn sec_protocol_options_get_default_max_dtls_protocol_version() -> UInt16
+pub fn sec_protocol_options_get_default_max_dtls_protocol_version() -> TlsProtocolVersion
 
-pub fn sec_protocol_options_get_default_max_tls_protocol_version() -> UInt16
+pub fn sec_protocol_options_get_default_max_tls_protocol_version() -> TlsProtocolVersion
 
-pub fn sec_protocol_options_get_default_min_dtls_protocol_version() -> UInt16
+pub fn sec_protocol_options_get_default_min_dtls_protocol_version() -> TlsProtocolVersion
 
-pub fn sec_protocol_options_get_default_min_tls_protocol_version() -> UInt16
+pub fn sec_protocol_options_get_default_min_tls_protocol_version() -> TlsProtocolVersion
 
 pub fn sec_protocol_options_get_enable_encrypted_client_hello(@Objc2Runtime.Object) -> Bool
 
@@ -10058,9 +10058,9 @@ pub fn sec_protocol_options_set_enable_encrypted_client_hello(@Objc2Runtime.Obje
 
 pub fn sec_protocol_options_set_local_identity(@Objc2Runtime.Object, @Objc2Runtime.Object) -> Unit
 
-pub fn sec_protocol_options_set_max_tls_protocol_version(@Objc2Runtime.Object, UInt16) -> Unit
+pub fn sec_protocol_options_set_max_tls_protocol_version(@Objc2Runtime.Object, TlsProtocolVersion) -> Unit
 
-pub fn sec_protocol_options_set_min_tls_protocol_version(@Objc2Runtime.Object, UInt16) -> Unit
+pub fn sec_protocol_options_set_min_tls_protocol_version(@Objc2Runtime.Object, TlsProtocolVersion) -> Unit
 
 pub fn sec_protocol_options_set_peer_authentication_optional(@Objc2Runtime.Object, Bool) -> Unit
 
@@ -11712,6 +11712,48 @@ pub fn CSSM_TP_FORM_TYPE::to_string(Self) -> String
 pub impl Show for CSSM_TP_FORM_TYPE
 pub impl @Objc2Runtime.CEnum for CSSM_TP_FORM_TYPE
 
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct CssmAppledlOpenParametersMask(UInt32)
+pub fn CssmAppledlOpenParametersMask::compare(Self, Self) -> Int32
+pub fn CssmAppledlOpenParametersMask::equal(Self, Self) -> Bool
+pub fn CssmAppledlOpenParametersMask::from_raw(Int64) -> Self
+pub fn CssmAppledlOpenParametersMask::hash(Self) -> Int32
+pub fn CssmAppledlOpenParametersMask::hash_combine(Self, Hasher) -> Unit
+pub fn CssmAppledlOpenParametersMask::k_cssm_appledl_mask_mode() -> Self
+pub fn CssmAppledlOpenParametersMask::not_equal(Self, Self) -> Bool
+pub fn CssmAppledlOpenParametersMask::op_ge(Self, Self) -> Bool
+pub fn CssmAppledlOpenParametersMask::op_gt(Self, Self) -> Bool
+pub fn CssmAppledlOpenParametersMask::op_le(Self, Self) -> Bool
+pub fn CssmAppledlOpenParametersMask::op_lt(Self, Self) -> Bool
+pub fn CssmAppledlOpenParametersMask::output(Self, &Logger) -> Unit
+pub fn CssmAppledlOpenParametersMask::to_raw(Self) -> Int64
+pub fn CssmAppledlOpenParametersMask::to_repr(Self) -> @debug.Repr
+pub fn CssmAppledlOpenParametersMask::to_string(Self) -> String
+pub impl Show for CssmAppledlOpenParametersMask
+pub impl @Objc2Runtime.CEnum for CssmAppledlOpenParametersMask
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct ExtensionDataFormat(UInt32)
+pub fn ExtensionDataFormat::compare(Self, Self) -> Int32
+pub fn ExtensionDataFormat::cssm_x509_dataformat_encoded() -> Self
+pub fn ExtensionDataFormat::cssm_x509_dataformat_pair() -> Self
+pub fn ExtensionDataFormat::cssm_x509_dataformat_parsed() -> Self
+pub fn ExtensionDataFormat::equal(Self, Self) -> Bool
+pub fn ExtensionDataFormat::from_raw(Int64) -> Self
+pub fn ExtensionDataFormat::hash(Self) -> Int32
+pub fn ExtensionDataFormat::hash_combine(Self, Hasher) -> Unit
+pub fn ExtensionDataFormat::not_equal(Self, Self) -> Bool
+pub fn ExtensionDataFormat::op_ge(Self, Self) -> Bool
+pub fn ExtensionDataFormat::op_gt(Self, Self) -> Bool
+pub fn ExtensionDataFormat::op_le(Self, Self) -> Bool
+pub fn ExtensionDataFormat::op_lt(Self, Self) -> Bool
+pub fn ExtensionDataFormat::output(Self, &Logger) -> Unit
+pub fn ExtensionDataFormat::to_raw(Self) -> Int64
+pub fn ExtensionDataFormat::to_repr(Self) -> @debug.Repr
+pub fn ExtensionDataFormat::to_string(Self) -> String
+pub impl Show for ExtensionDataFormat
+pub impl @Objc2Runtime.CEnum for ExtensionDataFormat
+
 #derive(Eq, @debug.Debug)
 pub(all) enum KeychainAccessibility {
   WhenUnlocked
@@ -13086,6 +13128,101 @@ pub fn SessionAttributeBits::session_is_root() -> @Objc2Runtime.Bitflags[Self]
 pub enum SessionCreationFlags {
 }
 pub fn SessionCreationFlags::session_keep_current_bootstrap() -> @Objc2Runtime.Bitflags[Self]
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct TlsCiphersuite(UInt16)
+pub fn TlsCiphersuite::aes_128_gcm_sha256() -> Self
+pub fn TlsCiphersuite::aes_256_gcm_sha384() -> Self
+pub fn TlsCiphersuite::chacha20_poly1305_sha256() -> Self
+pub fn TlsCiphersuite::compare(Self, Self) -> Int32
+pub fn TlsCiphersuite::ecdhe_ecdsa_with_3des_ede_cbc_sha() -> Self
+pub fn TlsCiphersuite::ecdhe_ecdsa_with_aes_128_cbc_sha() -> Self
+pub fn TlsCiphersuite::ecdhe_ecdsa_with_aes_128_cbc_sha256() -> Self
+pub fn TlsCiphersuite::ecdhe_ecdsa_with_aes_128_gcm_sha256() -> Self
+pub fn TlsCiphersuite::ecdhe_ecdsa_with_aes_256_cbc_sha() -> Self
+pub fn TlsCiphersuite::ecdhe_ecdsa_with_aes_256_cbc_sha384() -> Self
+pub fn TlsCiphersuite::ecdhe_ecdsa_with_aes_256_gcm_sha384() -> Self
+pub fn TlsCiphersuite::ecdhe_ecdsa_with_chacha20_poly1305_sha256() -> Self
+pub fn TlsCiphersuite::ecdhe_rsa_with_3des_ede_cbc_sha() -> Self
+pub fn TlsCiphersuite::ecdhe_rsa_with_aes_128_cbc_sha() -> Self
+pub fn TlsCiphersuite::ecdhe_rsa_with_aes_128_cbc_sha256() -> Self
+pub fn TlsCiphersuite::ecdhe_rsa_with_aes_128_gcm_sha256() -> Self
+pub fn TlsCiphersuite::ecdhe_rsa_with_aes_256_cbc_sha() -> Self
+pub fn TlsCiphersuite::ecdhe_rsa_with_aes_256_cbc_sha384() -> Self
+pub fn TlsCiphersuite::ecdhe_rsa_with_aes_256_gcm_sha384() -> Self
+pub fn TlsCiphersuite::ecdhe_rsa_with_chacha20_poly1305_sha256() -> Self
+pub fn TlsCiphersuite::equal(Self, Self) -> Bool
+pub fn TlsCiphersuite::from_raw(Int64) -> Self
+pub fn TlsCiphersuite::hash(Self) -> Int32
+pub fn TlsCiphersuite::hash_combine(Self, Hasher) -> Unit
+pub fn TlsCiphersuite::not_equal(Self, Self) -> Bool
+pub fn TlsCiphersuite::op_ge(Self, Self) -> Bool
+pub fn TlsCiphersuite::op_gt(Self, Self) -> Bool
+pub fn TlsCiphersuite::op_le(Self, Self) -> Bool
+pub fn TlsCiphersuite::op_lt(Self, Self) -> Bool
+pub fn TlsCiphersuite::output(Self, &Logger) -> Unit
+pub fn TlsCiphersuite::rsa_with_3des_ede_cbc_sha() -> Self
+pub fn TlsCiphersuite::rsa_with_aes_128_cbc_sha() -> Self
+pub fn TlsCiphersuite::rsa_with_aes_128_cbc_sha256() -> Self
+pub fn TlsCiphersuite::rsa_with_aes_128_gcm_sha256() -> Self
+pub fn TlsCiphersuite::rsa_with_aes_256_cbc_sha() -> Self
+pub fn TlsCiphersuite::rsa_with_aes_256_cbc_sha256() -> Self
+pub fn TlsCiphersuite::rsa_with_aes_256_gcm_sha384() -> Self
+pub fn TlsCiphersuite::to_raw(Self) -> Int64
+pub fn TlsCiphersuite::to_repr(Self) -> @debug.Repr
+pub fn TlsCiphersuite::to_string(Self) -> String
+pub impl Show for TlsCiphersuite
+pub impl @Objc2Runtime.CEnum for TlsCiphersuite
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct TlsCiphersuiteGroup(UInt16)
+pub fn TlsCiphersuiteGroup::ats() -> Self
+pub fn TlsCiphersuiteGroup::ats_compatibility() -> Self
+pub fn TlsCiphersuiteGroup::ats_fcp_v2_1() -> Self
+pub fn TlsCiphersuiteGroup::compare(Self, Self) -> Int32
+pub fn TlsCiphersuiteGroup::compatibility() -> Self
+pub fn TlsCiphersuiteGroup::default() -> Self
+pub fn TlsCiphersuiteGroup::equal(Self, Self) -> Bool
+pub fn TlsCiphersuiteGroup::from_raw(Int64) -> Self
+pub fn TlsCiphersuiteGroup::hash(Self) -> Int32
+pub fn TlsCiphersuiteGroup::hash_combine(Self, Hasher) -> Unit
+pub fn TlsCiphersuiteGroup::legacy() -> Self
+pub fn TlsCiphersuiteGroup::not_equal(Self, Self) -> Bool
+pub fn TlsCiphersuiteGroup::op_ge(Self, Self) -> Bool
+pub fn TlsCiphersuiteGroup::op_gt(Self, Self) -> Bool
+pub fn TlsCiphersuiteGroup::op_le(Self, Self) -> Bool
+pub fn TlsCiphersuiteGroup::op_lt(Self, Self) -> Bool
+pub fn TlsCiphersuiteGroup::output(Self, &Logger) -> Unit
+pub fn TlsCiphersuiteGroup::to_raw(Self) -> Int64
+pub fn TlsCiphersuiteGroup::to_repr(Self) -> @debug.Repr
+pub fn TlsCiphersuiteGroup::to_string(Self) -> String
+pub impl Show for TlsCiphersuiteGroup
+pub impl @Objc2Runtime.CEnum for TlsCiphersuiteGroup
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct TlsProtocolVersion(UInt16)
+pub fn TlsProtocolVersion::compare(Self, Self) -> Int32
+pub fn TlsProtocolVersion::dtlsv10() -> Self
+pub fn TlsProtocolVersion::dtlsv12() -> Self
+pub fn TlsProtocolVersion::equal(Self, Self) -> Bool
+pub fn TlsProtocolVersion::from_raw(Int64) -> Self
+pub fn TlsProtocolVersion::hash(Self) -> Int32
+pub fn TlsProtocolVersion::hash_combine(Self, Hasher) -> Unit
+pub fn TlsProtocolVersion::not_equal(Self, Self) -> Bool
+pub fn TlsProtocolVersion::op_ge(Self, Self) -> Bool
+pub fn TlsProtocolVersion::op_gt(Self, Self) -> Bool
+pub fn TlsProtocolVersion::op_le(Self, Self) -> Bool
+pub fn TlsProtocolVersion::op_lt(Self, Self) -> Bool
+pub fn TlsProtocolVersion::output(Self, &Logger) -> Unit
+pub fn TlsProtocolVersion::tlsv10() -> Self
+pub fn TlsProtocolVersion::tlsv11() -> Self
+pub fn TlsProtocolVersion::tlsv12() -> Self
+pub fn TlsProtocolVersion::tlsv13() -> Self
+pub fn TlsProtocolVersion::to_raw(Self) -> Int64
+pub fn TlsProtocolVersion::to_repr(Self) -> @debug.Repr
+pub fn TlsProtocolVersion::to_string(Self) -> String
+pub impl Show for TlsProtocolVersion
+pub impl @Objc2Runtime.CEnum for TlsProtocolVersion
 
 // Type aliases
 pub using @Objc2Runtime {type CFRetained}

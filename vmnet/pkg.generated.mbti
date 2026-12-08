@@ -2,6 +2,7 @@
 package "opraying/objc2/vmnet"
 
 import {
+  "moonbitlang/core/debug",
   "moonbitlang/core/ref",
   "opraying/objc2/Dispatch",
   "opraying/objc2/Foundation",
@@ -75,68 +76,68 @@ pub fn vmnet_host_ipv6_address_key() -> Bytes
 
 pub fn vmnet_host_subnet_mask_key() -> Bytes
 
-pub fn vmnet_interface_add_ip_port_forwarding_rule(InterfaceRef, Int32, UInt16, Int32, @Objc2Runtime.Ptr, UInt16, (UInt32) -> Unit) -> UInt32 raise @Objc2Runtime.CocoaError
+pub fn vmnet_interface_add_ip_port_forwarding_rule(InterfaceRef, Int32, UInt16, Int32, @Objc2Runtime.Ptr, UInt16, (VmnetReturn) -> Unit) -> VmnetReturn raise @Objc2Runtime.CocoaError
 
 pub fn vmnet_interface_add_ip_port_forwarding_rule_available() -> Bool
 
-pub fn vmnet_interface_add_ip_port_forwarding_rule_raw(InterfaceRef, Int32, UInt16, Int32, @Objc2Runtime.Ptr, UInt16, @Objc2Runtime.Block) -> UInt32 raise @Objc2Runtime.CocoaError
+pub fn vmnet_interface_add_ip_port_forwarding_rule_raw(InterfaceRef, Int32, UInt16, Int32, @Objc2Runtime.Ptr, UInt16, @Objc2Runtime.Block) -> VmnetReturn raise @Objc2Runtime.CocoaError
 
 pub fn vmnet_interface_add_ip_port_forwarding_rule_raw_available() -> Bool
 
 #deprecated
-pub fn vmnet_interface_add_port_forwarding_rule(InterfaceRef, Int32, UInt16, UInt32, UInt16, (UInt32) -> Unit) -> UInt32 raise @Objc2Runtime.CocoaError
+pub fn vmnet_interface_add_port_forwarding_rule(InterfaceRef, Int32, UInt16, UInt32, UInt16, (VmnetReturn) -> Unit) -> VmnetReturn raise @Objc2Runtime.CocoaError
 
 pub fn vmnet_interface_add_port_forwarding_rule_available() -> Bool
 
-pub fn vmnet_interface_add_port_forwarding_rule_raw(InterfaceRef, Int32, UInt16, UInt32, UInt16, @Objc2Runtime.Block) -> UInt32 raise @Objc2Runtime.CocoaError
+pub fn vmnet_interface_add_port_forwarding_rule_raw(InterfaceRef, Int32, UInt16, UInt32, UInt16, @Objc2Runtime.Block) -> VmnetReturn raise @Objc2Runtime.CocoaError
 
 pub fn vmnet_interface_add_port_forwarding_rule_raw_available() -> Bool
 
-pub fn vmnet_interface_get_ip_port_forwarding_rules(InterfaceRef, Int32, (@Objc2Runtime.Object?) -> Unit) -> UInt32 raise @Objc2Runtime.CocoaError
+pub fn vmnet_interface_get_ip_port_forwarding_rules(InterfaceRef, Int32, (@Objc2Runtime.Object?) -> Unit) -> VmnetReturn raise @Objc2Runtime.CocoaError
 
 pub fn vmnet_interface_get_ip_port_forwarding_rules_available() -> Bool
 
-pub fn vmnet_interface_get_ip_port_forwarding_rules_raw(InterfaceRef, Int32, @Objc2Runtime.Block) -> UInt32 raise @Objc2Runtime.CocoaError
+pub fn vmnet_interface_get_ip_port_forwarding_rules_raw(InterfaceRef, Int32, @Objc2Runtime.Block) -> VmnetReturn raise @Objc2Runtime.CocoaError
 
 pub fn vmnet_interface_get_ip_port_forwarding_rules_raw_available() -> Bool
 
 #deprecated
-pub fn vmnet_interface_get_port_forwarding_rules(InterfaceRef, (@Objc2Runtime.Object?) -> Unit) -> UInt32 raise @Objc2Runtime.CocoaError
+pub fn vmnet_interface_get_port_forwarding_rules(InterfaceRef, (@Objc2Runtime.Object?) -> Unit) -> VmnetReturn raise @Objc2Runtime.CocoaError
 
 pub fn vmnet_interface_get_port_forwarding_rules_available() -> Bool
 
-pub fn vmnet_interface_get_port_forwarding_rules_raw(InterfaceRef, @Objc2Runtime.Block) -> UInt32 raise @Objc2Runtime.CocoaError
+pub fn vmnet_interface_get_port_forwarding_rules_raw(InterfaceRef, @Objc2Runtime.Block) -> VmnetReturn raise @Objc2Runtime.CocoaError
 
 pub fn vmnet_interface_get_port_forwarding_rules_raw_available() -> Bool
 
 pub fn vmnet_interface_id_key() -> Bytes
 
-pub fn vmnet_interface_remove_ip_port_forwarding_rule(InterfaceRef, Int32, UInt16, Int32, (UInt32) -> Unit) -> UInt32 raise @Objc2Runtime.CocoaError
+pub fn vmnet_interface_remove_ip_port_forwarding_rule(InterfaceRef, Int32, UInt16, Int32, (VmnetReturn) -> Unit) -> VmnetReturn raise @Objc2Runtime.CocoaError
 
 pub fn vmnet_interface_remove_ip_port_forwarding_rule_available() -> Bool
 
-pub fn vmnet_interface_remove_ip_port_forwarding_rule_raw(InterfaceRef, Int32, UInt16, Int32, @Objc2Runtime.Block) -> UInt32 raise @Objc2Runtime.CocoaError
+pub fn vmnet_interface_remove_ip_port_forwarding_rule_raw(InterfaceRef, Int32, UInt16, Int32, @Objc2Runtime.Block) -> VmnetReturn raise @Objc2Runtime.CocoaError
 
 pub fn vmnet_interface_remove_ip_port_forwarding_rule_raw_available() -> Bool
 
 #deprecated
-pub fn vmnet_interface_remove_port_forwarding_rule(InterfaceRef, Int32, UInt16, (UInt32) -> Unit) -> UInt32 raise @Objc2Runtime.CocoaError
+pub fn vmnet_interface_remove_port_forwarding_rule(InterfaceRef, Int32, UInt16, (VmnetReturn) -> Unit) -> VmnetReturn raise @Objc2Runtime.CocoaError
 
 pub fn vmnet_interface_remove_port_forwarding_rule_available() -> Bool
 
-pub fn vmnet_interface_remove_port_forwarding_rule_raw(InterfaceRef, Int32, UInt16, @Objc2Runtime.Block) -> UInt32 raise @Objc2Runtime.CocoaError
+pub fn vmnet_interface_remove_port_forwarding_rule_raw(InterfaceRef, Int32, UInt16, @Objc2Runtime.Block) -> VmnetReturn raise @Objc2Runtime.CocoaError
 
 pub fn vmnet_interface_remove_port_forwarding_rule_raw_available() -> Bool
 
-pub fn vmnet_interface_set_event_callback(InterfaceRef, UInt32, @Dispatch.DispatchQueue?, (UInt32, @Objc2Runtime.Object) -> Unit) -> UInt32 raise @Objc2Runtime.CocoaError
+pub fn vmnet_interface_set_event_callback(InterfaceRef, InterfaceEvent, @Dispatch.DispatchQueue?, (InterfaceEvent, @Objc2Runtime.Object) -> Unit) -> VmnetReturn raise @Objc2Runtime.CocoaError
 
 pub fn vmnet_interface_set_event_callback_available() -> Bool
 
-pub fn vmnet_interface_set_event_callback_raw(InterfaceRef, UInt32, @Dispatch.DispatchQueue?, @Objc2Runtime.Block) -> UInt32 raise @Objc2Runtime.CocoaError
+pub fn vmnet_interface_set_event_callback_raw(InterfaceRef, InterfaceEvent, @Dispatch.DispatchQueue?, @Objc2Runtime.Block) -> VmnetReturn raise @Objc2Runtime.CocoaError
 
 pub fn vmnet_interface_set_event_callback_raw_available() -> Bool
 
-pub fn vmnet_interface_start_with_network(VmnetNetworkRef, @Objc2Runtime.Object, @Dispatch.DispatchQueue, (UInt32, @Objc2Runtime.Object?) -> Unit) -> InterfaceRef raise @Objc2Runtime.CocoaError
+pub fn vmnet_interface_start_with_network(VmnetNetworkRef, @Objc2Runtime.Object, @Dispatch.DispatchQueue, (VmnetReturn, @Objc2Runtime.Object?) -> Unit) -> InterfaceRef raise @Objc2Runtime.CocoaError
 
 pub fn vmnet_interface_start_with_network_available() -> Bool
 
@@ -144,7 +145,7 @@ pub fn vmnet_interface_start_with_network_raw(VmnetNetworkRef, @Objc2Runtime.Obj
 
 pub fn vmnet_interface_start_with_network_raw_available() -> Bool
 
-pub fn vmnet_ip_port_forwarding_rule_get_details(@Objc2Runtime.Object, Bytes, @ref.Ref[UInt16], Int32, @Objc2Runtime.Ptr, @ref.Ref[UInt16]) -> UInt32 raise @Objc2Runtime.CocoaError
+pub fn vmnet_ip_port_forwarding_rule_get_details(@Objc2Runtime.Object, Bytes, @ref.Ref[UInt16], Int32, @Objc2Runtime.Ptr, @ref.Ref[UInt16]) -> VmnetReturn raise @Objc2Runtime.CocoaError
 
 pub fn vmnet_ip_port_forwarding_rule_get_details_available() -> Bool
 
@@ -158,15 +159,15 @@ pub fn vmnet_nat66_prefix_key() -> Bytes
 
 pub fn vmnet_nat66_prefix_length_key() -> Bytes
 
-pub fn vmnet_network_configuration_add_dhcp_reservation(VmnetNetworkConfigurationRef, (Byte, Byte, Byte, Byte, Byte, Byte), UInt32) -> UInt32 raise @Objc2Runtime.CocoaError
+pub fn vmnet_network_configuration_add_dhcp_reservation(VmnetNetworkConfigurationRef, (Byte, Byte, Byte, Byte, Byte, Byte), UInt32) -> VmnetReturn raise @Objc2Runtime.CocoaError
 
 pub fn vmnet_network_configuration_add_dhcp_reservation_available() -> Bool
 
-pub fn vmnet_network_configuration_add_port_forwarding_rule(VmnetNetworkConfigurationRef, Int32, Int32, UInt16, UInt16, @Objc2Runtime.Ptr) -> UInt32 raise @Objc2Runtime.CocoaError
+pub fn vmnet_network_configuration_add_port_forwarding_rule(VmnetNetworkConfigurationRef, Int32, Int32, UInt16, UInt16, @Objc2Runtime.Ptr) -> VmnetReturn raise @Objc2Runtime.CocoaError
 
 pub fn vmnet_network_configuration_add_port_forwarding_rule_available() -> Bool
 
-pub fn vmnet_network_configuration_create(UInt32, @ref.Ref[UInt32]?) -> VmnetNetworkConfigurationRef raise @Objc2Runtime.CocoaError
+pub fn vmnet_network_configuration_create(UInt32, @ref.Ref[VmnetReturn]?) -> VmnetNetworkConfigurationRef raise @Objc2Runtime.CocoaError
 
 pub fn vmnet_network_configuration_create_available() -> Bool
 
@@ -190,31 +191,31 @@ pub fn vmnet_network_configuration_disable_router_advertisement(VmnetNetworkConf
 
 pub fn vmnet_network_configuration_disable_router_advertisement_available() -> Bool
 
-pub fn vmnet_network_configuration_set_external_interface(VmnetNetworkConfigurationRef, String) -> UInt32 raise @Objc2Runtime.CocoaError
+pub fn vmnet_network_configuration_set_external_interface(VmnetNetworkConfigurationRef, String) -> VmnetReturn raise @Objc2Runtime.CocoaError
 
 pub fn vmnet_network_configuration_set_external_interface_available() -> Bool
 
-pub fn vmnet_network_configuration_set_ipv4_subnet(VmnetNetworkConfigurationRef, UInt32, UInt32) -> UInt32 raise @Objc2Runtime.CocoaError
+pub fn vmnet_network_configuration_set_ipv4_subnet(VmnetNetworkConfigurationRef, UInt32, UInt32) -> VmnetReturn raise @Objc2Runtime.CocoaError
 
 pub fn vmnet_network_configuration_set_ipv4_subnet_available() -> Bool
 
-pub fn vmnet_network_configuration_set_ipv6_prefix(VmnetNetworkConfigurationRef, @Objc2Runtime.Ptr, Int32) -> UInt32 raise @Objc2Runtime.CocoaError
+pub fn vmnet_network_configuration_set_ipv6_prefix(VmnetNetworkConfigurationRef, @Objc2Runtime.Ptr, Int32) -> VmnetReturn raise @Objc2Runtime.CocoaError
 
 pub fn vmnet_network_configuration_set_ipv6_prefix_available() -> Bool
 
-pub fn vmnet_network_configuration_set_mtu(VmnetNetworkConfigurationRef, UInt32) -> UInt32 raise @Objc2Runtime.CocoaError
+pub fn vmnet_network_configuration_set_mtu(VmnetNetworkConfigurationRef, UInt32) -> VmnetReturn raise @Objc2Runtime.CocoaError
 
 pub fn vmnet_network_configuration_set_mtu_available() -> Bool
 
-pub fn vmnet_network_copy_serialization(VmnetNetworkRef, @ref.Ref[UInt32]?) -> @Foundation.NSObject? raise @Objc2Runtime.CocoaError
+pub fn vmnet_network_copy_serialization(VmnetNetworkRef, @ref.Ref[VmnetReturn]?) -> @Foundation.NSObject? raise @Objc2Runtime.CocoaError
 
 pub fn vmnet_network_copy_serialization_available() -> Bool
 
-pub fn vmnet_network_create(VmnetNetworkConfigurationRef, @ref.Ref[UInt32]?) -> VmnetNetworkRef raise @Objc2Runtime.CocoaError
+pub fn vmnet_network_create(VmnetNetworkConfigurationRef, @ref.Ref[VmnetReturn]?) -> VmnetNetworkRef raise @Objc2Runtime.CocoaError
 
 pub fn vmnet_network_create_available() -> Bool
 
-pub fn vmnet_network_create_with_serialization(@Objc2Runtime.Object, @ref.Ref[UInt32]?) -> VmnetNetworkRef raise @Objc2Runtime.CocoaError
+pub fn vmnet_network_create_with_serialization(@Objc2Runtime.Object, @ref.Ref[VmnetReturn]?) -> VmnetNetworkRef raise @Objc2Runtime.CocoaError
 
 pub fn vmnet_network_create_with_serialization_available() -> Bool
 
@@ -231,11 +232,11 @@ pub fn vmnet_network_identifier_key() -> Bytes
 pub fn vmnet_operation_mode_key() -> Bytes
 
 #deprecated
-pub fn vmnet_port_forwarding_rule_get_details(@Objc2Runtime.Object, Bytes, @ref.Ref[UInt16], @ref.Ref[UInt16]) -> (UInt32, UInt32) raise @Objc2Runtime.CocoaError
+pub fn vmnet_port_forwarding_rule_get_details(@Objc2Runtime.Object, Bytes, @ref.Ref[UInt16], @ref.Ref[UInt16]) -> (VmnetReturn, UInt32) raise @Objc2Runtime.CocoaError
 
 pub fn vmnet_port_forwarding_rule_get_details_available() -> Bool
 
-pub fn vmnet_read(InterfaceRef, @Objc2Runtime.Ptr, @ref.Ref[Int32]) -> UInt32 raise @Objc2Runtime.CocoaError
+pub fn vmnet_read(InterfaceRef, @Objc2Runtime.Ptr, @ref.Ref[Int32]) -> VmnetReturn raise @Objc2Runtime.CocoaError
 
 pub fn vmnet_read_available() -> Bool
 
@@ -245,7 +246,7 @@ pub fn vmnet_shared_interface_name_key() -> Bytes
 
 pub fn vmnet_start_address_key() -> Bytes
 
-pub fn vmnet_start_interface(@Objc2Runtime.Object, @Dispatch.DispatchQueue, (UInt32, @Objc2Runtime.Object?) -> Unit) -> InterfaceRef raise @Objc2Runtime.CocoaError
+pub fn vmnet_start_interface(@Objc2Runtime.Object, @Dispatch.DispatchQueue, (VmnetReturn, @Objc2Runtime.Object?) -> Unit) -> InterfaceRef raise @Objc2Runtime.CocoaError
 
 pub fn vmnet_start_interface_available() -> Bool
 
@@ -253,17 +254,17 @@ pub fn vmnet_start_interface_raw(@Objc2Runtime.Object, @Dispatch.DispatchQueue, 
 
 pub fn vmnet_start_interface_raw_available() -> Bool
 
-pub fn vmnet_stop_interface(InterfaceRef, @Dispatch.DispatchQueue, (UInt32) -> Unit) -> UInt32 raise @Objc2Runtime.CocoaError
+pub fn vmnet_stop_interface(InterfaceRef, @Dispatch.DispatchQueue, (VmnetReturn) -> Unit) -> VmnetReturn raise @Objc2Runtime.CocoaError
 
 pub fn vmnet_stop_interface_available() -> Bool
 
-pub fn vmnet_stop_interface_raw(InterfaceRef, @Dispatch.DispatchQueue, @Objc2Runtime.Block) -> UInt32 raise @Objc2Runtime.CocoaError
+pub fn vmnet_stop_interface_raw(InterfaceRef, @Dispatch.DispatchQueue, @Objc2Runtime.Block) -> VmnetReturn raise @Objc2Runtime.CocoaError
 
 pub fn vmnet_stop_interface_raw_available() -> Bool
 
 pub fn vmnet_subnet_mask_key() -> Bytes
 
-pub fn vmnet_write(InterfaceRef, @Objc2Runtime.Ptr, @ref.Ref[Int32]) -> UInt32 raise @Objc2Runtime.CocoaError
+pub fn vmnet_write(InterfaceRef, @Objc2Runtime.Ptr, @ref.Ref[Int32]) -> VmnetReturn raise @Objc2Runtime.CocoaError
 
 pub fn vmnet_write_available() -> Bool
 
@@ -272,6 +273,26 @@ pub fn vmnet_write_max_packets_key() -> Bytes
 // Errors
 
 // Types and methods
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct InterfaceEvent(UInt32)
+pub fn InterfaceEvent::compare(Self, Self) -> Int32
+pub fn InterfaceEvent::equal(Self, Self) -> Bool
+pub fn InterfaceEvent::from_raw(Int64) -> Self
+pub fn InterfaceEvent::hash(Self) -> Int32
+pub fn InterfaceEvent::hash_combine(Self, Hasher) -> Unit
+pub fn InterfaceEvent::not_equal(Self, Self) -> Bool
+pub fn InterfaceEvent::op_ge(Self, Self) -> Bool
+pub fn InterfaceEvent::op_gt(Self, Self) -> Bool
+pub fn InterfaceEvent::op_le(Self, Self) -> Bool
+pub fn InterfaceEvent::op_lt(Self, Self) -> Bool
+pub fn InterfaceEvent::output(Self, &Logger) -> Unit
+pub fn InterfaceEvent::to_raw(Self) -> Int64
+pub fn InterfaceEvent::to_repr(Self) -> @debug.Repr
+pub fn InterfaceEvent::to_string(Self) -> String
+pub fn InterfaceEvent::vmnet_interface_packets_available() -> Self
+pub impl Show for InterfaceEvent
+pub impl @Objc2Runtime.CEnum for InterfaceEvent
+
 #external
 pub type InterfaceRef
 pub fn InterfaceRef::as_ptr(Self) -> @Objc2Runtime.Ptr
@@ -279,6 +300,28 @@ pub fn InterfaceRef::equal(Self, Self) -> Bool
 pub fn InterfaceRef::from_ptr(@Objc2Runtime.Ptr) -> Self
 pub fn InterfaceRef::not_equal(Self, Self) -> Bool
 pub impl Eq for InterfaceRef
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct OperatingModes(UInt32)
+pub fn OperatingModes::compare(Self, Self) -> Int32
+pub fn OperatingModes::equal(Self, Self) -> Bool
+pub fn OperatingModes::from_raw(Int64) -> Self
+pub fn OperatingModes::hash(Self) -> Int32
+pub fn OperatingModes::hash_combine(Self, Hasher) -> Unit
+pub fn OperatingModes::not_equal(Self, Self) -> Bool
+pub fn OperatingModes::op_ge(Self, Self) -> Bool
+pub fn OperatingModes::op_gt(Self, Self) -> Bool
+pub fn OperatingModes::op_le(Self, Self) -> Bool
+pub fn OperatingModes::op_lt(Self, Self) -> Bool
+pub fn OperatingModes::output(Self, &Logger) -> Unit
+pub fn OperatingModes::to_raw(Self) -> Int64
+pub fn OperatingModes::to_repr(Self) -> @debug.Repr
+pub fn OperatingModes::to_string(Self) -> String
+pub fn OperatingModes::vmnet_bridged_mode() -> Self
+pub fn OperatingModes::vmnet_host_mode() -> Self
+pub fn OperatingModes::vmnet_shared_mode() -> Self
+pub impl Show for OperatingModes
+pub impl @Objc2Runtime.CEnum for OperatingModes
 
 #external
 pub type VmnetNetworkConfigurationRef
@@ -295,6 +338,36 @@ pub fn VmnetNetworkRef::equal(Self, Self) -> Bool
 pub fn VmnetNetworkRef::from_ptr(@Objc2Runtime.Ptr) -> Self
 pub fn VmnetNetworkRef::not_equal(Self, Self) -> Bool
 pub impl Eq for VmnetNetworkRef
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct VmnetReturn(UInt32)
+pub fn VmnetReturn::buffer_exhausted() -> Self
+pub fn VmnetReturn::compare(Self, Self) -> Int32
+pub fn VmnetReturn::equal(Self, Self) -> Bool
+pub fn VmnetReturn::failure() -> Self
+pub fn VmnetReturn::from_raw(Int64) -> Self
+pub fn VmnetReturn::hash(Self) -> Int32
+pub fn VmnetReturn::hash_combine(Self, Hasher) -> Unit
+pub fn VmnetReturn::invalid_access() -> Self
+pub fn VmnetReturn::invalid_argument() -> Self
+pub fn VmnetReturn::mem_failure() -> Self
+pub fn VmnetReturn::not_authorized() -> Self
+pub fn VmnetReturn::not_equal(Self, Self) -> Bool
+pub fn VmnetReturn::op_ge(Self, Self) -> Bool
+pub fn VmnetReturn::op_gt(Self, Self) -> Bool
+pub fn VmnetReturn::op_le(Self, Self) -> Bool
+pub fn VmnetReturn::op_lt(Self, Self) -> Bool
+pub fn VmnetReturn::output(Self, &Logger) -> Unit
+pub fn VmnetReturn::packet_too_big() -> Self
+pub fn VmnetReturn::setup_incomplete() -> Self
+pub fn VmnetReturn::sharing_service_busy() -> Self
+pub fn VmnetReturn::success() -> Self
+pub fn VmnetReturn::to_raw(Self) -> Int64
+pub fn VmnetReturn::to_repr(Self) -> @debug.Repr
+pub fn VmnetReturn::to_string(Self) -> String
+pub fn VmnetReturn::too_many_packets() -> Self
+pub impl Show for VmnetReturn
+pub impl @Objc2Runtime.CEnum for VmnetReturn
 
 // Type aliases
 pub using @Objc2Runtime {type CFType}

@@ -3,6 +3,7 @@ package "opraying/objc2/Network"
 
 import {
   "moonbitlang/core/async/io",
+  "moonbitlang/core/debug",
   "moonbitlang/core/ref",
   "opraying/objc2/CoreFoundation",
   "opraying/objc2/Dispatch",
@@ -93,7 +94,7 @@ pub fn nw_browser_set_browse_results_changed_handler_raw(@Objc2Runtime.Object, @
 
 pub fn nw_browser_set_queue(@Objc2Runtime.Object, @Dispatch.DispatchQueue) -> Unit
 
-pub fn nw_browser_set_state_changed_handler(@Objc2Runtime.Object, (Int32, @Objc2Runtime.Object?) -> Unit) -> Unit
+pub fn nw_browser_set_state_changed_handler(@Objc2Runtime.Object, (NwBrowserState, @Objc2Runtime.Object?) -> Unit) -> Unit
 
 pub fn nw_browser_set_state_changed_handler_raw(@Objc2Runtime.Object, @Objc2Runtime.Block) -> Unit
 
@@ -179,7 +180,7 @@ pub fn nw_connection_group_set_receive_handler(@Objc2Runtime.Object, UInt32, Boo
 
 pub fn nw_connection_group_set_receive_handler_raw(@Objc2Runtime.Object, UInt32, Bool, @Objc2Runtime.Block) -> Unit
 
-pub fn nw_connection_group_set_state_changed_handler(@Objc2Runtime.Object, (Int32, @Objc2Runtime.Object?) -> Unit) -> Unit
+pub fn nw_connection_group_set_state_changed_handler(@Objc2Runtime.Object, (NwConnectionGroupState, @Objc2Runtime.Object?) -> Unit) -> Unit
 
 pub fn nw_connection_group_set_state_changed_handler_raw(@Objc2Runtime.Object, @Objc2Runtime.Block) -> Unit
 
@@ -219,7 +220,7 @@ pub fn nw_connection_set_path_changed_handler_raw(@Objc2Runtime.Object, @Objc2Ru
 
 pub fn nw_connection_set_queue(@Objc2Runtime.Object, @Dispatch.DispatchQueue) -> Unit
 
-pub fn nw_connection_set_state_changed_handler(@Objc2Runtime.Object, (Int32, @Objc2Runtime.Object?) -> Unit) -> Unit
+pub fn nw_connection_set_state_changed_handler(@Objc2Runtime.Object, (NwConnectionState, @Objc2Runtime.Object?) -> Unit) -> Unit
 
 pub fn nw_connection_set_state_changed_handler_raw(@Objc2Runtime.Object, @Objc2Runtime.Block) -> Unit
 
@@ -283,7 +284,7 @@ pub fn nw_data_transfer_report_get_duration_milliseconds(@Objc2Runtime.Object) -
 
 pub fn nw_data_transfer_report_get_path_count(@Objc2Runtime.Object) -> UInt32
 
-pub fn nw_data_transfer_report_get_path_radio_type(@Objc2Runtime.Object, UInt32) -> Int32
+pub fn nw_data_transfer_report_get_path_radio_type(@Objc2Runtime.Object, UInt32) -> NwInterfaceRadioType
 
 pub fn nw_data_transfer_report_get_received_application_byte_count(@Objc2Runtime.Object, UInt32) -> UInt64
 
@@ -303,7 +304,7 @@ pub fn nw_data_transfer_report_get_sent_transport_byte_count(@Objc2Runtime.Objec
 
 pub fn nw_data_transfer_report_get_sent_transport_retransmitted_byte_count(@Objc2Runtime.Object, UInt32) -> UInt64
 
-pub fn nw_data_transfer_report_get_state(@Objc2Runtime.Object) -> Int32
+pub fn nw_data_transfer_report_get_state(@Objc2Runtime.Object) -> NwDataTransferReportState
 
 pub fn nw_data_transfer_report_get_transport_minimum_rtt_milliseconds(@Objc2Runtime.Object, UInt32) -> UInt64
 
@@ -355,7 +356,7 @@ pub fn nw_endpoint_get_port(@Objc2Runtime.Object) -> UInt16
 
 pub fn nw_endpoint_get_signature(@Objc2Runtime.Object, @ref.Ref[UInt64]) -> @Objc2Runtime.Ptr
 
-pub fn nw_endpoint_get_type(@Objc2Runtime.Object) -> Int32
+pub fn nw_endpoint_get_type(@Objc2Runtime.Object) -> NwEndpointType
 
 pub fn nw_endpoint_get_url(@Objc2Runtime.Object) -> Bytes
 
@@ -403,7 +404,7 @@ pub let nw_error_domain_wifi_aware : UInt32
 
 pub fn nw_error_get_error_code(@Objc2Runtime.Object) -> Int32
 
-pub fn nw_error_get_error_domain(@Objc2Runtime.Object) -> Int32
+pub fn nw_error_get_error_domain(@Objc2Runtime.Object) -> NwErrorDomain
 
 pub fn nw_establishment_report_copy_proxy_endpoint(@Objc2Runtime.Object) -> @Foundation.NSObject?
 
@@ -415,7 +416,7 @@ pub fn nw_establishment_report_enumerate_resolution_reports(@Objc2Runtime.Object
 
 pub fn nw_establishment_report_enumerate_resolution_reports_raw(@Objc2Runtime.Object, @Objc2Runtime.Block) -> Unit
 
-pub fn nw_establishment_report_enumerate_resolutions(@Objc2Runtime.Object, (Int32, UInt64, UInt32, @Objc2Runtime.Object, @Objc2Runtime.Object) -> Bool) -> Unit
+pub fn nw_establishment_report_enumerate_resolutions(@Objc2Runtime.Object, (NwReportResolutionSource, UInt64, UInt32, @Objc2Runtime.Object, @Objc2Runtime.Object) -> Bool) -> Unit
 
 pub fn nw_establishment_report_enumerate_resolutions_raw(@Objc2Runtime.Object, @Objc2Runtime.Block) -> Unit
 
@@ -457,7 +458,7 @@ pub fn nw_ethernet_channel_set_queue_available() -> Bool
 
 pub fn nw_ethernet_channel_set_receive_handler(@Objc2Runtime.Object, @Objc2Runtime.Block) -> Unit
 
-pub fn nw_ethernet_channel_set_state_changed_handler(@Objc2Runtime.Object, (Int32, @Objc2Runtime.Object?) -> Unit) -> Unit raise @Objc2Runtime.CocoaError
+pub fn nw_ethernet_channel_set_state_changed_handler(@Objc2Runtime.Object, (NwEthernetChannelState, @Objc2Runtime.Object?) -> Unit) -> Unit raise @Objc2Runtime.CocoaError
 
 pub fn nw_ethernet_channel_set_state_changed_handler_available() -> Bool
 
@@ -583,7 +584,7 @@ pub fn nw_interface_get_index(@Objc2Runtime.Object) -> UInt32
 
 pub fn nw_interface_get_name(@Objc2Runtime.Object) -> Bytes
 
-pub fn nw_interface_get_type(@Objc2Runtime.Object) -> Int32
+pub fn nw_interface_get_type(@Objc2Runtime.Object) -> NwInterfaceType
 
 pub let nw_interface_radio_type_cell_cdma : UInt32
 
@@ -643,15 +644,15 @@ pub let nw_ip_local_address_preference_stable : UInt32
 
 pub let nw_ip_local_address_preference_temporary : UInt32
 
-pub fn nw_ip_metadata_get_ecn_flag(@Objc2Runtime.Object) -> Int32
+pub fn nw_ip_metadata_get_ecn_flag(@Objc2Runtime.Object) -> NwIpEcnFlag
 
 pub fn nw_ip_metadata_get_receive_time(@Objc2Runtime.Object) -> UInt64
 
-pub fn nw_ip_metadata_get_service_class(@Objc2Runtime.Object) -> Int32
+pub fn nw_ip_metadata_get_service_class(@Objc2Runtime.Object) -> NwServiceClass
 
-pub fn nw_ip_metadata_set_ecn_flag(@Objc2Runtime.Object, Int32) -> Unit
+pub fn nw_ip_metadata_set_ecn_flag(@Objc2Runtime.Object, NwIpEcnFlag) -> Unit
 
-pub fn nw_ip_metadata_set_service_class(@Objc2Runtime.Object, Int32) -> Unit
+pub fn nw_ip_metadata_set_service_class(@Objc2Runtime.Object, NwServiceClass) -> Unit
 
 pub fn nw_ip_options_set_calculate_receive_time(@Objc2Runtime.Object, Bool) -> Unit
 
@@ -661,11 +662,11 @@ pub fn nw_ip_options_set_disable_multicast_loopback(@Objc2Runtime.Object, Bool) 
 
 pub fn nw_ip_options_set_hop_limit(@Objc2Runtime.Object, Int32) -> Unit
 
-pub fn nw_ip_options_set_local_address_preference(@Objc2Runtime.Object, Int32) -> Unit
+pub fn nw_ip_options_set_local_address_preference(@Objc2Runtime.Object, NwIpLocalAddressPreference) -> Unit
 
 pub fn nw_ip_options_set_use_minimum_mtu(@Objc2Runtime.Object, Bool) -> Unit
 
-pub fn nw_ip_options_set_version(@Objc2Runtime.Object, Int32) -> Unit
+pub fn nw_ip_options_set_version(@Objc2Runtime.Object, NwIpVersion) -> Unit
 
 pub let nw_ip_version_4 : UInt32
 
@@ -715,7 +716,7 @@ pub fn nw_listener_set_new_connection_limit(@Objc2Runtime.Object, UInt32) -> Uni
 
 pub fn nw_listener_set_queue(@Objc2Runtime.Object, @Dispatch.DispatchQueue) -> Unit
 
-pub fn nw_listener_set_state_changed_handler(@Objc2Runtime.Object, (Int32, @Objc2Runtime.Object?) -> Unit) -> Unit
+pub fn nw_listener_set_state_changed_handler(@Objc2Runtime.Object, (NwListenerState, @Objc2Runtime.Object?) -> Unit) -> Unit
 
 pub fn nw_listener_set_state_changed_handler_raw(@Objc2Runtime.Object, @Objc2Runtime.Block) -> Unit
 
@@ -805,7 +806,7 @@ pub fn nw_parameters_get_allow_ultra_constrained_available() -> Bool
 
 pub fn nw_parameters_get_attribution(@Objc2Runtime.Object) -> Int32
 
-pub fn nw_parameters_get_expired_dns_behavior(@Objc2Runtime.Object) -> Int32
+pub fn nw_parameters_get_expired_dns_behavior(@Objc2Runtime.Object) -> NwParametersExpiredDnsBehavior
 
 pub fn nw_parameters_get_fast_open_enabled(@Objc2Runtime.Object) -> Bool
 
@@ -813,7 +814,7 @@ pub fn nw_parameters_get_include_peer_to_peer(@Objc2Runtime.Object) -> Bool
 
 pub fn nw_parameters_get_local_only(@Objc2Runtime.Object) -> Bool
 
-pub fn nw_parameters_get_multipath_service(@Objc2Runtime.Object) -> Int32
+pub fn nw_parameters_get_multipath_service(@Objc2Runtime.Object) -> NwMultipathService
 
 pub fn nw_parameters_get_prefer_no_proxy(@Objc2Runtime.Object) -> Bool
 
@@ -821,13 +822,13 @@ pub fn nw_parameters_get_prohibit_constrained(@Objc2Runtime.Object) -> Bool
 
 pub fn nw_parameters_get_prohibit_expensive(@Objc2Runtime.Object) -> Bool
 
-pub fn nw_parameters_get_required_interface_type(@Objc2Runtime.Object) -> Int32
+pub fn nw_parameters_get_required_interface_type(@Objc2Runtime.Object) -> NwInterfaceType
 
 pub fn nw_parameters_get_reuse_local_address(@Objc2Runtime.Object) -> Bool
 
-pub fn nw_parameters_get_service_class(@Objc2Runtime.Object) -> Int32
+pub fn nw_parameters_get_service_class(@Objc2Runtime.Object) -> NwServiceClass
 
-pub fn nw_parameters_iterate_prohibited_interface_types(@Objc2Runtime.Object, (Int32) -> Bool) -> Unit
+pub fn nw_parameters_iterate_prohibited_interface_types(@Objc2Runtime.Object, (NwInterfaceType) -> Bool) -> Unit
 
 pub fn nw_parameters_iterate_prohibited_interface_types_raw(@Objc2Runtime.Object, @Objc2Runtime.Block) -> Unit
 
@@ -837,7 +838,7 @@ pub fn nw_parameters_iterate_prohibited_interfaces_raw(@Objc2Runtime.Object, @Ob
 
 pub fn nw_parameters_prohibit_interface(@Objc2Runtime.Object, @Objc2Runtime.Object) -> Unit
 
-pub fn nw_parameters_prohibit_interface_type(@Objc2Runtime.Object, Int32) -> Unit
+pub fn nw_parameters_prohibit_interface_type(@Objc2Runtime.Object, NwInterfaceType) -> Unit
 
 pub fn nw_parameters_require_interface(@Objc2Runtime.Object, @Objc2Runtime.Object?) -> Unit
 
@@ -849,7 +850,7 @@ pub fn nw_parameters_set_allow_ultra_constrained_available() -> Bool
 
 pub fn nw_parameters_set_attribution(@Objc2Runtime.Object, Int32) -> Unit
 
-pub fn nw_parameters_set_expired_dns_behavior(@Objc2Runtime.Object, Int32) -> Unit
+pub fn nw_parameters_set_expired_dns_behavior(@Objc2Runtime.Object, NwParametersExpiredDnsBehavior) -> Unit
 
 pub fn nw_parameters_set_fast_open_enabled(@Objc2Runtime.Object, Bool) -> Unit
 
@@ -859,7 +860,7 @@ pub fn nw_parameters_set_local_endpoint(@Objc2Runtime.Object, @Objc2Runtime.Obje
 
 pub fn nw_parameters_set_local_only(@Objc2Runtime.Object, Bool) -> Unit
 
-pub fn nw_parameters_set_multipath_service(@Objc2Runtime.Object, Int32) -> Unit
+pub fn nw_parameters_set_multipath_service(@Objc2Runtime.Object, NwMultipathService) -> Unit
 
 pub fn nw_parameters_set_prefer_no_proxy(@Objc2Runtime.Object, Bool) -> Unit
 
@@ -869,13 +870,13 @@ pub fn nw_parameters_set_prohibit_constrained(@Objc2Runtime.Object, Bool) -> Uni
 
 pub fn nw_parameters_set_prohibit_expensive(@Objc2Runtime.Object, Bool) -> Unit
 
-pub fn nw_parameters_set_required_interface_type(@Objc2Runtime.Object, Int32) -> Unit
+pub fn nw_parameters_set_required_interface_type(@Objc2Runtime.Object, NwInterfaceType) -> Unit
 
 pub fn nw_parameters_set_requires_dnssec_validation(@Objc2Runtime.Object, Bool) -> Unit
 
 pub fn nw_parameters_set_reuse_local_address(@Objc2Runtime.Object, Bool) -> Unit
 
-pub fn nw_parameters_set_service_class(@Objc2Runtime.Object, Int32) -> Unit
+pub fn nw_parameters_set_service_class(@Objc2Runtime.Object, NwServiceClass) -> Unit
 
 pub fn nw_path_copy_effective_local_endpoint(@Objc2Runtime.Object) -> @Foundation.NSObject?
 
@@ -893,9 +894,9 @@ pub fn nw_path_get_link_quality(@Objc2Runtime.Object) -> Int32 raise @Objc2Runti
 
 pub fn nw_path_get_link_quality_available() -> Bool
 
-pub fn nw_path_get_status(@Objc2Runtime.Object) -> Int32
+pub fn nw_path_get_status(@Objc2Runtime.Object) -> NwPathStatus
 
-pub fn nw_path_get_unsatisfied_reason(@Objc2Runtime.Object) -> Int32
+pub fn nw_path_get_unsatisfied_reason(@Objc2Runtime.Object) -> NwPathUnsatisfiedReason
 
 pub fn nw_path_has_dns(@Objc2Runtime.Object) -> Bool
 
@@ -923,11 +924,11 @@ pub fn nw_path_monitor_create_for_ethernet_channel() -> @Foundation.NSObject rai
 
 pub fn nw_path_monitor_create_for_ethernet_channel_available() -> Bool
 
-pub fn nw_path_monitor_create_with_type(Int32) -> @Foundation.NSObject
+pub fn nw_path_monitor_create_with_type(NwInterfaceType) -> @Foundation.NSObject
 
-pub fn nw_path_monitor_for_interface(Int32) -> @Objc2Runtime.Object
+pub fn nw_path_monitor_for_interface(NwInterfaceType) -> @Objc2Runtime.Object
 
-pub fn nw_path_monitor_prohibit_interface_type(@Objc2Runtime.Object, Int32) -> Unit
+pub fn nw_path_monitor_prohibit_interface_type(@Objc2Runtime.Object, NwInterfaceType) -> Unit
 
 pub fn nw_path_monitor_set_cancel_handler(@Objc2Runtime.Object, () -> Unit) -> Unit
 
@@ -959,7 +960,7 @@ pub let nw_path_unsatisfied_reason_vpn_inactive : UInt32
 
 pub let nw_path_unsatisfied_reason_wifi_denied : UInt32
 
-pub fn nw_path_uses_interface_type(@Objc2Runtime.Object, Int32) -> Bool
+pub fn nw_path_uses_interface_type(@Objc2Runtime.Object, NwInterfaceType) -> Bool
 
 pub fn nw_privacy_context_add_proxy(@Objc2Runtime.Object, @Objc2Runtime.Object) -> Unit
 
@@ -1169,9 +1170,9 @@ pub fn nw_resolution_report_get_endpoint_count(@Objc2Runtime.Object) -> UInt32
 
 pub fn nw_resolution_report_get_milliseconds(@Objc2Runtime.Object) -> UInt64
 
-pub fn nw_resolution_report_get_protocol(@Objc2Runtime.Object) -> Int32
+pub fn nw_resolution_report_get_protocol(@Objc2Runtime.Object) -> NwReportResolutionProtocol
 
-pub fn nw_resolution_report_get_source(@Objc2Runtime.Object) -> Int32
+pub fn nw_resolution_report_get_source(@Objc2Runtime.Object) -> NwReportResolutionSource
 
 pub fn nw_resolver_config_add_server_address(@Objc2Runtime.Object, @Objc2Runtime.Object) -> Unit
 
@@ -1215,7 +1216,7 @@ pub fn nw_tcp_options_set_keepalive_interval(@Objc2Runtime.Object, UInt32) -> Un
 
 pub fn nw_tcp_options_set_maximum_segment_size(@Objc2Runtime.Object, UInt32) -> Unit
 
-pub fn nw_tcp_options_set_multipath_force_version(@Objc2Runtime.Object, Int32) -> Unit
+pub fn nw_tcp_options_set_multipath_force_version(@Objc2Runtime.Object, NwMultipathVersion) -> Unit
 
 pub fn nw_tcp_options_set_no_delay(@Objc2Runtime.Object, Bool) -> Unit
 
@@ -1241,11 +1242,11 @@ pub fn nw_txt_record_access_bytes(@Objc2Runtime.Object, (@Objc2Runtime.Ptr, UInt
 
 pub fn nw_txt_record_access_bytes_raw(@Objc2Runtime.Object, @Objc2Runtime.Block) -> Bool
 
-pub fn nw_txt_record_access_key(@Objc2Runtime.Object, String, (Bytes, Int32, @Objc2Runtime.Ptr, UInt64) -> Bool) -> Bool
+pub fn nw_txt_record_access_key(@Objc2Runtime.Object, String, (Bytes, NwTxtRecordFindKey, @Objc2Runtime.Ptr, UInt64) -> Bool) -> Bool
 
 pub fn nw_txt_record_access_key_raw(@Objc2Runtime.Object, String, @Objc2Runtime.Block) -> Bool
 
-pub fn nw_txt_record_apply(@Objc2Runtime.Object, (Bytes, Int32, @Objc2Runtime.Ptr, UInt64) -> Bool) -> Bool
+pub fn nw_txt_record_apply(@Objc2Runtime.Object, (Bytes, NwTxtRecordFindKey, @Objc2Runtime.Ptr, UInt64) -> Bool) -> Bool
 
 pub fn nw_txt_record_apply_raw(@Objc2Runtime.Object, @Objc2Runtime.Block) -> Bool
 
@@ -1255,7 +1256,7 @@ pub fn nw_txt_record_create_dictionary() -> @Foundation.NSObject
 
 pub fn nw_txt_record_create_with_bytes(Bytes, UInt64) -> @Foundation.NSObject
 
-pub fn nw_txt_record_find_key(@Objc2Runtime.Object, String) -> Int32
+pub fn nw_txt_record_find_key(@Objc2Runtime.Object, String) -> NwTxtRecordFindKey
 
 pub let nw_txt_record_find_key_empty_value : UInt32
 
@@ -1311,17 +1312,17 @@ pub let nw_ws_close_code_tls_handshake : UInt32
 
 pub let nw_ws_close_code_unsupported_data : UInt32
 
-pub fn nw_ws_create_metadata(Int32) -> @Foundation.NSObject
+pub fn nw_ws_create_metadata(NwWsOpcode) -> @Foundation.NSObject
 
-pub fn nw_ws_create_options(Int32) -> @Foundation.NSObject
+pub fn nw_ws_create_options(NwWsVersion) -> @Foundation.NSObject
 
 pub fn nw_ws_metadata_copy_server_response(@Objc2Runtime.Object) -> @Foundation.NSObject
 
-pub fn nw_ws_metadata_get_close_code(@Objc2Runtime.Object) -> Int32
+pub fn nw_ws_metadata_get_close_code(@Objc2Runtime.Object) -> NwWsCloseCode
 
-pub fn nw_ws_metadata_get_opcode(@Objc2Runtime.Object) -> Int32
+pub fn nw_ws_metadata_get_opcode(@Objc2Runtime.Object) -> NwWsOpcode
 
-pub fn nw_ws_metadata_set_close_code(@Objc2Runtime.Object, Int32) -> Unit
+pub fn nw_ws_metadata_set_close_code(@Objc2Runtime.Object, NwWsCloseCode) -> Unit
 
 pub fn nw_ws_metadata_set_pong_handler(@Objc2Runtime.Object, @Dispatch.DispatchQueue, (@Objc2Runtime.Object?) -> Unit) -> Unit
 
@@ -1365,7 +1366,7 @@ pub fn nw_ws_request_enumerate_subprotocols_raw(@Objc2Runtime.Object, @Objc2Runt
 
 pub fn nw_ws_response_add_additional_header(@Objc2Runtime.Object, String, String) -> Unit
 
-pub fn nw_ws_response_create(Int32, Bytes) -> @Foundation.NSObject
+pub fn nw_ws_response_create(NwWsResponseStatus, Bytes) -> @Foundation.NSObject
 
 pub fn nw_ws_response_enumerate_additional_headers(@Objc2Runtime.Object, (Bytes, Bytes) -> Bool) -> Bool
 
@@ -1373,7 +1374,7 @@ pub fn nw_ws_response_enumerate_additional_headers_raw(@Objc2Runtime.Object, @Ob
 
 pub fn nw_ws_response_get_selected_subprotocol(@Objc2Runtime.Object) -> Bytes
 
-pub fn nw_ws_response_get_status(@Objc2Runtime.Object?) -> Int32
+pub fn nw_ws_response_get_status(@Objc2Runtime.Object?) -> NwWsResponseStatus
 
 pub let nw_ws_response_status_accept : UInt32
 
@@ -1461,7 +1462,7 @@ pub fn NWBrowser::new(NWBrowseDescriptor, parameters? : NWParameters) -> Self
 pub fn NWBrowser::parameters(Self) -> NWParameters
 pub fn NWBrowser::set_browse_results_changed_handler(Self, (NWBrowseResult, NWBrowseResult, Bool) -> Unit) -> Unit
 pub fn NWBrowser::set_queue(Self, @Dispatch.DispatchQueue) -> Unit
-pub fn NWBrowser::set_state_changed_handler(Self, (Int32, NWError?) -> Unit) -> Unit
+pub fn NWBrowser::set_state_changed_handler(Self, (NwBrowserState, NWError?) -> Unit) -> Unit
 pub fn NWBrowser::start(Self) -> Unit
 
 pub struct NWConnection(@Objc2Runtime.Object)
@@ -1487,7 +1488,7 @@ pub fn NWConnection::send(Self, @Dispatch.DispatchData?, NWContentContext, Bool,
 pub fn NWConnection::set_better_path_available_handler(Self, (Bool) -> Unit) -> Unit
 pub fn NWConnection::set_path_changed_handler(Self, (NWPath) -> Unit) -> Unit
 pub fn NWConnection::set_queue(Self, @Dispatch.DispatchQueue) -> Unit
-pub fn NWConnection::set_state_changed_handler(Self, (Int32, NWError?) -> Unit) -> Unit
+pub fn NWConnection::set_state_changed_handler(Self, (NwConnectionState, NWError?) -> Unit) -> Unit
 pub fn NWConnection::set_viability_changed_handler(Self, (Bool) -> Unit) -> Unit
 pub fn NWConnection::start(Self) -> Unit
 
@@ -1511,7 +1512,7 @@ pub fn NWConnectionGroup::send_message(Self, @Dispatch.DispatchData?, NWEndpoint
 pub fn NWConnectionGroup::set_new_connection_handler(Self, (NWConnection) -> Unit) -> Unit
 pub fn NWConnectionGroup::set_queue(Self, @Dispatch.DispatchQueue) -> Unit
 pub fn NWConnectionGroup::set_receive_handler(Self, UInt32, Bool, (@Dispatch.DispatchData?, NWContentContext, Bool) -> Unit) -> Unit
-pub fn NWConnectionGroup::set_state_changed_handler(Self, (Int32, NWError?) -> Unit) -> Unit
+pub fn NWConnectionGroup::set_state_changed_handler(Self, (NwConnectionGroupState, NWError?) -> Unit) -> Unit
 pub fn NWConnectionGroup::start(Self) -> Unit
 
 pub struct NWConnectionStream {
@@ -1563,7 +1564,7 @@ pub fn NWDataTransferReport::duration_milliseconds(Self) -> UInt64
 pub fn NWDataTransferReport::from_object(@Objc2Runtime.Object) -> Self
 pub fn NWDataTransferReport::path_count(Self) -> UInt32
 pub fn NWDataTransferReport::path_interface(Self, UInt32) -> NWInterface
-pub fn NWDataTransferReport::path_radio_type(Self, UInt32) -> Int32
+pub fn NWDataTransferReport::path_radio_type(Self, UInt32) -> NwInterfaceRadioType
 pub fn NWDataTransferReport::received_application_byte_count(Self, UInt32) -> UInt64
 pub fn NWDataTransferReport::received_ip_packet_count(Self, UInt32) -> UInt64
 pub fn NWDataTransferReport::received_transport_byte_count(Self, UInt32) -> UInt64
@@ -1573,7 +1574,7 @@ pub fn NWDataTransferReport::sent_application_byte_count(Self, UInt32) -> UInt64
 pub fn NWDataTransferReport::sent_ip_packet_count(Self, UInt32) -> UInt64
 pub fn NWDataTransferReport::sent_transport_byte_count(Self, UInt32) -> UInt64
 pub fn NWDataTransferReport::sent_transport_retransmitted_byte_count(Self, UInt32) -> UInt64
-pub fn NWDataTransferReport::state(Self) -> Int32
+pub fn NWDataTransferReport::state(Self) -> NwDataTransferReportState
 pub fn NWDataTransferReport::transport_minimum_rtt_milliseconds(Self, UInt32) -> UInt64
 pub fn NWDataTransferReport::transport_rtt_variance(Self, UInt32) -> UInt64
 pub fn NWDataTransferReport::transport_smoothed_rtt_milliseconds(Self, UInt32) -> UInt64
@@ -1595,14 +1596,14 @@ pub fn NWEndpoint::port(Self) -> UInt16
 pub fn NWEndpoint::port_string(Self) -> Bytes
 pub fn NWEndpoint::signature(Self, @ref.Ref[UInt64]) -> @Objc2Runtime.Ptr
 pub fn NWEndpoint::txt_record(Self) -> NWTxtRecord?
-pub fn NWEndpoint::type_(Self) -> Int32
+pub fn NWEndpoint::type_(Self) -> NwEndpointType
 pub fn NWEndpoint::url(String) -> Self
 
 pub struct NWError(@Objc2Runtime.Object)
 pub fn NWError::as_object(Self) -> @Objc2Runtime.Object
 pub fn NWError::cf_error(Self) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFError]?
 pub fn NWError::error_code(Self) -> Int32
-pub fn NWError::error_domain(Self) -> Int32
+pub fn NWError::error_domain(Self) -> NwErrorDomain
 pub fn NWError::from_object(@Objc2Runtime.Object) -> Self
 
 pub struct NWEstablishmentReport(@Objc2Runtime.Object)
@@ -1611,7 +1612,7 @@ pub fn NWEstablishmentReport::attempt_started_after_milliseconds(Self) -> UInt64
 pub fn NWEstablishmentReport::duration_milliseconds(Self) -> UInt64
 pub fn NWEstablishmentReport::enumerate_protocols(Self, (NWProtocolDefinition, UInt64, UInt64) -> Bool) -> Unit
 pub fn NWEstablishmentReport::enumerate_resolution_reports(Self, (NWResolutionReport) -> Bool) -> Unit
-pub fn NWEstablishmentReport::enumerate_resolutions(Self, (Int32, UInt64, UInt32, NWEndpoint, NWEndpoint) -> Bool) -> Unit
+pub fn NWEstablishmentReport::enumerate_resolutions(Self, (NwReportResolutionSource, UInt64, UInt32, NWEndpoint, NWEndpoint) -> Bool) -> Unit
 pub fn NWEstablishmentReport::from_object(@Objc2Runtime.Object) -> Self
 pub fn NWEstablishmentReport::previous_attempt_count(Self) -> UInt32
 pub fn NWEstablishmentReport::proxy_configured(Self) -> Bool
@@ -1627,7 +1628,7 @@ pub fn NWEthernetChannel::new(UInt16, NWInterface) -> @Foundation.NSObject raise
 pub fn NWEthernetChannel::send(Self, @Dispatch.DispatchData, UInt16, Bytes, (NWError?) -> Unit) -> Unit raise @Objc2Runtime.CocoaError
 pub fn NWEthernetChannel::set_queue(Self, @Dispatch.DispatchQueue) -> Unit raise @Objc2Runtime.CocoaError
 pub fn NWEthernetChannel::set_receive_handler(Self, @Objc2Runtime.Block) -> Unit
-pub fn NWEthernetChannel::set_state_changed_handler(Self, (Int32, NWError?) -> Unit) -> Unit raise @Objc2Runtime.CocoaError
+pub fn NWEthernetChannel::set_state_changed_handler(Self, (NwEthernetChannelState, NWError?) -> Unit) -> Unit raise @Objc2Runtime.CocoaError
 pub fn NWEthernetChannel::start(Self) -> Unit
 pub fn NWEthernetChannel::with_parameters(UInt16, NWInterface, NWParameters) -> @Foundation.NSObject raise @Objc2Runtime.CocoaError
 
@@ -1676,7 +1677,7 @@ pub fn NWInterface::as_object(Self) -> @Objc2Runtime.Object
 pub fn NWInterface::from_object(@Objc2Runtime.Object) -> Self
 pub fn NWInterface::index(Self) -> UInt32
 pub fn NWInterface::name(Self) -> Bytes
-pub fn NWInterface::type_(Self) -> Int32
+pub fn NWInterface::type_(Self) -> NwInterfaceType
 
 pub struct NWListener(@Objc2Runtime.Object)
 pub fn NWListener::as_object(Self) -> @Objc2Runtime.Object
@@ -1691,7 +1692,7 @@ pub fn NWListener::set_new_connection_group_handler(Self, (NWConnectionGroup) ->
 pub fn NWListener::set_new_connection_handler(Self, (NWConnection) -> Unit) -> Unit
 pub fn NWListener::set_new_connection_limit(Self, UInt32) -> Unit
 pub fn NWListener::set_queue(Self, @Dispatch.DispatchQueue) -> Unit
-pub fn NWListener::set_state_changed_handler(Self, (Int32, NWError?) -> Unit) -> Unit
+pub fn NWListener::set_state_changed_handler(Self, (NwListenerState, NWError?) -> Unit) -> Unit
 pub fn NWListener::start(Self) -> Unit
 pub fn NWListener::with_connection(NWConnection, NWParameters) -> Self?
 pub fn NWListener::with_launchd_key(NWParameters, String) -> @Foundation.NSObject raise @Objc2Runtime.CocoaError
@@ -1707,46 +1708,46 @@ pub fn NWParameters::clear_prohibited_interfaces(Self) -> Unit
 pub fn NWParameters::copy(Self) -> Self
 pub fn NWParameters::custom_ip(Int32, (NWProtocolOptions) -> Unit) -> @Foundation.NSObject raise @Objc2Runtime.CocoaError
 pub fn NWParameters::default_protocol_stack(Self) -> NWProtocolStack
-pub fn NWParameters::expired_dns_behavior(Self) -> Int32
+pub fn NWParameters::expired_dns_behavior(Self) -> NwParametersExpiredDnsBehavior
 pub fn NWParameters::fast_open_enabled(Self) -> Bool
 pub fn NWParameters::from_object(@Objc2Runtime.Object) -> Self
 pub fn NWParameters::include_peer_to_peer(Self) -> Bool
-pub fn NWParameters::iterate_prohibited_interface_types(Self, (Int32) -> Bool) -> Unit
+pub fn NWParameters::iterate_prohibited_interface_types(Self, (NwInterfaceType) -> Bool) -> Unit
 pub fn NWParameters::iterate_prohibited_interfaces(Self, (NWInterface) -> Bool) -> Unit
 pub fn NWParameters::local_endpoint(Self) -> NWEndpoint?
 pub fn NWParameters::local_only(Self) -> Bool
-pub fn NWParameters::multipath_service(Self) -> Int32
+pub fn NWParameters::multipath_service(Self) -> NwMultipathService
 pub fn NWParameters::new() -> Self
 pub fn NWParameters::prefer_no_proxy(Self) -> Bool
 pub fn NWParameters::prohibit_constrained(Self) -> Bool
 pub fn NWParameters::prohibit_expensive(Self) -> Bool
 pub fn NWParameters::prohibit_interface(Self, NWInterface) -> Unit
-pub fn NWParameters::prohibit_interface_type(Self, Int32) -> Unit
+pub fn NWParameters::prohibit_interface_type(Self, NwInterfaceType) -> Unit
 pub fn NWParameters::quic((NWProtocolOptions) -> Unit) -> Self
 pub fn NWParameters::require_interface(Self, NWInterface?) -> Unit
 pub fn NWParameters::required_interface(Self) -> NWInterface?
-pub fn NWParameters::required_interface_type(Self) -> Int32
+pub fn NWParameters::required_interface_type(Self) -> NwInterfaceType
 pub fn NWParameters::requires_dnssec_validation(Self) -> Bool
 pub fn NWParameters::reuse_local_address(Self) -> Bool
 pub fn NWParameters::secure_tcp((NWProtocolOptions) -> Unit, (NWProtocolOptions) -> Unit) -> Self
 pub fn NWParameters::secure_udp((NWProtocolOptions) -> Unit, (NWProtocolOptions) -> Unit) -> Self
-pub fn NWParameters::service_class(Self) -> Int32
+pub fn NWParameters::service_class(Self) -> NwServiceClass
 pub fn NWParameters::set_allow_ultra_constrained(Self, Bool) -> Unit raise @Objc2Runtime.CocoaError
 pub fn NWParameters::set_attribution(Self, Int32) -> Unit
-pub fn NWParameters::set_expired_dns_behavior(Self, Int32) -> Unit
+pub fn NWParameters::set_expired_dns_behavior(Self, NwParametersExpiredDnsBehavior) -> Unit
 pub fn NWParameters::set_fast_open_enabled(Self, Bool) -> Unit
 pub fn NWParameters::set_include_peer_to_peer(Self, Bool) -> Unit
 pub fn NWParameters::set_local_endpoint(Self, NWEndpoint?) -> Unit
 pub fn NWParameters::set_local_only(Self, Bool) -> Unit
-pub fn NWParameters::set_multipath_service(Self, Int32) -> Unit
+pub fn NWParameters::set_multipath_service(Self, NwMultipathService) -> Unit
 pub fn NWParameters::set_prefer_no_proxy(Self, Bool) -> Unit
 pub fn NWParameters::set_privacy_context(Self, NWPrivacyContext) -> Unit
 pub fn NWParameters::set_prohibit_constrained(Self, Bool) -> Unit
 pub fn NWParameters::set_prohibit_expensive(Self, Bool) -> Unit
-pub fn NWParameters::set_required_interface_type(Self, Int32) -> Unit
+pub fn NWParameters::set_required_interface_type(Self, NwInterfaceType) -> Unit
 pub fn NWParameters::set_requires_dnssec_validation(Self, Bool) -> Unit
 pub fn NWParameters::set_reuse_local_address(Self, Bool) -> Unit
-pub fn NWParameters::set_service_class(Self, Int32) -> Unit
+pub fn NWParameters::set_service_class(Self, NwServiceClass) -> Unit
 
 pub struct NWPath(@Objc2Runtime.Object)
 pub fn NWPath::as_object(Self) -> @Objc2Runtime.Object
@@ -1763,9 +1764,9 @@ pub fn NWPath::is_equal(Self, Self) -> Bool
 pub fn NWPath::is_expensive(Self) -> Bool
 pub fn NWPath::is_ultra_constrained(Self) -> Bool raise @Objc2Runtime.CocoaError
 pub fn NWPath::link_quality(Self) -> Int32 raise @Objc2Runtime.CocoaError
-pub fn NWPath::status(Self) -> Int32
-pub fn NWPath::unsatisfied_reason(Self) -> Int32
-pub fn NWPath::uses_interface_type(Self, Int32) -> Bool
+pub fn NWPath::status(Self) -> NwPathStatus
+pub fn NWPath::unsatisfied_reason(Self) -> NwPathUnsatisfiedReason
+pub fn NWPath::uses_interface_type(Self, NwInterfaceType) -> Bool
 
 pub struct NWPathMonitor(@Objc2Runtime.Object)
 pub fn NWPathMonitor::as_object(Self) -> @Objc2Runtime.Object
@@ -1773,12 +1774,12 @@ pub fn NWPathMonitor::cancel(Self) -> Unit
 pub fn NWPathMonitor::for_ethernet_channel() -> @Foundation.NSObject raise @Objc2Runtime.CocoaError
 pub fn NWPathMonitor::from_object(@Objc2Runtime.Object) -> Self
 pub fn NWPathMonitor::new() -> Self
-pub fn NWPathMonitor::prohibit_interface_type(Self, Int32) -> Unit
+pub fn NWPathMonitor::prohibit_interface_type(Self, NwInterfaceType) -> Unit
 pub fn NWPathMonitor::set_cancel_handler(Self, () -> Unit) -> Unit
 pub fn NWPathMonitor::set_queue(Self, @Dispatch.DispatchQueue) -> Unit
 pub fn NWPathMonitor::set_update_handler(Self, (NWPath) -> Unit) -> Unit
 pub fn NWPathMonitor::start(Self) -> Unit
-pub fn NWPathMonitor::with_type(Int32) -> Self
+pub fn NWPathMonitor::with_type(NwInterfaceType) -> Self
 
 pub struct NWPrivacyContext(@Objc2Runtime.Object)
 pub fn NWPrivacyContext::add_proxy(Self, NWProxyConfig) -> Unit
@@ -1852,8 +1853,8 @@ pub fn NWResolutionReport::endpoint_count(Self) -> UInt32
 pub fn NWResolutionReport::from_object(@Objc2Runtime.Object) -> Self
 pub fn NWResolutionReport::milliseconds(Self) -> UInt64
 pub fn NWResolutionReport::preferred_endpoint(Self) -> NWEndpoint
-pub fn NWResolutionReport::protocol(Self) -> Int32
-pub fn NWResolutionReport::source(Self) -> Int32
+pub fn NWResolutionReport::protocol(Self) -> NwReportResolutionProtocol
+pub fn NWResolutionReport::source(Self) -> NwReportResolutionSource
 pub fn NWResolutionReport::successful_endpoint(Self) -> NWEndpoint
 
 pub struct NWResolverConfig(@Objc2Runtime.Object)
@@ -1865,11 +1866,11 @@ pub fn NWResolverConfig::tls(NWEndpoint) -> Self
 
 pub struct NWTxtRecord(@Objc2Runtime.Object)
 pub fn NWTxtRecord::access_bytes(Self, (@Objc2Runtime.Ptr, UInt64) -> Bool) -> Bool
-pub fn NWTxtRecord::access_key(Self, String, (Bytes, Int32, @Objc2Runtime.Ptr, UInt64) -> Bool) -> Bool
-pub fn NWTxtRecord::apply(Self, (Bytes, Int32, @Objc2Runtime.Ptr, UInt64) -> Bool) -> Bool
+pub fn NWTxtRecord::access_key(Self, String, (Bytes, NwTxtRecordFindKey, @Objc2Runtime.Ptr, UInt64) -> Bool) -> Bool
+pub fn NWTxtRecord::apply(Self, (Bytes, NwTxtRecordFindKey, @Objc2Runtime.Ptr, UInt64) -> Bool) -> Bool
 pub fn NWTxtRecord::as_object(Self) -> @Objc2Runtime.Object
 pub fn NWTxtRecord::dictionary() -> Self
-pub fn NWTxtRecord::find_key(Self, String) -> Int32
+pub fn NWTxtRecord::find_key(Self, String) -> NwTxtRecordFindKey
 pub fn NWTxtRecord::from_object(@Objc2Runtime.Object) -> Self
 pub fn NWTxtRecord::is_dictionary(Self) -> Bool
 pub fn NWTxtRecord::remove_key(Self, String) -> Bool
@@ -1887,8 +1888,679 @@ pub fn NWWsResponse::add_additional_header(Self, String, String) -> Unit
 pub fn NWWsResponse::as_object(Self) -> @Objc2Runtime.Object
 pub fn NWWsResponse::enumerate_additional_headers(Self, (Bytes, Bytes) -> Bool) -> Bool
 pub fn NWWsResponse::from_object(@Objc2Runtime.Object) -> Self
-pub fn NWWsResponse::new(Int32, Bytes) -> Self
+pub fn NWWsResponse::new(NwWsResponseStatus, Bytes) -> Self
 pub fn NWWsResponse::selected_subprotocol(Self) -> Bytes
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct NwBrowserState(UInt32)
+pub fn NwBrowserState::cancelled() -> Self
+pub fn NwBrowserState::compare(Self, Self) -> Int32
+pub fn NwBrowserState::equal(Self, Self) -> Bool
+pub fn NwBrowserState::failed() -> Self
+pub fn NwBrowserState::from_raw(Int64) -> Self
+pub fn NwBrowserState::hash(Self) -> Int32
+pub fn NwBrowserState::hash_combine(Self, Hasher) -> Unit
+pub fn NwBrowserState::invalid() -> Self
+pub fn NwBrowserState::not_equal(Self, Self) -> Bool
+pub fn NwBrowserState::op_ge(Self, Self) -> Bool
+pub fn NwBrowserState::op_gt(Self, Self) -> Bool
+pub fn NwBrowserState::op_le(Self, Self) -> Bool
+pub fn NwBrowserState::op_lt(Self, Self) -> Bool
+pub fn NwBrowserState::output(Self, &Logger) -> Unit
+pub fn NwBrowserState::ready() -> Self
+pub fn NwBrowserState::to_raw(Self) -> Int64
+pub fn NwBrowserState::to_repr(Self) -> @debug.Repr
+pub fn NwBrowserState::to_string(Self) -> String
+pub fn NwBrowserState::waiting() -> Self
+pub impl Show for NwBrowserState
+pub impl @Objc2Runtime.CEnum for NwBrowserState
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct NwConnectionGroupState(UInt32)
+pub fn NwConnectionGroupState::cancelled() -> Self
+pub fn NwConnectionGroupState::compare(Self, Self) -> Int32
+pub fn NwConnectionGroupState::equal(Self, Self) -> Bool
+pub fn NwConnectionGroupState::failed() -> Self
+pub fn NwConnectionGroupState::from_raw(Int64) -> Self
+pub fn NwConnectionGroupState::hash(Self) -> Int32
+pub fn NwConnectionGroupState::hash_combine(Self, Hasher) -> Unit
+pub fn NwConnectionGroupState::invalid() -> Self
+pub fn NwConnectionGroupState::not_equal(Self, Self) -> Bool
+pub fn NwConnectionGroupState::op_ge(Self, Self) -> Bool
+pub fn NwConnectionGroupState::op_gt(Self, Self) -> Bool
+pub fn NwConnectionGroupState::op_le(Self, Self) -> Bool
+pub fn NwConnectionGroupState::op_lt(Self, Self) -> Bool
+pub fn NwConnectionGroupState::output(Self, &Logger) -> Unit
+pub fn NwConnectionGroupState::ready() -> Self
+pub fn NwConnectionGroupState::to_raw(Self) -> Int64
+pub fn NwConnectionGroupState::to_repr(Self) -> @debug.Repr
+pub fn NwConnectionGroupState::to_string(Self) -> String
+pub fn NwConnectionGroupState::waiting() -> Self
+pub impl Show for NwConnectionGroupState
+pub impl @Objc2Runtime.CEnum for NwConnectionGroupState
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct NwConnectionState(UInt32)
+pub fn NwConnectionState::cancelled() -> Self
+pub fn NwConnectionState::compare(Self, Self) -> Int32
+pub fn NwConnectionState::equal(Self, Self) -> Bool
+pub fn NwConnectionState::failed() -> Self
+pub fn NwConnectionState::from_raw(Int64) -> Self
+pub fn NwConnectionState::hash(Self) -> Int32
+pub fn NwConnectionState::hash_combine(Self, Hasher) -> Unit
+pub fn NwConnectionState::invalid() -> Self
+pub fn NwConnectionState::not_equal(Self, Self) -> Bool
+pub fn NwConnectionState::op_ge(Self, Self) -> Bool
+pub fn NwConnectionState::op_gt(Self, Self) -> Bool
+pub fn NwConnectionState::op_le(Self, Self) -> Bool
+pub fn NwConnectionState::op_lt(Self, Self) -> Bool
+pub fn NwConnectionState::output(Self, &Logger) -> Unit
+pub fn NwConnectionState::preparing() -> Self
+pub fn NwConnectionState::ready() -> Self
+pub fn NwConnectionState::to_raw(Self) -> Int64
+pub fn NwConnectionState::to_repr(Self) -> @debug.Repr
+pub fn NwConnectionState::to_string(Self) -> String
+pub fn NwConnectionState::waiting() -> Self
+pub impl Show for NwConnectionState
+pub impl @Objc2Runtime.CEnum for NwConnectionState
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct NwDataTransferReportState(UInt32)
+pub fn NwDataTransferReportState::collected() -> Self
+pub fn NwDataTransferReportState::collecting() -> Self
+pub fn NwDataTransferReportState::compare(Self, Self) -> Int32
+pub fn NwDataTransferReportState::equal(Self, Self) -> Bool
+pub fn NwDataTransferReportState::from_raw(Int64) -> Self
+pub fn NwDataTransferReportState::hash(Self) -> Int32
+pub fn NwDataTransferReportState::hash_combine(Self, Hasher) -> Unit
+pub fn NwDataTransferReportState::not_equal(Self, Self) -> Bool
+pub fn NwDataTransferReportState::op_ge(Self, Self) -> Bool
+pub fn NwDataTransferReportState::op_gt(Self, Self) -> Bool
+pub fn NwDataTransferReportState::op_le(Self, Self) -> Bool
+pub fn NwDataTransferReportState::op_lt(Self, Self) -> Bool
+pub fn NwDataTransferReportState::output(Self, &Logger) -> Unit
+pub fn NwDataTransferReportState::to_raw(Self) -> Int64
+pub fn NwDataTransferReportState::to_repr(Self) -> @debug.Repr
+pub fn NwDataTransferReportState::to_string(Self) -> String
+pub impl Show for NwDataTransferReportState
+pub impl @Objc2Runtime.CEnum for NwDataTransferReportState
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct NwEndpointType(UInt32)
+pub fn NwEndpointType::address() -> Self
+pub fn NwEndpointType::bonjour_service() -> Self
+pub fn NwEndpointType::compare(Self, Self) -> Int32
+pub fn NwEndpointType::equal(Self, Self) -> Bool
+pub fn NwEndpointType::from_raw(Int64) -> Self
+pub fn NwEndpointType::hash(Self) -> Int32
+pub fn NwEndpointType::hash_combine(Self, Hasher) -> Unit
+pub fn NwEndpointType::host() -> Self
+pub fn NwEndpointType::invalid() -> Self
+pub fn NwEndpointType::not_equal(Self, Self) -> Bool
+pub fn NwEndpointType::op_ge(Self, Self) -> Bool
+pub fn NwEndpointType::op_gt(Self, Self) -> Bool
+pub fn NwEndpointType::op_le(Self, Self) -> Bool
+pub fn NwEndpointType::op_lt(Self, Self) -> Bool
+pub fn NwEndpointType::output(Self, &Logger) -> Unit
+pub fn NwEndpointType::to_raw(Self) -> Int64
+pub fn NwEndpointType::to_repr(Self) -> @debug.Repr
+pub fn NwEndpointType::to_string(Self) -> String
+pub fn NwEndpointType::url() -> Self
+pub impl Show for NwEndpointType
+pub impl @Objc2Runtime.CEnum for NwEndpointType
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct NwErrorDomain(UInt32)
+pub fn NwErrorDomain::compare(Self, Self) -> Int32
+pub fn NwErrorDomain::dns() -> Self
+pub fn NwErrorDomain::equal(Self, Self) -> Bool
+pub fn NwErrorDomain::from_raw(Int64) -> Self
+pub fn NwErrorDomain::hash(Self) -> Int32
+pub fn NwErrorDomain::hash_combine(Self, Hasher) -> Unit
+pub fn NwErrorDomain::invalid() -> Self
+pub fn NwErrorDomain::not_equal(Self, Self) -> Bool
+pub fn NwErrorDomain::op_ge(Self, Self) -> Bool
+pub fn NwErrorDomain::op_gt(Self, Self) -> Bool
+pub fn NwErrorDomain::op_le(Self, Self) -> Bool
+pub fn NwErrorDomain::op_lt(Self, Self) -> Bool
+pub fn NwErrorDomain::output(Self, &Logger) -> Unit
+pub fn NwErrorDomain::posix() -> Self
+pub fn NwErrorDomain::tls() -> Self
+pub fn NwErrorDomain::to_raw(Self) -> Int64
+pub fn NwErrorDomain::to_repr(Self) -> @debug.Repr
+pub fn NwErrorDomain::to_string(Self) -> String
+pub fn NwErrorDomain::wifi_aware() -> Self
+pub impl Show for NwErrorDomain
+pub impl @Objc2Runtime.CEnum for NwErrorDomain
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct NwEthernetChannelState(UInt32)
+pub fn NwEthernetChannelState::cancelled() -> Self
+pub fn NwEthernetChannelState::compare(Self, Self) -> Int32
+pub fn NwEthernetChannelState::equal(Self, Self) -> Bool
+pub fn NwEthernetChannelState::failed() -> Self
+pub fn NwEthernetChannelState::from_raw(Int64) -> Self
+pub fn NwEthernetChannelState::hash(Self) -> Int32
+pub fn NwEthernetChannelState::hash_combine(Self, Hasher) -> Unit
+pub fn NwEthernetChannelState::invalid() -> Self
+pub fn NwEthernetChannelState::not_equal(Self, Self) -> Bool
+pub fn NwEthernetChannelState::op_ge(Self, Self) -> Bool
+pub fn NwEthernetChannelState::op_gt(Self, Self) -> Bool
+pub fn NwEthernetChannelState::op_le(Self, Self) -> Bool
+pub fn NwEthernetChannelState::op_lt(Self, Self) -> Bool
+pub fn NwEthernetChannelState::output(Self, &Logger) -> Unit
+pub fn NwEthernetChannelState::preparing() -> Self
+pub fn NwEthernetChannelState::ready() -> Self
+pub fn NwEthernetChannelState::to_raw(Self) -> Int64
+pub fn NwEthernetChannelState::to_repr(Self) -> @debug.Repr
+pub fn NwEthernetChannelState::to_string(Self) -> String
+pub fn NwEthernetChannelState::waiting() -> Self
+pub impl Show for NwEthernetChannelState
+pub impl @Objc2Runtime.CEnum for NwEthernetChannelState
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct NwFramerStartResult(UInt32)
+pub fn NwFramerStartResult::compare(Self, Self) -> Int32
+pub fn NwFramerStartResult::equal(Self, Self) -> Bool
+pub fn NwFramerStartResult::from_raw(Int64) -> Self
+pub fn NwFramerStartResult::hash(Self) -> Int32
+pub fn NwFramerStartResult::hash_combine(Self, Hasher) -> Unit
+pub fn NwFramerStartResult::not_equal(Self, Self) -> Bool
+pub fn NwFramerStartResult::op_ge(Self, Self) -> Bool
+pub fn NwFramerStartResult::op_gt(Self, Self) -> Bool
+pub fn NwFramerStartResult::op_le(Self, Self) -> Bool
+pub fn NwFramerStartResult::op_lt(Self, Self) -> Bool
+pub fn NwFramerStartResult::output(Self, &Logger) -> Unit
+pub fn NwFramerStartResult::ready() -> Self
+pub fn NwFramerStartResult::to_raw(Self) -> Int64
+pub fn NwFramerStartResult::to_repr(Self) -> @debug.Repr
+pub fn NwFramerStartResult::to_string(Self) -> String
+pub fn NwFramerStartResult::will_mark_ready() -> Self
+pub impl Show for NwFramerStartResult
+pub impl @Objc2Runtime.CEnum for NwFramerStartResult
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct NwInterfaceRadioType(UInt32)
+pub fn NwInterfaceRadioType::cell_cdma() -> Self
+pub fn NwInterfaceRadioType::cell_endc_mmw() -> Self
+pub fn NwInterfaceRadioType::cell_endc_sub6() -> Self
+pub fn NwInterfaceRadioType::cell_evdo() -> Self
+pub fn NwInterfaceRadioType::cell_gsm() -> Self
+pub fn NwInterfaceRadioType::cell_lte() -> Self
+pub fn NwInterfaceRadioType::cell_nr_sa_mmw() -> Self
+pub fn NwInterfaceRadioType::cell_nr_sa_sub6() -> Self
+pub fn NwInterfaceRadioType::cell_wcdma() -> Self
+pub fn NwInterfaceRadioType::compare(Self, Self) -> Int32
+pub fn NwInterfaceRadioType::equal(Self, Self) -> Bool
+pub fn NwInterfaceRadioType::from_raw(Int64) -> Self
+pub fn NwInterfaceRadioType::hash(Self) -> Int32
+pub fn NwInterfaceRadioType::hash_combine(Self, Hasher) -> Unit
+pub fn NwInterfaceRadioType::not_equal(Self, Self) -> Bool
+pub fn NwInterfaceRadioType::op_ge(Self, Self) -> Bool
+pub fn NwInterfaceRadioType::op_gt(Self, Self) -> Bool
+pub fn NwInterfaceRadioType::op_le(Self, Self) -> Bool
+pub fn NwInterfaceRadioType::op_lt(Self, Self) -> Bool
+pub fn NwInterfaceRadioType::output(Self, &Logger) -> Unit
+pub fn NwInterfaceRadioType::to_raw(Self) -> Int64
+pub fn NwInterfaceRadioType::to_repr(Self) -> @debug.Repr
+pub fn NwInterfaceRadioType::to_string(Self) -> String
+pub fn NwInterfaceRadioType::unknown() -> Self
+pub fn NwInterfaceRadioType::wifi_a() -> Self
+pub fn NwInterfaceRadioType::wifi_ac() -> Self
+pub fn NwInterfaceRadioType::wifi_ax() -> Self
+pub fn NwInterfaceRadioType::wifi_b() -> Self
+pub fn NwInterfaceRadioType::wifi_g() -> Self
+pub fn NwInterfaceRadioType::wifi_n() -> Self
+pub impl Show for NwInterfaceRadioType
+pub impl @Objc2Runtime.CEnum for NwInterfaceRadioType
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct NwInterfaceType(UInt32)
+pub fn NwInterfaceType::cellular() -> Self
+pub fn NwInterfaceType::compare(Self, Self) -> Int32
+pub fn NwInterfaceType::equal(Self, Self) -> Bool
+pub fn NwInterfaceType::from_raw(Int64) -> Self
+pub fn NwInterfaceType::hash(Self) -> Int32
+pub fn NwInterfaceType::hash_combine(Self, Hasher) -> Unit
+pub fn NwInterfaceType::loopback() -> Self
+pub fn NwInterfaceType::not_equal(Self, Self) -> Bool
+pub fn NwInterfaceType::op_ge(Self, Self) -> Bool
+pub fn NwInterfaceType::op_gt(Self, Self) -> Bool
+pub fn NwInterfaceType::op_le(Self, Self) -> Bool
+pub fn NwInterfaceType::op_lt(Self, Self) -> Bool
+pub fn NwInterfaceType::other() -> Self
+pub fn NwInterfaceType::output(Self, &Logger) -> Unit
+pub fn NwInterfaceType::to_raw(Self) -> Int64
+pub fn NwInterfaceType::to_repr(Self) -> @debug.Repr
+pub fn NwInterfaceType::to_string(Self) -> String
+pub fn NwInterfaceType::wifi() -> Self
+pub fn NwInterfaceType::wired() -> Self
+pub impl Show for NwInterfaceType
+pub impl @Objc2Runtime.CEnum for NwInterfaceType
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct NwIpEcnFlag(UInt32)
+pub fn NwIpEcnFlag::ce() -> Self
+pub fn NwIpEcnFlag::compare(Self, Self) -> Int32
+pub fn NwIpEcnFlag::ect_0() -> Self
+pub fn NwIpEcnFlag::ect_1() -> Self
+pub fn NwIpEcnFlag::equal(Self, Self) -> Bool
+pub fn NwIpEcnFlag::from_raw(Int64) -> Self
+pub fn NwIpEcnFlag::hash(Self) -> Int32
+pub fn NwIpEcnFlag::hash_combine(Self, Hasher) -> Unit
+pub fn NwIpEcnFlag::non_ect() -> Self
+pub fn NwIpEcnFlag::not_equal(Self, Self) -> Bool
+pub fn NwIpEcnFlag::op_ge(Self, Self) -> Bool
+pub fn NwIpEcnFlag::op_gt(Self, Self) -> Bool
+pub fn NwIpEcnFlag::op_le(Self, Self) -> Bool
+pub fn NwIpEcnFlag::op_lt(Self, Self) -> Bool
+pub fn NwIpEcnFlag::output(Self, &Logger) -> Unit
+pub fn NwIpEcnFlag::to_raw(Self) -> Int64
+pub fn NwIpEcnFlag::to_repr(Self) -> @debug.Repr
+pub fn NwIpEcnFlag::to_string(Self) -> String
+pub impl Show for NwIpEcnFlag
+pub impl @Objc2Runtime.CEnum for NwIpEcnFlag
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct NwIpLocalAddressPreference(UInt32)
+pub fn NwIpLocalAddressPreference::compare(Self, Self) -> Int32
+pub fn NwIpLocalAddressPreference::default() -> Self
+pub fn NwIpLocalAddressPreference::equal(Self, Self) -> Bool
+pub fn NwIpLocalAddressPreference::from_raw(Int64) -> Self
+pub fn NwIpLocalAddressPreference::hash(Self) -> Int32
+pub fn NwIpLocalAddressPreference::hash_combine(Self, Hasher) -> Unit
+pub fn NwIpLocalAddressPreference::not_equal(Self, Self) -> Bool
+pub fn NwIpLocalAddressPreference::op_ge(Self, Self) -> Bool
+pub fn NwIpLocalAddressPreference::op_gt(Self, Self) -> Bool
+pub fn NwIpLocalAddressPreference::op_le(Self, Self) -> Bool
+pub fn NwIpLocalAddressPreference::op_lt(Self, Self) -> Bool
+pub fn NwIpLocalAddressPreference::output(Self, &Logger) -> Unit
+pub fn NwIpLocalAddressPreference::stable() -> Self
+pub fn NwIpLocalAddressPreference::temporary() -> Self
+pub fn NwIpLocalAddressPreference::to_raw(Self) -> Int64
+pub fn NwIpLocalAddressPreference::to_repr(Self) -> @debug.Repr
+pub fn NwIpLocalAddressPreference::to_string(Self) -> String
+pub impl Show for NwIpLocalAddressPreference
+pub impl @Objc2Runtime.CEnum for NwIpLocalAddressPreference
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct NwIpVersion(UInt32)
+pub fn NwIpVersion::any() -> Self
+pub fn NwIpVersion::compare(Self, Self) -> Int32
+pub fn NwIpVersion::equal(Self, Self) -> Bool
+pub fn NwIpVersion::from_raw(Int64) -> Self
+pub fn NwIpVersion::hash(Self) -> Int32
+pub fn NwIpVersion::hash_combine(Self, Hasher) -> Unit
+pub fn NwIpVersion::not_equal(Self, Self) -> Bool
+pub fn NwIpVersion::nw_ip_version_4() -> Self
+pub fn NwIpVersion::nw_ip_version_6() -> Self
+pub fn NwIpVersion::op_ge(Self, Self) -> Bool
+pub fn NwIpVersion::op_gt(Self, Self) -> Bool
+pub fn NwIpVersion::op_le(Self, Self) -> Bool
+pub fn NwIpVersion::op_lt(Self, Self) -> Bool
+pub fn NwIpVersion::output(Self, &Logger) -> Unit
+pub fn NwIpVersion::to_raw(Self) -> Int64
+pub fn NwIpVersion::to_repr(Self) -> @debug.Repr
+pub fn NwIpVersion::to_string(Self) -> String
+pub impl Show for NwIpVersion
+pub impl @Objc2Runtime.CEnum for NwIpVersion
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct NwListenerState(UInt32)
+pub fn NwListenerState::cancelled() -> Self
+pub fn NwListenerState::compare(Self, Self) -> Int32
+pub fn NwListenerState::equal(Self, Self) -> Bool
+pub fn NwListenerState::failed() -> Self
+pub fn NwListenerState::from_raw(Int64) -> Self
+pub fn NwListenerState::hash(Self) -> Int32
+pub fn NwListenerState::hash_combine(Self, Hasher) -> Unit
+pub fn NwListenerState::invalid() -> Self
+pub fn NwListenerState::not_equal(Self, Self) -> Bool
+pub fn NwListenerState::op_ge(Self, Self) -> Bool
+pub fn NwListenerState::op_gt(Self, Self) -> Bool
+pub fn NwListenerState::op_le(Self, Self) -> Bool
+pub fn NwListenerState::op_lt(Self, Self) -> Bool
+pub fn NwListenerState::output(Self, &Logger) -> Unit
+pub fn NwListenerState::ready() -> Self
+pub fn NwListenerState::to_raw(Self) -> Int64
+pub fn NwListenerState::to_repr(Self) -> @debug.Repr
+pub fn NwListenerState::to_string(Self) -> String
+pub fn NwListenerState::waiting() -> Self
+pub impl Show for NwListenerState
+pub impl @Objc2Runtime.CEnum for NwListenerState
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct NwMultipathService(UInt32)
+pub fn NwMultipathService::aggregate() -> Self
+pub fn NwMultipathService::compare(Self, Self) -> Int32
+pub fn NwMultipathService::disabled() -> Self
+pub fn NwMultipathService::equal(Self, Self) -> Bool
+pub fn NwMultipathService::from_raw(Int64) -> Self
+pub fn NwMultipathService::handover() -> Self
+pub fn NwMultipathService::hash(Self) -> Int32
+pub fn NwMultipathService::hash_combine(Self, Hasher) -> Unit
+pub fn NwMultipathService::interactive() -> Self
+pub fn NwMultipathService::not_equal(Self, Self) -> Bool
+pub fn NwMultipathService::op_ge(Self, Self) -> Bool
+pub fn NwMultipathService::op_gt(Self, Self) -> Bool
+pub fn NwMultipathService::op_le(Self, Self) -> Bool
+pub fn NwMultipathService::op_lt(Self, Self) -> Bool
+pub fn NwMultipathService::output(Self, &Logger) -> Unit
+pub fn NwMultipathService::to_raw(Self) -> Int64
+pub fn NwMultipathService::to_repr(Self) -> @debug.Repr
+pub fn NwMultipathService::to_string(Self) -> String
+pub impl Show for NwMultipathService
+pub impl @Objc2Runtime.CEnum for NwMultipathService
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct NwMultipathVersion(Int32)
+pub fn NwMultipathVersion::compare(Self, Self) -> Int32
+pub fn NwMultipathVersion::equal(Self, Self) -> Bool
+pub fn NwMultipathVersion::from_raw(Int64) -> Self
+pub fn NwMultipathVersion::hash(Self) -> Int32
+pub fn NwMultipathVersion::hash_combine(Self, Hasher) -> Unit
+pub fn NwMultipathVersion::not_equal(Self, Self) -> Bool
+pub fn NwMultipathVersion::nw_multipath_version_0() -> Self
+pub fn NwMultipathVersion::nw_multipath_version_1() -> Self
+pub fn NwMultipathVersion::op_ge(Self, Self) -> Bool
+pub fn NwMultipathVersion::op_gt(Self, Self) -> Bool
+pub fn NwMultipathVersion::op_le(Self, Self) -> Bool
+pub fn NwMultipathVersion::op_lt(Self, Self) -> Bool
+pub fn NwMultipathVersion::output(Self, &Logger) -> Unit
+pub fn NwMultipathVersion::to_raw(Self) -> Int64
+pub fn NwMultipathVersion::to_repr(Self) -> @debug.Repr
+pub fn NwMultipathVersion::to_string(Self) -> String
+pub fn NwMultipathVersion::unspecified() -> Self
+pub impl Show for NwMultipathVersion
+pub impl @Objc2Runtime.CEnum for NwMultipathVersion
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct NwParametersExpiredDnsBehavior(UInt32)
+pub fn NwParametersExpiredDnsBehavior::allow() -> Self
+pub fn NwParametersExpiredDnsBehavior::compare(Self, Self) -> Int32
+pub fn NwParametersExpiredDnsBehavior::default() -> Self
+pub fn NwParametersExpiredDnsBehavior::equal(Self, Self) -> Bool
+pub fn NwParametersExpiredDnsBehavior::from_raw(Int64) -> Self
+pub fn NwParametersExpiredDnsBehavior::hash(Self) -> Int32
+pub fn NwParametersExpiredDnsBehavior::hash_combine(Self, Hasher) -> Unit
+pub fn NwParametersExpiredDnsBehavior::not_equal(Self, Self) -> Bool
+pub fn NwParametersExpiredDnsBehavior::op_ge(Self, Self) -> Bool
+pub fn NwParametersExpiredDnsBehavior::op_gt(Self, Self) -> Bool
+pub fn NwParametersExpiredDnsBehavior::op_le(Self, Self) -> Bool
+pub fn NwParametersExpiredDnsBehavior::op_lt(Self, Self) -> Bool
+pub fn NwParametersExpiredDnsBehavior::output(Self, &Logger) -> Unit
+pub fn NwParametersExpiredDnsBehavior::persistent() -> Self
+pub fn NwParametersExpiredDnsBehavior::prohibit() -> Self
+pub fn NwParametersExpiredDnsBehavior::to_raw(Self) -> Int64
+pub fn NwParametersExpiredDnsBehavior::to_repr(Self) -> @debug.Repr
+pub fn NwParametersExpiredDnsBehavior::to_string(Self) -> String
+pub impl Show for NwParametersExpiredDnsBehavior
+pub impl @Objc2Runtime.CEnum for NwParametersExpiredDnsBehavior
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct NwPathStatus(UInt32)
+pub fn NwPathStatus::compare(Self, Self) -> Int32
+pub fn NwPathStatus::equal(Self, Self) -> Bool
+pub fn NwPathStatus::from_raw(Int64) -> Self
+pub fn NwPathStatus::hash(Self) -> Int32
+pub fn NwPathStatus::hash_combine(Self, Hasher) -> Unit
+pub fn NwPathStatus::invalid() -> Self
+pub fn NwPathStatus::not_equal(Self, Self) -> Bool
+pub fn NwPathStatus::op_ge(Self, Self) -> Bool
+pub fn NwPathStatus::op_gt(Self, Self) -> Bool
+pub fn NwPathStatus::op_le(Self, Self) -> Bool
+pub fn NwPathStatus::op_lt(Self, Self) -> Bool
+pub fn NwPathStatus::output(Self, &Logger) -> Unit
+pub fn NwPathStatus::satisfiable() -> Self
+pub fn NwPathStatus::satisfied() -> Self
+pub fn NwPathStatus::to_raw(Self) -> Int64
+pub fn NwPathStatus::to_repr(Self) -> @debug.Repr
+pub fn NwPathStatus::to_string(Self) -> String
+pub fn NwPathStatus::unsatisfied() -> Self
+pub impl Show for NwPathStatus
+pub impl @Objc2Runtime.CEnum for NwPathStatus
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct NwPathUnsatisfiedReason(UInt32)
+pub fn NwPathUnsatisfiedReason::cellular_denied() -> Self
+pub fn NwPathUnsatisfiedReason::compare(Self, Self) -> Int32
+pub fn NwPathUnsatisfiedReason::equal(Self, Self) -> Bool
+pub fn NwPathUnsatisfiedReason::from_raw(Int64) -> Self
+pub fn NwPathUnsatisfiedReason::hash(Self) -> Int32
+pub fn NwPathUnsatisfiedReason::hash_combine(Self, Hasher) -> Unit
+pub fn NwPathUnsatisfiedReason::local_network_denied() -> Self
+pub fn NwPathUnsatisfiedReason::not_available() -> Self
+pub fn NwPathUnsatisfiedReason::not_equal(Self, Self) -> Bool
+pub fn NwPathUnsatisfiedReason::op_ge(Self, Self) -> Bool
+pub fn NwPathUnsatisfiedReason::op_gt(Self, Self) -> Bool
+pub fn NwPathUnsatisfiedReason::op_le(Self, Self) -> Bool
+pub fn NwPathUnsatisfiedReason::op_lt(Self, Self) -> Bool
+pub fn NwPathUnsatisfiedReason::output(Self, &Logger) -> Unit
+pub fn NwPathUnsatisfiedReason::to_raw(Self) -> Int64
+pub fn NwPathUnsatisfiedReason::to_repr(Self) -> @debug.Repr
+pub fn NwPathUnsatisfiedReason::to_string(Self) -> String
+pub fn NwPathUnsatisfiedReason::vpn_inactive() -> Self
+pub fn NwPathUnsatisfiedReason::wifi_denied() -> Self
+pub impl Show for NwPathUnsatisfiedReason
+pub impl @Objc2Runtime.CEnum for NwPathUnsatisfiedReason
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct NwQuicStreamType(UInt32)
+pub fn NwQuicStreamType::bidirectional() -> Self
+pub fn NwQuicStreamType::compare(Self, Self) -> Int32
+pub fn NwQuicStreamType::datagram() -> Self
+pub fn NwQuicStreamType::equal(Self, Self) -> Bool
+pub fn NwQuicStreamType::from_raw(Int64) -> Self
+pub fn NwQuicStreamType::hash(Self) -> Int32
+pub fn NwQuicStreamType::hash_combine(Self, Hasher) -> Unit
+pub fn NwQuicStreamType::not_equal(Self, Self) -> Bool
+pub fn NwQuicStreamType::op_ge(Self, Self) -> Bool
+pub fn NwQuicStreamType::op_gt(Self, Self) -> Bool
+pub fn NwQuicStreamType::op_le(Self, Self) -> Bool
+pub fn NwQuicStreamType::op_lt(Self, Self) -> Bool
+pub fn NwQuicStreamType::output(Self, &Logger) -> Unit
+pub fn NwQuicStreamType::to_raw(Self) -> Int64
+pub fn NwQuicStreamType::to_repr(Self) -> @debug.Repr
+pub fn NwQuicStreamType::to_string(Self) -> String
+pub fn NwQuicStreamType::unidirectional() -> Self
+pub fn NwQuicStreamType::unknown() -> Self
+pub impl Show for NwQuicStreamType
+pub impl @Objc2Runtime.CEnum for NwQuicStreamType
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct NwReportResolutionProtocol(UInt32)
+pub fn NwReportResolutionProtocol::compare(Self, Self) -> Int32
+pub fn NwReportResolutionProtocol::equal(Self, Self) -> Bool
+pub fn NwReportResolutionProtocol::from_raw(Int64) -> Self
+pub fn NwReportResolutionProtocol::hash(Self) -> Int32
+pub fn NwReportResolutionProtocol::hash_combine(Self, Hasher) -> Unit
+pub fn NwReportResolutionProtocol::https() -> Self
+pub fn NwReportResolutionProtocol::not_equal(Self, Self) -> Bool
+pub fn NwReportResolutionProtocol::op_ge(Self, Self) -> Bool
+pub fn NwReportResolutionProtocol::op_gt(Self, Self) -> Bool
+pub fn NwReportResolutionProtocol::op_le(Self, Self) -> Bool
+pub fn NwReportResolutionProtocol::op_lt(Self, Self) -> Bool
+pub fn NwReportResolutionProtocol::output(Self, &Logger) -> Unit
+pub fn NwReportResolutionProtocol::tcp() -> Self
+pub fn NwReportResolutionProtocol::tls() -> Self
+pub fn NwReportResolutionProtocol::to_raw(Self) -> Int64
+pub fn NwReportResolutionProtocol::to_repr(Self) -> @debug.Repr
+pub fn NwReportResolutionProtocol::to_string(Self) -> String
+pub fn NwReportResolutionProtocol::udp() -> Self
+pub fn NwReportResolutionProtocol::unknown() -> Self
+pub impl Show for NwReportResolutionProtocol
+pub impl @Objc2Runtime.CEnum for NwReportResolutionProtocol
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct NwReportResolutionSource(UInt32)
+pub fn NwReportResolutionSource::cache() -> Self
+pub fn NwReportResolutionSource::compare(Self, Self) -> Int32
+pub fn NwReportResolutionSource::equal(Self, Self) -> Bool
+pub fn NwReportResolutionSource::expired_cache() -> Self
+pub fn NwReportResolutionSource::from_raw(Int64) -> Self
+pub fn NwReportResolutionSource::hash(Self) -> Int32
+pub fn NwReportResolutionSource::hash_combine(Self, Hasher) -> Unit
+pub fn NwReportResolutionSource::not_equal(Self, Self) -> Bool
+pub fn NwReportResolutionSource::op_ge(Self, Self) -> Bool
+pub fn NwReportResolutionSource::op_gt(Self, Self) -> Bool
+pub fn NwReportResolutionSource::op_le(Self, Self) -> Bool
+pub fn NwReportResolutionSource::op_lt(Self, Self) -> Bool
+pub fn NwReportResolutionSource::output(Self, &Logger) -> Unit
+pub fn NwReportResolutionSource::query() -> Self
+pub fn NwReportResolutionSource::to_raw(Self) -> Int64
+pub fn NwReportResolutionSource::to_repr(Self) -> @debug.Repr
+pub fn NwReportResolutionSource::to_string(Self) -> String
+pub impl Show for NwReportResolutionSource
+pub impl @Objc2Runtime.CEnum for NwReportResolutionSource
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct NwServiceClass(UInt32)
+pub fn NwServiceClass::background() -> Self
+pub fn NwServiceClass::best_effort() -> Self
+pub fn NwServiceClass::compare(Self, Self) -> Int32
+pub fn NwServiceClass::equal(Self, Self) -> Bool
+pub fn NwServiceClass::from_raw(Int64) -> Self
+pub fn NwServiceClass::hash(Self) -> Int32
+pub fn NwServiceClass::hash_combine(Self, Hasher) -> Unit
+pub fn NwServiceClass::interactive_video() -> Self
+pub fn NwServiceClass::interactive_voice() -> Self
+pub fn NwServiceClass::not_equal(Self, Self) -> Bool
+pub fn NwServiceClass::op_ge(Self, Self) -> Bool
+pub fn NwServiceClass::op_gt(Self, Self) -> Bool
+pub fn NwServiceClass::op_le(Self, Self) -> Bool
+pub fn NwServiceClass::op_lt(Self, Self) -> Bool
+pub fn NwServiceClass::output(Self, &Logger) -> Unit
+pub fn NwServiceClass::responsive_data() -> Self
+pub fn NwServiceClass::signaling() -> Self
+pub fn NwServiceClass::to_raw(Self) -> Int64
+pub fn NwServiceClass::to_repr(Self) -> @debug.Repr
+pub fn NwServiceClass::to_string(Self) -> String
+pub impl Show for NwServiceClass
+pub impl @Objc2Runtime.CEnum for NwServiceClass
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct NwTxtRecordFindKey(UInt32)
+pub fn NwTxtRecordFindKey::compare(Self, Self) -> Int32
+pub fn NwTxtRecordFindKey::empty_value() -> Self
+pub fn NwTxtRecordFindKey::equal(Self, Self) -> Bool
+pub fn NwTxtRecordFindKey::from_raw(Int64) -> Self
+pub fn NwTxtRecordFindKey::hash(Self) -> Int32
+pub fn NwTxtRecordFindKey::hash_combine(Self, Hasher) -> Unit
+pub fn NwTxtRecordFindKey::invalid() -> Self
+pub fn NwTxtRecordFindKey::no_value() -> Self
+pub fn NwTxtRecordFindKey::non_empty_value() -> Self
+pub fn NwTxtRecordFindKey::not_equal(Self, Self) -> Bool
+pub fn NwTxtRecordFindKey::not_present() -> Self
+pub fn NwTxtRecordFindKey::op_ge(Self, Self) -> Bool
+pub fn NwTxtRecordFindKey::op_gt(Self, Self) -> Bool
+pub fn NwTxtRecordFindKey::op_le(Self, Self) -> Bool
+pub fn NwTxtRecordFindKey::op_lt(Self, Self) -> Bool
+pub fn NwTxtRecordFindKey::output(Self, &Logger) -> Unit
+pub fn NwTxtRecordFindKey::to_raw(Self) -> Int64
+pub fn NwTxtRecordFindKey::to_repr(Self) -> @debug.Repr
+pub fn NwTxtRecordFindKey::to_string(Self) -> String
+pub impl Show for NwTxtRecordFindKey
+pub impl @Objc2Runtime.CEnum for NwTxtRecordFindKey
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct NwWsCloseCode(UInt32)
+pub fn NwWsCloseCode::abnormal_closure() -> Self
+pub fn NwWsCloseCode::compare(Self, Self) -> Int32
+pub fn NwWsCloseCode::equal(Self, Self) -> Bool
+pub fn NwWsCloseCode::from_raw(Int64) -> Self
+pub fn NwWsCloseCode::going_away() -> Self
+pub fn NwWsCloseCode::hash(Self) -> Int32
+pub fn NwWsCloseCode::hash_combine(Self, Hasher) -> Unit
+pub fn NwWsCloseCode::internal_server_error() -> Self
+pub fn NwWsCloseCode::invalid_frame_payload_data() -> Self
+pub fn NwWsCloseCode::mandatory_extension() -> Self
+pub fn NwWsCloseCode::message_too_big() -> Self
+pub fn NwWsCloseCode::no_status_received() -> Self
+pub fn NwWsCloseCode::normal_closure() -> Self
+pub fn NwWsCloseCode::not_equal(Self, Self) -> Bool
+pub fn NwWsCloseCode::op_ge(Self, Self) -> Bool
+pub fn NwWsCloseCode::op_gt(Self, Self) -> Bool
+pub fn NwWsCloseCode::op_le(Self, Self) -> Bool
+pub fn NwWsCloseCode::op_lt(Self, Self) -> Bool
+pub fn NwWsCloseCode::output(Self, &Logger) -> Unit
+pub fn NwWsCloseCode::policy_violation() -> Self
+pub fn NwWsCloseCode::protocol_error() -> Self
+pub fn NwWsCloseCode::tls_handshake() -> Self
+pub fn NwWsCloseCode::to_raw(Self) -> Int64
+pub fn NwWsCloseCode::to_repr(Self) -> @debug.Repr
+pub fn NwWsCloseCode::to_string(Self) -> String
+pub fn NwWsCloseCode::unsupported_data() -> Self
+pub impl Show for NwWsCloseCode
+pub impl @Objc2Runtime.CEnum for NwWsCloseCode
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct NwWsOpcode(Int32)
+pub fn NwWsOpcode::binary() -> Self
+pub fn NwWsOpcode::close() -> Self
+pub fn NwWsOpcode::compare(Self, Self) -> Int32
+pub fn NwWsOpcode::cont() -> Self
+pub fn NwWsOpcode::equal(Self, Self) -> Bool
+pub fn NwWsOpcode::from_raw(Int64) -> Self
+pub fn NwWsOpcode::hash(Self) -> Int32
+pub fn NwWsOpcode::hash_combine(Self, Hasher) -> Unit
+pub fn NwWsOpcode::invalid() -> Self
+pub fn NwWsOpcode::not_equal(Self, Self) -> Bool
+pub fn NwWsOpcode::op_ge(Self, Self) -> Bool
+pub fn NwWsOpcode::op_gt(Self, Self) -> Bool
+pub fn NwWsOpcode::op_le(Self, Self) -> Bool
+pub fn NwWsOpcode::op_lt(Self, Self) -> Bool
+pub fn NwWsOpcode::output(Self, &Logger) -> Unit
+pub fn NwWsOpcode::ping() -> Self
+pub fn NwWsOpcode::pong() -> Self
+pub fn NwWsOpcode::text() -> Self
+pub fn NwWsOpcode::to_raw(Self) -> Int64
+pub fn NwWsOpcode::to_repr(Self) -> @debug.Repr
+pub fn NwWsOpcode::to_string(Self) -> String
+pub impl Show for NwWsOpcode
+pub impl @Objc2Runtime.CEnum for NwWsOpcode
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct NwWsResponseStatus(UInt32)
+pub fn NwWsResponseStatus::accept() -> Self
+pub fn NwWsResponseStatus::compare(Self, Self) -> Int32
+pub fn NwWsResponseStatus::equal(Self, Self) -> Bool
+pub fn NwWsResponseStatus::from_raw(Int64) -> Self
+pub fn NwWsResponseStatus::hash(Self) -> Int32
+pub fn NwWsResponseStatus::hash_combine(Self, Hasher) -> Unit
+pub fn NwWsResponseStatus::invalid() -> Self
+pub fn NwWsResponseStatus::not_equal(Self, Self) -> Bool
+pub fn NwWsResponseStatus::op_ge(Self, Self) -> Bool
+pub fn NwWsResponseStatus::op_gt(Self, Self) -> Bool
+pub fn NwWsResponseStatus::op_le(Self, Self) -> Bool
+pub fn NwWsResponseStatus::op_lt(Self, Self) -> Bool
+pub fn NwWsResponseStatus::output(Self, &Logger) -> Unit
+pub fn NwWsResponseStatus::reject() -> Self
+pub fn NwWsResponseStatus::to_raw(Self) -> Int64
+pub fn NwWsResponseStatus::to_repr(Self) -> @debug.Repr
+pub fn NwWsResponseStatus::to_string(Self) -> String
+pub impl Show for NwWsResponseStatus
+pub impl @Objc2Runtime.CEnum for NwWsResponseStatus
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct NwWsVersion(UInt32)
+pub fn NwWsVersion::compare(Self, Self) -> Int32
+pub fn NwWsVersion::equal(Self, Self) -> Bool
+pub fn NwWsVersion::from_raw(Int64) -> Self
+pub fn NwWsVersion::hash(Self) -> Int32
+pub fn NwWsVersion::hash_combine(Self, Hasher) -> Unit
+pub fn NwWsVersion::invalid() -> Self
+pub fn NwWsVersion::not_equal(Self, Self) -> Bool
+pub fn NwWsVersion::nw_ws_version_13() -> Self
+pub fn NwWsVersion::op_ge(Self, Self) -> Bool
+pub fn NwWsVersion::op_gt(Self, Self) -> Bool
+pub fn NwWsVersion::op_le(Self, Self) -> Bool
+pub fn NwWsVersion::op_lt(Self, Self) -> Bool
+pub fn NwWsVersion::output(Self, &Logger) -> Unit
+pub fn NwWsVersion::to_raw(Self) -> Int64
+pub fn NwWsVersion::to_repr(Self) -> @debug.Repr
+pub fn NwWsVersion::to_string(Self) -> String
+pub impl Show for NwWsVersion
+pub impl @Objc2Runtime.CEnum for NwWsVersion
 
 // Type aliases
 pub using @Objc2Runtime {type CFType}

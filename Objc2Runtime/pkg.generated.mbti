@@ -22,6 +22,8 @@ pub fn adopt_aclpermset(AclPermset) -> AclPermset?
 
 pub fn adopt_audioserverplugindriver(AudioServerPlugInDriver) -> AudioServerPlugInDriver?
 
+pub fn adopt_audittoken(AuditToken) -> AuditToken?
+
 pub fn adopt_block(NullableObject) -> Block?
 
 pub fn adopt_cfpropertylist(CFPropertyList) -> CFPropertyList?
@@ -74,9 +76,29 @@ pub fn adopt_cssmtpverifycontextresultptr(CSSMTPVERIFYCONTEXTRESULTPTR) -> CSSMT
 
 pub fn adopt_cssmtuplegroupptr(CSSMTUPLEGROUPPTR) -> CSSMTUPLEGROUPPTR?
 
+pub fn adopt_cupsarray(CupsArray) -> CupsArray?
+
+pub fn adopt_cupsdest(CupsDest) -> CupsDest?
+
+pub fn adopt_cupsdinfo(CupsDinfo) -> CupsDinfo?
+
+pub fn adopt_cupsfile(CupsFile) -> CupsFile?
+
+pub fn adopt_cupsjob(CupsJob) -> CupsJob?
+
+pub fn adopt_cupsoption(CupsOption) -> CupsOption?
+
+pub fn adopt_cupsraster(CupsRaster) -> CupsRaster?
+
 pub fn adopt_dispatchsourcetype(DispatchSourceType) -> DispatchSourceType?
 
 pub fn adopt_dyldkernelimageinfoarray(DyldKernelImageInfoArray) -> DyldKernelImageInfoArray?
+
+pub fn adopt_esclient(EsClient) -> EsClient?
+
+pub fn adopt_esmutedpaths(EsMutedPaths) -> EsMutedPaths?
+
+pub fn adopt_esmutedprocesses(EsMutedProcesses) -> EsMutedProcesses?
 
 pub fn adopt_exception(NullableObject) -> Exception?
 
@@ -100,9 +122,17 @@ pub fn adopt_gssoidset(GssOIDSet) -> GssOIDSet?
 
 pub fn adopt_hashinfobucketarray(HashInfoBucketArray) -> HashInfoBucketArray?
 
+pub fn adopt_http(Http) -> Http?
+
+pub fn adopt_hvvcpuexit(HvVcpuExit) -> HvVcpuExit?
+
 pub fn adopt_ipcinfonamearray(IpcInfoNameArray) -> IpcInfoNameArray?
 
 pub fn adopt_ipcinfotreenamearray(IpcInfoTreeNameArray) -> IpcInfoTreeNameArray?
+
+pub fn adopt_ipp(Ipp) -> Ipp?
+
+pub fn adopt_ippattribute(IppAttribute) -> IppAttribute?
 
 pub fn adopt_launchdata(LaunchData) -> LaunchData?
 
@@ -113,6 +143,8 @@ pub fn adopt_machmemoryinfoarray(MachMemoryInfoArray) -> MachMemoryInfoArray?
 pub fn adopt_machzoneinfoarray(MachZoneInfoArray) -> MachZoneInfoArray?
 
 pub fn adopt_machzonenamearray(MachZoneNameArray) -> MachZoneNameArray?
+
+pub fn adopt_malloczone(MallocZone) -> MallocZone?
 
 pub fn adopt_mididriver(MIDIDriver) -> MIDIDriver?
 
@@ -1016,6 +1048,8 @@ pub fn null_aclpermset() -> AclPermset
 
 pub fn null_audioserverplugindriver() -> AudioServerPlugInDriver
 
+pub fn null_audittoken() -> AuditToken
+
 pub fn null_cfpropertylist() -> CFPropertyList
 
 pub fn null_cftype() -> CFType
@@ -1064,9 +1098,29 @@ pub fn null_cssmtpverifycontextresultptr() -> CSSMTPVERIFYCONTEXTRESULTPTR
 
 pub fn null_cssmtuplegroupptr() -> CSSMTUPLEGROUPPTR
 
+pub fn null_cupsarray() -> CupsArray
+
+pub fn null_cupsdest() -> CupsDest
+
+pub fn null_cupsdinfo() -> CupsDinfo
+
+pub fn null_cupsfile() -> CupsFile
+
+pub fn null_cupsjob() -> CupsJob
+
+pub fn null_cupsoption() -> CupsOption
+
+pub fn null_cupsraster() -> CupsRaster
+
 pub fn null_dispatchsourcetype() -> DispatchSourceType
 
 pub fn null_dyldkernelimageinfoarray() -> DyldKernelImageInfoArray
+
+pub fn null_esclient() -> EsClient
+
+pub fn null_esmutedpaths() -> EsMutedPaths
+
+pub fn null_esmutedprocesses() -> EsMutedProcesses
 
 pub fn null_ffdhidden() -> FFDHIDDEN
 
@@ -1086,9 +1140,17 @@ pub fn null_gssoidset() -> GssOIDSet
 
 pub fn null_hashinfobucketarray() -> HashInfoBucketArray
 
+pub fn null_http() -> Http
+
+pub fn null_hvvcpuexit() -> HvVcpuExit
+
 pub fn null_ipcinfonamearray() -> IpcInfoNameArray
 
 pub fn null_ipcinfotreenamearray() -> IpcInfoTreeNameArray
+
+pub fn null_ipp() -> Ipp
+
+pub fn null_ippattribute() -> IppAttribute
 
 pub fn null_launchdata() -> LaunchData
 
@@ -1099,6 +1161,8 @@ pub fn null_machmemoryinfoarray() -> MachMemoryInfoArray
 pub fn null_machzoneinfoarray() -> MachZoneInfoArray
 
 pub fn null_machzonenamearray() -> MachZoneNameArray
+
+pub fn null_malloczone() -> MallocZone
 
 pub fn null_mididriver() -> MIDIDriver
 
@@ -1547,6 +1611,14 @@ pub fn AudioServerPlugInDriver::from_ptr(Ptr) -> Self
 pub fn AudioServerPlugInDriver::not_equal(Self, Self) -> Bool
 pub impl Eq for AudioServerPlugInDriver
 
+#external
+pub type AuditToken
+pub fn AuditToken::as_ptr(Self) -> Ptr
+pub fn AuditToken::equal(Self, Self) -> Bool
+pub fn AuditToken::from_ptr(Ptr) -> Self
+pub fn AuditToken::not_equal(Self, Self) -> Bool
+pub impl Eq for AuditToken
+
 pub struct Bitflags[T] {
   val : Int64
 }
@@ -1940,6 +2012,62 @@ pub fn ComponentInstance::not_equal(Self, Self) -> Bool
 pub impl Eq for ComponentInstance
 
 #external
+pub type CupsArray
+pub fn CupsArray::as_ptr(Self) -> Ptr
+pub fn CupsArray::equal(Self, Self) -> Bool
+pub fn CupsArray::from_ptr(Ptr) -> Self
+pub fn CupsArray::not_equal(Self, Self) -> Bool
+pub impl Eq for CupsArray
+
+#external
+pub type CupsDest
+pub fn CupsDest::as_ptr(Self) -> Ptr
+pub fn CupsDest::equal(Self, Self) -> Bool
+pub fn CupsDest::from_ptr(Ptr) -> Self
+pub fn CupsDest::not_equal(Self, Self) -> Bool
+pub impl Eq for CupsDest
+
+#external
+pub type CupsDinfo
+pub fn CupsDinfo::as_ptr(Self) -> Ptr
+pub fn CupsDinfo::equal(Self, Self) -> Bool
+pub fn CupsDinfo::from_ptr(Ptr) -> Self
+pub fn CupsDinfo::not_equal(Self, Self) -> Bool
+pub impl Eq for CupsDinfo
+
+#external
+pub type CupsFile
+pub fn CupsFile::as_ptr(Self) -> Ptr
+pub fn CupsFile::equal(Self, Self) -> Bool
+pub fn CupsFile::from_ptr(Ptr) -> Self
+pub fn CupsFile::not_equal(Self, Self) -> Bool
+pub impl Eq for CupsFile
+
+#external
+pub type CupsJob
+pub fn CupsJob::as_ptr(Self) -> Ptr
+pub fn CupsJob::equal(Self, Self) -> Bool
+pub fn CupsJob::from_ptr(Ptr) -> Self
+pub fn CupsJob::not_equal(Self, Self) -> Bool
+pub impl Eq for CupsJob
+
+#external
+pub type CupsOption
+pub fn CupsOption::as_ptr(Self) -> Ptr
+pub fn CupsOption::equal(Self, Self) -> Bool
+pub fn CupsOption::from_ptr(Ptr) -> Self
+pub fn CupsOption::not_equal(Self, Self) -> Bool
+pub impl Eq for CupsOption
+
+#external
+pub type CupsRaster
+pub fn CupsRaster::as_ptr(Self) -> Ptr
+pub fn CupsRaster::equal(Self, Self) -> Bool
+pub fn CupsRaster::from_ptr(Ptr) -> Self
+pub fn CupsRaster::not_equal(Self, Self) -> Bool
+pub impl Eq for CupsRaster
+
+#external
 pub type DispatchSourceType
 pub fn DispatchSourceType::as_ptr(Self) -> Ptr
 pub fn DispatchSourceType::equal(Self, Self) -> Bool
@@ -1954,6 +2082,30 @@ pub fn DyldKernelImageInfoArray::equal(Self, Self) -> Bool
 pub fn DyldKernelImageInfoArray::from_ptr(Ptr) -> Self
 pub fn DyldKernelImageInfoArray::not_equal(Self, Self) -> Bool
 pub impl Eq for DyldKernelImageInfoArray
+
+#external
+pub type EsClient
+pub fn EsClient::as_ptr(Self) -> Ptr
+pub fn EsClient::equal(Self, Self) -> Bool
+pub fn EsClient::from_ptr(Ptr) -> Self
+pub fn EsClient::not_equal(Self, Self) -> Bool
+pub impl Eq for EsClient
+
+#external
+pub type EsMutedPaths
+pub fn EsMutedPaths::as_ptr(Self) -> Ptr
+pub fn EsMutedPaths::equal(Self, Self) -> Bool
+pub fn EsMutedPaths::from_ptr(Ptr) -> Self
+pub fn EsMutedPaths::not_equal(Self, Self) -> Bool
+pub impl Eq for EsMutedPaths
+
+#external
+pub type EsMutedProcesses
+pub fn EsMutedProcesses::as_ptr(Self) -> Ptr
+pub fn EsMutedProcesses::equal(Self, Self) -> Bool
+pub fn EsMutedProcesses::from_ptr(Ptr) -> Self
+pub fn EsMutedProcesses::not_equal(Self, Self) -> Bool
+pub impl Eq for EsMutedProcesses
 
 pub type Exception
 pub fn Exception::as_object(Self) -> Object
@@ -2054,6 +2206,22 @@ pub fn HashInfoBucketArray::from_ptr(Ptr) -> Self
 pub fn HashInfoBucketArray::not_equal(Self, Self) -> Bool
 pub impl Eq for HashInfoBucketArray
 
+#external
+pub type Http
+pub fn Http::as_ptr(Self) -> Ptr
+pub fn Http::equal(Self, Self) -> Bool
+pub fn Http::from_ptr(Ptr) -> Self
+pub fn Http::not_equal(Self, Self) -> Bool
+pub impl Eq for Http
+
+#external
+pub type HvVcpuExit
+pub fn HvVcpuExit::as_ptr(Self) -> Ptr
+pub fn HvVcpuExit::equal(Self, Self) -> Bool
+pub fn HvVcpuExit::from_ptr(Ptr) -> Self
+pub fn HvVcpuExit::not_equal(Self, Self) -> Bool
+pub impl Eq for HvVcpuExit
+
 #derive(Eq)
 pub(all) enum ImpSig {
   Void
@@ -2127,6 +2295,22 @@ pub fn IpcInfoTreeNameArray::equal(Self, Self) -> Bool
 pub fn IpcInfoTreeNameArray::from_ptr(Ptr) -> Self
 pub fn IpcInfoTreeNameArray::not_equal(Self, Self) -> Bool
 pub impl Eq for IpcInfoTreeNameArray
+
+#external
+pub type Ipp
+pub fn Ipp::as_ptr(Self) -> Ptr
+pub fn Ipp::equal(Self, Self) -> Bool
+pub fn Ipp::from_ptr(Ptr) -> Self
+pub fn Ipp::not_equal(Self, Self) -> Bool
+pub impl Eq for Ipp
+
+#external
+pub type IppAttribute
+pub fn IppAttribute::as_ptr(Self) -> Ptr
+pub fn IppAttribute::equal(Self, Self) -> Bool
+pub fn IppAttribute::from_ptr(Ptr) -> Self
+pub fn IppAttribute::not_equal(Self, Self) -> Bool
+pub impl Eq for IppAttribute
 
 #external
 pub type LaunchData
@@ -2203,6 +2387,14 @@ pub fn[T : MainThreadOnly] MainThreadMarker::new_instance(Self) -> T?
 pub fn MainThreadMarker::obtain() -> Self?
 pub fn[X] MainThreadMarker::run_on_main((Self) -> X raise?) -> X raise?
 pub async fn[X] MainThreadMarker::run_on_main_async(async (Self) -> X) -> X
+
+#external
+pub type MallocZone
+pub fn MallocZone::as_ptr(Self) -> Ptr
+pub fn MallocZone::equal(Self, Self) -> Bool
+pub fn MallocZone::from_ptr(Ptr) -> Self
+pub fn MallocZone::not_equal(Self, Self) -> Bool
+pub impl Eq for MallocZone
 
 pub struct Methods {
   v0 : Array[SlotUnit]

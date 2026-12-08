@@ -27,10 +27,7 @@ test "nw_endpoint_host DNS hostname, port, and type inspection" {
     @Network.nw_endpoint_host(b"example.com", b"443"),
     "nw_endpoint_host example.com:443",
   )
-  assert_eq(
-    @Network.nw_endpoint_get_type(ep).reinterpret_as_uint(),
-    @Network.nw_endpoint_type_host,
-  )
+  assert_eq(@Network.nw_endpoint_get_type(ep), @Network.NwEndpointType::host())
   assert_eq(@Network.nw_endpoint_get_port(ep), 443)
   assert_eq(@Network.nw_endpoint_hostname(ep), b"example.com")
   assert_eq(@Network.nw_endpoint_hostname_str(ep), "example.com")
@@ -49,10 +46,7 @@ test "nw_endpoint_host DNS hostname, port, and type inspection" {
 test "nw_endpoint_url_of URL parsing, port, and hostname" {
   let url_bytes = b"https://example.com:8443/path"
   let ep = need(@Network.nw_endpoint_url_of(url_bytes), "nw_endpoint_url_of")
-  assert_eq(
-    @Network.nw_endpoint_get_type(ep).reinterpret_as_uint(),
-    @Network.nw_endpoint_type_url,
-  )
+  assert_eq(@Network.nw_endpoint_get_type(ep), @Network.NwEndpointType::url())
   assert_eq(@Network.nw_endpoint_get_port(ep), 8443)
   assert_eq(@Network.nw_endpoint_hostname(ep), b"example.com")
   assert_eq(@Network.nw_endpoint_hostname_str(ep), "example.com")
@@ -77,8 +71,8 @@ test "nw_endpoint_bonjour service fields" {
     "nw_endpoint_bonjour",
   )
   assert_eq(
-    @Network.nw_endpoint_get_type(ep).reinterpret_as_uint(),
-    @Network.nw_endpoint_type_bonjour_service,
+    @Network.nw_endpoint_get_type(ep),
+    @Network.NwEndpointType::bonjour_service(),
   )
   assert_eq(@Network.nw_endpoint_bonjour_name(ep), b"MyService")
   assert_eq(@Network.nw_endpoint_bonjour_type(ep), b"_http._tcp")
@@ -128,11 +122,11 @@ test "nw_path_monitor offline creation and interface filter" {
   let monitor = @Network.nw_path_monitor()
   @Network.nw_path_monitor_prohibit_interface_type(
     monitor,
-    @Network.nw_interface_type_cellular.reinterpret_as_int(),
+    @Network.NwInterfaceType::cellular(),
   )
 
   let wifi_monitor = @Network.nw_path_monitor_for_interface(
-    @Network.nw_interface_type_wifi.reinterpret_as_int(),
+    @Network.NwInterfaceType::wifi(),
   )
   ignore(wifi_monitor)
 }
@@ -323,7 +317,7 @@ test "NWAsyncListener::udp_loopback and NWAsyncConnection::connect_udp datagram 
 ///|
 test "typed NWEndpoint / NWParameters / NWConnection handles offline" {
   let ep = @Network.NWEndpoint::host("example.com", "443")
-  assert_eq(ep.type_().reinterpret_as_uint(), @Network.nw_endpoint_type_host)
+  assert_eq(ep.type_(), @Network.NwEndpointType::host())
   assert_eq(ep.port(), 443)
   assert_eq(ep.hostname(), b"example.com")
   let url = @Network.NWEndpoint::url("https://example.com:8443/p")
@@ -373,7 +367,7 @@ test "typed NWListener / NWConnection: send and receive with main-queue callback
   let received : Ref[Bytes] = Ref(b"")
   let accepted : Array[@Network.NWConnection] = []
   listener.set_state_changed_handler(fn(state, err) {
-    if state.reinterpret_as_uint() == @Network.nw_listener_state_ready {
+    if state == @Network.NwListenerState::ready() {
       ready.val = true
     }
     ignore(err)
@@ -404,7 +398,7 @@ test "typed NWListener / NWConnection: send and receive with main-queue callback
   let client_ready = Ref(false)
   let sent = Ref(false)
   client.set_state_changed_handler(fn(state, err) {
-    if state.reinterpret_as_uint() == @Network.nw_connection_state_ready {
+    if state == @Network.NwConnectionState::ready() {
       client_ready.val = true
     }
     ignore(err)

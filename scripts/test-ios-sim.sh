@@ -117,8 +117,11 @@ for pkg in "${PKGS[@]}"; do
 
   # Resolve the exact artifact directory emitted by `moon test --build-only`
   # so a stale tree from an older `moon` layout is never executed.
-  pkg_test_dir="$(python3 - "${build_out}" <<'PY'
+  # `-p Network` also builds CFNetwork / NetworkExtension / ThreadNetwork:
+  # take the artifact directory named after this package, not the first one.
+  pkg_test_dir="$(python3 - "${build_out}" "${rel_pkg}" <<'PY'
 import json, os, sys
+want = sys.argv[2]
 for line in reversed(sys.argv[1].splitlines()):
     line = line.strip()
     if not line.startswith("{"):
@@ -129,7 +132,9 @@ for line in reversed(sys.argv[1].splitlines()):
         continue
     paths = obj.get("artifacts_path")
     if isinstance(paths, list) and paths:
-        print(os.path.dirname(paths[0]))
+        dirs = [os.path.dirname(p) for p in paths]
+        exact = [d for d in dirs if os.path.basename(d) == os.path.basename(want)]
+        print(exact[0] if exact else dirs[0])
         break
 PY
 )"

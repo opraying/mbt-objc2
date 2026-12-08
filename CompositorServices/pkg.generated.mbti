@@ -2,6 +2,7 @@
 package "opraying/objc2/CompositorServices"
 
 import {
+  "moonbitlang/core/debug",
   "opraying/objc2/Foundation",
   "opraying/objc2/Metal",
   "opraying/objc2/Objc2Runtime",
@@ -96,11 +97,11 @@ pub fn cp_drawable_get_rasterization_rate_map_count(CpDrawable) -> UInt64 raise 
 
 pub fn cp_drawable_get_rasterization_rate_map_count_available() -> Bool
 
-pub fn cp_drawable_get_state(CpDrawable) -> UInt32 raise @Objc2Runtime.CocoaError
+pub fn cp_drawable_get_state(CpDrawable) -> CpDrawableState raise @Objc2Runtime.CocoaError
 
 pub fn cp_drawable_get_state_available() -> Bool
 
-pub fn cp_drawable_get_target(CpDrawable) -> UInt32 raise @Objc2Runtime.CocoaError
+pub fn cp_drawable_get_target(CpDrawable) -> CpDrawableTarget raise @Objc2Runtime.CocoaError
 
 pub fn cp_drawable_get_target_available() -> Bool
 
@@ -166,7 +167,7 @@ pub fn cp_frame_binocular_frustum_matrix(CpFrame, Int32, (Double, Double, Double
 
 pub fn cp_frame_binocular_frustum_matrix_available() -> Bool
 
-pub fn cp_frame_binocular_frustum_matrix_for_drawable_target(CpFrame, UInt32, Int32, (Double, Double, Double, Double), (Double, Double)) -> (Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double) raise @Objc2Runtime.CocoaError
+pub fn cp_frame_binocular_frustum_matrix_for_drawable_target(CpFrame, CpDrawableTarget, Int32, (Double, Double, Double, Double), (Double, Double)) -> (Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double) raise @Objc2Runtime.CocoaError
 
 pub fn cp_frame_binocular_frustum_matrix_for_drawable_target_available() -> Bool
 
@@ -178,7 +179,7 @@ pub fn cp_frame_end_update(CpFrame) -> Unit raise @Objc2Runtime.CocoaError
 
 pub fn cp_frame_end_update_available() -> Bool
 
-pub fn cp_frame_get_drawable_target_view_count(CpFrame, UInt32) -> UInt64 raise @Objc2Runtime.CocoaError
+pub fn cp_frame_get_drawable_target_view_count(CpFrame, CpDrawableTarget) -> UInt64 raise @Objc2Runtime.CocoaError
 
 pub fn cp_frame_get_drawable_target_view_count_available() -> Bool
 
@@ -190,7 +191,7 @@ pub fn cp_frame_monocular_frustum_matrix(CpFrame, Int32, UInt64, (Double, Double
 
 pub fn cp_frame_monocular_frustum_matrix_available() -> Bool
 
-pub fn cp_frame_monocular_frustum_matrix_for_drawable_target(CpFrame, UInt32, Int32, UInt64, (Double, Double, Double, Double), (Double, Double)) -> (Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double) raise @Objc2Runtime.CocoaError
+pub fn cp_frame_monocular_frustum_matrix_for_drawable_target(CpFrame, CpDrawableTarget, Int32, UInt64, (Double, Double, Double, Double), (Double, Double)) -> (Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double) raise @Objc2Runtime.CocoaError
 
 pub fn cp_frame_monocular_frustum_matrix_for_drawable_target_available() -> Bool
 
@@ -244,7 +245,7 @@ pub fn cp_layer_renderer_capabilities_supported_color_format(CP_OBJECT_cp_layer_
 
 pub fn cp_layer_renderer_capabilities_supported_color_format_available() -> Bool
 
-pub fn cp_layer_renderer_capabilities_supported_color_format_with_options(CP_OBJECT_cp_layer_renderer_capabilities, UInt32, UInt64) -> @Metal.MTLPixelFormat raise @Objc2Runtime.CocoaError
+pub fn cp_layer_renderer_capabilities_supported_color_format_with_options(CP_OBJECT_cp_layer_renderer_capabilities, @Objc2Runtime.Bitflags[CpSupportedColorFormatsOptions], UInt64) -> @Metal.MTLPixelFormat raise @Objc2Runtime.CocoaError
 
 pub fn cp_layer_renderer_capabilities_supported_color_format_with_options_available() -> Bool
 
@@ -252,7 +253,7 @@ pub fn cp_layer_renderer_capabilities_supported_color_formats_count(CP_OBJECT_cp
 
 pub fn cp_layer_renderer_capabilities_supported_color_formats_count_available() -> Bool
 
-pub fn cp_layer_renderer_capabilities_supported_color_formats_count_with_options(CP_OBJECT_cp_layer_renderer_capabilities, UInt32) -> UInt64 raise @Objc2Runtime.CocoaError
+pub fn cp_layer_renderer_capabilities_supported_color_formats_count_with_options(CP_OBJECT_cp_layer_renderer_capabilities, @Objc2Runtime.Bitflags[CpSupportedColorFormatsOptions]) -> UInt64 raise @Objc2Runtime.CocoaError
 
 pub fn cp_layer_renderer_capabilities_supported_color_formats_count_with_options_available() -> Bool
 
@@ -264,11 +265,11 @@ pub fn cp_layer_renderer_capabilities_supported_depth_formats_count(CP_OBJECT_cp
 
 pub fn cp_layer_renderer_capabilities_supported_depth_formats_count_available() -> Bool
 
-pub fn cp_layer_renderer_capabilities_supported_layout(CP_OBJECT_cp_layer_renderer_capabilities, UInt32, UInt64) -> UInt32 raise @Objc2Runtime.CocoaError
+pub fn cp_layer_renderer_capabilities_supported_layout(CP_OBJECT_cp_layer_renderer_capabilities, @Objc2Runtime.Bitflags[CpSupportedLayoutsOptions], UInt64) -> CpLayerRendererLayout raise @Objc2Runtime.CocoaError
 
 pub fn cp_layer_renderer_capabilities_supported_layout_available() -> Bool
 
-pub fn cp_layer_renderer_capabilities_supported_layouts_count(CP_OBJECT_cp_layer_renderer_capabilities, UInt32) -> UInt64 raise @Objc2Runtime.CocoaError
+pub fn cp_layer_renderer_capabilities_supported_layouts_count(CP_OBJECT_cp_layer_renderer_capabilities, @Objc2Runtime.Bitflags[CpSupportedLayoutsOptions]) -> UInt64 raise @Objc2Runtime.CocoaError
 
 pub fn cp_layer_renderer_capabilities_supported_layouts_count_available() -> Bool
 
@@ -358,7 +359,7 @@ pub fn cp_layer_renderer_configuration_get_generate_flipped_rasterization_rate_m
 
 pub fn cp_layer_renderer_configuration_get_generate_flipped_rasterization_rate_maps_available() -> Bool
 
-pub fn cp_layer_renderer_configuration_get_layout(CP_OBJECT_cp_layer_renderer_configuration) -> UInt32 raise @Objc2Runtime.CocoaError
+pub fn cp_layer_renderer_configuration_get_layout(CP_OBJECT_cp_layer_renderer_configuration) -> CpLayerRendererLayout raise @Objc2Runtime.CocoaError
 
 pub fn cp_layer_renderer_configuration_get_layout_available() -> Bool
 
@@ -414,7 +415,7 @@ pub fn cp_layer_renderer_configuration_set_generate_flipped_rasterization_rate_m
 
 pub fn cp_layer_renderer_configuration_set_generate_flipped_rasterization_rate_maps_available() -> Bool
 
-pub fn cp_layer_renderer_configuration_set_layout(CP_OBJECT_cp_layer_renderer_configuration, UInt32) -> Unit raise @Objc2Runtime.CocoaError
+pub fn cp_layer_renderer_configuration_set_layout(CP_OBJECT_cp_layer_renderer_configuration, CpLayerRendererLayout) -> Unit raise @Objc2Runtime.CocoaError
 
 pub fn cp_layer_renderer_configuration_set_layout_available() -> Bool
 
@@ -458,7 +459,7 @@ pub fn cp_layer_renderer_get_render_quality(CP_OBJECT_cp_layer_renderer) -> Doub
 
 pub fn cp_layer_renderer_get_render_quality_available() -> Bool
 
-pub fn cp_layer_renderer_get_state(CP_OBJECT_cp_layer_renderer) -> UInt32 raise @Objc2Runtime.CocoaError
+pub fn cp_layer_renderer_get_state(CP_OBJECT_cp_layer_renderer) -> CpLayerRendererState raise @Objc2Runtime.CocoaError
 
 pub fn cp_layer_renderer_get_state_available() -> Bool
 
@@ -517,16 +518,6 @@ pub fn cp_release_available() -> Bool
 pub fn cp_retain(@Objc2Runtime.Ptr) -> @Objc2Runtime.Ptr raise @Objc2Runtime.CocoaError
 
 pub fn cp_retain_available() -> Bool
-
-pub let cp_supported_color_formats_options_none : UInt32
-
-pub let cp_supported_color_formats_options_progressive_immersion_enabled : UInt32
-
-pub let cp_supported_layouts_options_foveation_enabled : UInt32
-
-pub let cp_supported_layouts_options_none : UInt32
-
-pub let cp_supported_layouts_options_progressive_immersion_enabled : UInt32
 
 pub fn cp_texture_topology_get_array_length(CpTextureTopology) -> UInt64 raise @Objc2Runtime.CocoaError
 
@@ -909,8 +900,8 @@ pub fn CpDrawable::presentation_frame_index(Self) -> UInt64 raise @Objc2Runtime.
 pub fn CpDrawable::rasterization_rate_map(Self, UInt64) -> @Metal.MTLRasterizationRateMap raise @Objc2Runtime.CocoaError
 pub fn CpDrawable::rasterization_rate_map_count(Self) -> UInt64 raise @Objc2Runtime.CocoaError
 pub fn CpDrawable::set_depth_range(Self, (Double, Double)) -> Unit raise @Objc2Runtime.CocoaError
-pub fn CpDrawable::state(Self) -> UInt32 raise @Objc2Runtime.CocoaError
-pub fn CpDrawable::target(Self) -> UInt32 raise @Objc2Runtime.CocoaError
+pub fn CpDrawable::state(Self) -> CpDrawableState raise @Objc2Runtime.CocoaError
+pub fn CpDrawable::target(Self) -> CpDrawableTarget raise @Objc2Runtime.CocoaError
 pub fn CpDrawable::texture_count(Self) -> UInt64 raise @Objc2Runtime.CocoaError
 pub fn CpDrawable::tracking_areas_texture(Self, UInt64) -> @Metal.MTLTexture raise @Objc2Runtime.CocoaError
 pub fn CpDrawable::tracking_areas_texture_count(Self) -> UInt64 raise @Objc2Runtime.CocoaError
@@ -940,19 +931,62 @@ pub fn CpDrawableRenderContext::mtl4_end_encoding(Self, @Metal.MTL4RenderCommand
 pub fn CpDrawableRenderContext::not_equal(Self, Self) -> Bool
 pub impl Eq for CpDrawableRenderContext
 
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct CpDrawableState(UInt32)
+pub fn CpDrawableState::available() -> Self
+pub fn CpDrawableState::compare(Self, Self) -> Int32
+pub fn CpDrawableState::equal(Self, Self) -> Bool
+pub fn CpDrawableState::from_raw(Int64) -> Self
+pub fn CpDrawableState::hash(Self) -> Int32
+pub fn CpDrawableState::hash_combine(Self, Hasher) -> Unit
+pub fn CpDrawableState::not_equal(Self, Self) -> Bool
+pub fn CpDrawableState::op_ge(Self, Self) -> Bool
+pub fn CpDrawableState::op_gt(Self, Self) -> Bool
+pub fn CpDrawableState::op_le(Self, Self) -> Bool
+pub fn CpDrawableState::op_lt(Self, Self) -> Bool
+pub fn CpDrawableState::output(Self, &Logger) -> Unit
+pub fn CpDrawableState::presenting() -> Self
+pub fn CpDrawableState::rendering() -> Self
+pub fn CpDrawableState::to_raw(Self) -> Int64
+pub fn CpDrawableState::to_repr(Self) -> @debug.Repr
+pub fn CpDrawableState::to_string(Self) -> String
+pub impl Show for CpDrawableState
+pub impl @Objc2Runtime.CEnum for CpDrawableState
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct CpDrawableTarget(UInt32)
+pub fn CpDrawableTarget::built_in() -> Self
+pub fn CpDrawableTarget::capture() -> Self
+pub fn CpDrawableTarget::compare(Self, Self) -> Int32
+pub fn CpDrawableTarget::equal(Self, Self) -> Bool
+pub fn CpDrawableTarget::from_raw(Int64) -> Self
+pub fn CpDrawableTarget::hash(Self) -> Int32
+pub fn CpDrawableTarget::hash_combine(Self, Hasher) -> Unit
+pub fn CpDrawableTarget::not_equal(Self, Self) -> Bool
+pub fn CpDrawableTarget::op_ge(Self, Self) -> Bool
+pub fn CpDrawableTarget::op_gt(Self, Self) -> Bool
+pub fn CpDrawableTarget::op_le(Self, Self) -> Bool
+pub fn CpDrawableTarget::op_lt(Self, Self) -> Bool
+pub fn CpDrawableTarget::output(Self, &Logger) -> Unit
+pub fn CpDrawableTarget::to_raw(Self) -> Int64
+pub fn CpDrawableTarget::to_repr(Self) -> @debug.Repr
+pub fn CpDrawableTarget::to_string(Self) -> String
+pub impl Show for CpDrawableTarget
+pub impl @Objc2Runtime.CEnum for CpDrawableTarget
+
 #external
 pub type CpFrame
 pub fn CpFrame::as_ptr(Self) -> @Objc2Runtime.Ptr
 pub fn CpFrame::binocular_frustum_matrix(Self, Int32, (Double, Double, Double, Double), (Double, Double)) -> (Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double) raise @Objc2Runtime.CocoaError
-pub fn CpFrame::binocular_frustum_matrix_for_drawable_target(Self, UInt32, Int32, (Double, Double, Double, Double), (Double, Double)) -> (Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double) raise @Objc2Runtime.CocoaError
-pub fn CpFrame::drawable_target_view_count(Self, UInt32) -> UInt64 raise @Objc2Runtime.CocoaError
+pub fn CpFrame::binocular_frustum_matrix_for_drawable_target(Self, CpDrawableTarget, Int32, (Double, Double, Double, Double), (Double, Double)) -> (Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double) raise @Objc2Runtime.CocoaError
+pub fn CpFrame::drawable_target_view_count(Self, CpDrawableTarget) -> UInt64 raise @Objc2Runtime.CocoaError
 pub fn CpFrame::end_submission(Self) -> Unit raise @Objc2Runtime.CocoaError
 pub fn CpFrame::end_update(Self) -> Unit raise @Objc2Runtime.CocoaError
 pub fn CpFrame::equal(Self, Self) -> Bool
 pub fn CpFrame::frame_index(Self) -> UInt64 raise @Objc2Runtime.CocoaError
 pub fn CpFrame::from_ptr(@Objc2Runtime.Ptr) -> Self
 pub fn CpFrame::monocular_frustum_matrix(Self, Int32, UInt64, (Double, Double, Double, Double), (Double, Double)) -> (Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double) raise @Objc2Runtime.CocoaError
-pub fn CpFrame::monocular_frustum_matrix_for_drawable_target(Self, UInt32, Int32, UInt64, (Double, Double, Double, Double), (Double, Double)) -> (Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double) raise @Objc2Runtime.CocoaError
+pub fn CpFrame::monocular_frustum_matrix_for_drawable_target(Self, CpDrawableTarget, Int32, UInt64, (Double, Double, Double, Double), (Double, Double)) -> (Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double) raise @Objc2Runtime.CocoaError
 pub fn CpFrame::not_equal(Self, Self) -> Bool
 pub fn CpFrame::predict_timing(Self) -> CpFrameTiming raise @Objc2Runtime.CocoaError
 pub fn CpFrame::query_drawable(Self) -> CpDrawable
@@ -980,6 +1014,96 @@ pub fn CpHoverEffect::equal(Self, Self) -> Bool
 pub fn CpHoverEffect::from_ptr(@Objc2Runtime.Ptr) -> Self
 pub fn CpHoverEffect::not_equal(Self, Self) -> Bool
 pub impl Eq for CpHoverEffect
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct CpLayerRendererConfigurationErrorCode(Int64)
+pub fn CpLayerRendererConfigurationErrorCode::compare(Self, Self) -> Int32
+pub fn CpLayerRendererConfigurationErrorCode::equal(Self, Self) -> Bool
+pub fn CpLayerRendererConfigurationErrorCode::from_raw(Int64) -> Self
+pub fn CpLayerRendererConfigurationErrorCode::hash(Self) -> Int32
+pub fn CpLayerRendererConfigurationErrorCode::hash_combine(Self, Hasher) -> Unit
+pub fn CpLayerRendererConfigurationErrorCode::layout_not_supported() -> Self
+pub fn CpLayerRendererConfigurationErrorCode::missing_configuration() -> Self
+pub fn CpLayerRendererConfigurationErrorCode::not_enough_frames_requested() -> Self
+pub fn CpLayerRendererConfigurationErrorCode::not_equal(Self, Self) -> Bool
+pub fn CpLayerRendererConfigurationErrorCode::op_ge(Self, Self) -> Bool
+pub fn CpLayerRendererConfigurationErrorCode::op_gt(Self, Self) -> Bool
+pub fn CpLayerRendererConfigurationErrorCode::op_le(Self, Self) -> Bool
+pub fn CpLayerRendererConfigurationErrorCode::op_lt(Self, Self) -> Bool
+pub fn CpLayerRendererConfigurationErrorCode::output(Self, &Logger) -> Unit
+pub fn CpLayerRendererConfigurationErrorCode::temporal_anti_aliasing_not_supported() -> Self
+pub fn CpLayerRendererConfigurationErrorCode::to_raw(Self) -> Int64
+pub fn CpLayerRendererConfigurationErrorCode::to_repr(Self) -> @debug.Repr
+pub fn CpLayerRendererConfigurationErrorCode::to_string(Self) -> String
+pub fn CpLayerRendererConfigurationErrorCode::too_many_frames_requested() -> Self
+pub fn CpLayerRendererConfigurationErrorCode::unsupported_color_format() -> Self
+pub fn CpLayerRendererConfigurationErrorCode::unsupported_color_usage() -> Self
+pub fn CpLayerRendererConfigurationErrorCode::unsupported_depth_format() -> Self
+pub fn CpLayerRendererConfigurationErrorCode::unsupported_depth_usage() -> Self
+pub fn CpLayerRendererConfigurationErrorCode::unsupported_drawable_render_context_stencil_format() -> Self
+pub fn CpLayerRendererConfigurationErrorCode::unsupported_forward_depth_range() -> Self
+pub fn CpLayerRendererConfigurationErrorCode::unsupported_near_plane_distance() -> Self
+pub fn CpLayerRendererConfigurationErrorCode::unsupported_render_quality() -> Self
+pub fn CpLayerRendererConfigurationErrorCode::unsupported_tracking_areas_format() -> Self
+pub fn CpLayerRendererConfigurationErrorCode::unsupported_tracking_areas_usage() -> Self
+pub fn CpLayerRendererConfigurationErrorCode::variable_rasterization_rate_is_not_supported() -> Self
+pub impl Show for CpLayerRendererConfigurationErrorCode
+pub impl @Objc2Runtime.CEnum for CpLayerRendererConfigurationErrorCode
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct CpLayerRendererLayout(UInt32)
+pub fn CpLayerRendererLayout::compare(Self, Self) -> Int32
+pub fn CpLayerRendererLayout::dedicated() -> Self
+pub fn CpLayerRendererLayout::equal(Self, Self) -> Bool
+pub fn CpLayerRendererLayout::from_raw(Int64) -> Self
+pub fn CpLayerRendererLayout::hash(Self) -> Int32
+pub fn CpLayerRendererLayout::hash_combine(Self, Hasher) -> Unit
+pub fn CpLayerRendererLayout::layered() -> Self
+pub fn CpLayerRendererLayout::not_equal(Self, Self) -> Bool
+pub fn CpLayerRendererLayout::op_ge(Self, Self) -> Bool
+pub fn CpLayerRendererLayout::op_gt(Self, Self) -> Bool
+pub fn CpLayerRendererLayout::op_le(Self, Self) -> Bool
+pub fn CpLayerRendererLayout::op_lt(Self, Self) -> Bool
+pub fn CpLayerRendererLayout::output(Self, &Logger) -> Unit
+pub fn CpLayerRendererLayout::shared() -> Self
+pub fn CpLayerRendererLayout::to_raw(Self) -> Int64
+pub fn CpLayerRendererLayout::to_repr(Self) -> @debug.Repr
+pub fn CpLayerRendererLayout::to_string(Self) -> String
+pub impl Show for CpLayerRendererLayout
+pub impl @Objc2Runtime.CEnum for CpLayerRendererLayout
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct CpLayerRendererState(UInt32)
+pub fn CpLayerRendererState::compare(Self, Self) -> Int32
+pub fn CpLayerRendererState::equal(Self, Self) -> Bool
+pub fn CpLayerRendererState::from_raw(Int64) -> Self
+pub fn CpLayerRendererState::hash(Self) -> Int32
+pub fn CpLayerRendererState::hash_combine(Self, Hasher) -> Unit
+pub fn CpLayerRendererState::invalidated() -> Self
+pub fn CpLayerRendererState::not_equal(Self, Self) -> Bool
+pub fn CpLayerRendererState::op_ge(Self, Self) -> Bool
+pub fn CpLayerRendererState::op_gt(Self, Self) -> Bool
+pub fn CpLayerRendererState::op_le(Self, Self) -> Bool
+pub fn CpLayerRendererState::op_lt(Self, Self) -> Bool
+pub fn CpLayerRendererState::output(Self, &Logger) -> Unit
+pub fn CpLayerRendererState::paused() -> Self
+pub fn CpLayerRendererState::running() -> Self
+pub fn CpLayerRendererState::to_raw(Self) -> Int64
+pub fn CpLayerRendererState::to_repr(Self) -> @debug.Repr
+pub fn CpLayerRendererState::to_string(Self) -> String
+pub impl Show for CpLayerRendererState
+pub impl @Objc2Runtime.CEnum for CpLayerRendererState
+
+pub enum CpSupportedColorFormatsOptions {
+}
+pub fn CpSupportedColorFormatsOptions::none() -> @Objc2Runtime.Bitflags[Self]
+pub fn CpSupportedColorFormatsOptions::progressive_immersion_enabled() -> @Objc2Runtime.Bitflags[Self]
+
+pub enum CpSupportedLayoutsOptions {
+}
+pub fn CpSupportedLayoutsOptions::foveation_enabled() -> @Objc2Runtime.Bitflags[Self]
+pub fn CpSupportedLayoutsOptions::none() -> @Objc2Runtime.Bitflags[Self]
+pub fn CpSupportedLayoutsOptions::progressive_immersion_enabled() -> @Objc2Runtime.Bitflags[Self]
 
 #external
 pub type CpTextureTopology

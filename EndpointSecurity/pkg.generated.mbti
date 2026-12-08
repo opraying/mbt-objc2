@@ -2,6 +2,7 @@
 package "opraying/objc2/EndpointSecurity"
 
 import {
+  "moonbitlang/core/debug",
   "moonbitlang/core/ref",
   "opraying/objc2/Foundation",
   "opraying/objc2/Objc2Runtime",
@@ -686,12 +687,16 @@ pub const ES_XPC_DOMAIN_TYPE_USER : UInt32 = 2
 
 pub const ES_XPC_DOMAIN_TYPE_USER_LOGIN : UInt32 = 3
 
-pub fn[S : @Objc2Runtime.IsCFType] es_clear_cache(S) -> Int32
+pub fn es_clear_cache(@Objc2Runtime.EsClient) -> EsClearCacheResult raise @Objc2Runtime.CocoaError
+
+pub fn es_clear_cache_available() -> Bool
 
 #deprecated
 pub fn es_copy_message(@Objc2Runtime.Ptr) -> @Objc2Runtime.Ptr
 
-pub fn[S : @Objc2Runtime.IsCFType] es_delete_client(S) -> Int32
+pub fn es_delete_client(@Objc2Runtime.EsClient?) -> EsReturn raise @Objc2Runtime.CocoaError
+
+pub fn es_delete_client_available() -> Bool
 
 pub fn es_exec_arg_count(@Objc2Runtime.Ptr) -> UInt32 raise @Objc2Runtime.CocoaError
 
@@ -716,71 +721,77 @@ pub fn es_exec_fd_count_available() -> Bool
 #deprecated
 pub fn es_free_message(@Objc2Runtime.Ptr) -> Unit
 
-pub fn[S : @Objc2Runtime.IsCFType] es_get_deadline_max_milliseconds(S, Int32, Bytes) -> Int32 raise @Objc2Runtime.CocoaError
+pub fn es_get_deadline_max_milliseconds(@Objc2Runtime.EsClient, EsEventType, Bytes) -> EsReturn raise @Objc2Runtime.CocoaError
 
 pub fn es_get_deadline_max_milliseconds_available() -> Bool
 
-pub fn[S : @Objc2Runtime.IsCFType] es_get_deadline_min_milliseconds(S, Int32, Bytes) -> Int32 raise @Objc2Runtime.CocoaError
+pub fn es_get_deadline_min_milliseconds(@Objc2Runtime.EsClient, EsEventType, Bytes) -> EsReturn raise @Objc2Runtime.CocoaError
 
 pub fn es_get_deadline_min_milliseconds_available() -> Bool
 
-pub fn[S : @Objc2Runtime.IsCFType] es_get_deadline_miss_mode(S, @ref.Ref[Int32]) -> Int32 raise @Objc2Runtime.CocoaError
+pub fn es_get_deadline_miss_mode(@Objc2Runtime.EsClient, @ref.Ref[EsDeadlineMissMode]) -> EsReturn raise @Objc2Runtime.CocoaError
 
 pub fn es_get_deadline_miss_mode_available() -> Bool
 
-pub fn[S : @Objc2Runtime.IsCFType] es_invert_muting(S, Int32) -> Int32
+pub fn es_invert_muting(@Objc2Runtime.EsClient, EsMuteInversionType) -> EsReturn raise @Objc2Runtime.CocoaError
+
+pub fn es_invert_muting_available() -> Bool
 
 #deprecated
 pub fn es_message_size(@Objc2Runtime.Ptr) -> UInt64 raise @Objc2Runtime.CocoaError
 
 pub fn es_message_size_available() -> Bool
 
-pub fn[S : @Objc2Runtime.IsCFType] es_mute_path(S, String, Int32) -> Int32 raise @Objc2Runtime.CocoaError
+pub fn es_mute_path(@Objc2Runtime.EsClient, String, EsMutePathType) -> EsReturn raise @Objc2Runtime.CocoaError
 
 pub fn es_mute_path_available() -> Bool
 
-pub fn[S : @Objc2Runtime.IsCFType] es_mute_path_events(S, String, Int32, ArrayView[Int32]) -> Int32 raise @Objc2Runtime.CocoaError
+pub fn es_mute_path_events(@Objc2Runtime.EsClient, String, EsMutePathType, ArrayView[Int32]) -> EsReturn raise @Objc2Runtime.CocoaError
 
 pub fn es_mute_path_events_available() -> Bool
 
 #deprecated
-pub fn[S : @Objc2Runtime.IsCFType] es_mute_path_literal(S, String) -> Int32 raise @Objc2Runtime.CocoaError
+pub fn es_mute_path_literal(@Objc2Runtime.EsClient, String) -> EsReturn raise @Objc2Runtime.CocoaError
 
 pub fn es_mute_path_literal_available() -> Bool
 
 #deprecated
-pub fn[S : @Objc2Runtime.IsCFType] es_mute_path_prefix(S, String) -> Int32 raise @Objc2Runtime.CocoaError
+pub fn es_mute_path_prefix(@Objc2Runtime.EsClient, String) -> EsReturn raise @Objc2Runtime.CocoaError
 
 pub fn es_mute_path_prefix_available() -> Bool
 
-pub fn[S : @Objc2Runtime.IsCFType] es_mute_process(S, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Int32) -> Int32
+pub fn es_mute_process(@Objc2Runtime.EsClient, (UInt32, UInt32, UInt32, UInt32, UInt32, UInt32, UInt32, UInt32)) -> EsReturn raise @Objc2Runtime.CocoaError
 
-pub fn[S : @Objc2Runtime.IsCFType] es_mute_process_events(S, (UInt32, UInt32, UInt32, UInt32, UInt32, UInt32, UInt32, UInt32), ArrayView[Int32]) -> Int32 raise @Objc2Runtime.CocoaError
+pub fn es_mute_process_available() -> Bool
+
+pub fn es_mute_process_events(@Objc2Runtime.EsClient, (UInt32, UInt32, UInt32, UInt32, UInt32, UInt32, UInt32, UInt32), ArrayView[Int32]) -> EsReturn raise @Objc2Runtime.CocoaError
 
 pub fn es_mute_process_events_available() -> Bool
 
-pub fn[S : @Objc2Runtime.IsCFType] es_muted_paths_events(S) -> @Objc2Runtime.CFType
+pub fn es_muted_paths_events(@Objc2Runtime.EsClient) -> @Objc2Runtime.EsMutedPaths
 
 #deprecated
-pub fn[S : @Objc2Runtime.IsCFType] es_muted_processes(S, @ref.Ref[UInt64]) -> @Objc2Runtime.CFType raise @Objc2Runtime.CocoaError
+pub fn es_muted_processes(@Objc2Runtime.EsClient, @ref.Ref[UInt64]) -> @Objc2Runtime.AuditToken raise @Objc2Runtime.CocoaError
 
 pub fn es_muted_processes_available() -> Bool
 
-pub fn[S : @Objc2Runtime.IsCFType] es_muted_processes_events(S) -> @Objc2Runtime.CFType
+pub fn es_muted_processes_events(@Objc2Runtime.EsClient) -> @Objc2Runtime.EsMutedProcesses
 
-pub fn[S : @Objc2Runtime.IsCFType] es_muting_inverted(S, Int32) -> Int32
+pub fn es_muting_inverted(@Objc2Runtime.EsClient, EsMuteInversionType) -> EsMuteInvertedReturn raise @Objc2Runtime.CocoaError
 
-pub fn es_new_client((@Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> Unit) -> @Objc2Runtime.CFType raise @Objc2Runtime.CocoaError
+pub fn es_muting_inverted_available() -> Bool
+
+pub fn es_new_client((@Objc2Runtime.EsClient, @Objc2Runtime.Ptr) -> Unit) -> @Objc2Runtime.EsClient raise @Objc2Runtime.CocoaError
 
 pub fn es_new_client_available() -> Bool
 
-pub fn es_new_client_raw(@Objc2Runtime.Block) -> @Objc2Runtime.CFType
+pub fn es_new_client_raw(@Objc2Runtime.Block) -> @Objc2Runtime.EsClient
 
-pub fn es_new_descendants_client((@Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> Unit) -> @Objc2Runtime.CFType raise @Objc2Runtime.CocoaError
+pub fn es_new_descendants_client((@Objc2Runtime.EsClient, @Objc2Runtime.Ptr) -> Unit) -> @Objc2Runtime.EsClient raise @Objc2Runtime.CocoaError
 
 pub fn es_new_descendants_client_available() -> Bool
 
-pub fn es_new_descendants_client_raw(@Objc2Runtime.Block) -> @Objc2Runtime.CFType raise @Objc2Runtime.CocoaError
+pub fn es_new_descendants_client_raw(@Objc2Runtime.Block) -> @Objc2Runtime.EsClient raise @Objc2Runtime.CocoaError
 
 pub fn es_new_descendants_client_raw_available() -> Bool
 
@@ -790,69 +801,1139 @@ pub fn es_release_muted_paths(@Objc2Runtime.Ptr) -> Unit
 
 pub fn es_release_muted_processes(@Objc2Runtime.Ptr) -> Unit
 
-pub fn[S : @Objc2Runtime.IsCFType] es_respond_auth_result(S, @Objc2Runtime.Ptr, Int32, Bool) -> Int32
+pub fn es_respond_auth_result(@Objc2Runtime.EsClient, @Objc2Runtime.Ptr, EsAuthResult, Bool) -> EsRespondResult raise @Objc2Runtime.CocoaError
 
-pub fn[S : @Objc2Runtime.IsCFType] es_respond_flags_result(S, @Objc2Runtime.Ptr, UInt32, Bool) -> Int32 raise @Objc2Runtime.CocoaError
+pub fn es_respond_auth_result_available() -> Bool
+
+pub fn es_respond_flags_result(@Objc2Runtime.EsClient, @Objc2Runtime.Ptr, UInt32, Bool) -> EsRespondResult raise @Objc2Runtime.CocoaError
 
 pub fn es_respond_flags_result_available() -> Bool
 
 pub fn es_retain_message(@Objc2Runtime.Ptr) -> Unit
 
-pub fn[S : @Objc2Runtime.IsCFType] es_set_deadline_max_milliseconds(S, ArrayView[Int32], UInt32) -> Int32 raise @Objc2Runtime.CocoaError
+pub fn es_set_deadline_max_milliseconds(@Objc2Runtime.EsClient, ArrayView[Int32], UInt32) -> EsReturn raise @Objc2Runtime.CocoaError
 
 pub fn es_set_deadline_max_milliseconds_available() -> Bool
 
-pub fn[S : @Objc2Runtime.IsCFType] es_set_deadline_min_milliseconds(S, ArrayView[Int32], UInt32) -> Int32 raise @Objc2Runtime.CocoaError
+pub fn es_set_deadline_min_milliseconds(@Objc2Runtime.EsClient, ArrayView[Int32], UInt32) -> EsReturn raise @Objc2Runtime.CocoaError
 
 pub fn es_set_deadline_min_milliseconds_available() -> Bool
 
-pub fn[S : @Objc2Runtime.IsCFType] es_set_deadline_miss_mode(S, Int32) -> Int32 raise @Objc2Runtime.CocoaError
+pub fn es_set_deadline_miss_mode(@Objc2Runtime.EsClient, EsDeadlineMissMode) -> EsReturn raise @Objc2Runtime.CocoaError
 
 pub fn es_set_deadline_miss_mode_available() -> Bool
 
-pub fn[S : @Objc2Runtime.IsCFType] es_subscribe(S, ArrayView[Int32]) -> Int32 raise @Objc2Runtime.CocoaError
+pub fn es_subscribe(@Objc2Runtime.EsClient, ArrayView[Int32]) -> EsReturn raise @Objc2Runtime.CocoaError
 
 pub fn es_subscribe_available() -> Bool
 
-pub fn[S : @Objc2Runtime.IsCFType] es_subscriptions(S, @ref.Ref[UInt64]) -> @Objc2Runtime.Ptr raise @Objc2Runtime.CocoaError
+pub fn es_subscriptions(@Objc2Runtime.EsClient, @ref.Ref[UInt64]) -> @Objc2Runtime.Ptr raise @Objc2Runtime.CocoaError
 
 pub fn es_subscriptions_available() -> Bool
 
-pub fn[S : @Objc2Runtime.IsCFType] es_sync_client(S, () -> Unit) -> Int32 raise @Objc2Runtime.CocoaError
+pub fn es_sync_client(@Objc2Runtime.EsClient, () -> Unit) -> EsReturn raise @Objc2Runtime.CocoaError
 
 pub fn es_sync_client_available() -> Bool
 
-pub fn[S : @Objc2Runtime.IsCFType] es_sync_client_raw(S, @Objc2Runtime.Block) -> Int32 raise @Objc2Runtime.CocoaError
+pub fn es_sync_client_raw(@Objc2Runtime.EsClient, @Objc2Runtime.Block) -> EsReturn raise @Objc2Runtime.CocoaError
 
 pub fn es_sync_client_raw_available() -> Bool
 
-pub fn[S : @Objc2Runtime.IsCFType] es_unmute_all_paths(S) -> Int32
+pub fn es_unmute_all_paths(@Objc2Runtime.EsClient) -> EsReturn raise @Objc2Runtime.CocoaError
 
-pub fn[S : @Objc2Runtime.IsCFType] es_unmute_all_target_paths(S) -> Int32
+pub fn es_unmute_all_paths_available() -> Bool
 
-pub fn[S : @Objc2Runtime.IsCFType] es_unmute_path(S, String, Int32) -> Int32 raise @Objc2Runtime.CocoaError
+pub fn es_unmute_all_target_paths(@Objc2Runtime.EsClient) -> EsReturn raise @Objc2Runtime.CocoaError
+
+pub fn es_unmute_all_target_paths_available() -> Bool
+
+pub fn es_unmute_path(@Objc2Runtime.EsClient, String, EsMutePathType) -> EsReturn raise @Objc2Runtime.CocoaError
 
 pub fn es_unmute_path_available() -> Bool
 
-pub fn[S : @Objc2Runtime.IsCFType] es_unmute_path_events(S, String, Int32, ArrayView[Int32]) -> Int32 raise @Objc2Runtime.CocoaError
+pub fn es_unmute_path_events(@Objc2Runtime.EsClient, String, EsMutePathType, ArrayView[Int32]) -> EsReturn raise @Objc2Runtime.CocoaError
 
 pub fn es_unmute_path_events_available() -> Bool
 
-pub fn[S : @Objc2Runtime.IsCFType] es_unmute_process(S, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Int32) -> Int32
+pub fn es_unmute_process(@Objc2Runtime.EsClient, (UInt32, UInt32, UInt32, UInt32, UInt32, UInt32, UInt32, UInt32)) -> EsReturn raise @Objc2Runtime.CocoaError
 
-pub fn[S : @Objc2Runtime.IsCFType] es_unmute_process_events(S, (UInt32, UInt32, UInt32, UInt32, UInt32, UInt32, UInt32, UInt32), ArrayView[Int32]) -> Int32 raise @Objc2Runtime.CocoaError
+pub fn es_unmute_process_available() -> Bool
+
+pub fn es_unmute_process_events(@Objc2Runtime.EsClient, (UInt32, UInt32, UInt32, UInt32, UInt32, UInt32, UInt32, UInt32), ArrayView[Int32]) -> EsReturn raise @Objc2Runtime.CocoaError
 
 pub fn es_unmute_process_events_available() -> Bool
 
-pub fn[S : @Objc2Runtime.IsCFType] es_unsubscribe(S, ArrayView[Int32]) -> Int32 raise @Objc2Runtime.CocoaError
+pub fn es_unsubscribe(@Objc2Runtime.EsClient, ArrayView[Int32]) -> EsReturn raise @Objc2Runtime.CocoaError
 
-pub fn[S : @Objc2Runtime.IsCFType] es_unsubscribe_all(S) -> Int32
+pub fn es_unsubscribe_all(@Objc2Runtime.EsClient) -> EsReturn raise @Objc2Runtime.CocoaError
+
+pub fn es_unsubscribe_all_available() -> Bool
 
 pub fn es_unsubscribe_available() -> Bool
 
 // Errors
 
 // Types and methods
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct EsActionType(UInt32)
+pub fn EsActionType::auth() -> Self
+pub fn EsActionType::compare(Self, Self) -> Int32
+pub fn EsActionType::equal(Self, Self) -> Bool
+pub fn EsActionType::from_raw(Int64) -> Self
+pub fn EsActionType::hash(Self) -> Int32
+pub fn EsActionType::hash_combine(Self, Hasher) -> Unit
+pub fn EsActionType::not_equal(Self, Self) -> Bool
+pub fn EsActionType::notify() -> Self
+pub fn EsActionType::op_ge(Self, Self) -> Bool
+pub fn EsActionType::op_gt(Self, Self) -> Bool
+pub fn EsActionType::op_le(Self, Self) -> Bool
+pub fn EsActionType::op_lt(Self, Self) -> Bool
+pub fn EsActionType::output(Self, &Logger) -> Unit
+pub fn EsActionType::to_raw(Self) -> Int64
+pub fn EsActionType::to_repr(Self) -> @debug.Repr
+pub fn EsActionType::to_string(Self) -> String
+pub impl Show for EsActionType
+pub impl @Objc2Runtime.CEnum for EsActionType
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct EsAddressType(UInt32)
+pub fn EsAddressType::compare(Self, Self) -> Int32
+pub fn EsAddressType::equal(Self, Self) -> Bool
+pub fn EsAddressType::from_raw(Int64) -> Self
+pub fn EsAddressType::hash(Self) -> Int32
+pub fn EsAddressType::hash_combine(Self, Hasher) -> Unit
+pub fn EsAddressType::ipv4() -> Self
+pub fn EsAddressType::ipv6() -> Self
+pub fn EsAddressType::named_socket() -> Self
+pub fn EsAddressType::none() -> Self
+pub fn EsAddressType::not_equal(Self, Self) -> Bool
+pub fn EsAddressType::op_ge(Self, Self) -> Bool
+pub fn EsAddressType::op_gt(Self, Self) -> Bool
+pub fn EsAddressType::op_le(Self, Self) -> Bool
+pub fn EsAddressType::op_lt(Self, Self) -> Bool
+pub fn EsAddressType::output(Self, &Logger) -> Unit
+pub fn EsAddressType::to_raw(Self) -> Int64
+pub fn EsAddressType::to_repr(Self) -> @debug.Repr
+pub fn EsAddressType::to_string(Self) -> String
+pub impl Show for EsAddressType
+pub impl @Objc2Runtime.CEnum for EsAddressType
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct EsAuthResult(UInt32)
+pub fn EsAuthResult::allow() -> Self
+pub fn EsAuthResult::compare(Self, Self) -> Int32
+pub fn EsAuthResult::deny() -> Self
+pub fn EsAuthResult::equal(Self, Self) -> Bool
+pub fn EsAuthResult::from_raw(Int64) -> Self
+pub fn EsAuthResult::hash(Self) -> Int32
+pub fn EsAuthResult::hash_combine(Self, Hasher) -> Unit
+pub fn EsAuthResult::not_equal(Self, Self) -> Bool
+pub fn EsAuthResult::op_ge(Self, Self) -> Bool
+pub fn EsAuthResult::op_gt(Self, Self) -> Bool
+pub fn EsAuthResult::op_le(Self, Self) -> Bool
+pub fn EsAuthResult::op_lt(Self, Self) -> Bool
+pub fn EsAuthResult::output(Self, &Logger) -> Unit
+pub fn EsAuthResult::to_raw(Self) -> Int64
+pub fn EsAuthResult::to_repr(Self) -> @debug.Repr
+pub fn EsAuthResult::to_string(Self) -> String
+pub impl Show for EsAuthResult
+pub impl @Objc2Runtime.CEnum for EsAuthResult
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct EsAuthenticationType(UInt32)
+pub fn EsAuthenticationType::auto_unlock() -> Self
+pub fn EsAuthenticationType::compare(Self, Self) -> Int32
+pub fn EsAuthenticationType::equal(Self, Self) -> Bool
+pub fn EsAuthenticationType::from_raw(Int64) -> Self
+pub fn EsAuthenticationType::hash(Self) -> Int32
+pub fn EsAuthenticationType::hash_combine(Self, Hasher) -> Unit
+pub fn EsAuthenticationType::last() -> Self
+pub fn EsAuthenticationType::not_equal(Self, Self) -> Bool
+pub fn EsAuthenticationType::od() -> Self
+pub fn EsAuthenticationType::op_ge(Self, Self) -> Bool
+pub fn EsAuthenticationType::op_gt(Self, Self) -> Bool
+pub fn EsAuthenticationType::op_le(Self, Self) -> Bool
+pub fn EsAuthenticationType::op_lt(Self, Self) -> Bool
+pub fn EsAuthenticationType::output(Self, &Logger) -> Unit
+pub fn EsAuthenticationType::to_raw(Self) -> Int64
+pub fn EsAuthenticationType::to_repr(Self) -> @debug.Repr
+pub fn EsAuthenticationType::to_string(Self) -> String
+pub fn EsAuthenticationType::token() -> Self
+pub fn EsAuthenticationType::touchid() -> Self
+pub impl Show for EsAuthenticationType
+pub impl @Objc2Runtime.CEnum for EsAuthenticationType
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct EsAuthorizationRuleClass(UInt32)
+pub fn EsAuthorizationRuleClass::allow() -> Self
+pub fn EsAuthorizationRuleClass::compare(Self, Self) -> Int32
+pub fn EsAuthorizationRuleClass::deny() -> Self
+pub fn EsAuthorizationRuleClass::equal(Self, Self) -> Bool
+pub fn EsAuthorizationRuleClass::from_raw(Int64) -> Self
+pub fn EsAuthorizationRuleClass::hash(Self) -> Int32
+pub fn EsAuthorizationRuleClass::hash_combine(Self, Hasher) -> Unit
+pub fn EsAuthorizationRuleClass::invalid() -> Self
+pub fn EsAuthorizationRuleClass::mechanism() -> Self
+pub fn EsAuthorizationRuleClass::not_equal(Self, Self) -> Bool
+pub fn EsAuthorizationRuleClass::op_ge(Self, Self) -> Bool
+pub fn EsAuthorizationRuleClass::op_gt(Self, Self) -> Bool
+pub fn EsAuthorizationRuleClass::op_le(Self, Self) -> Bool
+pub fn EsAuthorizationRuleClass::op_lt(Self, Self) -> Bool
+pub fn EsAuthorizationRuleClass::output(Self, &Logger) -> Unit
+pub fn EsAuthorizationRuleClass::rule() -> Self
+pub fn EsAuthorizationRuleClass::to_raw(Self) -> Int64
+pub fn EsAuthorizationRuleClass::to_repr(Self) -> @debug.Repr
+pub fn EsAuthorizationRuleClass::to_string(Self) -> String
+pub fn EsAuthorizationRuleClass::unknown() -> Self
+pub fn EsAuthorizationRuleClass::user() -> Self
+pub impl Show for EsAuthorizationRuleClass
+pub impl @Objc2Runtime.CEnum for EsAuthorizationRuleClass
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct EsAutoUnlockType(UInt32)
+pub fn EsAutoUnlockType::auth_prompt() -> Self
+pub fn EsAutoUnlockType::compare(Self, Self) -> Int32
+pub fn EsAutoUnlockType::equal(Self, Self) -> Bool
+pub fn EsAutoUnlockType::from_raw(Int64) -> Self
+pub fn EsAutoUnlockType::hash(Self) -> Int32
+pub fn EsAutoUnlockType::hash_combine(Self, Hasher) -> Unit
+pub fn EsAutoUnlockType::machine_unlock() -> Self
+pub fn EsAutoUnlockType::not_equal(Self, Self) -> Bool
+pub fn EsAutoUnlockType::op_ge(Self, Self) -> Bool
+pub fn EsAutoUnlockType::op_gt(Self, Self) -> Bool
+pub fn EsAutoUnlockType::op_le(Self, Self) -> Bool
+pub fn EsAutoUnlockType::op_lt(Self, Self) -> Bool
+pub fn EsAutoUnlockType::output(Self, &Logger) -> Unit
+pub fn EsAutoUnlockType::to_raw(Self) -> Int64
+pub fn EsAutoUnlockType::to_repr(Self) -> @debug.Repr
+pub fn EsAutoUnlockType::to_string(Self) -> String
+pub impl Show for EsAutoUnlockType
+pub impl @Objc2Runtime.CEnum for EsAutoUnlockType
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct EsBootstrapTargetType(UInt32)
+pub fn EsBootstrapTargetType::compare(Self, Self) -> Int32
+pub fn EsBootstrapTargetType::equal(Self, Self) -> Bool
+pub fn EsBootstrapTargetType::from_raw(Int64) -> Self
+pub fn EsBootstrapTargetType::hash(Self) -> Int32
+pub fn EsBootstrapTargetType::hash_combine(Self, Hasher) -> Unit
+pub fn EsBootstrapTargetType::job() -> Self
+pub fn EsBootstrapTargetType::not_equal(Self, Self) -> Bool
+pub fn EsBootstrapTargetType::op_ge(Self, Self) -> Bool
+pub fn EsBootstrapTargetType::op_gt(Self, Self) -> Bool
+pub fn EsBootstrapTargetType::op_le(Self, Self) -> Bool
+pub fn EsBootstrapTargetType::op_lt(Self, Self) -> Bool
+pub fn EsBootstrapTargetType::output(Self, &Logger) -> Unit
+pub fn EsBootstrapTargetType::process() -> Self
+pub fn EsBootstrapTargetType::to_raw(Self) -> Int64
+pub fn EsBootstrapTargetType::to_repr(Self) -> @debug.Repr
+pub fn EsBootstrapTargetType::to_string(Self) -> String
+pub impl Show for EsBootstrapTargetType
+pub impl @Objc2Runtime.CEnum for EsBootstrapTargetType
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct EsBtmItemType(UInt32)
+pub fn EsBtmItemType::agent() -> Self
+pub fn EsBtmItemType::app() -> Self
+pub fn EsBtmItemType::compare(Self, Self) -> Int32
+pub fn EsBtmItemType::daemon() -> Self
+pub fn EsBtmItemType::equal(Self, Self) -> Bool
+pub fn EsBtmItemType::from_raw(Int64) -> Self
+pub fn EsBtmItemType::hash(Self) -> Int32
+pub fn EsBtmItemType::hash_combine(Self, Hasher) -> Unit
+pub fn EsBtmItemType::login_item() -> Self
+pub fn EsBtmItemType::not_equal(Self, Self) -> Bool
+pub fn EsBtmItemType::op_ge(Self, Self) -> Bool
+pub fn EsBtmItemType::op_gt(Self, Self) -> Bool
+pub fn EsBtmItemType::op_le(Self, Self) -> Bool
+pub fn EsBtmItemType::op_lt(Self, Self) -> Bool
+pub fn EsBtmItemType::output(Self, &Logger) -> Unit
+pub fn EsBtmItemType::to_raw(Self) -> Int64
+pub fn EsBtmItemType::to_repr(Self) -> @debug.Repr
+pub fn EsBtmItemType::to_string(Self) -> String
+pub fn EsBtmItemType::user_item() -> Self
+pub impl Show for EsBtmItemType
+pub impl @Objc2Runtime.CEnum for EsBtmItemType
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct EsClearCacheResult(UInt32)
+pub fn EsClearCacheResult::compare(Self, Self) -> Int32
+pub fn EsClearCacheResult::equal(Self, Self) -> Bool
+pub fn EsClearCacheResult::err_internal() -> Self
+pub fn EsClearCacheResult::err_throttle() -> Self
+pub fn EsClearCacheResult::from_raw(Int64) -> Self
+pub fn EsClearCacheResult::hash(Self) -> Int32
+pub fn EsClearCacheResult::hash_combine(Self, Hasher) -> Unit
+pub fn EsClearCacheResult::not_equal(Self, Self) -> Bool
+pub fn EsClearCacheResult::op_ge(Self, Self) -> Bool
+pub fn EsClearCacheResult::op_gt(Self, Self) -> Bool
+pub fn EsClearCacheResult::op_le(Self, Self) -> Bool
+pub fn EsClearCacheResult::op_lt(Self, Self) -> Bool
+pub fn EsClearCacheResult::output(Self, &Logger) -> Unit
+pub fn EsClearCacheResult::success() -> Self
+pub fn EsClearCacheResult::to_raw(Self) -> Int64
+pub fn EsClearCacheResult::to_repr(Self) -> @debug.Repr
+pub fn EsClearCacheResult::to_string(Self) -> String
+pub impl Show for EsClearCacheResult
+pub impl @Objc2Runtime.CEnum for EsClearCacheResult
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct EsCsValidationCategory(UInt32)
+pub fn EsCsValidationCategory::app_store() -> Self
+pub fn EsCsValidationCategory::compare(Self, Self) -> Int32
+pub fn EsCsValidationCategory::developer_id() -> Self
+pub fn EsCsValidationCategory::development() -> Self
+pub fn EsCsValidationCategory::enterprise() -> Self
+pub fn EsCsValidationCategory::equal(Self, Self) -> Bool
+pub fn EsCsValidationCategory::from_raw(Int64) -> Self
+pub fn EsCsValidationCategory::hash(Self) -> Int32
+pub fn EsCsValidationCategory::hash_combine(Self, Hasher) -> Unit
+pub fn EsCsValidationCategory::invalid() -> Self
+pub fn EsCsValidationCategory::local_signing() -> Self
+pub fn EsCsValidationCategory::none() -> Self
+pub fn EsCsValidationCategory::not_equal(Self, Self) -> Bool
+pub fn EsCsValidationCategory::oopjit() -> Self
+pub fn EsCsValidationCategory::op_ge(Self, Self) -> Bool
+pub fn EsCsValidationCategory::op_gt(Self, Self) -> Bool
+pub fn EsCsValidationCategory::op_le(Self, Self) -> Bool
+pub fn EsCsValidationCategory::op_lt(Self, Self) -> Bool
+pub fn EsCsValidationCategory::output(Self, &Logger) -> Unit
+pub fn EsCsValidationCategory::platform() -> Self
+pub fn EsCsValidationCategory::rosetta() -> Self
+pub fn EsCsValidationCategory::testflight() -> Self
+pub fn EsCsValidationCategory::to_raw(Self) -> Int64
+pub fn EsCsValidationCategory::to_repr(Self) -> @debug.Repr
+pub fn EsCsValidationCategory::to_string(Self) -> String
+pub impl Show for EsCsValidationCategory
+pub impl @Objc2Runtime.CEnum for EsCsValidationCategory
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct EsDeadlineMissMode(UInt32)
+pub fn EsDeadlineMissMode::compare(Self, Self) -> Int32
+pub fn EsDeadlineMissMode::equal(Self, Self) -> Bool
+pub fn EsDeadlineMissMode::fail_closed() -> Self
+pub fn EsDeadlineMissMode::fail_open() -> Self
+pub fn EsDeadlineMissMode::from_raw(Int64) -> Self
+pub fn EsDeadlineMissMode::hash(Self) -> Int32
+pub fn EsDeadlineMissMode::hash_combine(Self, Hasher) -> Unit
+pub fn EsDeadlineMissMode::kill() -> Self
+pub fn EsDeadlineMissMode::not_equal(Self, Self) -> Bool
+pub fn EsDeadlineMissMode::op_ge(Self, Self) -> Bool
+pub fn EsDeadlineMissMode::op_gt(Self, Self) -> Bool
+pub fn EsDeadlineMissMode::op_le(Self, Self) -> Bool
+pub fn EsDeadlineMissMode::op_lt(Self, Self) -> Bool
+pub fn EsDeadlineMissMode::output(Self, &Logger) -> Unit
+pub fn EsDeadlineMissMode::to_raw(Self) -> Int64
+pub fn EsDeadlineMissMode::to_repr(Self) -> @debug.Repr
+pub fn EsDeadlineMissMode::to_string(Self) -> String
+pub impl Show for EsDeadlineMissMode
+pub impl @Objc2Runtime.CEnum for EsDeadlineMissMode
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct EsDestinationType(UInt32)
+pub fn EsDestinationType::compare(Self, Self) -> Int32
+pub fn EsDestinationType::equal(Self, Self) -> Bool
+pub fn EsDestinationType::existing_file() -> Self
+pub fn EsDestinationType::from_raw(Int64) -> Self
+pub fn EsDestinationType::hash(Self) -> Int32
+pub fn EsDestinationType::hash_combine(Self, Hasher) -> Unit
+pub fn EsDestinationType::new_path() -> Self
+pub fn EsDestinationType::not_equal(Self, Self) -> Bool
+pub fn EsDestinationType::op_ge(Self, Self) -> Bool
+pub fn EsDestinationType::op_gt(Self, Self) -> Bool
+pub fn EsDestinationType::op_le(Self, Self) -> Bool
+pub fn EsDestinationType::op_lt(Self, Self) -> Bool
+pub fn EsDestinationType::output(Self, &Logger) -> Unit
+pub fn EsDestinationType::to_raw(Self) -> Int64
+pub fn EsDestinationType::to_repr(Self) -> @debug.Repr
+pub fn EsDestinationType::to_string(Self) -> String
+pub impl Show for EsDestinationType
+pub impl @Objc2Runtime.CEnum for EsDestinationType
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct EsEventType(UInt32)
+pub fn EsEventType::auth_bootstrap_check_in() -> Self
+pub fn EsEventType::auth_bootstrap_look_up() -> Self
+pub fn EsEventType::auth_chdir() -> Self
+pub fn EsEventType::auth_chroot() -> Self
+pub fn EsEventType::auth_clone() -> Self
+pub fn EsEventType::auth_copyfile() -> Self
+pub fn EsEventType::auth_create() -> Self
+pub fn EsEventType::auth_deleteextattr() -> Self
+pub fn EsEventType::auth_exchangedata() -> Self
+pub fn EsEventType::auth_exec() -> Self
+pub fn EsEventType::auth_fcntl() -> Self
+pub fn EsEventType::auth_file_provider_materialize() -> Self
+pub fn EsEventType::auth_file_provider_update() -> Self
+pub fn EsEventType::auth_fsgetpath() -> Self
+pub fn EsEventType::auth_get_task() -> Self
+pub fn EsEventType::auth_get_task_read() -> Self
+pub fn EsEventType::auth_getattrlist() -> Self
+pub fn EsEventType::auth_getextattr() -> Self
+pub fn EsEventType::auth_iokit_open() -> Self
+pub fn EsEventType::auth_kextload() -> Self
+pub fn EsEventType::auth_link() -> Self
+pub fn EsEventType::auth_listextattr() -> Self
+pub fn EsEventType::auth_mmap() -> Self
+pub fn EsEventType::auth_mount() -> Self
+pub fn EsEventType::auth_mprotect() -> Self
+pub fn EsEventType::auth_open() -> Self
+pub fn EsEventType::auth_proc_check() -> Self
+pub fn EsEventType::auth_proc_suspend_resume() -> Self
+pub fn EsEventType::auth_readdir() -> Self
+pub fn EsEventType::auth_readlink() -> Self
+pub fn EsEventType::auth_remount() -> Self
+pub fn EsEventType::auth_rename() -> Self
+pub fn EsEventType::auth_searchfs() -> Self
+pub fn EsEventType::auth_setacl() -> Self
+pub fn EsEventType::auth_setattrlist() -> Self
+pub fn EsEventType::auth_setextattr() -> Self
+pub fn EsEventType::auth_setflags() -> Self
+pub fn EsEventType::auth_setmode() -> Self
+pub fn EsEventType::auth_setowner() -> Self
+pub fn EsEventType::auth_settime() -> Self
+pub fn EsEventType::auth_signal() -> Self
+pub fn EsEventType::auth_truncate() -> Self
+pub fn EsEventType::auth_uipc_bind() -> Self
+pub fn EsEventType::auth_uipc_connect() -> Self
+pub fn EsEventType::auth_unlink() -> Self
+pub fn EsEventType::auth_utimes() -> Self
+pub fn EsEventType::auth_xpc_connect() -> Self
+pub fn EsEventType::compare(Self, Self) -> Int32
+pub fn EsEventType::equal(Self, Self) -> Bool
+pub fn EsEventType::from_raw(Int64) -> Self
+pub fn EsEventType::hash(Self) -> Int32
+pub fn EsEventType::hash_combine(Self, Hasher) -> Unit
+pub fn EsEventType::last() -> Self
+pub fn EsEventType::not_equal(Self, Self) -> Bool
+pub fn EsEventType::notify_access() -> Self
+pub fn EsEventType::notify_authentication() -> Self
+pub fn EsEventType::notify_authorization_judgement() -> Self
+pub fn EsEventType::notify_authorization_petition() -> Self
+pub fn EsEventType::notify_bootstrap_check_in() -> Self
+pub fn EsEventType::notify_bootstrap_look_up() -> Self
+pub fn EsEventType::notify_btm_launch_item_add() -> Self
+pub fn EsEventType::notify_btm_launch_item_remove() -> Self
+pub fn EsEventType::notify_chdir() -> Self
+pub fn EsEventType::notify_chroot() -> Self
+pub fn EsEventType::notify_clone() -> Self
+pub fn EsEventType::notify_close() -> Self
+pub fn EsEventType::notify_copyfile() -> Self
+pub fn EsEventType::notify_create() -> Self
+pub fn EsEventType::notify_cs_invalidated() -> Self
+pub fn EsEventType::notify_deleteextattr() -> Self
+pub fn EsEventType::notify_dup() -> Self
+pub fn EsEventType::notify_exchangedata() -> Self
+pub fn EsEventType::notify_exec() -> Self
+pub fn EsEventType::notify_exit() -> Self
+pub fn EsEventType::notify_fcntl() -> Self
+pub fn EsEventType::notify_file_provider_materialize() -> Self
+pub fn EsEventType::notify_file_provider_update() -> Self
+pub fn EsEventType::notify_fork() -> Self
+pub fn EsEventType::notify_fsgetpath() -> Self
+pub fn EsEventType::notify_gatekeeper_user_override() -> Self
+pub fn EsEventType::notify_get_task() -> Self
+pub fn EsEventType::notify_get_task_inspect() -> Self
+pub fn EsEventType::notify_get_task_name() -> Self
+pub fn EsEventType::notify_get_task_read() -> Self
+pub fn EsEventType::notify_getattrlist() -> Self
+pub fn EsEventType::notify_getextattr() -> Self
+pub fn EsEventType::notify_iokit_open() -> Self
+pub fn EsEventType::notify_kextload() -> Self
+pub fn EsEventType::notify_kextunload() -> Self
+pub fn EsEventType::notify_link() -> Self
+pub fn EsEventType::notify_listextattr() -> Self
+pub fn EsEventType::notify_login_login() -> Self
+pub fn EsEventType::notify_login_logout() -> Self
+pub fn EsEventType::notify_lookup() -> Self
+pub fn EsEventType::notify_lw_session_lock() -> Self
+pub fn EsEventType::notify_lw_session_login() -> Self
+pub fn EsEventType::notify_lw_session_logout() -> Self
+pub fn EsEventType::notify_lw_session_unlock() -> Self
+pub fn EsEventType::notify_mmap() -> Self
+pub fn EsEventType::notify_mount() -> Self
+pub fn EsEventType::notify_mprotect() -> Self
+pub fn EsEventType::notify_od_attribute_set() -> Self
+pub fn EsEventType::notify_od_attribute_value_add() -> Self
+pub fn EsEventType::notify_od_attribute_value_remove() -> Self
+pub fn EsEventType::notify_od_create_group() -> Self
+pub fn EsEventType::notify_od_create_user() -> Self
+pub fn EsEventType::notify_od_delete_group() -> Self
+pub fn EsEventType::notify_od_delete_user() -> Self
+pub fn EsEventType::notify_od_disable_user() -> Self
+pub fn EsEventType::notify_od_enable_user() -> Self
+pub fn EsEventType::notify_od_group_add() -> Self
+pub fn EsEventType::notify_od_group_remove() -> Self
+pub fn EsEventType::notify_od_group_set() -> Self
+pub fn EsEventType::notify_od_modify_password() -> Self
+pub fn EsEventType::notify_open() -> Self
+pub fn EsEventType::notify_openssh_login() -> Self
+pub fn EsEventType::notify_openssh_logout() -> Self
+pub fn EsEventType::notify_proc_check() -> Self
+pub fn EsEventType::notify_proc_suspend_resume() -> Self
+pub fn EsEventType::notify_profile_add() -> Self
+pub fn EsEventType::notify_profile_remove() -> Self
+pub fn EsEventType::notify_pty_close() -> Self
+pub fn EsEventType::notify_pty_grant() -> Self
+pub fn EsEventType::notify_readdir() -> Self
+pub fn EsEventType::notify_readlink() -> Self
+pub fn EsEventType::notify_remote_thread_create() -> Self
+pub fn EsEventType::notify_remount() -> Self
+pub fn EsEventType::notify_rename() -> Self
+pub fn EsEventType::notify_screensharing_attach() -> Self
+pub fn EsEventType::notify_screensharing_detach() -> Self
+pub fn EsEventType::notify_searchfs() -> Self
+pub fn EsEventType::notify_setacl() -> Self
+pub fn EsEventType::notify_setattrlist() -> Self
+pub fn EsEventType::notify_setegid() -> Self
+pub fn EsEventType::notify_seteuid() -> Self
+pub fn EsEventType::notify_setextattr() -> Self
+pub fn EsEventType::notify_setflags() -> Self
+pub fn EsEventType::notify_setgid() -> Self
+pub fn EsEventType::notify_setmode() -> Self
+pub fn EsEventType::notify_setowner() -> Self
+pub fn EsEventType::notify_setregid() -> Self
+pub fn EsEventType::notify_setreuid() -> Self
+pub fn EsEventType::notify_settime() -> Self
+pub fn EsEventType::notify_setuid() -> Self
+pub fn EsEventType::notify_signal() -> Self
+pub fn EsEventType::notify_stat() -> Self
+pub fn EsEventType::notify_su() -> Self
+pub fn EsEventType::notify_sudo() -> Self
+pub fn EsEventType::notify_tcc_modify() -> Self
+pub fn EsEventType::notify_trace() -> Self
+pub fn EsEventType::notify_truncate() -> Self
+pub fn EsEventType::notify_uipc_bind() -> Self
+pub fn EsEventType::notify_uipc_connect() -> Self
+pub fn EsEventType::notify_unlink() -> Self
+pub fn EsEventType::notify_unmount() -> Self
+pub fn EsEventType::notify_utimes() -> Self
+pub fn EsEventType::notify_write() -> Self
+pub fn EsEventType::notify_xp_malware_detected() -> Self
+pub fn EsEventType::notify_xp_malware_remediated() -> Self
+pub fn EsEventType::notify_xpc_connect() -> Self
+pub fn EsEventType::op_ge(Self, Self) -> Bool
+pub fn EsEventType::op_gt(Self, Self) -> Bool
+pub fn EsEventType::op_le(Self, Self) -> Bool
+pub fn EsEventType::op_lt(Self, Self) -> Bool
+pub fn EsEventType::output(Self, &Logger) -> Unit
+pub fn EsEventType::reserved_0() -> Self
+pub fn EsEventType::reserved_1() -> Self
+pub fn EsEventType::reserved_10() -> Self
+pub fn EsEventType::reserved_11() -> Self
+pub fn EsEventType::reserved_12() -> Self
+pub fn EsEventType::reserved_13() -> Self
+pub fn EsEventType::reserved_14() -> Self
+pub fn EsEventType::reserved_15() -> Self
+pub fn EsEventType::reserved_16() -> Self
+pub fn EsEventType::reserved_17() -> Self
+pub fn EsEventType::reserved_18() -> Self
+pub fn EsEventType::reserved_2() -> Self
+pub fn EsEventType::reserved_3() -> Self
+pub fn EsEventType::reserved_4() -> Self
+pub fn EsEventType::reserved_5() -> Self
+pub fn EsEventType::reserved_6() -> Self
+pub fn EsEventType::reserved_7() -> Self
+pub fn EsEventType::reserved_8() -> Self
+pub fn EsEventType::reserved_9() -> Self
+pub fn EsEventType::to_raw(Self) -> Int64
+pub fn EsEventType::to_repr(Self) -> @debug.Repr
+pub fn EsEventType::to_string(Self) -> String
+pub impl Show for EsEventType
+pub impl @Objc2Runtime.CEnum for EsEventType
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct EsGatekeeperUserOverrideFileType(UInt32)
+pub fn EsGatekeeperUserOverrideFileType::compare(Self, Self) -> Int32
+pub fn EsGatekeeperUserOverrideFileType::equal(Self, Self) -> Bool
+pub fn EsGatekeeperUserOverrideFileType::file() -> Self
+pub fn EsGatekeeperUserOverrideFileType::from_raw(Int64) -> Self
+pub fn EsGatekeeperUserOverrideFileType::hash(Self) -> Int32
+pub fn EsGatekeeperUserOverrideFileType::hash_combine(Self, Hasher) -> Unit
+pub fn EsGatekeeperUserOverrideFileType::not_equal(Self, Self) -> Bool
+pub fn EsGatekeeperUserOverrideFileType::op_ge(Self, Self) -> Bool
+pub fn EsGatekeeperUserOverrideFileType::op_gt(Self, Self) -> Bool
+pub fn EsGatekeeperUserOverrideFileType::op_le(Self, Self) -> Bool
+pub fn EsGatekeeperUserOverrideFileType::op_lt(Self, Self) -> Bool
+pub fn EsGatekeeperUserOverrideFileType::output(Self, &Logger) -> Unit
+pub fn EsGatekeeperUserOverrideFileType::path() -> Self
+pub fn EsGatekeeperUserOverrideFileType::to_raw(Self) -> Int64
+pub fn EsGatekeeperUserOverrideFileType::to_repr(Self) -> @debug.Repr
+pub fn EsGatekeeperUserOverrideFileType::to_string(Self) -> String
+pub impl Show for EsGatekeeperUserOverrideFileType
+pub impl @Objc2Runtime.CEnum for EsGatekeeperUserOverrideFileType
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct EsGetTaskType(UInt32)
+pub fn EsGetTaskType::compare(Self, Self) -> Int32
+pub fn EsGetTaskType::equal(Self, Self) -> Bool
+pub fn EsGetTaskType::expose_task() -> Self
+pub fn EsGetTaskType::from_raw(Int64) -> Self
+pub fn EsGetTaskType::hash(Self) -> Int32
+pub fn EsGetTaskType::hash_combine(Self, Hasher) -> Unit
+pub fn EsGetTaskType::identity_token() -> Self
+pub fn EsGetTaskType::not_equal(Self, Self) -> Bool
+pub fn EsGetTaskType::op_ge(Self, Self) -> Bool
+pub fn EsGetTaskType::op_gt(Self, Self) -> Bool
+pub fn EsGetTaskType::op_le(Self, Self) -> Bool
+pub fn EsGetTaskType::op_lt(Self, Self) -> Bool
+pub fn EsGetTaskType::output(Self, &Logger) -> Unit
+pub fn EsGetTaskType::task_for_pid() -> Self
+pub fn EsGetTaskType::to_raw(Self) -> Int64
+pub fn EsGetTaskType::to_repr(Self) -> @debug.Repr
+pub fn EsGetTaskType::to_string(Self) -> String
+pub impl Show for EsGetTaskType
+pub impl @Objc2Runtime.CEnum for EsGetTaskType
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct EsMountDisposition(UInt32)
+pub fn EsMountDisposition::compare(Self, Self) -> Int32
+pub fn EsMountDisposition::equal(Self, Self) -> Bool
+pub fn EsMountDisposition::external() -> Self
+pub fn EsMountDisposition::from_raw(Int64) -> Self
+pub fn EsMountDisposition::hash(Self) -> Int32
+pub fn EsMountDisposition::hash_combine(Self, Hasher) -> Unit
+pub fn EsMountDisposition::internal() -> Self
+pub fn EsMountDisposition::network() -> Self
+pub fn EsMountDisposition::not_equal(Self, Self) -> Bool
+pub fn EsMountDisposition::nullfs() -> Self
+pub fn EsMountDisposition::op_ge(Self, Self) -> Bool
+pub fn EsMountDisposition::op_gt(Self, Self) -> Bool
+pub fn EsMountDisposition::op_le(Self, Self) -> Bool
+pub fn EsMountDisposition::op_lt(Self, Self) -> Bool
+pub fn EsMountDisposition::output(Self, &Logger) -> Unit
+pub fn EsMountDisposition::to_raw(Self) -> Int64
+pub fn EsMountDisposition::to_repr(Self) -> @debug.Repr
+pub fn EsMountDisposition::to_string(Self) -> String
+pub fn EsMountDisposition::unknown() -> Self
+pub fn EsMountDisposition::virtual_() -> Self
+pub impl Show for EsMountDisposition
+pub impl @Objc2Runtime.CEnum for EsMountDisposition
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct EsMuteInversionType(UInt32)
+pub fn EsMuteInversionType::compare(Self, Self) -> Int32
+pub fn EsMuteInversionType::equal(Self, Self) -> Bool
+pub fn EsMuteInversionType::from_raw(Int64) -> Self
+pub fn EsMuteInversionType::hash(Self) -> Int32
+pub fn EsMuteInversionType::hash_combine(Self, Hasher) -> Unit
+pub fn EsMuteInversionType::last() -> Self
+pub fn EsMuteInversionType::not_equal(Self, Self) -> Bool
+pub fn EsMuteInversionType::op_ge(Self, Self) -> Bool
+pub fn EsMuteInversionType::op_gt(Self, Self) -> Bool
+pub fn EsMuteInversionType::op_le(Self, Self) -> Bool
+pub fn EsMuteInversionType::op_lt(Self, Self) -> Bool
+pub fn EsMuteInversionType::output(Self, &Logger) -> Unit
+pub fn EsMuteInversionType::path() -> Self
+pub fn EsMuteInversionType::process() -> Self
+pub fn EsMuteInversionType::target_path() -> Self
+pub fn EsMuteInversionType::to_raw(Self) -> Int64
+pub fn EsMuteInversionType::to_repr(Self) -> @debug.Repr
+pub fn EsMuteInversionType::to_string(Self) -> String
+pub impl Show for EsMuteInversionType
+pub impl @Objc2Runtime.CEnum for EsMuteInversionType
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct EsMuteInvertedReturn(UInt32)
+pub fn EsMuteInvertedReturn::compare(Self, Self) -> Int32
+pub fn EsMuteInvertedReturn::equal(Self, Self) -> Bool
+pub fn EsMuteInvertedReturn::error() -> Self
+pub fn EsMuteInvertedReturn::from_raw(Int64) -> Self
+pub fn EsMuteInvertedReturn::hash(Self) -> Int32
+pub fn EsMuteInvertedReturn::hash_combine(Self, Hasher) -> Unit
+pub fn EsMuteInvertedReturn::inverted() -> Self
+pub fn EsMuteInvertedReturn::not_equal(Self, Self) -> Bool
+pub fn EsMuteInvertedReturn::not_inverted() -> Self
+pub fn EsMuteInvertedReturn::op_ge(Self, Self) -> Bool
+pub fn EsMuteInvertedReturn::op_gt(Self, Self) -> Bool
+pub fn EsMuteInvertedReturn::op_le(Self, Self) -> Bool
+pub fn EsMuteInvertedReturn::op_lt(Self, Self) -> Bool
+pub fn EsMuteInvertedReturn::output(Self, &Logger) -> Unit
+pub fn EsMuteInvertedReturn::to_raw(Self) -> Int64
+pub fn EsMuteInvertedReturn::to_repr(Self) -> @debug.Repr
+pub fn EsMuteInvertedReturn::to_string(Self) -> String
+pub impl Show for EsMuteInvertedReturn
+pub impl @Objc2Runtime.CEnum for EsMuteInvertedReturn
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct EsMutePathType(UInt32)
+pub fn EsMutePathType::compare(Self, Self) -> Int32
+pub fn EsMutePathType::equal(Self, Self) -> Bool
+pub fn EsMutePathType::from_raw(Int64) -> Self
+pub fn EsMutePathType::hash(Self) -> Int32
+pub fn EsMutePathType::hash_combine(Self, Hasher) -> Unit
+pub fn EsMutePathType::literal() -> Self
+pub fn EsMutePathType::not_equal(Self, Self) -> Bool
+pub fn EsMutePathType::op_ge(Self, Self) -> Bool
+pub fn EsMutePathType::op_gt(Self, Self) -> Bool
+pub fn EsMutePathType::op_le(Self, Self) -> Bool
+pub fn EsMutePathType::op_lt(Self, Self) -> Bool
+pub fn EsMutePathType::output(Self, &Logger) -> Unit
+pub fn EsMutePathType::prefix() -> Self
+pub fn EsMutePathType::target_literal() -> Self
+pub fn EsMutePathType::target_prefix() -> Self
+pub fn EsMutePathType::to_raw(Self) -> Int64
+pub fn EsMutePathType::to_repr(Self) -> @debug.Repr
+pub fn EsMutePathType::to_string(Self) -> String
+pub impl Show for EsMutePathType
+pub impl @Objc2Runtime.CEnum for EsMutePathType
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct EsNewClientResult(UInt32)
+pub fn EsNewClientResult::compare(Self, Self) -> Int32
+pub fn EsNewClientResult::equal(Self, Self) -> Bool
+pub fn EsNewClientResult::err_internal() -> Self
+pub fn EsNewClientResult::err_invalid_argument() -> Self
+pub fn EsNewClientResult::err_not_entitled() -> Self
+pub fn EsNewClientResult::err_not_permitted() -> Self
+pub fn EsNewClientResult::err_not_privileged() -> Self
+pub fn EsNewClientResult::err_too_many_clients() -> Self
+pub fn EsNewClientResult::from_raw(Int64) -> Self
+pub fn EsNewClientResult::hash(Self) -> Int32
+pub fn EsNewClientResult::hash_combine(Self, Hasher) -> Unit
+pub fn EsNewClientResult::not_equal(Self, Self) -> Bool
+pub fn EsNewClientResult::op_ge(Self, Self) -> Bool
+pub fn EsNewClientResult::op_gt(Self, Self) -> Bool
+pub fn EsNewClientResult::op_le(Self, Self) -> Bool
+pub fn EsNewClientResult::op_lt(Self, Self) -> Bool
+pub fn EsNewClientResult::output(Self, &Logger) -> Unit
+pub fn EsNewClientResult::success() -> Self
+pub fn EsNewClientResult::to_raw(Self) -> Int64
+pub fn EsNewClientResult::to_repr(Self) -> @debug.Repr
+pub fn EsNewClientResult::to_string(Self) -> String
+pub impl Show for EsNewClientResult
+pub impl @Objc2Runtime.CEnum for EsNewClientResult
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct EsOdAccountType(UInt32)
+pub fn EsOdAccountType::compare(Self, Self) -> Int32
+pub fn EsOdAccountType::computer() -> Self
+pub fn EsOdAccountType::equal(Self, Self) -> Bool
+pub fn EsOdAccountType::from_raw(Int64) -> Self
+pub fn EsOdAccountType::hash(Self) -> Int32
+pub fn EsOdAccountType::hash_combine(Self, Hasher) -> Unit
+pub fn EsOdAccountType::not_equal(Self, Self) -> Bool
+pub fn EsOdAccountType::op_ge(Self, Self) -> Bool
+pub fn EsOdAccountType::op_gt(Self, Self) -> Bool
+pub fn EsOdAccountType::op_le(Self, Self) -> Bool
+pub fn EsOdAccountType::op_lt(Self, Self) -> Bool
+pub fn EsOdAccountType::output(Self, &Logger) -> Unit
+pub fn EsOdAccountType::to_raw(Self) -> Int64
+pub fn EsOdAccountType::to_repr(Self) -> @debug.Repr
+pub fn EsOdAccountType::to_string(Self) -> String
+pub fn EsOdAccountType::user() -> Self
+pub impl Show for EsOdAccountType
+pub impl @Objc2Runtime.CEnum for EsOdAccountType
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct EsOdMemberType(UInt32)
+pub fn EsOdMemberType::compare(Self, Self) -> Int32
+pub fn EsOdMemberType::equal(Self, Self) -> Bool
+pub fn EsOdMemberType::from_raw(Int64) -> Self
+pub fn EsOdMemberType::group_uuid() -> Self
+pub fn EsOdMemberType::hash(Self) -> Int32
+pub fn EsOdMemberType::hash_combine(Self, Hasher) -> Unit
+pub fn EsOdMemberType::not_equal(Self, Self) -> Bool
+pub fn EsOdMemberType::op_ge(Self, Self) -> Bool
+pub fn EsOdMemberType::op_gt(Self, Self) -> Bool
+pub fn EsOdMemberType::op_le(Self, Self) -> Bool
+pub fn EsOdMemberType::op_lt(Self, Self) -> Bool
+pub fn EsOdMemberType::output(Self, &Logger) -> Unit
+pub fn EsOdMemberType::to_raw(Self) -> Int64
+pub fn EsOdMemberType::to_repr(Self) -> @debug.Repr
+pub fn EsOdMemberType::to_string(Self) -> String
+pub fn EsOdMemberType::user_name() -> Self
+pub fn EsOdMemberType::user_uuid() -> Self
+pub impl Show for EsOdMemberType
+pub impl @Objc2Runtime.CEnum for EsOdMemberType
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct EsOdRecordType(UInt32)
+pub fn EsOdRecordType::compare(Self, Self) -> Int32
+pub fn EsOdRecordType::equal(Self, Self) -> Bool
+pub fn EsOdRecordType::from_raw(Int64) -> Self
+pub fn EsOdRecordType::group() -> Self
+pub fn EsOdRecordType::hash(Self) -> Int32
+pub fn EsOdRecordType::hash_combine(Self, Hasher) -> Unit
+pub fn EsOdRecordType::not_equal(Self, Self) -> Bool
+pub fn EsOdRecordType::op_ge(Self, Self) -> Bool
+pub fn EsOdRecordType::op_gt(Self, Self) -> Bool
+pub fn EsOdRecordType::op_le(Self, Self) -> Bool
+pub fn EsOdRecordType::op_lt(Self, Self) -> Bool
+pub fn EsOdRecordType::output(Self, &Logger) -> Unit
+pub fn EsOdRecordType::to_raw(Self) -> Int64
+pub fn EsOdRecordType::to_repr(Self) -> @debug.Repr
+pub fn EsOdRecordType::to_string(Self) -> String
+pub fn EsOdRecordType::user() -> Self
+pub impl Show for EsOdRecordType
+pub impl @Objc2Runtime.CEnum for EsOdRecordType
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct EsOpensshLoginResultType(UInt32)
+pub fn EsOpensshLoginResultType::auth_fail_gssapi() -> Self
+pub fn EsOpensshLoginResultType::auth_fail_hostbased() -> Self
+pub fn EsOpensshLoginResultType::auth_fail_kbdint() -> Self
+pub fn EsOpensshLoginResultType::auth_fail_none() -> Self
+pub fn EsOpensshLoginResultType::auth_fail_passwd() -> Self
+pub fn EsOpensshLoginResultType::auth_fail_pubkey() -> Self
+pub fn EsOpensshLoginResultType::auth_success() -> Self
+pub fn EsOpensshLoginResultType::compare(Self, Self) -> Int32
+pub fn EsOpensshLoginResultType::equal(Self, Self) -> Bool
+pub fn EsOpensshLoginResultType::exceed_maxtries() -> Self
+pub fn EsOpensshLoginResultType::from_raw(Int64) -> Self
+pub fn EsOpensshLoginResultType::hash(Self) -> Int32
+pub fn EsOpensshLoginResultType::hash_combine(Self, Hasher) -> Unit
+pub fn EsOpensshLoginResultType::invalid_user() -> Self
+pub fn EsOpensshLoginResultType::not_equal(Self, Self) -> Bool
+pub fn EsOpensshLoginResultType::op_ge(Self, Self) -> Bool
+pub fn EsOpensshLoginResultType::op_gt(Self, Self) -> Bool
+pub fn EsOpensshLoginResultType::op_le(Self, Self) -> Bool
+pub fn EsOpensshLoginResultType::op_lt(Self, Self) -> Bool
+pub fn EsOpensshLoginResultType::output(Self, &Logger) -> Unit
+pub fn EsOpensshLoginResultType::root_denied() -> Self
+pub fn EsOpensshLoginResultType::to_raw(Self) -> Int64
+pub fn EsOpensshLoginResultType::to_repr(Self) -> @debug.Repr
+pub fn EsOpensshLoginResultType::to_string(Self) -> String
+pub impl Show for EsOpensshLoginResultType
+pub impl @Objc2Runtime.CEnum for EsOpensshLoginResultType
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct EsProcCheckType(UInt32)
+pub fn EsProcCheckType::compare(Self, Self) -> Int32
+pub fn EsProcCheckType::dirtycontrol() -> Self
+pub fn EsProcCheckType::equal(Self, Self) -> Bool
+pub fn EsProcCheckType::from_raw(Int64) -> Self
+pub fn EsProcCheckType::hash(Self) -> Int32
+pub fn EsProcCheckType::hash_combine(Self, Hasher) -> Unit
+pub fn EsProcCheckType::kernmsgbuf() -> Self
+pub fn EsProcCheckType::listpids() -> Self
+pub fn EsProcCheckType::not_equal(Self, Self) -> Bool
+pub fn EsProcCheckType::op_ge(Self, Self) -> Bool
+pub fn EsProcCheckType::op_gt(Self, Self) -> Bool
+pub fn EsProcCheckType::op_le(Self, Self) -> Bool
+pub fn EsProcCheckType::op_lt(Self, Self) -> Bool
+pub fn EsProcCheckType::output(Self, &Logger) -> Unit
+pub fn EsProcCheckType::pidfdinfo() -> Self
+pub fn EsProcCheckType::pidfileportinfo() -> Self
+pub fn EsProcCheckType::pidinfo() -> Self
+pub fn EsProcCheckType::pidrusage() -> Self
+pub fn EsProcCheckType::setcontrol() -> Self
+pub fn EsProcCheckType::terminate() -> Self
+pub fn EsProcCheckType::to_raw(Self) -> Int64
+pub fn EsProcCheckType::to_repr(Self) -> @debug.Repr
+pub fn EsProcCheckType::to_string(Self) -> String
+pub fn EsProcCheckType::udata_info() -> Self
+pub impl Show for EsProcCheckType
+pub impl @Objc2Runtime.CEnum for EsProcCheckType
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct EsProcSuspendResumeType(UInt32)
+pub fn EsProcSuspendResumeType::compare(Self, Self) -> Int32
+pub fn EsProcSuspendResumeType::equal(Self, Self) -> Bool
+pub fn EsProcSuspendResumeType::from_raw(Int64) -> Self
+pub fn EsProcSuspendResumeType::hash(Self) -> Int32
+pub fn EsProcSuspendResumeType::hash_combine(Self, Hasher) -> Unit
+pub fn EsProcSuspendResumeType::not_equal(Self, Self) -> Bool
+pub fn EsProcSuspendResumeType::op_ge(Self, Self) -> Bool
+pub fn EsProcSuspendResumeType::op_gt(Self, Self) -> Bool
+pub fn EsProcSuspendResumeType::op_le(Self, Self) -> Bool
+pub fn EsProcSuspendResumeType::op_lt(Self, Self) -> Bool
+pub fn EsProcSuspendResumeType::output(Self, &Logger) -> Unit
+pub fn EsProcSuspendResumeType::resume_() -> Self
+pub fn EsProcSuspendResumeType::shutdown_sockets() -> Self
+pub fn EsProcSuspendResumeType::suspend() -> Self
+pub fn EsProcSuspendResumeType::to_raw(Self) -> Int64
+pub fn EsProcSuspendResumeType::to_repr(Self) -> @debug.Repr
+pub fn EsProcSuspendResumeType::to_string(Self) -> String
+pub impl Show for EsProcSuspendResumeType
+pub impl @Objc2Runtime.CEnum for EsProcSuspendResumeType
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct EsProfileSource(UInt32)
+pub fn EsProfileSource::compare(Self, Self) -> Int32
+pub fn EsProfileSource::equal(Self, Self) -> Bool
+pub fn EsProfileSource::from_raw(Int64) -> Self
+pub fn EsProfileSource::hash(Self) -> Int32
+pub fn EsProfileSource::hash_combine(Self, Hasher) -> Unit
+pub fn EsProfileSource::install() -> Self
+pub fn EsProfileSource::managed() -> Self
+pub fn EsProfileSource::not_equal(Self, Self) -> Bool
+pub fn EsProfileSource::op_ge(Self, Self) -> Bool
+pub fn EsProfileSource::op_gt(Self, Self) -> Bool
+pub fn EsProfileSource::op_le(Self, Self) -> Bool
+pub fn EsProfileSource::op_lt(Self, Self) -> Bool
+pub fn EsProfileSource::output(Self, &Logger) -> Unit
+pub fn EsProfileSource::to_raw(Self) -> Int64
+pub fn EsProfileSource::to_repr(Self) -> @debug.Repr
+pub fn EsProfileSource::to_string(Self) -> String
+pub impl Show for EsProfileSource
+pub impl @Objc2Runtime.CEnum for EsProfileSource
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct EsRespondResult(UInt32)
+pub fn EsRespondResult::compare(Self, Self) -> Int32
+pub fn EsRespondResult::equal(Self, Self) -> Bool
+pub fn EsRespondResult::err_duplicate_response() -> Self
+pub fn EsRespondResult::err_event_type() -> Self
+pub fn EsRespondResult::err_internal() -> Self
+pub fn EsRespondResult::err_invalid_argument() -> Self
+pub fn EsRespondResult::from_raw(Int64) -> Self
+pub fn EsRespondResult::hash(Self) -> Int32
+pub fn EsRespondResult::hash_combine(Self, Hasher) -> Unit
+pub fn EsRespondResult::not_equal(Self, Self) -> Bool
+pub fn EsRespondResult::not_found() -> Self
+pub fn EsRespondResult::op_ge(Self, Self) -> Bool
+pub fn EsRespondResult::op_gt(Self, Self) -> Bool
+pub fn EsRespondResult::op_le(Self, Self) -> Bool
+pub fn EsRespondResult::op_lt(Self, Self) -> Bool
+pub fn EsRespondResult::output(Self, &Logger) -> Unit
+pub fn EsRespondResult::success() -> Self
+pub fn EsRespondResult::to_raw(Self) -> Int64
+pub fn EsRespondResult::to_repr(Self) -> @debug.Repr
+pub fn EsRespondResult::to_string(Self) -> String
+pub impl Show for EsRespondResult
+pub impl @Objc2Runtime.CEnum for EsRespondResult
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct EsResultType(UInt32)
+pub fn EsResultType::auth() -> Self
+pub fn EsResultType::compare(Self, Self) -> Int32
+pub fn EsResultType::equal(Self, Self) -> Bool
+pub fn EsResultType::flags() -> Self
+pub fn EsResultType::from_raw(Int64) -> Self
+pub fn EsResultType::hash(Self) -> Int32
+pub fn EsResultType::hash_combine(Self, Hasher) -> Unit
+pub fn EsResultType::not_equal(Self, Self) -> Bool
+pub fn EsResultType::op_ge(Self, Self) -> Bool
+pub fn EsResultType::op_gt(Self, Self) -> Bool
+pub fn EsResultType::op_le(Self, Self) -> Bool
+pub fn EsResultType::op_lt(Self, Self) -> Bool
+pub fn EsResultType::output(Self, &Logger) -> Unit
+pub fn EsResultType::to_raw(Self) -> Int64
+pub fn EsResultType::to_repr(Self) -> @debug.Repr
+pub fn EsResultType::to_string(Self) -> String
+pub impl Show for EsResultType
+pub impl @Objc2Runtime.CEnum for EsResultType
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct EsReturn(UInt32)
+pub fn EsReturn::compare(Self, Self) -> Int32
+pub fn EsReturn::equal(Self, Self) -> Bool
+pub fn EsReturn::error() -> Self
+pub fn EsReturn::from_raw(Int64) -> Self
+pub fn EsReturn::hash(Self) -> Int32
+pub fn EsReturn::hash_combine(Self, Hasher) -> Unit
+pub fn EsReturn::not_equal(Self, Self) -> Bool
+pub fn EsReturn::op_ge(Self, Self) -> Bool
+pub fn EsReturn::op_gt(Self, Self) -> Bool
+pub fn EsReturn::op_le(Self, Self) -> Bool
+pub fn EsReturn::op_lt(Self, Self) -> Bool
+pub fn EsReturn::output(Self, &Logger) -> Unit
+pub fn EsReturn::success() -> Self
+pub fn EsReturn::to_raw(Self) -> Int64
+pub fn EsReturn::to_repr(Self) -> @debug.Repr
+pub fn EsReturn::to_string(Self) -> String
+pub impl Show for EsReturn
+pub impl @Objc2Runtime.CEnum for EsReturn
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct EsSetOrClear(UInt32)
+pub fn EsSetOrClear::clear() -> Self
+pub fn EsSetOrClear::compare(Self, Self) -> Int32
+pub fn EsSetOrClear::equal(Self, Self) -> Bool
+pub fn EsSetOrClear::from_raw(Int64) -> Self
+pub fn EsSetOrClear::hash(Self) -> Int32
+pub fn EsSetOrClear::hash_combine(Self, Hasher) -> Unit
+pub fn EsSetOrClear::not_equal(Self, Self) -> Bool
+pub fn EsSetOrClear::op_ge(Self, Self) -> Bool
+pub fn EsSetOrClear::op_gt(Self, Self) -> Bool
+pub fn EsSetOrClear::op_le(Self, Self) -> Bool
+pub fn EsSetOrClear::op_lt(Self, Self) -> Bool
+pub fn EsSetOrClear::output(Self, &Logger) -> Unit
+pub fn EsSetOrClear::set() -> Self
+pub fn EsSetOrClear::to_raw(Self) -> Int64
+pub fn EsSetOrClear::to_repr(Self) -> @debug.Repr
+pub fn EsSetOrClear::to_string(Self) -> String
+pub impl Show for EsSetOrClear
+pub impl @Objc2Runtime.CEnum for EsSetOrClear
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct EsSudoPluginType(UInt32)
+pub fn EsSudoPluginType::approval() -> Self
+pub fn EsSudoPluginType::audit() -> Self
+pub fn EsSudoPluginType::compare(Self, Self) -> Int32
+pub fn EsSudoPluginType::equal(Self, Self) -> Bool
+pub fn EsSudoPluginType::from_raw(Int64) -> Self
+pub fn EsSudoPluginType::front_end() -> Self
+pub fn EsSudoPluginType::hash(Self) -> Int32
+pub fn EsSudoPluginType::hash_combine(Self, Hasher) -> Unit
+pub fn EsSudoPluginType::io() -> Self
+pub fn EsSudoPluginType::not_equal(Self, Self) -> Bool
+pub fn EsSudoPluginType::op_ge(Self, Self) -> Bool
+pub fn EsSudoPluginType::op_gt(Self, Self) -> Bool
+pub fn EsSudoPluginType::op_le(Self, Self) -> Bool
+pub fn EsSudoPluginType::op_lt(Self, Self) -> Bool
+pub fn EsSudoPluginType::output(Self, &Logger) -> Unit
+pub fn EsSudoPluginType::policy() -> Self
+pub fn EsSudoPluginType::to_raw(Self) -> Int64
+pub fn EsSudoPluginType::to_repr(Self) -> @debug.Repr
+pub fn EsSudoPluginType::to_string(Self) -> String
+pub fn EsSudoPluginType::unknown() -> Self
+pub impl Show for EsSudoPluginType
+pub impl @Objc2Runtime.CEnum for EsSudoPluginType
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct EsTccAuthorizationReason(UInt32)
+pub fn EsTccAuthorizationReason::app_type_policy() -> Self
+pub fn EsTccAuthorizationReason::compare(Self, Self) -> Int32
+pub fn EsTccAuthorizationReason::entitled() -> Self
+pub fn EsTccAuthorizationReason::equal(Self, Self) -> Bool
+pub fn EsTccAuthorizationReason::error() -> Self
+pub fn EsTccAuthorizationReason::from_raw(Int64) -> Self
+pub fn EsTccAuthorizationReason::hash(Self) -> Int32
+pub fn EsTccAuthorizationReason::hash_combine(Self, Hasher) -> Unit
+pub fn EsTccAuthorizationReason::mdm_policy() -> Self
+pub fn EsTccAuthorizationReason::missing_usage_string() -> Self
+pub fn EsTccAuthorizationReason::none() -> Self
+pub fn EsTccAuthorizationReason::not_equal(Self, Self) -> Bool
+pub fn EsTccAuthorizationReason::op_ge(Self, Self) -> Bool
+pub fn EsTccAuthorizationReason::op_gt(Self, Self) -> Bool
+pub fn EsTccAuthorizationReason::op_le(Self, Self) -> Bool
+pub fn EsTccAuthorizationReason::op_lt(Self, Self) -> Bool
+pub fn EsTccAuthorizationReason::output(Self, &Logger) -> Unit
+pub fn EsTccAuthorizationReason::preflight_unknown() -> Self
+pub fn EsTccAuthorizationReason::prompt_cancel() -> Self
+pub fn EsTccAuthorizationReason::prompt_timeout() -> Self
+pub fn EsTccAuthorizationReason::service_override_policy() -> Self
+pub fn EsTccAuthorizationReason::service_policy() -> Self
+pub fn EsTccAuthorizationReason::system_set() -> Self
+pub fn EsTccAuthorizationReason::to_raw(Self) -> Int64
+pub fn EsTccAuthorizationReason::to_repr(Self) -> @debug.Repr
+pub fn EsTccAuthorizationReason::to_string(Self) -> String
+pub fn EsTccAuthorizationReason::user_consent() -> Self
+pub fn EsTccAuthorizationReason::user_set() -> Self
+pub impl Show for EsTccAuthorizationReason
+pub impl @Objc2Runtime.CEnum for EsTccAuthorizationReason
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct EsTccAuthorizationRight(UInt32)
+pub fn EsTccAuthorizationRight::add_modify_added() -> Self
+pub fn EsTccAuthorizationRight::allowed() -> Self
+pub fn EsTccAuthorizationRight::compare(Self, Self) -> Int32
+pub fn EsTccAuthorizationRight::denied() -> Self
+pub fn EsTccAuthorizationRight::equal(Self, Self) -> Bool
+pub fn EsTccAuthorizationRight::from_raw(Int64) -> Self
+pub fn EsTccAuthorizationRight::hash(Self) -> Int32
+pub fn EsTccAuthorizationRight::hash_combine(Self, Hasher) -> Unit
+pub fn EsTccAuthorizationRight::learn_more() -> Self
+pub fn EsTccAuthorizationRight::limited() -> Self
+pub fn EsTccAuthorizationRight::not_equal(Self, Self) -> Bool
+pub fn EsTccAuthorizationRight::op_ge(Self, Self) -> Bool
+pub fn EsTccAuthorizationRight::op_gt(Self, Self) -> Bool
+pub fn EsTccAuthorizationRight::op_le(Self, Self) -> Bool
+pub fn EsTccAuthorizationRight::op_lt(Self, Self) -> Bool
+pub fn EsTccAuthorizationRight::output(Self, &Logger) -> Unit
+pub fn EsTccAuthorizationRight::session_pid() -> Self
+pub fn EsTccAuthorizationRight::to_raw(Self) -> Int64
+pub fn EsTccAuthorizationRight::to_repr(Self) -> @debug.Repr
+pub fn EsTccAuthorizationRight::to_string(Self) -> String
+pub fn EsTccAuthorizationRight::unknown() -> Self
+pub impl Show for EsTccAuthorizationRight
+pub impl @Objc2Runtime.CEnum for EsTccAuthorizationRight
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct EsTccEventType(UInt32)
+pub fn EsTccEventType::compare(Self, Self) -> Int32
+pub fn EsTccEventType::create() -> Self
+pub fn EsTccEventType::delete() -> Self
+pub fn EsTccEventType::equal(Self, Self) -> Bool
+pub fn EsTccEventType::from_raw(Int64) -> Self
+pub fn EsTccEventType::hash(Self) -> Int32
+pub fn EsTccEventType::hash_combine(Self, Hasher) -> Unit
+pub fn EsTccEventType::modify() -> Self
+pub fn EsTccEventType::not_equal(Self, Self) -> Bool
+pub fn EsTccEventType::op_ge(Self, Self) -> Bool
+pub fn EsTccEventType::op_gt(Self, Self) -> Bool
+pub fn EsTccEventType::op_le(Self, Self) -> Bool
+pub fn EsTccEventType::op_lt(Self, Self) -> Bool
+pub fn EsTccEventType::output(Self, &Logger) -> Unit
+pub fn EsTccEventType::to_raw(Self) -> Int64
+pub fn EsTccEventType::to_repr(Self) -> @debug.Repr
+pub fn EsTccEventType::to_string(Self) -> String
+pub fn EsTccEventType::unknown() -> Self
+pub impl Show for EsTccEventType
+pub impl @Objc2Runtime.CEnum for EsTccEventType
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct EsTccIdentityType(UInt32)
+pub fn EsTccIdentityType::bundle_id() -> Self
+pub fn EsTccIdentityType::compare(Self, Self) -> Int32
+pub fn EsTccIdentityType::equal(Self, Self) -> Bool
+pub fn EsTccIdentityType::executable_path() -> Self
+pub fn EsTccIdentityType::file_provider_domain_id() -> Self
+pub fn EsTccIdentityType::from_raw(Int64) -> Self
+pub fn EsTccIdentityType::hash(Self) -> Int32
+pub fn EsTccIdentityType::hash_combine(Self, Hasher) -> Unit
+pub fn EsTccIdentityType::not_equal(Self, Self) -> Bool
+pub fn EsTccIdentityType::op_ge(Self, Self) -> Bool
+pub fn EsTccIdentityType::op_gt(Self, Self) -> Bool
+pub fn EsTccIdentityType::op_le(Self, Self) -> Bool
+pub fn EsTccIdentityType::op_lt(Self, Self) -> Bool
+pub fn EsTccIdentityType::output(Self, &Logger) -> Unit
+pub fn EsTccIdentityType::policy_id() -> Self
+pub fn EsTccIdentityType::to_raw(Self) -> Int64
+pub fn EsTccIdentityType::to_repr(Self) -> @debug.Repr
+pub fn EsTccIdentityType::to_string(Self) -> String
+pub impl Show for EsTccIdentityType
+pub impl @Objc2Runtime.CEnum for EsTccIdentityType
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct EsTouchidMode(UInt32)
+pub fn EsTouchidMode::compare(Self, Self) -> Int32
+pub fn EsTouchidMode::equal(Self, Self) -> Bool
+pub fn EsTouchidMode::from_raw(Int64) -> Self
+pub fn EsTouchidMode::hash(Self) -> Int32
+pub fn EsTouchidMode::hash_combine(Self, Hasher) -> Unit
+pub fn EsTouchidMode::identification() -> Self
+pub fn EsTouchidMode::not_equal(Self, Self) -> Bool
+pub fn EsTouchidMode::op_ge(Self, Self) -> Bool
+pub fn EsTouchidMode::op_gt(Self, Self) -> Bool
+pub fn EsTouchidMode::op_le(Self, Self) -> Bool
+pub fn EsTouchidMode::op_lt(Self, Self) -> Bool
+pub fn EsTouchidMode::output(Self, &Logger) -> Unit
+pub fn EsTouchidMode::to_raw(Self) -> Int64
+pub fn EsTouchidMode::to_repr(Self) -> @debug.Repr
+pub fn EsTouchidMode::to_string(Self) -> String
+pub fn EsTouchidMode::verification() -> Self
+pub impl Show for EsTouchidMode
+pub impl @Objc2Runtime.CEnum for EsTouchidMode
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct EsXpcDomainType(UInt32)
+pub fn EsXpcDomainType::compare(Self, Self) -> Int32
+pub fn EsXpcDomainType::equal(Self, Self) -> Bool
+pub fn EsXpcDomainType::from_raw(Int64) -> Self
+pub fn EsXpcDomainType::gui() -> Self
+pub fn EsXpcDomainType::hash(Self) -> Int32
+pub fn EsXpcDomainType::hash_combine(Self, Hasher) -> Unit
+pub fn EsXpcDomainType::manager() -> Self
+pub fn EsXpcDomainType::not_equal(Self, Self) -> Bool
+pub fn EsXpcDomainType::op_ge(Self, Self) -> Bool
+pub fn EsXpcDomainType::op_gt(Self, Self) -> Bool
+pub fn EsXpcDomainType::op_le(Self, Self) -> Bool
+pub fn EsXpcDomainType::op_lt(Self, Self) -> Bool
+pub fn EsXpcDomainType::output(Self, &Logger) -> Unit
+pub fn EsXpcDomainType::pid() -> Self
+pub fn EsXpcDomainType::port() -> Self
+pub fn EsXpcDomainType::session() -> Self
+pub fn EsXpcDomainType::system() -> Self
+pub fn EsXpcDomainType::to_raw(Self) -> Int64
+pub fn EsXpcDomainType::to_repr(Self) -> @debug.Repr
+pub fn EsXpcDomainType::to_string(Self) -> String
+pub fn EsXpcDomainType::user() -> Self
+pub fn EsXpcDomainType::user_login() -> Self
+pub impl Show for EsXpcDomainType
+pub impl @Objc2Runtime.CEnum for EsXpcDomainType
 
 // Type aliases
 pub using @Objc2Runtime {type CFType}

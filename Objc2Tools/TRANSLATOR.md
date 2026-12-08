@@ -951,6 +951,33 @@ Beyond by-value arguments (`emit_typed_scalar.mbt`, test
 `NSProcessInfo::operating_system_version()` returns it and
 `is_operating_system_at_least_version` takes it.
 
+### Plain-C libraries (`snake_t` names, pointer arrays)
+
+libSystem and C frameworks (`Network`, `EndpointSecurity`, `Hypervisor`,
+`Compression`, `XPC`, `os`, `vmnet`, `Accelerate`) spell types in
+`snake_case_t`. They get the same typed surface as `NS_ENUM` / `CF` APIs:
+
+- **Enums.** A lower-case enum typedef becomes a PascalCase newtype
+  (`nw_connection_state_t` → `NwConnectionState`, `es_return_t` →
+  `EsReturn`, `compression_algorithm_t` → `CompressionAlgorithm`); flag
+  enums become `Bitflags[...]`. Case methods drop the shared snake prefix
+  (`NwConnectionState::ready()`, `EsReturn::success()`,
+  `CompressionAlgorithm::lzfse()`); the raw constants stay `pub let` /
+  `pub const`. (`snake_group_pascal`, applied in `TranslationConfig::apply`.)
+- **Opaque handles.** `es_client_t *` over an incomplete
+  `struct es_client_s` is the named opaque `EsClient` (same as a pointer
+  typedef such as `cp_drawable_t`), not `CFType`: no `IsCFType` bound, no
+  CF ownership implied. (`snake_struct_typedef_ptr`.)
+- **Pointer arrays are inputs.** A non-const `T **` is normally an out-param
+  lifted into the result. Arrays of pointers the caller fills are not:
+  `in…` / `io…` names whose inner pointers are `_Nonnull`
+  (`BNNSNDArrayDescriptor *_Nonnull *_Nonnull in_delta`,
+  `AudioBufferList * _Nonnull * _Nonnull ioOutputBufferLists`), and any
+  argument pinned with `fn.<C name>.arguments.<index>.direction = "in"` in
+  `translation-config.toml` (`BNNSClipByGlobalNorm` `dest`,
+  `vDSP_biquadm` `__Y`). They stay `Ptr` parameters.
+  (`TranslationConfig::mark_input_ptr_arrays`.)
+
 ### Struct shapes (recent)
 
 - Fixed C arrays inside structs (`{?=[16q]}` MPSNDArrayOffsets, `{?=[3C]}`

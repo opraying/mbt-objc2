@@ -1,7 +1,7 @@
 ///|
 test "LZFSE buffer round trip" {
   let src = b"hello hello hello hello hello compression compression"
-  let alg = @Compression.COMPRESSION_LZFSE.reinterpret_as_int()
+  let alg = @Compression.CompressionAlgorithm::lzfse()
   let packed = Bytes::make(256, 0)
   let n = @Compression.compression_encode_buffer(
     packed,

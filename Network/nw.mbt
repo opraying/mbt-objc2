@@ -214,7 +214,9 @@ pub fn nw_path_monitor() -> Object {
 ///|
 /// Create an offline `nw_path_monitor_t` restricted to `interface_type`
 /// (`nw_path_monitor_create_with_type`).
-pub fn nw_path_monitor_for_interface(interface_type : Int32) -> Object {
+pub fn nw_path_monitor_for_interface(
+  interface_type : NwInterfaceType,
+) -> Object {
   nw_path_monitor_create_with_type(interface_type).as_object()
 }
 

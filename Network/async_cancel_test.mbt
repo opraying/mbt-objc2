@@ -17,7 +17,7 @@ test "NSURLSession::data_task_with_url_async: result, and timeout cancels the ta
   let hang_closed = Ref(false)
   let accepted : Array[@Network.NWConnection] = []
   listener.set_state_changed_handler(fn(state, _err) {
-    if state.reinterpret_as_uint() == @Network.nw_listener_state_ready {
+    if state == @Network.NwListenerState::ready() {
       ready.val = true
     }
   })
