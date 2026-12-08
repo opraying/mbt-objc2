@@ -128,6 +128,8 @@ test "UIView frame, bounds, hierarchy, alpha, hidden, tag, and UILabel text" {
 
 ///|
 test "OC-09: UIView::on_user_interface_style_change Subscription" {
+  // watchOS UIKit has no trait-change registration.
+  guard @Objc2Runtime.current_platform() != WatchOS else { return }
   if @UIKit.is_uikit_available() {
     let view = @UIKit.UIView::with_frame(0.0, 0.0, 50.0, 50.0).unwrap()
     let sub = view.on_user_interface_style_change(fn(_v) { () })
@@ -191,6 +193,8 @@ test "UIKit convenience wrappers: contentMode, clipsToBounds, accessibilityLabel
 
 ///|
 test "UIPasteboard, clipboard helpers, UIButton::on_click, UITextField::on_text_changed" {
+  // watchOS UIKit has no UIPasteboard / controls.
+  guard @Objc2Runtime.current_platform() != WatchOS else { return }
   if @UIKit.is_uikit_available() {
     if !(@Objc2Runtime.target_os() is @Objc2Runtime.TvOS) {
       let pb = @UIKit.UIPasteboard::pasteboard_with_unique_name()
@@ -641,6 +645,8 @@ test "UIKIT-P1-4 & UIKIT-P2-3: on_display_frame dealloc cleanup, ProMotion range
 
 ///|
 test "OBJC2-API-2: UIFont::resolve_styled supports system italic, mono, custom family, and macOS nil-safe fallback" {
+  // watchOS ships no Menlo / custom families.
+  guard @Objc2Runtime.current_platform() != WatchOS else { return }
   if @UIKit.is_uikit_available() {
     let sys_it = @UIKit.UIFont::resolve_styled(
       size=15.0,
@@ -1079,6 +1085,8 @@ fn attach_multi_trait_on_ephemeral_view() -> @Objc2Runtime.Subscription {
 
 ///|
 test "UIKit keyboard hide/offscreen/non-local, IME markedTextRange, and multi-trait registerForTraitChanges" {
+  // watchOS has no software keyboard notifications.
+  guard @Objc2Runtime.current_platform() != WatchOS else { return }
   if @UIKit.is_uikit_available() {
     // 1. KeyboardFrameEvent: begin_frame, offscreen dismiss, UIKeyboardWillHide, dedup, is_local=false
     let win = @UIKit.UIWindow::new_with_frame(

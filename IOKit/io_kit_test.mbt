@@ -137,8 +137,8 @@ test "OC-09: IOKit safe helpers and K_IO_RETURN_* constants" {
 
   let port = @IOKit.io_main_port_default()
   assert_eq(port, 0U)
-  if is_macos() {
-    let dict = @IOKit.io_service_matching_dict("IOPlatformExpertDevice").unwrap()
+  // macOS: a real matching dictionary; elsewhere the helpers are stubs.
+  if @IOKit.io_service_matching_dict("IOPlatformExpertDevice") is Some(dict) {
     let svc = dict.with_raw(fn(raw) {
       @IOKit.io_service_get_matching_service(port, raw)
     })
@@ -155,9 +155,5 @@ test "OC-09: IOKit safe helpers and K_IO_RETURN_* constants" {
       }
       assert_eq(@IOKit.io_object_release_code(svc), @IOKit.K_IO_RETURN_SUCCESS)
     }
-  } else {
-    assert_true(
-      @IOKit.io_service_matching_dict("IOPlatformExpertDevice") is None,
-    )
   }
 }

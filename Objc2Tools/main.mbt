@@ -374,6 +374,7 @@ fn translate_sdk_unit(
   let slices = with_device_fallback(slices, cfg, framework)
   let primary = slices[0].target
   let parsed : Array[SliceIr] = []
+  let mut absent_somewhere = false
   for s in slices {
     let fw_in_sdk = sdk_framework_link_kind(
         s.sdk,
@@ -383,6 +384,7 @@ fn translate_sdk_unit(
       0
     let supported = cfg.supports_target(s.target)
     if !supported && !fw_in_sdk {
+      absent_somewhere = true
       continue
     }
     let defines = if supported { cfg.header_defines() } else { [] }
@@ -472,6 +474,21 @@ fn translate_sdk_unit(
     .map(fn(s) { s.target })
   for name in partial_functions(parsed, primary_slices) {
     cfg.weak_fns.set(name, true)
+  }
+  // The framework is missing from a whole SDK slice (IOSurface / Metal on
+  // watchOS): no C function of it may reach the linker as an undefined
+  // symbol, or every package that imports this one (AVFoundation) fails to
+  // link there. Resolved at run time like weak_fns, but not guarded: calling
+  // one on a platform without the framework is a programming error and
+  // aborts with the symbol name (`objc2_symbol_missing`).
+  if absent_somewhere {
+    for p in parsed {
+      for f in p.ir.functions {
+        if !f.name.has_prefix("@") && !cfg.weak_fns.contains(f.name) {
+          cfg.absent_fns.set(f.name, true)
+        }
+      }
+    }
   }
   cfg.doc_links = true
   let t_emit = @env.now()

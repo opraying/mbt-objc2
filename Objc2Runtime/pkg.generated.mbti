@@ -376,6 +376,8 @@ pub fn clear_exception() -> Unit
 
 pub fn cstring(String) -> Bytes
 
+pub fn current_platform() -> ApplePlatform
+
 pub fn define_class(Bytes, Class) -> Class?
 
 pub fn define_root_class(Bytes) -> Class?
@@ -421,6 +423,8 @@ pub fn is_cfboolean(Object) -> Bool?
 pub fn is_main_thread() -> Bool
 
 pub fn is_realtime_thread() -> Bool
+
+pub fn is_simulator() -> Bool
 
 pub fn[T : ObjCObject] keep_alive(T) -> Unit
 
@@ -1504,6 +1508,17 @@ pub fn AclPermset::equal(Self, Self) -> Bool
 pub fn AclPermset::from_ptr(Ptr) -> Self
 pub fn AclPermset::not_equal(Self, Self) -> Bool
 pub impl Eq for AclPermset
+
+#derive(Eq, @debug.Debug)
+pub(all) enum ApplePlatform {
+  MacOS
+  IOS
+  TvOS
+  WatchOS
+  VisionOS
+  MacCatalyst
+}
+pub impl Show for ApplePlatform
 
 pub(all) enum AssociationPolicy {
   Assign

@@ -19,7 +19,16 @@ cd "${REPO_ROOT}"
 if [[ $# -eq 0 ]]; then
   PKGS=("opraying/objc2/UIKit")
 else
-  PKGS=("$@")
+  # Full package paths: `moon test -p Network` is a fuzzy match that also
+  # builds CFNetwork / NetworkExtension / ThreadNetwork (and fails to link
+  # packages whose framework this platform lacks).
+  PKGS=()
+  for p in "$@"; do
+    case "${p}" in
+      */*) PKGS+=("${p}") ;;
+      *) PKGS+=("opraying/objc2/${p}") ;;
+    esac
+  done
 fi
 
 SIM_TARGET="${OBJC2_TARGET:-ios-sim}"

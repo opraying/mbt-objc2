@@ -619,6 +619,8 @@ test "CATransaction::without_actions and with_duration defer commit on raise" {
 
 ///|
 test "CALayer::set_contents_iosurface binds IOSurfaceRef zero-copy and balances retain count" {
+  // watchOS has no IOSurface.
+  guard @Objc2Runtime.current_platform() != WatchOS else { return }
   let surf = need(@IOSurface.IOSurface::create_bgra8(16, 8), "create_bgra8")
   let layer = @QuartzCore.CALayer::new()
   let rc0 = surf.with_raw(fn(raw) { @Objc2Runtime.cf_retain_count(raw) })

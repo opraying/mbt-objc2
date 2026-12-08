@@ -168,6 +168,9 @@ pub struct TranslationConfig {
   /// (`objc2_weak_symbol`) and returns a zero result where they are absent,
   /// so one generated tree links on every platform.
   weak_fns : Map[String, Bool]
+  /// C functions of a framework missing from a whole union SDK slice:
+  /// dlsym-resolved, abort when absent (not guarded). See main.mbt.
+  absent_fns : Map[String, Bool]
   /// `fn.<name>.arguments.<i>.direction = "in"`: a `T **` the caller fills
   /// (an array of pointers), not an out-param slot. Key `name\ti`.
   fn_arg_in : Map[String, Bool]
@@ -209,6 +212,7 @@ pub fn TranslationConfig::empty() -> TranslationConfig {
     handwritten_methods: {},
     long_tail: {},
     weak_fns: {},
+    absent_fns: {},
     fn_arg_in: {},
     emit_mbt: true,
     doc_links: false,

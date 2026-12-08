@@ -11,7 +11,7 @@
 //   `(id _Nullable result, NSError * _Nullable error)`; MoonBit awaits it.
 
 import Foundation
-#if canImport(FoundationModels)
+#if canImport(FoundationModels) && (os(macOS) || os(iOS) || os(visionOS))
 import FoundationModels
 #endif
 
@@ -51,7 +51,7 @@ final class Objc2FMSession: NSObject {
 /// 3 model not ready, 4 unavailable for another reason, 5 framework missing.
 @_cdecl("objc2_fm_availability")
 public func objc2_fm_availability() -> Int32 {
-  #if canImport(FoundationModels)
+  #if canImport(FoundationModels) && (os(macOS) || os(iOS) || os(visionOS))
   if #available(macOS 26.0, iOS 26.0, visionOS 26.0, *) {
     switch SystemLanguageModel.default.availability {
     case .available: return 0
@@ -69,7 +69,7 @@ public func objc2_fm_availability() -> Int32 {
 /// missing. `instructions` is an NSString handle or null.
 @_cdecl("objc2_fm_session_new")
 public func objc2_fm_session_new(_ instructions: UnsafeMutableRawPointer?) -> UnsafeMutableRawPointer? {
-  #if canImport(FoundationModels)
+  #if canImport(FoundationModels) && (os(macOS) || os(iOS) || os(visionOS))
   if #available(macOS 26.0, iOS 26.0, visionOS 26.0, *) {
     let text = object(instructions, as: NSString.self).map { $0 as String }
     let s = text.map { LanguageModelSession(instructions: $0) } ?? LanguageModelSession()
@@ -82,7 +82,7 @@ public func objc2_fm_session_new(_ instructions: UnsafeMutableRawPointer?) -> Un
 
 @_cdecl("objc2_fm_session_is_responding")
 public func objc2_fm_session_is_responding(_ session: UnsafeMutableRawPointer?) -> Bool {
-  #if canImport(FoundationModels)
+  #if canImport(FoundationModels) && (os(macOS) || os(iOS) || os(visionOS))
   if #available(macOS 26.0, iOS 26.0, visionOS 26.0, *),
     let s = object(session, as: Objc2FMSession.self)?.session as? LanguageModelSession
   {
@@ -102,7 +102,7 @@ public func objc2_fm_session_respond(
 ) {
   guard let done = block(done) else { return }
   let text = object(prompt, as: NSString.self).map { $0 as String } ?? ""
-  #if canImport(FoundationModels)
+  #if canImport(FoundationModels) && (os(macOS) || os(iOS) || os(visionOS))
   if #available(macOS 26.0, iOS 26.0, visionOS 26.0, *),
     let s = object(session, as: Objc2FMSession.self)?.session as? LanguageModelSession
   {

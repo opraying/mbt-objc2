@@ -65,7 +65,9 @@ fn emit_mbt_numeric_fn(
   req : AvailReq?,
   taken : Map[String, Bool],
 ) -> String? {
-  if !config.numeric_buffers() || config.weak_fns.contains(f.name) {
+  if !config.numeric_buffers() ||
+    config.weak_fns.contains(f.name) ||
+    config.absent_fns.contains(f.name) {
     return None
   }
   if req is Some(r) && r.guarded() {

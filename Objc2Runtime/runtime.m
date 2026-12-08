@@ -6431,6 +6431,37 @@ void *objc2_symbol_cstr_ptr(void *name) {
  * the real symbol when the running platform has it, else the stub's typed
  * fallback returning zero / NULL. No undefined symbol reaches the linker. */
 
+/* Compile-time platform of this binary (TargetConditionals.h):
+ * 0 macOS, 1 iOS, 2 tvOS, 3 watchOS, 4 visionOS, 5 Mac Catalyst. */
+int32_t objc2_current_platform(void) {
+#if TARGET_OS_MACCATALYST
+  return 5;
+#elif TARGET_OS_OSX
+  return 0;
+#elif TARGET_OS_VISION
+  return 4;
+#elif TARGET_OS_WATCH
+  return 3;
+#elif TARGET_OS_TV
+  return 2;
+#else
+  return 1;
+#endif
+}
+
+int32_t objc2_is_simulator(void) {
+#if TARGET_OS_SIMULATOR
+  return 1;
+#else
+  return 0;
+#endif
+}
+
+void objc2_symbol_missing(const char *name) {
+  fprintf(stderr, "objc2: %s is not available on this platform (its framework is missing)\n", name);
+  abort();
+}
+
 void *objc2_weak_symbol(void **cache, const char *name, void *fallback) {
   void *p = __atomic_load_n(cache, __ATOMIC_ACQUIRE);
   if (p != NULL) {

@@ -462,6 +462,9 @@ void *objc2_symbol_id(void *name);
 void *objc2_symbol_cf(void *name);
 double objc2_symbol_f64(void *name);
 void *objc2_weak_symbol(void **cache, const char *name, void *fallback);
+/* Fallback of a C function whose framework this platform lacks
+ * (Objc2Tools `absent_fns`): calling it is a programming error. */
+__attribute__((noreturn)) void objc2_symbol_missing(const char *name);
 int32_t objc2_symbol_available(void *name);
 
 /* TLS slots (0..3) for ObjC `out` / `inout` `id *` (`^@`) parameters. */

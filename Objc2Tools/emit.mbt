@@ -189,6 +189,9 @@ let runtime_c_decls : Array[(String, String)] = [
     "objc2_weak_symbol", "void *objc2_weak_symbol(void **cache, const char *name, void *fallback);",
   ),
   ("objc2_cferror_slot", "void **objc2_cferror_slot(void);"),
+  (
+    "objc2_symbol_missing", "__attribute__((noreturn)) void objc2_symbol_missing(const char *name);",
+  ),
 ]
 
 ///|
@@ -911,7 +914,8 @@ pub fn HeaderIr::emit_with_config(
                   extras, "void *objc2_cstr_to_bytes_free(char *utf8);",
                 )
               }
-              if config.weak_fns.contains(f.name) {
+              if config.weak_fns.contains(f.name) ||
+                config.absent_fns.contains(f.name) {
                 match c_fn_weak_decl(f, config) {
                   Ok(d) => fn_protos.push(d)
                   Err(_) => fn_protos.push(proto)
@@ -3146,7 +3150,8 @@ fn fn_binds_directly(f : FnIr, config : TranslationConfig) -> Bool {
   }
   if fn_has_out_param(f) ||
     fn_releases_gil(f.name) ||
-    config.weak_fns.contains(f.name) {
+    config.weak_fns.contains(f.name) ||
+    config.absent_fns.contains(f.name) {
     return false
   }
   match type_split(f.return_ty, config) {
@@ -3652,7 +3657,10 @@ fn c_fn_weak_decl(
   let ty_space = if c_ret.has_suffix("*") { "" } else { " " }
   let na = "objc2_na_\{f.name}"
   let cache = "objc2_wk_\{f.name}"
-  let body = if c_ret == "void" {
+  let body = if config.absent_fns.contains(f.name) &&
+    !config.weak_fns.contains(f.name) {
+    "{ objc2_symbol_missing(\"\{f.name}\"); }"
+  } else if c_ret == "void" {
     "{}"
   } else {
     "{ \{c_ret} objc2_z; __builtin_memset(&objc2_z, 0, sizeof(objc2_z)); return objc2_z; }"

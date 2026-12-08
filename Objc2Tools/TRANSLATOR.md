@@ -977,6 +977,12 @@ libSystem and C frameworks (`Network`, `EndpointSecurity`, `Hypervisor`,
   `translation-config.toml` (`BNNSClipByGlobalNorm` `dest`,
   `vDSP_biquadm` `__Y`). They stay `Ptr` parameters.
   (`TranslationConfig::mark_input_ptr_arrays`.)
+- **Frameworks missing from a whole SDK slice** (IOSurface / Metal /
+  MediaAccessibility on watchOS, SensorKit on visionOS): every C function of
+  that unit goes through `objc2_weak_symbol` (`absent_fns`), so packages
+  importing it (AVFoundation) still link there. Unlike `weak_fns` the
+  MoonBit side is not guarded: calling one where the framework is missing
+  aborts in `objc2_symbol_missing` with the symbol name.
 - **Release slots take the handle.** `gss_release_oid_set(OM_uint32 *,
   gss_OID_set *)`, `UCDisposeCollator(CollatorRef *)`,
   `ATSFontIteratorRelease(ATSFontIterator *)`: a release / dispose / destroy /

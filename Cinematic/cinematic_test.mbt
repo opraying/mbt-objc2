@@ -13,7 +13,14 @@ fn[T] need(value : T?, what : String) -> T {
 }
 
 ///|
+/// The iOS Simulator SDK ships no Cinematic.framework: nothing to test there.
+fn has_cinematic() -> Bool {
+  @Cinematic.CNBoundsPrediction::static_class() is Some(_)
+}
+
+///|
 test "CNBoundsPrediction confidence, normalizedBounds, copy, and mutableCopy (mutable_copying.rs)" {
+  guard has_cinematic() else { return }
   let obj = @Cinematic.CNBoundsPrediction::new()
   obj.set_confidence(42.0)
   assert_eq(obj.confidence(), 42.0)
@@ -55,6 +62,7 @@ test "CNBoundsPrediction confidence, normalizedBounds, copy, and mutableCopy (mu
 
 ///|
 test "CNDetection, CNDecision, and capability class methods" {
+  guard has_cinematic() else { return }
   let det_alloc = @Cinematic.CNDetection::alloc()
   // CMTimeFlags: 1 = kCMTimeFlags_Valid; CNDetectionTypeHumanFace = 1
   let det = det_alloc.init_with_time(
@@ -96,6 +104,7 @@ test "CNDetection, CNDecision, and capability class methods" {
 
 ///|
 test "CNFixedDetectionTrack, CNCustomDetectionTrack, and detection lookup by time" {
+  guard has_cinematic() else { return }
   let fixed = @Cinematic.CNFixedDetectionTrack::alloc().init_with_focus_disparity(
     1.5,
   )
@@ -144,6 +153,7 @@ test "CNFixedDetectionTrack, CNCustomDetectionTrack, and detection lookup by tim
 
 ///|
 test "CNDetection ID validity and Cinematic enum values" {
+  guard has_cinematic() else { return }
   // Valid IDs are non-negative; -1 is the "no ID" sentinel.
   assert_true(@Cinematic.CNDetection::is_valid_detection_id(0L))
   assert_true(@Cinematic.CNDetection::is_valid_detection_id(1L))
