@@ -1,0 +1,37 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/objc2/FoundationModels"
+
+import {
+  "moonbitlang/core/debug",
+  "opraying/objc2/Objc2Runtime",
+}
+
+// Values
+pub fn availability() -> ModelAvailability
+
+pub fn is_available() -> Bool
+
+// Errors
+
+// Types and methods
+pub struct LanguageModelSession {
+  // private fields
+}
+pub fn LanguageModelSession::is_responding(Self) -> Bool
+pub fn LanguageModelSession::new(instructions? : String) -> Self?
+pub async fn LanguageModelSession::respond(Self, String) -> String raise @Objc2Runtime.CocoaError
+
+#derive(Eq, @debug.Debug)
+pub(all) enum ModelAvailability {
+  Available
+  DeviceNotEligible
+  AppleIntelligenceNotEnabled
+  ModelNotReady
+  Unavailable
+  FrameworkMissing
+}
+pub impl Show for ModelAvailability
+
+// Type aliases
+
+// Traits

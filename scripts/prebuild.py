@@ -117,6 +117,7 @@ STATIC = {
     # Swift bridge; swiftc build + Swift runtime flags live in prebuild.mjs
     # only (moon.mod runs the .mjs).
     "CryptoKit": ["-framework", "CryptoKit"],
+    "FoundationModels": [],
     "OS": [],
     "DarwinNotify": [],
     "XPC": [],

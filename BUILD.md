@@ -112,7 +112,7 @@ is the floor check (part of `ci.sh --apple`).
 
 ## Swift-only frameworks (Swift bridge)
 
-Frameworks with no Objective-C or C API (`CryptoKit` so far) get a
+Frameworks with no Objective-C or C API (`CryptoKit`, `FoundationModels`) get a
 hand-written Swift bridge: `<Pkg>/*.swift` with `@_cdecl("objc2_…")`
 functions that take and return C types (byte buffers in, caller-owned
 buffers out, negative return codes for errors), plus a MoonBit overlay that
@@ -130,6 +130,18 @@ binds them with `extern "C"`.
   entries; the Swift runtime is the OS copy (macOS 10.14.4+, iOS 12.2+).
 - `scripts/check-c-extern-abi.mjs` accepts an `extern "C"` whose symbol
   is a `@_cdecl` in a co-located `.swift` file.
+- Objects and async: a bridge takes Objc2Runtime handles (`Object`, `Block`)
+  and turns them into raw `id`s with `objc2_unwrap`; it returns a +1 `id` as
+  a new handle with `objc2_wrap_claimed` (both declared in Swift with
+  `@_silgen_name`). An `async` Swift API completes an `AsyncBox` block
+  `(id, NSError *)` from a `Task`; the MoonBit side is a `pub async fn` that
+  awaits `box.wait_id_error()` and raises `CocoaError`
+  (`FoundationModels/`).
+- Frameworks newer than the floor go in `SWIFT_WEAK_FRAMEWORKS`
+  (`prebuild.mjs`): autolinking off, `-weak_framework`, every use behind
+  `if #available` (and `#if canImport` for platforms without it).
+- Scope: system services only. Swift language / UI libraries (SwiftUI,
+  Combine, Observation, SwiftData) are out of scope.
 - Not generated yet: the bridge and its bindings are written by hand.
 
 ## Shipping (user-installable SDK)

@@ -100,6 +100,8 @@ const STATIC = {
   Compression: ["-lcompression"],
   // Swift-only framework through a Swift bridge (swiftFlags below).
   CryptoKit: ["-framework", "CryptoKit"],
+  // Weak-linked in swiftFlags (newer than the deployment floor).
+  FoundationModels: [],
   OS: [],
   DarwinNotify: [],
   XPC: [],
@@ -210,6 +212,14 @@ function mtime(p) {
   }
 }
 
+// Swift bridges whose framework is newer than the deployment floor: the
+// bridge gates every use with `if #available`, autolinking is turned off for
+// the framework, and it is linked weak, so the binary still loads on older
+// systems (and on SDKs without it the bridge compiles its fallback branch).
+const SWIFT_WEAK_FRAMEWORKS = {
+  FoundationModels: ["FoundationModels"],
+}
+
 function swiftFlags(root, pkgDir, entry, target, sdk) {
   const srcs = readdirSync(pkgDir)
     .filter((f) => f.endsWith(".swift"))
@@ -220,6 +230,10 @@ function swiftFlags(root, pkgDir, entry, target, sdk) {
   const triple = SWIFT_TRIPLES[target](arch, minOs(root))
   const outDir = join(root, "_cache/swift", target)
   const lib = join(outDir, `lib${entry}Swift.a`)
+  const weak = (SWIFT_WEAK_FRAMEWORKS[entry] ?? []).filter((f) =>
+    existsSync(join(sdk, "System/Library/Frameworks", `${f}.framework`)),
+  )
+  const noAutolink = weak.flatMap((f) => ["-Xfrontend", "-disable-autolink-framework", "-Xfrontend", f])
   const newest = Math.max(...srcs.map(mtime), mtime(fileURLToPath(import.meta.url)))
   if (mtime(lib) < newest) {
     mkdirSync(outDir, { recursive: true })
@@ -228,7 +242,7 @@ function swiftFlags(root, pkgDir, entry, target, sdk) {
         "xcrun",
         ["swiftc", "-parse-as-library", "-emit-library", "-static", "-O",
           "-module-name", `Objc2${entry}Bridge`, "-target", triple, "-sdk", sdk,
-          "-o", lib, ...srcs],
+          ...noAutolink, "-o", lib, ...srcs],
         { stdio: ["ignore", "ignore", "inherit"] },
       )
     } catch {
@@ -252,6 +266,7 @@ function swiftFlags(root, pkgDir, entry, target, sdk) {
     `-L${join(sdk, "usr/lib/swift")}`,
     ...(toolLib ? [`-L${toolLib}`] : []),
     "-Wl,-rpath,/usr/lib/swift",
+    ...weak.map((f) => `-Wl,-weak_framework,${f}`),
   ]
 }
 

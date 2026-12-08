@@ -5,7 +5,7 @@
 
 name = "opraying/objc2"
 
-version = "0.5.0"
+version = "0.5.1"
 
 repository = "https://github.com/opraying/mbt-objc2"
 
