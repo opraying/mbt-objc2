@@ -601,3 +601,63 @@ int64_t objc2_stress_bg_pool_release(void *pool, int32_t threads) {
   free(p);
   return n;
 }
+
+/* Forwarded-method probes (WCSessionDelegate-style): a void
+ * -message:replyHandler: sent from a background pthread with a STACK Block
+ * (it captures a __block variable, so it is never copied by the sender), and
+ * a BOOL-returning forwarded method sent from a background pthread. */
+static _Atomic int64_t g_objc2_stress_reply_calls = 0;
+
+int64_t objc2_stress_reply_calls(void) {
+  return atomic_load_explicit(&g_objc2_stress_reply_calls, memory_order_acquire);
+}
+
+typedef struct {
+  id obj;
+  SEL sel;
+  id arg;
+  int32_t result;
+} objc2_stress_fwd_t;
+
+static void *objc2_stress_stack_reply_worker(void *p) {
+  objc2_stress_fwd_t *s = (objc2_stress_fwd_t *)p;
+  __block int64_t bump = 1;
+  void (^reply)(id) = ^(id v) {
+    (void)v;
+    atomic_fetch_add_explicit(&g_objc2_stress_reply_calls, bump,
+                              memory_order_acq_rel);
+  };
+  ((void (*)(id, SEL, id, id))objc_msgSend)(s->obj, s->sel, s->arg, (id)reply);
+  /* Scribble over the frame the stack Block lived in before the hop runs. */
+  volatile char scrub[4096];
+  memset((void *)scrub, 0xA5, sizeof scrub);
+  return NULL;
+}
+
+static void *objc2_stress_bool_worker(void *p) {
+  objc2_stress_fwd_t *s = (objc2_stress_fwd_t *)p;
+  s->result = ((BOOL (*)(id, SEL, id))objc_msgSend)(s->obj, s->sel, s->arg);
+  return NULL;
+}
+
+static int32_t objc2_stress_fwd_run(void *(*fn)(void *), void *obj_box,
+                                    void *sel, void *arg_box) {
+  objc2_stress_fwd_t s = {(id)objc2_unwrap(obj_box), (SEL)sel,
+                          arg_box != NULL ? (id)objc2_unwrap(arg_box) : nil, -1};
+  if (s.obj == nil || s.sel == NULL) return -1;
+  OBJC2_GIL_RELEASE_SCOPE;
+  pthread_t th;
+  if (pthread_create(&th, NULL, fn, &s) != 0) return -1;
+  pthread_join(th, NULL);
+  return s.result;
+}
+
+void objc2_stress_send_with_stack_reply(void *obj_box, void *sel,
+                                        void *arg_box) {
+  (void)objc2_stress_fwd_run(objc2_stress_stack_reply_worker, obj_box, sel,
+                             arg_box);
+}
+
+int32_t objc2_stress_send_bool_id_bg(void *obj_box, void *sel, void *arg_box) {
+  return objc2_stress_fwd_run(objc2_stress_bool_worker, obj_box, sel, arg_box);
+}

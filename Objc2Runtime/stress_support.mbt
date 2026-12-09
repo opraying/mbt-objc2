@@ -364,3 +364,29 @@ pub extern "C" fn stress_bg_pool_add(pool : Ptr, obj : Object) -> Unit = "objc2_
 /// Release every pooled object from `threads` background threads at once
 /// (MoonBit lock released), free the pool, and return the object count.
 pub extern "C" fn stress_bg_pool_release(pool : Ptr, threads : Int32) -> Int64 = "objc2_stress_bg_pool_release"
+
+///|
+/// From a background thread, send void `sel` (`-x:replyHandler:` shape:
+/// object, then a Block) to `obj` with a stack Block that increments
+/// `stress_reply_calls()` when called; the thread's frame is scrubbed right
+/// after the send returns.
+#borrow(obj, arg)
+pub extern "C" fn stress_send_with_stack_reply(
+  obj : Object,
+  sel : Sel,
+  arg : Object,
+) -> Unit = "objc2_stress_send_with_stack_reply"
+
+///|
+/// Calls made so far to the `stress_send_with_stack_reply` reply Blocks.
+pub extern "C" fn stress_reply_calls() -> Int64 = "objc2_stress_reply_calls"
+
+///|
+/// Send BOOL-returning `sel` (one object argument) to `obj` from a
+/// background thread; the result (0 / 1).
+#borrow(obj, arg)
+pub extern "C" fn stress_send_bool_id_bg(
+  obj : Object,
+  sel : Sel,
+  arg : Object,
+) -> Int32 = "objc2_stress_send_bool_id_bg"

@@ -1418,7 +1418,13 @@ pub fn stress_env_int64(String, Int64) -> Int64
 
 pub fn stress_ref_rc(@ref.Ref[Int32]) -> Int32
 
+pub fn stress_reply_calls() -> Int64
+
+pub fn stress_send_bool_id_bg(Object, Sel, Object) -> Int32
+
 pub fn stress_send_void_id(Object, Sel, Object, Int32, Int32) -> Unit
+
+pub fn stress_send_with_stack_reply(Object, Sel, Object) -> Unit
 
 pub fn symbol_available(Bytes) -> Bool
 

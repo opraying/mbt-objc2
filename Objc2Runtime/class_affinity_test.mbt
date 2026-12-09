@@ -170,3 +170,74 @@ test "§22.2 R3: last release of a MainOnly instance off-main defers the host de
   assert_eq(@Objc2Runtime.affinity_violation_count(), 0L)
   assert_eq(tracker.val, 0)
 }
+
+///|
+test "§22.2 R3: forwarded void method with a stack replyHandler hops after -retainArguments (WCSessionDelegate shape)" {
+  let on_main = Ref(0)
+  let obj = @Objc2Runtime.ClassDecl::new("Obc2AffinityReply")
+    .with_methods(fn(m) {
+      m.add_invocation("message:replyHandler:", b"v@:@@?", fn(_me, inv) {
+        if @Objc2Runtime.is_main_thread() {
+          on_main.val += 1
+        }
+        match inv.arg_block(1) {
+          Some(reply) => @Objc2Runtime.block_call_id(reply, inv.arg_object(0))
+          None => ()
+        }
+      })
+    })
+    .instance()
+    .unwrap()
+  let before = @Objc2Runtime.stress_reply_calls()
+  @Objc2Runtime.main_hop_reset()
+  @Objc2Runtime.affinity_violation_reset()
+  @Objc2Runtime.stress_send_with_stack_reply(
+    obj,
+    affinity_sel("message:replyHandler:"),
+    @Objc2Runtime.nsstring_from_string("hello"),
+  )
+  for _ in 0..<200 {
+    if on_main.val >= 1 {
+      break
+    }
+    @Objc2Runtime.pump_main_run_loop_ms(5)
+  }
+  assert_eq(on_main.val, 1)
+  // The stack Block survived its background frame (copied by
+  // -retainArguments) and ran on main.
+  assert_eq(@Objc2Runtime.stress_reply_calls(), before + 1L)
+  assert_true(
+    @Objc2Runtime.main_hop_report().contains("imp:message:replyHandler:=1"),
+  )
+  assert_eq(@Objc2Runtime.affinity_violation_count(), 0L)
+  @Objc2Runtime.main_hop_reset()
+}
+
+///|
+test "§22.2 R3: forwarded non-void method off-main is a violation, not a hop" {
+  let ran = Ref(false)
+  let obj = @Objc2Runtime.ClassDecl::new("Obc2AffinityFwdBool")
+    .with_methods(fn(m) {
+      m.add_invocation("shouldAccept:", b"B@:@", fn(_me, inv) {
+        ran.val = true
+        inv.set_return_bool(true)
+      })
+    })
+    .instance()
+    .unwrap()
+  @Objc2Runtime.with_affinity_abort(false, fn() raise {
+    @Objc2Runtime.affinity_violation_reset()
+    defer @Objc2Runtime.affinity_violation_reset()
+    @Objc2Runtime.main_hop_reset()
+    let r = @Objc2Runtime.stress_send_bool_id_bg(
+      obj,
+      affinity_sel("shouldAccept:"),
+      @Objc2Runtime.nsstring_from_string("x"),
+    )
+    assert_eq(r, 0)
+    @Objc2Runtime.pump_main_run_loop_ms(20)
+    assert_false(ran.val)
+    assert_eq(@Objc2Runtime.main_hop_count(), 0L)
+    assert_eq(@Objc2Runtime.affinity_violation_count(), 1L)
+  })
+}
