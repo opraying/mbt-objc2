@@ -898,6 +898,12 @@ static void objc2_defer_release_kind(void *ptr, uint8_t kind) {
   }
 }
 
+/* Host / closure decrefs queued by background releases, not yet drained. */
+int64_t objc2_deferred_release_pending(void) {
+  return (int64_t)atomic_load_explicit(&objc2_deferred_pending,
+                                       memory_order_acquire);
+}
+
 void objc2_drain_deferred_releases(void) {
   if (objc2_deferred_objc_tls.len > 0) {
     OBJC2_GIL_RELEASE_SCOPE;
@@ -3897,6 +3903,9 @@ typedef struct {
   uint8_t has_gil;
 } objc2_class_entry_t;
 
+static int objc2_class_is_any_thread(Class cls);
+static int objc2_obj_is_any_thread(id obj);
+
 static pthread_mutex_t objc2_class_table_mu = PTHREAD_MUTEX_INITIALIZER;
 static objc2_class_entry_t *objc2_class_entries = NULL;
 static size_t objc2_class_entries_len = 0;
@@ -3950,6 +3959,8 @@ void objc2_class_register_default(void *cls_p, void *host, int32_t overwrite) {
   }
   void *old_host = NULL;
   int acquired = 0;
+  /* §22.2 R3: only AnyThread classes count as a GIL source. */
+  int any_thread = objc2_class_is_any_thread(cls);
   pthread_mutex_lock(&objc2_class_table_mu);
   objc2_class_entry_t *e = objc2_class_ensure_locked(cls);
   if (e != NULL && (e->default_host == NULL || overwrite)) {
@@ -3958,7 +3969,7 @@ void objc2_class_register_default(void *cls_p, void *host, int32_t overwrite) {
       moonbit_incref(host);
       e->default_host = host;
     }
-    if (!e->has_gil) {
+    if (!e->has_gil && any_thread) {
       e->has_gil = 1;
       acquired = 1;
     }
@@ -3980,6 +3991,7 @@ void objc2_class_set_factory(void *cls_p, void *factory) {
   }
   void *old_factory = NULL;
   int acquired = 0;
+  int any_thread = objc2_class_is_any_thread(cls);
   pthread_mutex_lock(&objc2_class_table_mu);
   objc2_class_entry_t *e = objc2_class_ensure_locked(cls);
   if (e != NULL) {
@@ -3988,7 +4000,7 @@ void objc2_class_set_factory(void *cls_p, void *factory) {
       moonbit_incref(factory);
       e->factory = factory;
     }
-    if (!e->has_gil) {
+    if (!e->has_gil && any_thread) {
       e->has_gil = 1;
       acquired = 1;
     }
@@ -4095,7 +4107,9 @@ static void *objc2_class_host_for_cls_fallback(Class cls, id self) {
           Ivar ivar = objc2_find_mbt_ivar(object_getClass(self));
           if (ivar != NULL && object_getIvar(self, ivar) == NULL) {
             object_setIvar(self, ivar, inst_host);
-            objc2_gil_source_acquire();
+            if (objc2_obj_is_any_thread(self)) {
+              objc2_gil_source_acquire();
+            }
             return inst_host;
           }
           moonbit_decref(inst_host);
@@ -4193,6 +4207,183 @@ static void *objc2_class_host_ptr_cmd(id self, SEL _cmd, id first_arg) {
   return objc2_class_host_for_cls_fallback(dyn_cls, self);
 }
 
+/* --- §22.2 R3 ClassDecl thread affinity -----------------------------------
+ * A MoonBit-defined class is MainOnly unless ClassDecl::any_thread() added it
+ * to this set right after objc_allocateClassPair (before any instance
+ * exists, so source acquire / release stay balanced). Subclasses inherit the
+ * affinity. MainOnly classes acquire no GIL source; their IMPs invoked off
+ * the main thread hop (void, id / scalar arguments) or record a violation. */
+static const char *objc2_skip_type_qualifiers(const char *t);
+static pthread_mutex_t objc2_any_cls_mu = PTHREAD_MUTEX_INITIALIZER;
+static Class *objc2_any_cls = NULL;
+static size_t objc2_any_cls_len = 0;
+static size_t objc2_any_cls_cap = 0;
+static _Atomic size_t objc2_any_cls_count = 0;
+
+static int objc2_any_cls_contains_locked(Class cls) {
+  for (size_t i = 0; i < objc2_any_cls_len; i++) {
+    if (objc2_any_cls[i] == cls) return 1;
+  }
+  return 0;
+}
+
+int32_t objc2_class_set_any_thread(void *cls_p) {
+  Class cls = (Class)cls_p;
+  if (cls == Nil) return 0;
+  pthread_mutex_lock(&objc2_any_cls_mu);
+  if (!objc2_any_cls_contains_locked(cls)) {
+    if (objc2_any_cls_len == objc2_any_cls_cap) {
+      size_t next = objc2_any_cls_cap == 0 ? 16 : objc2_any_cls_cap * 2;
+      Class *n = (Class *)realloc(objc2_any_cls, next * sizeof(Class));
+      if (n == NULL) {
+        pthread_mutex_unlock(&objc2_any_cls_mu);
+        return 0;
+      }
+      objc2_any_cls = n;
+      objc2_any_cls_cap = next;
+    }
+    objc2_any_cls[objc2_any_cls_len++] = cls;
+    atomic_store_explicit(&objc2_any_cls_count, objc2_any_cls_len,
+                          memory_order_release);
+  }
+  pthread_mutex_unlock(&objc2_any_cls_mu);
+  return 1;
+}
+
+/* 1 when cls or one of its superclasses is an AnyThread MoonBit class. */
+static int objc2_class_is_any_thread(Class cls) {
+  if (cls == Nil ||
+      atomic_load_explicit(&objc2_any_cls_count, memory_order_acquire) == 0) {
+    return 0;
+  }
+  int found = 0;
+  pthread_mutex_lock(&objc2_any_cls_mu);
+  for (Class cur = cls; cur != Nil && !found; cur = class_getSuperclass(cur)) {
+    found = objc2_any_cls_contains_locked(cur);
+  }
+  pthread_mutex_unlock(&objc2_any_cls_mu);
+  return found;
+}
+
+int32_t objc2_class_is_any_thread_ext(void *cls_p) {
+  return objc2_class_is_any_thread((Class)cls_p);
+}
+
+static int objc2_obj_is_any_thread(id obj) {
+  return obj != nil && objc2_class_is_any_thread(object_getClass(obj));
+}
+
+/* Interned "imp:<selector>" tags (the hop histogram keeps tag pointers). */
+#define OBJC2_IMP_TAG_SLOTS 256
+static pthread_mutex_t objc2_imp_tag_mu = PTHREAD_MUTEX_INITIALIZER;
+static struct {
+  SEL sel;
+  char *tag;
+} objc2_imp_tags[OBJC2_IMP_TAG_SLOTS];
+static int32_t objc2_imp_tags_len = 0;
+
+static const char *objc2_imp_tag_for(SEL sel) {
+  if (sel == NULL) return "imp:<null>";
+  pthread_mutex_lock(&objc2_imp_tag_mu);
+  for (int32_t i = 0; i < objc2_imp_tags_len; i++) {
+    if (objc2_imp_tags[i].sel == sel) {
+      const char *t = objc2_imp_tags[i].tag;
+      pthread_mutex_unlock(&objc2_imp_tag_mu);
+      return t;
+    }
+  }
+  const char *t = "imp:<other>";
+  if (objc2_imp_tags_len < OBJC2_IMP_TAG_SLOTS) {
+    const char *name = sel_getName(sel);
+    size_t n = strlen(name) + 5;
+    char *buf = (char *)malloc(n);
+    if (buf != NULL) {
+      snprintf(buf, n, "imp:%s", name);
+      objc2_imp_tags[objc2_imp_tags_len].sel = sel;
+      objc2_imp_tags[objc2_imp_tags_len].tag = buf;
+      objc2_imp_tags_len++;
+      t = buf;
+    }
+  }
+  pthread_mutex_unlock(&objc2_imp_tag_mu);
+  return t;
+}
+
+/* Off-main gate for IMP trampolines (called only when pthread_main_np()==0).
+ * 0: run inline (AnyThread class); 1: MainOnly, hop / violation;
+ * 2: -dealloc has begun, do nothing (never retain a deallocating self). */
+static int objc2_imp_offmain_gate(id self) {
+  if (self == nil) return 2;
+  if (objc2_class_host_ptr(self) == OBJC2_MBT_DEALLOCATING) return 2;
+  return objc2_obj_is_any_thread(self) ? 0 : 1;
+}
+
+#define OBJC2_IMP_MAIN_HOP(call_expr)                                          \
+  if (__builtin_expect(pthread_main_np() == 0, 0)) {                           \
+    int objc2_gate_ = objc2_imp_offmain_gate(self);                            \
+    if (objc2_gate_ == 2) return;                                              \
+    if (objc2_gate_ == 1) {                                                    \
+      objc2_block_record_main_hop_tag(objc2_imp_tag_for(_cmd));                \
+      dispatch_async(dispatch_get_main_queue(), ^{                             \
+        call_expr;                                                             \
+      });                                                                      \
+      return;                                                                  \
+    }                                                                          \
+  }
+
+#define OBJC2_IMP_AFFINITY_OR_RET(zero)                                        \
+  if (__builtin_expect(pthread_main_np() == 0, 0)) {                           \
+    int objc2_gate_ = objc2_imp_offmain_gate(self);                            \
+    if (objc2_gate_ == 2) return zero;                                         \
+    if (objc2_gate_ == 1) {                                                    \
+      objc2_block_record_affinity_violation(objc2_imp_tag_for(_cmd));          \
+      return zero;                                                             \
+    }                                                                          \
+  }
+
+/* -forwardInvocation: hops only a void method whose arguments the
+ * invocation can own (objects, Blocks, classes, selectors, scalars and
+ * pointer-free structs) after -retainArguments; pointer / out-slot arguments
+ * or a non-void result are a violation. */
+static int objc2_inv_type_hoppable(const char *t) {
+  t = objc2_skip_type_qualifiers(t);
+  if (t == NULL || *t == 0) return 0;
+  switch (*t) {
+  case '@': case '#': case ':':
+  case 'c': case 'C': case 's': case 'S': case 'i': case 'I':
+  case 'l': case 'L': case 'q': case 'Q': case 'f': case 'd': case 'B':
+    return 1;
+  case '{':
+    return strpbrk(t, "^*@") == NULL;
+  default:
+    return 0;
+  }
+}
+
+static int objc2_inv_hoppable(NSInvocation *inv) {
+  NSMethodSignature *sig = [inv methodSignature];
+  if (sig == nil) return 0;
+  const char *ret = objc2_skip_type_qualifiers([sig methodReturnType]);
+  if (ret == NULL || *ret != 'v') return 0;
+  /* KVO's context is an opaque token the observer only compares, never a
+   * buffer: the one void * argument that may cross a hop. */
+  static SEL kvo_sel = NULL;
+  if (kvo_sel == NULL) {
+    kvo_sel = sel_registerName("observeValueForKeyPath:ofObject:change:context:");
+  }
+  int opaque_ctx_ok = [inv selector] == kvo_sel;
+  NSUInteger n = [sig numberOfArguments];
+  for (NSUInteger i = 2; i < n; i++) {
+    const char *t = [sig getArgumentTypeAtIndex:i];
+    if (opaque_ctx_ok && i == n - 1) {
+      const char *u = objc2_skip_type_qualifiers(t);
+      if (u != NULL && u[0] == '^' && u[1] == 'v') continue;
+    }
+    if (!objc2_inv_type_hoppable(t)) return 0;
+  }
+  return 1;
+}
+
 static int objc2_has_family_prefix(const char *s, const char *prefix) {
   size_t n = strlen(prefix);
   if (strncmp(s, prefix, n) != 0) {
@@ -4240,6 +4431,7 @@ static inline id objc2_imp_extract_retained_id(void *wrapped, SEL _cmd,
 }
 
 static void objc2_imp_void(id self, SEL _cmd) {
+  OBJC2_IMP_MAIN_HOP(objc2_imp_void(self, _cmd))
   OBJC2_GIL_HOLD_SCOPE;
   void *host = objc2_class_host_ptr_cmd(self, _cmd, nil);
   if (host == NULL || objc2_mbt_imp_void_fn == NULL) {
@@ -4255,6 +4447,28 @@ static void objc2_imp_void(id self, SEL _cmd) {
 }
 
 static void objc2_imp_void_id(id self, SEL _cmd, id arg) {
+  if (__builtin_expect(pthread_main_np() == 0, 0)) {
+    int objc2_gate_ = objc2_imp_offmain_gate(self);
+    if (objc2_gate_ == 2) return;
+    if (objc2_gate_ == 1) {
+      SEL objc2_tag_sel_ = _cmd;
+      if (_cmd == @selector(forwardInvocation:) && arg != nil) {
+        NSInvocation *objc2_inv_ = (NSInvocation *)arg;
+        objc2_tag_sel_ = [objc2_inv_ selector];
+        if (!objc2_inv_hoppable(objc2_inv_)) {
+          objc2_block_record_affinity_violation(
+              objc2_imp_tag_for(objc2_tag_sel_));
+          return;
+        }
+        [objc2_inv_ retainArguments];
+      }
+      objc2_block_record_main_hop_tag(objc2_imp_tag_for(objc2_tag_sel_));
+      dispatch_async(dispatch_get_main_queue(), ^{
+        objc2_imp_void_id(self, _cmd, arg);
+      });
+      return;
+    }
+  }
   OBJC2_GIL_HOLD_SCOPE;
   void *host = objc2_class_host_ptr_cmd(self, _cmd, arg);
   if (host == NULL || objc2_mbt_imp_void_id_fn == NULL) {
@@ -4271,6 +4485,7 @@ static void objc2_imp_void_id(id self, SEL _cmd, id arg) {
 }
 
 static void objc2_imp_void_id_id(id self, SEL _cmd, id a, id b) {
+  OBJC2_IMP_MAIN_HOP(objc2_imp_void_id_id(self, _cmd, a, b))
   OBJC2_GIL_HOLD_SCOPE;
   void *host = objc2_class_host_ptr_cmd(self, _cmd, nil);
   if (host == NULL || objc2_mbt_imp_void_id_id_fn == NULL) {
@@ -4288,6 +4503,7 @@ static void objc2_imp_void_id_id(id self, SEL _cmd, id a, id b) {
 }
 
 static void objc2_imp_void_id_id_id(id self, SEL _cmd, id a, id b, id c) {
+  OBJC2_IMP_MAIN_HOP(objc2_imp_void_id_id_id(self, _cmd, a, b, c))
   OBJC2_GIL_HOLD_SCOPE;
   void *host = objc2_class_host_ptr_cmd(self, _cmd, nil);
   if (host == NULL || objc2_mbt_imp_void_id_id_id_fn == NULL) {
@@ -4306,6 +4522,7 @@ static void objc2_imp_void_id_id_id(id self, SEL _cmd, id a, id b, id c) {
 }
 
 static void objc2_imp_void_id_i64(id self, SEL _cmd, id arg, int64_t x) {
+  OBJC2_IMP_MAIN_HOP(objc2_imp_void_id_i64(self, _cmd, arg, x))
   OBJC2_GIL_HOLD_SCOPE;
   void *host = objc2_class_host_ptr_cmd(self, _cmd, nil);
   if (host == NULL || objc2_mbt_imp_void_id_i64_fn == NULL) {
@@ -4322,6 +4539,7 @@ static void objc2_imp_void_id_i64(id self, SEL _cmd, id arg, int64_t x) {
 }
 
 static void objc2_imp_void_id_id_i64(id self, SEL _cmd, id a, id b, int64_t x) {
+  OBJC2_IMP_MAIN_HOP(objc2_imp_void_id_id_i64(self, _cmd, a, b, x))
   OBJC2_GIL_HOLD_SCOPE;
   void *host = objc2_class_host_ptr_cmd(self, _cmd, nil);
   if (host == NULL || objc2_mbt_imp_void_id_id_i64_fn == NULL) {
@@ -4340,6 +4558,7 @@ static void objc2_imp_void_id_id_i64(id self, SEL _cmd, id a, id b, int64_t x) {
 
 static void objc2_imp_void_id_id_id_i64(id self, SEL _cmd, id a, id b, id c,
                                         int64_t x) {
+  OBJC2_IMP_MAIN_HOP(objc2_imp_void_id_id_id_i64(self, _cmd, a, b, c, x))
   OBJC2_GIL_HOLD_SCOPE;
   void *host = objc2_class_host_ptr_cmd(self, _cmd, nil);
   if (host == NULL || objc2_mbt_imp_void_id_id_id_i64_fn == NULL) {
@@ -4358,6 +4577,7 @@ static void objc2_imp_void_id_id_id_i64(id self, SEL _cmd, id a, id b, id c,
 }
 
 static void objc2_imp_void_id_f64(id self, SEL _cmd, id arg, double x) {
+  OBJC2_IMP_MAIN_HOP(objc2_imp_void_id_f64(self, _cmd, arg, x))
   OBJC2_GIL_HOLD_SCOPE;
   void *host = objc2_class_host_ptr_cmd(self, _cmd, nil);
   if (host == NULL || objc2_mbt_imp_void_id_f64_fn == NULL) {
@@ -4382,6 +4602,7 @@ typedef struct {
 
 static void objc2_imp_void_d4(id self, SEL _cmd, double a, double b, double c,
                               double d) {
+  OBJC2_IMP_MAIN_HOP(objc2_imp_void_d4(self, _cmd, a, b, c, d))
   OBJC2_GIL_HOLD_SCOPE;
   void *host = objc2_class_host_ptr_cmd(self, _cmd, nil);
   if (host == NULL || objc2_mbt_imp_void_d4_fn == NULL) {
@@ -4402,6 +4623,7 @@ static void objc2_imp_void_rect(id self, SEL _cmd, objc2_imp_d4_t r) {
 
 static void objc2_imp_void_id_d4(id self, SEL _cmd, id arg, double a, double b,
                                  double c, double d) {
+  OBJC2_IMP_MAIN_HOP(objc2_imp_void_id_d4(self, _cmd, arg, a, b, c, d))
   OBJC2_GIL_HOLD_SCOPE;
   void *host = objc2_class_host_ptr_cmd(self, _cmd, nil);
   if (host == NULL || objc2_mbt_imp_void_id_d4_fn == NULL) {
@@ -4428,6 +4650,7 @@ typedef struct {
 } objc2_imp_d2_t;
 
 static void objc2_imp_void_d2(id self, SEL _cmd, double a, double b) {
+  OBJC2_IMP_MAIN_HOP(objc2_imp_void_d2(self, _cmd, a, b))
   OBJC2_GIL_HOLD_SCOPE;
   void *host = objc2_class_host_ptr_cmd(self, _cmd, nil);
   if (host == NULL || objc2_mbt_imp_void_d2_fn == NULL) {
@@ -4448,6 +4671,7 @@ static void objc2_imp_void_size(id self, SEL _cmd, objc2_imp_d2_t r) {
 
 static void objc2_imp_void_id_d2(id self, SEL _cmd, id arg, double a,
                                  double b) {
+  OBJC2_IMP_MAIN_HOP(objc2_imp_void_id_d2(self, _cmd, arg, a, b))
   OBJC2_GIL_HOLD_SCOPE;
   void *host = objc2_class_host_ptr_cmd(self, _cmd, nil);
   if (host == NULL || objc2_mbt_imp_void_id_d2_fn == NULL) {
@@ -4469,6 +4693,7 @@ static void objc2_imp_void_id_size(id self, SEL _cmd, id arg,
 }
 
 static id objc2_imp_id(id self, SEL _cmd) {
+  OBJC2_IMP_AFFINITY_OR_RET(nil)
   id result = nil;
   int owning = 0;
   {
@@ -4498,6 +4723,7 @@ static id objc2_imp_copy_with_zone(id self, SEL _cmd, void *zone) {
 }
 
 static id objc2_imp_id_id(id self, SEL _cmd, id arg) {
+  OBJC2_IMP_AFFINITY_OR_RET(nil)
   id result = nil;
   int owning = 0;
   {
@@ -4523,6 +4749,7 @@ static id objc2_imp_id_id(id self, SEL _cmd, id arg) {
 }
 
 static id objc2_imp_id_id_id(id self, SEL _cmd, id a, id b) {
+  OBJC2_IMP_AFFINITY_OR_RET(nil)
   id result = nil;
   int owning = 0;
   {
@@ -4549,6 +4776,7 @@ static id objc2_imp_id_id_id(id self, SEL _cmd, id a, id b) {
 }
 
 static id objc2_imp_id_id_i64(id self, SEL _cmd, id arg, int64_t x) {
+  OBJC2_IMP_AFFINITY_OR_RET(nil)
   id result = nil;
   int owning = 0;
   {
@@ -4574,6 +4802,7 @@ static id objc2_imp_id_id_i64(id self, SEL _cmd, id arg, int64_t x) {
 }
 
 static id objc2_imp_id_id_id_i64(id self, SEL _cmd, id a, id b, int64_t x) {
+  OBJC2_IMP_AFFINITY_OR_RET(nil)
   id result = nil;
   int owning = 0;
   {
@@ -4600,6 +4829,7 @@ static id objc2_imp_id_id_id_i64(id self, SEL _cmd, id a, id b, int64_t x) {
 }
 
 static BOOL objc2_imp_bool(id self, SEL _cmd) {
+  OBJC2_IMP_AFFINITY_OR_RET(NO)
   OBJC2_GIL_HOLD_SCOPE;
   void *host = objc2_class_host_ptr_cmd(self, _cmd, nil);
   if (host == NULL || objc2_mbt_imp_bool_fn == NULL) {
@@ -4616,6 +4846,7 @@ static BOOL objc2_imp_bool(id self, SEL _cmd) {
 }
 
 static BOOL objc2_imp_bool_id(id self, SEL _cmd, id arg) {
+  OBJC2_IMP_AFFINITY_OR_RET(NO)
   OBJC2_GIL_HOLD_SCOPE;
   void *host = objc2_class_host_ptr_cmd(self, _cmd, nil);
   if (host == NULL || objc2_mbt_imp_bool_id_fn == NULL) {
@@ -4633,6 +4864,7 @@ static BOOL objc2_imp_bool_id(id self, SEL _cmd, id arg) {
 }
 
 static BOOL objc2_imp_bool_id_id(id self, SEL _cmd, id a, id b) {
+  OBJC2_IMP_AFFINITY_OR_RET(NO)
   OBJC2_GIL_HOLD_SCOPE;
   void *host = objc2_class_host_ptr_cmd(self, _cmd, nil);
   if (host == NULL || objc2_mbt_imp_bool_id_id_fn == NULL) {
@@ -4651,6 +4883,7 @@ static BOOL objc2_imp_bool_id_id(id self, SEL _cmd, id a, id b) {
 }
 
 static int64_t objc2_imp_i64(id self, SEL _cmd) {
+  OBJC2_IMP_AFFINITY_OR_RET(0)
   OBJC2_GIL_HOLD_SCOPE;
   void *host = objc2_class_host_ptr_cmd(self, _cmd, nil);
   if (host == NULL || objc2_mbt_imp_i64_fn == NULL) {
@@ -4667,6 +4900,7 @@ static int64_t objc2_imp_i64(id self, SEL _cmd) {
 }
 
 static int64_t objc2_imp_i64_id(id self, SEL _cmd, id arg) {
+  OBJC2_IMP_AFFINITY_OR_RET(0)
   OBJC2_GIL_HOLD_SCOPE;
   void *host = objc2_class_host_ptr_cmd(self, _cmd, nil);
   if (host == NULL || objc2_mbt_imp_i64_id_fn == NULL) {
@@ -4684,6 +4918,7 @@ static int64_t objc2_imp_i64_id(id self, SEL _cmd, id arg) {
 }
 
 static int64_t objc2_imp_i64_id_i64(id self, SEL _cmd, id arg, int64_t x) {
+  OBJC2_IMP_AFFINITY_OR_RET(0)
   OBJC2_GIL_HOLD_SCOPE;
   void *host = objc2_class_host_ptr_cmd(self, _cmd, nil);
   if (host == NULL || objc2_mbt_imp_i64_id_i64_fn == NULL) {
@@ -4701,6 +4936,7 @@ static int64_t objc2_imp_i64_id_i64(id self, SEL _cmd, id arg, int64_t x) {
 }
 
 static double objc2_imp_f64_id_i64(id self, SEL _cmd, id arg, int64_t x) {
+  OBJC2_IMP_AFFINITY_OR_RET(0.0)
   OBJC2_GIL_HOLD_SCOPE;
   void *host = objc2_class_host_ptr_cmd(self, _cmd, nil);
   if (host == NULL || objc2_mbt_imp_f64_id_i64_fn == NULL) {
@@ -4725,8 +4961,12 @@ static void objc2_imp_dealloc(id self, SEL _cmd) {
       void *host = object_getIvar(self, ivar);
       object_setIvar(self, ivar, (id)OBJC2_MBT_DEALLOCATING);
       if (host != NULL && host != OBJC2_MBT_DEALLOCATING) {
+        /* Off-main (any class) this only queues the decref for the main
+         * thread: no MoonBit lock, no moonbit_decref here. */
         objc2_release_mbt_ptr(host);
-        objc2_gil_source_release();
+        if (objc2_obj_is_any_thread(self)) {
+          objc2_gil_source_release();
+        }
       }
       break;
     }
@@ -5096,7 +5336,9 @@ void *objc2_class_new(void *cls, void *host) {
   if (ivar != NULL && host != NULL) {
     moonbit_incref(host);
     object_setIvar(allocated, ivar, host);
-    objc2_gil_source_acquire();
+    if (objc2_class_is_any_thread(c)) {
+      objc2_gil_source_acquire();
+    }
     objc_initWeak(&weak_allocated, allocated);
   }
   id obj = nil;
@@ -5118,7 +5360,9 @@ void *objc2_class_new(void *cls, void *host) {
         if (object_getIvar(still_alive, ivar) == host) {
           object_setIvar(still_alive, ivar, NULL);
           objc2_release_mbt_ptr(host);
-          objc2_gil_source_release();
+          if (objc2_class_is_any_thread(c)) {
+            objc2_gil_source_release();
+          }
         }
         /* Balance only `objc_loadWeakRetained`: under Cocoa ns_consumes_self,
          * `-init` may already have released `allocated` before returning nil
@@ -5141,7 +5385,9 @@ void *objc2_class_new(void *cls, void *host) {
     if (obj_ivar != NULL && host != NULL && object_getIvar(obj, obj_ivar) == NULL) {
       moonbit_incref(host);
       object_setIvar(obj, obj_ivar, host);
-      objc2_gil_source_acquire();
+      if (objc2_obj_is_any_thread(obj)) {
+        objc2_gil_source_acquire();
+      }
     }
   }
   return objc2_wrap(obj);
@@ -9289,7 +9535,9 @@ int32_t objc2_class_attach_host(void *w, void *host) {
       }
       moonbit_incref(host);
       object_setIvar(obj, ivar, host);
-      objc2_gil_source_acquire();
+      if (objc2_obj_is_any_thread(obj)) {
+        objc2_gil_source_acquire();
+      }
       return 1;
     }
     cur = class_getSuperclass(cur);

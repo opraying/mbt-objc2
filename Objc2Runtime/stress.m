@@ -73,6 +73,8 @@ void objc2_stress_dispatch_wait(void *handle) {
  * §25.3 / §26.4 affinity probes.
  * ------------------------------------------------------------------------- */
 #include <errno.h>
+#include <objc/message.h>
+#include <objc/runtime.h>
 #include <pthread.h>
 #include <stdatomic.h>
 #include <stdio.h>
@@ -115,17 +117,16 @@ static void *objc2_probe_call_ret_id(void *blk) {
  * terminating signal, or 1000 + exit code for a normal exit. -1: probe could
  * not run; -2: skipped (ThreadSanitizer does not support threads after a
  * multi-threaded fork). */
-int64_t objc2_stress_affinity_abort_probe(void *block_box, moonbit_bytes_t buf,
-                                          int32_t cap) {
+static int64_t objc2_probe_fork(void *(*thread_fn)(void *), void *blk,
+                                moonbit_bytes_t buf, int32_t cap) {
 #if __has_feature(thread_sanitizer)
-  (void)block_box;
+  (void)thread_fn;
+  (void)blk;
   (void)buf;
   (void)cap;
   return -2;
 #else
-  id block = objc2_unwrap(block_box);
-  if (block == nil || buf == NULL || cap <= 0) return -1;
-  void *blk = (__bridge void *)block;
+  if (blk == NULL || buf == NULL || cap <= 0) return -1;
   int fds[2];
   if (pipe(fds) != 0) return -1;
   fflush(stdout);
@@ -147,7 +148,7 @@ int64_t objc2_stress_affinity_abort_probe(void *block_box, moonbit_bytes_t buf,
     setenv("OBJC2_AFFINITY_ABORT", "1", 1);
     objc2_restore_affinity_abort(-1);
     pthread_t th;
-    if (pthread_create(&th, NULL, objc2_probe_call_ret_id, blk) != 0) _exit(2);
+    if (pthread_create(&th, NULL, thread_fn, blk) != 0) _exit(2);
     pthread_join(th, NULL);
     _exit(3); /* the violation did not abort */
   }
@@ -173,6 +174,127 @@ int64_t objc2_stress_affinity_abort_probe(void *block_box, moonbit_bytes_t buf,
                                     : 1000 + (int64_t)WEXITSTATUS(st);
   return (status << 32) | (int64_t)(uint32_t)len;
 #endif
+}
+
+int64_t objc2_stress_affinity_abort_probe(void *block_box, moonbit_bytes_t buf,
+                                          int32_t cap) {
+  id block = objc2_unwrap(block_box);
+  return objc2_probe_fork(objc2_probe_call_ret_id, (__bridge void *)block, buf,
+                          cap);
+}
+
+/* §22.2 R3: the same child, sending id-returning selector sel (no
+ * arguments) to obj from a non-main thread. */
+typedef struct {
+  id obj;
+  SEL sel;
+} objc2_probe_send_t;
+
+static void *objc2_probe_send_ret_id(void *p) {
+  objc2_probe_send_t *s = (objc2_probe_send_t *)p;
+  (void)((id (*)(id, SEL))objc_msgSend)(s->obj, s->sel);
+  return NULL;
+}
+
+int64_t objc2_stress_affinity_abort_probe_send(void *obj_box, void *sel,
+                                               moonbit_bytes_t buf,
+                                               int32_t cap) {
+  objc2_probe_send_t s = {(id)objc2_unwrap(obj_box), (SEL)sel};
+  if (s.obj == nil || s.sel == NULL) return -1;
+  return objc2_probe_fork(objc2_probe_send_ret_id, &s, buf, cap);
+}
+
+/* MoonBit refcount of any MoonBit heap object. */
+int32_t objc2_stress_mbt_rc(void *obj) {
+  return obj != NULL ? Moonbit_object_header(obj)->rc : -1;
+}
+
+/* Hand the last reference of obj to a background pthread: start retains it
+ * and parks the thread; finish (MoonBit lock released) lets it release and
+ * joins. Returns 1 when the release ran off the main thread. */
+typedef struct {
+  id obj;
+  dispatch_semaphore_t go;
+  pthread_t th;
+  int32_t off_main;
+} objc2_stress_bg_release_t;
+
+static void *objc2_stress_bg_release_worker(void *p) {
+  objc2_stress_bg_release_t *s = (objc2_stress_bg_release_t *)p;
+  dispatch_semaphore_wait(s->go, DISPATCH_TIME_FOREVER);
+  s->off_main = pthread_main_np() == 0;
+  [s->obj release];
+  return NULL;
+}
+
+void *objc2_stress_bg_release_start(void *obj_box) {
+  id o = (id)objc2_unwrap(obj_box);
+  if (o == nil) return NULL;
+  objc2_stress_bg_release_t *s =
+      (objc2_stress_bg_release_t *)calloc(1, sizeof *s);
+  if (s == NULL) return NULL;
+  s->obj = [o retain];
+  s->go = dispatch_semaphore_create(0);
+  if (pthread_create(&s->th, NULL, objc2_stress_bg_release_worker, s) != 0) {
+    [s->obj release];
+    dispatch_release(s->go);
+    free(s);
+    return NULL;
+  }
+  return s;
+}
+
+int32_t objc2_stress_bg_release_finish(void *handle) {
+  objc2_stress_bg_release_t *s = (objc2_stress_bg_release_t *)handle;
+  if (s == NULL) return 0;
+  {
+    OBJC2_GIL_RELEASE_SCOPE;
+    dispatch_semaphore_signal(s->go);
+    pthread_join(s->th, NULL);
+  }
+  int32_t off = s->off_main;
+  dispatch_release(s->go);
+  free(s);
+  return off;
+}
+
+/* Send void selector sel(id arg) to obj from threads pthreads, iters times
+ * each (MoonBit lock released while they run). For a MainOnly class every
+ * call hops to the main queue; drain it afterwards. */
+typedef struct {
+  id obj;
+  SEL sel;
+  id arg;
+  int32_t iters;
+} objc2_stress_send_t;
+
+static void *objc2_stress_send_worker(void *p) {
+  objc2_stress_send_t *s = (objc2_stress_send_t *)p;
+  for (int32_t i = 0; i < s->iters; i++) {
+    ((void (*)(id, SEL, id))objc_msgSend)(s->obj, s->sel, s->arg);
+  }
+  return NULL;
+}
+
+void objc2_stress_send_void_id(void *obj_box, void *sel, void *arg_box,
+                               int32_t threads, int32_t iters) {
+  objc2_stress_send_t s = {(id)objc2_unwrap(obj_box), (SEL)sel,
+                           arg_box != NULL ? (id)objc2_unwrap(arg_box) : nil,
+                           iters};
+  if (s.obj == nil || s.sel == NULL || threads <= 0 || iters <= 0) return;
+  pthread_t *ths = (pthread_t *)calloc((size_t)threads, sizeof(pthread_t));
+  if (ths == NULL) return;
+  OBJC2_GIL_RELEASE_SCOPE;
+  int32_t started = 0;
+  for (int32_t t = 0; t < threads; t++) {
+    if (pthread_create(&ths[t], NULL, objc2_stress_send_worker, &s) == 0) {
+      started++;
+    } else {
+      break;
+    }
+  }
+  for (int32_t t = 0; t < started; t++) pthread_join(ths[t], NULL);
+  free(ths);
 }
 
 /* §25.3 #2: any_thread registry churn. Each of threads workers builds
@@ -407,4 +529,75 @@ int32_t objc2_stress_block_closure_rc(void *block_box) {
   struct objc2_mbt_block *b = (__bridge struct objc2_mbt_block *)block;
   void *c = __atomic_load_n(&b->closure, __ATOMIC_ACQUIRE);
   return c != NULL ? Moonbit_object_header(c)->rc : -1;
+}
+
+/* §22.2 R3 stress: a batch of objects whose last references are dropped by
+ * threads background threads at once (MainOnly ClassDecl -dealloc off
+ * main: host decrefs go to the deferred queue). */
+typedef struct {
+  id *objs;
+  size_t len;
+  size_t cap;
+} objc2_stress_pool_t;
+
+void *objc2_stress_bg_pool_new(void) {
+  return calloc(1, sizeof(objc2_stress_pool_t));
+}
+
+void objc2_stress_bg_pool_add(void *pool, void *obj_box) {
+  objc2_stress_pool_t *p = (objc2_stress_pool_t *)pool;
+  id o = (id)objc2_unwrap(obj_box);
+  if (p == NULL || o == nil) return;
+  if (p->len == p->cap) {
+    size_t next = p->cap == 0 ? 1024 : p->cap * 2;
+    id *n = (id *)realloc(p->objs, next * sizeof(id));
+    if (n == NULL) return;
+    p->objs = n;
+    p->cap = next;
+  }
+  p->objs[p->len++] = [o retain];
+}
+
+typedef struct {
+  objc2_stress_pool_t *p;
+  int32_t idx;
+  int32_t threads;
+} objc2_stress_pool_arg_t;
+
+static void *objc2_stress_pool_worker(void *a) {
+  objc2_stress_pool_arg_t *arg = (objc2_stress_pool_arg_t *)a;
+  for (size_t i = (size_t)arg->idx; i < arg->p->len; i += (size_t)arg->threads) {
+    [arg->p->objs[i] release];
+  }
+  return NULL;
+}
+
+/* Releases every pooled object from threads pthreads (MoonBit lock
+ * released), frees the pool; returns how many were released. */
+int64_t objc2_stress_bg_pool_release(void *pool, int32_t threads) {
+  objc2_stress_pool_t *p = (objc2_stress_pool_t *)pool;
+  if (p == NULL) return 0;
+  if (threads <= 0) threads = 1;
+  pthread_t *ths = (pthread_t *)calloc((size_t)threads, sizeof(pthread_t));
+  objc2_stress_pool_arg_t *args =
+      (objc2_stress_pool_arg_t *)calloc((size_t)threads, sizeof *args);
+  if (ths == NULL || args == NULL) abort();
+  {
+    OBJC2_GIL_RELEASE_SCOPE;
+    for (int32_t t = 0; t < threads; t++) {
+      args[t].p = p;
+      args[t].idx = t;
+      args[t].threads = threads;
+      if (pthread_create(&ths[t], NULL, objc2_stress_pool_worker, &args[t]) != 0) {
+        abort();
+      }
+    }
+    for (int32_t t = 0; t < threads; t++) pthread_join(ths[t], NULL);
+  }
+  int64_t n = (int64_t)p->len;
+  free(ths);
+  free(args);
+  free(p->objs);
+  free(p);
+  return n;
 }

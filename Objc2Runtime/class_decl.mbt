@@ -16,8 +16,16 @@
 ///   `instance`, `decref`ed by `dealloc`), so per-instance state is what the
 ///   closures capture. Use the `me` argument instead of capturing the
 ///   instance itself (that would be a retain cycle).
-/// - **Threads**: the IMPs enter the runtime GIL before running MoonBit, so
-///   callbacks on background queues (`NSURLSession` delegates) are safe.
+/// - **Threads**: a class is **MainOnly** by default (§22.2 R3): it holds no
+///   GIL source, and an IMP invoked off the main thread either hops to the
+///   main queue (void methods whose arguments are objects / scalars / plain
+///   structs, including `-forwardInvocation:` ones) or is an affinity
+///   violation (value results, pointer / out-slot arguments: returns
+///   nil / 0 / NO, aborts under `OBJC2_AFFINITY_ABORT=1`). A last release
+///   off the main thread queues the host decref for the main thread. Use
+///   `ClassDecl::any_thread` for delegates the system calls on its own
+///   queue and that must answer there (they take the GIL and count as a
+///   source).
 /// - **Classes**: `register` creates the class once per name; a later
 ///   declaration with the same name adds its missing methods and protocols
 ///   to the existing class (keep one method shape per selector).
@@ -29,6 +37,7 @@ pub struct ClassDecl {
   priv super_missing : Bool
   priv factory : ((Object) -> Methods)?
   priv anon : Bool
+  priv any_thread : Bool
 }
 
 ///|
@@ -70,6 +79,7 @@ pub fn ClassDecl::new(name : String, superclass? : Class) -> ClassDecl {
     super_missing: false,
     factory: None,
     anon: false,
+    any_thread: false,
   }
 }
 
@@ -87,6 +97,7 @@ pub fn ClassDecl::anonymous(superclass? : Class) -> ClassDecl {
     super_missing: false,
     factory: None,
     anon: true,
+    any_thread: false,
   }
 }
 
@@ -104,6 +115,7 @@ pub fn ClassDecl::deriving(name : String, superclass : Class?) -> ClassDecl {
     super_missing: superclass is None,
     factory: None,
     anon: false,
+    any_thread: false,
   }
 }
 
@@ -120,6 +132,7 @@ pub fn ClassDecl::deriving_anonymous(superclass : Class?) -> ClassDecl {
     super_missing: superclass is None,
     factory: None,
     anon: true,
+    any_thread: false,
   }
 }
 
@@ -173,6 +186,38 @@ pub fn ClassDecl::with_factory(
 }
 
 ///|
+/// Mark the class **AnyThread** (§22.2 R3): its IMPs run MoonBit on whatever
+/// thread calls them (under the GIL), and each live instance / class host
+/// counts as a GIL source. Only for delegates the system calls on its own
+/// queue that must answer there (a value result, a synchronous callback);
+/// the default MainOnly class hops void callbacks to the main queue. Fixed
+/// when the class is created: re-declaring an existing MainOnly class with
+/// `any_thread` aborts.
+pub fn ClassDecl::any_thread(self : ClassDecl) -> ClassDecl {
+  { ..self, any_thread: true, }
+}
+
+///|
+/// Whether the declaration was marked `any_thread`.
+pub fn ClassDecl::is_any_thread(self : ClassDecl) -> Bool {
+  self.any_thread
+}
+
+///|
+#borrow(cls)
+extern "C" fn objc2_class_set_any_thread(cls : Class) -> Int32 = "objc2_class_set_any_thread"
+
+///|
+#borrow(cls)
+extern "C" fn objc2_class_is_any_thread_ffi(cls : Class) -> Int32 = "objc2_class_is_any_thread_ext"
+
+///|
+/// Whether `cls` (or a superclass) is an AnyThread MoonBit-defined class.
+pub fn class_is_any_thread(cls : Class) -> Bool {
+  objc2_class_is_any_thread_ffi(cls) != 0
+}
+
+///|
 pub fn ClassDecl::methods(self : ClassDecl) -> Methods {
   self.methods
 }
@@ -203,7 +248,8 @@ pub fn ClassDecl::register(self : ClassDecl) -> Class? {
     sorted_protos.sort()
     let proto_key = sorted_protos.join(",")
     let meth_key = self.methods.signature_key()
-    let key = "\{sup.name_str()}|\{proto_key}|\{meth_key}"
+    let affinity = if self.any_thread { "|any" } else { "" }
+    let key = "\{sup.name_str()}|\{proto_key}|\{meth_key}\{affinity}"
     match anon_class_cache.get(key) {
       Some(existing) => {
         bind_class_imps()
@@ -228,6 +274,9 @@ pub fn ClassDecl::register(self : ClassDecl) -> Class? {
       Some(c) => c
       None => return None
     }
+    if self.any_thread {
+      ignore(objc2_class_set_any_thread(c))
+    }
     if !self.methods.install(c) {
       return None
     }
@@ -248,6 +297,13 @@ pub fn ClassDecl::register(self : ClassDecl) -> Class? {
   }
   let cls = match Class::lookup_str(self.name) {
     Some(existing) => {
+      // Affinity is fixed when the class is created (instances already
+      // made would otherwise unbalance the GIL source count).
+      if self.any_thread && !class_is_any_thread(existing) {
+        abort(
+          "ClassDecl::any_thread: class \{self.name} already exists as MainOnly",
+        )
+      }
       ignore(self.methods.install(existing))
       existing
     }
@@ -255,6 +311,9 @@ pub fn ClassDecl::register(self : ClassDecl) -> Class? {
       let c = match define_class(cstring(self.name), self.superclass()) {
         Some(c) => c
         None => return None
+      }
+      if self.any_thread {
+        ignore(objc2_class_set_any_thread(c))
       }
       if !self.methods.install(c) {
         return None

@@ -1158,8 +1158,11 @@ test "§23.4 R7: any_thread Block registry churn returns to len==0 with bounded 
   @Objc2Runtime.drain_deferred_releases()
   assert_eq(hits.val, 1000)
   assert_eq(@Objc2Runtime.any_thread_registry_len(), baseline_len)
-  // Registry capacity stays bounded (tombstones trigger in-place rehash, no unbounded growth)
-  assert_true(@Objc2Runtime.any_thread_registry_cap() <= 1024L)
+  // Registry capacity stays bounded (tombstones trigger in-place rehash, no
+  // unbounded growth). Up to all 1000 inner Blocks can be live at once when
+  // their wrapper releases wait for the main-thread drain (slow ASan runs),
+  // and the table grows only while len * 4 >= cap.
+  assert_true(@Objc2Runtime.any_thread_registry_cap() <= 8192L)
 }
 
 ///|

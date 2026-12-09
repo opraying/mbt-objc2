@@ -1,5 +1,8 @@
 #!/usr/bin/env bash
-# §25.3 #2 / #3 million-iteration affinity stress under ThreadSanitizer.
+# §25.3 #2 / #3 million-iteration affinity stress under ThreadSanitizer, plus
+# §22.2 R3 ClassDecl IMP hops (OBJC2_STRESS_IMP_ITERS per thread, default
+# iters / 100) and background deallocs (OBJC2_STRESS_DEALLOCS, default
+# iters / 10).
 # Not part of the default unit tests.
 #
 #   ./scripts/stress-affinity.sh              # TSan, 8 threads x 1,000,000
@@ -22,7 +25,7 @@ else
     moon run --target native --target-dir "_build/san-$san" stress/affinity 2>&1)"
 fi
 code=$?
-echo "$out" | grep -E '^(abort_probe|registry|main_only_rc|stress-affinity):'
+echo "$out" | grep -E '^(abort_probe|registry|main_only_rc|class_imp|class_dealloc|stress-affinity):'
 reports="$(echo "$out" | grep -cE 'WARNING: ThreadSanitizer|ERROR: AddressSanitizer')"
 echo "sanitizer=$san exit=$code reports=$reports"
 if [[ $code -ne 0 || "$reports" != 0 || "$out" != *"stress-affinity: ok"* ]]; then

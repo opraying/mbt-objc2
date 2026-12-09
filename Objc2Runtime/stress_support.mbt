@@ -166,21 +166,10 @@ pub(all) enum AffinityAbortProbe {
 /// non-main thread. The parent's own abort state is untouched.
 pub fn affinity_abort_probe(block : Block) -> AffinityAbortProbe {
   let buf : FixedArray[Byte] = FixedArray::make(4096, b'\x00')
-  let r = objc2_stress_affinity_abort_probe_ffi(block, buf, buf.length())
-  if r == -2L {
-    return Skipped
-  } else if r < 0L {
-    return ProbeFailed
-  }
-  let status = (r >> 32).to_int()
-  let len = (r & 0xFFFF_FFFFL).to_int()
-  let bytes = Bytes::makei(len, i => buf[i])
-  let stderr = @utf8.decode_lossy(bytes[:])
-  if status >= 1000 {
-    Exited(code=status - 1000, stderr~)
-  } else {
-    Signaled(signal=status, stderr~)
-  }
+  affinity_probe_result(
+    objc2_stress_affinity_abort_probe_ffi(block, buf, buf.length()),
+    buf,
+  )
 }
 
 ///|
@@ -273,3 +262,105 @@ pub fn stress_env_int64(name : String, dflt : Int64) -> Int64 {
   let b = @utf8.encode(name)
   objc2_stress_env_i64_ffi(b + b"\x00", dflt)
 }
+
+///|
+#borrow(obj, buf)
+extern "C" fn objc2_stress_affinity_abort_probe_send_ffi(
+  obj : Object,
+  sel : Sel,
+  buf : FixedArray[Byte],
+  cap : Int32,
+) -> Int64 = "objc2_stress_affinity_abort_probe_send"
+
+///|
+fn affinity_probe_result(
+  r : Int64,
+  buf : FixedArray[Byte],
+) -> AffinityAbortProbe {
+  if r == -2L {
+    return Skipped
+  } else if r < 0L {
+    return ProbeFailed
+  }
+  let status = (r >> 32).to_int()
+  let len = (r & 0xFFFF_FFFFL).to_int()
+  let stderr = @utf8.decode_lossy(Bytes::makei(len, i => buf[i])[:])
+  if status >= 1000 {
+    Exited(code=status - 1000, stderr~)
+  } else {
+    Signaled(signal=status, stderr~)
+  }
+}
+
+///|
+/// §22.2 R3 subprocess probe for ClassDecl IMPs: like `affinity_abort_probe`,
+/// but the child sends the id-returning, argument-less selector `sel` to
+/// `obj` (an instance of a MainOnly ClassDecl class) from a non-main thread.
+pub fn affinity_abort_probe_send(obj : Object, sel : Sel) -> AffinityAbortProbe {
+  let buf : FixedArray[Byte] = FixedArray::make(4096, b'\x00')
+  affinity_probe_result(
+    objc2_stress_affinity_abort_probe_send_ffi(obj, sel, buf, buf.length()),
+    buf,
+  )
+}
+
+///|
+#borrow(obj)
+extern "C" fn objc2_stress_mbt_rc_ffi(obj : Ref[Int32]) -> Int32 = "objc2_stress_mbt_rc"
+
+///|
+/// MoonBit refcount of `r` (test support: observe when captured state is
+/// released).
+pub fn stress_ref_rc(r : Ref[Int32]) -> Int32 {
+  objc2_stress_mbt_rc_ffi(r)
+}
+
+///|
+/// Host / closure decrefs queued by background releases, not yet drained by
+/// the main thread (`drain_deferred_releases`).
+pub extern "C" fn deferred_release_pending() -> Int64 = "objc2_deferred_release_pending"
+
+///|
+/// Retain `obj` and park a background thread that will release it; pass the
+/// handle to `stress_bg_release_finish` once every other reference is gone.
+#borrow(obj)
+pub extern "C" fn stress_bg_release_start(obj : Object) -> Ptr = "objc2_stress_bg_release_start"
+
+///|
+extern "C" fn objc2_stress_bg_release_finish_ffi(handle : Ptr) -> Int32 = "objc2_stress_bg_release_finish"
+
+///|
+/// Let the `stress_bg_release_start` thread drop its reference (the MoonBit
+/// lock is released meanwhile) and join it; `true` when that release ran off
+/// the main thread.
+pub fn stress_bg_release_finish(handle : Ptr) -> Bool {
+  objc2_stress_bg_release_finish_ffi(handle) != 0
+}
+
+///|
+/// Send the void selector `sel` (one object argument) to `obj` from
+/// `threads` background threads, `iters` times each, with the MoonBit lock
+/// released. Calls on a MainOnly class hop to the main queue: pump it after.
+#borrow(obj, arg)
+pub extern "C" fn stress_send_void_id(
+  obj : Object,
+  sel : Sel,
+  arg : Object,
+  threads : Int32,
+  iters : Int32,
+) -> Unit = "objc2_stress_send_void_id"
+
+///|
+/// Start a batch of objects to release from background threads
+/// (`stress_bg_pool_add`, then `stress_bg_pool_release`).
+pub extern "C" fn stress_bg_pool_new() -> Ptr = "objc2_stress_bg_pool_new"
+
+///|
+/// Retain `obj` into the pool.
+#borrow(obj)
+pub extern "C" fn stress_bg_pool_add(pool : Ptr, obj : Object) -> Unit = "objc2_stress_bg_pool_add"
+
+///|
+/// Release every pooled object from `threads` background threads at once
+/// (MoonBit lock released), free the pool, and return the object count.
+pub extern "C" fn stress_bg_pool_release(pool : Ptr, threads : Int32) -> Int64 = "objc2_stress_bg_pool_release"

@@ -168,6 +168,8 @@ pub fn adopt_vouchermachmsgstate(VoucherMachMsgState) -> VoucherMachMsgState?
 
 pub fn affinity_abort_probe(Block) -> AffinityAbortProbe
 
+pub fn affinity_abort_probe_send(Object, Sel) -> AffinityAbortProbe
+
 pub fn affinity_violation_count() -> Int64
 
 pub fn affinity_violation_reset() -> Unit
@@ -378,6 +380,8 @@ pub fn class_get_str(String) -> Class
 
 pub fn class_host((Sel) -> Unit, (Sel) -> Object?, (Sel) -> Bool) -> ClassHost
 
+pub fn class_is_any_thread(Class) -> Bool
+
 pub fn class_name(Class) -> Bytes
 
 pub fn class_new(Class, ClassHost) -> Object?
@@ -389,6 +393,8 @@ pub fn cstring(String) -> Bytes
 pub fn cstring_or_null(String?) -> Bytes
 
 pub fn current_platform() -> ApplePlatform
+
+pub fn deferred_release_pending() -> Int64
 
 pub fn define_class(Bytes, Class) -> Class?
 
@@ -1386,6 +1392,16 @@ pub fn stash_nserror_failed(Object?, Bool) -> Unit
 
 pub fn stress_any_thread_registry(Block, threads? : Int32, iters~ : Int32, copies? : Int32) -> AnyThreadRegistryStress
 
+pub fn stress_bg_pool_add(Ptr, Object) -> Unit
+
+pub fn stress_bg_pool_new() -> Ptr
+
+pub fn stress_bg_pool_release(Ptr, Int32) -> Int64
+
+pub fn stress_bg_release_finish(Ptr) -> Bool
+
+pub fn stress_bg_release_start(Object) -> Ptr
+
 pub fn stress_block_closure_rc(Block) -> Int32
 
 pub fn stress_block_rc_done(Ptr) -> Bool
@@ -1399,6 +1415,10 @@ pub fn stress_dispatch_start(Block, Int32, Int32) -> Ptr
 pub fn stress_dispatch_wait(Ptr) -> Unit
 
 pub fn stress_env_int64(String, Int64) -> Int64
+
+pub fn stress_ref_rc(@ref.Ref[Int32]) -> Int32
+
+pub fn stress_send_void_id(Object, Sel, Object, Int32, Int32) -> Unit
 
 pub fn symbol_available(Bytes) -> Bool
 
@@ -1980,6 +2000,7 @@ pub struct ClassDecl {
 }
 pub fn ClassDecl::action(Self, String, (Object, Object?) -> Unit) -> Self
 pub fn ClassDecl::anonymous(superclass? : Class) -> Self
+pub fn ClassDecl::any_thread(Self) -> Self
 pub fn ClassDecl::call_super(Self, Object, String) -> Unit
 pub fn ClassDecl::call_super_bool(Self, Object, String) -> Bool
 pub fn ClassDecl::call_super_bool_d2_id(Self, Object, String, Double, Double, Object?) -> Bool
@@ -2021,6 +2042,7 @@ pub fn ClassDecl::deriving(String, Class?) -> Self
 pub fn ClassDecl::deriving_anonymous(Class?) -> Self
 pub fn ClassDecl::instance(Self) -> Object?
 pub fn ClassDecl::instance_with(Self, (Object) -> Object?) -> Object?
+pub fn ClassDecl::is_any_thread(Self) -> Bool
 pub fn ClassDecl::methods(Self) -> Methods
 pub fn ClassDecl::name(Self) -> String
 pub fn ClassDecl::new(String, superclass? : Class) -> Self
