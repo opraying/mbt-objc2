@@ -6736,6 +6736,8 @@ pub fn run_application_main(args? : Array[String]) -> Int32
 
 pub fn set_clipboard_text(String) -> Bool
 
+pub fn static_text_size(@Foundation.NSAttributedString, width? : Double, truncates_last_line? : Bool) -> @CoreFoundation.CGSize
+
 pub fn[X] with_main_thread_ui((@Objc2Runtime.MainThreadMarker) -> X raise?) -> X raise?
 
 pub async fn[X] with_main_thread_ui_async(async (@Objc2Runtime.MainThreadMarker) -> X) -> X
@@ -45500,6 +45502,7 @@ pub fn NSView::is_in_full_screen_mode(Self) -> Bool
 pub fn NSView::is_opaque(Self) -> Bool
 pub fn NSView::is_rotated_from_base(Self) -> Bool
 pub fn NSView::is_rotated_or_scaled_from_base(Self) -> Bool
+pub fn NSView::is_static_text(Self) -> Bool
 pub fn NSView::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
 pub fn NSView::is_vertical_content_size_constraint_active(Self) -> Bool
 pub fn[S : @Foundation.ToNSString] NSView::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
@@ -46023,6 +46026,7 @@ pub fn NSView::set_prepared_content_rect(Self, @CoreFoundation.CGRect) -> Unit
 pub fn NSView::set_pressure_configuration(Self, NSPressureConfiguration?) -> Unit
 pub fn NSView::set_shadow(Self, NSShadow?) -> Unit
 pub fn NSView::set_size(Self, Double, Double) -> Unit
+pub fn NSView::set_static_text(Self, @Foundation.NSAttributedString?, @CoreFoundation.CGRect, truncates_last_line? : Bool) -> Unit
 pub fn NSView::set_subviews(Self, @Foundation.NSArrayOf[Self]) -> Unit
 pub fn NSView::set_text_selection_manager(Self, NSTextSelectionManager?) -> Unit raise @Objc2Runtime.CocoaError
 pub fn NSView::set_text_selection_manager_available() -> Bool
@@ -46051,6 +46055,7 @@ pub fn NSView::show_definition_for_attributed_string_range_options_baseline_orig
 pub fn NSView::size(Self) -> (Double, Double)
 pub fn NSView::sort_subviews_using_function(Self, @Objc2Runtime.Ptr, context~ : Bytes) -> Unit
 pub fn NSView::static_class() -> @Objc2Runtime.Class?
+pub fn NSView::static_text() -> Self
 pub fn NSView::subclass(String) -> @Objc2Runtime.ClassDecl
 pub fn NSView::subclass_anonymous() -> @Objc2Runtime.ClassDecl
 pub fn NSView::subview_list(Self) -> Array[Self]

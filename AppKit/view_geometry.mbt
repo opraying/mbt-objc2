@@ -230,6 +230,20 @@ let flipped_view_decl : Ref[@Objc2Runtime.ClassDecl?] = { val: None, }
 let flipped_clip_decl : Ref[@Objc2Runtime.ClassDecl?] = { val: None, }
 
 ///|
+/// Registered flipped classes, resolved once. They carry no MoonBit methods
+/// (`-isFlipped` is a constant C IMP), so instances are plain `+new` objects:
+/// no per-instance host, no re-registration on every allocation.
+let flipped_view_class : Ref[@Objc2Runtime.Class?] = { val: None, }
+
+///|
+let flipped_clip_class : Ref[@Objc2Runtime.Class?] = { val: None, }
+
+///|
+fn new_plain_instance(cls : @Objc2Runtime.Class) -> @Objc2Runtime.Object? {
+  @Objc2Runtime.msg_send_id(cls, @Objc2Runtime.sel_register(b"new"), New)
+}
+
+///|
 /// Allocate a top-left-origin (`isFlipped == true`) `NSView` with `frame`,
 /// reusing a single shared Objective-C subclass across all calls.
 pub fn NSView::flipped_with_frame(frame : @CoreFoundation.CGRect) -> NSView {
@@ -237,15 +251,17 @@ pub fn NSView::flipped_with_frame(frame : @CoreFoundation.CGRect) -> NSView {
     Some(d) => d
     None => {
       let d = @Objc2Runtime.ClassDecl::deriving(
-          "Obc2AppKitFlippedView_\{@Objc2Runtime.image_id()}",
-          NSView::static_class(),
-        )
-        |> NSView::on_is_flipped(fn(_) { true })
+        "Obc2AppKitFlippedView_\{@Objc2Runtime.image_id()}",
+        NSView::static_class(),
+      ).with_const_bool("isFlipped", true)
       flipped_view_decl.val = Some(d)
       d
     }
   }
-  let v = match decl.instance() {
+  if flipped_view_class.val is None {
+    flipped_view_class.val = decl.register()
+  }
+  let v = match flipped_view_class.val.bind(new_plain_instance) {
     Some(obj) => NSView::from_object(obj)
     None => NSView::with_frame(frame)
   }
@@ -261,15 +277,17 @@ pub fn NSClipView::flipped() -> NSClipView {
     Some(d) => d
     None => {
       let d = @Objc2Runtime.ClassDecl::deriving(
-          "Obc2AppKitFlippedClipView_\{@Objc2Runtime.image_id()}",
-          NSClipView::static_class(),
-        )
-        |> NSView::on_is_flipped(fn(_) { true })
+        "Obc2AppKitFlippedClipView_\{@Objc2Runtime.image_id()}",
+        NSClipView::static_class(),
+      ).with_const_bool("isFlipped", true)
       flipped_clip_decl.val = Some(d)
       d
     }
   }
-  match decl.instance() {
+  if flipped_clip_class.val is None {
+    flipped_clip_class.val = decl.register()
+  }
+  match flipped_clip_class.val.bind(new_plain_instance) {
     Some(obj) => NSClipView::from_object(obj)
     None => NSClipView::alloc().init()
   }

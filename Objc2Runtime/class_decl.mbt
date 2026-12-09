@@ -38,6 +38,7 @@ pub struct ClassDecl {
   priv factory : ((Object) -> Methods)?
   priv anon : Bool
   priv any_thread : Bool
+  priv const_bools : Array[(String, Bool)]
 }
 
 ///|
@@ -80,6 +81,7 @@ pub fn ClassDecl::new(name : String, superclass? : Class) -> ClassDecl {
     factory: None,
     anon: false,
     any_thread: false,
+    const_bools: [],
   }
 }
 
@@ -98,6 +100,7 @@ pub fn ClassDecl::anonymous(superclass? : Class) -> ClassDecl {
     factory: None,
     anon: true,
     any_thread: false,
+    const_bools: [],
   }
 }
 
@@ -116,6 +119,7 @@ pub fn ClassDecl::deriving(name : String, superclass : Class?) -> ClassDecl {
     factory: None,
     anon: false,
     any_thread: false,
+    const_bools: [],
   }
 }
 
@@ -133,6 +137,7 @@ pub fn ClassDecl::deriving_anonymous(superclass : Class?) -> ClassDecl {
     factory: None,
     anon: true,
     any_thread: false,
+    const_bools: [],
   }
 }
 
@@ -183,6 +188,31 @@ pub fn ClassDecl::with_factory(
   f : (Object) -> Methods,
 ) -> ClassDecl {
   { ..self, factory: Some(f), }
+}
+
+///|
+#borrow(cls, sel)
+extern "C" fn objc2_class_set_const_bool(
+  cls : Class,
+  sel : Sel,
+  value : Int32,
+) -> Int32 = "objc2_class_set_const_bool"
+
+///|
+/// Implement the argument-less `BOOL` method `name` (`"isFlipped"`,
+/// `"isOpaque"`, `"mouseDownCanMoveWindow"`) as a constant answered by a
+/// pure C IMP: no MoonBit call, no allocation, safe on any thread. Use it
+/// instead of `on_<method>(fn(_) { true })` for answers that never change;
+/// AppKit asks `-isFlipped` once per ancestor on every coordinate conversion.
+/// A closure registered for the same selector on this declaration is ignored.
+pub fn ClassDecl::with_const_bool(
+  self : ClassDecl,
+  name : String,
+  value : Bool,
+) -> ClassDecl {
+  let const_bools = self.const_bools.filter(fn(e) { e.0 != name })
+  const_bools.push((name, value))
+  { ..self, const_bools, }
 }
 
 ///|
@@ -239,6 +269,31 @@ fn ClassDecl::install_class_hooks(self : ClassDecl, cls : Class) -> Unit {
 /// (anonymous classes never register a class-level default host unless
 /// `register_default` is explicitly called).
 pub fn ClassDecl::register(self : ClassDecl) -> Class? {
+  let cls = self.register_class()
+  if !self.const_bools.is_empty() {
+    match cls {
+      Some(c) =>
+        for e in self.const_bools {
+          ignore(
+            objc2_class_set_const_bool(
+              c,
+              sel_named(e.0),
+              if e.1 {
+                1
+              } else {
+                0
+              },
+            ),
+          )
+        }
+      None => ()
+    }
+  }
+  cls
+}
+
+///|
+fn ClassDecl::register_class(self : ClassDecl) -> Class? {
   if self.super_missing {
     return None
   }
@@ -249,7 +304,13 @@ pub fn ClassDecl::register(self : ClassDecl) -> Class? {
     let proto_key = sorted_protos.join(",")
     let meth_key = self.methods.signature_key()
     let affinity = if self.any_thread { "|any" } else { "" }
-    let key = "\{sup.name_str()}|\{proto_key}|\{meth_key}\{affinity}"
+    let consts = StringBuilder()
+    for e in self.const_bools {
+      consts.write_string("|=")
+      consts.write_string(e.0)
+      consts.write_string(if e.1 { "1" } else { "0" })
+    }
+    let key = "\{sup.name_str()}|\{proto_key}|\{meth_key}\{affinity}\{consts.to_string()}"
     match anon_class_cache.get(key) {
       Some(existing) => {
         bind_class_imps()

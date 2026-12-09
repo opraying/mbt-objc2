@@ -4043,7 +4043,7 @@ static int objc2_class_get_entry_copy(Class cls, void **out_host,
   return 0;
 }
 
-static Ivar objc2_find_mbt_ivar(Class cls) {
+static Ivar objc2_find_mbt_ivar_slow(Class cls) {
   Class cur = cls;
   while (cur != Nil) {
     Ivar ivar = class_getInstanceVariable(cur, OBJC2_IVAR_MBT);
@@ -4053,6 +4053,60 @@ static Ivar objc2_find_mbt_ivar(Class cls) {
     cur = class_getSuperclass(cur);
   }
   return NULL;
+}
+
+/*
+ * `class_getInstanceVariable` walks every ivar of the hierarchy with a
+ * strcmp (hundreds for an NSControl subclass) and every MoonBit IMP needs the
+ * `_mbt` ivar, so the lookup is memoized per registered class.
+ *
+ * Insert-only open-addressing table of immutable heap pairs published with a
+ * CAS: lock-free readers, no ABA (entries are never freed or rewritten). Only
+ * positive results are cached: a registered class cannot gain ivars, and a
+ * class without the ivar stays on the slow path.
+ */
+typedef struct objc2_ivar_cache_entry {
+  Class cls;
+  Ivar ivar;
+} objc2_ivar_cache_entry_t;
+#define OBJC2_IVAR_CACHE_SLOTS 1024u
+static _Atomic(objc2_ivar_cache_entry_t *)
+    objc2_ivar_cache[OBJC2_IVAR_CACHE_SLOTS];
+
+static Ivar objc2_find_mbt_ivar(Class cls) {
+  if (cls == Nil) {
+    return NULL;
+  }
+  uintptr_t h = ((uintptr_t)cls >> 4) * (uintptr_t)0x9E3779B97F4A7C15ull;
+  unsigned idx = (unsigned)(h >> 40) & (OBJC2_IVAR_CACHE_SLOTS - 1u);
+  for (unsigned probe = 0; probe < 16u; probe++) {
+    unsigned slot = (idx + probe) & (OBJC2_IVAR_CACHE_SLOTS - 1u);
+    objc2_ivar_cache_entry_t *e =
+        atomic_load_explicit(&objc2_ivar_cache[slot], memory_order_acquire);
+    if (e == NULL) {
+      Ivar ivar = objc2_find_mbt_ivar_slow(cls);
+      if (ivar == NULL) {
+        return NULL;
+      }
+      objc2_ivar_cache_entry_t *fresh = malloc(sizeof(*fresh));
+      if (fresh == NULL) {
+        return ivar;
+      }
+      fresh->cls = cls;
+      fresh->ivar = ivar;
+      objc2_ivar_cache_entry_t *expected = NULL;
+      if (!atomic_compare_exchange_strong_explicit(
+              &objc2_ivar_cache[slot], &expected, fresh, memory_order_release,
+              memory_order_relaxed)) {
+        free(fresh);
+      }
+      return ivar;
+    }
+    if (e->cls == cls) {
+      return e->ivar;
+    }
+  }
+  return objc2_find_mbt_ivar_slow(cls);
 }
 
 static int objc2_class_owns_sel(Class cls, SEL sel) {
@@ -5304,6 +5358,43 @@ int32_t objc2_class_add_method(void *cls, void *sel, moonbit_bytes_t types) {
   BOOL ok = class_addMethod((Class)cls, (SEL)sel, imp, t);
   free(t);
   return ok ? 1 : 0;
+}
+
+static BOOL objc2_imp_const_yes(id self, SEL _cmd) {
+  (void)self;
+  (void)_cmd;
+  return YES;
+}
+
+static BOOL objc2_imp_const_no(id self, SEL _cmd) {
+  (void)self;
+  (void)_cmd;
+  return NO;
+}
+
+/*
+ * Install a constant `-(BOOL)sel` on `cls` implemented in pure C: no GIL, no
+ * wrapper allocation, no MoonBit call. For answers AppKit asks on hot paths
+ * (`-isFlipped` once per ancestor per coordinate conversion). Replaces a
+ * MoonBit IMP of the same selector on this class if there is one.
+ */
+int32_t objc2_class_set_const_bool(void *cls, void *sel, int32_t value) {
+  if (cls == NULL || sel == NULL) {
+    return 0;
+  }
+  const char *types = @encode(BOOL) [0] == 'B' ? "B@:" : "c@:";
+  Method inherited = class_getInstanceMethod((Class)cls, (SEL)sel);
+  if (inherited != NULL && method_getTypeEncoding(inherited) != NULL) {
+    types = method_getTypeEncoding(inherited);
+  }
+  IMP imp = value ? (IMP)objc2_imp_const_yes : (IMP)objc2_imp_const_no;
+  if (inherited != NULL && method_getImplementation(inherited) == imp) {
+    /* Already answered by this constant (here or in a superclass): replacing
+     * again would only flush the method caches. */
+    return 1;
+  }
+  (void)class_replaceMethod((Class)cls, (SEL)sel, imp, types);
+  return 1;
 }
 
 void objc2_register_class_pair(void *cls) {

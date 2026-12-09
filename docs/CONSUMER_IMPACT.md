@@ -50,6 +50,15 @@ To check consumers:
 - In-repo test updates (they relied on MainOnly Blocks running on the worker): `Dispatch/semaphore_io_test.mbt` (Block waited on with `sem.wait()` deadlocked), `AppKit/app_kit_test.mbt` (2), `Foundation` `url_test`, `array_test`, `thread_test`, `notification_test`, `foundation_test`, `class_decl_test`, `block_gen_test`, `stress_e2e_test` (a MainOnly Block no longer acquires a GIL source).
 - Consumers: a pin bump plus an audit of raw Block builders that run off-main; Holt and the mbt-* modules are being audited separately. Code that only uses the Dispatch closure helpers needs no change.
 
+## 0.9.2: constant C IMPs, memoized `_mbt` ivar, display-only text view
+
+Additive; no source change is required.
+
+- `ClassDecl::with_const_bool(name, value)` (Objc2Runtime): an argument-less `BOOL` method answered by a pure C IMP (no GIL, no wrapper allocation, no MoonBit call). AppKit asks `-isFlipped` once per ancestor on every coordinate conversion, so `on_is_flipped(fn(_) { true })` cost a wrap + closure call + drop each time. Anonymous classes key on the constants, so two shapes never share a class. A closure registered for the same selector on the same declaration is replaced by the constant.
+- `NSView::flipped_with_frame` / `NSClipView::flipped` (AppKit) use it and allocate plain `+new` instances of the class registered once: no per-instance host, no re-registration per allocation. Behaviour is unchanged (`is_flipped()` is `true`).
+- The `_mbt` ivar lookup every MoonBit IMP performs is memoized per class (lock-free insert-only table) instead of a `class_getInstanceVariable` strcmp walk over the whole ivar list of the hierarchy.
+- `NSView::static_text()`, `NSView::set_static_text(text, rect, truncates_last_line?)`, `NSView::is_static_text()`, `static_text_size(text, width?, truncates_last_line?)` (AppKit, `appkit_static_text.m`): a display-only view drawing one `NSAttributedString` with the string-drawing engine `NSTextFieldCell` uses for labels, plus the matching measurement. Use it for labels that are neither selectable nor editable: on macOS 26+ an `NSTextField` label re-resolves its cell's visual provider on every `-addSubview:` and `-cellSizeForBounds:`.
+
 ## 0.9.1: ClassDecl thread affinity (§22.2 R3)
 
 - Runtime change: a MoonBit-defined class (`ClassDecl::new` / `anonymous` / `deriving`, the generated `C::subclass(...)`) is **MainOnly** by default. `register`, `register_default`, `with_factory`, `instance`, `instance_with` and `-dealloc` no longer acquire or release GIL sources for it, so ClassDecl hosts (offscreen NSWindow/NSView, delegates) leave `gil_source_count()` at 0.

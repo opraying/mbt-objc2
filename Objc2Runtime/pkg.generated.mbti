@@ -2055,6 +2055,7 @@ pub fn ClassDecl::new(String, superclass? : Class) -> Self
 pub fn ClassDecl::register(Self) -> Class?
 pub fn ClassDecl::register_default(Self) -> Class?
 pub fn ClassDecl::superclass(Self) -> Class
+pub fn ClassDecl::with_const_bool(Self, String, Bool) -> Self
 pub fn ClassDecl::with_factory(Self, (Object) -> Methods) -> Self
 pub fn ClassDecl::with_methods(Self, (Methods) -> Methods) -> Self
 

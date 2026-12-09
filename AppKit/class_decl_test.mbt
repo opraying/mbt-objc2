@@ -82,3 +82,65 @@ test "NSWindowDelegate / NSTableViewDataSource protocol hooks via generated call
   win_delegate.window_will_close(note)
   assert_eq(closed, ["Obc2WillClose"])
 }
+
+///|
+test "ClassDecl::with_const_bool answers -isFlipped from a C IMP, per class shape" {
+  let flipped = @AppKit.NSView::subclass_anonymous().with_const_bool(
+    "isFlipped", true,
+  )
+  let plain = @AppKit.NSView::subclass_anonymous().with_const_bool(
+    "isFlipped", false,
+  )
+  guard flipped.instance() is Some(a) else { fail("no flipped instance") }
+  guard plain.instance() is Some(b) else { fail("no plain instance") }
+  assert_true(@AppKit.NSView::from_object(a).is_flipped())
+  assert_false(@AppKit.NSView::from_object(b).is_flipped())
+  // The two shapes must not share one anonymous class.
+  assert_true(flipped.register() != plain.register())
+  // A constant wins over a closure for the same selector, in either order.
+  let both = @AppKit.NSView::subclass_anonymous()
+    |> @AppKit.NSView::on_is_flipped(fn(_me) { false })
+  guard both.with_const_bool("isFlipped", true).instance() is Some(c) else {
+    fail("no instance")
+  }
+  assert_true(@AppKit.NSView::from_object(c).is_flipped())
+  // Shared flipped containers stay flipped and keep allocating.
+  for _ in 0..<64 {
+    assert_true(
+      @AppKit.NSView::flipped_with_frame(
+        @CoreFoundation.CGRect::new(0.0, 0.0, 10.0, 10.0),
+      ).is_flipped(),
+    )
+  }
+  assert_true(@AppKit.NSClipView::flipped().as_nsview().is_flipped())
+}
+
+///|
+test "static text view: measures like it draws, wraps at the given width" {
+  let font = @AppKit.NSFont::system_font_of_size(13.0)
+  let attrs = @Foundation.NSDictionary::from_objects(
+    [@Foundation.NSString::of("NSFont").as_nsobject()],
+    [font.as_nsobject()],
+  )
+  let text = @Foundation.NSMutableAttributedString::new_with_string_attributes(
+    "The quick brown fox jumps over the lazy dog",
+    attrs~,
+  ).as_nsattributedstring()
+  let one = @AppKit.static_text_size(text)
+  assert_true(one.width > 100.0)
+  assert_true(one.height > 10.0 && one.height < 30.0)
+  let wrapped = @AppKit.static_text_size(text, width=one.width / 3.0)
+  assert_true(wrapped.width <= one.width / 3.0 + 0.5)
+  assert_true(wrapped.height >= one.height * 2.5)
+  let v = @AppKit.NSView::static_text()
+  assert_true(v.is_static_text())
+  assert_true(v.is_flipped())
+  assert_false(@AppKit.NSView::new().is_static_text())
+  v.set_frame(@CoreFoundation.CGRect::new(0.0, 0.0, 200.0, 40.0))
+  v.set_static_text(
+    Some(text),
+    @CoreFoundation.CGRect::new(0.0, 0.0, 200.0, 40.0),
+    truncates_last_line=true,
+  )
+  v.set_static_text(None, @CoreFoundation.CGRect::new(0.0, 0.0, 0.0, 0.0))
+}
