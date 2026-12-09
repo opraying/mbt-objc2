@@ -239,11 +239,6 @@ let flipped_view_class : Ref[@Objc2Runtime.Class?] = { val: None, }
 let flipped_clip_class : Ref[@Objc2Runtime.Class?] = { val: None, }
 
 ///|
-fn new_plain_instance(cls : @Objc2Runtime.Class) -> @Objc2Runtime.Object? {
-  @Objc2Runtime.msg_send_id(cls, @Objc2Runtime.sel_register(b"new"), New)
-}
-
-///|
 /// Allocate a top-left-origin (`isFlipped == true`) `NSView` with `frame`,
 /// reusing a single shared Objective-C subclass across all calls.
 pub fn NSView::flipped_with_frame(frame : @CoreFoundation.CGRect) -> NSView {
@@ -261,7 +256,7 @@ pub fn NSView::flipped_with_frame(frame : @CoreFoundation.CGRect) -> NSView {
   if flipped_view_class.val is None {
     flipped_view_class.val = decl.register()
   }
-  let v = match flipped_view_class.val.bind(new_plain_instance) {
+  let v = match flipped_view_class.val.bind(@Objc2Runtime.class_new_plain) {
     Some(obj) => NSView::from_object(obj)
     None => NSView::with_frame(frame)
   }
@@ -287,7 +282,7 @@ pub fn NSClipView::flipped() -> NSClipView {
   if flipped_clip_class.val is None {
     flipped_clip_class.val = decl.register()
   }
-  match flipped_clip_class.val.bind(new_plain_instance) {
+  match flipped_clip_class.val.bind(@Objc2Runtime.class_new_plain) {
     Some(obj) => NSClipView::from_object(obj)
     None => NSClipView::alloc().init()
   }

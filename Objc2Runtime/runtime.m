@@ -5397,6 +5397,90 @@ int32_t objc2_class_set_const_bool(void *cls, void *sel, int32_t value) {
   return 1;
 }
 
+static id objc2_imp_const_nil(id self, SEL _cmd) {
+  (void)self;
+  (void)_cmd;
+  return nil;
+}
+
+#define OBJC2_NIL_OVERRIDE_MAX 64
+static Class objc2_nil_override_classes[OBJC2_NIL_OVERRIDE_MAX];
+static SEL objc2_nil_override_sels[OBJC2_NIL_OVERRIDE_MAX];
+static int objc2_nil_override_count = 0;
+
+/*
+ * Per-instance "answer -sel with nil" switch (-hitTest: passthrough): isa-swap
+ * 'obj' to a subclass of its class that adds no ivars (same instance layout)
+ * and implements 'sel' with a constant C IMP returning nil; 'on == 0' swaps
+ * back to the original class. One subclass per (class, selector), created on
+ * first use. Returns 1 when the object is in the requested state, 0 when it
+ * cannot be switched (nil, or an isa-swizzled object such as a KVO subject).
+ * Main-thread use (view hierarchy) only.
+ */
+int32_t objc2_object_set_nil_override(void *obj, void *sel, int32_t on) {
+  id o = (id)objc2_unwrap(obj);
+  if (o == nil || sel == NULL) {
+    return 0;
+  }
+  Class cur = object_getClass(o);
+  int found = -1;
+  for (int i = 0; i < objc2_nil_override_count; i++) {
+    if (objc2_nil_override_classes[i] == cur &&
+        objc2_nil_override_sels[i] == (SEL)sel) {
+      found = i;
+      break;
+    }
+  }
+  if (!on) {
+    if (found >= 0) {
+      object_setClass(o, class_getSuperclass(cur));
+    }
+    return 1;
+  }
+  if (found >= 0) {
+    return 1;
+  }
+  if ([o class] != cur) {
+    /* Already isa-swizzled by someone else (KVO): leave it alone. */
+    return 0;
+  }
+  Class sub = Nil;
+  for (int i = 0; i < objc2_nil_override_count; i++) {
+    if (objc2_nil_override_sels[i] == (SEL)sel &&
+        class_getSuperclass(objc2_nil_override_classes[i]) == cur) {
+      sub = objc2_nil_override_classes[i];
+      break;
+    }
+  }
+  if (sub == Nil) {
+    if (objc2_nil_override_count >= OBJC2_NIL_OVERRIDE_MAX) {
+      return 0;
+    }
+    Method inherited = class_getInstanceMethod(cur, (SEL)sel);
+    if (inherited == NULL || method_getTypeEncoding(inherited) == NULL ||
+        method_getTypeEncoding(inherited)[0] != '@') {
+      /* Only object-returning selectors can answer nil. */
+      return 0;
+    }
+    char name[256];
+    snprintf(name, sizeof(name), "%s_MbtNil%d", class_getName(cur),
+             objc2_nil_override_count);
+    sub = objc_allocateClassPair(cur, name, 0);
+    if (sub == Nil) {
+      return 0;
+    }
+    (void)class_addMethod(sub, (SEL)sel, (IMP)objc2_imp_const_nil,
+                          method_getTypeEncoding(inherited));
+    /* -class keeps answering the original class, like KVO's subclasses. */
+    objc_registerClassPair(sub);
+    objc2_nil_override_classes[objc2_nil_override_count] = sub;
+    objc2_nil_override_sels[objc2_nil_override_count] = (SEL)sel;
+    objc2_nil_override_count++;
+  }
+  object_setClass(o, sub);
+  return 1;
+}
+
 void objc2_register_class_pair(void *cls) {
   if (cls != NULL) {
     objc_registerClassPair((Class)cls);

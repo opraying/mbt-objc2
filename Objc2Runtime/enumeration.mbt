@@ -152,6 +152,15 @@ pub fn root_class_add_method(cls : Class, sel : Sel, imp : RootImp) -> Bool {
 }
 
 ///|
+/// `[cls new]` adopted as +1: a plain instance with no per-instance MoonBit
+/// host. For registered classes whose overrides are all constant C IMPs
+/// (`ClassDecl::with_const_bool`); classes with MoonBit methods go through
+/// `ClassDecl::instance`.
+pub fn class_new_plain(cls : Class) -> Object? {
+  msg_send_id(cls, sel_register(b"new"), New)
+}
+
+///|
 /// `class_createInstance(cls, 0)` adopted as +1 (no `-retain` is sent, so it
 /// is safe for root classes). The finalizer sends `-release`.
 pub fn class_create_instance(cls : Class) -> Object? {

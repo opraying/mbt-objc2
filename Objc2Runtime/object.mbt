@@ -186,6 +186,27 @@ pub fn object_set_class(obj : Object, cls : Class) -> Class? {
 }
 
 ///|
+#borrow(obj, sel)
+extern "C" fn objc2_object_set_nil_override(
+  obj : Object,
+  sel : Sel,
+  on : Int32,
+) -> Int32 = "objc2_object_set_nil_override"
+
+///|
+/// Per-instance switch that makes `obj` answer the object-returning selector
+/// `name` with `nil` (`"hitTest:"` -> pointer events pass through the view).
+/// The object is isa-swapped to an ivar-free subclass of its class whose
+/// `name` is a constant C IMP (no MoonBit call, no per-instance host);
+/// `on=false` restores the original class. Returns `false` when the object
+/// cannot be switched (already isa-swizzled, e.g. a KVO subject, or `name` does
+/// not return an object). Main thread only.
+pub fn object_set_nil_override(obj : Object, name : String, on : Bool) -> Bool {
+  objc2_object_set_nil_override(obj, sel_named(name), if on { 1 } else { 0 }) !=
+  0
+}
+
+///|
 /// Interned selector. Runtime-owned; do not release.
 #external
 pub type Sel

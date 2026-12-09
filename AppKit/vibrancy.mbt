@@ -38,6 +38,17 @@ pub fn NSView::new_passthrough(frame : @CoreFoundation.CGRect) -> NSView {
 }
 
 ///|
+/// Toggle pointer passthrough on an existing view (CSS `pointer-events: none`):
+/// while on, `hitTest:` answers `nil` for the view and its subtree, so mouse
+/// events reach whatever is behind it. Works on any `NSView` subclass instance
+/// without a per-instance MoonBit host (see
+/// `@Objc2Runtime.object_set_nil_override`). Returns `false` when the view
+/// cannot be switched.
+pub fn NSView::set_hit_test_passthrough(self : NSView, on : Bool) -> Bool {
+  @Objc2Runtime.object_set_nil_override(self.as_object(), "hitTest:", on)
+}
+
+///|
 let passthrough_visual_effect_decl : Ref[@Objc2Runtime.ClassDecl?] = {
   val: None,
 }

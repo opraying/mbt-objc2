@@ -2652,3 +2652,48 @@ test "AppKit IME markedText helpers (NSTextView / NSTextField) and NSWindow::on_
   @Objc2Runtime.drain_deferred_releases()
   assert_false(ephem_win_sub.is_active())
 }
+
+///|
+test "NSView::set_hit_test_passthrough toggles hitTest: per instance without touching siblings" {
+  ignore(@AppKit.ns_app())
+  let frame = @CoreFoundation.CGRect::new(0.0, 0.0, 100.0, 100.0)
+  let parent = @AppKit.NSView::flipped_with_frame(frame)
+  let below = @AppKit.NSView::flipped_with_frame(frame)
+  let overlay = @AppKit.NSView::flipped_with_frame(frame)
+  let child = @AppKit.NSView::flipped_with_frame(frame)
+  parent.add_subview(below)
+  parent.add_subview(overlay)
+  overlay.add_subview(child)
+  let pt = @CoreFoundation.CGPoint::new(10.0, 10.0)
+  let same = fn(a : @AppKit.NSView?, b : @AppKit.NSView) {
+    match a {
+      Some(v) => @Objc2Runtime.object_is_equal(v.as_object(), b.as_object())
+      None => false
+    }
+  }
+  assert_true(same(parent.hit_test(pt), child))
+  // On: the overlay and its subtree stop being hit targets; the class the
+  // object reports, its flipped geometry and its siblings are unchanged.
+  assert_true(overlay.set_hit_test_passthrough(true))
+  assert_true(overlay.set_hit_test_passthrough(true))
+  assert_true(overlay.hit_test(pt) is None)
+  assert_true(same(parent.hit_test(pt), below))
+  assert_true(overlay.is_flipped())
+  assert_true(same(below.hit_test(pt), below))
+  // A second instance of the same class shares the subclass.
+  assert_true(below.set_hit_test_passthrough(true))
+  assert_true(same(parent.hit_test(pt), parent))
+  assert_true(below.set_hit_test_passthrough(false))
+  // Off: back to the original behaviour.
+  assert_true(overlay.set_hit_test_passthrough(false))
+  assert_true(overlay.set_hit_test_passthrough(false))
+  assert_true(same(parent.hit_test(pt), child))
+  // Selectors that do not return an object are refused.
+  assert_false(
+    @Objc2Runtime.object_set_nil_override(
+      overlay.as_object(),
+      "isFlipped",
+      true,
+    ),
+  )
+}
