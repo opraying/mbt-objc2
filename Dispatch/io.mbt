@@ -166,12 +166,18 @@ pub fn DispatchIO::adopt(p : @Objc2Runtime.NullableObject) -> DispatchIO? {
 }
 
 ///|
-fn io_cleanup_block(cleanup : ((Int32) -> Unit)?) -> @Objc2Runtime.Block {
+fn io_cleanup_block(
+  queue : DispatchQueue,
+  cleanup : ((Int32) -> Unit)?,
+) -> @Objc2Runtime.Block {
   let f = match cleanup {
     Some(f) => f
     None => fn(_e) { () }
   }
-  match @Objc2Runtime.block_i64(fn(e) { f(e.to_int()) }) {
+  match
+    queue.with_block_affinity(fn() {
+      @Objc2Runtime.block_i64(fn(e) { f(e.to_int()) })
+    }) {
     Some(b) => b
     None => abort("block_i64 returned None")
   }
@@ -181,16 +187,19 @@ fn io_cleanup_block(cleanup : ((Int32) -> Unit)?) -> @Objc2Runtime.Block {
 /// `(done, data, errno)` handler as one Block: the C side packs
 /// `errno << 1 | done` into the `Int64` lane.
 fn io_handler_block(
+  queue : DispatchQueue,
   handler : (Bool, DispatchData?, Int32) -> Unit,
 ) -> @Objc2Runtime.Block {
-  let block = @Objc2Runtime.block_i64_id(fn(packed, data) {
-    let done = (packed & 1L) != 0L
-    let err = (packed >> 1).to_int()
-    let data = match data {
-      Some(o) => Some(@Objc2Runtime.ObjCObject::from_object(o))
-      None => None
-    }
-    handler(done, data, err)
+  let block = queue.with_block_affinity(fn() {
+    @Objc2Runtime.block_i64_id(fn(packed, data) {
+      let done = (packed & 1L) != 0L
+      let err = (packed >> 1).to_int()
+      let data = match data {
+        Some(o) => Some(@Objc2Runtime.ObjCObject::from_object(o))
+        None => None
+      }
+      handler(done, data, err)
+    })
   })
   match block {
     Some(b) => b
@@ -214,7 +223,7 @@ pub fn DispatchIO::stream(
       kind.code(),
       fd,
       queue.as_object(),
-      io_cleanup_block(cleanup),
+      io_cleanup_block(queue, cleanup),
     ),
   )
 }
@@ -238,7 +247,7 @@ pub fn DispatchIO::with_path(
       oflag,
       mode,
       queue.as_object(),
-      io_cleanup_block(cleanup),
+      io_cleanup_block(queue, cleanup),
     ),
   )
 }
@@ -260,7 +269,7 @@ pub fn DispatchIO::read(
     offset,
     length,
     queue.as_object(),
-    io_handler_block(handler),
+    io_handler_block(queue, handler),
   )
 }
 
@@ -279,7 +288,7 @@ pub fn DispatchIO::write(
     offset,
     data.as_object(),
     queue.as_object(),
-    io_handler_block(handler),
+    io_handler_block(queue, handler),
   )
 }
 
@@ -319,7 +328,9 @@ pub fn dispatch_read(
   queue : DispatchQueue,
   handler : (DispatchData?, Int32) -> Unit,
 ) -> Unit {
-  let block = io_handler_block(fn(_done, data, err) { handler(data, err) })
+  let block = io_handler_block(queue, fn(_done, data, err) {
+    handler(data, err)
+  })
   objc2_dispatch_read_ffi(fd, length, queue.as_object(), block)
 }
 
@@ -332,6 +343,8 @@ pub fn dispatch_write(
   queue : DispatchQueue,
   handler : (DispatchData?, Int32) -> Unit,
 ) -> Unit {
-  let block = io_handler_block(fn(_done, data, err) { handler(data, err) })
+  let block = io_handler_block(queue, fn(_done, data, err) {
+    handler(data, err)
+  })
   objc2_dispatch_write_ffi(fd, data.as_object(), queue.as_object(), block)
 }

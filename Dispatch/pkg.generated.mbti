@@ -135,7 +135,9 @@ pub fn DispatchQueue::apply_auto(Int32, (Int32) -> Unit raise?) -> Unit raise?
 pub fn DispatchQueue::as_object(Self) -> @Objc2Runtime.Object
 pub fn DispatchQueue::async_background(() -> Unit) -> Unit
 pub fn DispatchQueue::async_block(Self, @Objc2Runtime.Block) -> Unit
+#deprecated
 pub fn DispatchQueue::async_global(qos? : DispatchQoS, () -> Unit) -> Unit
+pub fn DispatchQueue::async_global_any_thread(qos? : DispatchQoS, () -> Unit) -> Unit
 pub fn DispatchQueue::async_main(() -> Unit) -> Unit
 pub async fn DispatchQueue::barrier_async(Self) -> Unit
 pub fn DispatchQueue::barrier_async_block(Self, @Objc2Runtime.Block) -> Unit
@@ -168,6 +170,7 @@ pub fn[T] DispatchQueue::sync_main(() -> T raise?) -> T raise?
 pub fn[T, E : Error] DispatchQueue::sync_main_try(() -> T raise E) -> T raise E
 pub fn DispatchQueue::tap(Self, (Self) -> Unit) -> Self
 pub fn DispatchQueue::to_string(Self) -> String
+pub fn[T] DispatchQueue::with_block_affinity(Self, () -> T) -> T
 pub impl Eq for DispatchQueue
 pub impl Hash for DispatchQueue
 pub impl Show for DispatchQueue

@@ -4,10 +4,15 @@ test "DispatchSemaphore: timed wait expires, signal from another queue wakes wai
   assert_false(sem.wait_ms(10L))
   let q = @Dispatch.DispatchQueue::serial("com.objc2.semaphore")
   let ran = Ref(false)
+  // The Block runs on `q`'s worker while the main thread blocks in
+  // `sem.wait()`: it must be AnyThread. A default (MainOnly) void Block
+  // would hop back to the blocked main queue and deadlock.
   q.async_block(
-    @Objc2Runtime.block_void(fn() {
-      ran.val = true
-      ignore(sem.signal())
+    @Objc2Runtime.with_any_thread_block(fn() {
+      @Objc2Runtime.block_void(fn() {
+        ran.val = true
+        ignore(sem.signal())
+      })
     }).unwrap(),
   )
   // Blocks with the MoonBit lock released, so the block above can run.

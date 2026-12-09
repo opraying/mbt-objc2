@@ -191,12 +191,15 @@ pub fn FSEventWatcher::new(
   for p in paths {
     objc2_fsevents_paths_add_ffi(arr, p)
   }
+  // Delivered on `queue`: AnyThread unless it is the main queue.
   let block = match
-    @Objc2Runtime.block_id(fn(batch) {
-      match batch {
-        Some(b) => handler(fsevents_decode_batch(b))
-        None => ()
-      }
+    queue.with_block_affinity(fn() {
+      @Objc2Runtime.block_id(fn(batch) {
+        match batch {
+          Some(b) => handler(fsevents_decode_batch(b))
+          None => ()
+        }
+      })
     }) {
     Some(b) => b
     None => return None

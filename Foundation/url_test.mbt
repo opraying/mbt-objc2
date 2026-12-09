@@ -180,8 +180,12 @@ test "all_async 8 concurrent data_from_url_async + NSOperationQueue barrier" {
     let counter = Ref(0)
     let mut m = 0
     while m < 4 {
+      // Runs on an NSOperationQueue worker and is awaited by the barrier:
+      // AnyThread, or the MainOnly default would hop to main and race it.
       let blk = match
-        @Objc2Runtime.block_void(fn() { counter.val = counter.val + 1 }) {
+        @Objc2Runtime.with_any_thread_block(fn() {
+          @Objc2Runtime.block_void(fn() { counter.val = counter.val + 1 })
+        }) {
         Some(b) => b
         None => abort("block_void")
       }

@@ -399,11 +399,13 @@ test "memory: Blocks run and disposed on worker threads release their closures" 
     for _ in 0..<200 {
       let h = mem_second(marker)
       let b = need(
-        @Objc2Runtime.block_void(fn() {
-          // Worker thread, MoonBit lock held: allocate and drop ObjC objects.
-          ignore(h)
-          ignore(mem_new_nsobject())
-          hits.val = hits.val + 1
+        @Objc2Runtime.with_any_thread_block(fn() {
+          @Objc2Runtime.block_void(fn() {
+            // Worker thread, MoonBit lock held: allocate and drop ObjC objects.
+            ignore(h)
+            ignore(mem_new_nsobject())
+            hits.val = hits.val + 1
+          })
         }),
         "block",
       )

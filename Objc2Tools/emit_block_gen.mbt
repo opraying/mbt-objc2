@@ -651,6 +651,9 @@ const GEN_BLOCK_C_DECLS : String =
   #|double objc2_lane_f64(int32_t idx);
   #|int64_t objc2_lane_i64(int32_t idx);
   #|int32_t objc2_is_main_thread(void);
+  #|int32_t objc2_blk_is_any_thread(const void *blk);
+  #|void objc2_block_record_main_hop_tag(const char *tag);
+  #|void objc2_block_record_affinity_violation(const char *tag);
   #|void objc2_block_main_hop(void *block, void *pkt, void (*run)(void *block, void *pkt));
   #|void *objc2_hop_alloc(int64_t size);
   #|void objc2_hop_free(void *p);
@@ -666,9 +669,24 @@ const GEN_BLOCK_C_DECLS : String =
   #|#endif
 
 ///|
+fn gen_block_can_auto_hop(sh : GenShape) -> Bool {
+  if sh.main || sh.ret.c_ty != "void" || sh.stop || gen_shape_raises(sh) {
+    return false
+  }
+  for a in sh.args {
+    if a.hop == "x" {
+      return false
+    }
+  }
+  true
+}
+
+///|
 fn gen_block_c(sh : GenShape, sym : String) -> String {
-  // The main-queue variant wraps the inline invoke (`_call`).
-  let fname = if sh.main { "\{sym}_call" } else { "\{sym}_invoke" }
+  // Main-queue and auto-hopped void variants wrap the inline invoke (`_call`).
+  let auto_hop = gen_block_can_auto_hop(sh)
+  let needs_hop_wrapper = sh.main || auto_hop
+  let fname = if needs_hop_wrapper { "\{sym}_call" } else { "\{sym}_invoke" }
   let params : Array[String] = ["void *objc2_blk"]
   let call_tys : Array[String] = ["void *"]
   let call_args : Array[String] = ["objc2_cl"]
@@ -700,6 +718,25 @@ fn gen_block_c(sh : GenShape, sym : String) -> String {
   let stop_ref = sh.stop && sh.ret.c_ty != "void"
   let buf = StringBuilder()
   buf.write_string("static \{sh.ret.c_ty} \{fname}(\{params.join(", ")}) {\n")
+  if !needs_hop_wrapper {
+    // Non-hoppable MainOnly Block: check affinity BEFORE objc2_gil_enter() / incref!
+    if sh.ret.split is Some(_) {
+      buf.write_string(
+        "  if (__builtin_expect(objc2_is_main_thread() == 0, 0) && objc2_blk != 0 && !objc2_blk_is_any_thread(objc2_blk)) {\n" +
+        "    objc2_block_record_affinity_violation(\"\{sym}\");\n" +
+        "    \{sh.ret.c_ty} objc2_zero_ = {0};\n" +
+        "    return objc2_zero_;\n" +
+        "  }\n",
+      )
+    } else {
+      buf.write_string(
+        "  if (__builtin_expect(objc2_is_main_thread() == 0, 0) && objc2_blk != 0 && !objc2_blk_is_any_thread(objc2_blk)) {\n" +
+        "    objc2_block_record_affinity_violation(\"\{sym}\");\n" +
+        "    return\{early};\n" +
+        "  }\n",
+      )
+    }
+  }
   buf.write_string(
     "  int32_t objc2_gil_acq_ __attribute__((cleanup(objc2_gil_exit_ptr), unused)) = objc2_gil_enter();\n",
   )
@@ -759,8 +796,8 @@ fn gen_block_c(sh : GenShape, sym : String) -> String {
     buf.write_string("  return \{sh.ret.c_ret};\n")
   }
   buf.write_string("}\n\n")
-  if sh.main {
-    buf.write_string(gen_block_main_c(sh, sym))
+  if needs_hop_wrapper {
+    buf.write_string(gen_block_main_c(sh, sym, allow_any_thread=auto_hop))
   }
   buf.write_string(
     "static struct objc2_gen_block_desc \{sym}_desc = {\n  0, sizeof(struct objc2_gen_block), objc2_block_copy_helper,\n  objc2_block_dispose_helper,\n  \{gen_sig_literal(gen_block_signature(sh))}, 0,\n};\n\n",
@@ -776,7 +813,11 @@ fn gen_block_c(sh : GenShape, sym : String) -> String {
 /// `<sym>_call` directly; elsewhere it copies the arguments into a packet
 /// (pure C, no MoonBit lock) and `objc2_block_main_hop` runs `<sym>_run`
 /// on the main queue, which calls `<sym>_call` and releases the packet.
-fn gen_block_main_c(sh : GenShape, sym : String) -> String {
+fn gen_block_main_c(
+  sh : GenShape,
+  sym : String,
+  allow_any_thread~ : Bool = false,
+) -> String {
   let params : Array[String] = ["void *objc2_blk"]
   let fwd : Array[String] = ["objc2_blk"]
   let from_pkt : Array[String] = ["objc2_blk"]
@@ -820,9 +861,15 @@ fn gen_block_main_c(sh : GenShape, sym : String) -> String {
   buf.write_string(drops.to_string())
   buf.write_string("  objc2_hop_free(k);\n}\n\n")
   buf.write_string("static void \{sym}_invoke(\{params.join(", ")}) {\n")
+  let inline_cond = if allow_any_thread {
+    "objc2_is_main_thread() != 0 || (objc2_blk != 0 && objc2_blk_is_any_thread(objc2_blk) != 0)"
+  } else {
+    "objc2_is_main_thread() != 0"
+  }
   buf.write_string(
-    "  if (objc2_is_main_thread() != 0) {\n    \{sym}_call(\{fwd.join(", ")});\n    return;\n  }\n",
+    "  if (\{inline_cond}) {\n    \{sym}_call(\{fwd.join(", ")});\n    return;\n  }\n",
   )
+  buf.write_string("  objc2_block_record_main_hop_tag(\"\{sym}\");\n")
   buf.write_string(
     "  struct \{sym}_pkt *k = (struct \{sym}_pkt *)objc2_hop_alloc((int64_t)sizeof(struct \{sym}_pkt));\n",
   )

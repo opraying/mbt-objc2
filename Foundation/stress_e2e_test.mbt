@@ -56,7 +56,11 @@ test "stress: Scoped GIL multi-threaded contention and 0->N->0 transitions" {
     // Phase B: create a MoonBit Block (sources > base), hammer concurrently
     // from `threads` GCD workers AND the main thread simultaneously.
     let counter = Ref(0)
-    let blk = @Objc2Runtime.block_void(fn() { counter.val = counter.val + 1 }).unwrap()
+    // AnyThread: the workers run the closure themselves (a MainOnly Block
+    // would hop to main and acquire no GIL source).
+    let blk = @Objc2Runtime.with_any_thread_block(fn() {
+      @Objc2Runtime.block_void(fn() { counter.val = counter.val + 1 })
+    }).unwrap()
     assert_true(@Objc2Runtime.gil_source_count() > base_sources)
     let group = @Objc2Runtime.stress_dispatch_start(
       blk, threads, iters_per_thread,

@@ -73,9 +73,28 @@ test "NSProcessInfo processName" {
 test "NSOperationQueue add_operation_with_block" {
   let hits = Ref(0)
   let q = @Foundation.NSOperationQueue::new()
+  // The closure overload builds a MainOnly Block: off-main it hops to the main
+  // queue, which is blocked in wait_until_all_operations_are_finished.
   q.add_operation_with_block(fn() { hits.val = hits.val + 1 })
   q.wait_until_all_operations_are_finished()
+  for _ in 0..<100 {
+    if hits.val >= 1 {
+      break
+    }
+    @Objc2Runtime.pump_main_run_loop_ms(5)
+  }
   assert_eq(hits.val, 1)
+  // Work that must run on the operation queue is built AnyThread.
+  let on_worker = Ref(false)
+  q.add_operation_with_block_raw(
+    @Objc2Runtime.with_any_thread_block(fn() {
+      @Objc2Runtime.block_void(fn() {
+        on_worker.val = !@Objc2Runtime.is_main_thread()
+      })
+    }).unwrap(),
+  )
+  q.wait_until_all_operations_are_finished()
+  assert_true(on_worker.val)
 }
 
 ///|

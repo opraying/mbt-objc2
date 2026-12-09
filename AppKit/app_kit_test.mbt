@@ -264,8 +264,10 @@ test "MainThreadMarker synchronous UI covers and background thread obtain None" 
   let bg_queue = @Foundation.NSOperationQueue::new()
   let saw_none_off_main = Ref(false)
   let check_blk = need(
-    @Objc2Runtime.block_void(() => {
-      saw_none_off_main.val = @Objc2Runtime.MainThreadMarker::obtain() is None
+    @Objc2Runtime.with_any_thread_block(() => {
+      @Objc2Runtime.block_void(() => {
+        saw_none_off_main.val = @Objc2Runtime.MainThreadMarker::obtain() is None
+      })
     }),
     "check_blk",
   )
@@ -350,17 +352,21 @@ test "run_async_with_runloop + with_main_thread_ui_async offscreen NSWindow hier
       let computed_title = @Foundation.NSString::of(
         "objc2 Async AppKit Ready (4 panes)",
       )
+      // The worker Block runs MoonBit on an NSOperationQueue thread, so it
+      // must be AnyThread; a default (MainOnly) void Block hops to main.
       let bg_op = need(
-        @Objc2Runtime.block_void(() => {
-          worker_ran_off_main.val = !@Objc2Runtime.is_main_thread()
-          @Objc2Runtime.block_call_id(
-            main_ui_cb,
-            Some(computed_title.as_object()),
-          )
-          @Objc2Runtime.block_call_id(
-            bg_done_box.block_id(),
-            Some(computed_title.as_object()),
-          )
+        @Objc2Runtime.with_any_thread_block(() => {
+          @Objc2Runtime.block_void(() => {
+            worker_ran_off_main.val = !@Objc2Runtime.is_main_thread()
+            @Objc2Runtime.block_call_id(
+              main_ui_cb,
+              Some(computed_title.as_object()),
+            )
+            @Objc2Runtime.block_call_id(
+              bg_done_box.block_id(),
+              Some(computed_title.as_object()),
+            )
+          })
         }),
         "bg_op",
       )

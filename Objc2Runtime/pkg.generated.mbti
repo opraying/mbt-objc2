@@ -166,9 +166,19 @@ pub fn adopt_vminfoobjectarray(VmInfoObjectArray) -> VmInfoObjectArray?
 
 pub fn adopt_vouchermachmsgstate(VoucherMachMsgState) -> VoucherMachMsgState?
 
+pub fn affinity_abort_probe(Block) -> AffinityAbortProbe
+
+pub fn affinity_violation_count() -> Int64
+
+pub fn affinity_violation_reset() -> Unit
+
 pub async fn[X] all_async(ArrayView[async () -> X], max_concurrent? : Int32) -> Array[X]
 
 pub async fn[X] any_async(ArrayView[async () -> X], max_concurrent? : Int32, allow_failure? : Bool) -> X
+
+pub fn any_thread_registry_cap() -> Int64
+
+pub fn any_thread_registry_len() -> Int64
 
 pub fn[R] autoreleasepool(() -> R raise?) -> R raise?
 
@@ -449,6 +459,12 @@ pub fn lane_i64(Int32) -> Int64
 pub fn last_status() -> Int32
 
 pub fn load_framework(String) -> Bool
+
+pub fn main_hop_count() -> Int64
+
+pub fn main_hop_report() -> String
+
+pub fn main_hop_reset() -> Unit
 
 pub fn msg_send_block(Object, Sel) -> Block?
 
@@ -1356,6 +1372,8 @@ pub fn sel_null() -> Sel
 
 pub fn sel_register(Bytes) -> Sel
 
+pub fn set_affinity_abort(Bool) -> Unit
+
 pub fn[T : ObjCObject] set_associated_object(T, Ptr, Object?, AssociationPolicy) -> Unit
 
 pub fn set_lane_f64(Int32, Double) -> Unit
@@ -1366,9 +1384,21 @@ pub async fn sleep_ms(Int32) -> Unit noraise
 
 pub fn stash_nserror_failed(Object?, Bool) -> Unit
 
+pub fn stress_any_thread_registry(Block, threads? : Int32, iters~ : Int32, copies? : Int32) -> AnyThreadRegistryStress
+
+pub fn stress_block_closure_rc(Block) -> Int32
+
+pub fn stress_block_rc_done(Ptr) -> Bool
+
+pub fn stress_block_rc_start(Block, Int32, Int32) -> Ptr
+
+pub fn stress_block_rc_wait(Ptr) -> Unit
+
 pub fn stress_dispatch_start(Block, Int32, Int32) -> Ptr
 
 pub fn stress_dispatch_wait(Ptr) -> Unit
+
+pub fn stress_env_int64(String, Int64) -> Int64
 
 pub fn symbol_available(Bytes) -> Bool
 
@@ -1407,6 +1437,10 @@ pub fn try_msg_send_void(Object, Sel) -> Exception?
 pub fn utf8_bytes(String) -> Bytes
 
 pub fn utf8_to_string(Bytes) -> String
+
+pub fn[T] with_affinity_abort(Bool, () -> T raise?) -> T raise?
+
+pub fn[T] with_any_thread_block(() -> T) -> T
 
 pub async fn with_async_scope(async (AsyncScope) -> Unit) -> Unit
 
@@ -1524,6 +1558,23 @@ pub fn AclPermset::equal(Self, Self) -> Bool
 pub fn AclPermset::from_ptr(Ptr) -> Self
 pub fn AclPermset::not_equal(Self, Self) -> Bool
 pub impl Eq for AclPermset
+
+#derive(Eq, @debug.Debug)
+pub(all) enum AffinityAbortProbe {
+  Signaled(signal~ : Int32, stderr~ : String)
+  Exited(code~ : Int32, stderr~ : String)
+  ProbeFailed
+  Skipped
+}
+
+#derive(@debug.Debug)
+pub(all) struct AnyThreadRegistryStress {
+  max_cap : Int64
+  final_len : Int64
+  unregistered : Int64
+  probe_hits : Int64
+  probe_rounds : Int64
+}
 
 #derive(Eq, @debug.Debug)
 pub(all) enum ApplePlatform {

@@ -48,14 +48,18 @@ test "NSURLSessionDataDelegate hook: typed completion handler, background-thread
   assert_eq(seen_main, [true, true])
   // 2. From an NSOperationQueue worker thread (the GIL serialises it).
   let queue = @Foundation.NSOperationQueue::new()
-  queue.add_operation_with_block(fn() {
-    delegate.url_session_data_task_did_receive_response(
-      session,
-      task,
-      response,
-      fn(d) { got.push(d) },
-    )
-  })
+  queue.add_operation_with_block_raw(
+    @Objc2Runtime.with_any_thread_block(fn() {
+      @Objc2Runtime.block_void(fn() {
+        delegate.url_session_data_task_did_receive_response(
+          session,
+          task,
+          response,
+          fn(d) { got.push(d) },
+        )
+      })
+    }).unwrap(),
+  )
   let mut spins = 0
   while got.length() < 2 && spins < 1000 {
     @Objc2Runtime.pump_main_run_loop_ms(5)

@@ -22,9 +22,11 @@ test "thread: test_not_main_thread" {
   let q = @Foundation.NSOperationQueue::new()
   q.add_operation_with_block_raw(
     need(
-      @Objc2Runtime.block_void(fn() {
-        ran.val = true
-        res.val = @Foundation.NSThread::current_thread().is_main_thread()
+      @Objc2Runtime.with_any_thread_block(fn() {
+        @Objc2Runtime.block_void(fn() {
+          ran.val = true
+          res.val = @Foundation.NSThread::current_thread().is_main_thread()
+        })
       }),
       "block",
     ),

@@ -679,11 +679,13 @@ test "is_realtime_thread returns false on main and GCD threads, true under THREA
   // GCD global queue worker threads are not real-time threads either.
   let worker_rt = Ref(false)
   let worker_ran = Ref(0)
-  let blk = @Objc2Runtime.block_void(fn() {
-    if @Objc2Runtime.is_realtime_thread() {
-      worker_rt.val = true
-    }
-    worker_ran.val = worker_ran.val + 1
+  let blk = @Objc2Runtime.with_any_thread_block(fn() {
+    @Objc2Runtime.block_void(fn() {
+      if @Objc2Runtime.is_realtime_thread() {
+        worker_rt.val = true
+      }
+      worker_ran.val = worker_ran.val + 1
+    })
   }).unwrap()
   let group = @Objc2Runtime.stress_dispatch_start(blk, 2, 2)
   @Objc2Runtime.stress_dispatch_wait(group)
@@ -858,65 +860,70 @@ test "P0-15..P2-11: bg block pin, NSData zero-pool + catch, super null cls, _err
   // where closures perform ObjC sends (releasing GIL) must keep closures pinned.
   let bg_hits = Ref(0)
   let probe_str = @Objc2Runtime.nsstring_from_string("pin-probe")
-  let blk_bool = @Objc2Runtime.block_bool(fn(flag) {
-    if flag {
-      ignore(@Objc2Runtime.nsstring_to_string(probe_str))
-      bg_hits.val = bg_hits.val + 1
-    }
-  }).unwrap()
-  let blk_i64 = @Objc2Runtime.block_i64(fn(v) {
-    if v == 7L {
-      ignore(@Objc2Runtime.nsstring_to_string(probe_str))
-      bg_hits.val = bg_hits.val + 1
-    }
-  }).unwrap()
-  let blk_cmp = @Objc2Runtime.block_comparator(fn(a, b) {
-    ignore(a)
-    ignore(b)
-    ignore(@Objc2Runtime.nsstring_to_string(probe_str))
-    bg_hits.val = bg_hits.val + 1
-    0L
-  }).unwrap()
-  let blk_pred = @Objc2Runtime.block_predicate(fn(a) {
-    ignore(a)
-    ignore(@Objc2Runtime.nsstring_to_string(probe_str))
-    bg_hits.val = bg_hits.val + 1
-    true
-  }).unwrap()
-  let blk_id_bool = @Objc2Runtime.block_id_bool(fn(a, f) {
-    ignore(a)
-    if f {
-      ignore(@Objc2Runtime.nsstring_to_string(probe_str))
-      bg_hits.val = bg_hits.val + 1
-    }
-  }).unwrap()
-  let blk_stop = @Objc2Runtime.block_id_id_stop(fn(k, v) {
-    ignore(k)
-    ignore(v)
-    ignore(@Objc2Runtime.nsstring_to_string(probe_str))
-    bg_hits.val = bg_hits.val + 1
-    true
-  }).unwrap()
-  let driver = @Objc2Runtime.block_void(fn() {
-    @Objc2Runtime.block_call_bool(blk_bool, true)
-    @Objc2Runtime.block_call_i64(blk_i64, 7L)
-    ignore(
-      @Objc2Runtime.block_call_comparator(
-        blk_cmp,
-        Some(probe_str),
-        Some(probe_str),
-      ),
-    )
-    ignore(@Objc2Runtime.block_call_predicate(blk_pred, Some(probe_str)))
-    @Objc2Runtime.block_call_id_bool(blk_id_bool, Some(probe_str), true)
-    ignore(
-      @Objc2Runtime.block_call_id_id_stop(
-        blk_stop,
-        Some(probe_str),
-        Some(probe_str),
-      ),
-    )
-  }).unwrap()
+  let (blk_bool, blk_i64, blk_cmp, blk_pred, blk_id_bool, blk_stop, driver) = @Objc2Runtime.with_any_thread_block(fn() {
+      let blk_bool = @Objc2Runtime.block_bool(fn(flag) {
+        if flag {
+          ignore(@Objc2Runtime.nsstring_to_string(probe_str))
+          bg_hits.val = bg_hits.val + 1
+        }
+      }).unwrap()
+      let blk_i64 = @Objc2Runtime.block_i64(fn(v) {
+        if v == 7L {
+          ignore(@Objc2Runtime.nsstring_to_string(probe_str))
+          bg_hits.val = bg_hits.val + 1
+        }
+      }).unwrap()
+      let blk_cmp = @Objc2Runtime.block_comparator(fn(a, b) {
+        ignore(a)
+        ignore(b)
+        ignore(@Objc2Runtime.nsstring_to_string(probe_str))
+        bg_hits.val = bg_hits.val + 1
+        0L
+      }).unwrap()
+      let blk_pred = @Objc2Runtime.block_predicate(fn(a) {
+        ignore(a)
+        ignore(@Objc2Runtime.nsstring_to_string(probe_str))
+        bg_hits.val = bg_hits.val + 1
+        true
+      }).unwrap()
+      let blk_id_bool = @Objc2Runtime.block_id_bool(fn(a, f) {
+        ignore(a)
+        if f {
+          ignore(@Objc2Runtime.nsstring_to_string(probe_str))
+          bg_hits.val = bg_hits.val + 1
+        }
+      }).unwrap()
+      let blk_stop = @Objc2Runtime.block_id_id_stop(fn(k, v) {
+        ignore(k)
+        ignore(v)
+        ignore(@Objc2Runtime.nsstring_to_string(probe_str))
+        bg_hits.val = bg_hits.val + 1
+        true
+      }).unwrap()
+      let driver = @Objc2Runtime.block_void(fn() {
+        @Objc2Runtime.block_call_bool(blk_bool, true)
+        @Objc2Runtime.block_call_i64(blk_i64, 7L)
+        ignore(
+          @Objc2Runtime.block_call_comparator(
+            blk_cmp,
+            Some(probe_str),
+            Some(probe_str),
+          ),
+        )
+        ignore(@Objc2Runtime.block_call_predicate(blk_pred, Some(probe_str)))
+        @Objc2Runtime.block_call_id_bool(blk_id_bool, Some(probe_str), true)
+        ignore(
+          @Objc2Runtime.block_call_id_id_stop(
+            blk_stop,
+            Some(probe_str),
+            Some(probe_str),
+          ),
+        )
+      }).unwrap()
+      (blk_bool, blk_i64, blk_cmp, blk_pred, blk_id_bool, blk_stop, driver)
+    },
+  )
+  ignore((blk_bool, blk_i64, blk_cmp, blk_pred, blk_id_bool, blk_stop))
   let grp = @Objc2Runtime.stress_dispatch_start(driver, 2, 2)
   @Objc2Runtime.stress_dispatch_wait(grp)
   assert_eq(bg_hits.val, 24)
@@ -1071,4 +1078,195 @@ test "RT-P1-2 & RT-P2-1 & GATE-4: deferred block/CF/fast_enum finalizers, C-stri
   @Objc2Runtime.pump_main_run_loop_ms(20)
   assert_eq(block_drops.val, 32)
   assert_true(waker_fires.val >= 1)
+}
+
+///|
+test "§23.4 R7: MainOnly void Block invoked on background GCD hops to main thread with 0 foreign entries" {
+  let ran_on_main = Ref(0)
+  @Objc2Runtime.main_hop_reset()
+  @Objc2Runtime.foreign_entry_reset()
+  @Objc2Runtime.affinity_violation_reset()
+  // Default MainOnly void Block (NOT wrapped in with_any_thread_block)
+  let main_only_blk = @Objc2Runtime.block_void(fn() {
+    if @Objc2Runtime.is_main_thread() {
+      ran_on_main.val += 1
+    }
+  }).unwrap()
+  let grp = @Objc2Runtime.stress_dispatch_start(main_only_blk, 2, 4)
+  @Objc2Runtime.stress_dispatch_wait(grp)
+  // Pump main runloop so all 8 hopped invocations drain on the main queue
+  for _ in 0..<50 {
+    if ran_on_main.val >= 8 {
+      break
+    }
+    @Objc2Runtime.pump_main_run_loop_ms(10)
+  }
+  assert_eq(ran_on_main.val, 8)
+  assert_eq(@Objc2Runtime.main_hop_count(), 8L)
+  assert_eq(@Objc2Runtime.foreign_entry_count(), 0L)
+  assert_eq(@Objc2Runtime.affinity_violation_count(), 0L)
+}
+
+///|
+test "§23.4 R7: MainOnly non-hoppable ret_id Block on background GCD returns nil and increments violation count" {
+  @Objc2Runtime.with_affinity_abort(false, fn() raise {
+    @Objc2Runtime.affinity_violation_reset()
+    defer @Objc2Runtime.affinity_violation_reset()
+    let ran = Ref(false)
+    let got_some = Ref(false)
+    let main_only_ret = @Objc2Runtime.block_ret_id(fn() {
+      ran.val = true
+      Some(@Objc2Runtime.nsstring_from_string("should-not-run"))
+    }).unwrap()
+    let caller = @Objc2Runtime.with_any_thread_block(fn() {
+      @Objc2Runtime.block_void(fn() {
+        let r = @Objc2Runtime.block_call_ret_id(main_only_ret)
+        if r is Some(_) {
+          got_some.val = true
+        }
+      })
+    }).unwrap()
+    let grp = @Objc2Runtime.stress_dispatch_start(caller, 1, 1)
+    @Objc2Runtime.stress_dispatch_wait(grp)
+    assert_false(ran.val)
+    assert_false(got_some.val)
+    assert_eq(@Objc2Runtime.affinity_violation_count(), 1L)
+  })
+}
+
+///|
+fn run_any_thread_registry_churn(hits : Ref[Int32]) -> Unit {
+  let driver = @Objc2Runtime.with_any_thread_block(fn() {
+    @Objc2Runtime.block_void(fn() {
+      // Background-created block auto-registers in any_thread table and unregisters on dispose
+      let inner = @Objc2Runtime.block_void(fn() { hits.val += 1 }).unwrap()
+      @Objc2Runtime.block_call_void(inner)
+    })
+  }).unwrap()
+  let grp = @Objc2Runtime.stress_dispatch_start(driver, 4, 250)
+  @Objc2Runtime.stress_dispatch_wait(grp)
+}
+
+///|
+test "§23.4 R7: any_thread Block registry churn returns to len==0 with bounded cap" {
+  let baseline_len = @Objc2Runtime.any_thread_registry_len()
+  let hits = Ref(0)
+  run_any_thread_registry_churn(hits)
+  // Drain deferred block releases on main thread so driver & all inner blocks unregister
+  @Objc2Runtime.drain_deferred_releases()
+  @Objc2Runtime.pump_main_run_loop_ms(20)
+  @Objc2Runtime.drain_deferred_releases()
+  assert_eq(hits.val, 1000)
+  assert_eq(@Objc2Runtime.any_thread_registry_len(), baseline_len)
+  // Registry capacity stays bounded (tombstones trigger in-place rehash, no unbounded growth)
+  assert_true(@Objc2Runtime.any_thread_registry_cap() <= 1024L)
+}
+
+///|
+test "§26: MainOnly void Block hopped then owner disposed before main runs safely skips side effects" {
+  let alive = Ref(true)
+  let side_effects = Ref(0)
+  let ran = Ref(0)
+  let blk = @Objc2Runtime.block_void(fn() {
+    ran.val += 1
+    if alive.val {
+      side_effects.val += 1
+    }
+  }).unwrap()
+  let grp = @Objc2Runtime.stress_dispatch_start(blk, 1, 4)
+  @Objc2Runtime.stress_dispatch_wait(grp)
+  // Owner disposes BEFORE main runloop drains the hopped callbacks
+  alive.val = false
+  for _ in 0..<50 {
+    if ran.val >= 4 {
+      break
+    }
+    @Objc2Runtime.pump_main_run_loop_ms(10)
+  }
+  assert_eq(ran.val, 4)
+  assert_eq(side_effects.val, 0)
+}
+
+///|
+test "§23 Step 3: MainOnly Block and MainLoopWaker acquire 0 GIL sources" {
+  let before = @Objc2Runtime.gil_source_count()
+  let blk = @Objc2Runtime.block_void(fn() { () }).unwrap()
+  let waker = @Objc2Runtime.MainLoopWaker::new(fn() { () })
+  defer waker.close()
+  assert_eq(@Objc2Runtime.gil_source_count(), before)
+  ignore(blk)
+  // Explicit any_thread Block DOES increment gil_source_count by +1
+  let any_blk = @Objc2Runtime.with_any_thread_block(fn() {
+    @Objc2Runtime.block_void(fn() { () }).unwrap()
+  })
+  assert_eq(@Objc2Runtime.gil_source_count(), before + 1L)
+  ignore(any_blk)
+}
+
+///|
+test "§25.3 #1: OBJC2_AFFINITY_ABORT=1 child aborts with SIGABRT and names the tag on stderr" {
+  @Objc2Runtime.affinity_violation_reset()
+  let ran = Ref(false)
+  let main_only_ret = @Objc2Runtime.block_ret_id(fn() {
+    ran.val = true
+    None
+  }).unwrap()
+  match @Objc2Runtime.affinity_abort_probe(main_only_ret) {
+    Signaled(signal~, stderr~) => {
+      assert_eq(signal, 6) // SIGABRT
+      assert_true(stderr.contains("objc2: fatal: MainOnly Block/IMP"))
+      assert_true(stderr.contains("'objc2_block_invoke_ret_id'"))
+    }
+    Exited(code~, stderr~) =>
+      fail("child exited \{code} without aborting: \{stderr}")
+    ProbeFailed => fail("affinity_abort_probe: fork/pipe failed")
+    // ThreadSanitizer builds cannot start threads after a multi-threaded fork.
+    Skipped => ()
+  }
+  // The violation happened in the child only.
+  assert_false(ran.val)
+  assert_eq(@Objc2Runtime.affinity_violation_count(), 0L)
+}
+
+///|
+test "§25.3 #2 (smoke): background-copied Blocks register, release to len==0, bounded cap" {
+  let baseline = @Objc2Runtime.any_thread_registry_len()
+  let hits = Ref(0)
+  let tmpl = @Objc2Runtime.block_void(fn() { hits.val += 1 }).unwrap()
+  let r = @Objc2Runtime.stress_any_thread_registry(
+    tmpl,
+    threads=4,
+    iters=2000,
+    copies=2,
+  )
+  assert_eq(r.unregistered, 0L)
+  assert_eq(r.final_len, baseline)
+  assert_eq(@Objc2Runtime.any_thread_registry_len(), baseline)
+  // Live entries never exceed the hand-off rings (4 x 1024 + in flight), and
+  // the table grows only while len * 4 >= cap: capacity is bounded by the live
+  // set, not by the iteration count.
+  assert_true(r.max_cap <= 65536L)
+  assert_eq(hits.val, 0)
+}
+
+///|
+test "§25.3 #3 (smoke): MainOnly Block copied/released off-main keeps its closure refcount" {
+  // Capture state so the closure is a heap object (not a static constant).
+  let count = Ref(0)
+  let tmpl = @Objc2Runtime.block_void(fn() { count.val += 1 }).unwrap()
+  let rc0 = @Objc2Runtime.stress_block_closure_rc(tmpl)
+  assert_true(rc0 > 0)
+  let h = @Objc2Runtime.stress_block_rc_start(tmpl, 4, 5000)
+  // The main thread keeps running MoonBit (allocating) while workers churn.
+  let acc : Array[String] = []
+  while !@Objc2Runtime.stress_block_rc_done(h) {
+    acc.push("x\{acc.length()}")
+    if acc.length() > 4096 {
+      acc.clear()
+    }
+  }
+  @Objc2Runtime.stress_block_rc_wait(h)
+  @Objc2Runtime.drain_deferred_releases()
+  assert_eq(@Objc2Runtime.stress_block_closure_rc(tmpl), rc0)
+  assert_eq(count.val, 0)
 }

@@ -123,14 +123,37 @@ pub struct DispatchSource {
   priv activated : Ref[Bool]
   priv suspends : Ref[Int32]
   priv cancelled : Ref[Bool]
+  /// Handlers target the main queue: keep them MainOnly. Otherwise they are
+  /// built AnyThread (they run on a GCD worker).
+  priv on_main : Bool
 }
 
 ///|
 fn DispatchSource::wrap(
   obj : @Objc2Runtime.Object,
   fd : Int32,
+  on_main~ : Bool = false,
 ) -> DispatchSource {
-  { obj, fd, activated: Ref(false), suspends: Ref(0), cancelled: Ref(false), }
+  {
+    obj,
+    fd,
+    activated: Ref(false),
+    suspends: Ref(0),
+    cancelled: Ref(false),
+    on_main,
+  }
+}
+
+///|
+fn[T] DispatchSource::handler_block(
+  self : DispatchSource,
+  create : () -> T,
+) -> T {
+  if self.on_main {
+    create()
+  } else {
+    @Objc2Runtime.with_any_thread_block(create)
+  }
 }
 
 ///|
@@ -217,7 +240,7 @@ pub fn DispatchSource::timer(
     leeway_ns,
   )
   let src = match @Objc2Runtime.adopt_object(raw) {
-    Some(o) => DispatchSource::wrap(o, -1)
+    Some(o) => DispatchSource::wrap(o, -1, on_main=queue.is_main_queue())
     None => abort("dispatch_source_create(TIMER) returned NULL")
   }
   src.set_event_handler(handler)
@@ -243,7 +266,7 @@ pub fn DispatchSource::vnode(
       None
     }
     Some(o) => {
-      let src = DispatchSource::wrap(o, fd)
+      let src = DispatchSource::wrap(o, fd, on_main=queue.is_main_queue())
       // The closure captures `src`; `cancel()` releases it (and the cycle).
       src.set_event_handler(fn() { handler(src.data()) })
       Some(src)
@@ -275,7 +298,7 @@ pub fn DispatchSource::set_event_handler(
   self : DispatchSource,
   handler : () -> Unit,
 ) -> Unit {
-  match @Objc2Runtime.block_void(handler) {
+  match self.handler_block(fn() { @Objc2Runtime.block_void(handler) }) {
     Some(b) => objc2_dispatch_source_set_event_handler_ffi(self.obj, b)
     None => abort("block_void returned None")
   }
@@ -288,7 +311,8 @@ pub fn DispatchSource::set_cancel_handler(
   self : DispatchSource,
   handler : () -> Unit,
 ) -> Unit {
-  let block = match @Objc2Runtime.block_void(handler) {
+  let block = match
+    self.handler_block(fn() { @Objc2Runtime.block_void(handler) }) {
     Some(b) => b
     None => abort("block_void returned None")
   }

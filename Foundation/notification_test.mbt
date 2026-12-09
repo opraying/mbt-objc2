@@ -44,18 +44,20 @@ test "NSNotificationCenter notifications AsyncStream burst from background NSOpe
 
     let q = @Foundation.NSOperationQueue::new()
     let post_blk = need(
-      @Objc2Runtime.block_void(fn() {
-        let bg_center = @Foundation.NSNotificationCenter::default()
-        let payloads = ["msg-0", "msg-1", "msg-2", "msg-3", "msg-4"]
-        let mut k = 0
-        while k < 5 {
-          let sender = @Foundation.NSString::of(payloads[k])
-          bg_center.post_name(
-            "com.objc2.test.AsyncStreamBurst",
-            Some(sender.as_nsobject()),
-          )
-          k = k + 1
-        }
+      @Objc2Runtime.with_any_thread_block(fn() {
+        @Objc2Runtime.block_void(fn() {
+          let bg_center = @Foundation.NSNotificationCenter::default()
+          let payloads = ["msg-0", "msg-1", "msg-2", "msg-3", "msg-4"]
+          let mut k = 0
+          while k < 5 {
+            let sender = @Foundation.NSString::of(payloads[k])
+            bg_center.post_name(
+              "com.objc2.test.AsyncStreamBurst",
+              Some(sender.as_nsobject()),
+            )
+            k = k + 1
+          }
+        })
       }),
       "post_blk",
     )

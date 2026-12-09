@@ -835,13 +835,45 @@ static void objc2_ct_mixed_worker(void *ctx) {
       CFRelease(attr);
       if (fs != NULL) {
         double mw = job->max_widths[i];
-        CGFloat cw = (isfinite(mw) && mw > 0.0) ? (CGFloat)mw : (CGFloat)1.0e7;
+        int mw_valid = isfinite(mw) && mw > 0.0;
+        CGFloat cw = mw_valid ? (CGFloat)mw : (CGFloat)1.0e7;
         CFRange fit = CFRangeMake(0, 0);
         CGSize sz = CTFramesetterSuggestFrameSizeWithConstraints(
             fs, CFRangeMake(0, 0), NULL, CGSizeMake(cw, (CGFloat)1.0e7), &fit);
+        double out_w = (double)sz.width;
+        double out_h = (double)sz.height;
+        CGFloat path_w =
+            mw_valid ? cw : (CGFloat)ceil((double)sz.width) + 2.0;
+        CGFloat path_h = (CGFloat)ceil((double)sz.height) + 4.0;
+        if (!isfinite((double)path_w) || path_w < 1.0) path_w = 1.0;
+        if (!isfinite((double)path_h) || path_h < 1.0) path_h = 1.0;
+        CGPathRef path =
+            CGPathCreateWithRect(CGRectMake(0.0, 0.0, path_w, path_h), NULL);
+        CTFrameRef frame = path != NULL ? CTFramesetterCreateFrame(
+                                              fs, CFRangeMake(0, 0), path, NULL)
+                                        : NULL;
+        if (frame != NULL) {
+          CFArrayRef lines = CTFrameGetLines(frame);
+          CFIndex total_lines = lines != NULL ? CFArrayGetCount(lines) : 0;
+          if (total_lines > 0) {
+            double max_lw = 0.0;
+            double sum_h = 0.0;
+            for (CFIndex li = 0; li < total_lines; li++) {
+              CTLineRef line = (CTLineRef)CFArrayGetValueAtIndex(lines, li);
+              CGFloat la = 0.0, ld = 0.0, ll = 0.0;
+              double lw = CTLineGetTypographicBounds(line, &la, &ld, &ll);
+              if (lw > max_lw) max_lw = lw;
+              sum_h += (double)la + (double)ld + (double)ll;
+            }
+            out_w = max_lw;
+            out_h = sum_h;
+          }
+          CFRelease(frame);
+        }
+        if (path != NULL) CGPathRelease(path);
         CFRelease(fs);
-        dst[0] = (double)sz.width;
-        dst[1] = (double)sz.height;
+        dst[0] = out_w;
+        dst[1] = out_h;
       }
     }
   }

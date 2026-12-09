@@ -255,6 +255,8 @@ void objc2_gil_restore_ptr(int32_t *token) {
 }
 
 static _Atomic int64_t g_objc2_foreign_entries = 0;
+static _Atomic int64_t g_objc2_affinity_violations = 0;
+static _Atomic int64_t g_objc2_main_hops = 0;
 
 int64_t objc2_foreign_entry_count(void) {
   return atomic_load_explicit(&g_objc2_foreign_entries, memory_order_relaxed);
@@ -262,6 +264,293 @@ int64_t objc2_foreign_entry_count(void) {
 
 void objc2_foreign_entry_reset(void) {
   atomic_store_explicit(&g_objc2_foreign_entries, 0, memory_order_relaxed);
+}
+
+int64_t objc2_affinity_violation_count(void) {
+  return atomic_load_explicit(&g_objc2_affinity_violations, memory_order_relaxed);
+}
+
+void objc2_affinity_violation_reset(void) {
+  atomic_store_explicit(&g_objc2_affinity_violations, 0, memory_order_relaxed);
+}
+
+int64_t objc2_main_hop_count(void) {
+  return atomic_load_explicit(&g_objc2_main_hops, memory_order_relaxed);
+}
+
+#define OBJC2_HOP_TAG_SLOTS 64
+typedef struct {
+  const char *tag;
+  int64_t count;
+} objc2_hop_tag_entry_t;
+static pthread_mutex_t g_objc2_hop_tags_mu = PTHREAD_MUTEX_INITIALIZER;
+static objc2_hop_tag_entry_t g_objc2_hop_tags[OBJC2_HOP_TAG_SLOTS];
+static int32_t g_objc2_hop_tags_len = 0;
+
+void objc2_main_hop_reset(void) {
+  atomic_store_explicit(&g_objc2_main_hops, 0, memory_order_relaxed);
+  pthread_mutex_lock(&g_objc2_hop_tags_mu);
+  g_objc2_hop_tags_len = 0;
+  pthread_mutex_unlock(&g_objc2_hop_tags_mu);
+}
+
+void objc2_block_record_main_hop_tag(const char *tag) {
+  atomic_fetch_add_explicit(&g_objc2_main_hops, 1, memory_order_relaxed);
+  const char *t = (tag != NULL && tag[0] != '\0') ? tag : "<unknown>";
+  pthread_mutex_lock(&g_objc2_hop_tags_mu);
+  for (int32_t i = 0; i < g_objc2_hop_tags_len; i++) {
+    if (g_objc2_hop_tags[i].tag == t ||
+        strcmp(g_objc2_hop_tags[i].tag, t) == 0) {
+      g_objc2_hop_tags[i].count += 1;
+      pthread_mutex_unlock(&g_objc2_hop_tags_mu);
+      return;
+    }
+  }
+  if (g_objc2_hop_tags_len < OBJC2_HOP_TAG_SLOTS) {
+    g_objc2_hop_tags[g_objc2_hop_tags_len].tag = t;
+    g_objc2_hop_tags[g_objc2_hop_tags_len].count = 1;
+    g_objc2_hop_tags_len++;
+  }
+  pthread_mutex_unlock(&g_objc2_hop_tags_mu);
+}
+
+void objc2_block_record_main_hop(void) {
+  objc2_block_record_main_hop_tag("<anon>");
+}
+
+void *objc2_main_hop_report_utf8(void) {
+  char buf[2048];
+  size_t pos = 0;
+  buf[0] = '\0';
+  pthread_mutex_lock(&g_objc2_hop_tags_mu);
+  for (int32_t i = 0; i < g_objc2_hop_tags_len; i++) {
+    int n = snprintf(buf + pos, sizeof(buf) - pos, "%s%s=%lld",
+                     (i > 0) ? "," : "", g_objc2_hop_tags[i].tag,
+                     (long long)g_objc2_hop_tags[i].count);
+    if (n <= 0 || (size_t)n >= sizeof(buf) - pos) {
+      pos = sizeof(buf) - 1;
+      break;
+    }
+    pos += (size_t)n;
+  }
+  pthread_mutex_unlock(&g_objc2_hop_tags_mu);
+  return objc2_cstr_to_bytes(buf);
+}
+
+static _Atomic int32_t g_objc2_affinity_abort = -1;
+
+int32_t objc2_set_affinity_abort(int32_t enabled) {
+  return atomic_exchange_explicit(&g_objc2_affinity_abort, enabled ? 1 : 0,
+                                  memory_order_acq_rel);
+}
+
+void objc2_restore_affinity_abort(int32_t prev_raw) {
+  atomic_store_explicit(&g_objc2_affinity_abort, prev_raw,
+                        memory_order_release);
+}
+
+static inline int objc2_should_affinity_abort(void) {
+  int32_t v = atomic_load_explicit(&g_objc2_affinity_abort, memory_order_acquire);
+  if (v >= 0) return v != 0;
+  const char *env = getenv("OBJC2_AFFINITY_ABORT");
+  int enabled = (env != NULL && env[0] != '\0' && env[0] != '0') ? 1 : 0;
+  atomic_store_explicit(&g_objc2_affinity_abort, enabled, memory_order_release);
+  return enabled;
+}
+
+void objc2_block_record_affinity_violation(const char *tag) {
+  int64_t n = atomic_fetch_add_explicit(&g_objc2_affinity_violations, 1,
+                                        memory_order_relaxed) + 1;
+  if (objc2_should_affinity_abort()) {
+    fprintf(stderr,
+            "objc2: fatal: MainOnly Block/IMP '%s' invoked on non-main thread "
+            "with non-hoppable return/out-pointer signature\n",
+            tag ? tag : "<unknown>");
+    abort();
+  }
+  if (n <= 8) {
+    fprintf(stderr,
+            "objc2: warn: MainOnly Block/IMP '%s' invoked on non-main thread "
+            "(violation #%lld; set OBJC2_AFFINITY_ABORT=1 to abort)\n",
+            tag ? tag : "<unknown>", (long long)n);
+  }
+}
+
+/* --- §23 P3d `any_thread` Block pointer registry -------------------------
+ * Default Blocks are MainOnly and NEVER enter this table. Only explicit
+ * `any_thread` Blocks register here (mutex-protected open-addressing set).
+ * Zero overhead on the main-thread fast path: `objc2_blk_is_any_thread` is
+ * only called when `pthread_main_np() == 0`. */
+static pthread_mutex_t g_any_thread_blks_mu = PTHREAD_MUTEX_INITIALIZER;
+static const void **g_any_thread_blks = NULL;
+static size_t g_any_thread_blks_cap = 0;
+static size_t g_any_thread_blks_len = 0;
+static _Atomic size_t g_any_thread_blks_len_atomic = 0;
+static size_t g_any_thread_blks_tomb = 0;
+static _Thread_local int32_t g_objc2_next_blk_any_thread = 0;
+
+#define OBJC2_ANY_BLK_TOMB ((const void *)(uintptr_t)1)
+
+static inline size_t objc2_ptr_hash(const void *p) {
+  uintptr_t x = (uintptr_t)p;
+  x ^= x >> 16;
+  x *= (uintptr_t)0x45d9f3bu;
+  x ^= x >> 16;
+  return (size_t)x;
+}
+
+static void objc2_any_blk_rehash_locked(size_t new_cap) {
+  const void **nt = (const void **)calloc(new_cap, sizeof(const void *));
+  if (nt == NULL) {
+    fprintf(stderr, "objc2: warn: any_thread_blks rehash(%zu) calloc failed\n",
+            new_cap);
+    return;
+  }
+  size_t mask = new_cap - 1;
+  if (g_any_thread_blks != NULL) {
+    for (size_t i = 0; i < g_any_thread_blks_cap; i++) {
+      const void *k = g_any_thread_blks[i];
+      if (k != NULL && k != OBJC2_ANY_BLK_TOMB) {
+        size_t idx = objc2_ptr_hash(k) & mask;
+        while (nt[idx] != NULL) idx = (idx + 1) & mask;
+        nt[idx] = k;
+      }
+    }
+    free(g_any_thread_blks);
+  }
+  g_any_thread_blks = nt;
+  g_any_thread_blks_cap = new_cap;
+  g_any_thread_blks_tomb = 0;
+}
+
+static void objc2_any_thread_blk_add(const void *blk) {
+  if (blk == NULL || blk == OBJC2_ANY_BLK_TOMB) return;
+  pthread_mutex_lock(&g_any_thread_blks_mu);
+  if (g_any_thread_blks_cap == 0) {
+    objc2_any_blk_rehash_locked(32);
+  } else if ((g_any_thread_blks_len + g_any_thread_blks_tomb + 1) * 2 >=
+             g_any_thread_blks_cap) {
+    size_t next_cap = (g_any_thread_blks_len * 4 >= g_any_thread_blks_cap)
+                          ? g_any_thread_blks_cap * 2
+                          : g_any_thread_blks_cap;
+    objc2_any_blk_rehash_locked(next_cap);
+  }
+  if (g_any_thread_blks_cap > 0) {
+    size_t mask = g_any_thread_blks_cap - 1;
+    size_t idx = objc2_ptr_hash(blk) & mask;
+    size_t first_tomb = (size_t)-1;
+    for (size_t probes = 0; probes < g_any_thread_blks_cap; probes++) {
+      const void *cur = g_any_thread_blks[idx];
+      if (cur == blk) {
+        pthread_mutex_unlock(&g_any_thread_blks_mu);
+        return;
+      }
+      if (cur == NULL) {
+        size_t dst = (first_tomb != (size_t)-1) ? first_tomb : idx;
+        if (first_tomb != (size_t)-1) g_any_thread_blks_tomb--;
+        g_any_thread_blks[dst] = blk;
+        g_any_thread_blks_len++;
+        atomic_store_explicit(&g_any_thread_blks_len_atomic,
+                              g_any_thread_blks_len, memory_order_relaxed);
+        pthread_mutex_unlock(&g_any_thread_blks_mu);
+        return;
+      }
+      if (cur == OBJC2_ANY_BLK_TOMB && first_tomb == (size_t)-1) {
+        first_tomb = idx;
+      }
+      idx = (idx + 1) & mask;
+    }
+    if (first_tomb != (size_t)-1) {
+      g_any_thread_blks_tomb--;
+      g_any_thread_blks[first_tomb] = blk;
+      g_any_thread_blks_len++;
+      atomic_store_explicit(&g_any_thread_blks_len_atomic,
+                            g_any_thread_blks_len, memory_order_relaxed);
+    }
+  }
+  pthread_mutex_unlock(&g_any_thread_blks_mu);
+}
+
+static int32_t objc2_any_thread_blk_take(const void *blk) {
+  if (blk == NULL || blk == OBJC2_ANY_BLK_TOMB) return 0;
+  /* Lock-free fast path when no any_thread blocks are live. */
+  if (atomic_load_explicit(&g_any_thread_blks_len_atomic,
+                           memory_order_relaxed) == 0) {
+    return 0;
+  }
+  pthread_mutex_lock(&g_any_thread_blks_mu);
+  if (g_any_thread_blks_len == 0 || g_any_thread_blks_cap == 0) {
+    pthread_mutex_unlock(&g_any_thread_blks_mu);
+    return 0;
+  }
+  size_t mask = g_any_thread_blks_cap - 1;
+  size_t idx = objc2_ptr_hash(blk) & mask;
+  for (size_t probes = 0; probes < g_any_thread_blks_cap; probes++) {
+    const void *cur = g_any_thread_blks[idx];
+    if (cur == NULL) {
+      pthread_mutex_unlock(&g_any_thread_blks_mu);
+      return 0;
+    }
+    if (cur == blk) {
+      g_any_thread_blks[idx] = OBJC2_ANY_BLK_TOMB;
+      g_any_thread_blks_len--;
+      atomic_store_explicit(&g_any_thread_blks_len_atomic,
+                            g_any_thread_blks_len, memory_order_relaxed);
+      g_any_thread_blks_tomb++;
+      pthread_mutex_unlock(&g_any_thread_blks_mu);
+      return 1;
+    }
+    idx = (idx + 1) & mask;
+  }
+  pthread_mutex_unlock(&g_any_thread_blks_mu);
+  return 0;
+}
+
+int32_t objc2_block_set_next_any_thread(int32_t enabled) {
+  int32_t prev = g_objc2_next_blk_any_thread;
+  g_objc2_next_blk_any_thread = enabled ? 1 : 0;
+  return prev;
+}
+
+int32_t objc2_blk_is_any_thread(const void *blk) {
+  if (blk == NULL || blk == OBJC2_ANY_BLK_TOMB) return 0;
+  if (atomic_load_explicit(&g_any_thread_blks_len_atomic,
+                           memory_order_relaxed) == 0) {
+    return 0;
+  }
+  pthread_mutex_lock(&g_any_thread_blks_mu);
+  if (g_any_thread_blks_len == 0 || g_any_thread_blks_cap == 0) {
+    pthread_mutex_unlock(&g_any_thread_blks_mu);
+    return 0;
+  }
+  size_t mask = g_any_thread_blks_cap - 1;
+  size_t idx = objc2_ptr_hash(blk) & mask;
+  for (size_t probes = 0; probes < g_any_thread_blks_cap; probes++) {
+    const void *cur = g_any_thread_blks[idx];
+    if (cur == NULL) {
+      pthread_mutex_unlock(&g_any_thread_blks_mu);
+      return 0;
+    }
+    if (cur == blk) {
+      pthread_mutex_unlock(&g_any_thread_blks_mu);
+      return 1;
+    }
+    idx = (idx + 1) & mask;
+  }
+  pthread_mutex_unlock(&g_any_thread_blks_mu);
+  return 0;
+}
+
+int64_t objc2_any_thread_registry_len(void) {
+  return (int64_t)atomic_load_explicit(&g_any_thread_blks_len_atomic,
+                                       memory_order_acquire);
+}
+
+int64_t objc2_any_thread_registry_cap(void) {
+  pthread_mutex_lock(&g_any_thread_blks_mu);
+  int64_t cap = (int64_t)g_any_thread_blks_cap;
+  pthread_mutex_unlock(&g_any_thread_blks_mu);
+  return cap;
 }
 
 typedef struct {
@@ -487,14 +776,12 @@ void objc2_callback_box_acquire(void *box) {
   OBJC2_GIL_HOLD_SCOPE;
   if (box != NULL) {
     moonbit_incref(box);
-    objc2_gil_source_acquire();
   }
 }
 
 void objc2_callback_box_release(void *box) {
   if (box != NULL) {
     objc2_release_mbt_ptr(box);
-    objc2_gil_source_release();
   }
 }
 
@@ -1073,12 +1360,26 @@ static void objc2_dealloc_obs_dealloc(id self, SEL _cmd) {
   if (b != NULL) {
     objc2_dealloc_invoke_fn inv = *inv_slot;
     if (inv != NULL) {
-      OBJC2_GIL_HOLD_SCOPE;
-      moonbit_incref(b);
-      inv(b);
-      moonbit_decref(b);
+      if (pthread_main_np() == 0) {
+        /* R2: dealloc on background thread hops callback + release to main queue. */
+        objc2_block_record_main_hop_tag("objc2_dealloc_obs_dealloc");
+        dispatch_async(dispatch_get_main_queue(), ^{
+          OBJC2_GIL_HOLD_SCOPE;
+          moonbit_incref(b);
+          inv(b);
+          moonbit_decref(b);
+          objc2_callback_box_release(b);
+        });
+      } else {
+        OBJC2_GIL_HOLD_SCOPE;
+        moonbit_incref(b);
+        inv(b);
+        moonbit_decref(b);
+        objc2_callback_box_release(b);
+      }
+    } else {
+      objc2_callback_box_release(b);
     }
-    objc2_callback_box_release(b);
   }
   struct objc_super sup = {self, [NSObject class]};
   ((void (*)(struct objc_super *, SEL))objc_msgSendSuper)(&sup, _cmd);
@@ -2289,7 +2590,10 @@ void objc2_block_copy_helper(void *dst, void *src) {
   void *c = __atomic_load_n(&d->closure, __ATOMIC_ACQUIRE);
   if (c != NULL) {
     moonbit_incref(c);
-    objc2_gil_source_acquire();
+    if (g_objc2_next_blk_any_thread != 0 || pthread_main_np() == 0) {
+      objc2_any_thread_blk_add(d);
+      objc2_gil_source_acquire();
+    }
   }
   __atomic_store_n(&d->closure, c, __ATOMIC_RELEASE);
 }
@@ -2298,8 +2602,11 @@ void objc2_block_dispose_helper(void *src) {
   struct objc2_mbt_block *s = (struct objc2_mbt_block *)src;
   void *c = __atomic_exchange_n(&s->closure, NULL, __ATOMIC_ACQ_REL);
   if (c != NULL) {
+    int32_t was_any = objc2_any_thread_blk_take(s);
     objc2_release_mbt_ptr(c);
-    objc2_gil_source_release();
+    if (was_any) {
+      objc2_gil_source_release();
+    }
   }
 }
 
@@ -2448,7 +2755,30 @@ static inline void objc2_bg_enter(int on_main) {
 
 static inline void objc2_bg_leave(int on_main) { (void)on_main; }
 
+/* §23.4 Step 2: MainOnly affinity enforcement BEFORE OBJC2_GIL_HOLD_SCOPE.
+ * Zero overhead on the main thread (single predicted-not-taken branch). */
+#define OBJC2_MAIN_HOP_VOID(blk, call_expr)                                    \
+  if (__builtin_expect(pthread_main_np() == 0, 0) && (blk) != NULL &&          \
+      !objc2_blk_is_any_thread((blk))) {                                       \
+    objc2_block_record_main_hop_tag(__func__);                                 \
+    struct objc2_mbt_block *objc2_bc_ =                                        \
+        (struct objc2_mbt_block *)_Block_copy((blk));                          \
+    dispatch_async(dispatch_get_main_queue(), ^{                               \
+      call_expr;                                                               \
+      _Block_release(objc2_bc_);                                               \
+    });                                                                        \
+    return;                                                                    \
+  }
+
+#define OBJC2_MAIN_AFFINITY_OR_RET(blk, tag, zero)                             \
+  if (__builtin_expect(pthread_main_np() == 0, 0) && (blk) != NULL &&          \
+      !objc2_blk_is_any_thread((blk))) {                                       \
+    objc2_block_record_affinity_violation((tag));                              \
+    return zero;                                                               \
+  }
+
 static void objc2_block_invoke_void(struct objc2_mbt_block *block) {
+  OBJC2_MAIN_HOP_VOID(block, objc2_block_invoke_void(objc2_bc_))
   OBJC2_GIL_HOLD_SCOPE;
   void *closure = block != NULL ? objc2_blk_closure(block) : NULL;
   if (block == NULL || block->call == NULL || closure == NULL) {
@@ -2465,6 +2795,7 @@ static void objc2_block_invoke_void(struct objc2_mbt_block *block) {
 }
 
 static void objc2_block_invoke_id(struct objc2_mbt_block *block, id arg) {
+  OBJC2_MAIN_HOP_VOID(block, objc2_block_invoke_id(objc2_bc_, arg))
   OBJC2_GIL_HOLD_SCOPE;
   void *closure = block != NULL ? objc2_blk_closure(block) : NULL;
   if (block == NULL || block->call == NULL || closure == NULL) {
@@ -2511,6 +2842,7 @@ void *objc2_block_id(void (*invoke)(void *, void *), void *closure) {
 static void objc2_block_invoke_id_idx_stop(struct objc2_mbt_block *block,
                                            id arg, unsigned long idx,
                                            signed char *stop) {
+  OBJC2_MAIN_AFFINITY_OR_RET(block, "id_idx_stop", )
   OBJC2_GIL_HOLD_SCOPE;
   int32_t should_stop;
   void *wrapped;
@@ -2542,6 +2874,7 @@ void *objc2_block_id_idx_stop(int32_t (*invoke)(void *, void *, int64_t),
 
 static void objc2_block_invoke_id_id(struct objc2_mbt_block *block, id a,
                                      id b) {
+  OBJC2_MAIN_HOP_VOID(block, objc2_block_invoke_id_id(objc2_bc_, a, b))
   OBJC2_GIL_HOLD_SCOPE;
   void *closure = block != NULL ? objc2_blk_closure(block) : NULL;
   if (block == NULL || block->call == NULL || closure == NULL) {
@@ -2566,6 +2899,7 @@ void *objc2_block_id_id(void (*invoke)(void *, void *, void *), void *closure) {
 
 static void objc2_block_invoke_bool_id(struct objc2_mbt_block *block, BOOL ok,
                                        id err) {
+  OBJC2_MAIN_HOP_VOID(block, objc2_block_invoke_bool_id(objc2_bc_, ok, err))
   OBJC2_GIL_HOLD_SCOPE;
   void *closure = block != NULL ? objc2_blk_closure(block) : NULL;
   if (block == NULL || block->call == NULL || closure == NULL) {
@@ -2593,6 +2927,7 @@ void *objc2_block_bool_id(void (*invoke)(void *, int32_t, void *),
  * `(NSURLSessionAuthChallengeDisposition, NSURLCredential *)`. */
 static void objc2_block_invoke_i64_id(struct objc2_mbt_block *block,
                                       NSInteger v, id obj) {
+  OBJC2_MAIN_HOP_VOID(block, objc2_block_invoke_i64_id(objc2_bc_, v, obj))
   OBJC2_GIL_HOLD_SCOPE;
   void *closure = block != NULL ? objc2_blk_closure(block) : NULL;
   if (block == NULL || block->call == NULL || closure == NULL) {
@@ -2617,6 +2952,7 @@ void *objc2_block_i64_id(void (*invoke)(void *, int64_t, void *),
 }
 
 static void objc2_block_invoke_bool(struct objc2_mbt_block *block, BOOL v) {
+  OBJC2_MAIN_HOP_VOID(block, objc2_block_invoke_bool(objc2_bc_, v))
   OBJC2_GIL_HOLD_SCOPE;
   void *closure = block != NULL ? objc2_blk_closure(block) : NULL;
   if (block == NULL || block->call == NULL || closure == NULL) {
@@ -2638,6 +2974,7 @@ void *objc2_block_bool(void (*invoke)(void *, int32_t), void *closure) {
 }
 
 static void objc2_block_invoke_i64(struct objc2_mbt_block *block, NSInteger v) {
+  OBJC2_MAIN_HOP_VOID(block, objc2_block_invoke_i64(objc2_bc_, v))
   OBJC2_GIL_HOLD_SCOPE;
   void *closure = block != NULL ? objc2_blk_closure(block) : NULL;
   if (block == NULL || block->call == NULL || closure == NULL) {
@@ -2660,6 +2997,7 @@ void *objc2_block_i64(void (*invoke)(void *, int64_t), void *closure) {
 
 static void objc2_block_invoke_id_id_id(struct objc2_mbt_block *block, id a,
                                         id b, id c) {
+  OBJC2_MAIN_HOP_VOID(block, objc2_block_invoke_id_id_id(objc2_bc_, a, b, c))
   OBJC2_GIL_HOLD_SCOPE;
   void *closure = block != NULL ? objc2_blk_closure(block) : NULL;
   if (block == NULL || block->call == NULL || closure == NULL) {
@@ -2687,6 +3025,7 @@ void *objc2_block_id_id_id(void (*invoke)(void *, void *, void *, void *),
 
 static NSComparisonResult objc2_block_invoke_comparator(
     struct objc2_mbt_block *block, id a, id b) {
+  OBJC2_MAIN_AFFINITY_OR_RET(block, "comparator", NSOrderedSame)
   OBJC2_GIL_HOLD_SCOPE;
   void *closure = block != NULL ? objc2_blk_closure(block) : NULL;
   if (block == NULL || block->call == NULL || closure == NULL) {
@@ -2715,6 +3054,7 @@ void *objc2_block_comparator(int64_t (*invoke)(void *, void *, void *),
 
 static BOOL objc2_block_invoke_predicate(struct objc2_mbt_block *block,
                                          id arg) {
+  OBJC2_MAIN_AFFINITY_OR_RET(block, "predicate", NO)
   OBJC2_GIL_HOLD_SCOPE;
   void *closure = block != NULL ? objc2_blk_closure(block) : NULL;
   if (block == NULL || block->call == NULL || closure == NULL) {
@@ -2740,6 +3080,7 @@ void *objc2_block_predicate(int32_t (*invoke)(void *, void *), void *closure) {
 
 static void objc2_block_invoke_id_bool(struct objc2_mbt_block *block, id arg,
                                        BOOL flag) {
+  OBJC2_MAIN_HOP_VOID(block, objc2_block_invoke_id_bool(objc2_bc_, arg, flag))
   OBJC2_GIL_HOLD_SCOPE;
   void *closure = block != NULL ? objc2_blk_closure(block) : NULL;
   if (block == NULL || block->call == NULL || closure == NULL) {
@@ -2766,6 +3107,7 @@ void *objc2_block_id_bool(void (*invoke)(void *, void *, int32_t),
 
 static void objc2_block_invoke_id_id_stop(struct objc2_mbt_block *block, id k,
                                           id v, BOOL *stop) {
+  OBJC2_MAIN_AFFINITY_OR_RET(block, "id_id_stop", )
   OBJC2_GIL_HOLD_SCOPE;
   void *closure = block != NULL ? objc2_blk_closure(block) : NULL;
   if (block == NULL || block->call == NULL || closure == NULL) {
@@ -2800,6 +3142,7 @@ void *objc2_block_id_id_stop(int32_t (*invoke)(void *, void *, void *),
  * retained inside the pool and autoreleased into the caller's pool. */
 
 #define OBJC2_MBT_INVOKE_PROLOGUE(zero)                                        \
+  OBJC2_MAIN_AFFINITY_OR_RET(block, __func__, zero)                            \
   OBJC2_GIL_HOLD_SCOPE;                                                        \
   void *objc2_closure = block != NULL ? objc2_blk_closure(block) : NULL;       \
   if (block == NULL || block->call == NULL || objc2_closure == NULL) {         \
@@ -2832,6 +3175,7 @@ void objc2_block_closure_incref(void *closure) { moonbit_incref(closure); }
 void objc2_block_closure_decref(void *closure) { moonbit_decref(closure); }
 
 static void objc2_block_invoke_f64(struct objc2_mbt_block *block, double v) {
+  OBJC2_MAIN_HOP_VOID(block, objc2_block_invoke_f64(objc2_bc_, v))
   OBJC2_MBT_INVOKE_PROLOGUE()
   @autoreleasepool {
     moonbit_incref(objc2_closure);
@@ -2841,6 +3185,7 @@ static void objc2_block_invoke_f64(struct objc2_mbt_block *block, double v) {
 }
 
 static void objc2_block_invoke_i32(struct objc2_mbt_block *block, int32_t v) {
+  OBJC2_MAIN_HOP_VOID(block, objc2_block_invoke_i32(objc2_bc_, v))
   OBJC2_MBT_INVOKE_PROLOGUE()
   @autoreleasepool {
     moonbit_incref(objc2_closure);
@@ -2850,6 +3195,7 @@ static void objc2_block_invoke_i32(struct objc2_mbt_block *block, int32_t v) {
 }
 
 static void objc2_block_invoke_u32(struct objc2_mbt_block *block, uint32_t v) {
+  OBJC2_MAIN_HOP_VOID(block, objc2_block_invoke_u32(objc2_bc_, v))
   OBJC2_MBT_INVOKE_PROLOGUE()
   @autoreleasepool {
     moonbit_incref(objc2_closure);
@@ -2860,6 +3206,7 @@ static void objc2_block_invoke_u32(struct objc2_mbt_block *block, uint32_t v) {
 
 static void objc2_block_invoke_id_f64(struct objc2_mbt_block *block, id arg,
                                       double v) {
+  OBJC2_MAIN_HOP_VOID(block, objc2_block_invoke_id_f64(objc2_bc_, arg, v))
   OBJC2_MBT_INVOKE_PROLOGUE()
   @autoreleasepool {
     void *w = objc2_wrap_returned(arg, OBJC2_FAMILY_OTHER);
@@ -7812,10 +8159,8 @@ int32_t objc2_cfrunloop_driver_init(void) {
   if (rl == NULL) {
     return -1;
   }
-  if (atomic_exchange_explicit(&objc2_cfrl_gil_source_held, 1,
-                               memory_order_acq_rel) == 0) {
-    objc2_gil_source_acquire();
-  }
+  /* R4: CFRunLoopDriver wakeup is pure C (`CFRunLoopSourceSignal` +
+   * `CFRunLoopWakeUp`), so no conservative GIL source is needed here. */
   if (objc2_cfrl_wake_source != NULL && objc2_cfrl_syms.add_source != NULL &&
       objc2_cfrl_syms.default_mode != NULL) {
     objc2_cfrl_syms.add_source(rl, objc2_cfrl_wake_source,
@@ -7835,10 +8180,6 @@ void objc2_cfrunloop_driver_destroy(void) {
                                objc2_cfrl_syms.default_mode);
   }
   atomic_store_explicit(&objc2_cfrl_pending_wakeup, 0, memory_order_release);
-  if (atomic_exchange_explicit(&objc2_cfrl_gil_source_held, 0,
-                               memory_order_acq_rel) == 1) {
-    objc2_gil_source_release();
-  }
 }
 
 void objc2_cfrunloop_driver_wakeup(void) {

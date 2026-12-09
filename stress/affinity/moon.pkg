@@ -1,0 +1,11 @@
+// §25.3 #2 / #3 million-iteration affinity stress (not a unit test).
+// Run under ThreadSanitizer: ./scripts/stress-affinity.sh (OBJC2_STRESS_ITERS
+// overrides the per-thread iteration count, default 1000000).
+
+import {
+  "opraying/objc2/Objc2Runtime",
+}
+
+pkgtype(kind: "executable")
+
+supported_targets = "native"

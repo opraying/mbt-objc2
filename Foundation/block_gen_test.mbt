@@ -132,10 +132,14 @@ test "generated main-queue Block: NSItemProvider in-place load completion runs o
   // (`(id, BOOL)` prefix of the `(NSURL *, BOOL, NSError *)` handler) sees it.
   let raw_done = Ref(false)
   let raw_on_main = Ref(true)
+  // Built AnyThread so it runs where the provider calls it (a MainOnly
+  // runtime Block would hop to main).
   let raw = need(
-    @Objc2Runtime.block_id_bool(fn(_url, _in_place) {
-      raw_on_main.val = @Objc2Runtime.is_main_thread()
-      raw_done.val = true
+    @Objc2Runtime.with_any_thread_block(fn() {
+      @Objc2Runtime.block_id_bool(fn(_url, _in_place) {
+        raw_on_main.val = @Objc2Runtime.is_main_thread()
+        raw_done.val = true
+      })
     }),
     "raw block",
   )

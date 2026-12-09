@@ -206,21 +206,25 @@ test "mutable_array: test_threaded" {
   let q = @Foundation.NSOperationQueue::new()
   q.add_operation_with_block_raw(
     need(
-      @Objc2Runtime.block_void(fn() {
-        let a = @Foundation.NSMutableArray::from_objects([
-          @Foundation.NSObject::new(),
-          @Foundation.NSObject::new(),
-        ])
-        made.val = a.as_nsarray().len()
+      @Objc2Runtime.with_any_thread_block(fn() {
+        @Objc2Runtime.block_void(fn() {
+          let a = @Foundation.NSMutableArray::from_objects([
+            @Foundation.NSObject::new(),
+            @Foundation.NSObject::new(),
+          ])
+          made.val = a.as_nsarray().len()
+        })
       }),
       "b1",
     ),
   )
   q.add_operation_with_block_raw(
     need(
-      @Objc2Runtime.block_void(fn() {
-        ignore(@Foundation.NSMutableArray::alloc())
-        allocated.val = true
+      @Objc2Runtime.with_any_thread_block(fn() {
+        @Objc2Runtime.block_void(fn() {
+          ignore(@Foundation.NSMutableArray::alloc())
+          allocated.val = true
+        })
       }),
       "b2",
     ),

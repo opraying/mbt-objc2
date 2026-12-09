@@ -96,7 +96,9 @@ test "completionBlock getter copies a void Block" {
 test "addOperationWithBlock runs a void Block" {
   let hits = Ref(0)
   let block = need(
-    @Objc2Runtime.block_void(fn() { hits.val = hits.val + 1 }),
+    @Objc2Runtime.with_any_thread_block(fn() {
+      @Objc2Runtime.block_void(fn() { hits.val = hits.val + 1 })
+    }),
     "block",
   )
   let cls = @Objc2Runtime.class_get(b"NSOperationQueue")
@@ -1186,8 +1188,10 @@ test "MainThreadMarker and AsyncStream stream multi-event background notificatio
   let add_sel = @Objc2Runtime.sel_register(b"addOperationWithBlock:")
   let bg_saw_none = Ref(false)
   let check_bg = need(
-    @Objc2Runtime.block_void(fn() {
-      bg_saw_none.val = @Objc2Runtime.MainThreadMarker::obtain() is None
+    @Objc2Runtime.with_any_thread_block(fn() {
+      @Objc2Runtime.block_void(fn() {
+        bg_saw_none.val = @Objc2Runtime.MainThreadMarker::obtain() is None
+      })
     }),
     "check_bg",
   )
@@ -1212,11 +1216,13 @@ test "MainThreadMarker and AsyncStream stream multi-event background notificatio
     let s2 = @Objc2Runtime.nsstring_from_string("ev-2")
     let s3 = @Objc2Runtime.nsstring_from_string("ev-3")
     let producer = need(
-      @Objc2Runtime.block_void(fn() {
-        @Objc2Runtime.block_call_id(push_cb, Some(s1))
-        @Objc2Runtime.block_call_id(push_cb, Some(s2))
-        @Objc2Runtime.block_call_id(push_cb, Some(s3))
-        stream.close()
+      @Objc2Runtime.with_any_thread_block(fn() {
+        @Objc2Runtime.block_void(fn() {
+          @Objc2Runtime.block_call_id(push_cb, Some(s1))
+          @Objc2Runtime.block_call_id(push_cb, Some(s2))
+          @Objc2Runtime.block_call_id(push_cb, Some(s3))
+          stream.close()
+        })
       }),
       "producer",
     )
@@ -1278,7 +1284,9 @@ test "Bitflags[T] typed bitmask operations and concurrent background block_void 
   let add_sel = @Objc2Runtime.sel_register(b"addOperationWithBlock:")
   let count = Ref(0)
   let b = need(
-    @Objc2Runtime.block_void(fn() { count.val = count.val + 1 }),
+    @Objc2Runtime.with_any_thread_block(fn() {
+      @Objc2Runtime.block_void(fn() { count.val = count.val + 1 })
+    }),
     "bg_shared_block",
   )
   for _ in 0..<16 {
@@ -1310,9 +1318,11 @@ test "MoonBit lock: background block_void closures and main-thread MoonBit share
   let workers = 400
   for i in 0..<workers {
     let b = need(
-      @Objc2Runtime.block_void(fn() {
-        let tmp = Array::make(16, i)
-        log.push(tmp[0] + 1)
+      @Objc2Runtime.with_any_thread_block(fn() {
+        @Objc2Runtime.block_void(fn() {
+          let tmp = Array::make(16, i)
+          log.push(tmp[0] + 1)
+        })
       }),
       "worker",
     )

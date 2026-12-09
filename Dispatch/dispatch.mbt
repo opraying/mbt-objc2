@@ -332,14 +332,16 @@ pub fn[R] DispatchQueue::sync(
 ) -> R raise? {
   let out = Ref(None)
   match
-    @Objc2Runtime.block_void(fn() {
-      out.val = Some(
-        try f() catch {
-          e => Err(e)
-        } noraise {
-          v => Ok(v)
-        },
-      )
+    @Objc2Runtime.with_any_thread_block(fn() {
+      @Objc2Runtime.block_void(fn() {
+        out.val = Some(
+          try f() catch {
+            e => Err(e)
+          } noraise {
+            v => Ok(v)
+          },
+        )
+      })
     }) {
     Some(b) => self.sync_block(b)
     None => abort("DispatchQueue::sync: failed to allocate block")
@@ -419,9 +421,40 @@ pub fn DispatchQueue::barrier_sync_block(
 }
 
 ///|
+fn DispatchQueue::is_main_queue(self : DispatchQueue) -> Bool {
+  self.0.raw_ptr() == DispatchQueue::main().0.raw_ptr()
+}
+
+///|
+/// Run `create` (which builds the Block(s) `self` will call) with the
+/// matching thread affinity: `MainOnly` for `DispatchQueue::main()`,
+/// explicitly `AnyThread` (`@Objc2Runtime.with_any_thread_block`) for every
+/// other queue. A MainOnly void Block invoked on a GCD worker hops back to the
+/// main queue, which deadlocks any caller that blocks the main thread waiting
+/// for it (semaphore, group wait, dispatch_apply) and silently defers the side
+/// effects otherwise. Use it for any API that takes a queue plus a callback.
+pub fn[T] DispatchQueue::with_block_affinity(
+  self : DispatchQueue,
+  create : () -> T,
+) -> T {
+  if self.is_main_queue() {
+    create()
+  } else {
+    @Objc2Runtime.with_any_thread_block(create)
+  }
+}
+
+///|
 /// Enqueue MoonBit closure `f` asynchronously on `self` (`dispatch_async`).
+/// Blocks targeting `DispatchQueue::main()` stay `MainOnly` (0 GIL sources);
+/// blocks targeting background queues are marked `AnyThread`.
 pub fn DispatchQueue::exec_async(self : DispatchQueue, f : () -> Unit) -> Unit {
-  match @Objc2Runtime.block_void(f) {
+  let blk = if self.is_main_queue() {
+    @Objc2Runtime.block_main_void(f)
+  } else {
+    @Objc2Runtime.with_any_thread_block(fn() { @Objc2Runtime.block_void(f) })
+  }
+  match blk {
     Some(b) => self.async_block(b)
     None => ()
   }
@@ -435,7 +468,12 @@ pub fn DispatchQueue::exec_after_ms(
   f : () -> Unit,
 ) -> Unit {
   let ns = if ms <= 0L { 0L } else { ms * 1_000_000L }
-  match @Objc2Runtime.block_void(f) {
+  let blk = if self.is_main_queue() {
+    @Objc2Runtime.block_main_void(f)
+  } else {
+    @Objc2Runtime.with_any_thread_block(fn() { @Objc2Runtime.block_void(f) })
+  }
+  match blk {
     Some(b) => self.after_ns_block(ns, b)
     None => ()
   }
@@ -447,19 +485,37 @@ pub fn DispatchQueue::exec_barrier_async(
   self : DispatchQueue,
   f : () -> Unit,
 ) -> Unit {
-  match @Objc2Runtime.block_void(f) {
+  let blk = if self.is_main_queue() {
+    @Objc2Runtime.block_main_void(f)
+  } else {
+    @Objc2Runtime.with_any_thread_block(fn() { @Objc2Runtime.block_void(f) })
+  }
+  match blk {
     Some(b) => self.barrier_async_block(b)
     None => ()
   }
 }
 
 ///|
-/// Enqueue MoonBit closure `f` asynchronously on `DispatchQueue::global(qos~)`.
-pub fn DispatchQueue::async_global(
+/// Enqueue MoonBit closure `f` asynchronously on `DispatchQueue::global(qos~)`
+/// with explicit `AnyThread` affinity (runs MoonBit on a background GCD thread
+/// and acquires `objc2_gil`). Prefer pure-C workers + `MainLoopWaker` for
+/// latency-sensitive paths.
+pub fn DispatchQueue::async_global_any_thread(
   qos~ : DispatchQoS = Default,
   f : () -> Unit,
 ) -> Unit {
   DispatchQueue::global(qos~).exec_async(f)
+}
+
+///|
+/// Enqueue MoonBit closure `f` asynchronously on `DispatchQueue::global(qos~)`.
+#deprecated("Use DispatchQueue::async_global_any_thread or pure-C workers")
+pub fn DispatchQueue::async_global(
+  qos~ : DispatchQoS = Default,
+  f : () -> Unit,
+) -> Unit {
+  DispatchQueue::async_global_any_thread(qos~, f)
 }
 
 ///|
@@ -476,14 +532,16 @@ fn[T] DispatchQueue::exec_sync_with_runner(
 ) -> T raise? {
   let out = Ref(None)
   match
-    @Objc2Runtime.block_void(fn() {
-      out.val = Some(
-        try f() catch {
-          e => Err(e)
-        } noraise {
-          v => Ok(v)
-        },
-      )
+    @Objc2Runtime.with_any_thread_block(fn() {
+      @Objc2Runtime.block_void(fn() {
+        out.val = Some(
+          try f() catch {
+            e => Err(e)
+          } noraise {
+            v => Ok(v)
+          },
+        )
+      })
     }) {
     Some(b) => run(b)
     None => abort("\{name}: failed to allocate Block")
@@ -544,9 +602,11 @@ pub async fn[T] DispatchQueue::submit_async(
   let done = box.block_void()
   let out : Ref[T?] = { val: None, }
   match
-    @Objc2Runtime.block_void(fn() {
-      out.val = Some(f())
-      @Objc2Runtime.block_call_void(done)
+    self.with_block_affinity(fn() {
+      @Objc2Runtime.block_void(fn() {
+        out.val = Some(f())
+        @Objc2Runtime.block_call_void(done)
+      })
     }) {
     Some(b) => self.async_block(b)
     None => abort("DispatchQueue::submit_async: failed to allocate Block")
@@ -568,11 +628,16 @@ fn apply_with_runner(
     return
   }
   let err = Ref(None)
+  // dispatch_apply runs iterations concurrently on GCD workers and returns
+  // only after all of them: the Block must be AnyThread (a MainOnly void
+  // Block would hop each worker iteration to the main queue and return early).
   match
-    @Objc2Runtime.block_i64(fn(idx) {
-      f(idx.to_int()) catch {
-        e => if err.val is None { err.val = Some(e) }
-      }
+    @Objc2Runtime.with_any_thread_block(fn() {
+      @Objc2Runtime.block_i64(fn(idx) {
+        f(idx.to_int()) catch {
+          e => if err.val is None { err.val = Some(e) }
+        }
+      })
     }) {
     Some(b) => run(b)
     None => ()
@@ -796,7 +861,7 @@ pub fn DispatchGroup::exec_async(
   queue : DispatchQueue,
   f : () -> Unit,
 ) -> Unit {
-  match @Objc2Runtime.block_void(f) {
+  match queue.with_block_affinity(fn() { @Objc2Runtime.block_void(f) }) {
     Some(b) => self.async_block(queue, b)
     None => ()
   }
@@ -810,7 +875,7 @@ pub fn DispatchGroup::notify(
   queue : DispatchQueue,
   f : () -> Unit,
 ) -> Unit {
-  match @Objc2Runtime.block_void(f) {
+  match queue.with_block_affinity(fn() { @Objc2Runtime.block_void(f) }) {
     Some(b) => self.notify_block(queue, b)
     None => ()
   }

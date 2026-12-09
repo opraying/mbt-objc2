@@ -107,10 +107,13 @@ test "Block shapes without a runtime builder get a generated per-package builder
     content="1",
   )
   inspect(mbt.split("fn objc2_blk_v_of_id_bool_id(").count() - 1, content="1")
-  // C invoke: real argument types, MoonBit lock, pool, id wrap, BOOL widen.
+  // C call + auto-hop invoke: real argument types, MoonBit lock, pool, id wrap, BOOL widen, main-hop tag.
   inspect(
     c.contains(
-      "static void objc2_blkgen_blk_v_of_id_bool_id_invoke(void *objc2_blk, void * a0, objc2_BOOL a1, void * a2) {\n  int32_t objc2_gil_acq_ __attribute__((cleanup(objc2_gil_exit_ptr), unused)) = objc2_gil_enter();",
+      "static void objc2_blkgen_blk_v_of_id_bool_id_call(void *objc2_blk, void * a0, objc2_BOOL a1, void * a2) {\n  int32_t objc2_gil_acq_ __attribute__((cleanup(objc2_gil_exit_ptr), unused)) = objc2_gil_enter();",
+    ) &&
+    c.contains(
+      "objc2_block_record_main_hop_tag(\"objc2_blkgen_blk_v_of_id_bool_id\");",
     ),
     content="true",
   )
