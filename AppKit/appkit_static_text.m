@@ -212,6 +212,14 @@ enum { OBJC2_FAMILY_NEW_ = 1 };
   return [super needsPanelToBecomeKey];
 }
 
+- (BOOL)canBecomeKeyView {
+  int32_t ov = obc2_view_overlay_can_become_key_view_override(self);
+  if (ov >= 0) {
+    return ov != 0 && ![self isHiddenOrHasHiddenAncestor];
+  }
+  return [super canBecomeKeyView];
+}
+
 - (BOOL)becomeFirstResponder {
   BOOL ok = [super becomeFirstResponder];
   if (ok) {

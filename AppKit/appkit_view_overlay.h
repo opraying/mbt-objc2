@@ -43,6 +43,7 @@ int32_t obc2_view_overlay_first_mouse_override(NSView *v, NSEvent *event,
                                                BOOL default_propagate);
 int32_t obc2_view_overlay_accepts_first_responder_override(NSView *v);
 int32_t obc2_view_overlay_needs_panel_override(NSView *v);
+int32_t obc2_view_overlay_can_become_key_view_override(NSView *v);
 void obc2_view_overlay_notify_become_first_responder(NSView *v);
 void obc2_view_overlay_notify_resign_first_responder(NSView *v);
 BOOL obc2_view_overlay_focus_ring_mask_bounds(NSView *v, NSRect *out_bounds);

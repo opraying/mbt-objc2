@@ -206,6 +206,13 @@ extern "C" fn objc2_appkit_view_set_needs_panel_to_become_key(
 
 ///|
 #borrow(view)
+extern "C" fn objc2_appkit_view_set_can_become_key_view(
+  view : @Objc2Runtime.Object,
+  mode : Int32,
+) -> Int32 = "objc2_appkit_view_set_can_become_key_view"
+
+///|
+#borrow(view)
 extern "C" fn objc2_appkit_view_set_focus_ring_radius(
   view : @Objc2Runtime.Object,
   enabled : Int32,
@@ -467,6 +474,24 @@ pub fn NSView::set_needs_panel_to_become_key(
     None => -1
   }
   objc2_appkit_view_set_needs_panel_to_become_key(self.as_object(), code) != 0
+}
+
+///|
+/// Override `-[NSView canBecomeKeyView]` per view (`Some(true)` -> `YES` while
+/// visible / without a hidden ancestor so custom interactive views can join
+/// `NSWindow`'s key-view loop, `Some(false)` -> `NO` to exclude a view or
+/// control from `nextValidKeyView`, `None` -> inherit superclass
+/// implementation).
+pub fn NSView::set_can_become_key_view(
+  self : NSView,
+  can_become : Bool?,
+) -> Bool {
+  let code = match can_become {
+    Some(true) => 1
+    Some(false) => 0
+    None => -1
+  }
+  objc2_appkit_view_set_can_become_key_view(self.as_object(), code) != 0
 }
 
 ///|

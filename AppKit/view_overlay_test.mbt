@@ -872,3 +872,346 @@ test "NSWindow::on_did_change_backing_properties and NSView::on_mouse_tracking s
   assert_eq(guarded_enters.val, 1)
   g_sub.cancel()
 }
+
+///|
+test "NSView::set_can_become_key_view overrides canBecomeKeyView and NSWindow key-view loop" {
+  let win = vo_make_window(420.0, 260.0)
+  defer win.close()
+  let content = win.content_view().unwrap()
+
+  let tf1 = @AppKit.NSTextField::text_field_with_string("one")
+  tf1
+  .as_nsview()
+  .set_frame(@CoreFoundation.CGRect::new(10.0, 10.0, 140.0, 24.0))
+  let custom = @AppKit.NSView::flipped_with_frame(
+    @CoreFoundation.CGRect::new(10.0, 44.0, 140.0, 32.0),
+  )
+  let tf2 = @AppKit.NSTextField::text_field_with_string("two")
+  tf2
+  .as_nsview()
+  .set_frame(@CoreFoundation.CGRect::new(10.0, 86.0, 140.0, 24.0))
+  let tf3 = @AppKit.NSTextField::text_field_with_string("three")
+  tf3
+  .as_nsview()
+  .set_frame(@CoreFoundation.CGRect::new(10.0, 120.0, 140.0, 24.0))
+  let label = @AppKit.NSView::static_text()
+  label.set_frame(@CoreFoundation.CGRect::new(10.0, 154.0, 140.0, 20.0))
+
+  content.add_subview(tf1.as_nsview())
+  content.add_subview(custom)
+  content.add_subview(tf2.as_nsview())
+  content.add_subview(tf3.as_nsview())
+  content.add_subview(label)
+
+  // Explicit key-view loop: tf1 -> custom -> tf2 -> tf3 -> tf1
+  tf1.as_nsview().set_next_key_view(Some(custom))
+  custom.set_next_key_view(Some(tf2.as_nsview()))
+  tf2.as_nsview().set_next_key_view(Some(tf3.as_nsview()))
+  tf3.as_nsview().set_next_key_view(Some(tf1.as_nsview()))
+
+  // Defaults: custom NSView cannot become key view, NSTextField can.
+  assert_false(custom.can_become_key_view())
+  assert_true(tf1.as_nsview().can_become_key_view())
+  assert_true(tf2.as_nsview().can_become_key_view())
+  assert_true(tf3.as_nsview().can_become_key_view())
+  assert_true(
+    vo_same_view(tf1.as_nsview().next_valid_key_view(), tf2.as_nsview()),
+  )
+
+  // (a) Some(true) makes custom NSView join NSWindow's key-view loop.
+  assert_true(custom.set_accepts_first_responder(Some(true)))
+  assert_true(custom.set_can_become_key_view(Some(true)))
+  assert_true(custom.can_become_key_view())
+  assert_true(vo_same_view(tf1.as_nsview().next_valid_key_view(), custom))
+  assert_true(vo_same_view(custom.next_valid_key_view(), tf2.as_nsview()))
+
+  // Hidden view / hidden ancestor must still be excluded from canBecomeKeyView.
+  custom.set_hidden(true)
+  assert_false(custom.can_become_key_view())
+  assert_true(
+    vo_same_view(tf1.as_nsview().next_valid_key_view(), tf2.as_nsview()),
+  )
+  custom.set_hidden(false)
+  assert_true(custom.can_become_key_view())
+  assert_true(vo_same_view(tf1.as_nsview().next_valid_key_view(), custom))
+
+  let hidden_box = @AppKit.NSView::flipped_with_frame(
+    @CoreFoundation.CGRect::new(200.0, 10.0, 140.0, 40.0),
+  )
+  let nested = @AppKit.NSView::flipped_with_frame(
+    @CoreFoundation.CGRect::new(0.0, 0.0, 120.0, 32.0),
+  )
+  hidden_box.add_subview(nested)
+  content.add_subview(hidden_box)
+  assert_true(nested.set_can_become_key_view(Some(true)))
+  assert_true(nested.can_become_key_view())
+  hidden_box.set_hidden(true)
+  assert_false(nested.can_become_key_view())
+  hidden_box.set_hidden(false)
+  assert_true(nested.can_become_key_view())
+
+  // (b) Some(false) excludes a native control from next_valid_key_view().
+  assert_true(tf2.as_nsview().set_can_become_key_view(Some(false)))
+  assert_false(tf2.as_nsview().can_become_key_view())
+  assert_true(vo_same_view(custom.next_valid_key_view(), tf3.as_nsview()))
+
+  // (c) None restores default superclass inheritance cleanly.
+  assert_true(tf2.as_nsview().set_can_become_key_view(None))
+  assert_true(tf2.as_nsview().can_become_key_view())
+  assert_true(vo_same_view(custom.next_valid_key_view(), tf2.as_nsview()))
+
+  // KVO coexistence on overlaid view exercising canBecomeKeyView super dispatch.
+  let kvo_sub = custom.on_effective_appearance_change(fn(_, _) { () })
+  assert_true(custom.can_become_key_view())
+  assert_true(custom.set_accepts_first_responder(None))
+  assert_true(custom.set_can_become_key_view(None))
+  assert_false(custom.can_become_key_view())
+  assert_true(
+    vo_same_view(tf1.as_nsview().next_valid_key_view(), tf2.as_nsview()),
+  )
+  kvo_sub.cancel()
+
+  // Static text view also honors set_can_become_key_view overrides.
+  assert_false(label.can_become_key_view())
+  assert_true(label.set_can_become_key_view(Some(true)))
+  assert_true(label.can_become_key_view())
+  assert_true(label.set_can_become_key_view(Some(false)))
+  assert_false(label.can_become_key_view())
+  assert_true(label.set_can_become_key_view(None))
+  assert_false(label.can_become_key_view())
+}
+
+///|
+test "NSView::on_mouse_tracking shares one ObjC owner class and cleans up on cancel and dealloc" {
+  let win = vo_make_window(320.0, 200.0)
+  defer win.close()
+  let content = win.content_view().unwrap()
+
+  let v1 = @AppKit.NSView::flipped_with_frame(
+    @CoreFoundation.CGRect::new(0.0, 0.0, 100.0, 100.0),
+  )
+  let v2 = @AppKit.NSView::flipped_with_frame(
+    @CoreFoundation.CGRect::new(100.0, 0.0, 100.0, 100.0),
+  )
+  let v3 = @AppKit.NSView::flipped_with_frame(
+    @CoreFoundation.CGRect::new(200.0, 0.0, 100.0, 100.0),
+  )
+  content.add_subview(v1)
+  content.add_subview(v2)
+  content.add_subview(v3)
+
+  let v1_moved = Ref(0)
+  let v1_entered = Ref(0)
+  let v2_exited = Ref(0)
+  let v2_cursor = Ref(0)
+  let v3_entered = Ref(0)
+
+  let s1 = v1.on_mouse_tracking(on_moved=fn(_) { v1_moved.val += 1 }, on_entered=fn(
+    _,
+  ) {
+    v1_entered.val += 1
+  })
+  let s2 = v2.on_mouse_tracking(on_exited=fn(_) { v2_exited.val += 1 }, on_cursor_update=fn(
+    _,
+  ) {
+    v2_cursor.val += 1
+  })
+  let s3 = v3.on_mouse_tracking(on_entered=fn(_) { v3_entered.val += 1 })
+
+  let owner1 = v1
+    .tracking_areas()
+    .object_at_index(0UL)
+    .unwrap()
+    .owner()
+    .unwrap()
+  let owner2 = v2
+    .tracking_areas()
+    .object_at_index(0UL)
+    .unwrap()
+    .owner()
+    .unwrap()
+  let owner3 = v3
+    .tracking_areas()
+    .object_at_index(0UL)
+    .unwrap()
+    .owner()
+    .unwrap()
+
+  // All tracking owners share the exact same ObjC class (zero per-view class bloat).
+  let cls1 = @Objc2Runtime.object_class(owner1.as_object()).unwrap()
+  let cls2 = @Objc2Runtime.object_class(owner2.as_object()).unwrap()
+  let cls3 = @Objc2Runtime.object_class(owner3.as_object()).unwrap()
+  assert_true(cls1 == cls2)
+  assert_true(cls2 == cls3)
+  assert_eq(cls1.name_str(), cls2.name_str())
+  assert_eq(cls2.name_str(), cls3.name_str())
+  assert_true(cls1.name_str().has_prefix("Obc2TrackingOwner_"))
+
+  // Per-instance respondsToSelector: still reflects each owner's exact callback subset.
+  let sel_moved = @Objc2Runtime.sel_register(b"mouseMoved:")
+  let sel_entered = @Objc2Runtime.sel_register(b"mouseEntered:")
+  let sel_exited = @Objc2Runtime.sel_register(b"mouseExited:")
+  let sel_cursor = @Objc2Runtime.sel_register(b"cursorUpdate:")
+  let sel_desc = @Objc2Runtime.sel_register(b"description")
+  let sel_unknown = @Objc2Runtime.sel_register(b"obc2NonExistentTrackingSel:")
+
+  assert_true(owner1.as_nsobject().responds_to_selector(sel_moved))
+  assert_true(
+    @Objc2Runtime.object_responds_to_selector(owner1.as_object(), sel_entered),
+  )
+  assert_false(owner1.as_nsobject().responds_to_selector(sel_exited))
+  assert_false(owner1.as_nsobject().responds_to_selector(sel_cursor))
+  assert_true(owner1.as_nsobject().responds_to_selector(sel_desc))
+  assert_false(owner1.as_nsobject().responds_to_selector(sel_unknown))
+
+  assert_false(owner2.as_nsobject().responds_to_selector(sel_moved))
+  assert_false(owner2.as_nsobject().responds_to_selector(sel_entered))
+  assert_true(owner2.as_nsobject().responds_to_selector(sel_exited))
+  assert_true(owner2.as_nsobject().responds_to_selector(sel_cursor))
+
+  assert_true(owner3.as_nsobject().responds_to_selector(sel_entered))
+  assert_false(owner3.as_nsobject().responds_to_selector(sel_moved))
+
+  // Synthetic event dispatch routes independently to each owner's callbacks.
+  let ev = @AppKit.NSEvent::mouse_event_with_type(
+    @AppKit.NSEventType::mouse_moved(),
+    location=@CoreFoundation.CGPoint::new(10.0, 10.0),
+    modifier_flags=@Objc2Runtime.Bitflags::empty(),
+    timestamp=0.0,
+    window_number=win.window_number(),
+    context=None,
+    event_number=0L,
+    click_count=0L,
+    pressure=0.0,
+  ).unwrap()
+  @Objc2Runtime.msg_send_void_id(owner1.as_object(), sel_moved, ev.as_object())
+  @Objc2Runtime.msg_send_void_id(
+    owner1.as_object(),
+    sel_entered,
+    ev.as_object(),
+  )
+  @Objc2Runtime.msg_send_void_id(owner2.as_object(), sel_exited, ev.as_object())
+  @Objc2Runtime.msg_send_void_id(owner2.as_object(), sel_cursor, ev.as_object())
+  @Objc2Runtime.msg_send_void_id(
+    owner3.as_object(),
+    sel_entered,
+    ev.as_object(),
+  )
+  assert_eq(v1_moved.val, 1)
+  assert_eq(v1_entered.val, 1)
+  assert_eq(v2_exited.val, 1)
+  assert_eq(v2_cursor.val, 1)
+  assert_eq(v3_entered.val, 1)
+
+  // Canceling s1 deactivates owner1 without disturbing owner2 / owner3.
+  s1.cancel()
+  assert_false(s1.is_active())
+  assert_eq(v1.tracking_areas().count(), 0UL)
+  assert_false(owner1.as_nsobject().responds_to_selector(sel_moved))
+  @Objc2Runtime.msg_send_void_id(owner1.as_object(), sel_moved, ev.as_object())
+  assert_eq(v1_moved.val, 1)
+  s1.cancel()
+
+  @Objc2Runtime.msg_send_void_id(owner2.as_object(), sel_exited, ev.as_object())
+  assert_eq(v2_exited.val, 2)
+  s2.cancel()
+  s3.cancel()
+
+  // Explicit cancel() immediately releases owner + captured closure state.
+  let cancel_owner_weak : Ref[@Objc2Runtime.WeakRef[@Objc2Runtime.Object]?] = {
+    val: None,
+  }
+  let cancel_sentinel_weak : Ref[@Objc2Runtime.WeakRef[@Foundation.NSObject]?] = {
+    val: None,
+  }
+  let v_cancel = @AppKit.NSView::flipped_with_frame(
+    @CoreFoundation.CGRect::new(0.0, 0.0, 50.0, 50.0),
+  )
+  let kept_cancelled_sub : Ref[@Objc2Runtime.Subscription?] = { val: None, }
+  @Objc2Runtime.autoreleasepool(() => {
+    let sentinel = @Foundation.NSObject::new()
+    cancel_sentinel_weak.val = Some(@Objc2Runtime.WeakRef::new(sentinel))
+    let sub = v_cancel.on_mouse_tracking(on_entered=fn(_) {
+      @Objc2Runtime.keep_alive(sentinel)
+    })
+    let ow = v_cancel
+      .tracking_areas()
+      .object_at_index(0UL)
+      .unwrap()
+      .owner()
+      .unwrap()
+    cancel_owner_weak.val = Some(@Objc2Runtime.WeakRef::new(ow.as_object()))
+    sub.cancel()
+    kept_cancelled_sub.val = Some(sub)
+  })
+  @Objc2Runtime.drain_deferred_releases()
+  assert_true(cancel_owner_weak.val.unwrap().get() is None)
+  assert_true(cancel_sentinel_weak.val.unwrap().get() is None)
+  assert_eq(v_cancel.tracking_areas().count(), 0UL)
+  kept_cancelled_sub.val = None
+
+  // Dropped Subscription (without cancel()) cleans up via on_dealloc without UAF or leak.
+  let drop_owner_weak : Ref[@Objc2Runtime.WeakRef[@Objc2Runtime.Object]?] = {
+    val: None,
+  }
+  let drop_sentinel_weak : Ref[@Objc2Runtime.WeakRef[@Foundation.NSObject]?] = {
+    val: None,
+  }
+  let v_drop = @AppKit.NSView::flipped_with_frame(
+    @CoreFoundation.CGRect::new(0.0, 0.0, 50.0, 50.0),
+  )
+  @Objc2Runtime.autoreleasepool(() => {
+    let sentinel = @Foundation.NSObject::new()
+    drop_sentinel_weak.val = Some(@Objc2Runtime.WeakRef::new(sentinel))
+    let sub = v_drop.on_mouse_tracking(on_entered=fn(_) {
+      @Objc2Runtime.keep_alive(sentinel)
+    })
+    assert_eq(v_drop.tracking_areas().count(), 1UL)
+    let ow = v_drop
+      .tracking_areas()
+      .object_at_index(0UL)
+      .unwrap()
+      .owner()
+      .unwrap()
+    drop_owner_weak.val = Some(@Objc2Runtime.WeakRef::new(ow.as_object()))
+    // Keep `sub` alive through the assertions above, then intentionally drop
+    // it without calling `sub.cancel()`.
+    assert_true(sub.is_active())
+  })
+  @Objc2Runtime.drain_deferred_releases()
+  assert_true(drop_owner_weak.val.unwrap().get() is None)
+  assert_true(drop_sentinel_weak.val.unwrap().get() is None)
+  assert_eq(v_drop.tracking_areas().count(), 0UL)
+
+  // High-churn mount/cancel/drop loop reuses the same class cleanly under ASan+TSan.
+  let v_churn = @AppKit.NSView::flipped_with_frame(
+    @CoreFoundation.CGRect::new(0.0, 0.0, 40.0, 40.0),
+  )
+  let churn_hits = Ref(0)
+  for i in 0..<128 {
+    @Objc2Runtime.autoreleasepool(() => {
+      let sub = if i % 2 == 0 {
+        v_churn.on_mouse_tracking(on_entered=fn(_) { churn_hits.val += 1 })
+      } else {
+        v_churn.on_mouse_tracking(on_moved=fn(_) { churn_hits.val += 1 })
+      }
+      let ow = v_churn
+        .tracking_areas()
+        .object_at_index(0UL)
+        .unwrap()
+        .owner()
+        .unwrap()
+      let c = @Objc2Runtime.object_class(ow.as_object()).unwrap()
+      assert_true(c == cls1)
+      assert_true(sub.is_active())
+      if i % 3 != 0 {
+        sub.cancel()
+      }
+    })
+    if i % 16 == 15 {
+      @Objc2Runtime.drain_deferred_releases()
+    }
+  }
+  @Objc2Runtime.drain_deferred_releases()
+  assert_eq(v_churn.tracking_areas().count(), 0UL)
+}

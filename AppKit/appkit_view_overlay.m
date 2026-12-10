@@ -59,6 +59,7 @@ static char kObc2AppKitViewStateKey;
   int32_t firstMouseMode;
   int32_t acceptsFirstResponderMode; /* -1 = inherit, 0 = NO, 1 = YES */
   int32_t needsPanelToBecomeKeyMode; /* -1 = inherit, 0 = NO, 1 = YES */
+  int8_t canBecomeKeyViewMode;       /* -1 = inherit, 0 = NO, 1 = YES */
   BOOL hasFocusRingCornerRadius;
   CGFloat focusRingCornerRadius;
   id becomeFirstResponderTarget;
@@ -82,6 +83,7 @@ static char kObc2AppKitViewStateKey;
     firstMouseMode = OBC2_FIRST_MOUSE_INHERIT;
     acceptsFirstResponderMode = -1;
     needsPanelToBecomeKeyMode = -1;
+    canBecomeKeyViewMode = -1;
     hasFocusRingCornerRadius = NO;
     focusRingCornerRadius = 0.0;
     becomeFirstResponderTarget = nil;
@@ -426,6 +428,11 @@ int32_t obc2_view_overlay_needs_panel_override(NSView *v) {
   return st != nil ? st->needsPanelToBecomeKeyMode : -1;
 }
 
+int32_t obc2_view_overlay_can_become_key_view_override(NSView *v) {
+  Obc2AppKitViewState *st = obc2_view_state_get(v);
+  return st != nil ? (int32_t)st->canBecomeKeyViewMode : -1;
+}
+
 void obc2_view_overlay_notify_become_first_responder(NSView *v) {
   Obc2AppKitViewState *st = obc2_view_state_get(v);
   if (st != nil && st->becomeFirstResponderTarget != nil &&
@@ -763,6 +770,19 @@ static BOOL obc2_imp_needs_panel_to_become_key(id self, SEL _cmd) {
   return NO;
 }
 
+static BOOL obc2_imp_can_become_key_view(id self, SEL _cmd) {
+  int32_t ov = obc2_view_overlay_can_become_key_view_override((NSView *)self);
+  if (ov >= 0) {
+    return ov != 0 && ![(NSView *)self isHiddenOrHasHiddenAncestor];
+  }
+  Class base = Nil;
+  if (obc2_overlay_find_entry_for_instance(self, &base, NULL)) {
+    struct objc_super sup = {self, base};
+    return ((BOOL (*)(struct objc_super *, SEL))objc_msgSendSuper)(&sup, _cmd);
+  }
+  return NO;
+}
+
 static BOOL obc2_imp_become_first_responder(id self, SEL _cmd) {
   BOOL ok = NO;
   Class base = Nil;
@@ -898,6 +918,8 @@ static Class obc2_view_overlay_class_for_base(Class cur) {
                       (IMP)obc2_imp_accepts_first_responder);
     obc2_add_override(sub, cur, @selector(needsPanelToBecomeKey),
                       (IMP)obc2_imp_needs_panel_to_become_key);
+    obc2_add_override(sub, cur, @selector(canBecomeKeyView),
+                      (IMP)obc2_imp_can_become_key_view);
     obc2_add_override(sub, cur, @selector(becomeFirstResponder),
                       (IMP)obc2_imp_become_first_responder);
     obc2_add_override(sub, cur, @selector(resignFirstResponder),
@@ -1498,6 +1520,38 @@ objc2_appkit_view_set_needs_panel_to_become_key(void *view, int32_t mode) {
   return ok;
 }
 
+MOONBIT_FFI_EXPORT int32_t
+objc2_appkit_view_set_can_become_key_view(void *view, int32_t mode) {
+  if (mode < -1 || mode > 1) {
+    mode = -1;
+  }
+  NSView *v = (NSView *)objc2_unwrap(view);
+  if (v == nil || ![v isKindOfClass:[NSView class]]) {
+    return 0;
+  }
+  int32_t ok = 0;
+  {
+    OBJC2_GIL_RELEASE_SCOPE;
+    @try {
+      if (mode == -1) {
+        Obc2AppKitViewState *st = obc2_view_state_get(v);
+        if (st != nil) {
+          st->canBecomeKeyViewMode = -1;
+        }
+        ok = 1;
+      } else if (obc2_view_overlay_ensure_installed(v)) {
+        Obc2AppKitViewState *st = obc2_view_state_ensure(v);
+        st->canBecomeKeyViewMode = (int8_t)mode;
+        ok = 1;
+      }
+    } @catch (id e) {
+      objc2_catch_store(e);
+      ok = 0;
+    }
+  }
+  return ok;
+}
+
 MOONBIT_FFI_EXPORT int32_t objc2_appkit_view_set_focus_ring_radius(
     void *view, int32_t enabled, double radius) {
   NSView *v = (NSView *)objc2_unwrap(view);
@@ -1704,6 +1758,12 @@ objc2_appkit_view_set_accepts_first_responder(void *view, int32_t mode) {
 }
 MOONBIT_FFI_EXPORT int32_t
 objc2_appkit_view_set_needs_panel_to_become_key(void *view, int32_t mode) {
+  (void)view;
+  (void)mode;
+  return 0;
+}
+MOONBIT_FFI_EXPORT int32_t
+objc2_appkit_view_set_can_become_key_view(void *view, int32_t mode) {
   (void)view;
   (void)mode;
   return 0;
