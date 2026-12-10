@@ -135,22 +135,33 @@ pub fn NSCursor::operation_not_allowed() -> NSCursor {
 }
 
 ///|
-/// Replace `self`'s cursor rects with `cursor` spanning `self.bounds()`.
+/// Register `cursor` as `self`'s per-view cursor via `-resetCursorRects` and
+/// invalidate cursor rects on `self.window()` (`invalidateCursorRectsForView:`),
+/// so AppKit preserves the cursor across window resizes, scrolling, and layout
+/// passes.
 pub fn NSView::set_cursor(self : NSView, cursor : NSCursor) -> Unit {
-  self.discard_cursor_rects()
-  self.add_cursor_rect(self.bounds(), cursor~)
+  view_overlay_set_cursor(self, cursor)
 }
 
 ///|
-/// Replace `self`'s cursor rects with the standard cursor for `style`.
+/// Register the standard `NSCursor` for `style` on `self` via
+/// `-resetCursorRects` + `invalidateCursorRectsForView:`.
 pub fn NSView::set_cursor_style(self : NSView, style : CursorStyle) -> Unit {
   self.set_cursor(style.to_nscursor())
 }
 
 ///|
-/// Discard all cursor rects on `self` (`-[NSView discardCursorRects]`).
+/// Clear `self`'s stored per-view cursor, discard cursor rects, and invalidate
+/// cursor rects on `self.window()`.
 pub fn NSView::clear_cursor(self : NSView) -> Unit {
-  self.discard_cursor_rects()
+  view_overlay_clear_cursor(self)
+}
+
+///|
+/// Return the per-view `NSCursor` currently registered via `NSView::set_cursor`,
+/// if any.
+pub fn NSView::cursor(self : NSView) -> NSCursor? {
+  view_overlay_get_cursor(self)
 }
 
 ///|
@@ -299,6 +310,17 @@ pub fn NSEvent::on_global_events(
 /// Attach an `NSTrackingArea` to `self` with a MoonBit-owned owner object
 /// handling `mouseMoved:`, `mouseEntered:`, `mouseExited:`, and `cursorUpdate:`.
 ///
+/// When `options` is omitted, only the tracking flags required by the provided
+/// callbacks are enabled (`mouse_moved()` only when `on_moved` is `Some`,
+/// `mouse_entered_and_exited()` only when `on_entered` or `on_exited` is `Some`,
+/// and `cursor_update()` only when `on_cursor_update` is `Some`), combined with
+/// `active_always() | in_visible_rect()`.
+///
+/// When `occlusion_guard` is `true`, `mouseEntered:` checks
+/// `self.is_hit_at_window_point(ev.location_in_window())` before invoking
+/// `on_entered`, preventing occluded views beneath overlays/popovers from
+/// receiving spurious hover-enter callbacks.
+///
 /// Returns an idempotent `@Objc2Runtime.Subscription` whose `cancel()` removes
 /// the tracking area from `self` (safely via `WeakRef`).
 pub fn NSView::on_mouse_tracking(
@@ -308,8 +330,10 @@ pub fn NSView::on_mouse_tracking(
   on_exited? : (NSEvent) -> Unit,
   on_cursor_update? : (NSEvent) -> Unit,
   options? : @Objc2Runtime.Bitflags[NSTrackingAreaOptions],
+  occlusion_guard~ : Bool = false,
 ) -> @Objc2Runtime.Subscription {
   let active = Ref(true)
+  let weak_view = @Objc2Runtime.WeakRef::new(self)
   let mut decl = @Objc2Runtime.ClassDecl::anonymous()
   match on_moved {
     Some(cb) =>
@@ -331,7 +355,20 @@ pub fn NSView::on_mouse_tracking(
         m.add_void_id("mouseEntered:", fn(_me, ev_opt) {
           if active.val {
             match ev_opt {
-              Some(o) => cb(NSEvent::from_object(o))
+              Some(o) => {
+                let ev = NSEvent::from_object(o)
+                if occlusion_guard {
+                  match weak_view.get() {
+                    Some(v) =>
+                      if v.is_hit_at_window_point(ev.location_in_window()) {
+                        cb(ev)
+                      }
+                    None => ()
+                  }
+                } else {
+                  cb(ev)
+                }
+              }
               None => ()
             }
           }
@@ -373,12 +410,27 @@ pub fn NSView::on_mouse_tracking(
   }
   let opts = match options {
     Some(o) => o
-    None =>
-      NSTrackingAreaOptions::mouse_moved() |
-      NSTrackingAreaOptions::mouse_entered_and_exited() |
-      NSTrackingAreaOptions::active_always() |
-      NSTrackingAreaOptions::in_visible_rect() |
-      NSTrackingAreaOptions::cursor_update()
+    None => {
+      let mut flags = NSTrackingAreaOptions::active_always() |
+        NSTrackingAreaOptions::in_visible_rect()
+      let mut has_event_type = false
+      if on_moved is Some(_) {
+        flags = flags | NSTrackingAreaOptions::mouse_moved()
+        has_event_type = true
+      }
+      if on_entered is Some(_) || on_exited is Some(_) {
+        flags = flags | NSTrackingAreaOptions::mouse_entered_and_exited()
+        has_event_type = true
+      }
+      if on_cursor_update is Some(_) {
+        flags = flags | NSTrackingAreaOptions::cursor_update()
+        has_event_type = true
+      }
+      if !has_event_type {
+        flags = flags | NSTrackingAreaOptions::mouse_entered_and_exited()
+      }
+      flags
+    }
   }
   let area = NSTrackingArea::alloc().init_with_rect(
     @CoreFoundation.CGRect::new(0.0, 0.0, 0.0, 0.0),
@@ -386,7 +438,6 @@ pub fn NSView::on_mouse_tracking(
     owner=owner_obj,
   )
   self.add_tracking_area(area)
-  let weak_view = @Objc2Runtime.WeakRef::new(self)
   let owner_slot : Ref[@Foundation.NSObject?] = { val: Some(owner_obj), }
   let area_slot : Ref[NSTrackingArea?] = { val: Some(area), }
   @Objc2Runtime.Subscription::with_active(

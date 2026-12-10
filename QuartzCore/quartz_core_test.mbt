@@ -849,3 +849,33 @@ test "CALayer::set_border_color_rgba preserves border_width and scoped/retained 
     1.0e-3,
   )
 }
+
+///|
+test "CALayer::disable_implicit_actions attaches shared NSNull actions dict" {
+  let l1 = @QuartzCore.CALayer::new()
+  let l2 = @QuartzCore.CALayer::new()
+  let shape = @QuartzCore.CAShapeLayer::new()
+  l1.disable_implicit_actions()
+  l2.disable_implicit_actions()
+  shape.as_calayer().disable_implicit_actions()
+
+  let a1 = need(l1.actions(), "l1.actions")
+  let a2 = need(l2.actions(), "l2.actions")
+  let a3 = need(shape.as_calayer().actions(), "shape.actions")
+  assert_true(@Objc2Runtime.object_is_equal(a1.as_object(), a2.as_object()))
+  assert_true(@Objc2Runtime.object_is_equal(a1.as_object(), a3.as_object()))
+
+  let dict = a1.as_nsdictionary()
+  let ns_null = @Foundation.NSNull::null().as_object()
+  let required_keys = [
+    "bounds", "position", "sublayers", "hidden", "opacity", "path", "shadowPath",
+    "backgroundColor", "borderColor", "borderWidth", "cornerRadius", "transform",
+    "onOrderIn", "onOrderOut",
+  ]
+  for k in required_keys {
+    let val : @Foundation.NSObject = need(dict.get_str(k), "actions[\{k}]")
+    assert_true(@Objc2Runtime.object_is_equal(val.as_object(), ns_null))
+    // CoreAnimation translates NSNull entries in `actions` to `nil` (no animation).
+    assert_true(l1.action_for_key(k) is None)
+  }
+}

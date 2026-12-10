@@ -180,6 +180,39 @@ pub fn NSTextField::on_submit(
 }
 
 ///|
+/// Register a focus callback invoked immediately when `self` becomes first
+/// responder (`-[NSTextField becomeFirstResponder]`, BEFORE any character is
+/// typed and before `NSControlTextDidBeginEditingNotification` fires). Works on
+/// `NSTextField`, `NSSecureTextField`, and `NSSearchField`. Returns an
+/// idempotent `@Objc2Runtime.Subscription`.
+pub fn NSTextField::on_become_first_responder(
+  self : NSTextField,
+  handler : (NSTextField) -> Unit,
+) -> @Objc2Runtime.Subscription {
+  self
+  .as_nsview()
+  .on_become_first_responder(fn(v) {
+    handler(NSTextField::from_object(v.as_object()))
+  })
+}
+
+///|
+/// Return `true` when `self`'s window's `firstResponder` is either `self` or
+/// `self`'s active AppKit field editor (`NSTextView` / `currentEditor`).
+pub fn NSTextField::is_first_responder_or_field_editor(
+  self : NSTextField,
+) -> Bool {
+  self.as_nsview().is_first_responder_or_field_editor()
+}
+
+///|
+/// Resign first responder on `self`'s window when `self` or its active field
+/// editor currently holds focus. Returns `true` when focus was resigned.
+pub fn NSTextField::resign_if_focused(self : NSTextField) -> Bool {
+  self.as_nsview().resign_if_focused()
+}
+
+///|
 /// Subscribe to `NSTextDidChangeNotification` for `self`, delivering the
 /// current string (`NSText::string`) until `Subscription::cancel()` is called.
 pub fn NSTextView::on_text_changed(

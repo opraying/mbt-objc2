@@ -38,6 +38,55 @@ pub fn CATransaction::set_completion_block(block : () -> Unit) -> Unit {
 }
 
 ///|
+let cached_disabled_layer_actions : Ref[
+  @Foundation.NSDictionaryOf[@Foundation.NSString, CAAction]?,
+] = { val: None, }
+
+///|
+fn disabled_layer_actions_dict() -> @Foundation.NSDictionaryOf[
+  @Foundation.NSString,
+  CAAction,
+] {
+  match cached_disabled_layer_actions.val {
+    Some(d) => d
+    None => {
+      let null_action = CAAction::from_object(
+        @Foundation.NSNull::null().as_object(),
+      )
+      let keys = [
+        "bounds", "position", "sublayers", "hidden", "opacity", "path", "shadowPath",
+        "backgroundColor", "borderColor", "borderWidth", "cornerRadius", "transform",
+        "contents", "contentsScale", "masksToBounds", "shadowColor", "shadowOffset",
+        "shadowOpacity", "shadowRadius", "fillColor", "strokeColor", "lineWidth",
+        "lineDashPattern", "zPosition", "anchorPoint", "onOrderIn", "onOrderOut",
+      ]
+      let pairs : Array[(@Foundation.NSString, CAAction)] = Array(
+        capacity=keys.length(),
+      )
+      for k in keys {
+        pairs.push((@Foundation.NSString::of(k), null_action))
+      }
+      let dict = @Foundation.NSDictionaryOf::from_pairs(pairs[:])
+      cached_disabled_layer_actions.val = Some(dict)
+      dict
+    }
+  }
+}
+
+///|
+/// Attach a shared process-wide `NSNull` `actions` dictionary to `self`
+/// (`-[CALayer setActions:]`) disabling implicit 0.25s CoreAnimation
+/// transitions for geometry, visibility, border, shadow, shape, and transform
+/// keys (`bounds`, `position`, `sublayers`, `hidden`, `opacity`, `path`,
+/// `shadowPath`, `backgroundColor`, `borderColor`, `borderWidth`,
+/// `cornerRadius`, `transform`, and related layer/shape properties).
+///
+/// Explicit animations added via `CALayer::add_animation` are unaffected.
+pub fn CALayer::disable_implicit_actions(self : CALayer) -> Unit {
+  self.set_actions(Some(disabled_layer_actions_dict()))
+}
+
+///|
 /// Return `self.frame()` as `(x, y, width, height)`.
 pub fn CALayer::frame_rect(self : CALayer) -> (Double, Double, Double, Double) {
   let f = self.frame()

@@ -1384,6 +1384,7 @@ pub fn[S : @Foundation.ToNSString] CALayer::default_action_for_key(S) -> CAActio
 pub fn[S : @Foundation.ToNSString] CALayer::default_value_for_key(S) -> @Foundation.NSObject?
 pub fn CALayer::delegate(Self) -> CALayerDelegate?
 pub fn CALayer::description() -> String?
+pub fn CALayer::disable_implicit_actions(Self) -> Unit
 pub fn CALayer::display(Self) -> Unit
 pub fn CALayer::display_if_needed(Self) -> Unit
 pub fn CALayer::draw_in_context(Self, @CoreGraphics.CGContext) -> Unit
