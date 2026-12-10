@@ -22,6 +22,11 @@
 
 #if TARGET_OS_OSX
 #import <AppKit/AppKit.h>
+#import <QuartzCore/QuartzCore.h>
+
+@interface NSView (Obc2AppKitStaticTextLayerDelegate)
+- (void)drawLayer:(CALayer *)layer inContext:(CGContextRef)ctx;
+@end
 
 enum { OBJC2_FAMILY_NEW_ = 1 };
 
@@ -149,6 +154,13 @@ enum { OBJC2_FAMILY_NEW_ = 1 };
 
 - (void)viewWillDraw {
   [super viewWillDraw];
+  obc2_view_overlay_reapply_transform(self);
+}
+
+- (void)drawLayer:(CALayer *)layer inContext:(CGContextRef)ctx {
+  if ([NSView instancesRespondToSelector:@selector(drawLayer:inContext:)]) {
+    [super drawLayer:layer inContext:ctx];
+  }
   obc2_view_overlay_reapply_transform(self);
 }
 

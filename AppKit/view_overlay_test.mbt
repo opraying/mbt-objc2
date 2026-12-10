@@ -190,6 +190,108 @@ test "NSView retained CALayer transform survives displayIfNeeded, layoutIfNeeded
 }
 
 ///|
+test "NSView::static_text and overlay retained transform survive pre-attach displayIfNeeded and drawLayer:inContext:" {
+  let win = vo_make_window(500.0, 360.0)
+  defer win.close()
+  let content = win.content_view().unwrap()
+  let container = @AppKit.NSView::flipped_with_frame(
+    @CoreFoundation.CGRect::new(0.0, 0.0, 400.0, 300.0),
+  )
+  container.set_wants_layer(true)
+  content.add_subview(container)
+  // Prime the window's layer tree first so subsequent subviews with pre-existing
+  // backing layers trigger NSViewUpdateSubviewForAncestorLayerChange ->
+  // -[NSView _updateLayerGeometryFromView] during -[NSWindow displayIfNeeded].
+  win.layout_if_needed()
+  win.display_if_needed()
+
+  let mat = vo_center_scale_translate(80.0, 40.0, 40.0, 0.0, 1.5, 1.5)
+
+  // (a) NSView::static_text (Obc2AppKitStaticTextView, wantsUpdateLayer == false):
+  //     transform set BEFORE add_subview (matching HostAppKit batch attach order),
+  //     then setFrame:, then set_needs_display(true) + win.display_if_needed().
+  let lbl = @AppKit.NSView::static_text()
+  assert_true(lbl.set_layer_affine_transform(mat))
+  let text = @Foundation.NSMutableAttributedString::new_with_string("TxLabel").as_nsattributedstring()
+  lbl.set_static_text(
+    Some(text),
+    @CoreFoundation.CGRect::new(0.0, 0.0, 80.0, 40.0),
+  )
+  container.add_subview(lbl)
+  lbl.set_frame(@CoreFoundation.CGRect::new(20.0, 60.0, 80.0, 40.0))
+  assert_true(lbl.set_layer_affine_transform(mat))
+  assert_false(lbl.wants_update_layer())
+
+  let lbl_layer = lbl.layer().unwrap()
+  assert_true(vo_affine_approx_eq(lbl_layer.affine_transform(), mat))
+
+  lbl.set_needs_display(true)
+  win.display_if_needed()
+  assert_true(vo_affine_approx_eq(lbl_layer.affine_transform(), mat))
+
+  // Also force real drawLayer:inContext: / drawRect: via display_if_needed and
+  // bitmap display caching.
+  lbl.set_needs_display(true)
+  lbl.display_if_needed()
+  assert_true(vo_affine_approx_eq(lbl_layer.affine_transform(), mat))
+  let bounds = content.bounds()
+  match content.bitmap_image_rep_for_caching_display_in_rect(bounds) {
+    Some(rep) => {
+      lbl.set_needs_display(true)
+      content.cache_display_in_rect(bounds, to_bitmap_image_rep=rep)
+      assert_true(vo_affine_approx_eq(lbl_layer.affine_transform(), mat))
+    }
+    None => ()
+  }
+
+  // Detach + re-attach + setFrame: + win.display_if_needed() preserves transform
+  lbl.remove_from_superview()
+  container.add_subview(lbl)
+  lbl.set_frame(@CoreFoundation.CGRect::new(22.0, 60.0, 84.0, 40.0))
+  lbl.set_needs_display(true)
+  win.display_if_needed()
+  assert_true(vo_affine_approx_eq(lbl_layer.affine_transform(), mat))
+
+  // Updating and clearing transform on guarded layer works cleanly
+  let mat2 = vo_center_scale_translate(84.0, 40.0, 12.0, -4.0, 1.25, 1.25)
+  assert_true(lbl.set_layer_affine_transform(mat2))
+  assert_true(vo_affine_approx_eq(lbl_layer.affine_transform(), mat2))
+  lbl.set_needs_display(true)
+  win.display_if_needed()
+  assert_true(vo_affine_approx_eq(lbl_layer.affine_transform(), mat2))
+
+  lbl.clear_layer_transform()
+  assert_false(lbl.has_retained_layer_transform())
+  assert_true(
+    vo_affine_approx_eq(
+      lbl_layer.affine_transform(),
+      @CoreFoundation.CGAffineTransform::identity(),
+    ),
+  )
+
+  // (b) Dynamic overlay view (wantsUpdateLayer == true) with pre-attach transform
+  //     also survives NSWindowUpdateLayerTree during win.display_if_needed().
+  let box_v = @AppKit.NSView::flipped_with_frame(
+    @CoreFoundation.CGRect::new(0.0, 0.0, 0.0, 0.0),
+  )
+  assert_true(box_v.set_layer_affine_transform(mat))
+  container.add_subview(box_v)
+  box_v.set_frame(@CoreFoundation.CGRect::new(20.0, 120.0, 80.0, 40.0))
+  assert_true(box_v.set_layer_affine_transform(mat))
+  let box_layer = box_v.layer().unwrap()
+  box_v.set_needs_display(true)
+  win.display_if_needed()
+  assert_true(vo_affine_approx_eq(box_layer.affine_transform(), mat))
+  box_v.clear_layer_transform()
+  assert_true(
+    vo_affine_approx_eq(
+      box_layer.affine_transform(),
+      @CoreFoundation.CGAffineTransform::identity(),
+    ),
+  )
+}
+
+///|
 test "NSView transformed CALayer hitTest:, convert_layer_point_from_view, and scale:0 guard" {
   let win = vo_make_window(500.0, 360.0)
   defer win.close()

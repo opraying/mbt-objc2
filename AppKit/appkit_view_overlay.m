@@ -52,6 +52,7 @@ static char kObc2AppKitViewStateKey;
  @public
   BOOL hasTransform;
   BOOL inGeometryUpdate;
+  BOOL inInternalTransformApply;
   CATransform3D transform3D;
   int32_t pointerEvents;
   NSCursor *cursor;
@@ -74,6 +75,7 @@ static char kObc2AppKitViewStateKey;
   if (self != nil) {
     hasTransform = NO;
     inGeometryUpdate = NO;
+    inInternalTransformApply = NO;
     transform3D = CATransform3DIdentity;
     pointerEvents = OBC2_POINTER_EVENTS_AUTO;
     cursor = nil;
@@ -153,18 +155,37 @@ static BOOL obc2_transform_collapses_axis(CATransform3D t) {
   return !isfinite(det) || fabs(det) < 1e-12;
 }
 
-static void obc2_apply_layer_transform_no_anim(CALayer *layer,
+static void obc2_view_overlay_ensure_layer_guard(CALayer *layer);
+
+static void obc2_apply_layer_transform_no_anim(Obc2AppKitViewState *st,
+                                               CALayer *layer,
                                                CATransform3D t) {
   if (layer == nil) {
     return;
   }
+  if (st != nil && st->hasTransform) {
+    obc2_view_overlay_ensure_layer_guard(layer);
+  }
   if (CATransform3DEqualToTransform(layer.transform, t)) {
     return;
   }
-  [CATransaction begin];
-  [CATransaction setDisableActions:YES];
-  layer.transform = t;
-  [CATransaction commit];
+  if (st != nil) {
+    BOOL prev = st->inInternalTransformApply;
+    st->inInternalTransformApply = YES;
+    @try {
+      [CATransaction begin];
+      [CATransaction setDisableActions:YES];
+      layer.transform = t;
+      [CATransaction commit];
+    } @finally {
+      st->inInternalTransformApply = prev;
+    }
+  } else {
+    [CATransaction begin];
+    [CATransaction setDisableActions:YES];
+    layer.transform = t;
+    [CATransaction commit];
+  }
 }
 
 static NSPoint obc2_invert_view_layer_point(NSView *v, NSPoint superPoint,
@@ -254,7 +275,7 @@ BOOL obc2_view_overlay_begin_geometry_update(NSView *v) {
   Obc2AppKitViewState *st = obc2_view_state_get(v);
   if (st != nil && st->hasTransform && !st->inGeometryUpdate) {
     st->inGeometryUpdate = YES;
-    obc2_apply_layer_transform_no_anim(v.layer, CATransform3DIdentity);
+    obc2_apply_layer_transform_no_anim(st, v.layer, CATransform3DIdentity);
     return YES;
   }
   return NO;
@@ -265,7 +286,7 @@ void obc2_view_overlay_end_geometry_update(NSView *v) {
   if (st != nil) {
     st->inGeometryUpdate = NO;
     if (st->hasTransform) {
-      obc2_apply_layer_transform_no_anim(v.layer, st->transform3D);
+      obc2_apply_layer_transform_no_anim(st, v.layer, st->transform3D);
     }
   }
 }
@@ -273,7 +294,7 @@ void obc2_view_overlay_end_geometry_update(NSView *v) {
 void obc2_view_overlay_reapply_transform(NSView *v) {
   Obc2AppKitViewState *st = obc2_view_state_get(v);
   if (st != nil && st->hasTransform && !st->inGeometryUpdate) {
-    obc2_apply_layer_transform_no_anim(v.layer, st->transform3D);
+    obc2_apply_layer_transform_no_anim(st, v.layer, st->transform3D);
   }
 }
 
@@ -283,7 +304,7 @@ void obc2_view_overlay_on_moved_to_window(NSView *v) {
     return;
   }
   if (st->hasTransform && !st->inGeometryUpdate) {
-    obc2_apply_layer_transform_no_anim(v.layer, st->transform3D);
+    obc2_apply_layer_transform_no_anim(st, v.layer, st->transform3D);
   }
   if (st->cursor != nil && v.window != nil) {
     [v.window invalidateCursorRectsForView:v];
@@ -920,6 +941,168 @@ static BOOL obc2_view_overlay_ensure_installed(NSView *v) {
 }
 
 /* -------------------------------------------------------------------------- */
+/* Dynamic ivar-free backing-layer transform guard                            */
+/*                                                                            */
+/* During -[NSWindow displayIfNeeded] -> NSWindowUpdateLayerTree, AppKit's    */
+/* NSViewUpdateSubviewForAncestorLayerChange invokes                          */
+/* -[NSView _updateLayerGeometryFromView], which resets                       */
+/* -[CALayer setAffineTransform:CGAffineTransformIdentity] directly without   */
+/* invoking -setFrame:, -layout, -updateLayer, -viewWillDraw, or              */
+/* -drawLayer:inContext:. Guarding the view's existing backing layer (keeping */
+/* NSViewBackingLayer intact for Retina contentsScale and drawRect:) prevents */
+/* AppKit from silently wiping a retained layer transform using only public   */
+/* CALayer selectors.                                                         */
+/* -------------------------------------------------------------------------- */
+
+typedef struct {
+  Class baseClass;
+  Class subClass;
+} Obc2LayerGuardEntry;
+
+static os_unfair_lock obc2_layer_guard_lock = OS_UNFAIR_LOCK_INIT;
+static Obc2LayerGuardEntry *obc2_layer_guard_entries = NULL;
+static size_t obc2_layer_guard_count = 0;
+static size_t obc2_layer_guard_cap = 0;
+
+static BOOL obc2_layer_guard_find_base(id self, Class *base_out) {
+  Class c = object_getClass(self);
+  os_unfair_lock_lock(&obc2_layer_guard_lock);
+  while (c != Nil) {
+    for (size_t i = 0; i < obc2_layer_guard_count; i++) {
+      if (obc2_layer_guard_entries[i].subClass == c) {
+        *base_out = obc2_layer_guard_entries[i].baseClass;
+        os_unfair_lock_unlock(&obc2_layer_guard_lock);
+        return YES;
+      }
+    }
+    c = class_getSuperclass(c);
+  }
+  os_unfair_lock_unlock(&obc2_layer_guard_lock);
+  return NO;
+}
+
+static BOOL obc2_layer_guard_class_in_chain(Class cls) {
+  Class c = cls;
+  os_unfair_lock_lock(&obc2_layer_guard_lock);
+  while (c != Nil) {
+    for (size_t i = 0; i < obc2_layer_guard_count; i++) {
+      if (obc2_layer_guard_entries[i].subClass == c) {
+        os_unfair_lock_unlock(&obc2_layer_guard_lock);
+        return YES;
+      }
+    }
+    c = class_getSuperclass(c);
+  }
+  os_unfair_lock_unlock(&obc2_layer_guard_lock);
+  return NO;
+}
+
+static Class obc2_layer_imp_class(id self, SEL _cmd) {
+  (void)_cmd;
+  Class base = Nil;
+  if (obc2_layer_guard_find_base(self, &base)) {
+    return base;
+  }
+  return object_getClass(self);
+}
+
+static void obc2_layer_imp_set_transform(id self, SEL _cmd, CATransform3D t) {
+  CALayer *layer = (CALayer *)self;
+  Obc2AppKitViewState *guardState = nil;
+  id del = [layer delegate];
+  if (del != nil && [del isKindOfClass:[NSView class]]) {
+    NSView *v = (NSView *)del;
+    if ([v layer] == layer) {
+      Obc2AppKitViewState *st = obc2_view_state_get(v);
+      if (st != nil && st->hasTransform && !st->inGeometryUpdate &&
+          !st->inInternalTransformApply) {
+        if (CATransform3DEqualToTransform([layer transform], st->transform3D)) {
+          return;
+        }
+        t = st->transform3D;
+        guardState = [st retain];
+      }
+    }
+  }
+  Class base = Nil;
+  if (obc2_layer_guard_find_base(self, &base)) {
+    struct objc_super sup = {self, base};
+    if (guardState != nil) {
+      BOOL prev = guardState->inInternalTransformApply;
+      guardState->inInternalTransformApply = YES;
+      @try {
+        [CATransaction begin];
+        [CATransaction setDisableActions:YES];
+        ((void (*)(struct objc_super *, SEL, CATransform3D))objc_msgSendSuper)(
+            &sup, _cmd, t);
+        [CATransaction commit];
+      } @finally {
+        guardState->inInternalTransformApply = prev;
+        [guardState release];
+      }
+    } else {
+      ((void (*)(struct objc_super *, SEL, CATransform3D))objc_msgSendSuper)(
+          &sup, _cmd, t);
+    }
+  } else if (guardState != nil) {
+    [guardState release];
+  }
+}
+
+static void obc2_view_overlay_ensure_layer_guard(CALayer *layer) {
+  if (layer == nil || ![layer isKindOfClass:[CALayer class]]) {
+    return;
+  }
+  Class cur = object_getClass(layer);
+  if (obc2_layer_guard_class_in_chain(cur)) {
+    return;
+  }
+  if ([layer class] != cur) {
+    /* Already isa-swizzled by KVO or another runtime mechanism: do not clobber. */
+    return;
+  }
+  os_unfair_lock_lock(&obc2_layer_guard_lock);
+  Class sub = Nil;
+  for (size_t i = 0; i < obc2_layer_guard_count; i++) {
+    if (obc2_layer_guard_entries[i].baseClass == cur) {
+      sub = obc2_layer_guard_entries[i].subClass;
+      break;
+    }
+  }
+  if (sub == Nil) {
+    if (obc2_layer_guard_count == obc2_layer_guard_cap) {
+      size_t new_cap =
+          obc2_layer_guard_cap == 0 ? 8 : obc2_layer_guard_cap * 2;
+      Obc2LayerGuardEntry *grown = (Obc2LayerGuardEntry *)realloc(
+          obc2_layer_guard_entries, new_cap * sizeof(Obc2LayerGuardEntry));
+      if (grown == NULL) {
+        os_unfair_lock_unlock(&obc2_layer_guard_lock);
+        return;
+      }
+      obc2_layer_guard_entries = grown;
+      obc2_layer_guard_cap = new_cap;
+    }
+    char name[256];
+    snprintf(name, sizeof(name), "%s_Obc2TransformGuard_%zu",
+             class_getName(cur), obc2_layer_guard_count);
+    sub = objc_allocateClassPair(cur, name, 0);
+    if (sub == Nil) {
+      os_unfair_lock_unlock(&obc2_layer_guard_lock);
+      return;
+    }
+    obc2_add_override(sub, cur, @selector(class), (IMP)obc2_layer_imp_class);
+    obc2_add_override(sub, cur, @selector(setTransform:),
+                      (IMP)obc2_layer_imp_set_transform);
+    objc_registerClassPair(sub);
+    obc2_layer_guard_entries[obc2_layer_guard_count].baseClass = cur;
+    obc2_layer_guard_entries[obc2_layer_guard_count].subClass = sub;
+    obc2_layer_guard_count++;
+  }
+  os_unfair_lock_unlock(&obc2_layer_guard_lock);
+  object_setClass(layer, sub);
+}
+
+/* -------------------------------------------------------------------------- */
 /* MoonBit C FFI exports                                                      */
 /* -------------------------------------------------------------------------- */
 
@@ -963,7 +1146,7 @@ MOONBIT_FFI_EXPORT int32_t objc2_appkit_view_set_transform3d(void *view,
           st->hasTransform = NO;
           st->transform3D = CATransform3DIdentity;
         }
-        obc2_apply_layer_transform_no_anim(v.layer, CATransform3DIdentity);
+        obc2_apply_layer_transform_no_anim(st, v.layer, CATransform3DIdentity);
         ok = 1;
       } else if (obc2_view_overlay_ensure_installed(v)) {
         Obc2AppKitViewState *st = obc2_view_state_ensure(v);
@@ -972,7 +1155,7 @@ MOONBIT_FFI_EXPORT int32_t objc2_appkit_view_set_transform3d(void *view,
         if (!v.wantsLayer) {
           [v setWantsLayer:YES];
         }
-        obc2_apply_layer_transform_no_anim(v.layer, t);
+        obc2_apply_layer_transform_no_anim(st, v.layer, t);
         ok = 1;
       }
     } @catch (id e) {
