@@ -20,7 +20,7 @@ extern "C" fn objc2_appkit_static_text_view_is(
 #borrow(view, attr)
 extern "C" fn objc2_appkit_static_text_view_set(
   view : @Objc2Runtime.Object,
-  attr : @Objc2Runtime.NullableObject,
+  attr : @Objc2Runtime.Object,
   x : Double,
   y : Double,
   w : Double,
@@ -36,12 +36,6 @@ extern "C" fn objc2_appkit_static_text_measure(
   truncates : Int32,
   out : FixedArray[Double],
 ) -> Unit = "objc2_appkit_static_text_measure"
-
-///|
-#borrow(o)
-extern "C" fn objc2_appkit_static_text_nullable(
-  o : @Objc2Runtime.Object,
-) -> @Objc2Runtime.NullableObject = "objc2_clone_gc_handle"
 
 ///|
 /// A new top-left-origin (`isFlipped`) display-only text view with no text.
@@ -73,10 +67,9 @@ pub fn NSView::set_static_text(
   rect : @CoreFoundation.CGRect,
   truncates_last_line~ : Bool = false,
 ) -> Unit {
-  let attr = match text {
-    Some(t) => objc2_appkit_static_text_nullable(t.as_object())
-    None => @Objc2Runtime.null_object()
-  }
+  // Borrowed handle; None is the nil sentinel. (Cloning the handle into a
+  // NullableObject leaked one attributed string per call.)
+  let attr = @Objc2Runtime.object_or_none(text.map(fn(t) { t.as_object() }))
   objc2_appkit_static_text_view_set(
     self.as_object(),
     attr,

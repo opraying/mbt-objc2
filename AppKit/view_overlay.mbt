@@ -145,7 +145,7 @@ extern "C" fn objc2_appkit_view_get_transform3d(
 #borrow(view, from_view, out2)
 extern "C" fn objc2_appkit_view_convert_layer_point(
   view : @Objc2Runtime.Object,
-  from_view : @Objc2Runtime.NullableObject,
+  from_view : @Objc2Runtime.Object,
   px : Double,
   py : Double,
   out2 : FixedArray[Double],
@@ -168,7 +168,7 @@ extern "C" fn objc2_appkit_view_get_pointer_events(
 #borrow(view, cursor_obj)
 extern "C" fn objc2_appkit_view_set_cursor(
   view : @Objc2Runtime.Object,
-  cursor_obj : @Objc2Runtime.NullableObject,
+  cursor_obj : @Objc2Runtime.Object,
 ) -> Int32 = "objc2_appkit_view_set_cursor"
 
 ///|
@@ -224,7 +224,7 @@ extern "C" fn objc2_appkit_view_set_focus_ring_radius(
 extern "C" fn objc2_appkit_view_set_responder_hook(
   view : @Objc2Runtime.Object,
   is_resign : Int32,
-  target : @Objc2Runtime.NullableObject,
+  target : @Objc2Runtime.Object,
   sel : @Objc2Runtime.Sel,
 ) -> Int32 = "objc2_appkit_view_set_responder_hook"
 
@@ -233,14 +233,8 @@ extern "C" fn objc2_appkit_view_set_responder_hook(
 extern "C" fn objc2_appkit_view_clear_responder_hook(
   view : @Objc2Runtime.Object,
   is_resign : Int32,
-  expected_target : @Objc2Runtime.NullableObject,
+  expected_target : @Objc2Runtime.Object,
 ) -> Int32 = "objc2_appkit_view_clear_responder_hook"
-
-///|
-#borrow(o)
-extern "C" fn objc2_appkit_view_overlay_nullable(
-  o : @Objc2Runtime.Object,
-) -> @Objc2Runtime.NullableObject = "objc2_clone_gc_handle"
 
 ///|
 fn transform3d_to_array16(t : @QuartzCore.CATransform3D) -> FixedArray[Double] {
@@ -391,10 +385,7 @@ pub fn NSView::convert_layer_point_from_view(
   view? : NSView,
 ) -> @CoreFoundation.CGPoint {
   let out : FixedArray[Double] = [point.x, point.y]
-  let from_raw = match view {
-    Some(v) => objc2_appkit_view_overlay_nullable(v.as_object())
-    None => @Objc2Runtime.null_object()
-  }
+  let from_raw = @Objc2Runtime.object_or_none(view.map(fn(v) { v.as_object() }))
   objc2_appkit_view_convert_layer_point(
     self.as_object(),
     from_raw,
@@ -540,7 +531,7 @@ fn view_install_responder_hook(
     Some(target_obj) => {
       let flag = if is_resign { 1 } else { 0 }
       let sel = @Objc2Runtime.sel_register(b"invokeAction:")
-      let target_raw = objc2_appkit_view_overlay_nullable(target_obj)
+      let target_raw = target_obj
       let ok = objc2_appkit_view_set_responder_hook(
         view.as_object(),
         flag,
@@ -562,7 +553,7 @@ fn view_install_responder_hook(
                   objc2_appkit_view_clear_responder_hook(
                     v.as_object(),
                     flag,
-                    objc2_appkit_view_overlay_nullable(t),
+                    t,
                   ),
                 )
               _ => ()
@@ -699,7 +690,7 @@ fn view_overlay_set_cursor(view : NSView, cursor : NSCursor) -> Unit {
   ignore(
     objc2_appkit_view_set_cursor(
       view.as_object(),
-      objc2_appkit_view_overlay_nullable(cursor.as_object()),
+      cursor.as_object(),
     ),
   )
 }
@@ -707,7 +698,10 @@ fn view_overlay_set_cursor(view : NSView, cursor : NSCursor) -> Unit {
 ///|
 fn view_overlay_clear_cursor(view : NSView) -> Unit {
   ignore(
-    objc2_appkit_view_set_cursor(view.as_object(), @Objc2Runtime.null_object()),
+    objc2_appkit_view_set_cursor(
+      view.as_object(),
+      @Objc2Runtime.object_or_none(None),
+    ),
   )
 }
 
