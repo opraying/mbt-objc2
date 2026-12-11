@@ -1752,7 +1752,6 @@ pub fn[S : @Objc2Runtime.IsCFType] ns_copy_map_table_with_zone(NSMapTable, S) ->
 
 pub fn ns_copy_memory_pages(@Objc2Runtime.Ptr, Bytes, UInt64) -> Unit
 
-#deprecated
 pub fn[S : @Objc2Runtime.IsCFType] ns_copy_object(@Objc2Runtime.Object, UInt64, S) -> @Objc2Runtime.Object?
 
 pub fn ns_count_hash_table(NSHashTable) -> UInt64
@@ -1991,7 +1990,7 @@ pub fn ns_full_user_name() -> String
 
 pub fn ns_generic_exception() -> String?
 
-pub fn ns_get_size_and_alignment(Bytes, @ref.Ref[UInt64]?, @ref.Ref[UInt64]?) -> String
+pub fn ns_get_size_and_alignment(Bytes, @ref.Ref[UInt64]?, @ref.Ref[UInt64]?) -> Bytes
 
 pub fn ns_get_uncaught_exception_handler() -> @Objc2Runtime.Ptr
 
@@ -2797,7 +2796,6 @@ pub fn ns_range_exception() -> String?
 
 pub fn[S : ToNSString] ns_range_from_string(S) -> NSRange
 
-#deprecated
 pub fn ns_real_memory_available() -> UInt64
 
 pub fn ns_reallocate_collectable(Bytes, UInt64, UInt64) -> @Objc2Runtime.Ptr raise @Objc2Runtime.CocoaError
@@ -3580,7 +3578,6 @@ pub fn nsxml_parser_error_domain() -> String?
 
 pub fn null_nsappleeventmanagersuspensionid() -> NSAppleEventManagerSuspensionID
 
-#deprecated
 pub fn nx_read_ns_object_from_coder(NSCoder) -> NSObject? raise @Objc2Runtime.CocoaError
 
 pub fn nx_read_ns_object_from_coder_available() -> Bool
@@ -3997,93 +3994,56 @@ pub impl IsNSObject for NSAppleScript
 pub impl @Objc2Runtime.ObjCObject for NSAppleScript
 
 pub struct NSArchiver(@Objc2Runtime.Object)
-#deprecated
 pub fn NSArchiver::access_instance_variables_directly() -> Bool
 pub fn NSArchiver::adopt(@Objc2Runtime.NullableObject) -> Self?
-#deprecated
 pub fn NSArchiver::alloc() -> Self
-#deprecated
 pub fn[S : ToNSString] NSArchiver::archive_root_object(NSObject, to_file~ : S) -> Bool
-#deprecated
 pub fn NSArchiver::archived_data_with_root_object(NSObject) -> NSData
-#deprecated
 pub fn NSArchiver::archiver_data(Self) -> NSMutableData
 pub fn NSArchiver::as_nsarchiver(Self) -> Self
 pub fn NSArchiver::as_nscoder(Self) -> NSCoder
 pub fn NSArchiver::as_nsobject(Self) -> NSObject
 pub fn NSArchiver::as_object(Self) -> @Objc2Runtime.Object
-#deprecated
 pub fn[S : ToNSString] NSArchiver::automatically_notifies_observers_for_key(S) -> Bool
-#deprecated
 pub fn NSArchiver::cancel_previous_perform_requests_with_target(NSObject) -> Unit
-#deprecated
 pub fn NSArchiver::cancel_previous_perform_requests_with_target_selector(NSObject, @Objc2Runtime.Sel, object? : NSObject) -> Unit
 pub fn[S : @Objc2Runtime.ObjCObject] NSArchiver::cast(S) -> Self?
-#deprecated
 pub fn NSArchiver::class() -> @Objc2Runtime.Class
-#deprecated
 pub fn NSArchiver::class_fallbacks_for_keyed_archiver() -> NSArrayOf[NSString]
-#deprecated
 pub fn NSArchiver::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
-#deprecated
 pub fn[S : ToNSString] NSArchiver::class_name_encoded_for_true_class_name(Self, S) -> String?
-#deprecated
 pub fn NSArchiver::conforms_to_protocol(NSObject) -> Bool
-#deprecated
 pub fn NSArchiver::debug_description() -> String?
-#deprecated
 pub fn NSArchiver::description() -> String?
-#deprecated
 pub fn[S : ToNSString, S2 : ToNSString] NSArchiver::encode_class_name(Self, S, into_class_name~ : S2) -> Unit
-#deprecated
 pub fn NSArchiver::encode_conditional_object(Self, NSObject?) -> Unit
-#deprecated
 pub fn NSArchiver::encode_root_object(Self, NSObject) -> Unit
 pub fn NSArchiver::equal(Self, Self) -> Bool
 pub fn NSArchiver::from_object(@Objc2Runtime.Object) -> Self
-#deprecated
 pub fn NSArchiver::hash() -> UInt64
 pub fn NSArchiver::hash_combine(Self, Hasher) -> Unit
-#deprecated
 pub fn NSArchiver::init(Self) -> Self
-#deprecated
 pub fn NSArchiver::init_for_writing_with_mutable_data(Self, NSMutableData) -> Self
-#deprecated
 pub fn NSArchiver::initialize() -> Unit
-#deprecated
 pub fn NSArchiver::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> NSMethodSignature?
-#deprecated
 pub fn NSArchiver::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
-#deprecated
 pub fn NSArchiver::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
-#deprecated
 pub fn[S : ToNSString] NSArchiver::key_paths_for_values_affecting_value_for_key(S) -> NSSetOf[NSString]
-#deprecated
 pub fn NSArchiver::load() -> Unit
-#deprecated
 pub fn NSArchiver::new() -> Self
-#deprecated
 pub fn NSArchiver::new_for_writing_with_mutable_data(NSMutableData) -> Self
 pub fn NSArchiver::not_equal(Self, Self) -> Bool
 pub fn NSArchiver::output(Self, &Logger) -> Unit
-#deprecated
 pub fn NSArchiver::replace_object(Self, NSObject, with_object~ : NSObject) -> Unit
-#deprecated
 pub fn NSArchiver::resolve_class_method(@Objc2Runtime.Sel) -> Bool
-#deprecated
 pub fn NSArchiver::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
-#deprecated
 pub fn[S : ToNSString] NSArchiver::set_keys(NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
-#deprecated
 pub fn NSArchiver::set_version(Int64) -> Unit
 pub fn NSArchiver::static_class() -> @Objc2Runtime.Class?
-#deprecated
 pub fn NSArchiver::superclass() -> @Objc2Runtime.Class
 pub fn NSArchiver::tap(Self, (Self) -> Unit) -> Self
 pub fn NSArchiver::to_string(Self) -> String
-#deprecated
 pub fn NSArchiver::use_stored_accessor() -> Bool
-#deprecated
 pub fn NSArchiver::version() -> Int64
 pub impl Eq for NSArchiver
 pub impl Hash for NSArchiver
@@ -5355,178 +5315,100 @@ pub impl IsNSObject for NSCalendar
 pub impl @Objc2Runtime.ObjCObject for NSCalendar
 
 pub struct NSCalendarDate(@Objc2Runtime.Object)
-#deprecated
 pub fn NSCalendarDate::access_instance_variables_directly() -> Bool
 pub fn NSCalendarDate::adopt(@Objc2Runtime.NullableObject) -> Self?
-#deprecated
 pub fn NSCalendarDate::alloc() -> Self
 pub fn NSCalendarDate::as_nscalendardate(Self) -> Self
 pub fn NSCalendarDate::as_nsdate(Self) -> NSDate
 pub fn NSCalendarDate::as_nsobject(Self) -> NSObject
 pub fn NSCalendarDate::as_nssecurecoding(Self) -> NSSecureCoding
 pub fn NSCalendarDate::as_object(Self) -> @Objc2Runtime.Object
-#deprecated
 pub fn[S : ToNSString] NSCalendarDate::automatically_notifies_observers_for_key(S) -> Bool
-#deprecated
 pub fn NSCalendarDate::calendar_date() -> NSObject
-#deprecated
 pub fn NSCalendarDate::calendar_format(Self) -> String
-#deprecated
 pub fn NSCalendarDate::cancel_previous_perform_requests_with_target(NSObject) -> Unit
-#deprecated
 pub fn NSCalendarDate::cancel_previous_perform_requests_with_target_selector(NSObject, @Objc2Runtime.Sel, object? : NSObject) -> Unit
 pub fn[S : @Objc2Runtime.ObjCObject] NSCalendarDate::cast(S) -> Self?
-#deprecated
 pub fn NSCalendarDate::class() -> @Objc2Runtime.Class
-#deprecated
 pub fn NSCalendarDate::class_fallbacks_for_keyed_archiver() -> NSArrayOf[NSString]
-#deprecated
 pub fn NSCalendarDate::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
-#deprecated
 pub fn NSCalendarDate::conforms_to_protocol(NSObject) -> Bool
-#deprecated
 pub fn NSCalendarDate::date() -> Self
-#deprecated
 pub fn NSCalendarDate::date_by_adding_years(Self, Int64, months~ : Int64, days~ : Int64, hours~ : Int64, minutes~ : Int64, seconds~ : Int64) -> Self
-#deprecated
 pub fn[S : ToNSString] NSCalendarDate::date_with_natural_language_string(S) -> NSObject?
-#deprecated
 pub fn[S : ToNSString] NSCalendarDate::date_with_natural_language_string_locale(S, locale? : NSObject) -> NSObject?
-#deprecated
 pub fn[S : ToNSString] NSCalendarDate::date_with_string(S) -> NSObject
-#deprecated
 pub fn[S : ToNSString, S2 : ToNSString] NSCalendarDate::date_with_string_calendar_format(S, S2) -> NSObject?
-#deprecated
 pub fn[S : ToNSString, S2 : ToNSString] NSCalendarDate::date_with_string_calendar_format_locale(S, S2, locale? : NSObject) -> NSObject?
-#deprecated
 pub fn NSCalendarDate::date_with_time_interval(Double, since_date~ : NSDate) -> Self
-#deprecated
 pub fn NSCalendarDate::date_with_time_interval_since1970(Double) -> Self
-#deprecated
 pub fn NSCalendarDate::date_with_time_interval_since_now(Double) -> Self
-#deprecated
 pub fn NSCalendarDate::date_with_time_interval_since_reference_date(Double) -> Self
-#deprecated
 pub fn NSCalendarDate::date_with_year(Int64, month~ : UInt64, day~ : UInt64, hour~ : UInt64, minute~ : UInt64, second~ : UInt64, time_zone? : NSTimeZone) -> NSObject
-#deprecated
 pub fn NSCalendarDate::day_of_common_era(Self) -> Int64
-#deprecated
 pub fn NSCalendarDate::day_of_month(Self) -> Int64
-#deprecated
 pub fn NSCalendarDate::day_of_week(Self) -> Int64
-#deprecated
 pub fn NSCalendarDate::day_of_year(Self) -> Int64
-#deprecated
 pub fn NSCalendarDate::debug_description() -> String?
-#deprecated
 pub fn NSCalendarDate::description() -> String?
-#deprecated
 pub fn[S : ToNSString] NSCalendarDate::description_with_calendar_format(Self, S) -> String
-#deprecated
 pub fn[S : ToNSString] NSCalendarDate::description_with_calendar_format_locale(Self, S, locale? : NSObject) -> String
-#deprecated
 pub fn NSCalendarDate::description_with_locale(Self, NSObject?) -> String
-#deprecated
 pub fn NSCalendarDate::distant_future() -> Self
-#deprecated
 pub fn NSCalendarDate::distant_past() -> Self
 pub fn NSCalendarDate::equal(Self, Self) -> Bool
 pub fn NSCalendarDate::from_object(@Objc2Runtime.Object) -> Self
-#deprecated
 pub fn NSCalendarDate::hash() -> UInt64
 pub fn NSCalendarDate::hash_combine(Self, Hasher) -> Unit
-#deprecated
 pub fn NSCalendarDate::hour_of_day(Self) -> Int64
-#deprecated
 pub fn NSCalendarDate::init(Self) -> Self
-#deprecated
 pub fn NSCalendarDate::init_with_coder(Self, NSCoder) -> Self?
-#deprecated
 pub fn[S : ToNSString] NSCalendarDate::init_with_string(Self, S) -> Self?
-#deprecated
 pub fn[S : ToNSString, S2 : ToNSString] NSCalendarDate::init_with_string_calendar_format(Self, S, S2) -> Self?
-#deprecated
 pub fn[S : ToNSString, S2 : ToNSString] NSCalendarDate::init_with_string_calendar_format_locale(Self, S, S2, locale? : NSObject) -> Self?
-#deprecated
 pub fn NSCalendarDate::init_with_time_interval(Self, Double, since_date~ : NSDate) -> Self
-#deprecated
 pub fn NSCalendarDate::init_with_time_interval_since1970(Self, Double) -> Self
-#deprecated
 pub fn NSCalendarDate::init_with_time_interval_since_now(Self, Double) -> Self
-#deprecated
 pub fn NSCalendarDate::init_with_time_interval_since_reference_date(Self, Double) -> Self
-#deprecated
 pub fn NSCalendarDate::init_with_year(Self, Int64, month~ : UInt64, day~ : UInt64, hour~ : UInt64, minute~ : UInt64, second~ : UInt64, time_zone? : NSTimeZone) -> Self
-#deprecated
 pub fn NSCalendarDate::initialize() -> Unit
-#deprecated
 pub fn NSCalendarDate::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> NSMethodSignature?
-#deprecated
 pub fn NSCalendarDate::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
-#deprecated
 pub fn NSCalendarDate::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
-#deprecated
 pub fn[S : ToNSString] NSCalendarDate::key_paths_for_values_affecting_value_for_key(S) -> NSSetOf[NSString]
-#deprecated
 pub fn NSCalendarDate::load() -> Unit
-#deprecated
 pub fn NSCalendarDate::minute_of_hour(Self) -> Int64
-#deprecated
 pub fn NSCalendarDate::month_of_year(Self) -> Int64
-#deprecated
 pub fn NSCalendarDate::new() -> Self
-#deprecated
 pub fn NSCalendarDate::new_with_coder(NSCoder) -> Self?
-#deprecated
 pub fn[S : ToNSString] NSCalendarDate::new_with_string(S) -> Self?
-#deprecated
 pub fn[S : ToNSString, S2 : ToNSString] NSCalendarDate::new_with_string_calendar_format(S, S2) -> Self?
-#deprecated
 pub fn[S : ToNSString, S2 : ToNSString] NSCalendarDate::new_with_string_calendar_format_locale(S, S2, locale? : NSObject) -> Self?
 pub fn NSCalendarDate::new_with_time_interval(Double, since_date~ : NSDate) -> Self
-#deprecated
 pub fn NSCalendarDate::new_with_time_interval_since1970(Double) -> Self
-#deprecated
 pub fn NSCalendarDate::new_with_time_interval_since_now(Double) -> Self
-#deprecated
 pub fn NSCalendarDate::new_with_time_interval_since_reference_date(Double) -> Self
 pub fn NSCalendarDate::new_with_year(Int64, month~ : UInt64, day~ : UInt64, hour~ : UInt64, minute~ : UInt64, second~ : UInt64, time_zone? : NSTimeZone) -> Self
 pub fn NSCalendarDate::not_equal(Self, Self) -> Bool
-#deprecated
 pub fn NSCalendarDate::now() -> NSDate
 pub fn NSCalendarDate::output(Self, &Logger) -> Unit
-#deprecated
 pub fn NSCalendarDate::resolve_class_method(@Objc2Runtime.Sel) -> Bool
-#deprecated
 pub fn NSCalendarDate::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
-#deprecated
 pub fn NSCalendarDate::second_of_minute(Self) -> Int64
-#deprecated
 pub fn NSCalendarDate::set_calendar_format(Self, NSString?) -> Unit
-#deprecated
 pub fn[S : ToNSString] NSCalendarDate::set_keys(NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
-#deprecated
 pub fn NSCalendarDate::set_time_zone(Self, NSTimeZone?) -> Unit
-#deprecated
 pub fn NSCalendarDate::set_version(Int64) -> Unit
 pub fn NSCalendarDate::static_class() -> @Objc2Runtime.Class?
-#deprecated
 pub fn NSCalendarDate::superclass() -> @Objc2Runtime.Class
-#deprecated
 pub fn NSCalendarDate::supports_secure_coding() -> Bool
 pub fn NSCalendarDate::tap(Self, (Self) -> Unit) -> Self
-#deprecated
 pub fn NSCalendarDate::time_interval_since_reference_date() -> Double
-#deprecated
 pub fn NSCalendarDate::time_zone(Self) -> NSTimeZone
 pub fn NSCalendarDate::to_string(Self) -> String
-#deprecated
 pub fn NSCalendarDate::use_stored_accessor() -> Bool
-#deprecated
 pub fn NSCalendarDate::version() -> Int64
-#deprecated
 pub fn NSCalendarDate::year_of_common_era(Self) -> Int64
-#deprecated
 pub fn NSCalendarDate::years(Self, @ref.Ref[Int64], months~ : @ref.Ref[Int64], days~ : @ref.Ref[Int64], hours~ : @ref.Ref[Int64], minutes~ : @ref.Ref[Int64], seconds~ : @ref.Ref[Int64], since_date~ : Self) -> Unit
 pub impl Eq for NSCalendarDate
 pub impl Hash for NSCalendarDate
@@ -5878,7 +5760,6 @@ pub fn[S : ToNSString] NSCoder::decode_int32_for_key(Self, S) -> Int32
 pub fn[S : ToNSString] NSCoder::decode_int64_for_key(Self, S) -> Int64
 pub fn[S : ToNSString] NSCoder::decode_int_for_key(Self, S) -> Int32
 pub fn[S : ToNSString] NSCoder::decode_integer_for_key(Self, S) -> Int64
-#deprecated
 pub fn NSCoder::decode_nx_object(Self) -> NSObject?
 pub fn NSCoder::decode_object(Self) -> NSObject?
 pub fn[S : ToNSString] NSCoder::decode_object_for_key(Self, S) -> NSObject?
@@ -5915,7 +5796,6 @@ pub fn[S : ToNSString] NSCoder::encode_int(Self, Int32, for_key~ : S) -> Unit
 pub fn[S : ToNSString] NSCoder::encode_int32(Self, Int32, for_key~ : S) -> Unit
 pub fn[S : ToNSString] NSCoder::encode_int64(Self, Int64, for_key~ : S) -> Unit
 pub fn[S : ToNSString] NSCoder::encode_integer(Self, Int64, for_key~ : S) -> Unit
-#deprecated
 pub fn NSCoder::encode_nx_object(Self, NSObject) -> Unit
 pub fn NSCoder::encode_object(Self, NSObject?) -> Unit
 pub fn[S : ToNSString] NSCoder::encode_object_for_key(Self, NSObject?, S) -> Unit
@@ -6336,153 +6216,86 @@ pub impl IsNSObject for NSConditionLock
 pub impl @Objc2Runtime.ObjCObject for NSConditionLock
 
 pub struct NSConnection(@Objc2Runtime.Object)
-#deprecated
 pub fn NSConnection::access_instance_variables_directly() -> Bool
-#deprecated
 pub fn[S : ToNSString] NSConnection::add_request_mode(Self, S) -> Unit
-#deprecated
 pub fn NSConnection::add_run_loop(Self, NSRunLoop) -> Unit
 pub fn NSConnection::adopt(@Objc2Runtime.NullableObject) -> Self?
-#deprecated
 pub fn NSConnection::all_connections() -> NSArrayOf[Self]
-#deprecated
 pub fn NSConnection::alloc() -> Self
 pub fn NSConnection::as_nsconnection(Self) -> Self
 pub fn NSConnection::as_nsobject(Self) -> NSObject
 pub fn NSConnection::as_object(Self) -> @Objc2Runtime.Object
-#deprecated
 pub fn[S : ToNSString] NSConnection::automatically_notifies_observers_for_key(S) -> Bool
-#deprecated
 pub fn NSConnection::cancel_previous_perform_requests_with_target(NSObject) -> Unit
-#deprecated
 pub fn NSConnection::cancel_previous_perform_requests_with_target_selector(NSObject, @Objc2Runtime.Sel, object? : NSObject) -> Unit
 pub fn[S : @Objc2Runtime.ObjCObject] NSConnection::cast(S) -> Self?
-#deprecated
 pub fn NSConnection::class() -> @Objc2Runtime.Class
-#deprecated
 pub fn NSConnection::class_fallbacks_for_keyed_archiver() -> NSArrayOf[NSString]
-#deprecated
 pub fn NSConnection::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
-#deprecated
 pub fn NSConnection::conforms_to_protocol(NSObject) -> Bool
-#deprecated
 pub fn NSConnection::connection_with_receive_port(receive_port? : NSPort, send_port? : NSPort) -> Self?
-#deprecated
 pub fn[S : ToNSString] NSConnection::connection_with_registered_name(S, host? : NSString) -> Self?
-#deprecated
 pub fn[S : ToNSString] NSConnection::connection_with_registered_name_host_using_name_server(S, NSString?, NSPortNameServer) -> Self?
-#deprecated
 pub fn NSConnection::current_conversation() -> NSObject?
-#deprecated
 pub fn NSConnection::debug_description() -> String?
-#deprecated
 pub fn NSConnection::default_connection() -> Self
-#deprecated
 pub fn NSConnection::delegate(Self) -> NSConnectionDelegate?
-#deprecated
 pub fn NSConnection::description() -> String?
-#deprecated
 pub fn NSConnection::dispatch_with_components(Self, NSArray) -> Unit
-#deprecated
 pub fn NSConnection::enable_multiple_threads(Self) -> Unit
 pub fn NSConnection::equal(Self, Self) -> Bool
 pub fn NSConnection::from_object(@Objc2Runtime.Object) -> Self
-#deprecated
 pub fn NSConnection::hash() -> UInt64
 pub fn NSConnection::hash_combine(Self, Hasher) -> Unit
-#deprecated
 pub fn NSConnection::independent_conversation_queueing(Self) -> Bool
-#deprecated
 pub fn NSConnection::init(Self) -> Self
-#deprecated
 pub fn NSConnection::init_with_receive_port(Self, receive_port? : NSPort, send_port? : NSPort) -> Self?
-#deprecated
 pub fn NSConnection::initialize() -> Unit
-#deprecated
 pub fn NSConnection::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> NSMethodSignature?
-#deprecated
 pub fn NSConnection::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
-#deprecated
 pub fn NSConnection::invalidate(Self) -> Unit
-#deprecated
 pub fn NSConnection::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
-#deprecated
 pub fn NSConnection::is_valid(Self) -> Bool
-#deprecated
 pub fn[S : ToNSString] NSConnection::key_paths_for_values_affecting_value_for_key(S) -> NSSetOf[NSString]
-#deprecated
 pub fn NSConnection::load() -> Unit
-#deprecated
 pub fn NSConnection::local_objects(Self) -> NSArray
-#deprecated
 pub fn NSConnection::multiple_threads_enabled(Self) -> Bool
-#deprecated
 pub fn NSConnection::new() -> Self
 pub fn NSConnection::new_with_receive_port(receive_port? : NSPort, send_port? : NSPort) -> Self?
 pub fn NSConnection::not_equal(Self, Self) -> Bool
 pub fn NSConnection::output(Self, &Logger) -> Unit
-#deprecated
 pub fn NSConnection::receive_port(Self) -> NSPort
-#deprecated
 pub fn NSConnection::register_name(Self, NSString?) -> Bool
-#deprecated
 pub fn NSConnection::register_name_with_name_server(Self, NSString?, NSPortNameServer) -> Bool
-#deprecated
 pub fn NSConnection::remote_objects(Self) -> NSArray
-#deprecated
 pub fn[S : ToNSString] NSConnection::remove_request_mode(Self, S) -> Unit
-#deprecated
 pub fn NSConnection::remove_run_loop(Self, NSRunLoop) -> Unit
-#deprecated
 pub fn NSConnection::reply_timeout(Self) -> Double
-#deprecated
 pub fn NSConnection::request_modes(Self) -> NSArrayOf[NSString]
-#deprecated
 pub fn NSConnection::request_timeout(Self) -> Double
-#deprecated
 pub fn NSConnection::resolve_class_method(@Objc2Runtime.Sel) -> Bool
-#deprecated
 pub fn NSConnection::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
-#deprecated
 pub fn NSConnection::root_object(Self) -> NSObject?
-#deprecated
 pub fn NSConnection::root_proxy(Self) -> NSDistantObject
-#deprecated
 pub fn[S : ToNSString] NSConnection::root_proxy_for_connection_with_registered_name(S, host? : NSString) -> NSDistantObject?
-#deprecated
 pub fn[S : ToNSString] NSConnection::root_proxy_for_connection_with_registered_name_host_using_name_server(S, NSString?, NSPortNameServer) -> NSDistantObject?
-#deprecated
 pub fn NSConnection::run_in_new_thread(Self) -> Unit
-#deprecated
 pub fn NSConnection::send_port(Self) -> NSPort
-#deprecated
 pub fn[S : ToNSString] NSConnection::service_connection_with_name(S, root_object~ : NSObject) -> Self?
-#deprecated
 pub fn[S : ToNSString] NSConnection::service_connection_with_name_root_object_using_name_server(S, NSObject, NSPortNameServer) -> Self?
-#deprecated
 pub fn NSConnection::set_delegate(Self, NSConnectionDelegate?) -> Unit
-#deprecated
 pub fn NSConnection::set_independent_conversation_queueing(Self, Bool) -> Unit
-#deprecated
 pub fn[S : ToNSString] NSConnection::set_keys(NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
-#deprecated
 pub fn NSConnection::set_reply_timeout(Self, Double) -> Unit
-#deprecated
 pub fn NSConnection::set_request_timeout(Self, Double) -> Unit
-#deprecated
 pub fn NSConnection::set_root_object(Self, NSObject?) -> Unit
-#deprecated
 pub fn NSConnection::set_version(Int64) -> Unit
 pub fn NSConnection::static_class() -> @Objc2Runtime.Class?
-#deprecated
 pub fn NSConnection::statistics(Self) -> NSDictionaryOf[NSString, NSNumber]
-#deprecated
 pub fn NSConnection::superclass() -> @Objc2Runtime.Class
 pub fn NSConnection::tap(Self, (Self) -> Unit) -> Self
 pub fn NSConnection::to_string(Self) -> String
-#deprecated
 pub fn NSConnection::use_stored_accessor() -> Bool
-#deprecated
 pub fn NSConnection::version() -> Int64
 pub impl Eq for NSConnection
 pub impl Hash for NSConnection
@@ -6495,23 +6308,17 @@ pub struct NSConnectionDelegate(@Objc2Runtime.Object)
 pub fn NSConnectionDelegate::adopt(@Objc2Runtime.NullableObject) -> Self?
 pub fn NSConnectionDelegate::as_nsconnectiondelegate(Self) -> Self
 pub fn NSConnectionDelegate::as_object(Self) -> @Objc2Runtime.Object
-#deprecated
 pub fn NSConnectionDelegate::authenticate_components(Self, NSArray, with_data~ : NSData) -> Bool
-#deprecated
 pub fn NSConnectionDelegate::authentication_data_for_components(Self, NSArray) -> NSData
 pub fn[S : @Objc2Runtime.ObjCObject] NSConnectionDelegate::cast(S) -> Self?
-#deprecated
 pub fn NSConnectionDelegate::connection_handle_request(Self, NSConnection, NSDistantObjectRequest) -> Bool
-#deprecated
 pub fn NSConnectionDelegate::connection_should_make_new_connection(Self, NSConnection, NSConnection) -> Bool
-#deprecated
 pub fn NSConnectionDelegate::create_conversation_for_connection(Self, NSConnection) -> NSObject
 pub fn NSConnectionDelegate::equal(Self, Self) -> Bool
 pub fn NSConnectionDelegate::from_object(@Objc2Runtime.Object) -> Self
 pub fn NSConnectionDelegate::hash(Self) -> Int32
 pub fn NSConnectionDelegate::hash_combine(Self, Hasher) -> Unit
 pub fn NSConnectionDelegate::implement((@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl) -> Self
-#deprecated
 pub fn NSConnectionDelegate::make_new_connection(Self, NSConnection, sender~ : NSConnection) -> Bool
 pub fn NSConnectionDelegate::not_equal(Self, Self) -> Bool
 pub fn NSConnectionDelegate::on_authenticate_components(@Objc2Runtime.ClassDecl, (Self, NSArray, NSData) -> Bool) -> @Objc2Runtime.ClassDecl
@@ -6853,7 +6660,6 @@ pub fn NSData::as_object(Self) -> @Objc2Runtime.Object
 pub fn[S : ToNSString] NSData::automatically_notifies_observers_for_key(S) -> Bool
 pub fn NSData::base64_encoded_data_with_options(Self, @Objc2Runtime.Bitflags[NSDataBase64EncodingOptions]) -> Self
 pub fn NSData::base64_encoded_string_with_options(Self, @Objc2Runtime.Bitflags[NSDataBase64EncodingOptions]) -> String
-#deprecated
 pub fn NSData::base64_encoding(Self) -> String
 pub fn NSData::cancel_previous_perform_requests_with_target(NSObject) -> Unit
 pub fn NSData::cancel_previous_perform_requests_with_target_selector(NSObject, @Objc2Runtime.Sel, object? : NSObject) -> Unit
@@ -6871,7 +6677,6 @@ pub fn NSData::data_with_bytes_no_copy(Bytes, length~ : UInt64) -> Self
 pub fn NSData::data_with_bytes_no_copy_length_free_when_done(Bytes, UInt64, Bool) -> Self
 pub fn[S : ToNSString] NSData::data_with_contents_of_file(S) -> Self?
 pub fn[S : ToNSString] NSData::data_with_contents_of_file_options(S, read_options_mask? : @Objc2Runtime.Bitflags[NSDataReadingOptions]) -> Self raise @Objc2Runtime.CocoaError
-#deprecated
 pub fn[S : ToNSString] NSData::data_with_contents_of_mapped_file(S) -> NSObject?
 pub fn NSData::data_with_contents_of_url(NSURL) -> Self?
 pub fn NSData::data_with_contents_of_url_options(NSURL, read_options_mask? : @Objc2Runtime.Bitflags[NSDataReadingOptions]) -> Self raise @Objc2Runtime.CocoaError
@@ -6886,7 +6691,6 @@ pub fn NSData::from_bytes(Bytes) -> Self
 pub fn NSData::from_bytes_view(BytesView) -> Self
 pub fn NSData::from_cf(@CoreFoundation.CFData) -> Self?
 pub fn NSData::from_object(@Objc2Runtime.Object) -> Self
-#deprecated
 pub fn NSData::get_bytes(Self, Bytes) -> Unit
 pub fn NSData::get_bytes_length(Self, Bytes, UInt64) -> Unit
 pub fn NSData::get_bytes_range(Self, Bytes, NSRange) -> Unit
@@ -6895,7 +6699,6 @@ pub fn NSData::hash_combine(Self, Hasher) -> Unit
 pub fn NSData::init(Self) -> Self
 pub fn NSData::init_with_base64_encoded_data(Self, Self, options? : @Objc2Runtime.Bitflags[NSDataBase64DecodingOptions]) -> Self?
 pub fn[S : ToNSString] NSData::init_with_base64_encoded_string(Self, S, options? : @Objc2Runtime.Bitflags[NSDataBase64DecodingOptions]) -> Self?
-#deprecated
 pub fn[S : ToNSString] NSData::init_with_base64_encoding(Self, S) -> Self?
 pub fn NSData::init_with_bytes(Self, Bytes, length~ : UInt64) -> Self
 pub fn NSData::init_with_bytes_no_copy(Self, Bytes, length~ : UInt64) -> Self
@@ -6904,7 +6707,6 @@ pub fn NSData::init_with_bytes_no_copy_length_deallocator_raw(Self, Bytes, UInt6
 pub fn NSData::init_with_bytes_no_copy_length_free_when_done(Self, Bytes, UInt64, Bool) -> Self
 pub fn[S : ToNSString] NSData::init_with_contents_of_file(Self, S) -> Self?
 pub fn[S : ToNSString] NSData::init_with_contents_of_file_options(Self, S, read_options_mask? : @Objc2Runtime.Bitflags[NSDataReadingOptions]) -> Self raise @Objc2Runtime.CocoaError
-#deprecated
 pub fn[S : ToNSString] NSData::init_with_contents_of_mapped_file(Self, S) -> Self?
 pub fn NSData::init_with_contents_of_url(Self, NSURL) -> Self?
 pub fn NSData::init_with_contents_of_url_options(Self, NSURL, read_options_mask? : @Objc2Runtime.Bitflags[NSDataReadingOptions]) -> Self raise @Objc2Runtime.CocoaError
@@ -6922,7 +6724,6 @@ pub fn NSData::load() -> Unit
 pub fn NSData::new() -> Self
 pub fn NSData::new_with_base64_encoded_data(Self, options? : @Objc2Runtime.Bitflags[NSDataBase64DecodingOptions]) -> Self?
 pub fn[S : ToNSString] NSData::new_with_base64_encoded_string(S, options? : @Objc2Runtime.Bitflags[NSDataBase64DecodingOptions]) -> Self?
-#deprecated
 pub fn[S : ToNSString] NSData::new_with_base64_encoding(S) -> Self?
 pub fn NSData::new_with_bytes(Bytes, length~ : UInt64) -> Self
 pub fn NSData::new_with_bytes_no_copy(Bytes, length~ : UInt64) -> Self
@@ -6931,7 +6732,6 @@ pub fn NSData::new_with_bytes_no_copy_length_deallocator_raw(Bytes, UInt64, @Obj
 pub fn NSData::new_with_bytes_no_copy_length_free_when_done(Bytes, UInt64, Bool) -> Self
 pub fn[S : ToNSString] NSData::new_with_contents_of_file(S) -> Self?
 pub fn[S : ToNSString] NSData::new_with_contents_of_file_options(S, read_options_mask? : @Objc2Runtime.Bitflags[NSDataReadingOptions]) -> Self raise @Objc2Runtime.CocoaError
-#deprecated
 pub fn[S : ToNSString] NSData::new_with_contents_of_mapped_file(S) -> Self?
 pub fn NSData::new_with_contents_of_url(NSURL) -> Self?
 pub fn NSData::new_with_contents_of_url_options(NSURL, read_options_mask? : @Objc2Runtime.Bitflags[NSDataReadingOptions]) -> Self raise @Objc2Runtime.CocoaError
@@ -7093,7 +6893,6 @@ pub fn NSDataWritingOptions::without_overwriting() -> @Objc2Runtime.Bitflags[Sel
 
 pub struct NSDate(@Objc2Runtime.Object)
 pub fn NSDate::access_instance_variables_directly() -> Bool
-#deprecated
 pub fn NSDate::add_time_interval(Self, Double) -> NSObject
 pub fn NSDate::adopt(@Objc2Runtime.NullableObject) -> Self?
 pub fn NSDate::alloc() -> Self
@@ -7112,13 +6911,9 @@ pub fn NSDate::compare(Self, Self) -> NSComparisonResult
 pub fn NSDate::conforms_to_protocol(NSObject) -> Bool
 pub fn NSDate::date() -> Self
 pub fn NSDate::date_by_adding_time_interval(Self, Double) -> Self
-#deprecated
 pub fn NSDate::date_with_calendar_format(Self, format? : NSString, time_zone? : NSTimeZone) -> NSCalendarDate
-#deprecated
 pub fn[S : ToNSString] NSDate::date_with_natural_language_string(S) -> NSObject?
-#deprecated
 pub fn[S : ToNSString] NSDate::date_with_natural_language_string_locale(S, locale? : NSObject) -> NSObject?
-#deprecated
 pub fn[S : ToNSString] NSDate::date_with_string(S) -> NSObject
 pub fn NSDate::date_with_time_interval(Double, since_date~ : Self) -> Self
 pub fn NSDate::date_with_time_interval_since1970(Double) -> Self
@@ -7126,7 +6921,6 @@ pub fn NSDate::date_with_time_interval_since_now(Double) -> Self
 pub fn NSDate::date_with_time_interval_since_reference_date(Double) -> Self
 pub fn NSDate::debug_description() -> String?
 pub fn NSDate::description(Self) -> String
-#deprecated
 pub fn NSDate::description_with_calendar_format(Self, format? : NSString, time_zone? : NSTimeZone, locale? : NSObject) -> String?
 pub fn NSDate::description_with_locale(Self, NSObject?) -> String
 pub fn NSDate::distant_future() -> Self
@@ -7139,7 +6933,6 @@ pub fn NSDate::hash() -> UInt64
 pub fn NSDate::hash_combine(Self, Hasher) -> Unit
 pub fn NSDate::init(Self) -> Self
 pub fn NSDate::init_with_coder(Self, NSCoder) -> Self?
-#deprecated
 pub fn[S : ToNSString] NSDate::init_with_string(Self, S) -> Self?
 pub fn NSDate::init_with_time_interval(Self, Double, since_date~ : Self) -> Self
 pub fn NSDate::init_with_time_interval_since1970(Self, Double) -> Self
@@ -7155,7 +6948,6 @@ pub fn NSDate::later_date(Self, Self) -> Self
 pub fn NSDate::load() -> Unit
 pub fn NSDate::new() -> Self
 pub fn NSDate::new_with_coder(NSCoder) -> Self?
-#deprecated
 pub fn[S : ToNSString] NSDate::new_with_string(S) -> Self?
 pub fn NSDate::new_with_time_interval(Double, since_date~ : Self) -> Self
 pub fn NSDate::new_with_time_interval_since1970(Double) -> Self
@@ -7257,7 +7049,6 @@ pub fn NSDateComponents::set_second(Self, Int64) -> Unit
 pub fn NSDateComponents::set_time_zone(Self, NSTimeZone?) -> Unit
 pub fn NSDateComponents::set_value(Self, Int64, for_component? : @Objc2Runtime.Bitflags[NSCalendarUnit]) -> Unit
 pub fn NSDateComponents::set_version(Int64) -> Unit
-#deprecated
 pub fn NSDateComponents::set_week(Self, Int64) -> Unit
 pub fn NSDateComponents::set_week_of_month(Self, Int64) -> Unit
 pub fn NSDateComponents::set_week_of_year(Self, Int64) -> Unit
@@ -7274,7 +7065,6 @@ pub fn NSDateComponents::to_string(Self) -> String
 pub fn NSDateComponents::use_stored_accessor() -> Bool
 pub fn NSDateComponents::value_for_component(Self, @Objc2Runtime.Bitflags[NSCalendarUnit]) -> Int64
 pub fn NSDateComponents::version() -> Int64
-#deprecated
 pub fn NSDateComponents::week(Self) -> Int64
 pub fn NSDateComponents::week_of_month(Self) -> Int64
 pub fn NSDateComponents::week_of_year(Self) -> Int64
@@ -7407,7 +7197,6 @@ pub struct NSDateFormatter(@Objc2Runtime.Object)
 pub fn NSDateFormatter::access_instance_variables_directly() -> Bool
 pub fn NSDateFormatter::adopt(@Objc2Runtime.NullableObject) -> Self?
 pub fn NSDateFormatter::alloc() -> Self
-#deprecated
 pub fn NSDateFormatter::allows_natural_language(Self) -> Bool
 pub fn NSDateFormatter::am_symbol(Self) -> String?
 pub fn NSDateFormatter::as_nscoding(Self) -> NSCoding
@@ -7445,7 +7234,6 @@ pub fn NSDateFormatter::gregorian_start_date(Self) -> NSDate?
 pub fn NSDateFormatter::hash() -> UInt64
 pub fn NSDateFormatter::hash_combine(Self, Hasher) -> Unit
 pub fn NSDateFormatter::init(Self) -> Self
-#deprecated
 pub fn[S : ToNSString] NSDateFormatter::init_with_date_format(Self, S, allow_natural_language~ : Bool) -> Self
 pub fn NSDateFormatter::initialize() -> Unit
 pub fn NSDateFormatter::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> NSMethodSignature?
@@ -7818,7 +7606,7 @@ pub fn NSDecimalNumber::number_with_unsigned_integer(UInt64) -> NSNumber
 pub fn NSDecimalNumber::number_with_unsigned_long(UInt64) -> NSNumber
 pub fn NSDecimalNumber::number_with_unsigned_long_long(UInt64) -> NSNumber
 pub fn NSDecimalNumber::number_with_unsigned_short(UInt16) -> NSNumber
-pub fn NSDecimalNumber::obj_c_type(Self) -> String
+pub fn NSDecimalNumber::obj_c_type(Self) -> Bytes
 pub fn NSDecimalNumber::one() -> Self
 pub fn NSDecimalNumber::output(Self, &Logger) -> Unit
 pub fn NSDecimalNumber::resolve_class_method(@Objc2Runtime.Sel) -> Bool
@@ -8332,36 +8120,26 @@ pub impl @Objc2Runtime.ObjCObject for NSDiscardableContent
 
 pub struct NSDistantObject(@Objc2Runtime.Object)
 pub fn NSDistantObject::adopt(@Objc2Runtime.NullableObject) -> Self?
-#deprecated
 pub fn NSDistantObject::alloc() -> NSObject
 pub fn NSDistantObject::as_nscoding(Self) -> NSCoding
 pub fn NSDistantObject::as_nsdistantobject(Self) -> Self
 pub fn NSDistantObject::as_nsproxy(Self) -> NSProxy
 pub fn NSDistantObject::as_object(Self) -> @Objc2Runtime.Object
 pub fn[S : @Objc2Runtime.ObjCObject] NSDistantObject::cast(S) -> Self?
-#deprecated
 pub fn NSDistantObject::class() -> @Objc2Runtime.Class
-#deprecated
 pub fn NSDistantObject::connection_for_proxy(Self) -> NSConnection
 pub fn NSDistantObject::equal(Self, Self) -> Bool
 pub fn NSDistantObject::from_object(@Objc2Runtime.Object) -> Self
 pub fn NSDistantObject::hash(Self) -> Int32
 pub fn NSDistantObject::hash_combine(Self, Hasher) -> Unit
-#deprecated
 pub fn NSDistantObject::init_with_coder(Self, NSCoder) -> Self?
-#deprecated
 pub fn NSDistantObject::init_with_local(Self, NSObject, connection~ : NSConnection) -> Self
-#deprecated
 pub fn NSDistantObject::init_with_target(Self, NSObject, connection~ : NSConnection) -> Self?
 pub fn NSDistantObject::not_equal(Self, Self) -> Bool
 pub fn NSDistantObject::output(Self, &Logger) -> Unit
-#deprecated
 pub fn NSDistantObject::proxy_with_local(NSObject, connection~ : NSConnection) -> NSObject
-#deprecated
 pub fn NSDistantObject::proxy_with_target(NSObject, connection~ : NSConnection) -> NSObject?
-#deprecated
 pub fn NSDistantObject::responds_to_selector(@Objc2Runtime.Sel) -> Bool
-#deprecated
 pub fn NSDistantObject::set_protocol_for_proxy(Self, NSObject?) -> Unit
 pub fn NSDistantObject::static_class() -> @Objc2Runtime.Class?
 pub fn NSDistantObject::tap(Self, (Self) -> Unit) -> Self
@@ -8374,80 +8152,49 @@ pub impl IsNSProxy for NSDistantObject
 pub impl @Objc2Runtime.ObjCObject for NSDistantObject
 
 pub struct NSDistantObjectRequest(@Objc2Runtime.Object)
-#deprecated
 pub fn NSDistantObjectRequest::access_instance_variables_directly() -> Bool
 pub fn NSDistantObjectRequest::adopt(@Objc2Runtime.NullableObject) -> Self?
-#deprecated
 pub fn NSDistantObjectRequest::alloc() -> Self
 pub fn NSDistantObjectRequest::as_nsdistantobjectrequest(Self) -> Self
 pub fn NSDistantObjectRequest::as_nsobject(Self) -> NSObject
 pub fn NSDistantObjectRequest::as_object(Self) -> @Objc2Runtime.Object
-#deprecated
 pub fn[S : ToNSString] NSDistantObjectRequest::automatically_notifies_observers_for_key(S) -> Bool
-#deprecated
 pub fn NSDistantObjectRequest::cancel_previous_perform_requests_with_target(NSObject) -> Unit
-#deprecated
 pub fn NSDistantObjectRequest::cancel_previous_perform_requests_with_target_selector(NSObject, @Objc2Runtime.Sel, object? : NSObject) -> Unit
 pub fn[S : @Objc2Runtime.ObjCObject] NSDistantObjectRequest::cast(S) -> Self?
-#deprecated
 pub fn NSDistantObjectRequest::class() -> @Objc2Runtime.Class
-#deprecated
 pub fn NSDistantObjectRequest::class_fallbacks_for_keyed_archiver() -> NSArrayOf[NSString]
-#deprecated
 pub fn NSDistantObjectRequest::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
-#deprecated
 pub fn NSDistantObjectRequest::conforms_to_protocol(NSObject) -> Bool
-#deprecated
 pub fn NSDistantObjectRequest::connection(Self) -> NSConnection
-#deprecated
 pub fn NSDistantObjectRequest::conversation(Self) -> NSObject
-#deprecated
 pub fn NSDistantObjectRequest::debug_description() -> String?
-#deprecated
 pub fn NSDistantObjectRequest::description() -> String?
 pub fn NSDistantObjectRequest::equal(Self, Self) -> Bool
 pub fn NSDistantObjectRequest::from_object(@Objc2Runtime.Object) -> Self
-#deprecated
 pub fn NSDistantObjectRequest::hash() -> UInt64
 pub fn NSDistantObjectRequest::hash_combine(Self, Hasher) -> Unit
-#deprecated
 pub fn NSDistantObjectRequest::init(Self) -> Self
-#deprecated
 pub fn NSDistantObjectRequest::initialize() -> Unit
-#deprecated
 pub fn NSDistantObjectRequest::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> NSMethodSignature?
-#deprecated
 pub fn NSDistantObjectRequest::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
-#deprecated
 pub fn NSDistantObjectRequest::invocation(Self) -> NSInvocation
-#deprecated
 pub fn NSDistantObjectRequest::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
-#deprecated
 pub fn[S : ToNSString] NSDistantObjectRequest::key_paths_for_values_affecting_value_for_key(S) -> NSSetOf[NSString]
-#deprecated
 pub fn NSDistantObjectRequest::load() -> Unit
-#deprecated
 pub fn NSDistantObjectRequest::new() -> Self
 pub fn NSDistantObjectRequest::not_equal(Self, Self) -> Bool
 pub fn NSDistantObjectRequest::output(Self, &Logger) -> Unit
-#deprecated
 pub fn NSDistantObjectRequest::reply_with_exception(Self, NSException?) -> Unit
-#deprecated
 pub fn NSDistantObjectRequest::resolve_class_method(@Objc2Runtime.Sel) -> Bool
-#deprecated
 pub fn NSDistantObjectRequest::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
-#deprecated
 pub fn[S : ToNSString] NSDistantObjectRequest::set_keys(NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
-#deprecated
 pub fn NSDistantObjectRequest::set_version(Int64) -> Unit
 pub fn NSDistantObjectRequest::static_class() -> @Objc2Runtime.Class?
-#deprecated
 pub fn NSDistantObjectRequest::superclass() -> @Objc2Runtime.Class
 pub fn NSDistantObjectRequest::tap(Self, (Self) -> Unit) -> Self
 pub fn NSDistantObjectRequest::to_string(Self) -> String
-#deprecated
 pub fn NSDistantObjectRequest::use_stored_accessor() -> Bool
-#deprecated
 pub fn NSDistantObjectRequest::version() -> Int64
 pub impl Eq for NSDistantObjectRequest
 pub impl Hash for NSDistantObjectRequest
@@ -9447,7 +9194,6 @@ pub fn NSFileManager::cancel_previous_perform_requests_with_target(NSObject) -> 
 pub fn NSFileManager::cancel_previous_perform_requests_with_target_selector(NSObject, @Objc2Runtime.Sel, object? : NSObject) -> Unit
 pub fn[S : @Objc2Runtime.ObjCObject] NSFileManager::cast(S) -> Self?
 pub fn[S : ToNSString] NSFileManager::change_current_directory_path(Self, S) -> Bool
-#deprecated
 pub fn[S : ToNSString] NSFileManager::change_file_attributes(Self, NSDictionary, at_path~ : S) -> Bool
 pub fn NSFileManager::class() -> @Objc2Runtime.Class
 pub fn NSFileManager::class_fallbacks_for_keyed_archiver() -> NSArrayOf[NSString]
@@ -9461,14 +9207,11 @@ pub fn[S : ToNSString] NSFileManager::contents_of_directory_at_path(Self, S) -> 
 pub fn NSFileManager::contents_of_directory_at_url(Self, NSURL, including_properties_for_keys? : NSArrayOf[NSString], options? : @Objc2Runtime.Bitflags[NSDirectoryEnumerationOptions]) -> NSArrayOf[NSURL] raise @Objc2Runtime.CocoaError
 pub fn[S : ToNSString, S2 : ToNSString] NSFileManager::copy_item_at_path(Self, S, to_path~ : S2) -> Unit raise @Objc2Runtime.CocoaError
 pub fn NSFileManager::copy_item_at_url(Self, NSURL, to_url~ : NSURL) -> Unit raise @Objc2Runtime.CocoaError
-#deprecated
 pub fn[S : ToNSString, S2 : ToNSString] NSFileManager::copy_path(Self, S, to_path~ : S2, handler? : NSObject) -> Bool
-#deprecated
 pub fn[S : ToNSString] NSFileManager::create_directory_at_path(Self, S, attributes~ : NSDictionary) -> Bool
 pub fn[S : ToNSString] NSFileManager::create_directory_at_path_with_intermediate_directories(Self, S, Bool, attributes? : NSDictionary) -> Unit raise @Objc2Runtime.CocoaError
 pub fn NSFileManager::create_directory_at_url(Self, NSURL, with_intermediate_directories~ : Bool, attributes? : NSDictionary) -> Unit raise @Objc2Runtime.CocoaError
 pub fn[S : ToNSString] NSFileManager::create_file_at_path(Self, S, contents? : NSData, attributes? : NSDictionary) -> Bool
-#deprecated
 pub fn[S : ToNSString, S2 : ToNSString] NSFileManager::create_symbolic_link_at_path_path_content(Self, S, S2) -> Bool
 pub fn[S : ToNSString, S2 : ToNSString] NSFileManager::create_symbolic_link_at_path_with_destination_path(Self, S, S2) -> Unit raise @Objc2Runtime.CocoaError
 pub fn NSFileManager::create_symbolic_link_at_url(Self, NSURL, with_destination_url~ : NSURL) -> Unit raise @Objc2Runtime.CocoaError
@@ -9479,7 +9222,6 @@ pub fn NSFileManager::default_manager() -> Self
 pub fn NSFileManager::delegate(Self) -> NSFileManagerDelegate?
 pub fn NSFileManager::description() -> String?
 pub fn[S : ToNSString] NSFileManager::destination_of_symbolic_link_at_path(Self, S) -> String raise @Objc2Runtime.CocoaError
-#deprecated
 pub fn[S : ToNSString] NSFileManager::directory_contents_at_path(Self, S) -> NSArray?
 pub fn[S : ToNSString] NSFileManager::display_name_at_path(Self, S) -> String
 pub fn[S : ToNSString] NSFileManager::enumerator_at_path(Self, S) -> NSDirectoryEnumerator?
@@ -9493,13 +9235,11 @@ pub async fn NSFileManager::fetch_latest_remote_version_of_item_at_url_async(Sel
 pub fn NSFileManager::fetch_latest_remote_version_of_item_at_url_async_available() -> Bool
 pub fn NSFileManager::fetch_latest_remote_version_of_item_at_url_raw(Self, NSURL, @Objc2Runtime.Block) -> Unit raise @Objc2Runtime.CocoaError
 pub fn NSFileManager::fetch_latest_remote_version_of_item_at_url_raw_available() -> Bool
-#deprecated
 pub fn[S : ToNSString] NSFileManager::file_attributes_at_path(Self, S, traverse_link~ : Bool) -> NSDictionary?
 pub fn[S : ToNSString] NSFileManager::file_exists_at_path(Self, S) -> Bool
 pub fn[S : ToNSString] NSFileManager::file_exists_at_path_is_directory(Self, S) -> (Bool, Bool)
-#deprecated
 pub fn[S : ToNSString] NSFileManager::file_system_attributes_at_path(Self, S) -> NSDictionary?
-pub fn[S : ToNSString] NSFileManager::file_system_representation_with_path(Self, S) -> String
+pub fn[S : ToNSString] NSFileManager::file_system_representation_with_path(Self, S) -> Bytes
 pub fn NSFileManager::from_object(@Objc2Runtime.Object) -> Self
 pub fn NSFileManager::get_file_provider_services_for_item_at_url(Self, NSURL, (NSDictionary?, @Objc2Runtime.CocoaError?) -> Unit) -> Unit
 pub async fn NSFileManager::get_file_provider_services_for_item_at_url_async(Self, NSURL) -> NSDictionary? raise @Objc2Runtime.CocoaError
@@ -9523,25 +9263,21 @@ pub fn[S : ToNSString] NSFileManager::is_writable_file_at_path(Self, S) -> Bool
 pub fn[S : ToNSString] NSFileManager::key_paths_for_values_affecting_value_for_key(S) -> NSSetOf[NSString]
 pub fn[S : ToNSString, S2 : ToNSString] NSFileManager::link_item_at_path(Self, S, to_path~ : S2) -> Unit raise @Objc2Runtime.CocoaError
 pub fn NSFileManager::link_item_at_url(Self, NSURL, to_url~ : NSURL) -> Unit raise @Objc2Runtime.CocoaError
-#deprecated
 pub fn[S : ToNSString, S2 : ToNSString] NSFileManager::link_path(Self, S, to_path~ : S2, handler? : NSObject) -> Bool
 pub fn NSFileManager::load() -> Unit
 pub fn NSFileManager::mounted_volume_urls_including_resource_values_for_keys(Self, property_keys? : NSArrayOf[NSString], options? : @Objc2Runtime.Bitflags[NSVolumeEnumerationOptions]) -> NSArrayOf[NSURL]?
 pub fn[S : ToNSString, S2 : ToNSString] NSFileManager::move_item_at_path(Self, S, to_path~ : S2) -> Unit raise @Objc2Runtime.CocoaError
 pub fn NSFileManager::move_item_at_url(Self, NSURL, to_url~ : NSURL) -> Unit raise @Objc2Runtime.CocoaError
-#deprecated
 pub fn[S : ToNSString, S2 : ToNSString] NSFileManager::move_path(Self, S, to_path~ : S2, handler? : NSObject) -> Bool
 pub fn NSFileManager::new() -> Self
 pub fn NSFileManager::not_equal(Self, Self) -> Bool
 pub fn NSFileManager::output(Self, &Logger) -> Unit
-#deprecated
 pub fn[S : ToNSString] NSFileManager::path_content_of_symbolic_link_at_path(Self, S) -> String?
 pub fn NSFileManager::pause_sync_for_ubiquitous_item_at_url(Self, NSURL, (@Objc2Runtime.CocoaError?) -> Unit) -> Unit raise @Objc2Runtime.CocoaError
 pub async fn NSFileManager::pause_sync_for_ubiquitous_item_at_url_async(Self, NSURL) -> Unit raise @Objc2Runtime.CocoaError
 pub fn NSFileManager::pause_sync_for_ubiquitous_item_at_url_async_available() -> Bool
 pub fn NSFileManager::pause_sync_for_ubiquitous_item_at_url_raw(Self, NSURL, @Objc2Runtime.Block) -> Unit raise @Objc2Runtime.CocoaError
 pub fn NSFileManager::pause_sync_for_ubiquitous_item_at_url_raw_available() -> Bool
-#deprecated
 pub fn[S : ToNSString] NSFileManager::remove_file_at_path(Self, S, handler? : NSObject) -> Bool
 pub fn[S : ToNSString] NSFileManager::remove_item_at_path(Self, S) -> Unit raise @Objc2Runtime.CocoaError
 pub fn NSFileManager::remove_item_at_url(Self, NSURL) -> Unit raise @Objc2Runtime.CocoaError
@@ -9963,11 +9699,9 @@ pub fn NSFileVersionReplacingOptions::by_moving() -> @Objc2Runtime.Bitflags[Self
 
 pub struct NSFileWrapper(@Objc2Runtime.Object)
 pub fn NSFileWrapper::access_instance_variables_directly() -> Bool
-#deprecated
 pub fn[S : ToNSString] NSFileWrapper::add_file_with_path(Self, S) -> String
 pub fn NSFileWrapper::add_file_wrapper(Self, Self) -> String
 pub fn[S : ToNSString] NSFileWrapper::add_regular_file_with_contents(Self, NSData, preferred_filename~ : S) -> String
-#deprecated
 pub fn[S : ToNSString, S2 : ToNSString] NSFileWrapper::add_symbolic_link_with_destination(Self, S, preferred_filename~ : S2) -> String
 pub fn NSFileWrapper::adopt(@Objc2Runtime.NullableObject) -> Self?
 pub fn NSFileWrapper::alloc() -> Self
@@ -9995,11 +9729,9 @@ pub fn NSFileWrapper::hash_combine(Self, Hasher) -> Unit
 pub fn NSFileWrapper::init(Self) -> Self
 pub fn NSFileWrapper::init_directory_with_file_wrappers(Self, NSDictionaryOf[NSString, Self]) -> Self
 pub fn NSFileWrapper::init_regular_file_with_contents(Self, NSData) -> Self
-#deprecated
 pub fn[S : ToNSString] NSFileWrapper::init_symbolic_link_with_destination(Self, S) -> Self
 pub fn NSFileWrapper::init_symbolic_link_with_destination_url(Self, NSURL) -> Self
 pub fn NSFileWrapper::init_with_coder(Self, NSCoder) -> Self?
-#deprecated
 pub fn[S : ToNSString] NSFileWrapper::init_with_path(Self, S) -> Self?
 pub fn NSFileWrapper::init_with_serialized_representation(Self, NSData) -> Self?
 pub fn NSFileWrapper::init_with_url(Self, NSURL, options? : @Objc2Runtime.Bitflags[NSFileWrapperReadingOptions]) -> Self raise @Objc2Runtime.CocoaError
@@ -10014,16 +9746,13 @@ pub fn NSFileWrapper::key_for_file_wrapper(Self, Self) -> String?
 pub fn[S : ToNSString] NSFileWrapper::key_paths_for_values_affecting_value_for_key(S) -> NSSetOf[NSString]
 pub fn NSFileWrapper::load() -> Unit
 pub fn NSFileWrapper::matches_contents_of_url(Self, NSURL) -> Bool
-#deprecated
 pub fn[S : ToNSString] NSFileWrapper::needs_to_be_updated_from_path(Self, S) -> Bool
 pub fn NSFileWrapper::new() -> Self
 pub fn NSFileWrapper::new_directory_with_file_wrappers(NSDictionaryOf[NSString, Self]) -> Self
 pub fn NSFileWrapper::new_regular_file_with_contents(NSData) -> Self
-#deprecated
 pub fn[S : ToNSString] NSFileWrapper::new_symbolic_link_with_destination(S) -> Self
 pub fn NSFileWrapper::new_symbolic_link_with_destination_url(NSURL) -> Self
 pub fn NSFileWrapper::new_with_coder(NSCoder) -> Self?
-#deprecated
 pub fn[S : ToNSString] NSFileWrapper::new_with_path(S) -> Self?
 pub fn NSFileWrapper::new_with_serialized_representation(NSData) -> Self?
 pub fn NSFileWrapper::new_with_url(NSURL, options? : @Objc2Runtime.Bitflags[NSFileWrapperReadingOptions]) -> Self raise @Objc2Runtime.CocoaError
@@ -10044,16 +9773,13 @@ pub fn NSFileWrapper::set_version(Int64) -> Unit
 pub fn NSFileWrapper::static_class() -> @Objc2Runtime.Class?
 pub fn NSFileWrapper::superclass() -> @Objc2Runtime.Class
 pub fn NSFileWrapper::supports_secure_coding() -> Bool
-#deprecated
 pub fn NSFileWrapper::symbolic_link_destination(Self) -> String
 pub fn NSFileWrapper::symbolic_link_destination_url(Self) -> NSURL?
 pub fn NSFileWrapper::tap(Self, (Self) -> Unit) -> Self
 pub fn NSFileWrapper::to_string(Self) -> String
-#deprecated
 pub fn[S : ToNSString] NSFileWrapper::update_from_path(Self, S) -> Bool
 pub fn NSFileWrapper::use_stored_accessor() -> Bool
 pub fn NSFileWrapper::version() -> Int64
-#deprecated
 pub fn[S : ToNSString] NSFileWrapper::write_to_file(Self, S, atomically~ : Bool, update_filenames~ : Bool) -> Bool
 pub fn NSFileWrapper::write_to_url(Self, NSURL, options? : @Objc2Runtime.Bitflags[NSFileWrapperWritingOptions], original_contents_url? : NSURL) -> Unit raise @Objc2Runtime.CocoaError
 pub impl Eq for NSFileWrapper
@@ -10176,90 +9902,54 @@ pub impl Show for NSFormattingUnitStyle
 pub impl @Objc2Runtime.CEnum for NSFormattingUnitStyle
 
 pub struct NSGarbageCollector(@Objc2Runtime.Object)
-#deprecated
 pub fn NSGarbageCollector::access_instance_variables_directly() -> Bool
 pub fn NSGarbageCollector::adopt(@Objc2Runtime.NullableObject) -> Self?
-#deprecated
 pub fn NSGarbageCollector::alloc() -> Self
 pub fn NSGarbageCollector::as_nsgarbagecollector(Self) -> Self
 pub fn NSGarbageCollector::as_nsobject(Self) -> NSObject
 pub fn NSGarbageCollector::as_object(Self) -> @Objc2Runtime.Object
-#deprecated
 pub fn[S : ToNSString] NSGarbageCollector::automatically_notifies_observers_for_key(S) -> Bool
-#deprecated
 pub fn NSGarbageCollector::cancel_previous_perform_requests_with_target(NSObject) -> Unit
-#deprecated
 pub fn NSGarbageCollector::cancel_previous_perform_requests_with_target_selector(NSObject, @Objc2Runtime.Sel, object? : NSObject) -> Unit
 pub fn[S : @Objc2Runtime.ObjCObject] NSGarbageCollector::cast(S) -> Self?
-#deprecated
 pub fn NSGarbageCollector::class() -> @Objc2Runtime.Class
-#deprecated
 pub fn NSGarbageCollector::class_fallbacks_for_keyed_archiver() -> NSArrayOf[NSString]
-#deprecated
 pub fn NSGarbageCollector::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
-#deprecated
 pub fn NSGarbageCollector::collect_exhaustively(Self) -> Unit
-#deprecated
 pub fn NSGarbageCollector::collect_if_needed(Self) -> Unit
-#deprecated
 pub fn NSGarbageCollector::conforms_to_protocol(NSObject) -> Bool
-#deprecated
 pub fn NSGarbageCollector::debug_description() -> String?
-#deprecated
 pub fn NSGarbageCollector::default_collector() -> NSObject
-#deprecated
 pub fn NSGarbageCollector::description() -> String?
-#deprecated
 pub fn NSGarbageCollector::disable(Self) -> Unit
-#deprecated
 pub fn NSGarbageCollector::disable_collector_for_pointer(Self, Bytes) -> Unit
-#deprecated
 pub fn NSGarbageCollector::enable(Self) -> Unit
-#deprecated
 pub fn NSGarbageCollector::enable_collector_for_pointer(Self, Bytes) -> Unit
 pub fn NSGarbageCollector::equal(Self, Self) -> Bool
 pub fn NSGarbageCollector::from_object(@Objc2Runtime.Object) -> Self
-#deprecated
 pub fn NSGarbageCollector::hash() -> UInt64
 pub fn NSGarbageCollector::hash_combine(Self, Hasher) -> Unit
-#deprecated
 pub fn NSGarbageCollector::init(Self) -> Self
-#deprecated
 pub fn NSGarbageCollector::initialize() -> Unit
-#deprecated
 pub fn NSGarbageCollector::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> NSMethodSignature?
-#deprecated
 pub fn NSGarbageCollector::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
-#deprecated
 pub fn NSGarbageCollector::is_collecting(Self) -> Bool
-#deprecated
 pub fn NSGarbageCollector::is_enabled(Self) -> Bool
-#deprecated
 pub fn NSGarbageCollector::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
-#deprecated
 pub fn[S : ToNSString] NSGarbageCollector::key_paths_for_values_affecting_value_for_key(S) -> NSSetOf[NSString]
-#deprecated
 pub fn NSGarbageCollector::load() -> Unit
-#deprecated
 pub fn NSGarbageCollector::new() -> Self
 pub fn NSGarbageCollector::not_equal(Self, Self) -> Bool
 pub fn NSGarbageCollector::output(Self, &Logger) -> Unit
-#deprecated
 pub fn NSGarbageCollector::resolve_class_method(@Objc2Runtime.Sel) -> Bool
-#deprecated
 pub fn NSGarbageCollector::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
-#deprecated
 pub fn[S : ToNSString] NSGarbageCollector::set_keys(NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
-#deprecated
 pub fn NSGarbageCollector::set_version(Int64) -> Unit
 pub fn NSGarbageCollector::static_class() -> @Objc2Runtime.Class?
-#deprecated
 pub fn NSGarbageCollector::superclass() -> @Objc2Runtime.Class
 pub fn NSGarbageCollector::tap(Self, (Self) -> Unit) -> Self
 pub fn NSGarbageCollector::to_string(Self) -> String
-#deprecated
 pub fn NSGarbageCollector::use_stored_accessor() -> Bool
-#deprecated
 pub fn NSGarbageCollector::version() -> Int64
 pub impl Eq for NSGarbageCollector
 pub impl Hash for NSGarbageCollector
@@ -10838,7 +10528,6 @@ pub fn NSHost::current_host() -> Self
 pub fn NSHost::debug_description() -> String?
 pub fn NSHost::description() -> String?
 pub fn NSHost::equal(Self, Self) -> Bool
-#deprecated
 pub fn NSHost::flush_host_cache() -> Unit
 pub fn NSHost::from_object(@Objc2Runtime.Object) -> Self
 pub fn NSHost::hash() -> UInt64
@@ -10850,7 +10539,6 @@ pub fn NSHost::initialize() -> Unit
 pub fn NSHost::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> NSMethodSignature?
 pub fn NSHost::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
 pub fn NSHost::is_equal_to_host(Self, Self) -> Bool
-#deprecated
 pub fn NSHost::is_host_cache_enabled() -> Bool
 pub fn NSHost::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
 pub fn[S : ToNSString] NSHost::key_paths_for_values_affecting_value_for_key(S) -> NSSetOf[NSString]
@@ -10863,7 +10551,6 @@ pub fn NSHost::not_equal(Self, Self) -> Bool
 pub fn NSHost::output(Self, &Logger) -> Unit
 pub fn NSHost::resolve_class_method(@Objc2Runtime.Sel) -> Bool
 pub fn NSHost::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
-#deprecated
 pub fn NSHost::set_host_cache_enabled(Bool) -> Unit
 pub fn[S : ToNSString] NSHost::set_keys(NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
 pub fn NSHost::set_version(Int64) -> Unit
@@ -11973,9 +11660,7 @@ pub struct NSKeyedArchiver(@Objc2Runtime.Object)
 pub fn NSKeyedArchiver::access_instance_variables_directly() -> Bool
 pub fn NSKeyedArchiver::adopt(@Objc2Runtime.NullableObject) -> Self?
 pub fn NSKeyedArchiver::alloc() -> Self
-#deprecated
 pub fn[S : ToNSString] NSKeyedArchiver::archive_root_object(NSObject, to_file~ : S) -> Bool
-#deprecated
 pub fn NSKeyedArchiver::archived_data_with_root_object(NSObject) -> NSData
 pub fn NSKeyedArchiver::archived_data_with_root_object_requiring_secure_coding(NSObject, Bool) -> NSData raise @Objc2Runtime.CocoaError
 pub fn NSKeyedArchiver::as_nscoder(Self) -> NSCoder
@@ -12010,9 +11695,7 @@ pub fn NSKeyedArchiver::finish_encoding(Self) -> Unit
 pub fn NSKeyedArchiver::from_object(@Objc2Runtime.Object) -> Self
 pub fn NSKeyedArchiver::hash() -> UInt64
 pub fn NSKeyedArchiver::hash_combine(Self, Hasher) -> Unit
-#deprecated
 pub fn NSKeyedArchiver::init(Self) -> Self
-#deprecated
 pub fn NSKeyedArchiver::init_for_writing_with_mutable_data(Self, NSMutableData) -> Self
 pub fn NSKeyedArchiver::init_requiring_secure_coding(Self, Bool) -> Self
 pub fn NSKeyedArchiver::initialize() -> Unit
@@ -12022,7 +11705,6 @@ pub fn NSKeyedArchiver::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
 pub fn[S : ToNSString] NSKeyedArchiver::key_paths_for_values_affecting_value_for_key(S) -> NSSetOf[NSString]
 pub fn NSKeyedArchiver::load() -> Unit
 pub fn NSKeyedArchiver::new() -> Self
-#deprecated
 pub fn NSKeyedArchiver::new_for_writing_with_mutable_data(NSMutableData) -> Self
 pub fn NSKeyedArchiver::new_requiring_secure_coding(Bool) -> Self
 pub fn NSKeyedArchiver::not_equal(Self, Self) -> Bool
@@ -12119,10 +11801,8 @@ pub fn NSKeyedUnarchiver::finish_decoding(Self) -> Unit
 pub fn NSKeyedUnarchiver::from_object(@Objc2Runtime.Object) -> Self
 pub fn NSKeyedUnarchiver::hash() -> UInt64
 pub fn NSKeyedUnarchiver::hash_combine(Self, Hasher) -> Unit
-#deprecated
 pub fn NSKeyedUnarchiver::init(Self) -> Self
 pub fn NSKeyedUnarchiver::init_for_reading_from_data(Self, NSData) -> Self raise @Objc2Runtime.CocoaError
-#deprecated
 pub fn NSKeyedUnarchiver::init_for_reading_with_data(Self, NSData) -> Self
 pub fn NSKeyedUnarchiver::initialize() -> Unit
 pub fn NSKeyedUnarchiver::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> NSMethodSignature?
@@ -12132,7 +11812,6 @@ pub fn[S : ToNSString] NSKeyedUnarchiver::key_paths_for_values_affecting_value_f
 pub fn NSKeyedUnarchiver::load() -> Unit
 pub fn NSKeyedUnarchiver::new() -> Self
 pub fn NSKeyedUnarchiver::new_for_reading_from_data(NSData) -> Self raise @Objc2Runtime.CocoaError
-#deprecated
 pub fn NSKeyedUnarchiver::new_for_reading_with_data(NSData) -> Self
 pub fn NSKeyedUnarchiver::not_equal(Self, Self) -> Bool
 pub fn NSKeyedUnarchiver::output(Self, &Logger) -> Unit
@@ -12150,11 +11829,8 @@ pub fn NSKeyedUnarchiver::static_class() -> @Objc2Runtime.Class?
 pub fn NSKeyedUnarchiver::superclass() -> @Objc2Runtime.Class
 pub fn NSKeyedUnarchiver::tap(Self, (Self) -> Unit) -> Self
 pub fn NSKeyedUnarchiver::to_string(Self) -> String
-#deprecated
 pub fn NSKeyedUnarchiver::unarchive_object_with_data(NSData) -> NSObject?
-#deprecated
 pub fn[S : ToNSString] NSKeyedUnarchiver::unarchive_object_with_file(S) -> NSObject?
-#deprecated
 pub fn NSKeyedUnarchiver::unarchive_top_level_object_with_data(NSData) -> NSObject raise @Objc2Runtime.CocoaError
 pub fn NSKeyedUnarchiver::unarchived_array_of_objects_of_class(@Objc2Runtime.Class, from_data~ : NSData) -> NSArray raise @Objc2Runtime.CocoaError
 pub fn NSKeyedUnarchiver::unarchived_array_of_objects_of_classes(NSSet, from_data~ : NSData) -> NSArray raise @Objc2Runtime.CocoaError
@@ -12794,85 +12470,52 @@ pub impl IsNSScriptWhoseTest for NSLogicalTest
 pub impl @Objc2Runtime.ObjCObject for NSLogicalTest
 
 pub struct NSMachBootstrapServer(@Objc2Runtime.Object)
-#deprecated
 pub fn NSMachBootstrapServer::access_instance_variables_directly() -> Bool
 pub fn NSMachBootstrapServer::adopt(@Objc2Runtime.NullableObject) -> Self?
-#deprecated
 pub fn NSMachBootstrapServer::alloc() -> Self
 pub fn NSMachBootstrapServer::as_nsmachbootstrapserver(Self) -> Self
 pub fn NSMachBootstrapServer::as_nsobject(Self) -> NSObject
 pub fn NSMachBootstrapServer::as_nsportnameserver(Self) -> NSPortNameServer
 pub fn NSMachBootstrapServer::as_object(Self) -> @Objc2Runtime.Object
-#deprecated
 pub fn[S : ToNSString] NSMachBootstrapServer::automatically_notifies_observers_for_key(S) -> Bool
-#deprecated
 pub fn NSMachBootstrapServer::cancel_previous_perform_requests_with_target(NSObject) -> Unit
-#deprecated
 pub fn NSMachBootstrapServer::cancel_previous_perform_requests_with_target_selector(NSObject, @Objc2Runtime.Sel, object? : NSObject) -> Unit
 pub fn[S : @Objc2Runtime.ObjCObject] NSMachBootstrapServer::cast(S) -> Self?
-#deprecated
 pub fn NSMachBootstrapServer::class() -> @Objc2Runtime.Class
-#deprecated
 pub fn NSMachBootstrapServer::class_fallbacks_for_keyed_archiver() -> NSArrayOf[NSString]
-#deprecated
 pub fn NSMachBootstrapServer::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
-#deprecated
 pub fn NSMachBootstrapServer::conforms_to_protocol(NSObject) -> Bool
-#deprecated
 pub fn NSMachBootstrapServer::debug_description() -> String?
-#deprecated
 pub fn NSMachBootstrapServer::description() -> String?
 pub fn NSMachBootstrapServer::equal(Self, Self) -> Bool
 pub fn NSMachBootstrapServer::from_object(@Objc2Runtime.Object) -> Self
-#deprecated
 pub fn NSMachBootstrapServer::hash() -> UInt64
 pub fn NSMachBootstrapServer::hash_combine(Self, Hasher) -> Unit
-#deprecated
 pub fn NSMachBootstrapServer::init(Self) -> Self
-#deprecated
 pub fn NSMachBootstrapServer::initialize() -> Unit
-#deprecated
 pub fn NSMachBootstrapServer::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> NSMethodSignature?
-#deprecated
 pub fn NSMachBootstrapServer::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
-#deprecated
 pub fn NSMachBootstrapServer::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
-#deprecated
 pub fn[S : ToNSString] NSMachBootstrapServer::key_paths_for_values_affecting_value_for_key(S) -> NSSetOf[NSString]
-#deprecated
 pub fn NSMachBootstrapServer::load() -> Unit
-#deprecated
 pub fn NSMachBootstrapServer::new() -> Self
 pub fn NSMachBootstrapServer::not_equal(Self, Self) -> Bool
 pub fn NSMachBootstrapServer::output(Self, &Logger) -> Unit
-#deprecated
 pub fn[S : ToNSString] NSMachBootstrapServer::port_for_name(Self, S) -> NSPort?
-#deprecated
 pub fn[S : ToNSString] NSMachBootstrapServer::port_for_name_host(Self, S, host? : NSString) -> NSPort?
-#deprecated
 pub fn[S : ToNSString] NSMachBootstrapServer::register_port(Self, NSPort, name~ : S) -> Bool
-#deprecated
 pub fn NSMachBootstrapServer::resolve_class_method(@Objc2Runtime.Sel) -> Bool
-#deprecated
 pub fn NSMachBootstrapServer::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
-#deprecated
 pub fn[S : ToNSString] NSMachBootstrapServer::service_port_with_name(Self, S) -> NSPort?
-#deprecated
 pub fn[S : ToNSString] NSMachBootstrapServer::set_keys(NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
-#deprecated
 pub fn NSMachBootstrapServer::set_version(Int64) -> Unit
-#deprecated
 pub fn NSMachBootstrapServer::shared_instance() -> NSObject
 pub fn NSMachBootstrapServer::static_class() -> @Objc2Runtime.Class?
-#deprecated
 pub fn NSMachBootstrapServer::superclass() -> @Objc2Runtime.Class
-#deprecated
 pub fn NSMachBootstrapServer::system_default_port_name_server() -> NSPortNameServer
 pub fn NSMachBootstrapServer::tap(Self, (Self) -> Unit) -> Self
 pub fn NSMachBootstrapServer::to_string(Self) -> String
-#deprecated
 pub fn NSMachBootstrapServer::use_stored_accessor() -> Bool
-#deprecated
 pub fn NSMachBootstrapServer::version() -> Int64
 pub impl Eq for NSMachBootstrapServer
 pub impl Hash for NSMachBootstrapServer
@@ -13330,81 +12973,50 @@ pub impl IsNSPort for NSMessagePort
 pub impl @Objc2Runtime.ObjCObject for NSMessagePort
 
 pub struct NSMessagePortNameServer(@Objc2Runtime.Object)
-#deprecated
 pub fn NSMessagePortNameServer::access_instance_variables_directly() -> Bool
 pub fn NSMessagePortNameServer::adopt(@Objc2Runtime.NullableObject) -> Self?
-#deprecated
 pub fn NSMessagePortNameServer::alloc() -> Self
 pub fn NSMessagePortNameServer::as_nsmessageportnameserver(Self) -> Self
 pub fn NSMessagePortNameServer::as_nsobject(Self) -> NSObject
 pub fn NSMessagePortNameServer::as_nsportnameserver(Self) -> NSPortNameServer
 pub fn NSMessagePortNameServer::as_object(Self) -> @Objc2Runtime.Object
-#deprecated
 pub fn[S : ToNSString] NSMessagePortNameServer::automatically_notifies_observers_for_key(S) -> Bool
-#deprecated
 pub fn NSMessagePortNameServer::cancel_previous_perform_requests_with_target(NSObject) -> Unit
-#deprecated
 pub fn NSMessagePortNameServer::cancel_previous_perform_requests_with_target_selector(NSObject, @Objc2Runtime.Sel, object? : NSObject) -> Unit
 pub fn[S : @Objc2Runtime.ObjCObject] NSMessagePortNameServer::cast(S) -> Self?
-#deprecated
 pub fn NSMessagePortNameServer::class() -> @Objc2Runtime.Class
-#deprecated
 pub fn NSMessagePortNameServer::class_fallbacks_for_keyed_archiver() -> NSArrayOf[NSString]
-#deprecated
 pub fn NSMessagePortNameServer::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
-#deprecated
 pub fn NSMessagePortNameServer::conforms_to_protocol(NSObject) -> Bool
-#deprecated
 pub fn NSMessagePortNameServer::debug_description() -> String?
-#deprecated
 pub fn NSMessagePortNameServer::description() -> String?
 pub fn NSMessagePortNameServer::equal(Self, Self) -> Bool
 pub fn NSMessagePortNameServer::from_object(@Objc2Runtime.Object) -> Self
-#deprecated
 pub fn NSMessagePortNameServer::hash() -> UInt64
 pub fn NSMessagePortNameServer::hash_combine(Self, Hasher) -> Unit
-#deprecated
 pub fn NSMessagePortNameServer::init(Self) -> Self
-#deprecated
 pub fn NSMessagePortNameServer::initialize() -> Unit
-#deprecated
 pub fn NSMessagePortNameServer::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> NSMethodSignature?
-#deprecated
 pub fn NSMessagePortNameServer::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
-#deprecated
 pub fn NSMessagePortNameServer::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
-#deprecated
 pub fn[S : ToNSString] NSMessagePortNameServer::key_paths_for_values_affecting_value_for_key(S) -> NSSetOf[NSString]
-#deprecated
 pub fn NSMessagePortNameServer::load() -> Unit
-#deprecated
 pub fn NSMessagePortNameServer::new() -> Self
 pub fn NSMessagePortNameServer::not_equal(Self, Self) -> Bool
 pub fn NSMessagePortNameServer::output(Self, &Logger) -> Unit
-#deprecated
 pub fn[S : ToNSString] NSMessagePortNameServer::port_for_name(Self, S) -> NSPort?
-#deprecated
 pub fn[S : ToNSString] NSMessagePortNameServer::port_for_name_host(Self, S, host? : NSString) -> NSPort?
-#deprecated
 pub fn NSMessagePortNameServer::resolve_class_method(@Objc2Runtime.Sel) -> Bool
-#deprecated
 pub fn NSMessagePortNameServer::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
-#deprecated
 pub fn[S : ToNSString] NSMessagePortNameServer::set_keys(NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
-#deprecated
 pub fn NSMessagePortNameServer::set_version(Int64) -> Unit
-#deprecated
 pub fn NSMessagePortNameServer::shared_instance() -> NSObject
 pub fn NSMessagePortNameServer::static_class() -> @Objc2Runtime.Class?
-#deprecated
 pub fn NSMessagePortNameServer::superclass() -> @Objc2Runtime.Class
-#deprecated
 pub fn NSMessagePortNameServer::system_default_port_name_server() -> NSPortNameServer
 pub fn NSMessagePortNameServer::tap(Self, (Self) -> Unit) -> Self
 pub fn NSMessagePortNameServer::to_string(Self) -> String
-#deprecated
 pub fn NSMessagePortNameServer::use_stored_accessor() -> Bool
-#deprecated
 pub fn NSMessagePortNameServer::version() -> Int64
 pub impl Eq for NSMessagePortNameServer
 pub impl Hash for NSMessagePortNameServer
@@ -13701,7 +13313,7 @@ pub fn NSMethodSignature::description() -> String?
 pub fn NSMethodSignature::equal(Self, Self) -> Bool
 pub fn NSMethodSignature::frame_length(Self) -> UInt64
 pub fn NSMethodSignature::from_object(@Objc2Runtime.Object) -> Self
-pub fn NSMethodSignature::get_argument_type_at_index(Self, UInt64) -> String
+pub fn NSMethodSignature::get_argument_type_at_index(Self, UInt64) -> Bytes
 pub fn NSMethodSignature::hash() -> UInt64
 pub fn NSMethodSignature::hash_combine(Self, Hasher) -> Unit
 pub fn NSMethodSignature::init(Self) -> Self
@@ -13713,7 +13325,7 @@ pub fn NSMethodSignature::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
 pub fn[S : ToNSString] NSMethodSignature::key_paths_for_values_affecting_value_for_key(S) -> NSSetOf[NSString]
 pub fn NSMethodSignature::load() -> Unit
 pub fn NSMethodSignature::method_return_length(Self) -> UInt64
-pub fn NSMethodSignature::method_return_type(Self) -> String
+pub fn NSMethodSignature::method_return_type(Self) -> Bytes
 pub fn NSMethodSignature::new() -> Self
 pub fn NSMethodSignature::not_equal(Self, Self) -> Bool
 pub fn NSMethodSignature::number_of_arguments(Self) -> UInt64
@@ -13810,7 +13422,6 @@ pub fn NSMorphology::class() -> @Objc2Runtime.Class
 pub fn NSMorphology::class_fallbacks_for_keyed_archiver() -> NSArrayOf[NSString]
 pub fn NSMorphology::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
 pub fn NSMorphology::conforms_to_protocol(NSObject) -> Bool
-#deprecated
 pub fn[S : ToNSString] NSMorphology::custom_pronoun_for_language(Self, S) -> NSMorphologyCustomPronoun?
 pub fn NSMorphology::debug_description() -> String?
 pub fn NSMorphology::definiteness(Self) -> NSGrammaticalDefiniteness
@@ -13839,7 +13450,6 @@ pub fn NSMorphology::part_of_speech(Self) -> NSGrammaticalPartOfSpeech
 pub fn NSMorphology::pronoun_type(Self) -> NSGrammaticalPronounType
 pub fn NSMorphology::resolve_class_method(@Objc2Runtime.Sel) -> Bool
 pub fn NSMorphology::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
-#deprecated
 pub fn[S : ToNSString] NSMorphology::set_custom_pronoun(Self, NSMorphologyCustomPronoun?, for_language~ : S) -> Unit raise @Objc2Runtime.CocoaError
 pub fn NSMorphology::set_definiteness(Self, NSGrammaticalDefiniteness) -> Unit
 pub fn NSMorphology::set_determination(Self, NSGrammaticalDetermination) -> Unit
@@ -13867,99 +13477,59 @@ pub impl IsNSObject for NSMorphology
 pub impl @Objc2Runtime.ObjCObject for NSMorphology
 
 pub struct NSMorphologyCustomPronoun(@Objc2Runtime.Object)
-#deprecated
 pub fn NSMorphologyCustomPronoun::access_instance_variables_directly() -> Bool
 pub fn NSMorphologyCustomPronoun::adopt(@Objc2Runtime.NullableObject) -> Self?
-#deprecated
 pub fn NSMorphologyCustomPronoun::alloc() -> Self
 pub fn NSMorphologyCustomPronoun::as_nsmorphologycustompronoun(Self) -> Self
 pub fn NSMorphologyCustomPronoun::as_nsobject(Self) -> NSObject
 pub fn NSMorphologyCustomPronoun::as_nssecurecoding(Self) -> NSSecureCoding
 pub fn NSMorphologyCustomPronoun::as_object(Self) -> @Objc2Runtime.Object
-#deprecated
 pub fn[S : ToNSString] NSMorphologyCustomPronoun::automatically_notifies_observers_for_key(S) -> Bool
-#deprecated
 pub fn NSMorphologyCustomPronoun::cancel_previous_perform_requests_with_target(NSObject) -> Unit
-#deprecated
 pub fn NSMorphologyCustomPronoun::cancel_previous_perform_requests_with_target_selector(NSObject, @Objc2Runtime.Sel, object? : NSObject) -> Unit
 pub fn[S : @Objc2Runtime.ObjCObject] NSMorphologyCustomPronoun::cast(S) -> Self?
-#deprecated
 pub fn NSMorphologyCustomPronoun::class() -> @Objc2Runtime.Class
-#deprecated
 pub fn NSMorphologyCustomPronoun::class_fallbacks_for_keyed_archiver() -> NSArrayOf[NSString]
-#deprecated
 pub fn NSMorphologyCustomPronoun::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
-#deprecated
 pub fn NSMorphologyCustomPronoun::conforms_to_protocol(NSObject) -> Bool
-#deprecated
 pub fn NSMorphologyCustomPronoun::debug_description() -> String?
-#deprecated
 pub fn NSMorphologyCustomPronoun::description() -> String?
 pub fn NSMorphologyCustomPronoun::equal(Self, Self) -> Bool
 pub fn NSMorphologyCustomPronoun::from_object(@Objc2Runtime.Object) -> Self
-#deprecated
 pub fn NSMorphologyCustomPronoun::hash() -> UInt64
 pub fn NSMorphologyCustomPronoun::hash_combine(Self, Hasher) -> Unit
-#deprecated
 pub fn NSMorphologyCustomPronoun::init(Self) -> Self
-#deprecated
 pub fn NSMorphologyCustomPronoun::initialize() -> Unit
-#deprecated
 pub fn NSMorphologyCustomPronoun::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> NSMethodSignature?
-#deprecated
 pub fn NSMorphologyCustomPronoun::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
-#deprecated
 pub fn NSMorphologyCustomPronoun::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
-#deprecated
 pub fn[S : ToNSString] NSMorphologyCustomPronoun::is_supported_for_language(S) -> Bool
-#deprecated
 pub fn[S : ToNSString] NSMorphologyCustomPronoun::key_paths_for_values_affecting_value_for_key(S) -> NSSetOf[NSString]
-#deprecated
 pub fn NSMorphologyCustomPronoun::load() -> Unit
-#deprecated
 pub fn NSMorphologyCustomPronoun::new() -> Self
 pub fn NSMorphologyCustomPronoun::not_equal(Self, Self) -> Bool
-#deprecated
 pub fn NSMorphologyCustomPronoun::object_form(Self) -> String?
 pub fn NSMorphologyCustomPronoun::output(Self, &Logger) -> Unit
-#deprecated
 pub fn NSMorphologyCustomPronoun::possessive_adjective_form(Self) -> String?
-#deprecated
 pub fn NSMorphologyCustomPronoun::possessive_form(Self) -> String?
-#deprecated
 pub fn NSMorphologyCustomPronoun::reflexive_form(Self) -> String?
-#deprecated
 pub fn[S : ToNSString] NSMorphologyCustomPronoun::required_keys_for_language(S) -> NSArrayOf[NSString]
-#deprecated
 pub fn NSMorphologyCustomPronoun::resolve_class_method(@Objc2Runtime.Sel) -> Bool
-#deprecated
 pub fn NSMorphologyCustomPronoun::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
-#deprecated
 pub fn[S : ToNSString] NSMorphologyCustomPronoun::set_keys(NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
-#deprecated
 pub fn NSMorphologyCustomPronoun::set_object_form(Self, NSString?) -> Unit
-#deprecated
 pub fn NSMorphologyCustomPronoun::set_possessive_adjective_form(Self, NSString?) -> Unit
-#deprecated
 pub fn NSMorphologyCustomPronoun::set_possessive_form(Self, NSString?) -> Unit
-#deprecated
 pub fn NSMorphologyCustomPronoun::set_reflexive_form(Self, NSString?) -> Unit
-#deprecated
 pub fn NSMorphologyCustomPronoun::set_subject_form(Self, NSString?) -> Unit
-#deprecated
 pub fn NSMorphologyCustomPronoun::set_version(Int64) -> Unit
 pub fn NSMorphologyCustomPronoun::static_class() -> @Objc2Runtime.Class?
-#deprecated
 pub fn NSMorphologyCustomPronoun::subject_form(Self) -> String?
-#deprecated
 pub fn NSMorphologyCustomPronoun::superclass() -> @Objc2Runtime.Class
-#deprecated
 pub fn NSMorphologyCustomPronoun::supports_secure_coding() -> Bool
 pub fn NSMorphologyCustomPronoun::tap(Self, (Self) -> Unit) -> Self
 pub fn NSMorphologyCustomPronoun::to_string(Self) -> String
-#deprecated
 pub fn NSMorphologyCustomPronoun::use_stored_accessor() -> Bool
-#deprecated
 pub fn NSMorphologyCustomPronoun::version() -> Int64
 pub impl Eq for NSMorphologyCustomPronoun
 pub impl Hash for NSMorphologyCustomPronoun
@@ -14155,7 +13725,6 @@ pub fn NSMutableArray::remove_object_identical_to(Self, NSObject) -> Unit
 pub fn NSMutableArray::remove_object_identical_to_in_range(Self, NSObject, NSRange) -> Unit
 pub fn NSMutableArray::remove_object_in_range(Self, NSObject, NSRange) -> Unit
 pub fn NSMutableArray::remove_objects_at_indexes(Self, NSIndexSet) -> Unit
-#deprecated
 pub fn NSMutableArray::remove_objects_from_indices(Self, Bytes, num_indices~ : UInt64) -> Unit
 pub fn NSMutableArray::remove_objects_in_array(Self, NSArray) -> Unit
 pub fn NSMutableArray::remove_objects_in_range(Self, NSRange) -> Unit
@@ -15293,7 +14862,6 @@ pub fn NSNetService::port(Self) -> Int64
 pub fn NSNetService::publish(Self) -> Unit
 pub fn NSNetService::publish_with_options(Self, @Objc2Runtime.Bitflags[NSNetServiceOptions]) -> Unit
 pub fn[S : ToNSString] NSNetService::remove_from_run_loop(Self, NSRunLoop, for_mode~ : S) -> Unit
-#deprecated
 pub fn NSNetService::resolve(Self) -> Unit
 pub fn NSNetService::resolve_class_method(@Objc2Runtime.Sel) -> Bool
 pub fn NSNetService::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
@@ -16217,7 +15785,6 @@ pub fn NSObject::class_for_archiver(Self) -> @Objc2Runtime.Class
 pub fn NSObject::class_for_coder(Self) -> @Objc2Runtime.Class
 pub fn NSObject::class_for_keyed_archiver(Self) -> @Objc2Runtime.Class
 pub fn NSObject::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
-#deprecated
 pub fn NSObject::class_for_port_coder(Self) -> @Objc2Runtime.Class
 pub fn NSObject::class_name(Self) -> String
 pub fn[S : ToNSString] NSObject::coerce_value(Self, Self?, for_key~ : S) -> Self?
@@ -16237,18 +15804,13 @@ pub fn[S : ToNSString] NSObject::did_change_value_for_key_with_set_mutation(Self
 pub fn NSObject::does_contain(Self, Self) -> Bool
 pub fn NSObject::does_not_recognize_selector(Self, @Objc2Runtime.Sel) -> Unit
 pub fn NSObject::equal(Self, Self) -> Bool
-#deprecated
 pub fn NSObject::file_manager_should_proceed_after_error(Self, NSFileManager, NSDictionary) -> Bool
-#deprecated
 pub fn[S : ToNSString] NSObject::file_manager_will_process_path(Self, NSFileManager, S) -> Unit
-#deprecated
 pub fn NSObject::finalize(Self) -> Unit
 pub fn NSObject::forward_invocation(Self, NSInvocation) -> Unit
 pub fn NSObject::forwarding_target_for_selector(Self, @Objc2Runtime.Sel) -> Self?
 pub fn NSObject::from_object(@Objc2Runtime.Object) -> Self
-#deprecated
 pub fn[S : ToNSString] NSObject::handle_query_with_unbound_key(Self, S) -> Self?
-#deprecated
 pub fn[S : ToNSString] NSObject::handle_take_value(Self, Self?, for_unbound_key~ : S) -> Unit
 pub fn NSObject::hash(Self) -> UInt64
 pub fn NSObject::hash_cls() -> UInt64
@@ -16310,11 +15872,9 @@ pub fn[S : ToNSString] NSObject::remove_observer(Self, Self, for_key_path~ : S) 
 pub fn[S : ToNSString] NSObject::remove_observer_for_key_path_context(Self, Self, S, @Objc2Runtime.Ptr) -> Unit
 pub fn[S : ToNSString] NSObject::remove_value_at_index(Self, UInt64, from_property_with_key~ : S) -> Unit
 pub fn[S : ToNSString] NSObject::replace_value_at_index(Self, UInt64, in_property_with_key~ : S, with_value~ : Self) -> Unit
-#deprecated
 pub fn NSObject::replacement_object_for_archiver(Self, NSArchiver) -> Self?
 pub fn NSObject::replacement_object_for_coder(Self, NSCoder) -> Self?
 pub fn NSObject::replacement_object_for_keyed_archiver(Self, NSKeyedArchiver) -> Self?
-#deprecated
 pub fn NSObject::replacement_object_for_port_coder(Self, NSPortCoder) -> Self?
 pub fn NSObject::resolve_class_method(@Objc2Runtime.Sel) -> Bool
 pub fn NSObject::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
@@ -16332,7 +15892,6 @@ pub fn NSObject::scripting_is_less_than_or_equal_to(Self, Self) -> Bool
 pub fn NSObject::scripting_properties(Self) -> NSDictionaryOf[NSString, Self]?
 pub fn NSObject::scripting_value_for_specifier(Self, NSScriptObjectSpecifier) -> Self?
 pub fn NSObject::self(Self) -> Self?
-#deprecated
 pub fn[S : ToNSString] NSObject::set_keys(NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
 pub fn[S : ToNSString] NSObject::set_nil_value_for_key(Self, S) -> Unit
 pub fn NSObject::set_observation_info(Self, Bytes) -> Unit
@@ -16345,34 +15904,23 @@ pub fn[S : ToNSString] NSObject::set_value_for_undefined_key(Self, Self?, S) -> 
 pub fn NSObject::set_values_for_keys_with_dictionary(Self, NSDictionary) -> Unit
 pub fn NSObject::set_version(Int64) -> Unit
 pub fn NSObject::static_class() -> @Objc2Runtime.Class?
-#deprecated
 pub fn[S : ToNSString] NSObject::stored_value_for_key(Self, S) -> Self?
 pub fn NSObject::superclass(Self) -> @Objc2Runtime.Class
 pub fn NSObject::superclass_cls() -> @Objc2Runtime.Class
-#deprecated
 pub fn[S : ToNSString] NSObject::take_stored_value(Self, Self?, for_key~ : S) -> Unit
-#deprecated
 pub fn[S : ToNSString] NSObject::take_value_for_key(Self, Self?, S) -> Unit
-#deprecated
 pub fn[S : ToNSString] NSObject::take_value_for_key_path(Self, Self?, S) -> Unit
-#deprecated
 pub fn NSObject::take_values_from_dictionary(Self, NSDictionary) -> Unit
 pub fn NSObject::tap(Self, (Self) -> Unit) -> Self
 pub fn NSObject::to_many_relationship_keys(Self) -> NSArrayOf[NSString]
 pub fn NSObject::to_one_relationship_keys(Self) -> NSArrayOf[NSString]
 pub fn NSObject::to_string(Self) -> String
 pub fn NSObject::to_value_view(Self) -> ObjCValueView
-#deprecated
 pub fn[S : ToNSString] NSObject::unable_to_set_nil_for_key(Self, S) -> Unit
-#deprecated
 pub fn NSObject::url_resource_data_did_become_available(Self, NSURL, NSData) -> Unit
-#deprecated
 pub fn NSObject::url_resource_did_cancel_loading(Self, NSURL) -> Unit
-#deprecated
 pub fn[S : ToNSString] NSObject::url_resource_did_fail_loading_with_reason(Self, NSURL, S) -> Unit
-#deprecated
 pub fn NSObject::url_resource_did_finish_loading(Self, NSURL) -> Unit
-#deprecated
 pub fn NSObject::use_stored_accessor() -> Bool
 pub fn[S : ToNSString] NSObject::validate_value_for_key(Self, @Objc2Runtime.Out[Self], S) -> Unit raise @Objc2Runtime.CocoaError
 pub fn[S : ToNSString] NSObject::validate_value_for_key_path(Self, @Objc2Runtime.Out[Self], S) -> Unit raise @Objc2Runtime.CocoaError
@@ -16382,7 +15930,6 @@ pub fn[S : ToNSString] NSObject::value_for_key_path(Self, S) -> Self?
 pub fn[S : ToNSString] NSObject::value_for_undefined_key(Self, S) -> Self?
 pub fn[S : ToNSString, S2 : ToNSString] NSObject::value_with_name(Self, S, in_property_with_key~ : S2) -> Self?
 pub fn[S : ToNSString] NSObject::value_with_unique_id(Self, Self, in_property_with_key~ : S) -> Self?
-#deprecated
 pub fn NSObject::values_for_keys(Self, NSArray) -> NSDictionary
 pub fn NSObject::version() -> Int64
 pub fn[S : ToNSString] NSObject::will_change(Self, NSKeyValueChange, values_at_indexes~ : NSIndexSet, for_key~ : S) -> Unit
@@ -16463,14 +16010,12 @@ pub fn NSOperation::set_name(Self, NSString?) -> Unit
 pub fn NSOperation::set_quality_of_service(Self, NSQualityOfService) -> Unit
 pub fn NSOperation::set_queue_priority(Self, NSOperationQueuePriority) -> Unit
 pub fn NSOperation::set_raw(Self, @Objc2Runtime.Block) -> Unit
-#deprecated
 pub fn NSOperation::set_thread_priority(Self, Double) -> Unit
 pub fn NSOperation::set_version(Int64) -> Unit
 pub fn NSOperation::start(Self) -> Unit
 pub fn NSOperation::static_class() -> @Objc2Runtime.Class?
 pub fn NSOperation::superclass() -> @Objc2Runtime.Class
 pub fn NSOperation::tap(Self, (Self) -> Unit) -> Self
-#deprecated
 pub fn NSOperation::thread_priority(Self) -> Double
 pub fn NSOperation::to_string(Self) -> String
 pub fn NSOperation::use_stored_accessor() -> Bool
@@ -17257,9 +16802,7 @@ pub fn NSPointerArray::not_equal(Self, Self) -> Bool
 pub fn NSPointerArray::output(Self, &Logger) -> Unit
 pub fn NSPointerArray::pointer_array_with_options(@Objc2Runtime.Bitflags[NSPointerFunctionsOptions]) -> Self
 pub fn NSPointerArray::pointer_array_with_pointer_functions(NSPointerFunctions) -> Self
-#deprecated
 pub fn NSPointerArray::pointer_array_with_strong_objects() -> NSObject
-#deprecated
 pub fn NSPointerArray::pointer_array_with_weak_objects() -> NSObject
 pub fn NSPointerArray::pointer_at_index(Self, UInt64) -> @Objc2Runtime.Ptr
 pub fn NSPointerArray::pointer_functions(Self) -> NSPointerFunctions
@@ -17334,9 +16877,7 @@ pub fn NSPointerFunctions::set_is_equal_function(Self, @Objc2Runtime.Ptr) -> Uni
 pub fn[S : ToNSString] NSPointerFunctions::set_keys(NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
 pub fn NSPointerFunctions::set_relinquish_function(Self, @Objc2Runtime.Ptr) -> Unit
 pub fn NSPointerFunctions::set_size_function(Self, @Objc2Runtime.Ptr) -> Unit
-#deprecated
 pub fn NSPointerFunctions::set_uses_strong_write_barrier(Self, Bool) -> Unit
-#deprecated
 pub fn NSPointerFunctions::set_uses_weak_read_and_write_barriers(Self, Bool) -> Unit
 pub fn NSPointerFunctions::set_version(Int64) -> Unit
 pub fn NSPointerFunctions::size_function(Self) -> @Objc2Runtime.Ptr
@@ -17345,9 +16886,7 @@ pub fn NSPointerFunctions::superclass() -> @Objc2Runtime.Class
 pub fn NSPointerFunctions::tap(Self, (Self) -> Unit) -> Self
 pub fn NSPointerFunctions::to_string(Self) -> String
 pub fn NSPointerFunctions::use_stored_accessor() -> Bool
-#deprecated
 pub fn NSPointerFunctions::uses_strong_write_barrier(Self) -> Bool
-#deprecated
 pub fn NSPointerFunctions::uses_weak_read_and_write_barriers(Self) -> Bool
 pub fn NSPointerFunctions::version() -> Int64
 pub impl Eq for NSPointerFunctions
@@ -17375,7 +16914,6 @@ pub fn NSPointerFunctionsOptions::zeroing_weak_memory() -> @Objc2Runtime.Bitflag
 
 pub struct NSPort(@Objc2Runtime.Object)
 pub fn NSPort::access_instance_variables_directly() -> Bool
-#deprecated
 pub fn[S : ToNSString] NSPort::add_connection(Self, NSConnection, to_run_loop~ : NSRunLoop, for_mode~ : S) -> Unit
 pub fn NSPort::adopt(@Objc2Runtime.NullableObject) -> Self?
 pub fn NSPort::alloc() -> Self
@@ -17411,7 +16949,6 @@ pub fn NSPort::new() -> Self
 pub fn NSPort::not_equal(Self, Self) -> Bool
 pub fn NSPort::output(Self, &Logger) -> Unit
 pub fn NSPort::port() -> Self
-#deprecated
 pub fn[S : ToNSString] NSPort::remove_connection(Self, NSConnection, from_run_loop~ : NSRunLoop, for_mode~ : S) -> Unit
 pub fn[S : ToNSString] NSPort::remove_from_run_loop(Self, NSRunLoop, for_mode~ : S) -> Unit
 pub fn NSPort::reserved_space_length(Self) -> UInt64
@@ -17437,90 +16974,55 @@ pub impl IsNSPort for NSPort
 pub impl @Objc2Runtime.ObjCObject for NSPort
 
 pub struct NSPortCoder(@Objc2Runtime.Object)
-#deprecated
 pub fn NSPortCoder::access_instance_variables_directly() -> Bool
 pub fn NSPortCoder::adopt(@Objc2Runtime.NullableObject) -> Self?
-#deprecated
 pub fn NSPortCoder::alloc() -> Self
 pub fn NSPortCoder::as_nscoder(Self) -> NSCoder
 pub fn NSPortCoder::as_nsobject(Self) -> NSObject
 pub fn NSPortCoder::as_nsportcoder(Self) -> Self
 pub fn NSPortCoder::as_object(Self) -> @Objc2Runtime.Object
-#deprecated
 pub fn[S : ToNSString] NSPortCoder::automatically_notifies_observers_for_key(S) -> Bool
-#deprecated
 pub fn NSPortCoder::cancel_previous_perform_requests_with_target(NSObject) -> Unit
-#deprecated
 pub fn NSPortCoder::cancel_previous_perform_requests_with_target_selector(NSObject, @Objc2Runtime.Sel, object? : NSObject) -> Unit
 pub fn[S : @Objc2Runtime.ObjCObject] NSPortCoder::cast(S) -> Self?
-#deprecated
 pub fn NSPortCoder::class() -> @Objc2Runtime.Class
-#deprecated
 pub fn NSPortCoder::class_fallbacks_for_keyed_archiver() -> NSArrayOf[NSString]
-#deprecated
 pub fn NSPortCoder::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
-#deprecated
 pub fn NSPortCoder::conforms_to_protocol(NSObject) -> Bool
-#deprecated
 pub fn NSPortCoder::connection(Self) -> NSConnection?
-#deprecated
 pub fn NSPortCoder::debug_description() -> String?
-#deprecated
 pub fn NSPortCoder::decode_port_object(Self) -> NSPort?
-#deprecated
 pub fn NSPortCoder::description() -> String?
-#deprecated
 pub fn NSPortCoder::dispatch(Self) -> Unit
-#deprecated
 pub fn NSPortCoder::encode_port_object(Self, NSPort) -> Unit
 pub fn NSPortCoder::equal(Self, Self) -> Bool
 pub fn NSPortCoder::from_object(@Objc2Runtime.Object) -> Self
-#deprecated
 pub fn NSPortCoder::hash() -> UInt64
 pub fn NSPortCoder::hash_combine(Self, Hasher) -> Unit
-#deprecated
 pub fn NSPortCoder::init(Self) -> Self
-#deprecated
 pub fn NSPortCoder::init_with_receive_port(Self, rcv_port? : NSPort, send_port? : NSPort, components? : NSArray) -> Self
-#deprecated
 pub fn NSPortCoder::initialize() -> Unit
-#deprecated
 pub fn NSPortCoder::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> NSMethodSignature?
-#deprecated
 pub fn NSPortCoder::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
-#deprecated
 pub fn NSPortCoder::is_bycopy(Self) -> Bool
-#deprecated
 pub fn NSPortCoder::is_byref(Self) -> Bool
-#deprecated
 pub fn NSPortCoder::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
-#deprecated
 pub fn[S : ToNSString] NSPortCoder::key_paths_for_values_affecting_value_for_key(S) -> NSSetOf[NSString]
-#deprecated
 pub fn NSPortCoder::load() -> Unit
-#deprecated
 pub fn NSPortCoder::new() -> Self
 pub fn NSPortCoder::new_with_receive_port(rcv_port? : NSPort, send_port? : NSPort, components? : NSArray) -> Self
 pub fn NSPortCoder::not_equal(Self, Self) -> Bool
 pub fn NSPortCoder::output(Self, &Logger) -> Unit
-#deprecated
 pub fn NSPortCoder::port_coder_with_receive_port(rcv_port? : NSPort, send_port? : NSPort, components? : NSArray) -> NSObject
-#deprecated
 pub fn NSPortCoder::resolve_class_method(@Objc2Runtime.Sel) -> Bool
-#deprecated
 pub fn NSPortCoder::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
-#deprecated
 pub fn[S : ToNSString] NSPortCoder::set_keys(NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
-#deprecated
 pub fn NSPortCoder::set_version(Int64) -> Unit
 pub fn NSPortCoder::static_class() -> @Objc2Runtime.Class?
-#deprecated
 pub fn NSPortCoder::superclass() -> @Objc2Runtime.Class
 pub fn NSPortCoder::tap(Self, (Self) -> Unit) -> Self
 pub fn NSPortCoder::to_string(Self) -> String
-#deprecated
 pub fn NSPortCoder::use_stored_accessor() -> Bool
-#deprecated
 pub fn NSPortCoder::version() -> Int64
 pub impl Eq for NSPortCoder
 pub impl Hash for NSPortCoder
@@ -17610,82 +17112,50 @@ pub impl IsNSPortMessage for NSPortMessage
 pub impl @Objc2Runtime.ObjCObject for NSPortMessage
 
 pub struct NSPortNameServer(@Objc2Runtime.Object)
-#deprecated
 pub fn NSPortNameServer::access_instance_variables_directly() -> Bool
 pub fn NSPortNameServer::adopt(@Objc2Runtime.NullableObject) -> Self?
-#deprecated
 pub fn NSPortNameServer::alloc() -> Self
 pub fn NSPortNameServer::as_nsobject(Self) -> NSObject
 pub fn NSPortNameServer::as_nsportnameserver(Self) -> Self
 pub fn NSPortNameServer::as_object(Self) -> @Objc2Runtime.Object
-#deprecated
 pub fn[S : ToNSString] NSPortNameServer::automatically_notifies_observers_for_key(S) -> Bool
-#deprecated
 pub fn NSPortNameServer::cancel_previous_perform_requests_with_target(NSObject) -> Unit
-#deprecated
 pub fn NSPortNameServer::cancel_previous_perform_requests_with_target_selector(NSObject, @Objc2Runtime.Sel, object? : NSObject) -> Unit
 pub fn[S : @Objc2Runtime.ObjCObject] NSPortNameServer::cast(S) -> Self?
-#deprecated
 pub fn NSPortNameServer::class() -> @Objc2Runtime.Class
-#deprecated
 pub fn NSPortNameServer::class_fallbacks_for_keyed_archiver() -> NSArrayOf[NSString]
-#deprecated
 pub fn NSPortNameServer::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
-#deprecated
 pub fn NSPortNameServer::conforms_to_protocol(NSObject) -> Bool
-#deprecated
 pub fn NSPortNameServer::debug_description() -> String?
-#deprecated
 pub fn NSPortNameServer::description() -> String?
 pub fn NSPortNameServer::equal(Self, Self) -> Bool
 pub fn NSPortNameServer::from_object(@Objc2Runtime.Object) -> Self
-#deprecated
 pub fn NSPortNameServer::hash() -> UInt64
 pub fn NSPortNameServer::hash_combine(Self, Hasher) -> Unit
-#deprecated
 pub fn NSPortNameServer::init(Self) -> Self
-#deprecated
 pub fn NSPortNameServer::initialize() -> Unit
-#deprecated
 pub fn NSPortNameServer::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> NSMethodSignature?
-#deprecated
 pub fn NSPortNameServer::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
-#deprecated
 pub fn NSPortNameServer::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
-#deprecated
 pub fn[S : ToNSString] NSPortNameServer::key_paths_for_values_affecting_value_for_key(S) -> NSSetOf[NSString]
-#deprecated
 pub fn NSPortNameServer::load() -> Unit
-#deprecated
 pub fn NSPortNameServer::new() -> Self
 pub fn NSPortNameServer::not_equal(Self, Self) -> Bool
 pub fn NSPortNameServer::output(Self, &Logger) -> Unit
-#deprecated
 pub fn[S : ToNSString] NSPortNameServer::port_for_name(Self, S) -> NSPort?
-#deprecated
 pub fn[S : ToNSString] NSPortNameServer::port_for_name_host(Self, S, host? : NSString) -> NSPort?
-#deprecated
 pub fn[S : ToNSString] NSPortNameServer::register_port(Self, NSPort, name~ : S) -> Bool
-#deprecated
 pub fn[S : ToNSString] NSPortNameServer::remove_port_for_name(Self, S) -> Bool
-#deprecated
 pub fn NSPortNameServer::resolve_class_method(@Objc2Runtime.Sel) -> Bool
-#deprecated
 pub fn NSPortNameServer::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
-#deprecated
 pub fn[S : ToNSString] NSPortNameServer::set_keys(NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
-#deprecated
 pub fn NSPortNameServer::set_version(Int64) -> Unit
 pub fn NSPortNameServer::static_class() -> @Objc2Runtime.Class?
-#deprecated
 pub fn NSPortNameServer::superclass() -> @Objc2Runtime.Class
-#deprecated
 pub fn NSPortNameServer::system_default_port_name_server() -> Self
 pub fn NSPortNameServer::tap(Self, (Self) -> Unit) -> Self
 pub fn NSPortNameServer::to_string(Self) -> String
-#deprecated
 pub fn NSPortNameServer::use_stored_accessor() -> Bool
-#deprecated
 pub fn NSPortNameServer::version() -> Int64
 pub impl Eq for NSPortNameServer
 pub impl Hash for NSPortNameServer
@@ -18077,9 +17547,7 @@ pub fn[S : ToNSString] NSProcessInfo::key_paths_for_values_affecting_value_for_k
 pub fn NSProcessInfo::load() -> Unit
 pub fn NSProcessInfo::new() -> Self
 pub fn NSProcessInfo::not_equal(Self, Self) -> Bool
-#deprecated
 pub fn NSProcessInfo::operating_system(Self) -> UInt64
-#deprecated
 pub fn NSProcessInfo::operating_system_name(Self) -> String
 pub fn NSProcessInfo::operating_system_version(Self) -> NSOperatingSystemVersion
 pub fn NSProcessInfo::operating_system_version_string(Self) -> String
@@ -18313,7 +17781,6 @@ pub fn NSPropertyListSerialization::class() -> @Objc2Runtime.Class
 pub fn NSPropertyListSerialization::class_fallbacks_for_keyed_archiver() -> NSArrayOf[NSString]
 pub fn NSPropertyListSerialization::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
 pub fn NSPropertyListSerialization::conforms_to_protocol(NSObject) -> Bool
-#deprecated
 pub fn NSPropertyListSerialization::data_from_property_list(NSObject, format~ : NSPropertyListFormat, error_description~ : @Objc2Runtime.Out[NSString]) -> NSData?
 pub fn NSPropertyListSerialization::data_with_property_list(NSObject, format~ : NSPropertyListFormat, options~ : UInt64) -> NSData raise @Objc2Runtime.CocoaError
 pub fn NSPropertyListSerialization::debug_description() -> String?
@@ -18333,7 +17800,6 @@ pub fn NSPropertyListSerialization::new() -> Self
 pub fn NSPropertyListSerialization::not_equal(Self, Self) -> Bool
 pub fn NSPropertyListSerialization::output(Self, &Logger) -> Unit
 pub fn NSPropertyListSerialization::property_list(NSObject, is_valid_for_format~ : NSPropertyListFormat) -> Bool
-#deprecated
 pub fn NSPropertyListSerialization::property_list_from_data(NSData, mutability_option~ : @Objc2Runtime.Bitflags[NSPropertyListMutabilityOptions], format~ : @ref.Ref[NSPropertyListFormat], error_description~ : @Objc2Runtime.Out[NSString]) -> NSObject?
 pub fn NSPropertyListSerialization::property_list_with_data(NSData, options~ : UInt64, format~ : @ref.Ref[NSPropertyListFormat]) -> NSObject raise @Objc2Runtime.CocoaError
 pub fn NSPropertyListSerialization::property_list_with_stream(NSInputStream, options~ : UInt64, format~ : @ref.Ref[NSPropertyListFormat]) -> NSObject raise @Objc2Runtime.CocoaError
@@ -19181,7 +18647,6 @@ pub fn NSRunLoop::class() -> @Objc2Runtime.Class
 pub fn NSRunLoop::class_fallbacks_for_keyed_archiver() -> NSArrayOf[NSString]
 pub fn NSRunLoop::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
 pub fn NSRunLoop::common_modes() -> NSString?
-#deprecated
 pub fn NSRunLoop::configure_as_server(Self) -> Unit
 pub fn NSRunLoop::conforms_to_protocol(NSObject) -> Bool
 pub fn NSRunLoop::current_mode(Self) -> String?
@@ -19371,7 +18836,6 @@ pub fn NSScriptClassDescription::instance_method_signature_for_selector(@Objc2Ru
 pub fn NSScriptClassDescription::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
 pub fn NSScriptClassDescription::invalidate_class_description_cache() -> Unit
 pub fn[S : ToNSString] NSScriptClassDescription::is_location_required_to_create_for_key(Self, S) -> Bool
-#deprecated
 pub fn[S : ToNSString] NSScriptClassDescription::is_read_only_key(Self, S) -> Bool
 pub fn NSScriptClassDescription::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
 pub fn[S : ToNSString] NSScriptClassDescription::key_paths_for_values_affecting_value_for_key(S) -> NSSetOf[NSString]
@@ -20354,93 +19818,56 @@ pub impl IsNSSocketPort for NSSocketPort
 pub impl @Objc2Runtime.ObjCObject for NSSocketPort
 
 pub struct NSSocketPortNameServer(@Objc2Runtime.Object)
-#deprecated
 pub fn NSSocketPortNameServer::access_instance_variables_directly() -> Bool
 pub fn NSSocketPortNameServer::adopt(@Objc2Runtime.NullableObject) -> Self?
-#deprecated
 pub fn NSSocketPortNameServer::alloc() -> Self
 pub fn NSSocketPortNameServer::as_nsobject(Self) -> NSObject
 pub fn NSSocketPortNameServer::as_nsportnameserver(Self) -> NSPortNameServer
 pub fn NSSocketPortNameServer::as_nssocketportnameserver(Self) -> Self
 pub fn NSSocketPortNameServer::as_object(Self) -> @Objc2Runtime.Object
-#deprecated
 pub fn[S : ToNSString] NSSocketPortNameServer::automatically_notifies_observers_for_key(S) -> Bool
-#deprecated
 pub fn NSSocketPortNameServer::cancel_previous_perform_requests_with_target(NSObject) -> Unit
-#deprecated
 pub fn NSSocketPortNameServer::cancel_previous_perform_requests_with_target_selector(NSObject, @Objc2Runtime.Sel, object? : NSObject) -> Unit
 pub fn[S : @Objc2Runtime.ObjCObject] NSSocketPortNameServer::cast(S) -> Self?
-#deprecated
 pub fn NSSocketPortNameServer::class() -> @Objc2Runtime.Class
-#deprecated
 pub fn NSSocketPortNameServer::class_fallbacks_for_keyed_archiver() -> NSArrayOf[NSString]
-#deprecated
 pub fn NSSocketPortNameServer::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
-#deprecated
 pub fn NSSocketPortNameServer::conforms_to_protocol(NSObject) -> Bool
-#deprecated
 pub fn NSSocketPortNameServer::debug_description() -> String?
-#deprecated
 pub fn NSSocketPortNameServer::default_name_server_port_number(Self) -> UInt16
-#deprecated
 pub fn NSSocketPortNameServer::description() -> String?
 pub fn NSSocketPortNameServer::equal(Self, Self) -> Bool
 pub fn NSSocketPortNameServer::from_object(@Objc2Runtime.Object) -> Self
-#deprecated
 pub fn NSSocketPortNameServer::hash() -> UInt64
 pub fn NSSocketPortNameServer::hash_combine(Self, Hasher) -> Unit
-#deprecated
 pub fn NSSocketPortNameServer::init(Self) -> Self
-#deprecated
 pub fn NSSocketPortNameServer::initialize() -> Unit
-#deprecated
 pub fn NSSocketPortNameServer::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> NSMethodSignature?
-#deprecated
 pub fn NSSocketPortNameServer::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
-#deprecated
 pub fn NSSocketPortNameServer::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
-#deprecated
 pub fn[S : ToNSString] NSSocketPortNameServer::key_paths_for_values_affecting_value_for_key(S) -> NSSetOf[NSString]
-#deprecated
 pub fn NSSocketPortNameServer::load() -> Unit
-#deprecated
 pub fn NSSocketPortNameServer::new() -> Self
 pub fn NSSocketPortNameServer::not_equal(Self, Self) -> Bool
 pub fn NSSocketPortNameServer::output(Self, &Logger) -> Unit
-#deprecated
 pub fn[S : ToNSString] NSSocketPortNameServer::port_for_name(Self, S) -> NSPort?
-#deprecated
 pub fn[S : ToNSString] NSSocketPortNameServer::port_for_name_host(Self, S, host? : NSString) -> NSPort?
-#deprecated
 pub fn[S : ToNSString] NSSocketPortNameServer::port_for_name_host_name_server_port_number(Self, S, NSString?, UInt16) -> NSPort?
-#deprecated
 pub fn[S : ToNSString] NSSocketPortNameServer::register_port(Self, NSPort, name~ : S) -> Bool
-#deprecated
 pub fn[S : ToNSString] NSSocketPortNameServer::register_port_name_name_server_port_number(Self, NSPort, S, UInt16) -> Bool
-#deprecated
 pub fn[S : ToNSString] NSSocketPortNameServer::remove_port_for_name(Self, S) -> Bool
-#deprecated
 pub fn NSSocketPortNameServer::resolve_class_method(@Objc2Runtime.Sel) -> Bool
-#deprecated
 pub fn NSSocketPortNameServer::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
-#deprecated
 pub fn NSSocketPortNameServer::set_default_name_server_port_number(Self, UInt16) -> Unit
-#deprecated
 pub fn[S : ToNSString] NSSocketPortNameServer::set_keys(NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
-#deprecated
 pub fn NSSocketPortNameServer::set_version(Int64) -> Unit
-#deprecated
 pub fn NSSocketPortNameServer::shared_instance() -> NSObject
 pub fn NSSocketPortNameServer::static_class() -> @Objc2Runtime.Class?
-#deprecated
 pub fn NSSocketPortNameServer::superclass() -> @Objc2Runtime.Class
-#deprecated
 pub fn NSSocketPortNameServer::system_default_port_name_server() -> NSPortNameServer
 pub fn NSSocketPortNameServer::tap(Self, (Self) -> Unit) -> Self
 pub fn NSSocketPortNameServer::to_string(Self) -> String
-#deprecated
 pub fn NSSocketPortNameServer::use_stored_accessor() -> Bool
-#deprecated
 pub fn NSSocketPortNameServer::version() -> Int64
 pub impl Eq for NSSocketPortNameServer
 pub impl Hash for NSSocketPortNameServer
@@ -20692,7 +20119,6 @@ pub fn NSStream::description() -> String?
 pub fn NSStream::equal(Self, Self) -> Bool
 pub fn NSStream::from_object(@Objc2Runtime.Object) -> Self
 pub fn NSStream::get_bound_streams_with_buffer_size(UInt64, input_stream~ : @Objc2Runtime.Out[NSInputStream], output_stream~ : @Objc2Runtime.Out[NSOutputStream]) -> Unit
-#deprecated
 pub fn NSStream::get_streams_to_host(NSHost, port~ : Int64, input_stream~ : @Objc2Runtime.Out[NSInputStream], output_stream~ : @Objc2Runtime.Out[NSOutputStream]) -> Unit
 pub fn[S : ToNSString] NSStream::get_streams_to_host_with_name(S, port~ : Int64, input_stream~ : @Objc2Runtime.Out[NSInputStream], output_stream~ : @Objc2Runtime.Out[NSOutputStream]) -> Unit
 pub fn NSStream::hash() -> UInt64
@@ -20804,9 +20230,7 @@ pub fn NSString::as_object(Self) -> @Objc2Runtime.Object
 pub fn[S : ToNSString] NSString::automatically_notifies_observers_for_key(S) -> Bool
 pub fn NSString::available_string_encodings() -> @Objc2Runtime.Ptr
 pub fn NSString::bool_value(Self) -> Bool
-#deprecated
-pub fn NSString::c_string(Self) -> String
-#deprecated
+pub fn NSString::c_string(Self) -> Bytes
 pub fn NSString::c_string_length(Self) -> UInt64
 pub fn NSString::c_string_using_encoding(Self, NSStringEncoding) -> Bytes
 pub fn NSString::can_be_converted_to_encoding(Self, NSStringEncoding) -> Bool
@@ -20847,7 +20271,7 @@ pub fn NSString::enumerate_substrings_in_range(Self, NSRange, options~ : @Objc2R
 pub fn NSString::enumerate_substrings_in_range_raw(Self, NSRange, options~ : @Objc2Runtime.Bitflags[NSStringEnumerationOptions], using_block~ : @Objc2Runtime.Block) -> Unit
 pub fn NSString::equal(Self, Self) -> Bool
 pub fn NSString::fastest_encoding(Self) -> NSStringEncoding
-pub fn NSString::file_system_representation(Self) -> String
+pub fn NSString::file_system_representation(Self) -> Bytes
 pub fn NSString::float_value(Self) -> Double
 pub fn NSString::from_cf(@CoreFoundation.CFString) -> Self?
 pub fn NSString::from_object(@Objc2Runtime.Object) -> Self
@@ -20856,12 +20280,9 @@ pub fn NSString::from_str(Bytes) -> Self?
 pub fn NSString::from_utf8(Bytes) -> Self?
 pub fn NSString::from_view(StringView) -> Self
 pub fn NSString::get_bytes_max_length_used_length_encoding_options_range_remaining_range(Self, Bytes, UInt64, @ref.Ref[UInt64], NSStringEncoding, @Objc2Runtime.Bitflags[NSStringEncodingConversionOptions], NSRange) -> (Bool, NSRange)
-#deprecated
 pub fn NSString::get_c_string(Self, Bytes) -> Unit
-#deprecated
 pub fn NSString::get_c_string_max_length(Self, Bytes, UInt64) -> Unit
 pub fn NSString::get_c_string_max_length_encoding(Self, Bytes, UInt64, NSStringEncoding) -> Bool
-#deprecated
 pub fn NSString::get_c_string_max_length_range_remaining_range(Self, Bytes, UInt64, NSRange) -> NSRange
 pub fn NSString::get_characters(Self, Bytes) -> Unit
 pub fn NSString::get_characters_range(Self, Bytes, NSRange) -> Unit
@@ -20877,23 +20298,18 @@ pub fn NSString::init_with_bytes(Self, Bytes, length~ : UInt64, encoding~ : NSSt
 pub fn NSString::init_with_bytes_no_copy_length_encoding_deallocator(Self, Bytes, UInt64, NSStringEncoding, (@Objc2Runtime.Ptr, UInt64) -> Unit) -> Self?
 pub fn NSString::init_with_bytes_no_copy_length_encoding_deallocator_raw(Self, Bytes, UInt64, NSStringEncoding, @Objc2Runtime.Block) -> Self?
 pub fn NSString::init_with_bytes_no_copy_length_encoding_free_when_done(Self, Bytes, UInt64, NSStringEncoding, Bool) -> Self?
-#deprecated
 pub fn NSString::init_with_c_string(Self, String) -> Self?
 pub fn NSString::init_with_c_string_encoding(Self, Bytes, NSStringEncoding) -> Self?
-#deprecated
 pub fn NSString::init_with_c_string_length(Self, Bytes, UInt64) -> Self?
-#deprecated
 pub fn NSString::init_with_c_string_no_copy(Self, Bytes, length~ : UInt64, free_when_done~ : Bool) -> Self?
 pub fn NSString::init_with_characters(Self, Bytes, length~ : UInt64) -> Self
 pub fn NSString::init_with_characters_no_copy_length_deallocator(Self, Bytes, UInt64, (@Objc2Runtime.Ptr, UInt64) -> Unit) -> Self
 pub fn NSString::init_with_characters_no_copy_length_deallocator_raw(Self, Bytes, UInt64, @Objc2Runtime.Block) -> Self
 pub fn NSString::init_with_characters_no_copy_length_free_when_done(Self, Bytes, UInt64, Bool) -> Self
 pub fn NSString::init_with_coder(Self, NSCoder) -> Self?
-#deprecated
 pub fn[S : ToNSString] NSString::init_with_contents_of_file(Self, S) -> Self?
 pub fn[S : ToNSString] NSString::init_with_contents_of_file_encoding(Self, S, NSStringEncoding) -> Self raise @Objc2Runtime.CocoaError
 pub fn[S : ToNSString] NSString::init_with_contents_of_file_used_encoding(Self, S, @ref.Ref[NSStringEncoding]) -> Self raise @Objc2Runtime.CocoaError
-#deprecated
 pub fn NSString::init_with_contents_of_url(Self, NSURL) -> Self?
 pub fn NSString::init_with_contents_of_url_encoding(Self, NSURL, NSStringEncoding) -> Self raise @Objc2Runtime.CocoaError
 pub fn NSString::init_with_contents_of_url_used_encoding(Self, NSURL, @ref.Ref[NSStringEncoding]) -> Self raise @Objc2Runtime.CocoaError
@@ -20932,8 +20348,7 @@ pub fn[S : ToNSString] NSString::localized_standard_contains_string(Self, S) -> 
 pub fn[S : ToNSString] NSString::localized_standard_range_of_string(Self, S) -> NSRange
 pub fn NSString::localized_uppercase_string(Self) -> String
 pub fn NSString::long_long_value(Self) -> Int64
-#deprecated
-pub fn NSString::lossy_c_string(Self) -> String
+pub fn NSString::lossy_c_string(Self) -> Bytes
 pub fn NSString::lowercase(Self) -> Self
 pub fn NSString::lowercase_string(Self) -> String
 pub fn NSString::lowercase_string_with_locale(Self, NSLocale?) -> String
@@ -20943,10 +20358,8 @@ pub fn NSString::new_with_bytes(Bytes, length~ : UInt64, encoding~ : NSStringEnc
 pub fn NSString::new_with_bytes_no_copy_length_encoding_deallocator(Bytes, UInt64, NSStringEncoding, (@Objc2Runtime.Ptr, UInt64) -> Unit) -> Self?
 pub fn NSString::new_with_bytes_no_copy_length_encoding_deallocator_raw(Bytes, UInt64, NSStringEncoding, @Objc2Runtime.Block) -> Self?
 pub fn NSString::new_with_bytes_no_copy_length_encoding_free_when_done(Bytes, UInt64, NSStringEncoding, Bool) -> Self?
-#deprecated
 pub fn NSString::new_with_c_string(String) -> Self?
 pub fn NSString::new_with_c_string_encoding(Bytes, NSStringEncoding) -> Self?
-#deprecated
 pub fn NSString::new_with_c_string_length(Bytes, UInt64) -> Self?
 pub fn NSString::new_with_c_string_no_copy(Bytes, length~ : UInt64, free_when_done~ : Bool) -> Self?
 pub fn NSString::new_with_characters(Bytes, length~ : UInt64) -> Self
@@ -20954,11 +20367,9 @@ pub fn NSString::new_with_characters_no_copy_length_deallocator(Bytes, UInt64, (
 pub fn NSString::new_with_characters_no_copy_length_deallocator_raw(Bytes, UInt64, @Objc2Runtime.Block) -> Self
 pub fn NSString::new_with_characters_no_copy_length_free_when_done(Bytes, UInt64, Bool) -> Self
 pub fn NSString::new_with_coder(NSCoder) -> Self?
-#deprecated
 pub fn[S : ToNSString] NSString::new_with_contents_of_file(S) -> Self?
 pub fn[S : ToNSString] NSString::new_with_contents_of_file_encoding(S, NSStringEncoding) -> Self raise @Objc2Runtime.CocoaError
 pub fn[S : ToNSString] NSString::new_with_contents_of_file_used_encoding(S, @ref.Ref[NSStringEncoding]) -> Self raise @Objc2Runtime.CocoaError
-#deprecated
 pub fn NSString::new_with_contents_of_url(NSURL) -> Self?
 pub fn NSString::new_with_contents_of_url_encoding(NSURL, NSStringEncoding) -> Self raise @Objc2Runtime.CocoaError
 pub fn NSString::new_with_contents_of_url_used_encoding(NSURL, @ref.Ref[NSStringEncoding]) -> Self raise @Objc2Runtime.CocoaError
@@ -20996,7 +20407,6 @@ pub fn NSString::static_class() -> @Objc2Runtime.Class?
 pub fn NSString::string() -> String
 pub fn NSString::string_by_abbreviating_with_tilde_in_path(Self) -> String
 pub fn NSString::string_by_adding_percent_encoding_with_allowed_characters(Self, NSCharacterSet) -> String?
-#deprecated
 pub fn NSString::string_by_adding_percent_escapes_using_encoding(Self, NSStringEncoding) -> String?
 pub fn[S : ToNSString] NSString::string_by_appending_path_component(Self, S) -> String
 pub fn[S : ToNSString] NSString::string_by_appending_path_extension(Self, S) -> String?
@@ -21011,23 +20421,18 @@ pub fn NSString::string_by_removing_percent_encoding(Self) -> String?
 pub fn[S : ToNSString] NSString::string_by_replacing_characters_in_range(Self, NSRange, with_string~ : S) -> String
 pub fn[S : ToNSString, S2 : ToNSString] NSString::string_by_replacing_occurrences_of_string(Self, S, with_string~ : S2) -> String
 pub fn[S : ToNSString, S2 : ToNSString] NSString::string_by_replacing_occurrences_of_string_with_string_options(Self, S, S2, @Objc2Runtime.Bitflags[NSStringCompareOptions], range~ : NSRange) -> String
-#deprecated
 pub fn NSString::string_by_replacing_percent_escapes_using_encoding(Self, NSStringEncoding) -> String?
 pub fn NSString::string_by_resolving_symlinks_in_path(Self) -> String
 pub fn NSString::string_by_standardizing_path(Self) -> String
 pub fn NSString::string_by_trimming_characters_in_set(Self, NSCharacterSet) -> String
 pub fn NSString::string_encoding_for_data_encoding_options_converted_string_used_lossy_conversion(NSData, NSDictionary?, @Objc2Runtime.Out[Self]) -> (NSStringEncoding, Bool)
-#deprecated
 pub fn NSString::string_with_c_string(String) -> NSObject?
 pub fn NSString::string_with_c_string_encoding(Bytes, NSStringEncoding) -> String?
-#deprecated
 pub fn NSString::string_with_c_string_length(Bytes, UInt64) -> NSObject?
 pub fn NSString::string_with_characters(Bytes, length~ : UInt64) -> String
-#deprecated
 pub fn[S : ToNSString] NSString::string_with_contents_of_file(S) -> NSObject?
 pub fn[S : ToNSString] NSString::string_with_contents_of_file_encoding(S, NSStringEncoding) -> String raise @Objc2Runtime.CocoaError
 pub fn[S : ToNSString] NSString::string_with_contents_of_file_used_encoding(S, @ref.Ref[NSStringEncoding]) -> String raise @Objc2Runtime.CocoaError
-#deprecated
 pub fn NSString::string_with_contents_of_url(NSURL) -> NSObject?
 pub fn NSString::string_with_contents_of_url_encoding(NSURL, NSStringEncoding) -> String raise @Objc2Runtime.CocoaError
 pub fn NSString::string_with_contents_of_url_used_encoding(NSURL, @ref.Ref[NSStringEncoding]) -> String raise @Objc2Runtime.CocoaError
@@ -21049,14 +20454,12 @@ pub fn NSString::to_string(Self) -> String
 pub fn NSString::uppercase_string(Self) -> String
 pub fn NSString::uppercase_string_with_locale(Self, NSLocale?) -> String
 pub fn NSString::use_stored_accessor() -> Bool
-pub fn NSString::utf8_string(Self) -> String
+pub fn NSString::utf8_string(Self) -> Bytes
 pub fn NSString::variant_fitting_presentation_width(Self, Int64) -> String
 pub fn NSString::version() -> Int64
 pub fn NSString::writable_type_identifiers_for_item_provider() -> NSArrayOf[Self]
-#deprecated
 pub fn[S : ToNSString] NSString::write_to_file(Self, S, atomically~ : Bool) -> Bool
 pub fn[S : ToNSString] NSString::write_to_file_atomically_encoding(Self, S, Bool, NSStringEncoding) -> Unit raise @Objc2Runtime.CocoaError
-#deprecated
 pub fn NSString::write_to_url(Self, NSURL, atomically~ : Bool) -> Bool
 pub fn NSString::write_to_url_atomically_encoding(Self, NSURL, Bool, NSStringEncoding) -> Unit raise @Objc2Runtime.CocoaError
 pub impl Eq for NSString
@@ -21733,7 +21136,7 @@ pub fn NSURL::file_path(String) -> Self
 pub fn NSURL::file_path_url(Self) -> Self?
 pub fn NSURL::file_reference_url(Self) -> Self?
 pub fn NSURL::file_size(Self) -> Int64?
-pub fn NSURL::file_system_representation(Self) -> String
+pub fn NSURL::file_system_representation(Self) -> Bytes
 pub fn NSURL::file_url_with_file_system_representation(String, is_directory~ : Bool, relative_to_url? : Self) -> Self
 pub fn[S : ToNSString] NSURL::file_url_with_path(S) -> Self
 pub fn NSURL::file_url_with_path_components(NSArrayOf[NSString]) -> Self?
@@ -21762,7 +21165,6 @@ pub fn[S : ToNSString] NSURL::init_file_url_with_path_is_directory(Self, S, Bool
 pub fn[S : ToNSString] NSURL::init_file_url_with_path_is_directory_relative_to_url(Self, S, Bool, base_url? : Self) -> Self
 pub fn[S : ToNSString] NSURL::init_file_url_with_path_relative_to_url(Self, S, base_url? : Self) -> Self
 pub fn NSURL::init_with_data_representation(Self, NSData, relative_to_url? : Self) -> Self
-#deprecated
 pub fn[S : ToNSString, S2 : ToNSString] NSURL::init_with_scheme(Self, S, host~ : NSString?, path~ : S2) -> Self?
 pub fn[S : ToNSString] NSURL::init_with_string(Self, S) -> Self?
 pub fn[S : ToNSString] NSURL::init_with_string_encoding_invalid_characters(Self, S, Bool) -> Self?
@@ -21778,7 +21180,6 @@ pub fn[S : ToNSString] NSURL::item_provider_visibility_for_representation_with_t
 pub fn[S : ToNSString] NSURL::key_paths_for_values_affecting_value_for_key(S) -> NSSetOf[NSString]
 pub fn NSURL::last_path_component(Self) -> String?
 pub fn NSURL::load() -> Unit
-#deprecated
 pub fn NSURL::load_resource_data_notifying_client(Self, NSObject, using_cache~ : Bool) -> Unit
 pub fn NSURL::new() -> Self
 pub fn NSURL::new_absolute_url_with_data_representation_relative_to_url(NSData, base_url? : Self) -> Self
@@ -21795,7 +21196,6 @@ pub fn[S : ToNSString] NSURL::new_with_string_relative_to_url(S, base_url? : Sel
 pub fn NSURL::not_equal(Self, Self) -> Bool
 pub fn[S : ToNSString] NSURL::object_with_item_provider_data(NSData, type_identifier~ : S) -> Self raise @Objc2Runtime.CocoaError
 pub fn NSURL::output(Self, &Logger) -> Unit
-#deprecated
 pub fn NSURL::parameter_string(Self) -> String?
 pub fn NSURL::parse(String) -> Self?
 pub fn NSURL::password(Self) -> String?
@@ -21805,7 +21205,6 @@ pub fn NSURL::path_extension(Self) -> String?
 pub fn NSURL::path_str(Self) -> String?
 pub fn NSURL::port(Self) -> NSNumber?
 pub fn NSURL::promised_item_resource_values_for_keys(Self, NSArrayOf[NSString]) -> NSDictionaryOf[NSString, NSObject] raise @Objc2Runtime.CocoaError
-#deprecated
 pub fn[S : ToNSString] NSURL::property_for_key(Self, S) -> NSObject?
 pub fn NSURL::query(Self) -> String?
 pub fn NSURL::readable_type_identifiers_for_item_provider() -> NSArrayOf[NSString]
@@ -21816,7 +21215,6 @@ pub fn[S : ToNSString] NSURL::remove_cached_resource_value_for_key(Self, S) -> U
 pub fn NSURL::resolve_bookmark_data(Bytes, security_scope? : Bool) -> (Self, Bool)? raise @Objc2Runtime.CocoaError
 pub fn NSURL::resolve_class_method(@Objc2Runtime.Sel) -> Bool
 pub fn NSURL::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
-#deprecated
 pub fn NSURL::resource_data_using_cache(Self, Bool) -> NSData?
 pub fn NSURL::resource_specifier(Self) -> String?
 pub fn NSURL::resource_value(Self, String) -> NSObject?
@@ -21824,9 +21222,7 @@ pub fn NSURL::resource_values_for_keys(Self, NSArrayOf[NSString]) -> NSDictionar
 pub fn NSURL::resource_values_for_keys_from_bookmark_data(NSArrayOf[NSString], NSData) -> NSDictionaryOf[NSString, NSObject]?
 pub fn NSURL::scheme(Self) -> String?
 pub fn[S : ToNSString] NSURL::set_keys(NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
-#deprecated
 pub fn[S : ToNSString] NSURL::set_property(Self, NSObject, for_key~ : S) -> Bool
-#deprecated
 pub fn NSURL::set_resource_data(Self, NSData) -> Bool
 pub fn[S : ToNSString] NSURL::set_resource_value(Self, NSObject?, for_key~ : S) -> Unit raise @Objc2Runtime.CocoaError
 pub fn NSURL::set_resource_values(Self, NSDictionary) -> Unit raise @Objc2Runtime.CocoaError
@@ -21850,7 +21246,6 @@ pub fn NSURL::url_by_resolving_alias_file_at_url(Self, options? : @Objc2Runtime.
 pub fn NSURL::url_by_resolving_bookmark_data_options_relative_to_url_bookmark_data_is_stale(NSData, options? : @Objc2Runtime.Bitflags[NSURLBookmarkResolutionOptions], relative_url? : Self) -> (Self?, Bool) raise @Objc2Runtime.CocoaError
 pub fn NSURL::url_by_resolving_symlinks_in_path(Self) -> Self?
 pub fn NSURL::url_by_standardizing_path(Self) -> Self?
-#deprecated
 pub fn NSURL::url_handle_using_cache(Self, Bool) -> NSURLHandle?
 pub fn NSURL::url_with_data_representation(NSData, relative_to_url? : Self) -> Self
 pub fn[S : ToNSString] NSURL::url_with_string(S) -> Self?
@@ -22187,7 +21582,6 @@ pub fn NSURLConnection::class() -> @Objc2Runtime.Class
 pub fn NSURLConnection::class_fallbacks_for_keyed_archiver() -> NSArrayOf[NSString]
 pub fn NSURLConnection::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
 pub fn NSURLConnection::conforms_to_protocol(NSObject) -> Bool
-#deprecated
 pub fn NSURLConnection::connection_with_request(NSURLRequest, delegate? : NSObject) -> Self?
 pub fn NSURLConnection::current_request(Self) -> NSURLRequest
 pub fn NSURLConnection::debug_description() -> String?
@@ -22197,9 +21591,7 @@ pub fn NSURLConnection::from_object(@Objc2Runtime.Object) -> Self
 pub fn NSURLConnection::hash() -> UInt64
 pub fn NSURLConnection::hash_combine(Self, Hasher) -> Unit
 pub fn NSURLConnection::init(Self) -> Self
-#deprecated
 pub fn NSURLConnection::init_with_request(Self, NSURLRequest, delegate? : NSObject) -> Self?
-#deprecated
 pub fn NSURLConnection::init_with_request_delegate_start_immediately(Self, NSURLRequest, NSObject?, Bool) -> Self?
 pub fn NSURLConnection::initialize() -> Unit
 pub fn NSURLConnection::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> NSMethodSignature?
@@ -22209,7 +21601,6 @@ pub fn[S : ToNSString] NSURLConnection::key_paths_for_values_affecting_value_for
 pub fn NSURLConnection::load() -> Unit
 pub fn NSURLConnection::new() -> Self
 pub fn NSURLConnection::new_with_request(NSURLRequest, delegate? : NSObject) -> Self?
-#deprecated
 pub fn NSURLConnection::new_with_request_delegate_start_immediately(NSURLRequest, NSObject?, Bool) -> Self?
 pub fn NSURLConnection::not_equal(Self, Self) -> Bool
 pub fn NSURLConnection::original_request(Self) -> NSURLRequest
@@ -22217,12 +21608,9 @@ pub fn NSURLConnection::output(Self, &Logger) -> Unit
 pub fn NSURLConnection::resolve_class_method(@Objc2Runtime.Sel) -> Bool
 pub fn NSURLConnection::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
 pub fn[S : ToNSString] NSURLConnection::schedule_in_run_loop(Self, NSRunLoop, for_mode~ : S) -> Unit
-#deprecated
 pub fn NSURLConnection::send_asynchronous_request(NSURLRequest, queue~ : NSOperationQueue, completion_handler~ : (NSURLResponse?, NSData?, @Objc2Runtime.CocoaError?) -> Unit) -> Unit
-#deprecated
 pub async fn NSURLConnection::send_asynchronous_request_async(NSURLRequest, queue~ : NSOperationQueue) -> (NSURLResponse?, NSData?) raise @Objc2Runtime.CocoaError
 pub fn NSURLConnection::send_asynchronous_request_raw(NSURLRequest, queue~ : NSOperationQueue, completion_handler~ : @Objc2Runtime.Block) -> Unit
-#deprecated
 pub fn NSURLConnection::send_synchronous_request(NSURLRequest, returning_response~ : @Objc2Runtime.Out[NSURLResponse]) -> NSData raise @Objc2Runtime.CocoaError
 pub fn NSURLConnection::set_delegate_queue(Self, NSOperationQueue?) -> Unit
 pub fn[S : ToNSString] NSURLConnection::set_keys(NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
@@ -22283,12 +21671,9 @@ pub fn NSURLConnectionDelegate::adopt(@Objc2Runtime.NullableObject) -> Self?
 pub fn NSURLConnectionDelegate::as_nsurlconnectiondelegate(Self) -> Self
 pub fn NSURLConnectionDelegate::as_object(Self) -> @Objc2Runtime.Object
 pub fn[S : @Objc2Runtime.ObjCObject] NSURLConnectionDelegate::cast(S) -> Self?
-#deprecated
 pub fn NSURLConnectionDelegate::connection_can_authenticate_against_protection_space(Self, NSURLConnection, NSURLProtectionSpace) -> Bool
-#deprecated
 pub fn NSURLConnectionDelegate::connection_did_cancel_authentication_challenge(Self, NSURLConnection, NSURLAuthenticationChallenge) -> Unit
 pub fn NSURLConnectionDelegate::connection_did_fail_with_error(Self, NSURLConnection, NSError) -> Unit
-#deprecated
 pub fn NSURLConnectionDelegate::connection_did_receive_authentication_challenge(Self, NSURLConnection, NSURLAuthenticationChallenge) -> Unit
 pub fn NSURLConnectionDelegate::connection_should_use_credential_storage(Self, NSURLConnection) -> Bool
 pub fn NSURLConnectionDelegate::connection_will_send_request_for_authentication_challenge(Self, NSURLConnection, NSURLAuthenticationChallenge) -> Unit
@@ -22513,9 +21898,7 @@ pub fn NSURLDownload::from_object(@Objc2Runtime.Object) -> Self
 pub fn NSURLDownload::hash() -> UInt64
 pub fn NSURLDownload::hash_combine(Self, Hasher) -> Unit
 pub fn NSURLDownload::init(Self) -> Self
-#deprecated
 pub fn NSURLDownload::init_with_request(Self, NSURLRequest, delegate? : NSURLDownloadDelegate) -> Self
-#deprecated
 pub fn[S : ToNSString] NSURLDownload::init_with_resume_data(Self, NSData, delegate~ : NSURLDownloadDelegate?, path~ : S) -> Self
 pub fn NSURLDownload::initialize() -> Unit
 pub fn NSURLDownload::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> NSMethodSignature?
@@ -22623,7 +22006,6 @@ pub impl @Objc2Runtime.CEnum for NSURLErrorNetworkUnavailableReason
 
 pub struct NSURLHandle(@Objc2Runtime.Object)
 pub fn NSURLHandle::access_instance_variables_directly() -> Bool
-#deprecated
 pub fn NSURLHandle::add_client(Self, NSURLHandleClient) -> Unit
 pub fn NSURLHandle::adopt(@Objc2Runtime.NullableObject) -> Self?
 pub fn NSURLHandle::alloc() -> Self
@@ -22631,17 +22013,11 @@ pub fn NSURLHandle::as_nsobject(Self) -> NSObject
 pub fn NSURLHandle::as_nsurlhandle(Self) -> Self
 pub fn NSURLHandle::as_object(Self) -> @Objc2Runtime.Object
 pub fn[S : ToNSString] NSURLHandle::automatically_notifies_observers_for_key(S) -> Bool
-#deprecated
 pub fn NSURLHandle::available_resource_data(Self) -> NSData?
-#deprecated
 pub fn[S : ToNSString] NSURLHandle::background_load_did_fail_with_reason(Self, S) -> Unit
-#deprecated
 pub fn NSURLHandle::begin_load_in_background(Self) -> Unit
-#deprecated
 pub fn NSURLHandle::cached_handle_for_url(NSURL) -> Self?
-#deprecated
 pub fn NSURLHandle::can_init_with_url(NSURL) -> Bool
-#deprecated
 pub fn NSURLHandle::cancel_load_in_background(Self) -> Unit
 pub fn NSURLHandle::cancel_previous_perform_requests_with_target(NSObject) -> Unit
 pub fn NSURLHandle::cancel_previous_perform_requests_with_target_selector(NSObject, @Objc2Runtime.Sel, object? : NSObject) -> Unit
@@ -22652,22 +22028,16 @@ pub fn NSURLHandle::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
 pub fn NSURLHandle::conforms_to_protocol(NSObject) -> Bool
 pub fn NSURLHandle::debug_description() -> String?
 pub fn NSURLHandle::description() -> String?
-#deprecated
 pub fn NSURLHandle::did_load_bytes(Self, NSData, load_complete~ : Bool) -> Unit
-#deprecated
 pub fn NSURLHandle::end_load_in_background(Self) -> Unit
 pub fn NSURLHandle::equal(Self, Self) -> Bool
-#deprecated
 pub fn NSURLHandle::expected_resource_data_size(Self) -> Int64
-#deprecated
 pub fn NSURLHandle::failure_reason(Self) -> String?
-#deprecated
 pub fn NSURLHandle::flush_cached_data(Self) -> Unit
 pub fn NSURLHandle::from_object(@Objc2Runtime.Object) -> Self
 pub fn NSURLHandle::hash() -> UInt64
 pub fn NSURLHandle::hash_combine(Self, Hasher) -> Unit
 pub fn NSURLHandle::init(Self) -> Self
-#deprecated
 pub fn NSURLHandle::init_with_url(Self, NSURL, cached~ : Bool) -> Self
 pub fn NSURLHandle::initialize() -> Unit
 pub fn NSURLHandle::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> NSMethodSignature?
@@ -22675,41 +22045,30 @@ pub fn NSURLHandle::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
 pub fn NSURLHandle::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
 pub fn[S : ToNSString] NSURLHandle::key_paths_for_values_affecting_value_for_key(S) -> NSSetOf[NSString]
 pub fn NSURLHandle::load() -> Unit
-#deprecated
 pub fn NSURLHandle::load_in_background(Self) -> Unit
-#deprecated
 pub fn NSURLHandle::load_in_foreground(Self) -> NSData?
 pub fn NSURLHandle::new() -> Self
 pub fn NSURLHandle::new_with_url(NSURL, cached~ : Bool) -> Self
 pub fn NSURLHandle::not_equal(Self, Self) -> Bool
 pub fn NSURLHandle::output(Self, &Logger) -> Unit
-#deprecated
 pub fn[S : ToNSString] NSURLHandle::property_for_key(Self, S) -> NSObject?
-#deprecated
 pub fn[S : ToNSString] NSURLHandle::property_for_key_if_available(Self, S) -> NSObject?
-#deprecated
 pub fn NSURLHandle::register_url_handle_class(@Objc2Runtime.Class) -> Unit
-#deprecated
 pub fn NSURLHandle::remove_client(Self, NSURLHandleClient) -> Unit
 pub fn NSURLHandle::resolve_class_method(@Objc2Runtime.Sel) -> Bool
 pub fn NSURLHandle::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
-#deprecated
 pub fn NSURLHandle::resource_data(Self) -> NSData?
 pub fn[S : ToNSString] NSURLHandle::set_keys(NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
 pub fn NSURLHandle::set_version(Int64) -> Unit
 pub fn NSURLHandle::static_class() -> @Objc2Runtime.Class?
-#deprecated
 pub fn NSURLHandle::status(Self) -> NSURLHandleStatus
 pub fn NSURLHandle::superclass() -> @Objc2Runtime.Class
 pub fn NSURLHandle::tap(Self, (Self) -> Unit) -> Self
 pub fn NSURLHandle::to_string(Self) -> String
-#deprecated
 pub fn NSURLHandle::url_handle_class_for_url(NSURL) -> @Objc2Runtime.Class
 pub fn NSURLHandle::use_stored_accessor() -> Bool
 pub fn NSURLHandle::version() -> Int64
-#deprecated
 pub fn NSURLHandle::write_data(Self, NSData) -> Bool
-#deprecated
 pub fn[S : ToNSString] NSURLHandle::write_property(Self, NSObject, for_key~ : S) -> Bool
 pub impl Eq for NSURLHandle
 pub impl Hash for NSURLHandle
@@ -22738,15 +22097,10 @@ pub fn NSURLHandleClient::output(Self, &Logger) -> Unit
 pub fn NSURLHandleClient::static_class() -> @Objc2Runtime.Class?
 pub fn NSURLHandleClient::tap(Self, (Self) -> Unit) -> Self
 pub fn NSURLHandleClient::to_string(Self) -> String
-#deprecated
 pub fn NSURLHandleClient::url_handle_resource_data_did_become_available(Self, NSURLHandle, NSData) -> Unit
-#deprecated
 pub fn NSURLHandleClient::url_handle_resource_did_begin_loading(Self, NSURLHandle) -> Unit
-#deprecated
 pub fn NSURLHandleClient::url_handle_resource_did_cancel_loading(Self, NSURLHandle) -> Unit
-#deprecated
 pub fn[S : ToNSString] NSURLHandleClient::url_handle_resource_did_fail_loading_with_reason(Self, NSURLHandle, S) -> Unit
-#deprecated
 pub fn NSURLHandleClient::url_handle_resource_did_finish_loading(Self, NSURLHandle) -> Unit
 pub impl Eq for NSURLHandleClient
 pub impl Hash for NSURLHandleClient
@@ -23288,7 +22642,6 @@ pub fn NSURLSession::get_tasks(Self, (NSArray, NSArray, NSArray) -> Unit) -> Uni
 pub fn NSURLSession::get_tasks_raw(Self, @Objc2Runtime.Block) -> Unit
 pub fn NSURLSession::hash() -> UInt64
 pub fn NSURLSession::hash_combine(Self, Hasher) -> Unit
-#deprecated
 pub fn NSURLSession::init(Self) -> Self
 pub fn NSURLSession::initialize() -> Unit
 pub fn NSURLSession::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> NSMethodSignature?
@@ -23297,7 +22650,6 @@ pub fn NSURLSession::invalidate_and_cancel(Self) -> Unit
 pub fn NSURLSession::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
 pub fn[S : ToNSString] NSURLSession::key_paths_for_values_affecting_value_for_key(S) -> NSSetOf[NSString]
 pub fn NSURLSession::load() -> Unit
-#deprecated
 pub fn NSURLSession::new() -> Self
 pub fn NSURLSession::not_equal(Self, Self) -> Bool
 pub fn NSURLSession::output(Self, &Logger) -> Unit
@@ -23380,7 +22732,6 @@ pub fn NSURLSessionConfiguration::as_nsobject(Self) -> NSObject
 pub fn NSURLSessionConfiguration::as_nsurlsessionconfiguration(Self) -> Self
 pub fn NSURLSessionConfiguration::as_object(Self) -> @Objc2Runtime.Object
 pub fn[S : ToNSString] NSURLSessionConfiguration::automatically_notifies_observers_for_key(S) -> Bool
-#deprecated
 pub fn[S : ToNSString] NSURLSessionConfiguration::background_session_configuration(S) -> Self
 pub fn[S : ToNSString] NSURLSessionConfiguration::background_session_configuration_with_identifier(S) -> Self
 pub fn NSURLSessionConfiguration::cancel_previous_perform_requests_with_target(NSObject) -> Unit
@@ -23408,7 +22759,6 @@ pub fn NSURLSessionConfiguration::http_maximum_connections_per_host(Self) -> Int
 pub fn NSURLSessionConfiguration::http_should_set_cookies(Self) -> Bool
 pub fn NSURLSessionConfiguration::http_should_use_pipelining(Self) -> Bool
 pub fn NSURLSessionConfiguration::identifier(Self) -> String?
-#deprecated
 pub fn NSURLSessionConfiguration::init(Self) -> Self
 pub fn NSURLSessionConfiguration::initialize() -> Unit
 pub fn NSURLSessionConfiguration::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> NSMethodSignature?
@@ -23419,7 +22769,6 @@ pub fn[S : ToNSString] NSURLSessionConfiguration::key_paths_for_values_affecting
 pub fn NSURLSessionConfiguration::load() -> Unit
 pub fn NSURLSessionConfiguration::multipath_service_type(Self) -> NSURLSessionMultipathServiceType
 pub fn NSURLSessionConfiguration::network_service_type(Self) -> NSURLRequestNetworkServiceType
-#deprecated
 pub fn NSURLSessionConfiguration::new() -> Self
 pub fn NSURLSessionConfiguration::not_equal(Self, Self) -> Bool
 pub fn NSURLSessionConfiguration::output(Self, &Logger) -> Unit
@@ -23542,7 +22891,6 @@ pub fn NSURLSessionDataTask::equal(Self, Self) -> Bool
 pub fn NSURLSessionDataTask::from_object(@Objc2Runtime.Object) -> Self
 pub fn NSURLSessionDataTask::hash() -> UInt64
 pub fn NSURLSessionDataTask::hash_combine(Self, Hasher) -> Unit
-#deprecated
 pub fn NSURLSessionDataTask::init(Self) -> Self
 pub fn NSURLSessionDataTask::initialize() -> Unit
 pub fn NSURLSessionDataTask::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> NSMethodSignature?
@@ -23550,7 +22898,6 @@ pub fn NSURLSessionDataTask::instances_respond_to_selector(@Objc2Runtime.Sel) ->
 pub fn NSURLSessionDataTask::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
 pub fn[S : ToNSString] NSURLSessionDataTask::key_paths_for_values_affecting_value_for_key(S) -> NSSetOf[NSString]
 pub fn NSURLSessionDataTask::load() -> Unit
-#deprecated
 pub fn NSURLSessionDataTask::new() -> Self
 pub fn NSURLSessionDataTask::not_equal(Self, Self) -> Bool
 pub fn NSURLSessionDataTask::output(Self, &Logger) -> Unit
@@ -23676,7 +23023,6 @@ pub fn NSURLSessionDownloadTask::equal(Self, Self) -> Bool
 pub fn NSURLSessionDownloadTask::from_object(@Objc2Runtime.Object) -> Self
 pub fn NSURLSessionDownloadTask::hash() -> UInt64
 pub fn NSURLSessionDownloadTask::hash_combine(Self, Hasher) -> Unit
-#deprecated
 pub fn NSURLSessionDownloadTask::init(Self) -> Self
 pub fn NSURLSessionDownloadTask::initialize() -> Unit
 pub fn NSURLSessionDownloadTask::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> NSMethodSignature?
@@ -23684,7 +23030,6 @@ pub fn NSURLSessionDownloadTask::instances_respond_to_selector(@Objc2Runtime.Sel
 pub fn NSURLSessionDownloadTask::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
 pub fn[S : ToNSString] NSURLSessionDownloadTask::key_paths_for_values_affecting_value_for_key(S) -> NSSetOf[NSString]
 pub fn NSURLSessionDownloadTask::load() -> Unit
-#deprecated
 pub fn NSURLSessionDownloadTask::new() -> Self
 pub fn NSURLSessionDownloadTask::not_equal(Self, Self) -> Bool
 pub fn NSURLSessionDownloadTask::output(Self, &Logger) -> Unit
@@ -23808,7 +23153,6 @@ pub fn NSURLSessionStreamTask::equal(Self, Self) -> Bool
 pub fn NSURLSessionStreamTask::from_object(@Objc2Runtime.Object) -> Self
 pub fn NSURLSessionStreamTask::hash() -> UInt64
 pub fn NSURLSessionStreamTask::hash_combine(Self, Hasher) -> Unit
-#deprecated
 pub fn NSURLSessionStreamTask::init(Self) -> Self
 pub fn NSURLSessionStreamTask::initialize() -> Unit
 pub fn NSURLSessionStreamTask::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> NSMethodSignature?
@@ -23816,7 +23160,6 @@ pub fn NSURLSessionStreamTask::instances_respond_to_selector(@Objc2Runtime.Sel) 
 pub fn NSURLSessionStreamTask::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
 pub fn[S : ToNSString] NSURLSessionStreamTask::key_paths_for_values_affecting_value_for_key(S) -> NSSetOf[NSString]
 pub fn NSURLSessionStreamTask::load() -> Unit
-#deprecated
 pub fn NSURLSessionStreamTask::new() -> Self
 pub fn NSURLSessionStreamTask::not_equal(Self, Self) -> Bool
 pub fn NSURLSessionStreamTask::output(Self, &Logger) -> Unit
@@ -23828,7 +23171,6 @@ pub fn[S : ToNSString] NSURLSessionStreamTask::set_keys(NSArray, trigger_change_
 pub fn NSURLSessionStreamTask::set_version(Int64) -> Unit
 pub fn NSURLSessionStreamTask::start_secure_connection(Self) -> Unit
 pub fn NSURLSessionStreamTask::static_class() -> @Objc2Runtime.Class?
-#deprecated
 pub fn NSURLSessionStreamTask::stop_secure_connection(Self) -> Unit
 pub fn NSURLSessionStreamTask::superclass() -> @Objc2Runtime.Class
 pub fn NSURLSessionStreamTask::tap(Self, (Self) -> Unit) -> Self
@@ -23879,7 +23221,6 @@ pub fn NSURLSessionTask::error(Self) -> NSError?
 pub fn NSURLSessionTask::from_object(@Objc2Runtime.Object) -> Self
 pub fn NSURLSessionTask::hash() -> UInt64
 pub fn NSURLSessionTask::hash_combine(Self, Hasher) -> Unit
-#deprecated
 pub fn NSURLSessionTask::init(Self) -> Self
 pub fn NSURLSessionTask::initialize() -> Unit
 pub fn NSURLSessionTask::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> NSMethodSignature?
@@ -23887,7 +23228,6 @@ pub fn NSURLSessionTask::instances_respond_to_selector(@Objc2Runtime.Sel) -> Boo
 pub fn NSURLSessionTask::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
 pub fn[S : ToNSString] NSURLSessionTask::key_paths_for_values_affecting_value_for_key(S) -> NSSetOf[NSString]
 pub fn NSURLSessionTask::load() -> Unit
-#deprecated
 pub fn NSURLSessionTask::new() -> Self
 pub fn NSURLSessionTask::not_equal(Self, Self) -> Bool
 pub fn NSURLSessionTask::original_request(Self) -> NSURLRequest?
@@ -23998,7 +23338,6 @@ pub fn NSURLSessionTaskMetrics::equal(Self, Self) -> Bool
 pub fn NSURLSessionTaskMetrics::from_object(@Objc2Runtime.Object) -> Self
 pub fn NSURLSessionTaskMetrics::hash() -> UInt64
 pub fn NSURLSessionTaskMetrics::hash_combine(Self, Hasher) -> Unit
-#deprecated
 pub fn NSURLSessionTaskMetrics::init(Self) -> Self
 pub fn NSURLSessionTaskMetrics::initialize() -> Unit
 pub fn NSURLSessionTaskMetrics::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> NSMethodSignature?
@@ -24006,7 +23345,6 @@ pub fn NSURLSessionTaskMetrics::instances_respond_to_selector(@Objc2Runtime.Sel)
 pub fn NSURLSessionTaskMetrics::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
 pub fn[S : ToNSString] NSURLSessionTaskMetrics::key_paths_for_values_affecting_value_for_key(S) -> NSSetOf[NSString]
 pub fn NSURLSessionTaskMetrics::load() -> Unit
-#deprecated
 pub fn NSURLSessionTaskMetrics::new() -> Self
 pub fn NSURLSessionTaskMetrics::not_equal(Self, Self) -> Bool
 pub fn NSURLSessionTaskMetrics::output(Self, &Logger) -> Unit
@@ -24133,7 +23471,6 @@ pub fn NSURLSessionTaskTransactionMetrics::fetch_start_date(Self) -> NSDate?
 pub fn NSURLSessionTaskTransactionMetrics::from_object(@Objc2Runtime.Object) -> Self
 pub fn NSURLSessionTaskTransactionMetrics::hash() -> UInt64
 pub fn NSURLSessionTaskTransactionMetrics::hash_combine(Self, Hasher) -> Unit
-#deprecated
 pub fn NSURLSessionTaskTransactionMetrics::init(Self) -> Self
 pub fn NSURLSessionTaskTransactionMetrics::initialize() -> Unit
 pub fn NSURLSessionTaskTransactionMetrics::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> NSMethodSignature?
@@ -24152,7 +23489,6 @@ pub fn NSURLSessionTaskTransactionMetrics::local_port(Self) -> NSNumber?
 pub fn NSURLSessionTaskTransactionMetrics::negotiated_tls_cipher_suite(Self) -> NSNumber?
 pub fn NSURLSessionTaskTransactionMetrics::negotiated_tls_protocol_version(Self) -> NSNumber?
 pub fn NSURLSessionTaskTransactionMetrics::network_protocol_name(Self) -> String?
-#deprecated
 pub fn NSURLSessionTaskTransactionMetrics::new() -> Self
 pub fn NSURLSessionTaskTransactionMetrics::not_equal(Self, Self) -> Bool
 pub fn NSURLSessionTaskTransactionMetrics::output(Self, &Logger) -> Unit
@@ -24211,7 +23547,6 @@ pub fn NSURLSessionUploadTask::equal(Self, Self) -> Bool
 pub fn NSURLSessionUploadTask::from_object(@Objc2Runtime.Object) -> Self
 pub fn NSURLSessionUploadTask::hash() -> UInt64
 pub fn NSURLSessionUploadTask::hash_combine(Self, Hasher) -> Unit
-#deprecated
 pub fn NSURLSessionUploadTask::init(Self) -> Self
 pub fn NSURLSessionUploadTask::initialize() -> Unit
 pub fn NSURLSessionUploadTask::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> NSMethodSignature?
@@ -24219,7 +23554,6 @@ pub fn NSURLSessionUploadTask::instances_respond_to_selector(@Objc2Runtime.Sel) 
 pub fn NSURLSessionUploadTask::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
 pub fn[S : ToNSString] NSURLSessionUploadTask::key_paths_for_values_affecting_value_for_key(S) -> NSSetOf[NSString]
 pub fn NSURLSessionUploadTask::load() -> Unit
-#deprecated
 pub fn NSURLSessionUploadTask::new() -> Self
 pub fn NSURLSessionUploadTask::not_equal(Self, Self) -> Bool
 pub fn NSURLSessionUploadTask::output(Self, &Logger) -> Unit
@@ -24569,95 +23903,57 @@ pub impl IsNSUbiquitousKeyValueStore for NSUbiquitousKeyValueStore
 pub impl @Objc2Runtime.ObjCObject for NSUbiquitousKeyValueStore
 
 pub struct NSUnarchiver(@Objc2Runtime.Object)
-#deprecated
 pub fn NSUnarchiver::access_instance_variables_directly() -> Bool
 pub fn NSUnarchiver::adopt(@Objc2Runtime.NullableObject) -> Self?
-#deprecated
 pub fn NSUnarchiver::alloc() -> Self
 pub fn NSUnarchiver::as_nscoder(Self) -> NSCoder
 pub fn NSUnarchiver::as_nsobject(Self) -> NSObject
 pub fn NSUnarchiver::as_nsunarchiver(Self) -> Self
 pub fn NSUnarchiver::as_object(Self) -> @Objc2Runtime.Object
-#deprecated
 pub fn[S : ToNSString] NSUnarchiver::automatically_notifies_observers_for_key(S) -> Bool
-#deprecated
 pub fn NSUnarchiver::cancel_previous_perform_requests_with_target(NSObject) -> Unit
-#deprecated
 pub fn NSUnarchiver::cancel_previous_perform_requests_with_target_selector(NSObject, @Objc2Runtime.Sel, object? : NSObject) -> Unit
 pub fn[S : @Objc2Runtime.ObjCObject] NSUnarchiver::cast(S) -> Self?
-#deprecated
 pub fn NSUnarchiver::class() -> @Objc2Runtime.Class
-#deprecated
 pub fn NSUnarchiver::class_fallbacks_for_keyed_archiver() -> NSArrayOf[NSString]
-#deprecated
 pub fn NSUnarchiver::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
-#deprecated
 pub fn[S : ToNSString] NSUnarchiver::class_name_decoded_for_archive_class_name(Self, S) -> String
-#deprecated
 pub fn[S : ToNSString] NSUnarchiver::class_name_decoded_for_archive_class_name_cls(S) -> String
-#deprecated
 pub fn NSUnarchiver::conforms_to_protocol(NSObject) -> Bool
-#deprecated
 pub fn NSUnarchiver::debug_description() -> String?
-#deprecated
 pub fn[S : ToNSString, S2 : ToNSString] NSUnarchiver::decode_class_name(Self, S, as_class_name~ : S2) -> Unit
-#deprecated
 pub fn[S : ToNSString, S2 : ToNSString] NSUnarchiver::decode_class_name_as_class_name_cls(S, S2) -> Unit
-#deprecated
 pub fn NSUnarchiver::description() -> String?
 pub fn NSUnarchiver::equal(Self, Self) -> Bool
 pub fn NSUnarchiver::from_object(@Objc2Runtime.Object) -> Self
-#deprecated
 pub fn NSUnarchiver::hash() -> UInt64
 pub fn NSUnarchiver::hash_combine(Self, Hasher) -> Unit
-#deprecated
 pub fn NSUnarchiver::init(Self) -> Self
-#deprecated
 pub fn NSUnarchiver::init_for_reading_with_data(Self, NSData) -> Self?
-#deprecated
 pub fn NSUnarchiver::initialize() -> Unit
-#deprecated
 pub fn NSUnarchiver::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> NSMethodSignature?
-#deprecated
 pub fn NSUnarchiver::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
-#deprecated
 pub fn NSUnarchiver::is_at_end(Self) -> Bool
-#deprecated
 pub fn NSUnarchiver::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
-#deprecated
 pub fn[S : ToNSString] NSUnarchiver::key_paths_for_values_affecting_value_for_key(S) -> NSSetOf[NSString]
-#deprecated
 pub fn NSUnarchiver::load() -> Unit
-#deprecated
 pub fn NSUnarchiver::new() -> Self
-#deprecated
 pub fn NSUnarchiver::new_for_reading_with_data(NSData) -> Self?
 pub fn NSUnarchiver::not_equal(Self, Self) -> Bool
 pub fn NSUnarchiver::output(Self, &Logger) -> Unit
-#deprecated
 pub fn NSUnarchiver::replace_object(Self, NSObject, with_object~ : NSObject) -> Unit
-#deprecated
 pub fn NSUnarchiver::resolve_class_method(@Objc2Runtime.Sel) -> Bool
-#deprecated
 pub fn NSUnarchiver::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
-#deprecated
 pub fn[S : ToNSString] NSUnarchiver::set_keys(NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
-#deprecated
 pub fn NSUnarchiver::set_version(Int64) -> Unit
 pub fn NSUnarchiver::static_class() -> @Objc2Runtime.Class?
-#deprecated
 pub fn NSUnarchiver::superclass() -> @Objc2Runtime.Class
-#deprecated
 pub fn NSUnarchiver::system_version(Self) -> UInt32
 pub fn NSUnarchiver::tap(Self, (Self) -> Unit) -> Self
 pub fn NSUnarchiver::to_string(Self) -> String
-#deprecated
 pub fn NSUnarchiver::unarchive_object_with_data(NSData) -> NSObject?
-#deprecated
 pub fn[S : ToNSString] NSUnarchiver::unarchive_object_with_file(S) -> NSObject?
-#deprecated
 pub fn NSUnarchiver::use_stored_accessor() -> Bool
-#deprecated
 pub fn NSUnarchiver::version() -> Int64
 pub impl Eq for NSUnarchiver
 pub impl Hash for NSUnarchiver
@@ -26519,7 +25815,6 @@ pub async fn NSUserActivity::get_continuation_streams_async(Self) -> (NSInputStr
 pub fn NSUserActivity::get_continuation_streams_raw(Self, @Objc2Runtime.Block) -> Unit
 pub fn NSUserActivity::hash() -> UInt64
 pub fn NSUserActivity::hash_combine(Self, Hasher) -> Unit
-#deprecated
 pub fn NSUserActivity::init(Self) -> Self
 pub fn[S : ToNSString] NSUserActivity::init_with_activity_type(Self, S) -> Self
 pub fn NSUserActivity::initialize() -> Unit
@@ -26753,7 +26048,6 @@ pub fn NSUserDefaults::hash() -> UInt64
 pub fn NSUserDefaults::hash_combine(Self, Hasher) -> Unit
 pub fn NSUserDefaults::init(Self) -> Self
 pub fn NSUserDefaults::init_with_suite_name(Self, suitename? : NSString) -> Self?
-#deprecated
 pub fn[S : ToNSString] NSUserDefaults::init_with_user(Self, S) -> Self?
 pub fn NSUserDefaults::initialize() -> Unit
 pub fn NSUserDefaults::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> NSMethodSignature?
@@ -26764,7 +26058,6 @@ pub fn[S : ToNSString] NSUserDefaults::key_paths_for_values_affecting_value_for_
 pub fn NSUserDefaults::load() -> Unit
 pub fn NSUserDefaults::new() -> Self
 pub fn NSUserDefaults::new_with_suite_name(suitename? : NSString) -> Self?
-#deprecated
 pub fn[S : ToNSString] NSUserDefaults::new_with_user(S) -> Self?
 pub fn NSUserDefaults::not_equal(Self, Self) -> Bool
 pub fn[S : ToNSString] NSUserDefaults::object_for_key(Self, S) -> NSObject?
@@ -26772,7 +26065,6 @@ pub fn[S : ToNSString] NSUserDefaults::object_is_forced_for_key(Self, S) -> Bool
 pub fn[S : ToNSString, S2 : ToNSString] NSUserDefaults::object_is_forced_for_key_in_domain(Self, S, S2) -> Bool
 pub fn NSUserDefaults::output(Self, &Logger) -> Unit
 pub fn[S : ToNSString] NSUserDefaults::persistent_domain_for_name(Self, S) -> NSDictionaryOf[NSString, NSObject]?
-#deprecated
 pub fn NSUserDefaults::persistent_domain_names(Self) -> NSArray
 pub fn NSUserDefaults::register_defaults(Self, NSDictionary) -> Unit
 pub fn NSUserDefaults::remove(Self, String) -> Unit
@@ -26820,144 +26112,81 @@ pub impl IsNSUserDefaults for NSUserDefaults
 pub impl @Objc2Runtime.ObjCObject for NSUserDefaults
 
 pub struct NSUserNotification(@Objc2Runtime.Object)
-#deprecated
 pub fn NSUserNotification::access_instance_variables_directly() -> Bool
-#deprecated
 pub fn NSUserNotification::action_button_title(Self) -> String
-#deprecated
 pub fn NSUserNotification::activation_type(Self) -> NSUserNotificationActivationType
-#deprecated
 pub fn NSUserNotification::actual_delivery_date(Self) -> NSDate?
-#deprecated
 pub fn NSUserNotification::additional_actions(Self) -> NSArrayOf[NSUserNotificationAction]?
-#deprecated
 pub fn NSUserNotification::additional_activation_action(Self) -> NSUserNotificationAction?
 pub fn NSUserNotification::adopt(@Objc2Runtime.NullableObject) -> Self?
-#deprecated
 pub fn NSUserNotification::alloc() -> Self
 pub fn NSUserNotification::as_nsobject(Self) -> NSObject
 pub fn NSUserNotification::as_nsusernotification(Self) -> Self
 pub fn NSUserNotification::as_object(Self) -> @Objc2Runtime.Object
-#deprecated
 pub fn[S : ToNSString] NSUserNotification::automatically_notifies_observers_for_key(S) -> Bool
-#deprecated
 pub fn NSUserNotification::cancel_previous_perform_requests_with_target(NSObject) -> Unit
-#deprecated
 pub fn NSUserNotification::cancel_previous_perform_requests_with_target_selector(NSObject, @Objc2Runtime.Sel, object? : NSObject) -> Unit
 pub fn[S : @Objc2Runtime.ObjCObject] NSUserNotification::cast(S) -> Self?
-#deprecated
 pub fn NSUserNotification::class() -> @Objc2Runtime.Class
-#deprecated
 pub fn NSUserNotification::class_fallbacks_for_keyed_archiver() -> NSArrayOf[NSString]
-#deprecated
 pub fn NSUserNotification::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
-#deprecated
 pub fn NSUserNotification::conforms_to_protocol(NSObject) -> Bool
-#deprecated
 pub fn NSUserNotification::debug_description() -> String?
-#deprecated
 pub fn NSUserNotification::delivery_date(Self) -> NSDate?
-#deprecated
 pub fn NSUserNotification::delivery_repeat_interval(Self) -> NSDateComponents?
-#deprecated
 pub fn NSUserNotification::delivery_time_zone(Self) -> NSTimeZone?
-#deprecated
 pub fn NSUserNotification::description() -> String?
 pub fn NSUserNotification::equal(Self, Self) -> Bool
 pub fn NSUserNotification::from_object(@Objc2Runtime.Object) -> Self
-#deprecated
 pub fn NSUserNotification::has_action_button(Self) -> Bool
-#deprecated
 pub fn NSUserNotification::has_reply_button(Self) -> Bool
-#deprecated
 pub fn NSUserNotification::hash() -> UInt64
 pub fn NSUserNotification::hash_combine(Self, Hasher) -> Unit
-#deprecated
 pub fn NSUserNotification::identifier(Self) -> String?
-#deprecated
 pub fn NSUserNotification::informative_text(Self) -> String?
-#deprecated
 pub fn NSUserNotification::init(Self) -> Self
-#deprecated
 pub fn NSUserNotification::initialize() -> Unit
-#deprecated
 pub fn NSUserNotification::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> NSMethodSignature?
-#deprecated
 pub fn NSUserNotification::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
-#deprecated
 pub fn NSUserNotification::is_presented(Self) -> Bool
-#deprecated
 pub fn NSUserNotification::is_remote(Self) -> Bool
-#deprecated
 pub fn NSUserNotification::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
-#deprecated
 pub fn[S : ToNSString] NSUserNotification::key_paths_for_values_affecting_value_for_key(S) -> NSSetOf[NSString]
-#deprecated
 pub fn NSUserNotification::load() -> Unit
-#deprecated
 pub fn NSUserNotification::new() -> Self
 pub fn NSUserNotification::not_equal(Self, Self) -> Bool
-#deprecated
 pub fn NSUserNotification::other_button_title(Self) -> String
 pub fn NSUserNotification::output(Self, &Logger) -> Unit
-#deprecated
 pub fn NSUserNotification::resolve_class_method(@Objc2Runtime.Sel) -> Bool
-#deprecated
 pub fn NSUserNotification::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
-#deprecated
 pub fn NSUserNotification::response(Self) -> NSAttributedString?
-#deprecated
 pub fn NSUserNotification::response_placeholder(Self) -> String?
-#deprecated
 pub fn[S : ToNSString] NSUserNotification::set_action_button_title(Self, S) -> Unit
-#deprecated
 pub fn NSUserNotification::set_additional_actions(Self, NSArrayOf[NSUserNotificationAction]?) -> Unit
-#deprecated
 pub fn NSUserNotification::set_delivery_date(Self, NSDate?) -> Unit
-#deprecated
 pub fn NSUserNotification::set_delivery_repeat_interval(Self, NSDateComponents?) -> Unit
-#deprecated
 pub fn NSUserNotification::set_delivery_time_zone(Self, NSTimeZone?) -> Unit
-#deprecated
 pub fn NSUserNotification::set_has_action_button(Self, Bool) -> Unit
-#deprecated
 pub fn NSUserNotification::set_has_reply_button(Self, Bool) -> Unit
-#deprecated
 pub fn NSUserNotification::set_identifier(Self, NSString?) -> Unit
-#deprecated
 pub fn NSUserNotification::set_informative_text(Self, NSString?) -> Unit
-#deprecated
 pub fn[S : ToNSString] NSUserNotification::set_keys(NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
-#deprecated
 pub fn[S : ToNSString] NSUserNotification::set_other_button_title(Self, S) -> Unit
-#deprecated
 pub fn NSUserNotification::set_response_placeholder(Self, NSString?) -> Unit
-#deprecated
 pub fn NSUserNotification::set_sound_name(Self, NSString?) -> Unit
-#deprecated
 pub fn NSUserNotification::set_subtitle(Self, NSString?) -> Unit
-#deprecated
 pub fn NSUserNotification::set_title(Self, NSString?) -> Unit
-#deprecated
 pub fn NSUserNotification::set_user_info(Self, NSDictionary?) -> Unit
-#deprecated
 pub fn NSUserNotification::set_version(Int64) -> Unit
-#deprecated
 pub fn NSUserNotification::sound_name(Self) -> String?
 pub fn NSUserNotification::static_class() -> @Objc2Runtime.Class?
-#deprecated
 pub fn NSUserNotification::subtitle(Self) -> String?
-#deprecated
 pub fn NSUserNotification::superclass() -> @Objc2Runtime.Class
 pub fn NSUserNotification::tap(Self, (Self) -> Unit) -> Self
-#deprecated
 pub fn NSUserNotification::title(Self) -> String?
 pub fn NSUserNotification::to_string(Self) -> String
-#deprecated
 pub fn NSUserNotification::use_stored_accessor() -> Bool
-#deprecated
 pub fn NSUserNotification::user_info(Self) -> NSDictionaryOf[NSString, NSObject]?
-#deprecated
 pub fn NSUserNotification::version() -> Int64
 pub impl Eq for NSUserNotification
 pub impl Hash for NSUserNotification
@@ -26967,78 +26196,48 @@ pub impl IsNSUserNotification for NSUserNotification
 pub impl @Objc2Runtime.ObjCObject for NSUserNotification
 
 pub struct NSUserNotificationAction(@Objc2Runtime.Object)
-#deprecated
 pub fn NSUserNotificationAction::access_instance_variables_directly() -> Bool
-#deprecated
 pub fn NSUserNotificationAction::action_with_identifier(identifier? : NSString, title? : NSString) -> Self
 pub fn NSUserNotificationAction::adopt(@Objc2Runtime.NullableObject) -> Self?
-#deprecated
 pub fn NSUserNotificationAction::alloc() -> Self
 pub fn NSUserNotificationAction::as_nsobject(Self) -> NSObject
 pub fn NSUserNotificationAction::as_nsusernotificationaction(Self) -> Self
 pub fn NSUserNotificationAction::as_object(Self) -> @Objc2Runtime.Object
-#deprecated
 pub fn[S : ToNSString] NSUserNotificationAction::automatically_notifies_observers_for_key(S) -> Bool
-#deprecated
 pub fn NSUserNotificationAction::cancel_previous_perform_requests_with_target(NSObject) -> Unit
-#deprecated
 pub fn NSUserNotificationAction::cancel_previous_perform_requests_with_target_selector(NSObject, @Objc2Runtime.Sel, object? : NSObject) -> Unit
 pub fn[S : @Objc2Runtime.ObjCObject] NSUserNotificationAction::cast(S) -> Self?
-#deprecated
 pub fn NSUserNotificationAction::class() -> @Objc2Runtime.Class
-#deprecated
 pub fn NSUserNotificationAction::class_fallbacks_for_keyed_archiver() -> NSArrayOf[NSString]
-#deprecated
 pub fn NSUserNotificationAction::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
-#deprecated
 pub fn NSUserNotificationAction::conforms_to_protocol(NSObject) -> Bool
-#deprecated
 pub fn NSUserNotificationAction::debug_description() -> String?
-#deprecated
 pub fn NSUserNotificationAction::description() -> String?
 pub fn NSUserNotificationAction::equal(Self, Self) -> Bool
 pub fn NSUserNotificationAction::from_object(@Objc2Runtime.Object) -> Self
-#deprecated
 pub fn NSUserNotificationAction::hash() -> UInt64
 pub fn NSUserNotificationAction::hash_combine(Self, Hasher) -> Unit
-#deprecated
 pub fn NSUserNotificationAction::identifier(Self) -> String?
-#deprecated
 pub fn NSUserNotificationAction::init(Self) -> Self
-#deprecated
 pub fn NSUserNotificationAction::initialize() -> Unit
-#deprecated
 pub fn NSUserNotificationAction::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> NSMethodSignature?
-#deprecated
 pub fn NSUserNotificationAction::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
-#deprecated
 pub fn NSUserNotificationAction::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
-#deprecated
 pub fn[S : ToNSString] NSUserNotificationAction::key_paths_for_values_affecting_value_for_key(S) -> NSSetOf[NSString]
-#deprecated
 pub fn NSUserNotificationAction::load() -> Unit
-#deprecated
 pub fn NSUserNotificationAction::new() -> Self
 pub fn NSUserNotificationAction::not_equal(Self, Self) -> Bool
 pub fn NSUserNotificationAction::output(Self, &Logger) -> Unit
-#deprecated
 pub fn NSUserNotificationAction::resolve_class_method(@Objc2Runtime.Sel) -> Bool
-#deprecated
 pub fn NSUserNotificationAction::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
-#deprecated
 pub fn[S : ToNSString] NSUserNotificationAction::set_keys(NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
-#deprecated
 pub fn NSUserNotificationAction::set_version(Int64) -> Unit
 pub fn NSUserNotificationAction::static_class() -> @Objc2Runtime.Class?
-#deprecated
 pub fn NSUserNotificationAction::superclass() -> @Objc2Runtime.Class
 pub fn NSUserNotificationAction::tap(Self, (Self) -> Unit) -> Self
-#deprecated
 pub fn NSUserNotificationAction::title(Self) -> String?
 pub fn NSUserNotificationAction::to_string(Self) -> String
-#deprecated
 pub fn NSUserNotificationAction::use_stored_accessor() -> Bool
-#deprecated
 pub fn NSUserNotificationAction::version() -> Int64
 pub impl Eq for NSUserNotificationAction
 pub impl Hash for NSUserNotificationAction
@@ -27072,94 +26271,56 @@ pub impl Show for NSUserNotificationActivationType
 pub impl @Objc2Runtime.CEnum for NSUserNotificationActivationType
 
 pub struct NSUserNotificationCenter(@Objc2Runtime.Object)
-#deprecated
 pub fn NSUserNotificationCenter::access_instance_variables_directly() -> Bool
 pub fn NSUserNotificationCenter::adopt(@Objc2Runtime.NullableObject) -> Self?
-#deprecated
 pub fn NSUserNotificationCenter::alloc() -> Self
 pub fn NSUserNotificationCenter::as_nsobject(Self) -> NSObject
 pub fn NSUserNotificationCenter::as_nsusernotificationcenter(Self) -> Self
 pub fn NSUserNotificationCenter::as_object(Self) -> @Objc2Runtime.Object
-#deprecated
 pub fn[S : ToNSString] NSUserNotificationCenter::automatically_notifies_observers_for_key(S) -> Bool
-#deprecated
 pub fn NSUserNotificationCenter::cancel_previous_perform_requests_with_target(NSObject) -> Unit
-#deprecated
 pub fn NSUserNotificationCenter::cancel_previous_perform_requests_with_target_selector(NSObject, @Objc2Runtime.Sel, object? : NSObject) -> Unit
 pub fn[S : @Objc2Runtime.ObjCObject] NSUserNotificationCenter::cast(S) -> Self?
-#deprecated
 pub fn NSUserNotificationCenter::class() -> @Objc2Runtime.Class
-#deprecated
 pub fn NSUserNotificationCenter::class_fallbacks_for_keyed_archiver() -> NSArrayOf[NSString]
-#deprecated
 pub fn NSUserNotificationCenter::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
-#deprecated
 pub fn NSUserNotificationCenter::conforms_to_protocol(NSObject) -> Bool
-#deprecated
 pub fn NSUserNotificationCenter::debug_description() -> String?
-#deprecated
 pub fn NSUserNotificationCenter::default_user_notification_center() -> Self
-#deprecated
 pub fn NSUserNotificationCenter::delegate(Self) -> NSUserNotificationCenterDelegate?
-#deprecated
 pub fn NSUserNotificationCenter::deliver_notification(Self, NSUserNotification) -> Unit
-#deprecated
 pub fn NSUserNotificationCenter::delivered_notifications(Self) -> NSArrayOf[NSUserNotification]
-#deprecated
 pub fn NSUserNotificationCenter::description() -> String?
 pub fn NSUserNotificationCenter::equal(Self, Self) -> Bool
 pub fn NSUserNotificationCenter::from_object(@Objc2Runtime.Object) -> Self
-#deprecated
 pub fn NSUserNotificationCenter::hash() -> UInt64
 pub fn NSUserNotificationCenter::hash_combine(Self, Hasher) -> Unit
-#deprecated
 pub fn NSUserNotificationCenter::init(Self) -> Self
-#deprecated
 pub fn NSUserNotificationCenter::initialize() -> Unit
-#deprecated
 pub fn NSUserNotificationCenter::instance_method_signature_for_selector(@Objc2Runtime.Sel) -> NSMethodSignature?
-#deprecated
 pub fn NSUserNotificationCenter::instances_respond_to_selector(@Objc2Runtime.Sel) -> Bool
-#deprecated
 pub fn NSUserNotificationCenter::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
-#deprecated
 pub fn[S : ToNSString] NSUserNotificationCenter::key_paths_for_values_affecting_value_for_key(S) -> NSSetOf[NSString]
-#deprecated
 pub fn NSUserNotificationCenter::load() -> Unit
-#deprecated
 pub fn NSUserNotificationCenter::new() -> Self
 pub fn NSUserNotificationCenter::not_equal(Self, Self) -> Bool
 pub fn NSUserNotificationCenter::output(Self, &Logger) -> Unit
-#deprecated
 pub fn NSUserNotificationCenter::remove_all_delivered_notifications(Self) -> Unit
-#deprecated
 pub fn NSUserNotificationCenter::remove_delivered_notification(Self, NSUserNotification) -> Unit
-#deprecated
 pub fn NSUserNotificationCenter::remove_scheduled_notification(Self, NSUserNotification) -> Unit
-#deprecated
 pub fn NSUserNotificationCenter::resolve_class_method(@Objc2Runtime.Sel) -> Bool
-#deprecated
 pub fn NSUserNotificationCenter::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
-#deprecated
 pub fn NSUserNotificationCenter::schedule_notification(Self, NSUserNotification) -> Unit
-#deprecated
 pub fn NSUserNotificationCenter::scheduled_notifications(Self) -> NSArrayOf[NSUserNotification]
-#deprecated
 pub fn NSUserNotificationCenter::set_delegate(Self, NSUserNotificationCenterDelegate?) -> Unit
-#deprecated
 pub fn[S : ToNSString] NSUserNotificationCenter::set_keys(NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
-#deprecated
 pub fn NSUserNotificationCenter::set_scheduled_notifications(Self, NSArrayOf[NSUserNotification]) -> Unit
-#deprecated
 pub fn NSUserNotificationCenter::set_version(Int64) -> Unit
 pub fn NSUserNotificationCenter::static_class() -> @Objc2Runtime.Class?
-#deprecated
 pub fn NSUserNotificationCenter::superclass() -> @Objc2Runtime.Class
 pub fn NSUserNotificationCenter::tap(Self, (Self) -> Unit) -> Self
 pub fn NSUserNotificationCenter::to_string(Self) -> String
-#deprecated
 pub fn NSUserNotificationCenter::use_stored_accessor() -> Bool
-#deprecated
 pub fn NSUserNotificationCenter::version() -> Int64
 pub impl Eq for NSUserNotificationCenter
 pub impl Hash for NSUserNotificationCenter
@@ -27186,11 +26347,8 @@ pub fn NSUserNotificationCenterDelegate::output(Self, &Logger) -> Unit
 pub fn NSUserNotificationCenterDelegate::static_class() -> @Objc2Runtime.Class?
 pub fn NSUserNotificationCenterDelegate::tap(Self, (Self) -> Unit) -> Self
 pub fn NSUserNotificationCenterDelegate::to_string(Self) -> String
-#deprecated
 pub fn NSUserNotificationCenterDelegate::user_notification_center_did_activate_notification(Self, NSUserNotificationCenter, NSUserNotification) -> Unit
-#deprecated
 pub fn NSUserNotificationCenterDelegate::user_notification_center_did_deliver_notification(Self, NSUserNotificationCenter, NSUserNotification) -> Unit
-#deprecated
 pub fn NSUserNotificationCenterDelegate::user_notification_center_should_present_notification(Self, NSUserNotificationCenter, NSUserNotification) -> Bool
 pub impl Eq for NSUserNotificationCenterDelegate
 pub impl Hash for NSUserNotificationCenterDelegate
@@ -27359,7 +26517,7 @@ pub fn NSValue::new_with_bytes(Bytes, obj_c_type~ : String) -> Self
 pub fn NSValue::new_with_coder(NSCoder) -> Self?
 pub fn NSValue::nonretained_object_value(Self) -> NSObject?
 pub fn NSValue::not_equal(Self, Self) -> Bool
-pub fn NSValue::obj_c_type(Self) -> String
+pub fn NSValue::obj_c_type(Self) -> Bytes
 pub fn NSValue::output(Self, &Logger) -> Unit
 pub fn NSValue::point(Self) -> @CoreFoundation.CGPoint
 pub fn NSValue::point_value(Self) -> @CoreFoundation.CGPoint

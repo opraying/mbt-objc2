@@ -42,7 +42,7 @@ pub fn nsstring_len(s : Object) -> Int64 {
 ///|
 /// `-[NSString UTF8String]`.
 pub fn nsstring_utf8(s : Object) -> Bytes {
-  @Objc2Runtime.utf8_bytes(NSString::from_object(s).utf8_string())
+  NSString::from_object(s).utf8_string()
 }
 
 ///|
