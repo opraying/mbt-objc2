@@ -550,11 +550,7 @@ fn view_install_responder_hook(
             match (weak_self.get(), target_slot.val) {
               (Some(v), Some(t)) =>
                 ignore(
-                  objc2_appkit_view_clear_responder_hook(
-                    v.as_object(),
-                    flag,
-                    t,
-                  ),
+                  objc2_appkit_view_clear_responder_hook(v.as_object(), flag, t),
                 )
               _ => ()
             }
@@ -687,12 +683,7 @@ pub fn NSSearchField::new_with_overlay() -> NSSearchField {
 
 ///|
 fn view_overlay_set_cursor(view : NSView, cursor : NSCursor) -> Unit {
-  ignore(
-    objc2_appkit_view_set_cursor(
-      view.as_object(),
-      cursor.as_object(),
-    ),
-  )
+  ignore(objc2_appkit_view_set_cursor(view.as_object(), cursor.as_object()))
 }
 
 ///|
