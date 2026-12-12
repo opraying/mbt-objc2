@@ -156,7 +156,24 @@ jobs:
         run: $CLI ci prepare --catalog $WS/catalog.json --module-dir $MODULE_DIR --repos-root repos --work-dir .ci-work
       - name: Check (+ test unless RUN_TESTS=false)
         shell: bash
+        timeout-minutes: 45
         run: |
+          # Watchdog: a hung test binary prints nothing. Every 5 min after the
+          # first 10, list live test executables and (macOS) sample their stacks
+          # so the job log shows which test hangs and where.
+          (
+            sleep 600
+            while true; do
+              echo "::warning::tests still running; live test processes:"
+              ps -axo pid,etime,command | grep -E '_test\.exe|\.exe( |$)' | grep -v grep || true
+              if command -v sample >/dev/null; then
+                for p in $(pgrep -f '_test\.exe'); do sample "$p" 2 2>/dev/null | sed -n '1,80p' || true; done
+              fi
+              sleep 300
+            done
+          ) &
+          wd=$!
+          trap 'kill $wd 2>/dev/null || true' EXIT
           args=(--target "${{ matrix.target }}")
           if [ "$RUN_TESTS" = "true" ]; then args+=(--test); fi
           $CLI ci run --catalog $WS/catalog.json --module-dir $MODULE_DIR --work-dir .ci-work "${args[@]}"
