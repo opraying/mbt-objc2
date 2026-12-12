@@ -423,6 +423,7 @@ test "render_target_moon_pkg emits and preserves stub-cc-flags for Foundation" {
     ["Objc2Runtime", "Dispatch", "CoreFoundation"],
   )
   assert_true(rendered_fnd.contains("\"stub-cc-flags\": \"-O2 -DNDEBUG\","))
+  assert_true(rendered_fnd.contains("pkgtype(kind: \"library\")"))
   let preserved = render_target_moon_pkg(
     "Foundation",
     rendered_fnd,

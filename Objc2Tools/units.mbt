@@ -612,6 +612,10 @@ pub fn render_target_moon_pkg(
   }
   // Generated forwarders call `#deprecated` (Apple SDK) bindings of the
   // same package; consumers still get the warning.
+  // moon requires an explicit package kind when `link` is configured.
+  if !stub_cc_flags_line.is_empty() {
+    buf.write_string("\npkgtype(kind: \"library\")\n")
+  }
   buf.write_string(
     "\nsupported_targets = \"native\"\n\nwarnings = \"-deprecated\"\n\noptions(\n",
   )
