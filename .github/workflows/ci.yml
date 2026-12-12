@@ -1,0 +1,254 @@
+# Per-module CI for every opraying/mbt-* repo. mbt-workspace is PRIVATE and
+# public repos cannot call reusable workflows from a private repo, so this file
+# is copied verbatim to <repo>/.github/workflows/ci.yml
+# (`mbt-workspace ci sync-workflow`). Catalog + CLI are fetched from the
+# private repo with the org secret MBT_WORKSPACE_TOKEN (contents:read).
+# Everything per-module (targets, native runners) still lives in catalog.json.
+#
+#   plan           -> build the CLI once, emit the target x runner matrix
+#   lint           -> moon fmt --check, pkg.generated.mbti drift, repo hygiene
+#   check (matrix) -> source-mode build: internal deps cloned at main HEAD
+#                     into a throwaway moon.work (no registry needed)
+#   release-check  -> only on release/* PRs: version / CHANGELOG / dep pins
+#                     consistent with upstream main (bottom-up train)
+#   api            -> PRs: removed/changed public .mbti declarations need a
+#                     breaking commit marker (type!: / BREAKING CHANGE)
+#   downstream     -> push to main, after ok: ask mbt-workspace to re-check
+#                     every transitive dependent against this commit
+#                     (needs org secret MBT_DISPATCH_TOKEN; skipped without it)
+name: ci
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  RUN_TESTS: "true"          # set "false" for check-only on very slow suites
+  WORKSPACE_REF: main
+  MOON_VERSION: latest
+  MODULE_DIR: repos/${{ github.event.repository.name }}
+  WS: .mbt-workspace
+  CLI: .mbt-workspace/_build/native/release/build/mbt-workspace.exe
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.m.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: ${{ env.MODULE_DIR }}
+      - uses: actions/checkout@v4
+        with:
+          repository: opraying/mbt-workspace
+          ref: ${{ env.WORKSPACE_REF }}
+          token: ${{ secrets.MBT_WORKSPACE_TOKEN }}
+          path: ${{ env.WS }}
+      - name: Install MoonBit
+        shell: bash
+        run: |
+          if [ "$MOON_VERSION" = "latest" ]; then
+            curl -fsSL https://cli.moonbitlang.com/install/unix.sh | bash
+          else
+            curl -fsSL https://cli.moonbitlang.com/install/unix.sh | bash -s -- "$MOON_VERSION"
+          fi
+          echo "$HOME/.moon/bin" >> "$GITHUB_PATH"
+      - name: Build mbt-workspace CLI
+        shell: bash
+        working-directory: ${{ env.WS }}
+        run: MOON_WORK=off moon build --release --target native
+      - id: m
+        shell: bash
+        run: echo "matrix=$($CLI ci matrix --catalog $WS/catalog.json --module-dir $MODULE_DIR)" >> "$GITHUB_OUTPUT"
+
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: ${{ env.MODULE_DIR }}
+          submodules: recursive
+      - uses: actions/checkout@v4
+        with:
+          repository: opraying/mbt-workspace
+          ref: ${{ env.WORKSPACE_REF }}
+          token: ${{ secrets.MBT_WORKSPACE_TOKEN }}
+          path: ${{ env.WS }}
+      - name: Install MoonBit
+        shell: bash
+        run: |
+          if [ "$MOON_VERSION" = "latest" ]; then
+            curl -fsSL https://cli.moonbitlang.com/install/unix.sh | bash
+          else
+            curl -fsSL https://cli.moonbitlang.com/install/unix.sh | bash -s -- "$MOON_VERSION"
+          fi
+          echo "$HOME/.moon/bin" >> "$GITHUB_PATH"
+      - name: Build mbt-workspace CLI
+        shell: bash
+        working-directory: ${{ env.WS }}
+        run: MOON_WORK=off moon build --release --target native
+      - name: Prepare workspace
+        shell: bash
+        run: $CLI ci prepare --catalog $WS/catalog.json --module-dir $MODULE_DIR --repos-root repos --work-dir .ci-work
+      - name: moon fmt --check
+        shell: bash
+        working-directory: ${{ env.MODULE_DIR }}
+        run: moon fmt --check
+      - name: Public API (.mbti) is committed
+        shell: bash
+        working-directory: ${{ env.MODULE_DIR }}
+        run: |
+          MOON_WORK="$GITHUB_WORKSPACE/.ci-work/moon.work" moon info
+          git diff --exit-code -- '*.mbti' || { echo "::error::pkg.generated.mbti is stale; run moon info and commit"; exit 1; }
+      - name: Repo hygiene (no root moon.work, no committed build outputs)
+        shell: bash
+        working-directory: ${{ env.MODULE_DIR }}
+        run: |
+          bad=$(git ls-files | grep -E '^moon\.work$|(^|/)(_build|\.mooncakes)/' || true)
+          if [ -n "$bad" ]; then echo "::error::committed workspace/build files:"; echo "$bad"; exit 1; fi
+
+  check:
+    needs: plan
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    runs-on: ${{ matrix.os }}
+    name: check (${{ matrix.target }}, ${{ matrix.os }})
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: ${{ env.MODULE_DIR }}
+          submodules: recursive
+      - uses: actions/checkout@v4
+        with:
+          repository: opraying/mbt-workspace
+          ref: ${{ env.WORKSPACE_REF }}
+          token: ${{ secrets.MBT_WORKSPACE_TOKEN }}
+          path: ${{ env.WS }}
+      - name: Install MoonBit
+        shell: bash
+        run: |
+          if [ "$MOON_VERSION" = "latest" ]; then
+            curl -fsSL https://cli.moonbitlang.com/install/unix.sh | bash
+          else
+            curl -fsSL https://cli.moonbitlang.com/install/unix.sh | bash -s -- "$MOON_VERSION"
+          fi
+          echo "$HOME/.moon/bin" >> "$GITHUB_PATH"
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.moon/registry
+            .ci-target
+          key: moon-${{ matrix.os }}-${{ matrix.target }}-${{ github.event.repository.name }}-${{ hashFiles('repos/*/moon.mod') }}
+          restore-keys: moon-${{ matrix.os }}-${{ matrix.target }}-${{ github.event.repository.name }}-
+      - name: Build mbt-workspace CLI
+        shell: bash
+        working-directory: ${{ env.WS }}
+        run: MOON_WORK=off moon build --release --target native
+      - name: Prepare workspace (clone internal deps at main)
+        shell: bash
+        run: $CLI ci prepare --catalog $WS/catalog.json --module-dir $MODULE_DIR --repos-root repos --work-dir .ci-work
+      - name: Check (+ test unless RUN_TESTS=false)
+        shell: bash
+        run: |
+          args=(--target "${{ matrix.target }}")
+          if [ "$RUN_TESTS" = "true" ]; then args+=(--test); fi
+          $CLI ci run --catalog $WS/catalog.json --module-dir $MODULE_DIR --work-dir .ci-work "${args[@]}"
+
+  release-check:
+    if: startsWith(github.head_ref, 'release/')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: ${{ env.MODULE_DIR }}
+      - uses: actions/checkout@v4
+        with:
+          repository: opraying/mbt-workspace
+          ref: ${{ env.WORKSPACE_REF }}
+          token: ${{ secrets.MBT_WORKSPACE_TOKEN }}
+          path: ${{ env.WS }}
+      - name: Install MoonBit
+        shell: bash
+        run: |
+          if [ "$MOON_VERSION" = "latest" ]; then
+            curl -fsSL https://cli.moonbitlang.com/install/unix.sh | bash
+          else
+            curl -fsSL https://cli.moonbitlang.com/install/unix.sh | bash -s -- "$MOON_VERSION"
+          fi
+          echo "$HOME/.moon/bin" >> "$GITHUB_PATH"
+      - name: Build mbt-workspace CLI
+        shell: bash
+        working-directory: ${{ env.WS }}
+        run: MOON_WORK=off moon build --release --target native
+      - shell: bash
+        run: |
+          $CLI ci prepare --catalog $WS/catalog.json --module-dir $MODULE_DIR --repos-root repos --work-dir .ci-work
+          $CLI ci release-check --catalog $WS/catalog.json --module-dir $MODULE_DIR --repos-root repos
+
+  api:
+    if: github.event_name == 'pull_request' && !startsWith(github.head_ref, 'release/')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: ${{ env.MODULE_DIR }}
+          fetch-depth: 0
+      - uses: actions/checkout@v4
+        with:
+          repository: opraying/mbt-workspace
+          ref: ${{ env.WORKSPACE_REF }}
+          token: ${{ secrets.MBT_WORKSPACE_TOKEN }}
+          path: ${{ env.WS }}
+      - name: Install MoonBit
+        shell: bash
+        run: |
+          if [ "$MOON_VERSION" = "latest" ]; then
+            curl -fsSL https://cli.moonbitlang.com/install/unix.sh | bash
+          else
+            curl -fsSL https://cli.moonbitlang.com/install/unix.sh | bash -s -- "$MOON_VERSION"
+          fi
+          echo "$HOME/.moon/bin" >> "$GITHUB_PATH"
+      - name: Build mbt-workspace CLI
+        shell: bash
+        working-directory: ${{ env.WS }}
+        run: MOON_WORK=off moon build --release --target native
+      - name: Breaking API changes are declared
+        shell: bash
+        run: |
+          $CLI ci api-diff --module-dir $MODULE_DIR --base "origin/${{ github.base_ref }}" --report api.md
+          cat api.md >> "$GITHUB_STEP_SUMMARY"
+
+  # Single stable name for branch protection ("ok").
+  ok:
+    if: always()
+    needs: [lint, check, release-check, api]
+    runs-on: ubuntu-latest
+    steps:
+      - shell: bash
+        run: |
+          for r in "${{ needs.lint.result }}" "${{ needs.check.result }}" "${{ needs.release-check.result }}" "${{ needs.api.result }}"; do
+            case "$r" in success|skipped) ;; *) echo "::error::a required job ended: $r"; exit 1;; esac
+          done
+  # main is green: fan out to every dependent (runs in mbt-workspace).
+  downstream:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: ok
+    runs-on: ubuntu-latest
+    steps:
+      - name: Dispatch downstream check
+        shell: bash
+        env:
+          GH_TOKEN: ${{ secrets.MBT_DISPATCH_TOKEN }}
+        run: |
+          if [ -z "$GH_TOKEN" ]; then echo "MBT_DISPATCH_TOKEN not set; skipping"; exit 0; fi
+          gh api repos/opraying/mbt-workspace/dispatches \
+            -f event_type=module-green \
+            -f "client_payload[repo]=${{ github.repository }}" \
+            -f "client_payload[sha]=${{ github.sha }}"
