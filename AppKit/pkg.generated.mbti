@@ -6769,6 +6769,22 @@ pub fn CursorStyle::to_repr(Self) -> @debug.Repr
 pub fn CursorStyle::to_string(Self) -> String
 pub impl Show for CursorStyle
 
+#derive(Eq, @debug.Debug)
+pub(all) enum FirstMouseBehavior {
+  Inherit
+  Accept
+  Reject
+  PropagateToSuperview
+}
+pub fn FirstMouseBehavior::equal(Self, Self) -> Bool
+pub fn FirstMouseBehavior::from_code(Int32) -> Self
+pub fn FirstMouseBehavior::not_equal(Self, Self) -> Bool
+pub fn FirstMouseBehavior::output(Self, &Logger) -> Unit
+pub fn FirstMouseBehavior::to_code(Self) -> Int32
+pub fn FirstMouseBehavior::to_repr(Self) -> @debug.Repr
+pub fn FirstMouseBehavior::to_string(Self) -> String
+pub impl Show for FirstMouseBehavior
+
 pub struct GlobalHotKey {
   // private fields
 }
@@ -32591,6 +32607,7 @@ pub fn NSSearchField::new() -> Self
 pub fn NSSearchField::new_on_main(@Objc2Runtime.MainThreadMarker) -> Self
 pub fn NSSearchField::new_with_coder(@Foundation.NSCoder) -> Self?
 pub fn NSSearchField::new_with_frame(@CoreFoundation.CGRect) -> Self
+pub fn NSSearchField::new_with_overlay() -> Self
 pub fn NSSearchField::not_equal(Self, Self) -> Bool
 pub fn NSSearchField::output(Self, &Logger) -> Unit
 pub fn NSSearchField::recent_searches(Self) -> @Foundation.NSArrayOf[@Foundation.NSString]
@@ -39815,6 +39832,7 @@ pub fn NSTextField::is_bezeled(Self) -> Bool
 pub fn NSTextField::is_bordered(Self) -> Bool
 pub fn NSTextField::is_compatible_with_responsive_scrolling() -> Bool
 pub fn NSTextField::is_editable(Self) -> Bool
+pub fn NSTextField::is_first_responder_or_field_editor(Self) -> Bool
 pub fn NSTextField::is_selectable(Self) -> Bool
 pub fn NSTextField::is_subclass_of_class(@Objc2Runtime.Class) -> Bool
 pub fn[S : @Foundation.ToNSString] NSTextField::key_paths_for_values_affecting_value_for_key(S) -> @Foundation.NSSetOf[@Foundation.NSString]
@@ -39840,6 +39858,7 @@ pub fn NSTextField::on_allows_editing_text_attributes(@Objc2Runtime.ClassDecl, (
 pub fn NSTextField::on_allows_writing_tools(@Objc2Runtime.ClassDecl, (Self) -> Bool) -> @Objc2Runtime.ClassDecl
 pub fn NSTextField::on_allows_writing_tools_affordance(@Objc2Runtime.ClassDecl, (Self) -> Bool) -> @Objc2Runtime.ClassDecl
 pub fn NSTextField::on_background_color(@Objc2Runtime.ClassDecl, (Self) -> NSColor?) -> @Objc2Runtime.ClassDecl
+pub fn NSTextField::on_become_first_responder(Self, (Self) -> Unit) -> @Objc2Runtime.Subscription
 pub fn NSTextField::on_bezel_style(@Objc2Runtime.ClassDecl, (Self) -> NSTextFieldBezelStyle) -> @Objc2Runtime.ClassDecl
 pub fn NSTextField::on_border_shape(@Objc2Runtime.ClassDecl, (Self) -> NSControlBorderShape) -> @Objc2Runtime.ClassDecl
 pub fn NSTextField::on_change(Self, (Self, String) -> Unit) -> @Objc2Runtime.Subscription
@@ -39903,6 +39922,7 @@ pub fn NSTextField::placeholder_strings(Self) -> @Foundation.NSArrayOf[@Foundati
 pub fn NSTextField::placeholder_strings_available() -> Bool
 pub fn NSTextField::preferred_max_layout_width(Self) -> Double
 pub fn NSTextField::requires_constraint_based_layout() -> Bool
+pub fn NSTextField::resign_if_focused(Self) -> Bool
 pub fn NSTextField::resolve_class_method(@Objc2Runtime.Sel) -> Bool
 pub fn NSTextField::resolve_instance_method(@Objc2Runtime.Sel) -> Bool
 pub fn NSTextField::resolves_natural_alignment_with_base_writing_direction(Self) -> Bool raise @Objc2Runtime.CocoaError
@@ -45368,6 +45388,7 @@ pub fn NSView::class() -> @Objc2Runtime.Class
 pub fn NSView::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString]
 pub fn NSView::class_for_keyed_unarchiver() -> @Objc2Runtime.Class
 pub fn NSView::clear_cursor(Self) -> Unit
+pub fn NSView::clear_layer_transform(Self) -> Unit
 pub fn NSView::clips_to_bounds(Self) -> Bool
 pub fn NSView::compositing_filter(Self) -> @CoreImage.CIFilter?
 pub fn NSView::conforms_to_protocol(@Foundation.NSObject) -> Bool
@@ -45376,6 +45397,7 @@ pub fn NSView::constraints_affecting_layout_for_orientation(Self, NSLayoutConstr
 pub fn NSView::content_compression_resistance_priority_for_orientation(Self, NSLayoutConstraintOrientation) -> Double
 pub fn NSView::content_filters(Self) -> @Foundation.NSArrayOf[@CoreImage.CIFilter]
 pub fn NSView::content_hugging_priority_for_orientation(Self, NSLayoutConstraintOrientation) -> Double
+pub fn NSView::convert_layer_point_from_view(Self, @CoreFoundation.CGPoint, view? : Self) -> @CoreFoundation.CGPoint
 pub fn NSView::convert_point_from_backing(Self, @CoreFoundation.CGPoint) -> @CoreFoundation.CGPoint
 #deprecated
 pub fn NSView::convert_point_from_base(Self, @CoreFoundation.CGPoint) -> @CoreFoundation.CGPoint
@@ -45408,6 +45430,7 @@ pub fn NSView::convert_size_to_layer(Self, @CoreFoundation.CGSize) -> @CoreFound
 pub fn NSView::convert_size_to_view(Self, @CoreFoundation.CGSize, view? : Self) -> @CoreFoundation.CGSize
 pub fn NSView::corner_configuration(Self) -> NSViewCornerConfiguration? raise @Objc2Runtime.CocoaError
 pub fn NSView::corner_configuration_available() -> Bool
+pub fn NSView::cursor(Self) -> NSCursor?
 pub fn NSView::data_with_eps_inside_rect(Self, @CoreFoundation.CGRect) -> @Foundation.NSData
 pub fn NSView::data_with_pdf_inside_rect(Self, @CoreFoundation.CGRect) -> @Foundation.NSData
 pub fn NSView::debug_description() -> String?
@@ -45456,6 +45479,7 @@ pub fn NSView::exit_full_screen_mode_with_options(Self, @Foundation.NSDictionary
 pub fn NSView::fill_superview(Self) -> Unit
 pub fn NSView::first_baseline_anchor(Self) -> NSLayoutYAxisAnchor
 pub fn NSView::first_baseline_offset_from_top(Self) -> Double
+pub fn NSView::first_mouse_behavior(Self) -> FirstMouseBehavior
 pub fn NSView::fitting_size(Self) -> @CoreFoundation.CGSize
 pub fn NSView::flipped_with_frame(@CoreFoundation.CGRect) -> Self
 pub fn NSView::focus_ring_mask_bounds(Self) -> @CoreFoundation.CGRect
@@ -45473,6 +45497,7 @@ pub fn NSView::gesture_recognizers(Self) -> @Foundation.NSArrayOf[NSGestureRecog
 pub fn NSView::get_rects_being_drawn(Self, @ref.Ref[@Objc2Runtime.Ptr], count~ : @ref.Ref[Int64]) -> Unit
 pub fn NSView::get_rects_exposed_during_live_resize(Self, @Objc2Runtime.Ptr, count~ : @ref.Ref[Int64]) -> Unit
 pub fn NSView::has_ambiguous_layout(Self) -> Bool
+pub fn NSView::has_retained_layer_transform(Self) -> Bool
 pub fn NSView::hash() -> UInt64
 pub fn NSView::hash_combine(Self, Hasher) -> Unit
 pub fn NSView::height_adjust_limit(Self) -> Double
@@ -45494,9 +45519,11 @@ pub fn NSView::is_compatible_with_responsive_scrolling() -> Bool
 pub fn NSView::is_dark_mode(Self) -> Bool
 pub fn NSView::is_descendant_of(Self, Self) -> Bool
 pub fn NSView::is_drawing_find_indicator(Self) -> Bool
+pub fn NSView::is_first_responder_or_field_editor(Self) -> Bool
 pub fn NSView::is_flipped(Self) -> Bool
 pub fn NSView::is_hidden(Self) -> Bool
 pub fn NSView::is_hidden_or_has_hidden_ancestor(Self) -> Bool
+pub fn NSView::is_hit_at_window_point(Self, @CoreFoundation.CGPoint) -> Bool
 pub fn NSView::is_horizontal_content_size_constraint_active(Self) -> Bool
 pub fn NSView::is_in_full_screen_mode(Self) -> Bool
 pub fn NSView::is_opaque(Self) -> Bool
@@ -45510,8 +45537,10 @@ pub fn NSView::knows_page_range(Self) -> (Bool, @Foundation.NSRange)
 pub fn NSView::last_baseline_anchor(Self) -> NSLayoutYAxisAnchor
 pub fn NSView::last_baseline_offset_from_bottom(Self) -> Double
 pub fn NSView::layer(Self) -> @QuartzCore.CALayer?
+pub fn NSView::layer_affine_transform(Self) -> @CoreFoundation.CGAffineTransform
 pub fn NSView::layer_contents_placement(Self) -> NSViewLayerContentsPlacement
 pub fn NSView::layer_contents_redraw_policy(Self) -> NSViewLayerContentsRedrawPolicy
+pub fn NSView::layer_transform_3d(Self) -> @QuartzCore.CATransform3D
 pub fn NSView::layer_uses_core_image_filters(Self) -> Bool
 pub fn NSView::layout(Self) -> Unit
 pub fn NSView::layout_guide_for_layout_region(Self, NSViewLayoutRegion) -> NSLayoutGuide raise @Objc2Runtime.CocoaError
@@ -45575,6 +45604,7 @@ pub fn NSView::on_autoscroll(@Objc2Runtime.ClassDecl, (Self, NSEvent) -> Bool) -
 pub fn NSView::on_background_filters(@Objc2Runtime.ClassDecl, (Self) -> @Foundation.NSArray?) -> @Objc2Runtime.ClassDecl
 pub fn NSView::on_backing_aligned_rect(@Objc2Runtime.ClassDecl, (Self, @CoreFoundation.CGRect, @Objc2Runtime.Bitflags[@Foundation.NSAlignmentOptions]) -> @CoreFoundation.CGRect) -> @Objc2Runtime.ClassDecl
 pub fn NSView::on_baseline_offset_from_bottom(@Objc2Runtime.ClassDecl, (Self) -> Double) -> @Objc2Runtime.ClassDecl
+pub fn NSView::on_become_first_responder(Self, (Self) -> Unit) -> @Objc2Runtime.Subscription
 pub fn NSView::on_begin_document(@Objc2Runtime.ClassDecl, (Self) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn NSView::on_begin_dragging_session_with_items_event(@Objc2Runtime.ClassDecl, (Self, @Foundation.NSArray, NSEvent, NSDraggingSource) -> NSDraggingSession?) -> @Objc2Runtime.ClassDecl
 pub fn NSView::on_begin_dragging_session_with_items_gesture(@Objc2Runtime.ClassDecl, (Self, @Foundation.NSArray, NSGestureRecognizer, NSDraggingSource) -> NSDraggingSession?) -> @Objc2Runtime.ClassDecl
@@ -45718,7 +45748,7 @@ pub fn NSView::on_make_backing_layer(@Objc2Runtime.ClassDecl, (Self) -> @QuartzC
 pub fn NSView::on_menu_for_event(@Objc2Runtime.ClassDecl, (Self, NSEvent) -> NSMenu?) -> @Objc2Runtime.ClassDecl
 pub fn NSView::on_mouse(@Objc2Runtime.ClassDecl, (Self, @CoreFoundation.CGPoint, @CoreFoundation.CGRect) -> Bool) -> @Objc2Runtime.ClassDecl
 pub fn NSView::on_mouse_down_can_move_window(@Objc2Runtime.ClassDecl, (Self) -> Bool) -> @Objc2Runtime.ClassDecl
-pub fn NSView::on_mouse_tracking(Self, on_moved? : (NSEvent) -> Unit, on_entered? : (NSEvent) -> Unit, on_exited? : (NSEvent) -> Unit, on_cursor_update? : (NSEvent) -> Unit, options? : @Objc2Runtime.Bitflags[NSTrackingAreaOptions]) -> @Objc2Runtime.Subscription
+pub fn NSView::on_mouse_tracking(Self, on_moved? : (NSEvent) -> Unit, on_entered? : (NSEvent) -> Unit, on_exited? : (NSEvent) -> Unit, on_cursor_update? : (NSEvent) -> Unit, options? : @Objc2Runtime.Bitflags[NSTrackingAreaOptions], occlusion_guard? : Bool) -> @Objc2Runtime.Subscription
 pub fn NSView::on_needs_display(@Objc2Runtime.ClassDecl, (Self) -> Bool) -> @Objc2Runtime.ClassDecl
 pub fn NSView::on_needs_layout(@Objc2Runtime.ClassDecl, (Self) -> Bool) -> @Objc2Runtime.ClassDecl
 pub fn NSView::on_needs_panel_to_become_key(@Objc2Runtime.ClassDecl, (Self) -> Bool) -> @Objc2Runtime.ClassDecl
@@ -45767,6 +45797,7 @@ pub fn NSView::on_remove_tracking_rect(@Objc2Runtime.ClassDecl, (Self, Int64) ->
 pub fn NSView::on_renew_g_state(@Objc2Runtime.ClassDecl, (Self) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn NSView::on_replace_subview(@Objc2Runtime.ClassDecl, (Self, Self, Self) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn NSView::on_reset_cursor_rects(@Objc2Runtime.ClassDecl, (Self) -> Unit) -> @Objc2Runtime.ClassDecl
+pub fn NSView::on_resign_first_responder(Self, (Self) -> Unit) -> @Objc2Runtime.Subscription
 pub fn NSView::on_resize_subviews_with_old_size(@Objc2Runtime.ClassDecl, (Self, @CoreFoundation.CGSize) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn NSView::on_resize_with_old_superview_size(@Objc2Runtime.ClassDecl, (Self, @CoreFoundation.CGSize) -> Unit) -> @Objc2Runtime.ClassDecl
 pub fn NSView::on_right_anchor(@Objc2Runtime.ClassDecl, (Self) -> NSLayoutXAxisAnchor?) -> @Objc2Runtime.ClassDecl
@@ -45899,6 +45930,7 @@ pub fn NSView::page_header(Self) -> @Foundation.NSAttributedString
 pub fn NSView::perform_key_equivalent(Self, NSEvent) -> Bool
 #deprecated
 pub fn[S : @Foundation.ToNSString] NSView::perform_mnemonic(Self, S) -> Bool
+pub fn NSView::pointer_events(Self) -> PointerEvents
 pub fn NSView::posts_bounds_changed_notifications(Self) -> Bool
 pub fn NSView::posts_frame_changed_notifications(Self) -> Bool
 pub fn NSView::prefers_compact_control_size_metrics(Self) -> Bool raise @Objc2Runtime.CocoaError
@@ -45939,6 +45971,7 @@ pub fn NSView::renew_g_state(Self) -> Unit
 pub fn NSView::replace_subview(Self, Self, with_~ : Self) -> Unit
 pub fn NSView::requires_constraint_based_layout() -> Bool
 pub fn NSView::reset_cursor_rects(Self) -> Unit
+pub fn NSView::resign_if_focused(Self) -> Bool
 pub fn NSView::resize_subviews_with_old_size(Self, @CoreFoundation.CGSize) -> Unit
 pub fn NSView::resize_with_old_superview_size(Self, @CoreFoundation.CGSize) -> Unit
 pub fn NSView::resolve_class_method(@Objc2Runtime.Sel) -> Bool
@@ -45967,6 +46000,7 @@ pub fn NSView::scroll_point(Self, @CoreFoundation.CGPoint) -> Unit
 #deprecated
 pub fn NSView::scroll_rect(Self, @CoreFoundation.CGRect, by~ : @CoreFoundation.CGSize) -> Unit
 pub fn NSView::scroll_rect_to_visible(Self, @CoreFoundation.CGRect) -> Bool
+pub fn NSView::set_accepts_first_responder(Self, Bool?) -> Bool
 #deprecated
 pub fn NSView::set_accepts_touch_events(Self, Bool) -> Unit
 pub fn NSView::set_additional_safe_area_insets(Self, @Foundation.NSEdgeInsets) -> Unit
@@ -45984,6 +46018,7 @@ pub fn NSView::set_bounds_origin(Self, @CoreFoundation.CGPoint) -> Unit
 pub fn NSView::set_bounds_rect(Self, Double, Double, Double, Double) -> Unit
 pub fn NSView::set_bounds_rotation(Self, Double) -> Unit
 pub fn NSView::set_bounds_size(Self, @CoreFoundation.CGSize) -> Unit
+pub fn NSView::set_can_become_key_view(Self, Bool?) -> Bool
 pub fn NSView::set_can_draw_concurrently(Self, Bool) -> Unit
 pub fn NSView::set_can_draw_subviews_into_layer(Self, Bool) -> Unit
 pub fn NSView::set_clips_to_bounds(Self, Bool) -> Unit
@@ -45996,6 +46031,8 @@ pub fn NSView::set_cursor(Self, NSCursor) -> Unit
 pub fn NSView::set_cursor_style(Self, CursorStyle) -> Unit
 pub fn NSView::set_exclusive_gesture_behavior(Self, NSViewExclusiveGestureBehavior) -> Unit raise @Objc2Runtime.CocoaError
 pub fn NSView::set_exclusive_gesture_behavior_available() -> Bool
+pub fn NSView::set_first_mouse_behavior(Self, FirstMouseBehavior) -> Bool
+pub fn NSView::set_focus_ring_corner_radius(Self, Double?) -> Bool
 pub fn NSView::set_focus_ring_type(Self, NSFocusRingType) -> Unit
 pub fn NSView::set_frame(Self, @CoreFoundation.CGRect) -> Unit
 pub fn NSView::set_frame_center_rotation(Self, Double) -> Unit
@@ -46010,15 +46047,19 @@ pub fn NSView::set_horizontal_content_size_constraint_active(Self, Bool) -> Unit
 pub fn NSView::set_keyboard_focus_ring_needs_display_in_rect(Self, @CoreFoundation.CGRect) -> Unit
 pub fn[S : @Foundation.ToNSString] NSView::set_keys(@Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit
 pub fn NSView::set_layer(Self, @QuartzCore.CALayer?) -> Unit
+pub fn NSView::set_layer_affine_transform(Self, @CoreFoundation.CGAffineTransform) -> Bool
 pub fn NSView::set_layer_contents_placement(Self, NSViewLayerContentsPlacement) -> Unit
 pub fn NSView::set_layer_contents_redraw_policy(Self, NSViewLayerContentsRedrawPolicy) -> Unit
+pub fn NSView::set_layer_transform_3d(Self, @QuartzCore.CATransform3D) -> Bool
 pub fn NSView::set_layer_uses_core_image_filters(Self, Bool) -> Unit
 pub fn NSView::set_needs_display(Self, Bool) -> Unit
 pub fn NSView::set_needs_display_in_rect(Self, @CoreFoundation.CGRect) -> Unit
 pub fn NSView::set_needs_layout(Self, Bool) -> Unit
+pub fn NSView::set_needs_panel_to_become_key(Self, Bool?) -> Bool
 pub fn NSView::set_needs_update_constraints(Self, Bool) -> Unit
 pub fn NSView::set_next_key_view(Self, Self?) -> Unit
 pub fn NSView::set_origin(Self, Double, Double) -> Unit
+pub fn NSView::set_pointer_events(Self, PointerEvents) -> Bool
 pub fn NSView::set_posts_bounds_changed_notifications(Self, Bool) -> Unit
 pub fn NSView::set_posts_frame_changed_notifications(Self, Bool) -> Unit
 pub fn NSView::set_prefers_compact_control_size_metrics(Self, Bool) -> Unit raise @Objc2Runtime.CocoaError
@@ -47415,6 +47456,7 @@ pub fn NSWindow::on_deminiaturize(@Objc2Runtime.ClassDecl, (Self, @Foundation.NS
 pub fn NSWindow::on_depth_limit(@Objc2Runtime.ClassDecl, (Self) -> NSWindowDepth) -> @Objc2Runtime.ClassDecl
 pub fn NSWindow::on_device_description(@Objc2Runtime.ClassDecl, (Self) -> @Foundation.NSDictionary?) -> @Objc2Runtime.ClassDecl
 pub fn NSWindow::on_did_become_key(Self, (Self) -> Unit) -> @Objc2Runtime.Subscription
+pub fn NSWindow::on_did_change_backing_properties(Self, (Self) -> Unit) -> @Objc2Runtime.Subscription
 pub fn NSWindow::on_did_change_screen(Self, (Self) -> Unit) -> @Objc2Runtime.Subscription
 pub fn NSWindow::on_did_move(Self, (Self) -> Unit) -> @Objc2Runtime.Subscription
 pub fn NSWindow::on_did_resign_key(Self, (Self) -> Unit) -> @Objc2Runtime.Subscription
@@ -49541,6 +49583,22 @@ pub fn OverlayKeyBehavior::not_equal(Self, Self) -> Bool
 pub fn OverlayKeyBehavior::output(Self, &Logger) -> Unit
 pub fn OverlayKeyBehavior::to_string(Self) -> String
 pub impl Show for OverlayKeyBehavior
+
+#derive(Eq, @debug.Debug)
+pub(all) enum PointerEvents {
+  Auto
+  None_
+  BoxNone
+  BoxOnly
+}
+pub fn PointerEvents::equal(Self, Self) -> Bool
+pub fn PointerEvents::from_code(Int32) -> Self
+pub fn PointerEvents::not_equal(Self, Self) -> Bool
+pub fn PointerEvents::output(Self, &Logger) -> Unit
+pub fn PointerEvents::to_code(Self) -> Int32
+pub fn PointerEvents::to_repr(Self) -> @debug.Repr
+pub fn PointerEvents::to_string(Self) -> String
+pub impl Show for PointerEvents
 
 #derive(Eq)
 pub(all) struct ScreenInfo {

@@ -13,6 +13,7 @@
 #include <TargetConditionals.h>
 #include <moonbit.h>
 #include "../Objc2Runtime/runtime.h"
+#include "appkit_view_overlay.h"
 #include <stdint.h>
 
 #ifndef MOONBIT_FFI_EXPORT
@@ -21,6 +22,11 @@
 
 #if TARGET_OS_OSX
 #import <AppKit/AppKit.h>
+#import <QuartzCore/QuartzCore.h>
+
+@interface NSView (Obc2AppKitStaticTextLayerDelegate)
+- (void)drawLayer:(CALayer *)layer inContext:(CGContextRef)ctx;
+@end
 
 enum { OBJC2_FAMILY_NEW_ = 1 };
 
@@ -99,7 +105,157 @@ enum { OBJC2_FAMILY_NEW_ = 1 };
   return _staticText != nil ? [_staticText string] : @"";
 }
 
+- (void)setFrame:(NSRect)frame {
+  BOOL guarded = obc2_view_overlay_begin_geometry_update(self);
+  [super setFrame:frame];
+  if (guarded) {
+    obc2_view_overlay_end_geometry_update(self);
+  }
+}
+
+- (void)setFrameOrigin:(NSPoint)newOrigin {
+  BOOL guarded = obc2_view_overlay_begin_geometry_update(self);
+  [super setFrameOrigin:newOrigin];
+  if (guarded) {
+    obc2_view_overlay_end_geometry_update(self);
+  }
+}
+
+- (void)setFrameSize:(NSSize)newSize {
+  BOOL guarded = obc2_view_overlay_begin_geometry_update(self);
+  [super setFrameSize:newSize];
+  if (guarded) {
+    obc2_view_overlay_end_geometry_update(self);
+  }
+}
+
+- (void)setBounds:(NSRect)bounds {
+  BOOL guarded = obc2_view_overlay_begin_geometry_update(self);
+  [super setBounds:bounds];
+  if (guarded) {
+    obc2_view_overlay_end_geometry_update(self);
+  }
+}
+
+- (void)setLayer:(CALayer *)layer {
+  [super setLayer:layer];
+  obc2_view_overlay_reapply_transform(self);
+}
+
+- (void)layout {
+  [super layout];
+  obc2_view_overlay_reapply_transform(self);
+}
+
+- (void)updateLayer {
+  [super updateLayer];
+  obc2_view_overlay_reapply_transform(self);
+}
+
+- (void)viewWillDraw {
+  [super viewWillDraw];
+  obc2_view_overlay_reapply_transform(self);
+}
+
+- (void)drawLayer:(CALayer *)layer inContext:(CGContextRef)ctx {
+  if ([NSView instancesRespondToSelector:@selector(drawLayer:inContext:)]) {
+    [super drawLayer:layer inContext:ctx];
+  }
+  obc2_view_overlay_reapply_transform(self);
+}
+
+- (void)viewDidMoveToWindow {
+  [super viewDidMoveToWindow];
+  obc2_view_overlay_on_moved_to_window(self);
+}
+
+- (void)viewDidMoveToSuperview {
+  [super viewDidMoveToSuperview];
+  obc2_view_overlay_reapply_transform(self);
+}
+
+- (NSView *)hitTest:(NSPoint)point {
+  BOOL handled = NO;
+  NSView *res = obc2_view_overlay_hit_test(self, point, &handled);
+  if (handled) {
+    return res;
+  }
+  return [super hitTest:point];
+}
+
+- (void)resetCursorRects {
+  [super resetCursorRects];
+  obc2_view_overlay_apply_cursor_rects(self);
+}
+
+- (BOOL)acceptsFirstMouse:(NSEvent *)event {
+  int32_t ov = obc2_view_overlay_first_mouse_override(self, event, YES);
+  if (ov >= 0) {
+    return ov != 0;
+  }
+  return [super acceptsFirstMouse:event];
+}
+
+- (BOOL)acceptsFirstResponder {
+  int32_t ov = obc2_view_overlay_accepts_first_responder_override(self);
+  if (ov >= 0) {
+    return ov != 0;
+  }
+  return [super acceptsFirstResponder];
+}
+
+- (BOOL)needsPanelToBecomeKey {
+  int32_t ov = obc2_view_overlay_needs_panel_override(self);
+  if (ov >= 0) {
+    return ov != 0;
+  }
+  return [super needsPanelToBecomeKey];
+}
+
+- (BOOL)canBecomeKeyView {
+  int32_t ov = obc2_view_overlay_can_become_key_view_override(self);
+  if (ov >= 0) {
+    return ov != 0 && ![self isHiddenOrHasHiddenAncestor];
+  }
+  return [super canBecomeKeyView];
+}
+
+- (BOOL)becomeFirstResponder {
+  BOOL ok = [super becomeFirstResponder];
+  if (ok) {
+    obc2_view_overlay_notify_become_first_responder(self);
+  }
+  return ok;
+}
+
+- (BOOL)resignFirstResponder {
+  BOOL ok = [super resignFirstResponder];
+  if (ok) {
+    obc2_view_overlay_notify_resign_first_responder(self);
+  }
+  return ok;
+}
+
+- (NSRect)focusRingMaskBounds {
+  NSRect b = NSZeroRect;
+  if (obc2_view_overlay_focus_ring_mask_bounds(self, &b)) {
+    return b;
+  }
+  return [super focusRingMaskBounds];
+}
+
+- (void)drawFocusRingMask {
+  if (obc2_view_overlay_draw_focus_ring_mask(self)) {
+    return;
+  }
+  [super drawFocusRingMask];
+}
+
 @end
+
+BOOL obc2_view_overlay_is_static_text_class(Class cls) {
+  return cls != Nil && [cls isSubclassOfClass:[Obc2AppKitStaticTextView class]];
+}
 
 MOONBIT_FFI_EXPORT void *objc2_appkit_static_text_view_new(void) {
   Obc2AppKitStaticTextView *v =

@@ -49,7 +49,7 @@ pub fn NSString::is_empty(self : NSString) -> Bool {
 /// Copy of `UTF8String`. Interior NUL in the NSString is not representable
 /// in a C string; use `len` / `len_utf16` to observe those.
 pub fn NSString::to_bytes(self : NSString) -> Bytes {
-  self.utf8_string()
+  @Objc2Runtime.utf8_bytes(self.utf8_string())
 }
 
 ///|

@@ -29,18 +29,6 @@ extern "C" fn objc2_appkit_static_text_view_set(
 ) -> Unit = "objc2_appkit_static_text_view_set"
 
 ///|
-#borrow(view, attr)
-extern "C" fn objc2_appkit_static_text_view_clear(
-  view : @Objc2Runtime.Object,
-  attr : @Objc2Runtime.NullableObject,
-  x : Double,
-  y : Double,
-  w : Double,
-  h : Double,
-  truncates : Int32,
-) -> Unit = "objc2_appkit_static_text_view_set"
-
-///|
 #borrow(attr, out)
 extern "C" fn objc2_appkit_static_text_measure(
   attr : @Objc2Runtime.Object,
@@ -79,29 +67,22 @@ pub fn NSView::set_static_text(
   rect : @CoreFoundation.CGRect,
   truncates_last_line~ : Bool = false,
 ) -> Unit {
-  let trunc = if truncates_last_line { 1 } else { 0 }
-  match text {
-    Some(t) =>
-      objc2_appkit_static_text_view_set(
-        self.as_object(),
-        t.as_object(),
-        rect.origin.x,
-        rect.origin.y,
-        rect.size.width,
-        rect.size.height,
-        trunc,
-      )
-    None =>
-      objc2_appkit_static_text_view_clear(
-        self.as_object(),
-        @Objc2Runtime.null_object(),
-        rect.origin.x,
-        rect.origin.y,
-        rect.size.width,
-        rect.size.height,
-        trunc,
-      )
-  }
+  // Borrowed handle; None is the nil sentinel. (Cloning the handle into a
+  // NullableObject leaked one attributed string per call.)
+  let attr = @Objc2Runtime.object_or_none(text.map(fn(t) { t.as_object() }))
+  objc2_appkit_static_text_view_set(
+    self.as_object(),
+    attr,
+    rect.origin.x,
+    rect.origin.y,
+    rect.size.width,
+    rect.size.height,
+    if truncates_last_line {
+      1
+    } else {
+      0
+    },
+  )
 }
 
 ///|

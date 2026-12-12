@@ -411,6 +411,20 @@ pub fn NSWindow::on_did_change_screen(
 }
 
 ///|
+/// Subscribe to `NSWindowDidChangeBackingPropertiesNotification` for `self`,
+/// firing when the window moves between displays with different backing scale
+/// factors (e.g. 1x ↔ 2x Retina) or color spaces.
+pub fn NSWindow::on_did_change_backing_properties(
+  self : NSWindow,
+  handler : (NSWindow) -> Unit,
+) -> @Objc2Runtime.Subscription {
+  let name = ns_window_did_change_backing_properties_notification().unwrap_or(
+    "NSWindowDidChangeBackingPropertiesNotification",
+  )
+  window_notification_sub(self, name, handler)
+}
+
+///|
 /// Return all windows currently managed by `NSApplication`.
 pub fn NSApplication::all_windows(self : NSApplication) -> Array[NSWindow] {
   let arr = self.windows()
