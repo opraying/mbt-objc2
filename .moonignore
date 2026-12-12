@@ -41,3 +41,29 @@
 /Objc2Tools/
 /examples/
 /stress/
+
+# Release packaging policy (checked by `mbt-workspace ci package-audit` in the
+# release gate): the archive root holds only moon.mod, README / CHANGELOG /
+# AGENTS / LICENSE / NOTICE and packages. Dev scripts, generator configs and
+# env files never ship.
+/BUILD.md
+/flake.nix
+/flake.lock
+/moon.work*
+/docs/
+**/translation-config.toml
+**/*-target.toml
+**/Cargo*.toml
+**/Dockerfile
+*.sh
+*.py
+*.mjs
+*.cjs
+*.ts
+*.patch
+*.yml
+*.yaml
+*.supp
+/scripts/*
+!/scripts/prebuild.mbtx
+!/scripts/min-os.env
