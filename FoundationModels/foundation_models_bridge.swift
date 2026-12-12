@@ -1,5 +1,5 @@
 // Swift bridge for FoundationModels (Swift-only, macOS / iOS / visionOS 26+).
-// Compiled by scripts/prebuild.mjs into _cache/swift/<target>/
+// Compiled by scripts/prebuild.mbtx into $MOON_BUILD_DIR/swift/<target>/
 // libFoundationModelsSwift.a, weak-linked: every use is behind
 // `if #available`, so the binary loads on the deployment floor.
 //

@@ -13,7 +13,7 @@ Translator internals: `Objc2Tools/TRANSLATOR.md`.
 `moon test -p opraying/objc2/Foundation` does **not** compile AppKit/UIKit.  
 A bare `moon run Objc2Tools` **does** walk every framework (use `-j` or `--only`).
 
-Link flags: `scripts/prebuild.mjs` + `OBJC2_TARGET` (default `macos`). Switching platforms does **not** require regenerating.
+Link flags: `scripts/prebuild.mbtx` + `OBJC2_TARGET` (default `macos`). Switching platforms does **not** require regenerating.
 
 
 ### Apple documentation links (optional)
@@ -119,10 +119,10 @@ functions that take and return C types (byte buffers in, caller-owned
 buffers out, negative return codes for errors), plus a MoonBit overlay that
 binds them with `extern "C"`.
 
-- `scripts/prebuild.mjs` compiles every package's `*.swift` with
+- `scripts/prebuild.mbtx` compiles every package's `*.swift` with
   `xcrun swiftc -emit-library -static` for the selected `OBJC2_TARGET` at
   the deployment floor (`scripts/min-os.env`) into
-  `_cache/swift/<target>/lib<Pkg>Swift.a`, rebuilding when a source is
+  `$MOON_BUILD_DIR/swift/<target>/lib<Pkg>Swift.a`, rebuilding when a source (or the hook) is
   newer. Registry consumers build it on first use (needs Xcode's Swift
   toolchain).
 - Link flags: the archive, `-L<sdk>/usr/lib/swift`, the toolchain's
@@ -138,8 +138,8 @@ binds them with `extern "C"`.
   `(id, NSError *)` from a `Task`; the MoonBit side is a `pub async fn` that
   awaits `box.wait_id_error()` and raises `CocoaError`
   (`FoundationModels/`).
-- Frameworks newer than the floor go in `SWIFT_WEAK_FRAMEWORKS`
-  (`prebuild.mjs`): autolinking off, `-weak_framework`, every use behind
+- Frameworks newer than the floor go in `swift_weak_frameworks`
+  (`scripts/prebuild.mbtx`): autolinking off, `-weak_framework`, every use behind
   `if #available` (and `#if canImport` for platforms without it).
 - Swift values (`Product`, `VerificationResult<Transaction>`, `Activity<T>`)
   live in small `NSObject` boxes returned as handles; MoonBit wraps each in a
@@ -175,7 +175,7 @@ moon run examples/sdk-consumer --target native
 
 See `examples/sdk-consumer/`. It is a package in this module. `./scripts/test-sdk-consumer.sh` unpacks the tarball into a temporary `moon.work` and builds a separate consumer there.
 
-Linking is **not** a per-framework download. `scripts/prebuild.mjs` adds `-framework` flags only for the import closure of the executable. Verified: a binary that imports Foundation + CoreFoundation links those two frameworks and `libobjc`, not AppKit/UIKit.
+Linking is **not** a per-framework download. `scripts/prebuild.mbtx` adds `-framework` flags only for the import closure of the executable. Verified: a binary that imports Foundation + CoreFoundation links those two frameworks and `libobjc`, not AppKit/UIKit.
 
 Packed artifact (`objc2-0.1.0.tar.gz`): **~17MB compressed / ~240MB unpacked**. `generated/` is stored once; package `*.generated.*` are symlinks. You do not duplicate stubs per consumer.
 

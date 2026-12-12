@@ -1,0 +1,830 @@
+----
+import {
+  "moonbitlang/core/env",
+  "moonbitlang/core/encoding/utf8",
+  "moonbitlang/core/json",
+  "moonbitlang/core/async/fs",
+  "moonbitlang/core/async/process",
+  "moonbitlang/core/async/stdio",
+}
+----
+
+///|
+/// objc2 pre-build config script (moon.mod: "--moonbit-unstable-prebuild").
+///
+/// moon compiles and runs this before every check/build/test, for this module
+/// and for any module that depends on it. It prints one JSON object on stdout:
+///   - vars: OBJC2_TARGET / OBJC2_SDKROOT
+///   - link_configs: per-package -framework flags on the selected Apple platform.
+///
+/// Pure MoonBit: needs only `moon` (plus xcrun/swiftc from Xcode on macOS).
+/// Diagnostics go to stderr.
+
+///|
+/// Selected platform: (name, xcrun sdk, catalyst).
+let platforms : Array[(String, String, Bool)] = [
+  ("macos", "macosx", false),
+  ("ios", "iphoneos", false),
+  ("ios-sim", "iphonesimulator", false),
+  ("visionos", "xros", false),
+  ("visionos-sim", "xrsimulator", false),
+  ("tvos", "appletvos", false),
+  ("tvos-sim", "appletvsimulator", false),
+  ("watchos", "watchos", false),
+  ("watchos-sim", "watchsimulator", false),
+  ("maccatalyst", "macosx", true),
+]
+
+///|
+let aliases : Map[String, String] = {
+  "macosx": "macos",
+  "iphoneos": "ios",
+  "iphonesimulator": "ios-sim",
+  "ios-simulator": "ios-sim",
+  "xros": "visionos",
+  "xrsimulator": "visionos-sim",
+  "visionos-simulator": "visionos-sim",
+  "appletvos": "tvos",
+  "appletvsimulator": "tvos-sim",
+  "tvos-simulator": "tvos-sim",
+  "watchsimulator": "watchos-sim",
+  "watchos-simulator": "watchos-sim",
+  "catalyst": "maccatalyst",
+  "macabi": "maccatalyst",
+}
+
+///|
+let apple_mbt_targets : Map[String, String] = {
+  "macos": "macos",
+  "macos-arm64": "macos",
+  "macos-x86_64": "macos",
+  "macosx": "macos",
+  "ios": "ios",
+  "ios-arm64": "ios",
+  "iphoneos": "ios",
+  "ios-sim": "ios-sim",
+  "ios-sim-arm64": "ios-sim",
+  "ios-sim-x86_64": "ios-sim",
+  "iphonesimulator": "ios-sim",
+  "ios-simulator": "ios-sim",
+  "visionos": "visionos",
+  "visionos-arm64": "visionos",
+  "xros": "visionos",
+  "visionos-sim": "visionos-sim",
+  "visionos-sim-arm64": "visionos-sim",
+  "visionos-sim-x86_64": "visionos-sim",
+  "xrsimulator": "visionos-sim",
+  "visionos-simulator": "visionos-sim",
+  "tvos": "tvos",
+  "tvos-arm64": "tvos",
+  "appletvos": "tvos",
+  "tvos-sim": "tvos-sim",
+  "tvos-sim-arm64": "tvos-sim",
+  "tvos-sim-x86_64": "tvos-sim",
+  "appletvsimulator": "tvos-sim",
+  "tvos-simulator": "tvos-sim",
+  "watchos": "watchos",
+  "watchos-arm64": "watchos",
+  "watchos-sim": "watchos-sim",
+  "watchos-sim-arm64": "watchos-sim",
+  "watchos-sim-x86_64": "watchos-sim",
+  "watchsimulator": "watchos-sim",
+  "watchos-simulator": "watchos-sim",
+  "maccatalyst": "maccatalyst",
+  "maccatalyst-arm64": "maccatalyst",
+  "maccatalyst-x86_64": "maccatalyst",
+  "catalyst": "maccatalyst",
+  "macabi": "maccatalyst",
+}
+
+///|
+/// Packages whose framework flags come from somewhere other than
+/// translation-config.toml. Objc2Runtime links Foundation + libobjc once for
+/// everyone (every package imports it), so other packages never repeat them.
+let static_flags : Map[String, Array[String]] = {
+  "Objc2Runtime": ["-Wl,-dead_strip", "-framework", "Foundation", "-lobjc"],
+  "Darwin": [],
+  "Dispatch": [],
+  "Sqlite3": ["-lsqlite3"],
+  // usr/include packages (framework = "usr:<name>"): libSystem except
+  // libcompression.
+  "Compression": ["-lcompression"],
+  // Swift-only framework through a Swift bridge (swift_flags below).
+  "CryptoKit": ["-framework", "CryptoKit"],
+  // Weak-linked in swift_flags (newer than the deployment floor).
+  "FoundationModels": [],
+  // ActivityKit (iOS): the Swift bridge autolinks it on iOS only.
+  "ActivityKit": [],
+  // WidgetKit app-side API (Swift-only); weak-linked in swift_flags.
+  "WidgetKit": [],
+  "OS": [],
+  "DarwinNotify": [],
+  "XPC": [],
+  "AppleArchive": ["-lAppleArchive"],
+  "EndpointSecurity": ["-lEndpointSecurity"],
+  "DNSSD": [],
+}
+
+///|
+let provided_by_runtime : Array[String] = ["Foundation"]
+
+///|
+/// Extra frameworks a package's own stubs touch (beyond its own framework).
+let extra_frameworks : Map[String, Array[String]] = {
+  "AVFoundation": ["CoreMedia", "CoreVideo", "IOSurface"],
+  "AudioToolbox": ["AVFAudio", "CoreAudio"],
+  "CoreGraphics": ["IOSurface"],
+  "CoreVideo": ["Metal", "IOSurface"],
+  "ScreenCaptureKit": ["CoreVideo", "IOSurface"],
+}
+
+///|
+/// Swift bridges whose framework is newer than the deployment floor: the
+/// bridge gates every use with `if #available`, autolinking is turned off for
+/// the framework, and it is linked weak, so the binary still loads on older
+/// systems (and on SDKs without it the bridge compiles its fallback branch).
+let swift_weak_frameworks : Map[String, Array[String]] = {
+  "FoundationModels": ["FoundationModels"],
+  "WidgetKit": ["WidgetKit"],
+}
+
+///|
+async fn log(msg : String) -> Unit {
+  @stdio.stderr.write(@utf8.encode("objc2-prebuild: " + msg + "\n")) catch {
+    _ => ()
+  }
+}
+
+///|
+fn env(name : String) -> String? {
+  @env.get_env_var(name)
+}
+
+///|
+fn trim_lower(s : String) -> String {
+  s.trim().to_owned().to_lower()
+}
+
+///|
+/// POSIX `path.normalize` (Node semantics): collapses `//`, `.` and `..`,
+/// keeps a trailing slash.
+fn normalize(p : String) -> String {
+  if p == "" {
+    return "."
+  }
+  let absolute = p.has_prefix("/")
+  let trailing = p.has_suffix("/")
+  let out : Array[String] = []
+  for seg in p.split("/") {
+    let seg = seg.to_owned()
+    if seg == "" || seg == "." {
+      continue
+    }
+    if seg == ".." {
+      if out.length() > 0 && out[out.length() - 1] != ".." {
+        ignore(out.pop())
+      } else if !absolute {
+        out.push("..")
+      }
+      continue
+    }
+    out.push(seg)
+  }
+  let mut body = out.join("/")
+  if body == "" && !absolute {
+    body = "."
+  }
+  if body != "" && trailing {
+    body = body + "/"
+  }
+  if absolute {
+    "/" + body
+  } else {
+    body
+  }
+}
+
+///|
+/// Node `path.join`.
+fn join(parts : Array[String]) -> String {
+  let nonempty = parts.filter(p => p != "")
+  if nonempty.length() == 0 {
+    return "."
+  }
+  normalize(nonempty.join("/"))
+}
+
+///|
+fn dirname(p : String) -> String {
+  if p == "" {
+    return "."
+  }
+  let mut end = p.length()
+  while end > 1 && p.code_unit_at(end - 1) == '/' {
+    end -= 1
+  }
+  let mut i = end - 1
+  while i >= 0 && p.code_unit_at(i) != '/' {
+    i -= 1
+  }
+  if i < 0 {
+    return "."
+  }
+  while i > 0 && p.code_unit_at(i - 1) == '/' {
+    i -= 1
+  }
+  if i == 0 {
+    "/"
+  } else {
+    p.unsafe_substring(start=0, end=i)
+  }
+}
+
+///|
+/// Code-unit order, like JavaScript's default `Array.prototype.sort`.
+fn compare_code_units(a : String, b : String) -> Int32 {
+  let n = if a.length() < b.length() { a.length() } else { b.length() }
+  for i in 0..<n {
+    let x = a.code_unit_at(i).to_int()
+    let y = b.code_unit_at(i).to_int()
+    if x != y {
+      return x - y
+    }
+  }
+  a.length() - b.length()
+}
+
+///|
+async fn read_dir_sorted(dir : String) -> Array[String] {
+  let names = @fs.readdir(dir, include_hidden=true) catch { _ => [] }
+  names.sort_by(compare_code_units)
+  names
+}
+
+///|
+async fn exists(p : String) -> Bool {
+  @fs.exists(p) catch {
+    _ => false
+  }
+}
+
+///|
+async fn is_file(p : String) -> Bool {
+  (@fs.kind(p, follow_symlink=true) catch { _ => return false }) == Regular
+}
+
+///|
+async fn read_lines(p : String) -> Array[String]? {
+  let text = @fs.read_text(p) catch { _ => return None }
+  Some(
+    text
+    .split("\n")
+    .map(line => {
+      let line = line.to_owned()
+      if line.has_suffix("\r") {
+        line.unsafe_substring(start=0, end=line.length() - 1)
+      } else {
+        line
+      }
+    })
+    .to_array(),
+  )
+}
+
+///|
+fn is_space(c : UInt16) -> Bool {
+  c == ' ' || c == '\t' || c == '\n' || c == '\r' || c == 0x0B || c == 0x0C
+}
+
+///|
+/// Matches `/^\s*<key>\s*=\s*"([^"]+)"/` and returns the capture.
+fn match_quoted_key(line : String, key : String) -> String? {
+  let n = line.length()
+  let mut i = 0
+  while i < n && is_space(line.code_unit_at(i)) {
+    i += 1
+  }
+  if !line.unsafe_substring(start=i, end=n).has_prefix(key) {
+    return None
+  }
+  i += key.length()
+  while i < n && is_space(line.code_unit_at(i)) {
+    i += 1
+  }
+  if i >= n || line.code_unit_at(i) != '=' {
+    return None
+  }
+  i += 1
+  while i < n && is_space(line.code_unit_at(i)) {
+    i += 1
+  }
+  if i >= n || line.code_unit_at(i) != '"' {
+    return None
+  }
+  i += 1
+  let start = i
+  while i < n && line.code_unit_at(i) != '"' {
+    i += 1
+  }
+  if i >= n || i == start {
+    return None
+  }
+  Some(line.unsafe_substring(start~, end=i))
+}
+
+///|
+async fn module_name(mod_path : String) -> String {
+  if read_lines(mod_path) is Some(lines) {
+    for line in lines {
+      if match_quoted_key(line, "name") is Some(name) {
+        return name
+      }
+    }
+  }
+  "opraying/objc2"
+}
+
+///|
+/// Runs a command and returns its stdout, or None if it cannot start or fails.
+async fn capture(cmd : String, args : Array[String]) -> String? {
+  let res = @process.run(
+    cmd,
+    args,
+    stdin=Empty,
+    stdout=Collect,
+    stderr=Discard,
+    accepted_exit_code=_ => true,
+  ) catch {
+    _ => return None
+  }
+  guard res.exit_code == 0 else { return None }
+  let out = res.stdout_text() catch { _ => return None }
+  Some(out)
+}
+
+///|
+async fn sdk_path(sdk : String) -> String {
+  match capture("xcrun", ["--sdk", sdk, "--show-sdk-path"]) {
+    Some(out) => out.trim().to_owned()
+    None => ""
+  }
+}
+
+///|
+async fn fw_linkable(fw_dir : String, name : String) -> Bool {
+  let candidates = [
+    "\{name}.tbd",
+    "Versions/Current/\{name}.tbd",
+    name,
+    "Versions/Current/\{name}",
+  ]
+  for rel in candidates {
+    if is_file(join([fw_dir, rel])) {
+      return true
+    }
+  }
+  false
+}
+
+///|
+/// Drop `-lX` when the target SDK has no libX (EndpointSecurity is macOS-only,
+/// libAppleArchive is missing from some slices), like framework flags are
+/// dropped when the framework is not linkable. An import of such a package
+/// then links on every target; calls raise via the generated availability
+/// guards instead of failing at link time.
+async fn sdk_present(flags : Array[String], sdk : String) -> Array[String] {
+  if sdk == "" {
+    return flags
+  }
+  let out = []
+  for f in flags {
+    if !f.has_prefix("-l") || f.length() <= 2 || f == "-lobjc" || f == "-lm" {
+      out.push(f)
+      continue
+    }
+    let lib = join([
+      sdk,
+      "usr/lib",
+      "lib" + f.unsafe_substring(start=2, end=f.length()),
+    ])
+    for ext in [".tbd", ".dylib", ".a"] {
+      if exists(lib + ext) {
+        out.push(f)
+        break
+      }
+    }
+  }
+  out
+}
+
+///|
+/// Matches `/^OBJC2_MIN_([A-Z]+)=\$\{OBJC2_MIN_[A-Z]+:-([0-9.]+)\}/`.
+fn parse_min_os_line(line : String) -> (String, String)? {
+  let prefix = "OBJC2_MIN_"
+  let n = line.length()
+  fn upper_run(from : Int32) -> Int32 {
+    let mut i = from
+    while i < n && line.code_unit_at(i) >= 'A' && line.code_unit_at(i) <= 'Z' {
+      i += 1
+    }
+    i
+  }
+
+  fn at(i : Int32, lit : String) -> Bool {
+    i + lit.length() <= n &&
+    line.unsafe_substring(start=i, end=i + lit.length()) == lit
+  }
+
+  if !at(0, prefix) {
+    return None
+  }
+  let name_end = upper_run(prefix.length())
+  if name_end == prefix.length() {
+    return None
+  }
+  let name = line.unsafe_substring(start=prefix.length(), end=name_end)
+  let open = "=$" + "{" + prefix
+  if !at(name_end, open) {
+    return None
+  }
+  let inner = name_end + open.length()
+  let inner_end = upper_run(inner)
+  if inner_end == inner || !at(inner_end, ":-") {
+    return None
+  }
+  let value_start = inner_end + 2
+  let mut i = value_start
+  while i < n &&
+        (
+          line.code_unit_at(i) == '.' ||
+          (line.code_unit_at(i) >= '0' && line.code_unit_at(i) <= '9')
+        ) {
+    i += 1
+  }
+  if i == value_start || !at(i, "}") {
+    return None
+  }
+  Some((name, line.unsafe_substring(start=value_start, end=i)))
+}
+
+///|
+/// Deployment floors from scripts/min-os.env, each overridable by the
+/// environment variable of the same name.
+async fn min_os(root : String) -> Map[String, String] {
+  let m : Map[String, String] = {
+    "MACOS": "14.0",
+    "IOS": "17.0",
+    "TVOS": "17.0",
+    "WATCHOS": "10.0",
+    "VISIONOS": "1.0",
+    "MACCATALYST": "17.0",
+  }
+  if read_lines(join([root, "scripts/min-os.env"])) is Some(lines) {
+    for line in lines {
+      if parse_min_os_line(line) is Some((name, default)) {
+        m[name] = match env("OBJC2_MIN_\{name}") {
+          Some(v) if v != "" => v
+          _ => default
+        }
+      }
+    }
+  }
+  m
+}
+
+///|
+/// Swift `-target` triple for a platform.
+fn swift_triple(
+  target : String,
+  arch : String,
+  m : Map[String, String],
+) -> String {
+  let v = k => m.get(k).unwrap_or("")
+  match target {
+    "macos" => "\{arch}-apple-macos\{v("MACOS")}"
+    "ios" => "arm64-apple-ios\{v("IOS")}"
+    "ios-sim" => "\{arch}-apple-ios\{v("IOS")}-simulator"
+    "visionos" => "arm64-apple-xros\{v("VISIONOS")}"
+    "visionos-sim" => "\{arch}-apple-xros\{v("VISIONOS")}-simulator"
+    "tvos" => "arm64-apple-tvos\{v("TVOS")}"
+    "tvos-sim" => "\{arch}-apple-tvos\{v("TVOS")}-simulator"
+    "watchos" => "arm64_32-apple-watchos\{v("WATCHOS")}"
+    "watchos-sim" => "\{arch}-apple-watchos\{v("WATCHOS")}-simulator"
+    _ => "\{arch}-apple-ios\{v("MACCATALYST")}-macabi"
+  }
+}
+
+///|
+/// Host CPU as a Swift triple arch: MOON_HOST_ARCH, else `uname -m`.
+async fn host_arch() -> String {
+  let raw = match env("MOON_HOST_ARCH") {
+    Some(a) if a != "" => a
+    _ => capture("uname", ["-m"]).unwrap_or("").trim().to_owned()
+  }
+  match raw.to_lower() {
+    "x86_64" | "x64" | "amd64" => "x86_64"
+    _ => "arm64"
+  }
+}
+
+///|
+/// Host OS name: MOON_HOST_OS, else `uname -s`.
+async fn host_os() -> String {
+  match env("MOON_HOST_OS") {
+    Some(o) if o != "" => o.to_lower()
+    _ =>
+      capture("uname", ["-s"]).unwrap_or("unknown").trim().to_owned().to_lower()
+  }
+}
+
+///|
+/// Modification time in nanoseconds; 0 when the path is missing.
+async fn mtime_ns(p : String) -> Int64 {
+  let t = @fs.mtime(p, follow_symlink=true) catch { _ => return 0 }
+  t.sec() * 1_000_000_000L + t.nsec().to_int64()
+}
+
+///|
+/// Matches `/([A-Za-z]+)[0-9.]*\.sdk\/?$/` and returns the letters
+/// (`.../MacOSX26.2.sdk` -> `MacOSX`).
+fn sdk_platform(sdk : String) -> String? {
+  let mut end = sdk.length()
+  if end > 0 && sdk.code_unit_at(end - 1) == '/' {
+    end -= 1
+  }
+  let s = sdk.unsafe_substring(start=0, end~)
+  if !s.has_suffix(".sdk") {
+    return None
+  }
+  let mut i = s.length() - 4
+  while i > 0 &&
+        (
+          s.code_unit_at(i - 1) == '.' ||
+          (s.code_unit_at(i - 1) >= '0' && s.code_unit_at(i - 1) <= '9')
+        ) {
+    i -= 1
+  }
+  let letters_end = i
+  fn is_alpha(c : UInt16) -> Bool {
+    (c >= 'A' && c <= 'Z') || (c >= 'a' && c <= 'z')
+  }
+
+  while i > 0 && is_alpha(s.code_unit_at(i - 1)) {
+    i -= 1
+  }
+  if i == letters_end {
+    return None
+  }
+  Some(s.unsafe_substring(start=i, end=letters_end))
+}
+
+///|
+/// Swift bridges (Swift-only frameworks such as CryptoKit): every *.swift in a
+/// package directory is compiled with swiftc into
+/// $MOON_BUILD_DIR/swift/<target>/lib<Pkg>Swift.a (rebuilt when a source or
+/// this script is newer) and linked into executables that import the package,
+/// with the OS Swift runtime (/usr/lib/swift). The @_cdecl functions are the
+/// package's C ABI.
+async fn swift_flags(
+  root : String,
+  pkg_dir : String,
+  entry : String,
+  target : String,
+  sdk : String,
+) -> Array[String] {
+  let srcs = read_dir_sorted(pkg_dir)
+    .filter(f => f.has_suffix(".swift"))
+    .map(f => join([pkg_dir, f]))
+  if srcs.length() == 0 {
+    return []
+  }
+  let triple = swift_triple(target, host_arch(), min_os(root))
+  let build_dir = match env("MOON_BUILD_DIR") {
+    Some(d) if d != "" => d
+    _ => join([root, "_cache"])
+  }
+  let out_dir = join([build_dir, "swift", target])
+  let lib = join([out_dir, "lib\{entry}Swift.a"])
+  let weak = []
+  for f in swift_weak_frameworks.get(entry).unwrap_or([]) {
+    if exists(join([sdk, "System/Library/Frameworks", "\{f}.framework"])) {
+      weak.push(f)
+    }
+  }
+  let mut newest = mtime_ns(join([root, "scripts/prebuild.mbtx"]))
+  for s in srcs {
+    let t = mtime_ns(s)
+    if t > newest {
+      newest = t
+    }
+  }
+  if mtime_ns(lib) < newest {
+    let args = [
+      "swiftc",
+      "-parse-as-library",
+      "-emit-library",
+      "-static",
+      "-O",
+      "-module-name",
+      "Objc2\{entry}Bridge",
+      "-target",
+      triple,
+      "-sdk",
+      sdk,
+    ]
+    for f in weak {
+      args.push_iter(
+        ["-Xfrontend", "-disable-autolink-framework", "-Xfrontend", f].iter(),
+      )
+    }
+    args.push_iter(["-o", lib].iter())
+    args.push_iter(srcs.iter())
+    let ok = try {
+      @fs.mkdir(out_dir, recursive=true, allow_existing=true)
+      let accept_any = _ => true
+      let res = @process.run(
+        "xcrun",
+        args,
+        stdin=Empty,
+        stdout=Discard,
+        stderr=Inherit,
+        accepted_exit_code=accept_any,
+      )
+      res.exit_code == 0
+    } catch {
+      _ => false
+    }
+    if !ok {
+      log("swiftc failed for \{entry} (\{triple}); \{entry} will not link")
+      return []
+    }
+  }
+  let flags = [lib, "-L" + join([sdk, "usr/lib/swift"])]
+  // Compatibility libraries are only needed below the floors used here, so a
+  // missing swiftc just drops this -L.
+  if capture("xcrun", ["--find", "swiftc"]) is Some(out) {
+    let swiftc = out.trim().to_owned()
+    let plat = sdk_platform(sdk).unwrap_or("MacOSX").to_lower()
+    flags.push("-L" + join([dirname(dirname(swiftc)), "lib/swift", plat]))
+  }
+  flags.push("-Wl,-rpath,/usr/lib/swift")
+  for f in weak {
+    flags.push("-Wl,-weak_framework,\{f}")
+  }
+  flags
+}
+
+///|
+fn emit(target : String, sdk : String, configs : Array[Json]) -> Unit {
+  let out : Json = {
+    "vars": {
+      "OBJC2_TARGET": Json::string(target),
+      "OBJC2_SDKROOT": Json::string(sdk),
+    },
+    "link_configs": Json::array(configs),
+  }
+  println(out.stringify())
+}
+
+///|
+async fn main {
+  let mbt_target = trim_lower(env("MBT_TARGET").unwrap_or(""))
+  let target = if mbt_target != "" {
+    match apple_mbt_targets.get(mbt_target) {
+      Some(t) => t
+      None => {
+        emit("inactive", "", [])
+        return
+      }
+    }
+  } else {
+    let raw = match trim_lower(env("OBJC2_TARGET").unwrap_or("")) {
+      "" => "macos"
+      r => r
+    }
+    aliases.get(raw).unwrap_or(raw)
+  }
+  guard platforms.search_by(p => p.0 == target) is Some(idx) else {
+    let expected = platforms.map(p => p.0).join(", ")
+    log(
+      "unknown OBJC2_TARGET=\{Json::string(target).stringify()} (expected \{expected})",
+    )
+    @env.exit(1)
+  }
+  let (_, sdk_name, catalyst) = platforms[idx]
+  let backend = trim_lower(env("MOON_BACKEND").unwrap_or("native"))
+  if backend != "native" && backend != "llvm" {
+    emit(target, "", [])
+    return
+  }
+  let verbose = env("OBJC2_PREBUILD_VERBOSE") == Some("1")
+  let os = host_os()
+  if os != "macos" && os != "darwin" {
+    if verbose {
+      log("non-darwin host (\{os}); emitting no framework link flags")
+    }
+    emit(target, "", [])
+    return
+  }
+  let sdk = sdk_path(sdk_name)
+  if sdk == "" {
+    if verbose {
+      log("no \{sdk_name} SDK; emitting no framework link flags")
+    }
+    emit(target, "", [])
+    return
+  }
+
+  // Module root: moon runs the hook with MOON_MOD=<root>/moon.mod.
+  let root = match env("MOON_MOD") {
+    Some(m) if m != "" => dirname(m)
+    _ => @env.current_dir().unwrap_or(".")
+  }
+  let mod_name = module_name(join([root, "moon.mod"]))
+  let sys_fw = join([sdk, "System/Library/Frameworks"])
+  let ios_support = join([sdk, "System/iOSSupport/System/Library/Frameworks"])
+  let dev_fw = normalize(join([sdk, "../../Library/Frameworks"]))
+
+  // 0: not linkable, 1: SDK, 2: developer dir (XCTest), 3: iOSSupport.
+  async fn kind(fw : String) -> Int32 {
+    if catalyst && fw_linkable(join([ios_support, "\{fw}.framework"]), fw) {
+      return 3
+    }
+    if fw_linkable(join([sys_fw, "\{fw}.framework"]), fw) {
+      return 1
+    }
+    if fw_linkable(join([dev_fw, "\{fw}.framework"]), fw) {
+      return 2
+    }
+    0
+  }
+
+  let configs : Array[(String, String)] = []
+  let mut used_ios_support = false
+  for entry in read_dir_sorted(root) {
+    let pkg_dir = join([root, entry])
+    if !is_file(join([pkg_dir, "moon.pkg"])) {
+      continue
+    }
+    let flags : Array[String] = []
+    if static_flags.get(entry) is Some(st) {
+      flags.push_iter(sdk_present(st, sdk).iter())
+      flags.push_iter(swift_flags(root, pkg_dir, entry, target, sdk).iter())
+    } else {
+      let cfg = join([pkg_dir, "translation-config.toml"])
+      if !is_file(cfg) {
+        continue
+      }
+      let mut fw = entry
+      for line in read_lines(cfg).unwrap_or([]) {
+        if match_quoted_key(line, "framework") is Some(name) {
+          fw = name
+          break
+        }
+      }
+      let names = [fw]
+      names.push_iter(extra_frameworks.get(entry).unwrap_or([]).iter())
+      for name in names {
+        if provided_by_runtime.contains(name) {
+          continue
+        }
+        let k = kind(name)
+        if k == 0 {
+          continue
+        }
+        if k == 2 {
+          flags.push_iter(["-F\{dev_fw}", "-Wl,-rpath,\{dev_fw}"].iter())
+        }
+        if k == 3 {
+          used_ios_support = true
+        }
+        flags.push_iter(["-framework", name].iter())
+      }
+      if entry == "Carbon" && flags.contains("Carbon") {
+        flags.push_iter(["-undefined", "dynamic_lookup"].iter())
+      }
+      // Generated ObjC package with a hand-written Swift bridge next to it
+      // (StoreKit 2 in StoreKit/): only where the framework links.
+      if flags.contains(fw) {
+        flags.push_iter(swift_flags(root, pkg_dir, entry, target, sdk).iter())
+      }
+    }
+    if flags.length() > 0 {
+      configs.push(("\{mod_name}/\{entry}", flags.join(" ")))
+    }
+  }
+  let runtime_pkg = "\{mod_name}/Objc2Runtime"
+  emit(
+    target,
+    sdk,
+    configs.map(c => {
+      let (pkg, link_flags) = c
+      let link_flags = if used_ios_support && pkg == runtime_pkg {
+        "-F\{ios_support} \{link_flags}"
+      } else {
+        link_flags
+      }
+      { "package": Json::string(pkg), "link_flags": Json::string(link_flags) }
+    }),
+  )
+}

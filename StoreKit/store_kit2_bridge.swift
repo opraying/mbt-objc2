@@ -1,5 +1,5 @@
 // Swift bridge for StoreKit 2 (Product / Transaction / AppStore: Swift-only).
-// Compiled by scripts/prebuild.mjs into _cache/swift/<target>/
+// Compiled by scripts/prebuild.mbtx into $MOON_BUILD_DIR/swift/<target>/
 // libStoreKitSwift.a. StoreKit 2 is older than every deployment floor
 // (iOS 15 / macOS 12), so it is linked normally (no weak linking).
 //
