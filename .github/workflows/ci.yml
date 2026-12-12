@@ -31,7 +31,10 @@ concurrency:
   cancel-in-progress: true
 
 env:
-  RUN_TESTS: "true"          # set "false" for check-only on very slow suites
+  # CI is fmt/lint/check only. Multi-platform builds and tests run locally
+  # (macOS + Linux/Windows/Android VMs) and gate the release there; set
+  # "true" to opt a repo back into advisory CI tests.
+  RUN_TESTS: "false"
   WORKSPACE_REF: main
   MOON_VERSION: latest
   MODULE_DIR: repos/${{ github.event.repository.name }}
