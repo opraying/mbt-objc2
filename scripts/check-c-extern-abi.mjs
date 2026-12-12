@@ -882,7 +882,7 @@ function classifyPlacement(rel, decl, { cDirs, funcBodies, repoRoot, moonPkgStub
     return null
   }
   // Allow Swift bridges: the symbol is a `@_cdecl("…")` function in a
-  // co-located `.swift` file (compiled by scripts/prebuild.mjs).
+  // co-located `.swift` file (compiled by scripts/prebuild.mbtx).
   if (pkgDir && decl.cSym && swiftCdecls(repoRoot, pkgDir).has(decl.cSym)) {
     return null
   }

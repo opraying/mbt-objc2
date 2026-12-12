@@ -1,5 +1,17 @@
 # Changelog
 
+## [0.9.8] - 2026-12-12
+
+_Changes since `cf66a48acc09d02817a80812e6b8b19e8ed705e2`_
+
+### Performance & Refactors
+
+- refactor(prebuild): port prebuild hook to MoonBit (.mbtx), drop the node dependency (`e9ecab6`)
+
+## [0.9.7] - 2026-12-12
+
+_Milestone m0: unpublished._
+
 All notable changes to this project are documented here. The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
@@ -11,3 +23,5 @@ All notable changes to this project are documented here. The format is based on 
 ## 0.9.3
 
 - Version currently recorded in `moon.mod`. Earlier changes are in the git history.
+
+

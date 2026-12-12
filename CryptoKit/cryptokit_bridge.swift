@@ -1,5 +1,5 @@
 // Hand-written Swift bridge: CryptoKit is Swift-only, so these @_cdecl
-// functions give it a C ABI that cryptokit.mbt binds. scripts/prebuild.mjs
+// functions give it a C ABI that cryptokit.mbt binds. scripts/prebuild.mbtx
 // compiles every package's *.swift into a static library per platform.
 //
 // Conventions: buffers are (pointer, length); outputs go to caller-owned
