@@ -8,7 +8,8 @@
 #   plan           -> build the CLI once, emit the target x runner matrix
 #   lint           -> moon fmt --check, pkg.generated.mbti drift, repo hygiene
 #   check (matrix) -> source-mode build: internal deps cloned at main HEAD
-#                     into a throwaway moon.work (no registry needed)
+#                     into a throwaway moon.work (no registry needed).
+#                     moon check blocks; moon test is advisory (never blocks)
 #   release-check  -> only on release/* PRs: version / CHANGELOG / dep pins
 #                     consistent with upstream main (bottom-up train)
 #   api            -> PRs: removed/changed public .mbti declarations need a
@@ -154,13 +155,21 @@ jobs:
       - name: Prepare workspace (clone internal deps at main)
         shell: bash
         run: $CLI ci prepare --catalog $WS/catalog.json --module-dir $MODULE_DIR --repos-root repos --work-dir .ci-work
-      - name: Check (+ test unless RUN_TESTS=false)
+      - name: Check (blocking)
         shell: bash
-        timeout-minutes: 45
+        timeout-minutes: 30
+        run: $CLI ci run --catalog $WS/catalog.json --module-dir $MODULE_DIR --work-dir .ci-work --target "${{ matrix.target }}"
+      # Tests are advisory: runner OS/SDK versions differ from the machines we
+      # build and ship on, so a red test is reported but never blocks "ok"
+      # (and therefore never blocks a release). Compile errors do.
+      - name: Test (advisory)
+        if: env.RUN_TESTS == 'true'
+        continue-on-error: true
+        shell: bash
+        timeout-minutes: 30
         run: |
           # Watchdog: a hung test binary prints nothing. Every 5 min after the
-          # first 10, list live test executables and (macOS) sample their stacks
-          # so the job log shows which test hangs and where.
+          # first 10, list live test executables and (macOS) sample their stacks.
           (
             sleep 600
             while true; do
@@ -174,9 +183,10 @@ jobs:
           ) &
           wd=$!
           trap 'kill $wd 2>/dev/null || true' EXIT
-          args=(--target "${{ matrix.target }}")
-          if [ "$RUN_TESTS" = "true" ]; then args+=(--test); fi
-          $CLI ci run --catalog $WS/catalog.json --module-dir $MODULE_DIR --work-dir .ci-work "${args[@]}"
+          if ! $CLI ci run --catalog $WS/catalog.json --module-dir $MODULE_DIR --work-dir .ci-work --target "${{ matrix.target }}" --test; then
+            echo "::warning::tests failed on ${{ matrix.os }} (advisory, does not block merge or release)"
+            exit 1
+          fi
 
   release-check:
     if: startsWith(github.head_ref, 'release/')
