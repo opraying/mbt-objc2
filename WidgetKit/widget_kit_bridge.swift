@@ -1,8 +1,8 @@
 // Swift bridge for WidgetKit's app-side API (Swift-only): ask the system to
 // reload widget timelines / controls and list the widgets the user added.
 // The widgets themselves are SwiftUI in the app's widget extension (out of
-// scope here). Compiled by scripts/prebuild.mjs into
-// _cache/swift/<target>/libWidgetKitSwift.a; WidgetKit autolinks where it
+// scope here). Compiled by scripts/prebuild.mbtx into
+// $MOON_BUILD_DIR/swift/<target>/libWidgetKitSwift.a; WidgetKit autolinks where it
 // exists (not on tvOS), weak-linked (visionOS 26+).
 
 import Foundation

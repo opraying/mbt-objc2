@@ -1,5 +1,5 @@
 // Swift bridge for ActivityKit (Live Activities, Swift-only, iOS).
-// Compiled by scripts/prebuild.mjs into _cache/swift/<target>/
+// Compiled by scripts/prebuild.mbtx into $MOON_BUILD_DIR/swift/<target>/
 // libActivityKitSwift.a. ActivityKit (iOS 16.2 API) is below the iOS
 // floor; on every other platform the bridge reports "unsupported".
 //
