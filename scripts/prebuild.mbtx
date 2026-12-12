@@ -759,6 +759,7 @@ async fn main {
     0
   }
 
+  let fw_lines = read_lines(join([root, "scripts/frameworks.list"])).unwrap_or([])
   let configs : Array[(String, String)] = []
   let mut used_ios_support = false
   for entry in read_dir_sorted(root) {
@@ -771,15 +772,34 @@ async fn main {
       flags.push_iter(sdk_present(st, sdk).iter())
       flags.push_iter(swift_flags(root, pkg_dir, entry, target, sdk).iter())
     } else {
+      // Shipped map first; translation-config.toml only exists in a dev
+      // checkout (it is a generator input and does not ship).
+      let mut listed = ""
+      for line in fw_lines {
+        if match_quoted_key(line, entry) is Some(name) {
+          listed = name
+          break
+        }
+      }
       let cfg = join([pkg_dir, "translation-config.toml"])
-      if !is_file(cfg) {
+      let has_cfg = is_file(cfg)
+      if listed == "" && !has_cfg {
         continue
       }
-      let mut fw = entry
-      for line in read_lines(cfg).unwrap_or([]) {
-        if match_quoted_key(line, "framework") is Some(name) {
-          fw = name
-          break
+      let mut fw = if listed == "" { entry } else { listed }
+      if has_cfg {
+        let mut from_cfg = entry
+        for line in read_lines(cfg).unwrap_or([]) {
+          if match_quoted_key(line, "framework") is Some(name) {
+            from_cfg = name
+            break
+          }
+        }
+        if listed != from_cfg {
+          log(
+            "scripts/frameworks.list is stale for \{entry} (toml: \{from_cfg}, list: \{listed}); using the toml",
+          )
+          fw = from_cfg
         }
       }
       let names = [fw]
