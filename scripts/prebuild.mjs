@@ -248,7 +248,7 @@ function swiftFlags(root, pkgDir, entry, target, sdk) {
   if (srcs.length === 0) return []
   const arch = process.arch === "x64" ? "x86_64" : "arm64"
   const triple = SWIFT_TRIPLES[target](arch, minOs(root))
-  const outDir = join(root, "_cache/swift", target)
+  const outDir = join(process.env.MOON_BUILD_DIR || join(root, "_cache"), "swift", target)
   const lib = join(outDir, `lib${entry}Swift.a`)
   const weak = (SWIFT_WEAK_FRAMEWORKS[entry] ?? []).filter((f) =>
     existsSync(join(sdk, "System/Library/Frameworks", `${f}.framework`)),
