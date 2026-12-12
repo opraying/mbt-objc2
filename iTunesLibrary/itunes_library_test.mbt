@@ -108,6 +108,14 @@ test "iTunesLibrary class hierarchy and selector metadata" {
 /// Full round-trip once Media & Apple Music access works; otherwise skip.
 test "ITLibrary library round-trip (needs Media & Apple Music access)" {
   guard @iTunesLibrary.ITLibrary::static_class() is Some(_) else { return }
+  // Headless CI: the synchronous XPC call to AMPLibraryAgent never replies
+  // (no GUI session to show the Media & Apple Music TCC prompt), so the
+  // test binary hangs. Opt in with OBJC2_LIVE_MEDIA=1.
+  if @env.get_env_var("CI") is Some(_) &&
+    @env.get_env_var("OBJC2_LIVE_MEDIA") is None {
+    println("skip: ITLibrary round-trip needs a GUI session (CI)")
+    return
+  }
   let lib = try
     @iTunesLibrary.ITLibrary::library_with_api_version("1.0")
   catch {
