@@ -62,6 +62,33 @@ pub const CG_BATCH_OP_DRAW_IMAGE : Byte = b'\x12'
 pub const CG_BATCH_OP_CLEAR_RECT : Byte = b'\x13'
 
 ///|
+pub const CG_BATCH_OP_BEGIN_PATH : Byte = b'\x14'
+
+///|
+pub const CG_BATCH_OP_MOVE_TO : Byte = b'\x15'
+
+///|
+pub const CG_BATCH_OP_LINE_TO : Byte = b'\x16'
+
+///|
+pub const CG_BATCH_OP_QUAD_TO : Byte = b'\x17'
+
+///|
+pub const CG_BATCH_OP_CURVE_TO : Byte = b'\x18'
+
+///|
+pub const CG_BATCH_OP_CLOSE_PATH : Byte = b'\x19'
+
+///|
+pub const CG_BATCH_OP_FILL_PATH : Byte = b'\x1A'
+
+///|
+pub const CG_BATCH_OP_STROKE_PATH : Byte = b'\x1B'
+
+///|
+const CG_BATCH_OP_FILL_BAND : Byte = b'\x1C'
+
+///|
 #borrow(bytes)
 extern "C" fn objc2_cg_image_create_rgba8_zero_copy(
   width : Int32,
@@ -72,6 +99,56 @@ extern "C" fn objc2_cg_image_create_rgba8_zero_copy(
   premultiplied : Bool,
   use_srgb : Bool,
 ) -> CGImage = "objc2_cg_image_create_rgba8_zero_copy"
+
+///|
+extern "C" fn objc2_cg_bitmap_context_rgba8_detachable(
+  width : Int32,
+  height : Int32,
+  premultiplied : Bool,
+) -> CGContext = "objc2_cg_bitmap_context_rgba8_detachable"
+
+///|
+extern "C" fn objc2_cg_bitmap_context_rgba8_detachable_from(
+  width : Int32,
+  height : Int32,
+  premultiplied : Bool,
+  base : CGImage,
+) -> CGContext = "objc2_cg_bitmap_context_rgba8_detachable_from"
+
+///|
+extern "C" fn objc2_cg_bitmap_context_detach_image(ctx : CGContext) -> CGImage = "objc2_cg_bitmap_context_detach_image"
+
+///|
+/// Draw into a fresh sRGB 8-bpc RGBA bitmap (`[R, G, B, A]`, cleared) and
+/// return it as a `CGImage` that takes over the pixels. Unlike
+/// `cg_bitmap_context_rgba8_srgb` + `cg_bitmap_to_image` the bitmap is
+/// never copied, which matters for full-canvas frames. `draw` must not keep
+/// the context.
+///
+/// With `base` (an image of the same size, usually the previous frame) the
+/// bitmap starts as a copy of its pixels instead, for frames that repaint
+/// only part of it. A base of another size is ignored.
+pub fn cg_render_rgba8_image(
+  width : Int32,
+  height : Int32,
+  draw : (CGContext) -> Unit,
+  premultiplied~ : Bool = true,
+  base~ : @Objc2Runtime.CFRetained[CGImage]? = None,
+) -> @Objc2Runtime.CFRetained[CGImage]? {
+  let raw_ctx = match base {
+    Some(img) =>
+      img.with_raw(fn(raw) {
+        objc2_cg_bitmap_context_rgba8_detachable_from(
+          width, height, premultiplied, raw,
+        )
+      })
+    None =>
+      objc2_cg_bitmap_context_rgba8_detachable(width, height, premultiplied)
+  }
+  guard adopt_cgcontext(raw_ctx) is Some(ctx) else { return None }
+  draw(ctx)
+  @Objc2Runtime.CFRetained::adopt(objc2_cg_bitmap_context_detach_image(ctx))
+}
 
 ///|
 extern "C" fn objc2_cg_bitmap_context_rgba8_srgb(
@@ -296,6 +373,41 @@ pub fn CGDrawBatch::replay(self : CGDrawBatch, ctx : CGContext) -> Int32 {
   } else {
     cg_context_replay_batch_with_images(ctx, cmds, self.images)
   }
+}
+
+///|
+#borrow(commands, images)
+extern "C" fn objc2_cg_replay_batch_session(
+  ctx : CGContext,
+  commands : Bytes,
+  images : FixedArray[CGImage],
+  image_count : Int32,
+) -> Int32 = "objc2_cg_replay_batch_session"
+
+///|
+extern "C" fn objc2_cg_replay_end(ctx : CGContext) = "objc2_cg_replay_end"
+
+///|
+/// Replay onto `ctx` and leave the batch's open `save`s (and the clips,
+/// alpha and transforms inside them) in effect, so the caller can draw on
+/// `ctx` directly (text, for one) before the next `replay_continue`, which
+/// continues from them. `cg_context_replay_end` restores what is still open.
+/// Unlike drawing between plain `replay`s under `cg_context_save_g_state`,
+/// the replay keeps modelling the state, so bands and strokes in a
+/// `cg_render_rgba8_image` bitmap stay on the direct path.
+pub fn CGDrawBatch::replay_continue(
+  self : CGDrawBatch,
+  ctx : CGContext,
+) -> Int32 {
+  let arr = FixedArray::from_array(self.images)
+  objc2_cg_replay_batch_session(ctx, self.to_bytes(), arr, arr.length())
+}
+
+///|
+/// End the `replay_continue` session on `ctx`, restoring the saves it left
+/// open.
+pub fn cg_context_replay_end(ctx : CGContext) -> Unit {
+  objc2_cg_replay_end(ctx)
 }
 
 ///|
@@ -797,4 +909,235 @@ pub fn CGContext::copy_to_iosurface(
   surface : @IOSurface.IOSurface,
 ) -> Bool {
   objc2_cg_context_copy_to_iosurface(self, surface)
+}
+
+///|
+/// Paint of `fill_path` / `stroke_path`.
+#derive(Eq, Debug)
+pub(all) enum CGBatchPaint {
+  /// Straight-alpha sRGB components in `[0, 1]`.
+  Solid(Double, Double, Double, Double)
+  /// Linear gradient from `(x0, y0)` to `(x1, y1)` with
+  /// `(offset, r, g, b, a)` stops, padded past both ends.
+  Linear(
+    Double,
+    Double,
+    Double,
+    Double,
+    Array[(Double, Double, Double, Double, Double)],
+  )
+}
+
+///|
+#derive(Eq, Debug)
+pub(all) enum CGBatchLineCap {
+  Butt
+  Round
+  Square
+}
+
+///|
+#derive(Eq, Debug)
+pub(all) enum CGBatchLineJoin {
+  Miter
+  Round
+  Bevel
+}
+
+///|
+fn CGDrawBatch::push_paint(self : CGDrawBatch, paint : CGBatchPaint) -> Unit {
+  match paint {
+    Solid(r, g, b, a) => {
+      self.buf.push(b'\x00')
+      self.push_f32(r)
+      self.push_f32(g)
+      self.push_f32(b)
+      self.push_f32(a)
+    }
+    Linear(x0, y0, x1, y1, stops) => {
+      let n = stops.length().min(256)
+      if n == 0 {
+        self.push_paint(Solid(0.0, 0.0, 0.0, 0.0))
+        return
+      }
+      self.buf.push(b'\x01')
+      self.push_f32(x0)
+      self.push_f32(y0)
+      self.push_f32(x1)
+      self.push_f32(y1)
+      self.push_u32(n.reinterpret_as_uint())
+      for i in 0..<n {
+        let (o, r, g, b, a) = stops[i]
+        self.push_f32(o)
+        self.push_f32(r)
+        self.push_f32(g)
+        self.push_f32(b)
+        self.push_f32(a)
+      }
+    }
+  }
+}
+
+///|
+/// Start a new current path (discarding any unfinished one).
+pub fn CGDrawBatch::begin_path(self : CGDrawBatch) -> Unit {
+  self.buf.push(CG_BATCH_OP_BEGIN_PATH)
+  self.count = self.count + 1
+}
+
+///|
+pub fn CGDrawBatch::move_to(self : CGDrawBatch, x : Double, y : Double) -> Unit {
+  self.buf.push(CG_BATCH_OP_MOVE_TO)
+  self.push_f32(x)
+  self.push_f32(y)
+  self.count = self.count + 1
+}
+
+///|
+pub fn CGDrawBatch::line_to(self : CGDrawBatch, x : Double, y : Double) -> Unit {
+  self.buf.push(CG_BATCH_OP_LINE_TO)
+  self.push_f32(x)
+  self.push_f32(y)
+  self.count = self.count + 1
+}
+
+///|
+pub fn CGDrawBatch::quad_to(
+  self : CGDrawBatch,
+  cx : Double,
+  cy : Double,
+  x : Double,
+  y : Double,
+) -> Unit {
+  self.buf.push(CG_BATCH_OP_QUAD_TO)
+  self.push_f32(cx)
+  self.push_f32(cy)
+  self.push_f32(x)
+  self.push_f32(y)
+  self.count = self.count + 1
+}
+
+///|
+pub fn CGDrawBatch::curve_to(
+  self : CGDrawBatch,
+  c1x : Double,
+  c1y : Double,
+  c2x : Double,
+  c2y : Double,
+  x : Double,
+  y : Double,
+) -> Unit {
+  self.buf.push(CG_BATCH_OP_CURVE_TO)
+  self.push_f32(c1x)
+  self.push_f32(c1y)
+  self.push_f32(c2x)
+  self.push_f32(c2y)
+  self.push_f32(x)
+  self.push_f32(y)
+  self.count = self.count + 1
+}
+
+///|
+pub fn CGDrawBatch::close_path(self : CGDrawBatch) -> Unit {
+  self.buf.push(CG_BATCH_OP_CLOSE_PATH)
+  self.count = self.count + 1
+}
+
+///|
+/// Fill (and consume) the current path.
+pub fn CGDrawBatch::fill_path(
+  self : CGDrawBatch,
+  paint : CGBatchPaint,
+  even_odd~ : Bool = false,
+) -> Unit {
+  self.buf.push(CG_BATCH_OP_FILL_PATH)
+  self.buf.push(if even_odd { b'\x01' } else { b'\x00' })
+  self.push_paint(paint)
+  self.count = self.count + 1
+}
+
+///|
+extern "C" fn objc2_cg_set_fast_paths(enabled : Bool) = "objc2_cg_set_fast_paths"
+
+///|
+/// Turn the batch replay's own rasterizers (`fill_band` per device column,
+/// solid round-joined strokes as capsule unions) on or off process-wide; off
+/// sends everything through CoreGraphics' path fill and stroke. On by
+/// default; for A/B comparisons and tests.
+pub fn cg_batch_set_fast_paths(enabled : Bool) -> Unit {
+  objc2_cg_set_fast_paths(enabled)
+}
+
+///|
+/// Fill the region between two piecewise-linear curves sampled at
+/// `x0 + i * dx` (`tops[i]`, `bots[i]`; either order). NaN in either curve
+/// breaks the band. Equivalent to filling, per NaN-free run, the polygon
+/// through the tops left to right and the bottoms back. Under an
+/// axis-aligned transform it rasterizes per device column without the
+/// general path rasterizer, which makes dense chart areas and ranges cheap.
+/// Does not touch the current path.
+pub fn CGDrawBatch::fill_band(
+  self : CGDrawBatch,
+  x0 : Double,
+  dx : Double,
+  tops : ArrayView[Double],
+  bots : ArrayView[Double],
+  paint : CGBatchPaint,
+) -> Unit {
+  let n = tops.length().min(bots.length())
+  if n < 2 {
+    return
+  }
+  self.buf.push(CG_BATCH_OP_FILL_BAND)
+  self.push_f32(x0)
+  self.push_f32(dx)
+  self.push_u32(n.reinterpret_as_uint())
+  for i in 0..<n {
+    self.push_f32(tops[i])
+  }
+  for i in 0..<n {
+    self.push_f32(bots[i])
+  }
+  self.push_paint(paint)
+  self.count = self.count + 1
+}
+
+///|
+/// Stroke (and consume) the current path; `dash` alternates on / off
+/// lengths (empty: solid).
+pub fn CGDrawBatch::stroke_path(
+  self : CGDrawBatch,
+  paint : CGBatchPaint,
+  line_width~ : Double,
+  cap~ : CGBatchLineCap = Butt,
+  join~ : CGBatchLineJoin = Miter,
+  miter_limit~ : Double = 10.0,
+  dash~ : ArrayView[Double] = [],
+  dash_offset~ : Double = 0.0,
+) -> Unit {
+  self.buf.push(CG_BATCH_OP_STROKE_PATH)
+  self.push_f32(line_width)
+  self.buf.push(
+    match cap {
+      Butt => b'\x00'
+      Round => b'\x01'
+      Square => b'\x02'
+    },
+  )
+  self.buf.push(
+    match join {
+      Miter => b'\x00'
+      Round => b'\x01'
+      Bevel => b'\x02'
+    },
+  )
+  self.push_f32(miter_limit)
+  self.push_f32(dash_offset)
+  let nd = dash.length().min(64)
+  self.push_u32(nd.reinterpret_as_uint())
+  for i in 0..<nd {
+    self.push_f32(dash[i])
+  }
+  self.push_paint(paint)
+  self.count = self.count + 1
 }

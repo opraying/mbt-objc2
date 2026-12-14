@@ -124,6 +124,8 @@ pub const CGPDFTagTypeWarichuPunctiation : Int32 = 606
 
 pub const CGPDFTagTypeWarichuText : Int32 = 605
 
+pub const CG_BATCH_OP_BEGIN_PATH : Byte = b'\x14'
+
 pub const CG_BATCH_OP_BLIT_RGBA8 : Byte = b'\x11'
 
 pub const CG_BATCH_OP_CLEAR_RECT : Byte = b'\x13'
@@ -132,17 +134,29 @@ pub const CG_BATCH_OP_CLIP_RECT : Byte = b'\x03'
 
 pub const CG_BATCH_OP_CLIP_ROUNDED_RECT : Byte = b'\x04'
 
+pub const CG_BATCH_OP_CLOSE_PATH : Byte = b'\x19'
+
+pub const CG_BATCH_OP_CURVE_TO : Byte = b'\x18'
+
 pub const CG_BATCH_OP_DRAW_IMAGE : Byte = b'\x12'
 
 pub const CG_BATCH_OP_DRAW_LINE : Byte = b'\x0D'
 
 pub const CG_BATCH_OP_FILL_ELLIPSE : Byte = b'\x0E'
 
+pub const CG_BATCH_OP_FILL_PATH : Byte = b'\x1A'
+
 pub const CG_BATCH_OP_FILL_RECT : Byte = b'\x09'
 
 pub const CG_BATCH_OP_FILL_ROUNDED_RECT : Byte = b'\x0B'
 
 pub const CG_BATCH_OP_LINEAR_GRADIENT : Byte = b'\x10'
+
+pub const CG_BATCH_OP_LINE_TO : Byte = b'\x16'
+
+pub const CG_BATCH_OP_MOVE_TO : Byte = b'\x15'
+
+pub const CG_BATCH_OP_QUAD_TO : Byte = b'\x17'
 
 pub const CG_BATCH_OP_RESTORE : Byte = b'\x02'
 
@@ -155,6 +169,8 @@ pub const CG_BATCH_OP_SCALE : Byte = b'\x07'
 pub const CG_BATCH_OP_SET_ALPHA : Byte = b'\x05'
 
 pub const CG_BATCH_OP_STROKE_ELLIPSE : Byte = b'\x0F'
+
+pub const CG_BATCH_OP_STROKE_PATH : Byte = b'\x1B'
 
 pub const CG_BATCH_OP_STROKE_RECT : Byte = b'\x0A'
 
@@ -365,6 +381,8 @@ pub fn cg_associate_mouse_and_mouse_cursor_position_available() -> Bool
 pub fn cg_associate_mouse_and_mouse_cursor_position_status(Int32) -> CGError raise @Objc2Runtime.CocoaError
 
 pub fn cg_associate_mouse_and_mouse_cursor_position_status_available() -> Bool
+
+pub fn cg_batch_set_fast_paths(Bool) -> Unit
 
 pub fn cg_begin_display_configuration() -> CGDisplayConfig raise
 
@@ -784,6 +802,8 @@ pub fn cg_context_replace_path_with_stroked_path(CGContext?) -> Unit
 pub fn cg_context_replay_batch(CGContext, Bytes) -> Int32
 
 pub fn cg_context_replay_batch_with_images(CGContext, Bytes, Array[CGImage]) -> Int32
+
+pub fn cg_context_replay_end(CGContext) -> Unit
 
 pub fn cg_context_reset_clip(CGContext) -> Unit
 
@@ -2045,6 +2065,8 @@ pub fn cg_release_display_fade_reservation_status_available() -> Bool
 
 #deprecated
 pub fn cg_release_screen_refresh_rects(@Objc2Runtime.Ptr) -> Unit
+
+pub fn cg_render_rgba8_image(Int32, Int32, (CGContext) -> Unit, premultiplied? : Bool, base? : @Objc2Runtime.CFRetained[CGImage]?) -> @Objc2Runtime.CFRetained[CGImage]?
 
 pub fn cg_rendering_buffer_lock_byte_ptr(CGRenderingBufferProvider) -> @Objc2Runtime.Ptr raise @Objc2Runtime.CocoaError
 
@@ -3582,6 +3604,26 @@ pub fn retain_cgshading(CGShading) -> @Objc2Runtime.CFRetained[CGShading]?
 // Errors
 
 // Types and methods
+#derive(Eq, @debug.Debug)
+pub(all) enum CGBatchLineCap {
+  Butt
+  Round
+  Square
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) enum CGBatchLineJoin {
+  Miter
+  Round
+  Bevel
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) enum CGBatchPaint {
+  Solid(Double, Double, Double, Double)
+  Linear(Double, Double, Double, Double, Array[(Double, Double, Double, Double, Double)])
+}
+
 pub enum CGBitmapInfo {
 }
 pub fn CGBitmapInfo::alpha_info_mask() -> @Objc2Runtime.Bitflags[Self]
@@ -4167,22 +4209,31 @@ pub impl @Objc2Runtime.CEnum for CGDisplayStreamUpdateRectType
 pub struct CGDrawBatch {
   // private fields
 }
+pub fn CGDrawBatch::begin_path(Self) -> Unit
 pub fn CGDrawBatch::blit_rgba8(Self, Double, Double, Double, Double, Int32, Int32, Bytes, bytes_per_row? : Int32, premultiplied? : Bool, srgb? : Bool) -> Unit
 pub fn CGDrawBatch::byte_len(Self) -> Int32
 pub fn CGDrawBatch::clear(Self) -> Unit
 pub fn CGDrawBatch::clear_rect(Self, Double, Double, Double, Double) -> Unit
 pub fn CGDrawBatch::clip_rect(Self, Double, Double, Double, Double) -> Unit
 pub fn CGDrawBatch::clip_rounded_rect(Self, Double, Double, Double, Double, Double, Double) -> Unit
+pub fn CGDrawBatch::close_path(Self) -> Unit
+pub fn CGDrawBatch::curve_to(Self, Double, Double, Double, Double, Double, Double) -> Unit
 pub fn CGDrawBatch::draw_image(Self, CGImage, Double, Double, Double, Double) -> Unit
 pub fn CGDrawBatch::draw_line(Self, Double, Double, Double, Double, Double, Double, Double, Double, Double) -> Unit
+pub fn CGDrawBatch::fill_band(Self, Double, Double, ArrayView[Double], ArrayView[Double], CGBatchPaint) -> Unit
 pub fn CGDrawBatch::fill_circle(Self, Double, Double, Double, Double, Double, Double, Double) -> Unit
 pub fn CGDrawBatch::fill_ellipse(Self, Double, Double, Double, Double, Double, Double, Double, Double) -> Unit
 pub fn CGDrawBatch::fill_linear_gradient(Self, Double, Double, Double, Double, Double, Double, Double, Double, Array[(Double, Double, Double, Double, Double)], extends_before? : Bool, extends_after? : Bool) -> Unit
+pub fn CGDrawBatch::fill_path(Self, CGBatchPaint, even_odd? : Bool) -> Unit
 pub fn CGDrawBatch::fill_rect(Self, Double, Double, Double, Double, Double, Double, Double, Double) -> Unit
 pub fn CGDrawBatch::fill_rounded_rect(Self, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double) -> Unit
 pub fn CGDrawBatch::len(Self) -> Int32
+pub fn CGDrawBatch::line_to(Self, Double, Double) -> Unit
+pub fn CGDrawBatch::move_to(Self, Double, Double) -> Unit
 pub fn CGDrawBatch::new(capacity? : Int32) -> Self
+pub fn CGDrawBatch::quad_to(Self, Double, Double, Double, Double) -> Unit
 pub fn CGDrawBatch::replay(Self, CGContext) -> Int32
+pub fn CGDrawBatch::replay_continue(Self, CGContext) -> Int32
 pub fn CGDrawBatch::restore(Self) -> Unit
 pub fn CGDrawBatch::rotate(Self, Double) -> Unit
 pub fn CGDrawBatch::save(Self) -> Unit
@@ -4190,6 +4241,7 @@ pub fn CGDrawBatch::scale(Self, Double, Double) -> Unit
 pub fn CGDrawBatch::set_alpha(Self, Double) -> Unit
 pub fn CGDrawBatch::stroke_circle(Self, Double, Double, Double, Double, Double, Double, Double, Double) -> Unit
 pub fn CGDrawBatch::stroke_ellipse(Self, Double, Double, Double, Double, Double, Double, Double, Double, Double) -> Unit
+pub fn CGDrawBatch::stroke_path(Self, CGBatchPaint, line_width~ : Double, cap? : CGBatchLineCap, join? : CGBatchLineJoin, miter_limit? : Double, dash? : ArrayView[Double], dash_offset? : Double) -> Unit
 pub fn CGDrawBatch::stroke_rect(Self, Double, Double, Double, Double, Double, Double, Double, Double, Double) -> Unit
 pub fn CGDrawBatch::stroke_rounded_rect(Self, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double) -> Unit
 pub fn CGDrawBatch::to_bytes(Self) -> Bytes
