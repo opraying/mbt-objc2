@@ -22,7 +22,9 @@
 
 #if TARGET_OS_OSX
 #import <AppKit/AppKit.h>
+#import <CoreText/CoreText.h>
 #import <QuartzCore/QuartzCore.h>
+#include <math.h>
 
 @interface NSView (Obc2AppKitStaticTextLayerDelegate)
 - (void)drawLayer:(CALayer *)layer inContext:(CGContextRef)ctx;
@@ -35,8 +37,155 @@ enum { OBJC2_FAMILY_NEW_ = 1 };
   NSAttributedString *_staticText;
   NSRect _textRect;
   BOOL _truncatesLastLine;
+  CTLineRef _ctLine;
+  double _ctWidth;
+  double _ctLineHeight;
+  double _ctBaselineOffsetFromTop;
+  NSTextAlignment _ctAlign;
+  BOOL _ctEligible;
+  BOOL _ctLineDirty;
 }
 @end
+
+static NSLayoutManager *obc2_shared_metrics_lm(void) {
+  static NSLayoutManager *lm = nil;
+  if (lm == nil) {
+    lm = [[NSLayoutManager alloc] init];
+  }
+  return lm;
+}
+
+typedef struct {
+  NSFont *font;
+  double brH;
+  double lmBase;
+  double descInt;
+} Obc2FontMetricsEntry;
+
+enum { OBC2_FONT_METRICS_CAP = 64 };
+static Obc2FontMetricsEntry g_font_metrics[OBC2_FONT_METRICS_CAP];
+static int g_font_metrics_count = 0;
+
+static void obc2_font_metrics_lookup(NSFont *font, double *out_br_h,
+                                     double *out_lm_base, double *out_desc_int) {
+  for (int i = 0; i < g_font_metrics_count; i++) {
+    if (g_font_metrics[i].font == font) {
+      *out_br_h = g_font_metrics[i].brH;
+      *out_lm_base = g_font_metrics[i].lmBase;
+      *out_desc_int = g_font_metrics[i].descInt;
+      return;
+    }
+  }
+  double lmBase =
+      (double)[obc2_shared_metrics_lm() defaultBaselineOffsetForFont:font];
+  NSDictionary *d =
+      [[NSDictionary alloc] initWithObjectsAndKeys:font, NSFontAttributeName, nil];
+  NSAttributedString *probe =
+      [[NSAttributedString alloc] initWithString:@"x" attributes:d];
+  NSRect r = [probe boundingRectWithSize:NSMakeSize(1.0e7, 1.0e7)
+                                 options:NSStringDrawingUsesLineFragmentOrigin
+                                 context:nil];
+  [probe release];
+  [d release];
+  double brH = (double)r.size.height;
+  double descInt = brH - lmBase;
+  if (g_font_metrics_count >= OBC2_FONT_METRICS_CAP) {
+    for (int i = 0; i < g_font_metrics_count; i++) {
+      [g_font_metrics[i].font release];
+      g_font_metrics[i].font = nil;
+    }
+    g_font_metrics_count = 0;
+  }
+  g_font_metrics[g_font_metrics_count++] =
+      (Obc2FontMetricsEntry){[font retain], brH, lmBase, descInt};
+  *out_br_h = brH;
+  *out_lm_base = lmBase;
+  *out_desc_int = descInt;
+}
+
+static BOOL obc2_attr_is_ct_single_line_eligible(
+    NSAttributedString *attr, BOOL for_draw, double *out_lh,
+    double *out_base_offset_from_top, NSTextAlignment *out_align) {
+  if (attr == nil) {
+    return NO;
+  }
+  NSString *str = [attr string];
+  NSUInteger len = [str length];
+  if (len == 0) {
+    return NO;
+  }
+  for (NSUInteger i = 0; i < len; i++) {
+    unichar ch = [str characterAtIndex:i];
+    if (ch == 0x000A || ch == 0x000D || ch == 0x2028 || ch == 0x2029 ||
+        (ch >= 0x0590 && ch <= 0x08FF) || (ch >= 0xFB1D && ch <= 0xFEFC)) {
+      return NO;
+    }
+  }
+  NSRange eff = NSMakeRange(0, 0);
+  NSDictionary<NSAttributedStringKey, id> *attrs =
+      [attr attributesAtIndex:0 effectiveRange:&eff];
+  if (eff.location != 0 || eff.length != len || attrs == nil) {
+    return NO;
+  }
+  NSFont *font = attrs[NSFontAttributeName];
+  if (font == nil) {
+    return NO;
+  }
+  if (attrs[NSShadowAttributeName] != nil ||
+      attrs[NSBackgroundColorAttributeName] != nil ||
+      attrs[NSAttachmentAttributeName] != nil ||
+      attrs[NSStrokeWidthAttributeName] != nil ||
+      attrs[NSObliquenessAttributeName] != nil ||
+      attrs[NSExpansionAttributeName] != nil) {
+    return NO;
+  }
+  NSNumber *ul = attrs[NSUnderlineStyleAttributeName];
+  if (ul != nil && [ul integerValue] != 0) {
+    return NO;
+  }
+  NSNumber *st = attrs[NSStrikethroughStyleAttributeName];
+  if (st != nil && [st integerValue] != 0) {
+    return NO;
+  }
+  NSParagraphStyle *ps = attrs[NSParagraphStyleAttributeName];
+  NSTextAlignment align = ps != nil ? ps.alignment : NSTextAlignmentNatural;
+  if (align != NSTextAlignmentLeft && align != NSTextAlignmentCenter &&
+      align != NSTextAlignmentRight && align != NSTextAlignmentNatural) {
+    return NO;
+  }
+  if (ps != nil) {
+    if ((ps.lineHeightMultiple > 0.0 &&
+         fabs((double)ps.lineHeightMultiple - 1.0) > 1e-4) ||
+        ps.firstLineHeadIndent != 0.0 || ps.headIndent != 0.0 ||
+        ps.tailIndent != 0.0) {
+      return NO;
+    }
+  }
+  double brH = 0.0;
+  double lmBase = 0.0;
+  double descInt = 0.0;
+  obc2_font_metrics_lookup(font, &brH, &lmBase, &descInt);
+  NSNumber *boNum = attrs[NSBaselineOffsetAttributeName];
+  double bo = boNum != nil ? [boNum doubleValue] : 0.0;
+  double minLH = ps != nil ? (double)ps.minimumLineHeight : 0.0;
+  double maxLH = ps != nil ? (double)ps.maximumLineHeight : 0.0;
+  double lh;
+  double baseOffsetFromTop;
+  if (minLH == 0.0 && maxLH == 0.0 && (!for_draw || bo == 0.0)) {
+    lh = brH;
+    baseOffsetFromTop = lmBase - bo;
+  } else if (!for_draw && minLH > 0.0 && maxLH > 0.0 &&
+             fabs(minLH - maxLH) < 0.01) {
+    lh = minLH;
+    baseOffsetFromTop = minLH - descInt - (bo > 0.0 ? 2.0 * bo : bo);
+  } else {
+    return NO;
+  }
+  *out_lh = lh;
+  *out_base_offset_from_top = baseOffsetFromTop;
+  *out_align = align;
+  return YES;
+}
 
 @implementation Obc2AppKitStaticTextView
 
@@ -53,6 +202,10 @@ enum { OBJC2_FAMILY_NEW_ = 1 };
 }
 
 - (void)dealloc {
+  if (_ctLine != NULL) {
+    CFRelease(_ctLine);
+    _ctLine = NULL;
+  }
   [_staticText release];
   [super dealloc];
 }
@@ -65,6 +218,14 @@ enum { OBJC2_FAMILY_NEW_ = 1 };
     NSAttributedString *old = _staticText;
     _staticText = [text retain];
     [old release];
+    if (_ctLine != NULL) {
+      CFRelease(_ctLine);
+      _ctLine = NULL;
+    }
+    _ctWidth = 0.0;
+    _ctEligible = obc2_attr_is_ct_single_line_eligible(
+        _staticText, YES, &_ctLineHeight, &_ctBaselineOffsetFromTop, &_ctAlign);
+    _ctLineDirty = _ctEligible;
     dirty = YES;
   }
   if (!NSEqualRects(rect, _textRect)) {
@@ -80,11 +241,53 @@ enum { OBJC2_FAMILY_NEW_ = 1 };
   }
 }
 
+- (void)viewDidChangeEffectiveAppearance {
+  [super viewDidChangeEffectiveAppearance];
+  if (_ctLine != NULL) {
+    CFRelease(_ctLine);
+    _ctLine = NULL;
+  }
+  _ctLineDirty = _ctEligible;
+  [self setNeedsDisplay:YES];
+}
+
 - (void)drawRect:(NSRect)dirtyRect {
   (void)dirtyRect;
   if (_staticText == nil || _textRect.size.width <= 0.0 ||
       _textRect.size.height <= 0.0) {
     return;
+  }
+  if (_ctEligible) {
+    NSGraphicsContext *nsCtx = [NSGraphicsContext currentContext];
+    CGContextRef ctx = nsCtx != nil ? [nsCtx CGContext] : NULL;
+    if (ctx != NULL) {
+      if (_ctLine == NULL && _ctLineDirty) {
+        _ctLine =
+            CTLineCreateWithAttributedString((CFAttributedStringRef)_staticText);
+        _ctWidth = _ctLine != NULL
+                       ? CTLineGetTypographicBounds(_ctLine, NULL, NULL, NULL)
+                       : 0.0;
+        _ctLineDirty = NO;
+      }
+      if (_ctLine != NULL && _ctWidth <= (double)_textRect.size.width + 0.5 &&
+          (!_truncatesLastLine ||
+           _ctLineHeight <= (double)_textRect.size.height + 0.5)) {
+        double x = (double)_textRect.origin.x;
+        if (_ctAlign == NSTextAlignmentCenter) {
+          x += ((double)_textRect.size.width - _ctWidth) * 0.5;
+        } else if (_ctAlign == NSTextAlignmentRight) {
+          x += (double)_textRect.size.width - _ctWidth;
+        }
+        double y = (double)_textRect.origin.y + _ctBaselineOffsetFromTop;
+        CGContextSaveGState(ctx);
+        CGContextSetTextMatrix(ctx,
+                               CGAffineTransformMake(1.0, 0.0, 0.0, -1.0, 0.0, 0.0));
+        CGContextSetTextPosition(ctx, (CGFloat)x, (CGFloat)y);
+        CTLineDraw(_ctLine, ctx);
+        CGContextRestoreGState(ctx);
+        return;
+      }
+    }
   }
   NSStringDrawingOptions opts = NSStringDrawingUsesLineFragmentOrigin;
   if (_truncatesLastLine) {
@@ -307,6 +510,24 @@ MOONBIT_FFI_EXPORT void objc2_appkit_static_text_measure(void *attr,
     opts |= NSStringDrawingTruncatesLastVisibleLine;
   }
   @try {
+    double lh = 0.0;
+    double baseOff = 0.0;
+    NSTextAlignment align = NSTextAlignmentNatural;
+    if (obc2_attr_is_ct_single_line_eligible(text, NO, &lh, &baseOff,
+                                              &align)) {
+      CTLineRef line =
+          CTLineCreateWithAttributedString((CFAttributedStringRef)text);
+      double cw =
+          line != NULL ? CTLineGetTypographicBounds(line, NULL, NULL, NULL) : 0.0;
+      if (line != NULL) {
+        CFRelease(line);
+      }
+      if (width <= 0.0 || cw <= width) {
+        out[0] = cw;
+        out[1] = lh;
+        return;
+      }
+    }
     NSRect r = [text
         boundingRectWithSize:NSMakeSize(width > 0.0 ? width : 1.0e7, 1.0e7)
                      options:opts

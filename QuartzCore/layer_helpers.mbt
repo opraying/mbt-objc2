@@ -5,13 +5,44 @@
 /// contents helpers (`QuartzCore`).
 
 ///|
+let without_actions_depth : Ref[Int32] = { val: 0, }
+
+///|
+/// Begin a flush-level implicit-action-disabling `CATransaction` scope.
+/// Paired calls may nest; only the outermost scope calls
+/// `CATransaction::begin()` and `CATransaction::set_disable_actions(true)`.
+pub fn CATransaction::begin_without_actions() -> Unit {
+  if without_actions_depth.val == 0 {
+    CATransaction::begin()
+    CATransaction::set_disable_actions(true)
+  }
+  without_actions_depth.val += 1
+}
+
+///|
+/// End a flush-level implicit-action-disabling `CATransaction` scope paired
+/// with `CATransaction::begin_without_actions()`.
+pub fn CATransaction::end_without_actions() -> Unit {
+  if without_actions_depth.val > 0 {
+    without_actions_depth.val -= 1
+    if without_actions_depth.val == 0 {
+      CATransaction::commit()
+    }
+  }
+}
+
+///|
 /// Execute `f()` inside a `CATransaction` with implicit CoreAnimation actions
 /// disabled (`[CATransaction setDisableActions:YES]`). Guarantees
-/// `CATransaction::commit()` via `defer` even if `f` raises.
+/// `CATransaction::commit()` via `defer` even if `f` raises. When already
+/// nested inside an outer `without_actions` / `begin_without_actions` scope,
+/// executes `f()` directly with zero CoreAnimation transaction overhead.
 pub fn[T] CATransaction::without_actions(f : () -> T raise?) -> T raise? {
-  CATransaction::begin()
-  defer CATransaction::commit()
-  CATransaction::set_disable_actions(true)
+  if without_actions_depth.val > 0 {
+    return f()
+  }
+  CATransaction::begin_without_actions()
+  defer CATransaction::end_without_actions()
   f()
 }
 
@@ -22,6 +53,11 @@ pub fn[T] CATransaction::with_duration(
   duration : Double,
   f : () -> T raise?,
 ) -> T raise? {
+  let saved_depth = without_actions_depth.val
+  without_actions_depth.val = 0
+  defer {
+    without_actions_depth.val = saved_depth
+  }
   CATransaction::begin()
   defer CATransaction::commit()
   CATransaction::set_animation_duration(duration)

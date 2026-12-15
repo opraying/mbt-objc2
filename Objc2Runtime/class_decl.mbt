@@ -463,6 +463,24 @@ fn sel_retain_family(sel : String) -> RetainFamily {
 }
 
 ///|
+let call_super_sel_cache : Map[String, Sel] = Map([])
+
+///|
+fn cached_sel(sel : String) -> Sel {
+  match call_super_sel_cache.get(sel) {
+    Some(s) => s
+    None => {
+      if call_super_sel_cache.length() >= 512 {
+        call_super_sel_cache.clear()
+      }
+      let s = sel_register(cstring(sel))
+      call_super_sel_cache[sel] = s
+      s
+    }
+  }
+}
+
+///|
 /// `[super sel]` for an override with no arguments and no result
 /// (`viewDidLoad`, `awakeFromNib`): `me` is the instance, `decl` its
 /// declaration.
@@ -471,7 +489,7 @@ pub fn ClassDecl::call_super(
   me : Object,
   sel : String,
 ) -> Unit {
-  msg_send_super_void(me, self.superclass(), sel_register(cstring(sel)))
+  msg_send_super_void(me, self.superclass(), cached_sel(sel))
 }
 
 ///|
@@ -484,7 +502,7 @@ pub fn ClassDecl::call_super_void_id(
   msg_send_super_void_id(
     me,
     self.superclass(),
-    sel_register(cstring(sel)),
+    cached_sel(sel),
     object_or_none(arg),
   )
 }
@@ -500,7 +518,7 @@ pub fn ClassDecl::call_super_void_id_id(
   msg_send_super_void_id_id(
     me,
     self.superclass(),
-    sel_register(cstring(sel)),
+    cached_sel(sel),
     object_or_none(a),
     object_or_none(b),
   )
@@ -513,7 +531,7 @@ pub fn ClassDecl::call_super_void_bool(
   sel : String,
   v : Bool,
 ) -> Unit {
-  msg_send_super_void_bool(me, self.superclass(), sel_register(cstring(sel)), v)
+  msg_send_super_void_bool(me, self.superclass(), cached_sel(sel), v)
 }
 
 ///|
@@ -523,7 +541,7 @@ pub fn ClassDecl::call_super_void_i64(
   sel : String,
   x : Int64,
 ) -> Unit {
-  msg_send_super_void_i64(me, self.superclass(), sel_register(cstring(sel)), x)
+  msg_send_super_void_i64(me, self.superclass(), cached_sel(sel), x)
 }
 
 ///|
@@ -533,7 +551,7 @@ pub fn ClassDecl::call_super_void_f64(
   sel : String,
   x : Double,
 ) -> Unit {
-  msg_send_super_void_f64(me, self.superclass(), sel_register(cstring(sel)), x)
+  msg_send_super_void_f64(me, self.superclass(), cached_sel(sel), x)
 }
 
 ///|
@@ -544,13 +562,7 @@ pub fn ClassDecl::call_super_void_d2(
   d0 : Double,
   d1 : Double,
 ) -> Unit {
-  msg_send_super_void_d2(
-    me,
-    self.superclass(),
-    sel_register(cstring(sel)),
-    d0,
-    d1,
-  )
+  msg_send_super_void_d2(me, self.superclass(), cached_sel(sel), d0, d1)
 }
 
 ///|
@@ -563,15 +575,7 @@ pub fn ClassDecl::call_super_void_d4(
   d2 : Double,
   d3 : Double,
 ) -> Unit {
-  msg_send_super_void_d4(
-    me,
-    self.superclass(),
-    sel_register(cstring(sel)),
-    d0,
-    d1,
-    d2,
-    d3,
-  )
+  msg_send_super_void_d4(me, self.superclass(), cached_sel(sel), d0, d1, d2, d3)
 }
 
 ///|
@@ -585,7 +589,7 @@ pub fn ClassDecl::call_super_void_id_bool(
   msg_send_super_void_id_bool(
     me,
     self.superclass(),
-    sel_register(cstring(sel)),
+    cached_sel(sel),
     object_or_none(arg),
     v,
   )
@@ -605,7 +609,7 @@ pub fn ClassDecl::call_super_void_d4_id(
   msg_send_super_void_d4_id(
     me,
     self.superclass(),
-    sel_register(cstring(sel)),
+    cached_sel(sel),
     d0,
     d1,
     d2,
@@ -620,7 +624,7 @@ pub fn ClassDecl::call_super_bool(
   me : Object,
   sel : String,
 ) -> Bool {
-  msg_send_super_bool(me, self.superclass(), sel_register(cstring(sel)))
+  msg_send_super_bool(me, self.superclass(), cached_sel(sel))
 }
 
 ///|
@@ -633,7 +637,7 @@ pub fn ClassDecl::call_super_bool_id(
   msg_send_super_bool_id(
     me,
     self.superclass(),
-    sel_register(cstring(sel)),
+    cached_sel(sel),
     object_or_none(arg),
   )
 }
@@ -645,12 +649,7 @@ pub fn ClassDecl::call_super_bool_sel(
   sel : String,
   sel_arg : Sel,
 ) -> Bool {
-  msg_send_super_bool_sel(
-    me,
-    self.superclass(),
-    sel_register(cstring(sel)),
-    sel_arg,
-  )
+  msg_send_super_bool_sel(me, self.superclass(), cached_sel(sel), sel_arg)
 }
 
 ///|
@@ -664,7 +663,7 @@ pub fn ClassDecl::call_super_bool_sel_id(
   msg_send_super_bool_sel_id(
     me,
     self.superclass(),
-    sel_register(cstring(sel)),
+    cached_sel(sel),
     sel_arg,
     object_or_none(arg),
   )
@@ -682,7 +681,7 @@ pub fn ClassDecl::call_super_bool_d2_id(
   msg_send_super_bool_d2_id(
     me,
     self.superclass(),
-    sel_register(cstring(sel)),
+    cached_sel(sel),
     d0,
     d1,
     object_or_none(arg),
@@ -700,7 +699,7 @@ pub fn ClassDecl::call_super_bool_id_id(
   msg_send_super_bool_id_id(
     me,
     self.superclass(),
-    sel_register(cstring(sel)),
+    cached_sel(sel),
     object_or_none(a),
     object_or_none(b),
   )
@@ -713,7 +712,7 @@ pub fn ClassDecl::call_super_bool_i64(
   sel : String,
   x : Int64,
 ) -> Bool {
-  msg_send_super_bool_i64(me, self.superclass(), sel_register(cstring(sel)), x)
+  msg_send_super_bool_i64(me, self.superclass(), cached_sel(sel), x)
 }
 
 ///|
@@ -727,7 +726,7 @@ pub fn ClassDecl::call_super_id(
     Some(f) => f
     None => sel_retain_family(sel)
   }
-  msg_send_super_id(me, self.superclass(), sel_register(cstring(sel)), fam)
+  msg_send_super_id(me, self.superclass(), cached_sel(sel), fam)
 }
 
 ///|
@@ -745,7 +744,7 @@ pub fn ClassDecl::call_super_id_id(
   msg_send_super_id_id(
     me,
     self.superclass(),
-    sel_register(cstring(sel)),
+    cached_sel(sel),
     object_or_none(arg),
     fam,
   )
@@ -767,7 +766,7 @@ pub fn ClassDecl::call_super_id_id_id(
   msg_send_super_id_id_id(
     me,
     self.superclass(),
-    sel_register(cstring(sel)),
+    cached_sel(sel),
     object_or_none(a),
     object_or_none(b),
     fam,
@@ -787,14 +786,7 @@ pub fn ClassDecl::call_super_id_d2(
     Some(f) => f
     None => sel_retain_family(sel)
   }
-  msg_send_super_id_d2(
-    me,
-    self.superclass(),
-    sel_register(cstring(sel)),
-    d0,
-    d1,
-    fam,
-  )
+  msg_send_super_id_d2(me, self.superclass(), cached_sel(sel), d0, d1, fam)
 }
 
 ///|
@@ -815,7 +807,7 @@ pub fn ClassDecl::call_super_id_d4(
   msg_send_super_id_d4(
     me,
     self.superclass(),
-    sel_register(cstring(sel)),
+    cached_sel(sel),
     d0,
     d1,
     d2,
@@ -841,7 +833,7 @@ pub fn ClassDecl::call_super_id_d2_id(
   msg_send_super_id_d2_id(
     me,
     self.superclass(),
-    sel_register(cstring(sel)),
+    cached_sel(sel),
     d0,
     d1,
     object_or_none(arg),
@@ -861,13 +853,7 @@ pub fn ClassDecl::call_super_id_i64(
     Some(f) => f
     None => sel_retain_family(sel)
   }
-  msg_send_super_id_i64(
-    me,
-    self.superclass(),
-    sel_register(cstring(sel)),
-    x,
-    fam,
-  )
+  msg_send_super_id_i64(me, self.superclass(), cached_sel(sel), x, fam)
 }
 
 ///|
@@ -886,7 +872,7 @@ pub fn ClassDecl::call_super_id_id_sel(
   msg_send_super_id_id_sel(
     me,
     self.superclass(),
-    sel_register(cstring(sel)),
+    cached_sel(sel),
     object_or_none(arg),
     sel_arg,
     fam,
@@ -899,7 +885,7 @@ pub fn ClassDecl::call_super_i64(
   me : Object,
   sel : String,
 ) -> Int64 {
-  msg_send_super_i64(me, self.superclass(), sel_register(cstring(sel)))
+  msg_send_super_i64(me, self.superclass(), cached_sel(sel))
 }
 
 ///|
@@ -912,7 +898,7 @@ pub fn ClassDecl::call_super_i64_id(
   msg_send_super_i64_id(
     me,
     self.superclass(),
-    sel_register(cstring(sel)),
+    cached_sel(sel),
     object_or_none(arg),
   )
 }
@@ -923,7 +909,7 @@ pub fn ClassDecl::call_super_f64(
   me : Object,
   sel : String,
 ) -> Double {
-  msg_send_super_f64(me, self.superclass(), sel_register(cstring(sel)))
+  msg_send_super_f64(me, self.superclass(), cached_sel(sel))
 }
 
 ///|
@@ -936,7 +922,7 @@ pub fn ClassDecl::call_super_f64_id(
   msg_send_super_f64_id(
     me,
     self.superclass(),
-    sel_register(cstring(sel)),
+    cached_sel(sel),
     object_or_none(arg),
   )
 }
@@ -947,7 +933,7 @@ pub fn ClassDecl::call_super_d2(
   me : Object,
   sel : String,
 ) -> (Double, Double) {
-  msg_send_super_d2_tuple(me, self.superclass(), sel_register(cstring(sel)))
+  msg_send_super_d2_tuple(me, self.superclass(), cached_sel(sel))
 }
 
 ///|
@@ -960,7 +946,7 @@ pub fn ClassDecl::call_super_d2_id(
   msg_send_super_d2_id_tuple(
     me,
     self.superclass(),
-    sel_register(cstring(sel)),
+    cached_sel(sel),
     object_or_none(arg),
   )
 }
@@ -971,7 +957,7 @@ pub fn ClassDecl::call_super_d4(
   me : Object,
   sel : String,
 ) -> (Double, Double, Double, Double) {
-  msg_send_super_d4_tuple(me, self.superclass(), sel_register(cstring(sel)))
+  msg_send_super_d4_tuple(me, self.superclass(), cached_sel(sel))
 }
 
 ///|
@@ -984,7 +970,7 @@ pub fn ClassDecl::call_super_d4_id(
   msg_send_super_d4_id_tuple(
     me,
     self.superclass(),
-    sel_register(cstring(sel)),
+    cached_sel(sel),
     object_or_none(arg),
   )
 }
@@ -1002,7 +988,7 @@ pub fn ClassDecl::call_super_d4_d4(
   msg_send_super_d4_d4_tuple(
     me,
     self.superclass(),
-    sel_register(cstring(sel)),
+    cached_sel(sel),
     d0,
     d1,
     d2,
@@ -1016,7 +1002,7 @@ pub fn ClassDecl::call_super_q2(
   me : Object,
   sel : String,
 ) -> (Int64, Int64) {
-  msg_send_super_q2_tuple(me, self.superclass(), sel_register(cstring(sel)))
+  msg_send_super_q2_tuple(me, self.superclass(), cached_sel(sel))
 }
 
 ///|
@@ -1029,7 +1015,7 @@ pub fn ClassDecl::call_super_q2_id(
   msg_send_super_q2_id_tuple(
     me,
     self.superclass(),
-    sel_register(cstring(sel)),
+    cached_sel(sel),
     object_or_none(arg),
   )
 }

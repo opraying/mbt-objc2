@@ -27,8 +27,21 @@ enum {
   OBC2_FIRST_MOUSE_PROPAGATE = 3,
 };
 
-/* Defined in appkit_static_text.m; recognized without isa-swapping. */
+/* Defined in appkit_static_text.m / appkit_container_view.m; recognized without isa-swapping. */
 BOOL obc2_view_overlay_is_static_text_class(Class cls);
+BOOL obc2_view_overlay_is_container_class(Class cls);
+
+void obc2_container_mark_has_overlay_state(NSView *v);
+void obc2_container_set_first_mouse(NSView *v, int32_t mode);
+int32_t obc2_container_get_first_mouse(NSView *v);
+void obc2_container_set_pointer_events(NSView *v, int32_t mode);
+int32_t obc2_container_get_pointer_events(NSView *v);
+void obc2_container_set_cursor(NSView *v, NSCursor *cursor);
+NSCursor *obc2_container_get_cursor(NSView *v);
+
+BOOL obc2_view_overlay_collapses_layer_axis(CALayer *layer);
+BOOL obc2_view_overlay_invert_point(NSView *v, NSPoint superPoint,
+                                    NSPoint *out_point);
 
 /* Shared overlay hooks called by both dynamic overlay subclasses and
  * Obc2AppKitStaticTextView. */

@@ -2972,6 +2972,7 @@ pub fn CATransaction::as_nsobject(Self) -> @Foundation.NSObject
 pub fn CATransaction::as_object(Self) -> @Objc2Runtime.Object
 pub fn[S : @Foundation.ToNSString] CATransaction::automatically_notifies_observers_for_key(S) -> Bool
 pub fn CATransaction::begin() -> Unit
+pub fn CATransaction::begin_without_actions() -> Unit
 pub fn CATransaction::cancel_previous_perform_requests_with_target(@Foundation.NSObject) -> Unit
 pub fn CATransaction::cancel_previous_perform_requests_with_target_selector(@Foundation.NSObject, @Objc2Runtime.Sel, object? : @Foundation.NSObject) -> Unit
 pub fn[S : @Objc2Runtime.ObjCObject] CATransaction::cast(S) -> Self?
@@ -2984,6 +2985,7 @@ pub fn CATransaction::conforms_to_protocol(@Foundation.NSObject) -> Bool
 pub fn CATransaction::debug_description() -> String?
 pub fn CATransaction::description() -> String?
 pub fn CATransaction::disable_actions() -> Bool
+pub fn CATransaction::end_without_actions() -> Unit
 pub fn CATransaction::equal(Self, Self) -> Bool
 pub fn CATransaction::flush() -> Unit
 pub fn CATransaction::from_object(@Objc2Runtime.Object) -> Self

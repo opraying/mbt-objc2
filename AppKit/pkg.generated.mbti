@@ -45481,6 +45481,8 @@ pub fn NSView::first_baseline_anchor(Self) -> NSLayoutYAxisAnchor
 pub fn NSView::first_baseline_offset_from_top(Self) -> Double
 pub fn NSView::first_mouse_behavior(Self) -> FirstMouseBehavior
 pub fn NSView::fitting_size(Self) -> @CoreFoundation.CGSize
+pub fn NSView::flipped_container() -> Self
+pub fn NSView::flipped_container_class() -> @Objc2Runtime.Class
 pub fn NSView::flipped_with_frame(@CoreFoundation.CGRect) -> Self
 pub fn NSView::focus_ring_mask_bounds(Self) -> @CoreFoundation.CGRect
 pub fn NSView::focus_ring_type(Self) -> NSFocusRingType
@@ -45521,6 +45523,7 @@ pub fn NSView::is_descendant_of(Self, Self) -> Bool
 pub fn NSView::is_drawing_find_indicator(Self) -> Bool
 pub fn NSView::is_first_responder_or_field_editor(Self) -> Bool
 pub fn NSView::is_flipped(Self) -> Bool
+pub fn NSView::is_flipped_container(Self) -> Bool
 pub fn NSView::is_hidden(Self) -> Bool
 pub fn NSView::is_hidden_or_has_hidden_ancestor(Self) -> Bool
 pub fn NSView::is_hit_at_window_point(Self, @CoreFoundation.CGPoint) -> Bool
@@ -46023,6 +46026,7 @@ pub fn NSView::set_can_draw_concurrently(Self, Bool) -> Unit
 pub fn NSView::set_can_draw_subviews_into_layer(Self, Bool) -> Unit
 pub fn NSView::set_clips_to_bounds(Self, Bool) -> Unit
 pub fn NSView::set_compositing_filter(Self, @CoreImage.CIFilter?) -> Unit
+pub fn NSView::set_container_overflow_hit(Self, Bool) -> Unit
 pub fn NSView::set_content_compression_resistance_priority(Self, Double, for_orientation~ : NSLayoutConstraintOrientation) -> Unit
 pub fn NSView::set_content_filters(Self, @Foundation.NSArrayOf[@CoreImage.CIFilter]) -> Unit
 pub fn NSView::set_content_hugging_priority(Self, Double, for_orientation~ : NSLayoutConstraintOrientation) -> Unit
@@ -46123,6 +46127,7 @@ pub fn NSView::update_constraints(Self) -> Unit
 pub fn NSView::update_constraints_for_subtree_if_needed(Self) -> Unit
 pub fn NSView::update_layer(Self) -> Unit
 pub fn NSView::update_tracking_areas(Self) -> Unit
+pub fn NSView::upgrade_container_subclass(Self, @Objc2Runtime.Class) -> Bool
 pub fn NSView::use_stored_accessor() -> Bool
 pub fn NSView::user_interface_layout_direction(Self) -> NSUserInterfaceLayoutDirection
 pub fn NSView::version() -> Int64

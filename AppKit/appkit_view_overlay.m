@@ -124,6 +124,7 @@ static Obc2AppKitViewState *obc2_view_state_ensure(NSView *v) {
     objc_setAssociatedObject(v, &kObc2AppKitViewStateKey, st,
                              OBJC_ASSOCIATION_RETAIN_NONATOMIC);
     [st release];
+    obc2_container_mark_has_overlay_state(v);
   }
   return st;
 }
@@ -267,6 +268,20 @@ static BOOL obc2_layer_chain_collapses_axis(CALayer *leaf, CALayer *ancestor) {
 /* -------------------------------------------------------------------------- */
 /* Shared overlay hook implementations                                        */
 /* -------------------------------------------------------------------------- */
+
+BOOL obc2_view_overlay_collapses_layer_axis(CALayer *layer) {
+  return layer != nil && obc2_transform_collapses_axis(layer.transform);
+}
+
+BOOL obc2_view_overlay_invert_point(NSView *v, NSPoint superPoint,
+                                    NSPoint *out_point) {
+  BOOL ok = NO;
+  NSPoint pt = obc2_invert_view_layer_point(v, superPoint, &ok);
+  if (out_point != NULL) {
+    *out_point = pt;
+  }
+  return ok;
+}
 
 BOOL obc2_view_overlay_has_transform(NSView *v) {
   Obc2AppKitViewState *st = obc2_view_state_get(v);
@@ -944,7 +959,8 @@ static BOOL obc2_view_overlay_ensure_installed(NSView *v) {
     return NO;
   }
   Class cur = object_getClass(v);
-  if (obc2_view_overlay_is_static_text_class(cur)) {
+  if (obc2_view_overlay_is_static_text_class(cur) ||
+      obc2_view_overlay_is_container_class(cur)) {
     return YES;
   }
   if (obc2_overlay_class_in_chain(cur)) {
@@ -1333,7 +1349,10 @@ MOONBIT_FFI_EXPORT int32_t objc2_appkit_view_set_pointer_events(void *view,
   {
     OBJC2_GIL_RELEASE_SCOPE;
     @try {
-      if (mode == OBC2_POINTER_EVENTS_AUTO) {
+      if (obc2_view_overlay_is_container_class(object_getClass(v))) {
+        obc2_container_set_pointer_events(v, mode);
+        ok = 1;
+      } else if (mode == OBC2_POINTER_EVENTS_AUTO) {
         Obc2AppKitViewState *st = obc2_view_state_get(v);
         if (st != nil) {
           st->pointerEvents = OBC2_POINTER_EVENTS_AUTO;
@@ -1354,6 +1373,9 @@ MOONBIT_FFI_EXPORT int32_t objc2_appkit_view_set_pointer_events(void *view,
 
 MOONBIT_FFI_EXPORT int32_t objc2_appkit_view_get_pointer_events(void *view) {
   NSView *v = (NSView *)objc2_unwrap(view);
+  if (v != nil && obc2_view_overlay_is_container_class(object_getClass(v))) {
+    return obc2_container_get_pointer_events(v);
+  }
   Obc2AppKitViewState *st = obc2_view_state_get(v);
   return st != nil ? st->pointerEvents : OBC2_POINTER_EVENTS_AUTO;
 }
@@ -1369,7 +1391,10 @@ MOONBIT_FFI_EXPORT int32_t objc2_appkit_view_set_cursor(void *view,
   {
     OBJC2_GIL_RELEASE_SCOPE;
     @try {
-      if (cur == nil) {
+      if (obc2_view_overlay_is_container_class(object_getClass(v))) {
+        obc2_container_set_cursor(v, cur);
+        ok = 1;
+      } else if (cur == nil) {
         Obc2AppKitViewState *st = obc2_view_state_get(v);
         if (st != nil && st->cursor != nil) {
           [st->cursor release];
@@ -1403,6 +1428,10 @@ MOONBIT_FFI_EXPORT int32_t objc2_appkit_view_set_cursor(void *view,
 
 MOONBIT_FFI_EXPORT void *objc2_appkit_view_get_cursor(void *view) {
   NSView *v = (NSView *)objc2_unwrap(view);
+  if (v != nil && obc2_view_overlay_is_container_class(object_getClass(v))) {
+    NSCursor *cur = obc2_container_get_cursor(v);
+    return objc2_wrap_returned((void *)cur, OBJC2_OVERLAY_FAMILY_OTHER_);
+  }
   Obc2AppKitViewState *st = obc2_view_state_get(v);
   NSCursor *cur = st != nil ? st->cursor : nil;
   return objc2_wrap_returned((void *)cur, OBJC2_OVERLAY_FAMILY_OTHER_);
@@ -1421,7 +1450,10 @@ MOONBIT_FFI_EXPORT int32_t objc2_appkit_view_set_first_mouse(void *view,
   {
     OBJC2_GIL_RELEASE_SCOPE;
     @try {
-      if (mode == OBC2_FIRST_MOUSE_INHERIT &&
+      if (obc2_view_overlay_is_container_class(object_getClass(v))) {
+        obc2_container_set_first_mouse(v, mode);
+        ok = 1;
+      } else if (mode == OBC2_FIRST_MOUSE_INHERIT &&
           !obc2_view_overlay_is_static_text_class(object_getClass(v))) {
         Obc2AppKitViewState *st = obc2_view_state_get(v);
         if (st != nil) {
@@ -1445,6 +1477,9 @@ MOONBIT_FFI_EXPORT int32_t objc2_appkit_view_get_first_mouse(void *view) {
   NSView *v = (NSView *)objc2_unwrap(view);
   if (v == nil) {
     return OBC2_FIRST_MOUSE_INHERIT;
+  }
+  if (obc2_view_overlay_is_container_class(object_getClass(v))) {
+    return obc2_container_get_first_mouse(v);
   }
   Obc2AppKitViewState *st = obc2_view_state_get(v);
   if (st != nil && st->firstMouseMode != OBC2_FIRST_MOUSE_INHERIT) {
