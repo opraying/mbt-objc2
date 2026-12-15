@@ -709,6 +709,137 @@ pub fn run_app(
 }
 
 ///|
+/// Zero-config iOS `UIScene` application runner (iOS 13–26+ compliant).
+///
+/// Automatically registers internal `UIApplicationDelegate` and
+/// `UIWindowSceneDelegate` classes and supplies a dynamic `UISceneConfiguration`
+/// via `application:configurationForConnectingSceneSession:options:`, so apps do
+/// not need a hardcoded `UISceneDelegateClassName` in `Info.plist`.
+///
+/// When the scene connects, a `UIWindow` attached to the connecting
+/// `UIWindowScene` (with a default root `UIViewController` and semantic
+/// `systemBackgroundColor`) is passed to `on_connect`, followed by
+/// `makeKeyAndVisible()`.
+pub fn run_scene_app(
+  args~ : Array[String] = ["app"],
+  on_connect~ : (UIWindow) -> Unit,
+  on_resize? : (UIWindow) -> Unit,
+  on_active? : () -> Unit,
+  on_resign_active? : () -> Unit,
+  on_background? : () -> Unit,
+  on_foreground? : () -> Unit,
+  on_disconnect? : () -> Unit,
+) -> Int32 raise @Objc2Runtime.CocoaError {
+  let win_slot : Ref[UIWindow?] = { val: None, }
+  let scene_cls_name = "MbtUIKitSceneDelegate"
+  let app_cls_name = "MbtUIKitAppDelegate"
+
+  let scene_del_cls = @Objc2Runtime.ClassDecl::new(scene_cls_name)
+    .conform("UISceneDelegate")
+    .conform("UIWindowSceneDelegate")
+    |> UISceneDelegate::on_will_connect_to_session(fn(
+      _me,
+      scene,
+      _session,
+      _options,
+    ) {
+      guard UIWindowScene::cast(scene) is Some(ws) else { return }
+      let win = UIWindow::new_with_window_scene(ws)
+      let bounds = win.as_uiview().bounds()
+      let vc = UIViewController::new()
+      let root_v = UIView::new_with_frame(bounds)
+      root_v.set_background_color(Some(UIColor::system_background_color()))
+      vc.set_view(Some(root_v))
+      win.set_root_view_controller(Some(vc))
+      win
+      .as_uiview()
+      .set_background_color(Some(UIColor::system_background_color()))
+      win_slot.val = Some(win)
+      on_connect(win)
+      win.make_key_and_visible()
+    })
+    |> UIWindowSceneDelegate::on_window(fn(_me) { win_slot.val })
+    |> UIWindowSceneDelegate::on_set_window(fn(_me, w) { win_slot.val = w })
+    |> UIWindowSceneDelegate::on_did_update_coordinate_space(fn(
+      _me,
+      _ws,
+      _prev_coord,
+      _prev_orient,
+      _prev_traits,
+    ) {
+      match win_slot.val {
+        Some(win) => {
+          let b = win.as_uiview().bounds()
+          if b.size.width > 0.0 && b.size.height > 0.0 {
+            win.as_uiview().set_frame(b)
+          }
+          if on_resize is Some(cb) {
+            cb(win)
+          }
+        }
+        None => ()
+      }
+    })
+    |> UISceneDelegate::on_scene_did_become_active(fn(_me, _scene) {
+      if on_active is Some(cb) {
+        cb()
+      }
+    })
+    |> UISceneDelegate::on_scene_will_resign_active(fn(_me, _scene) {
+      if on_resign_active is Some(cb) {
+        cb()
+      }
+    })
+    |> UISceneDelegate::on_scene_did_enter_background(fn(_me, _scene) {
+      if on_background is Some(cb) {
+        cb()
+      }
+    })
+    |> UISceneDelegate::on_scene_will_enter_foreground(fn(_me, _scene) {
+      if on_foreground is Some(cb) {
+        cb()
+      }
+    })
+    |> UISceneDelegate::on_scene_did_disconnect(fn(_me, _scene) {
+      if on_disconnect is Some(cb) {
+        cb()
+      }
+      win_slot.val = None
+    })
+    |> @Objc2Runtime.ClassDecl::register_default()
+
+  let app_del_cls = @Objc2Runtime.ClassDecl::new(app_cls_name).conform(
+      "UIApplicationDelegate",
+    )
+    |> UIApplicationDelegate::on_did_finish_launching_with_options(fn(
+      _me,
+      _app,
+      _opts,
+    ) {
+      true
+    })
+    |> UIApplicationDelegate::on_configuration_for_connecting_scene_session(fn(
+      _me,
+      _app,
+      session,
+      _opts,
+    ) {
+      let cfg = UISceneConfiguration::configuration_with_name(
+        None,
+        session_role=session.role(),
+      )
+      if scene_del_cls is Some(cls) {
+        cfg.set_delegate_class(cls)
+      }
+      Some(cfg)
+    })
+    |> @Objc2Runtime.ClassDecl::register_default()
+  ignore(app_del_cls)
+
+  run_application_main(args~, delegate_class=Some(app_cls_name))
+}
+
+///|
 /// `-[UIView setAccessibilityLabel:]` from a MoonBit `String?`.
 pub fn UIView::set_accessibility_label(self : UIView, label : String?) -> Unit {
   let obj = label.map(fn(s) { @Foundation.NSString::of(s).as_object() })
