@@ -5,27 +5,33 @@
 /// contents helpers (`QuartzCore`).
 
 ///|
-let without_actions_depth : Ref[Int32] = { val: 0, }
+extern "C" fn objc2_ca_get_without_actions_depth() -> Int32 = "objc2_ca_get_without_actions_depth"
+
+///|
+extern "C" fn objc2_ca_set_without_actions_depth(depth : Int32) -> Unit = "objc2_ca_set_without_actions_depth"
 
 ///|
 /// Begin a flush-level implicit-action-disabling `CATransaction` scope.
 /// Paired calls may nest; only the outermost scope calls
 /// `CATransaction::begin()` and `CATransaction::set_disable_actions(true)`.
 pub fn CATransaction::begin_without_actions() -> Unit {
-  if without_actions_depth.val == 0 {
+  let d = objc2_ca_get_without_actions_depth()
+  if d == 0 {
     CATransaction::begin()
     CATransaction::set_disable_actions(true)
   }
-  without_actions_depth.val += 1
+  objc2_ca_set_without_actions_depth(d + 1)
 }
 
 ///|
 /// End a flush-level implicit-action-disabling `CATransaction` scope paired
 /// with `CATransaction::begin_without_actions()`.
 pub fn CATransaction::end_without_actions() -> Unit {
-  if without_actions_depth.val > 0 {
-    without_actions_depth.val -= 1
-    if without_actions_depth.val == 0 {
+  let d = objc2_ca_get_without_actions_depth()
+  if d > 0 {
+    let next = d - 1
+    objc2_ca_set_without_actions_depth(next)
+    if next == 0 {
       CATransaction::commit()
     }
   }
@@ -38,7 +44,7 @@ pub fn CATransaction::end_without_actions() -> Unit {
 /// nested inside an outer `without_actions` / `begin_without_actions` scope,
 /// executes `f()` directly with zero CoreAnimation transaction overhead.
 pub fn[T] CATransaction::without_actions(f : () -> T raise?) -> T raise? {
-  if without_actions_depth.val > 0 {
+  if objc2_ca_get_without_actions_depth() > 0 {
     return f()
   }
   CATransaction::begin_without_actions()
@@ -49,17 +55,18 @@ pub fn[T] CATransaction::without_actions(f : () -> T raise?) -> T raise? {
 ///|
 /// Execute `f()` inside a `CATransaction` configured with `duration` seconds.
 /// Guarantees `CATransaction::commit()` via `defer` even if `f` raises.
+/// Explicitly re-enables actions (`setDisableActions:NO`) so animations run
+/// even when invoked inside an outer `without_actions` transaction.
 pub fn[T] CATransaction::with_duration(
   duration : Double,
   f : () -> T raise?,
 ) -> T raise? {
-  let saved_depth = without_actions_depth.val
-  without_actions_depth.val = 0
-  defer {
-    without_actions_depth.val = saved_depth
-  }
+  let saved_depth = objc2_ca_get_without_actions_depth()
+  objc2_ca_set_without_actions_depth(0)
+  defer objc2_ca_set_without_actions_depth(saved_depth)
   CATransaction::begin()
   defer CATransaction::commit()
+  CATransaction::set_disable_actions(false)
   CATransaction::set_animation_duration(duration)
   f()
 }

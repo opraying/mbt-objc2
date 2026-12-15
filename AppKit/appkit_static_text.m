@@ -24,7 +24,9 @@
 #import <AppKit/AppKit.h>
 #import <CoreText/CoreText.h>
 #import <QuartzCore/QuartzCore.h>
+#include <dispatch/dispatch.h>
 #include <math.h>
+#include <os/lock.h>
 
 @interface NSView (Obc2AppKitStaticTextLayerDelegate)
 - (void)drawLayer:(CALayer *)layer inContext:(CGContextRef)ctx;
@@ -48,10 +50,11 @@ enum { OBJC2_FAMILY_NEW_ = 1 };
 @end
 
 static NSLayoutManager *obc2_shared_metrics_lm(void) {
+  static dispatch_once_t once;
   static NSLayoutManager *lm = nil;
-  if (lm == nil) {
+  dispatch_once(&once, ^{
     lm = [[NSLayoutManager alloc] init];
-  }
+  });
   return lm;
 }
 
@@ -63,19 +66,23 @@ typedef struct {
 } Obc2FontMetricsEntry;
 
 enum { OBC2_FONT_METRICS_CAP = 64 };
+static os_unfair_lock g_font_metrics_lock = OS_UNFAIR_LOCK_INIT;
 static Obc2FontMetricsEntry g_font_metrics[OBC2_FONT_METRICS_CAP];
 static int g_font_metrics_count = 0;
 
 static void obc2_font_metrics_lookup(NSFont *font, double *out_br_h,
                                      double *out_lm_base, double *out_desc_int) {
+  os_unfair_lock_lock(&g_font_metrics_lock);
   for (int i = 0; i < g_font_metrics_count; i++) {
     if (g_font_metrics[i].font == font) {
       *out_br_h = g_font_metrics[i].brH;
       *out_lm_base = g_font_metrics[i].lmBase;
       *out_desc_int = g_font_metrics[i].descInt;
+      os_unfair_lock_unlock(&g_font_metrics_lock);
       return;
     }
   }
+  os_unfair_lock_unlock(&g_font_metrics_lock);
   double lmBase =
       (double)[obc2_shared_metrics_lm() defaultBaselineOffsetForFont:font];
   NSDictionary *d =
@@ -89,6 +96,16 @@ static void obc2_font_metrics_lookup(NSFont *font, double *out_br_h,
   [d release];
   double brH = (double)r.size.height;
   double descInt = brH - lmBase;
+  os_unfair_lock_lock(&g_font_metrics_lock);
+  for (int i = 0; i < g_font_metrics_count; i++) {
+    if (g_font_metrics[i].font == font) {
+      *out_br_h = g_font_metrics[i].brH;
+      *out_lm_base = g_font_metrics[i].lmBase;
+      *out_desc_int = g_font_metrics[i].descInt;
+      os_unfair_lock_unlock(&g_font_metrics_lock);
+      return;
+    }
+  }
   if (g_font_metrics_count >= OBC2_FONT_METRICS_CAP) {
     for (int i = 0; i < g_font_metrics_count; i++) {
       [g_font_metrics[i].font release];
@@ -98,6 +115,7 @@ static void obc2_font_metrics_lookup(NSFont *font, double *out_br_h,
   }
   g_font_metrics[g_font_metrics_count++] =
       (Obc2FontMetricsEntry){[font retain], brH, lmBase, descInt};
+  os_unfair_lock_unlock(&g_font_metrics_lock);
   *out_br_h = brH;
   *out_lm_base = lmBase;
   *out_desc_int = descInt;
@@ -117,7 +135,13 @@ static BOOL obc2_attr_is_ct_single_line_eligible(
   for (NSUInteger i = 0; i < len; i++) {
     unichar ch = [str characterAtIndex:i];
     if (ch == 0x000A || ch == 0x000D || ch == 0x2028 || ch == 0x2029 ||
-        (ch >= 0x0590 && ch <= 0x08FF) || (ch >= 0xFB1D && ch <= 0xFEFC)) {
+        (ch >= 0x0590 && ch <= 0x08FF) || (ch >= 0xFB1D && ch <= 0xFEFC) ||
+        (ch >= 0xD800 && ch <= 0xDFFF) ||
+        ch == 0x200E || ch == 0x200F ||
+        (ch >= 0x202A && ch <= 0x202E) || (ch >= 0x2066 && ch <= 0x2069) ||
+        (ch >= 0x2E80 && ch <= 0x9FFF) || (ch >= 0xAC00 && ch <= 0xD7FF) ||
+        (ch >= 0xF900 && ch <= 0xFAFF) || (ch >= 0xFE30 && ch <= 0xFE4F) ||
+        (ch >= 0xFF00 && ch <= 0xFFEF)) {
       return NO;
     }
   }
@@ -151,6 +175,14 @@ static BOOL obc2_attr_is_ct_single_line_eligible(
   NSTextAlignment align = ps != nil ? ps.alignment : NSTextAlignmentNatural;
   if (align != NSTextAlignmentLeft && align != NSTextAlignmentCenter &&
       align != NSTextAlignmentRight && align != NSTextAlignmentNatural) {
+    return NO;
+  }
+  if (align == NSTextAlignmentNatural &&
+      ((ps != nil &&
+        ps.baseWritingDirection == NSWritingDirectionRightToLeft) ||
+       (NSApp != nil &&
+        [NSApp userInterfaceLayoutDirection] ==
+            NSUserInterfaceLayoutDirectionRightToLeft))) {
     return NO;
   }
   if (ps != nil) {

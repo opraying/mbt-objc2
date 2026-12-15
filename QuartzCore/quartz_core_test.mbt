@@ -879,3 +879,19 @@ test "CALayer::disable_implicit_actions attaches shared NSNull actions dict" {
     assert_true(l1.action_for_key(k) is None)
   }
 }
+
+///|
+test "Wave3E P0-2: CATransaction::with_duration inside without_actions enables actions and restores disable_actions" {
+  let inner_disabled = Ref(true)
+  let inner_duration = Ref(0.0)
+  @QuartzCore.CATransaction::without_actions(() => {
+    assert_true(@QuartzCore.CATransaction::disable_actions())
+    @QuartzCore.CATransaction::with_duration(0.25, () => {
+      inner_disabled.val = @QuartzCore.CATransaction::disable_actions()
+      inner_duration.val = @QuartzCore.CATransaction::animation_duration()
+    })
+    assert_true(@QuartzCore.CATransaction::disable_actions())
+  })
+  assert_false(inner_disabled.val)
+  assert_true((inner_duration.val - 0.25).abs() < 1.0e-6)
+}

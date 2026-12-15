@@ -132,11 +132,87 @@ enum { OBJC2_CONTAINER_FAMILY_NEW_ = 1 };
 
   NSArray<NSView *> *subs = [self subviews];
   NSUInteger count = [subs count];
-  for (NSUInteger i = count; i > 0; i--) {
-    NSView *sub = [subs objectAtIndex:(i - 1)];
-    NSView *hit = [sub hitTest:localPoint];
-    if (hit != nil) {
-      return hit;
+  BOOL hasNonZeroZ = NO;
+  for (NSUInteger i = 0; i < count; i++) {
+    NSView *sub = [subs objectAtIndex:i];
+    CALayer *sl = sub.layer;
+    if (sl != nil && sl.zPosition != 0.0) {
+      hasNonZeroZ = YES;
+      break;
+    }
+  }
+  if (!hasNonZeroZ) {
+    for (NSUInteger i = count; i > 0; i--) {
+      NSView *sub = [subs objectAtIndex:(i - 1)];
+      NSView *hit = [sub hitTest:localPoint];
+      if (hit != nil) {
+        return hit;
+      }
+    }
+  } else {
+    NSUInteger idxStack[32];
+    CGFloat zStack[32];
+    NSUInteger *indices = idxStack;
+    CGFloat *zs = zStack;
+    BOOL heapAlloc = count > 32;
+    if (heapAlloc) {
+      indices = (NSUInteger *)malloc(count * sizeof(NSUInteger));
+      zs = (CGFloat *)malloc(count * sizeof(CGFloat));
+    }
+    if (indices != NULL && zs != NULL) {
+      for (NSUInteger i = 0; i < count; i++) {
+        indices[i] = i;
+        CALayer *sl = [subs objectAtIndex:i].layer;
+        zs[i] = sl != nil ? sl.zPosition : (CGFloat)0.0;
+      }
+      // Insertion sort in visual front-to-back order: higher zPosition first,
+      // then higher original subview index (stable for equal zPosition).
+      for (NSUInteger i = 1; i < count; i++) {
+        NSUInteger keyIdx = indices[i];
+        CGFloat keyZ = zs[i];
+        NSUInteger j = i;
+        while (j > 0) {
+          CGFloat prevZ = zs[j - 1];
+          NSUInteger prevIdx = indices[j - 1];
+          if (keyZ > prevZ || (keyZ == prevZ && keyIdx > prevIdx)) {
+            indices[j] = prevIdx;
+            zs[j] = prevZ;
+            j--;
+          } else {
+            break;
+          }
+        }
+        indices[j] = keyIdx;
+        zs[j] = keyZ;
+      }
+      NSView *found = nil;
+      for (NSUInteger i = 0; i < count; i++) {
+        NSView *sub = [subs objectAtIndex:indices[i]];
+        NSView *hit = [sub hitTest:localPoint];
+        if (hit != nil) {
+          found = hit;
+          break;
+        }
+      }
+      if (heapAlloc) {
+        free(indices);
+        free(zs);
+      }
+      if (found != nil) {
+        return found;
+      }
+    } else {
+      if (heapAlloc) {
+        free(indices);
+        free(zs);
+      }
+      for (NSUInteger i = count; i > 0; i--) {
+        NSView *sub = [subs objectAtIndex:(i - 1)];
+        NSView *hit = [sub hitTest:localPoint];
+        if (hit != nil) {
+          return hit;
+        }
+      }
     }
   }
 

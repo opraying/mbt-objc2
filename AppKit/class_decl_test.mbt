@@ -144,3 +144,25 @@ test "static text view: measures like it draws, wraps at the given width" {
   )
   v.set_static_text(None, @CoreFoundation.CGRect::new(0.0, 0.0, 0.0, 0.0))
 }
+
+///|
+test "Wave3E P1-2: static text Emoji + CJK falls back to TextKit height cleanly" {
+  let font = @AppKit.NSFont::system_font_of_size(13.0)
+  let attrs = @Foundation.NSDictionary::from_objects(
+    [@Foundation.NSString::of("NSFont").as_nsobject()],
+    [font.as_nsobject()],
+  )
+  let text = @Foundation.NSMutableAttributedString::new_with_string_attributes(
+    "🔥 立即构建",
+    attrs~,
+  ).as_nsattributedstring()
+  let measured = @AppKit.static_text_size(text)
+  let br = @AppKit.ns_attributed_string_bounding_rect_with_size_options(
+    text,
+    @CoreFoundation.CGSize::new(1.0e7, 1.0e7),
+    @AppKit.NSStringDrawingOptions::uses_line_fragment_origin(),
+  )
+  assert_true(measured.width > 20.0)
+  assert_true((measured.height - br.size.height).abs() < 1.0e-3)
+  assert_true((measured.width - br.size.width).abs() < 1.0e-3)
+}

@@ -1215,3 +1215,39 @@ test "NSView::on_mouse_tracking shares one ObjC owner class and cleans up on can
   @Objc2Runtime.drain_deferred_releases()
   assert_eq(v_churn.tracking_areas().count(), 0UL)
 }
+
+///|
+test "Wave3E P1-3: Obc2AppKitContainerView::hitTest respects CALayer.zPosition order" {
+  let win = vo_make_window(240.0, 200.0)
+  defer win.close()
+  let content = win.content_view().unwrap()
+  let parent = @AppKit.NSView::flipped_container()
+  parent.set_frame(@CoreFoundation.CGRect::new(0.0, 0.0, 200.0, 160.0))
+  content.add_subview(parent)
+
+  let first = @AppKit.NSView::flipped_container()
+  first.set_frame(@CoreFoundation.CGRect::new(0.0, 0.0, 100.0, 100.0))
+  ignore(first.ensure_layer())
+  let second = @AppKit.NSView::flipped_container()
+  second.set_frame(@CoreFoundation.CGRect::new(0.0, 0.0, 100.0, 100.0))
+  ignore(second.ensure_layer())
+  parent.add_subview(first)
+  parent.add_subview(second)
+
+  let pt = parent.convert_point_to_view(
+    @CoreFoundation.CGPoint::new(50.0, 50.0),
+  )
+  // Default zPosition == 0.0: later subview (`second`) is in front.
+  assert_true(second.is_hit_at_window_point(pt))
+  assert_false(first.is_hit_at_window_point(pt))
+
+  // Raising `first.layer.zPosition` above `second` puts `first` in front.
+  first.layer().unwrap().set_z_position(10.0)
+  assert_true(first.is_hit_at_window_point(pt))
+  assert_false(second.is_hit_at_window_point(pt))
+
+  // Equal non-zero zPosition falls back stably to subview order (`second`).
+  second.layer().unwrap().set_z_position(10.0)
+  assert_true(second.is_hit_at_window_point(pt))
+  assert_false(first.is_hit_at_window_point(pt))
+}
