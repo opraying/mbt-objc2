@@ -243,8 +243,7 @@ static BOOL obc2_attr_is_ct_multiline_eligible(NSAttributedString *attr) {
         ps.lineSpacing != 0.0 ||
         ps.paragraphSpacing != 0.0 ||
         ps.paragraphSpacingBefore != 0.0 ||
-        ps.hyphenationFactor != 0.0 ||
-        ps.allowsDefaultTighteningForTruncation) {
+        ps.hyphenationFactor != 0.0) {
       return NO;
     }
     if (@available(macOS 11.0, *)) {
