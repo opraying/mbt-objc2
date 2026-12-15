@@ -402,3 +402,95 @@ test "Wave5A: static_text_measure_bracket returns sound two-sided [w, upper) inv
     (br_above.size.height - h).abs() > 0.5,
   )
 }
+
+///|
+test "Wave5C [P0-1/P1-1]: static_text_measure_bracket guards UAX #14 break chars, 1pt overflow, and trailing spaces" {
+  let font = @AppKit.NSFont::system_font_of_size(13.0)
+  let attrs = @Foundation.NSDictionary::from_objects(
+    [@Foundation.NSString::of("NSFont").as_nsobject()],
+    [font.as_nsobject()],
+  )
+  let v = @AppKit.NSView::static_text()
+  defer @Objc2Runtime.keep_alive(v)
+
+  // [P0-1] Slash break opportunity inside next token ("See read/write docs")
+  let slash_str = @Foundation.NSMutableAttributedString::new_with_string_attributes(
+    "See read/write docs",
+    attrs~,
+  ).as_nsattributedstring()
+  defer @Objc2Runtime.keep_alive(slash_str)
+  let (w50, h50, u50) = v.static_text_measure_bracket(slash_str, width=50.0)
+  assert_true(u50 <= 50.0)
+  let br50 = @AppKit.ns_attributed_string_bounding_rect_with_size_options(
+    slash_str,
+    @CoreFoundation.CGSize::new(50.0, 1.0e7),
+    @AppKit.NSStringDrawingOptions::uses_line_fragment_origin(),
+  )
+  assert_true((w50 - br50.size.width).abs() < 1.0e-3)
+  assert_true((h50 - br50.size.height).abs() < 1.0e-3)
+  let (w58, h58, u58) = v.static_text_measure_bracket(slash_str, width=58.0)
+  assert_true(u58 <= 58.0)
+  let br58 = @AppKit.ns_attributed_string_bounding_rect_with_size_options(
+    slash_str,
+    @CoreFoundation.CGSize::new(58.0, 1.0e7),
+    @AppKit.NSStringDrawingOptions::uses_line_fragment_origin(),
+  )
+  assert_true((w58 - br58.size.width).abs() < 1.0e-3)
+  assert_true((h58 - br58.size.height).abs() < 1.0e-3)
+
+  // [P0-1] Em-dash inside next token must invalidate upper bracket safely
+  let dash_str = @Foundation.NSMutableAttributedString::new_with_string_attributes(
+    "alpha word\u{2014}word more",
+    attrs~,
+  ).as_nsattributedstring()
+  defer @Objc2Runtime.keep_alive(dash_str)
+  let (wd, hd, ud) = v.static_text_measure_bracket(dash_str, width=55.0)
+  assert_true(ud <= 55.0)
+  let br_dash = @AppKit.ns_attributed_string_bounding_rect_with_size_options(
+    dash_str,
+    @CoreFoundation.CGSize::new(55.0, 1.0e7),
+    @AppKit.NSStringDrawingOptions::uses_line_fragment_origin(),
+  )
+  assert_true((wd - br_dash.size.width).abs() < 1.0e-3)
+  assert_true((hd - br_dash.size.height).abs() < 1.0e-3)
+
+  // [P1-1] Single-glyph overflow ("MMMM" at 1pt / 5pt) matches boundingRectWithSize and keeps upper <= width
+  let glyph_str = @Foundation.NSMutableAttributedString::new_with_string_attributes(
+    "MMMM",
+    attrs~,
+  ).as_nsattributedstring()
+  defer @Objc2Runtime.keep_alive(glyph_str)
+  for pw in [1.0, 5.0] {
+    let (wg, hg, ug) = v.static_text_measure_bracket(glyph_str, width=pw)
+    assert_true(ug <= pw)
+    let brg = @AppKit.ns_attributed_string_bounding_rect_with_size_options(
+      glyph_str,
+      @CoreFoundation.CGSize::new(pw, 1.0e7),
+      @AppKit.NSStringDrawingOptions::uses_line_fragment_origin(),
+    )
+    assert_true((wg - brg.size.width).abs() < 1.0e-3)
+    assert_true((hg - brg.size.height).abs() < 1.0e-3)
+  }
+
+  // [P1-1] Trailing whitespace overhanging narrow width matches boundingRectWithSize
+  let trail_str = @Foundation.NSMutableAttributedString::new_with_string_attributes(
+    "Hello   world",
+    attrs~,
+  ).as_nsattributedstring()
+  defer @Objc2Runtime.keep_alive(trail_str)
+  for pw in [38.0, 40.0, 45.0] {
+    let (wt, ht, ut) = v.static_text_measure_bracket(trail_str, width=pw)
+    if pw < 41.69 {
+      assert_true(ut <= pw)
+    } else {
+      assert_true(ut > pw)
+    }
+    let brt = @AppKit.ns_attributed_string_bounding_rect_with_size_options(
+      trail_str,
+      @CoreFoundation.CGSize::new(pw, 1.0e7),
+      @AppKit.NSStringDrawingOptions::uses_line_fragment_origin(),
+    )
+    assert_true((wt - brt.size.width).abs() < 1.0e-3)
+    assert_true((ht - brt.size.height).abs() < 1.0e-3)
+  }
+}

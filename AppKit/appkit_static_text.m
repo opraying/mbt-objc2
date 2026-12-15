@@ -243,8 +243,14 @@ static BOOL obc2_attr_is_ct_multiline_eligible(NSAttributedString *attr) {
         ps.lineSpacing != 0.0 ||
         ps.paragraphSpacing != 0.0 ||
         ps.paragraphSpacingBefore != 0.0 ||
-        ps.hyphenationFactor != 0.0) {
+        ps.hyphenationFactor != 0.0 ||
+        ps.allowsDefaultTighteningForTruncation) {
       return NO;
+    }
+    if (@available(macOS 11.0, *)) {
+      if (ps.lineBreakStrategy != NSLineBreakStrategyNone) {
+        return NO;
+      }
     }
   }
   return YES;
@@ -416,12 +422,26 @@ static BOOL obc2_attr_is_ct_multiline_eligible(NSAttributedString *attr) {
               if (ch == ' ') {
                 break;
               }
-              nextEnd++;
               if (ch == '-') {
+                nextEnd++;
+                break;
+              }
+              if (('A' <= ch && ch <= 'Z') ||
+                  ('a' <= ch && ch <= 'z') ||
+                  ('0' <= ch && ch <= '9') ||
+                  ch == '_' ||
+                  ch == '\'' ||
+                  ch == '.' ||
+                  ch == ',' ||
+                  ch == ':' ||
+                  ch == ';') {
+                nextEnd++;
+              } else {
+                canComputeUpper = NO;
                 break;
               }
             }
-            if (nextEnd > nextStart) {
+            if (canComputeUpper && nextEnd > nextStart) {
               CTLineRef merged = CTTypesetterCreateLine(
                   ts, CFRangeMake(start, nextEnd - start));
               if (merged != NULL) {
