@@ -649,7 +649,7 @@ test "Wave7A CGDrawBatch::fill_band_f32_bytes matches CGDrawBatch::fill_band" {
       },
     )
     let u = f.reinterpret_as_uint()
-    ((u >> ((idx % 4) * 8)) & 0xFFU).to_byte()
+    ((u >> (idx % 4 * 8)) & 0xFFU).to_byte()
   })
   let b1 = @CoreGraphics.CGDrawBatch::new()
   b1.fill_band(2.0, 4.0, [4.0, 12.0], [20.0, 24.0], Solid(0.5, 0.25, 0.75, 1.0))
@@ -788,8 +788,8 @@ test "Wave7A2 cg_render_into_iosurface matches cg_render_rgba8_image (full + cop
 
 ///|
 fn wave7a3_render_pair(
-  w : Int,
-  h : Int,
+  w : Int32,
+  h : Int32,
   draw : (@CoreGraphics.CGDrawBatch) -> Unit,
 ) -> (Bytes, Bytes) {
   let render = fn(fast : Bool) {
@@ -873,9 +873,7 @@ test "Wave7A3 FillRect subpixel clips and huge coords match CG" {
       b.restore()
     },
     // Huge finite coordinates clamped before integer cast
-    fn(b) {
-      b.fill_rect(-1.0e20, 2.0, 2.0e20, 6.0, 0.2, 0.8, 0.4, 1.0)
-    },
+    fn(b) { b.fill_rect(-1.0e20, 2.0, 2.0e20, 6.0, 0.2, 0.8, 0.4, 1.0) },
   ]
   for i in 0..<cases.length() {
     let (fast, cg) = wave7a3_render_pair(32, 20, cases[i])
@@ -913,7 +911,7 @@ test "Wave7A3 cg_render_into_iosurface self copy_from and mismatch rejection" {
   assert_true(
     @CoreGraphics.cg_render_into_iosurface(
       surf1,
-      fn(_ctx) {},
+      fn(_ctx) {  },
       clear=true,
       copy_from=Some(surf1),
     ),
@@ -930,14 +928,13 @@ test "Wave7A3 cg_render_into_iosurface self copy_from and mismatch rejection" {
   img1.release()
 
   // Mismatched copy_from fails cleanly without zeroing surf1
-  guard @CoreGraphics.cg_create_bgra8_srgb_iosurface(16, 10)
-    is Some(surf_small) else {
+  guard @CoreGraphics.cg_create_bgra8_srgb_iosurface(16, 10) is Some(surf_small) else {
     fail("surf_small")
   }
   assert_false(
     @CoreGraphics.cg_render_into_iosurface(
       surf1,
-      fn(_ctx) {},
+      fn(_ctx) {  },
       clear=true,
       copy_from=Some(surf_small),
     ),
@@ -953,4 +950,116 @@ test "Wave7A3 cg_render_into_iosurface self copy_from and mismatch rejection" {
   img2.release()
   surf_small.release()
   surf1.release()
+}
+
+///|
+test "Wave8B1 direct stroke_rect and hv_line match CoreGraphics across 1x/2x/clips/translucent/edge cases" {
+  let assert_close = fn(
+    label : String,
+    w : Int32,
+    h : Int32,
+    scale : Double,
+    draw : (@CoreGraphics.CGDrawBatch) -> Unit,
+  ) raise {
+    let render = fn(fast : Bool) {
+      @CoreGraphics.cg_batch_set_fast_paths(fast)
+      let pw = (w.to_double() * scale).round().to_int()
+      let ph = (h.to_double() * scale).round().to_int()
+      let mut px : Bytes = b""
+      guard @CoreGraphics.cg_render_rgba8_image(pw, ph, fn(ctx) {
+          let b = @CoreGraphics.CGDrawBatch::new()
+          b.translate(0.0, ph.to_double())
+          b.scale(scale, -scale)
+          draw(b)
+          ignore(b.replay(ctx))
+          guard ctx.read_rgba8() is Some((_, _, bytes)) else { abort("read") }
+          px = bytes
+        })
+        is Some(img) else {
+        abort("img")
+      }
+      img.release()
+      px
+    }
+    let fast = render(true)
+    let cg = render(false)
+    @CoreGraphics.cg_batch_set_fast_paths(true)
+    assert_eq(fast.length(), cg.length())
+    let mut worst = 0
+    for j in 0..<fast.length() {
+      worst = worst.max((fast[j].to_int() - cg[j].to_int()).abs())
+    }
+    assert_true(worst <= 2, msg="\{label}: worst=\{worst}")
+  }
+
+  // Opaque 1px border at (0.5, 0.5) on 1x and 2x Retina + translucent zero double-blend corners
+  assert_close("stroke_rect_1x_opaque", 80, 48, 1.0, fn(b) {
+    b.fill_rect(0.0, 0.0, 80.0, 48.0, 0.96, 0.97, 0.99, 1.0)
+    b.stroke_rect(0.5, 0.5, 79.0, 47.0, 1.0, 0.80, 0.83, 0.88, 1.0)
+  })
+  assert_close("stroke_rect_2x_retina", 80, 48, 2.0, fn(b) {
+    b.fill_rect(0.0, 0.0, 80.0, 48.0, 0.08, 0.09, 0.12, 1.0)
+    b.stroke_rect(0.5, 0.5, 79.0, 47.0, 1.0, 0.25, 0.28, 0.34, 1.0)
+  })
+  assert_close("stroke_rect_translucent", 64, 40, 2.0, fn(b) {
+    b.fill_rect(0.0, 0.0, 64.0, 40.0, 0.1, 0.2, 0.3, 1.0)
+    b.stroke_rect(6.0, 5.0, 40.0, 24.0, 4.0, 0.9, 0.3, 0.2, 0.55)
+  })
+  assert_close("stroke_rect_fractional_and_thick", 64, 48, 1.0, fn(b) {
+    b.stroke_rect(10.25, 10.75, 22.5, 16.0, 1.5, 0.2, 0.7, 0.9, 0.85)
+    b.stroke_rect(4.0, 6.0, 30.0, 22.0, 6.0, 0.8, 0.5, 0.1, 0.65)
+  })
+  assert_close("stroke_rect_thin_degenerate_and_rounded_zero", 48, 32, 2.0, fn(b) {
+    b.stroke_rect(10.0, 10.0, 2.0, 8.0, 4.0, 0.9, 0.2, 0.5, 0.7)
+    b.stroke_rounded_rect(20.0, 6.0, 18.0, 14.0, 0.0, 0.0, 2.0, 0.2, 0.8, 0.4, 0.9)
+  })
+  assert_close("stroke_rect_subpixel_clip", 48, 32, 1.0, fn(b) {
+    b.save()
+    b.clip_rect(8.6, 6.4, 18.8, 14.2)
+    b.stroke_rect(6.0, 4.0, 26.0, 20.0, 3.0, 0.9, 0.6, 0.1, 0.8)
+    b.restore()
+  })
+  assert_close("stroke_path_dash_then_stroke_rect", 48, 32, 1.0, fn(b) {
+    b.begin_path()
+    b.move_to(4.0, 6.0)
+    b.line_to(40.0, 6.0)
+    b.stroke_path(
+      Solid(0.2, 0.8, 0.9, 1.0),
+      line_width=1.5,
+      cap=Round,
+      join=Round,
+      dash=[3.0, 2.0],
+    )
+    b.stroke_rect(8.0, 12.0, 28.0, 14.0, 1.5, 0.9, 0.4, 0.2, 0.9)
+    b.draw_line(6.0, 26.0, 42.0, 26.0, 2.0, 0.9, 0.9, 0.2, 1.0)
+  })
+
+  // Direct horizontal & vertical lines + diagonal fallback + memset_pattern4 wide fill
+  assert_close("hv_line_1x_2x_translucent", 96, 48, 2.0, fn(b) {
+    b.fill_rect(0.0, 0.0, 96.0, 48.0, 0.05, 0.06, 0.09, 1.0)
+    b.draw_line(4.0, 12.5, 90.0, 12.5, 0.75, 0.35, 0.50, 0.72, 0.18)
+    b.draw_line(18.5, 4.0, 18.5, 44.0, 1.5, 0.92, 0.36, 0.24, 0.85)
+    b.draw_line(10.0, 38.0, 80.0, 42.0, 1.25, 0.22, 0.74, 0.97, 0.75)
+  })
+
+  // Wave 8B-1 Hardening regressions:
+  // 1) Subpixel-clipped semi-transparent stroke_rect right-edge must not double-blend
+  assert_close("stroke_rect_subpixel_right_clip_translucent", 48, 32, 1.0, fn(b) {
+    b.fill_rect(0.0, 0.0, 48.0, 32.0, 0.1, 0.15, 0.2, 1.0)
+    b.save()
+    b.clip_rect(4.2, 4.0, 26.3, 20.0)
+    b.stroke_rect(8.0, 6.0, 22.0, 16.0, 3.0, 0.95, 0.4, 0.2, 0.5)
+    b.restore()
+  })
+
+  // 2) Nearly horizontal (dy=0.5e-6 over dx=500) must fall back to CG (no snapped horizontal line)
+  assert_close("near_horizontal_line_falls_back_to_cg", 520, 24, 1.0, fn(b) {
+    b.fill_rect(0.0, 0.0, 520.0, 24.0, 0.05, 0.06, 0.09, 1.0)
+    b.draw_line(10.0, 10.0, 510.0, 10.0000005, 1.5, 0.9, 0.7, 0.2, 0.9)
+  })
+
+  // 3) Degenerate-hole stroke_rect with huge >1e6 coords falls back cleanly to CG
+  assert_close("degenerate_hole_huge_coords_fallback", 40, 24, 1.0, fn(b) {
+    b.stroke_rect(1.5e6, 2.0, 4.0, 10.0, 8.0, 0.9, 0.3, 0.2, 0.8)
+  })
 }

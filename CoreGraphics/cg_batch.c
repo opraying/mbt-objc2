@@ -358,6 +358,9 @@ typedef struct {
   float alpha[OBJC2_DIRECT_DEPTH];
   double cx0[OBJC2_DIRECT_DEPTH], cy0[OBJC2_DIRECT_DEPTH];
   double cx1[OBJC2_DIRECT_DEPTH], cy1[OBJC2_DIRECT_DEPTH];
+  uint8_t dash_active[OBJC2_DIRECT_DEPTH];
+  uint8_t line_cap[OBJC2_DIRECT_DEPTH];
+  uint8_t line_join[OBJC2_DIRECT_DEPTH];
   int dirty0;             /* depth-0 state changed: the context is no longer pristine */
 } objc2_direct;
 
@@ -420,6 +423,9 @@ static void objc2_direct_save(objc2_direct *d) {
   d->cy0[k + 1] = d->cy0[k];
   d->cx1[k + 1] = d->cx1[k];
   d->cy1[k + 1] = d->cy1[k];
+  d->dash_active[k + 1] = d->dash_active[k];
+  d->line_cap[k + 1] = d->line_cap[k];
+  d->line_join[k + 1] = d->line_join[k];
   d->depth++;
 }
 
@@ -2225,15 +2231,23 @@ static int objc2_direct_fill_rect(const objc2_direct *dir, CGContextRef ctx,
         objc2_direct_px(dir, &noclip, x0, py, ql);
       }
       if (ix1 > ix0) {
+        long run = ix1 - ix0;
         if (can_store) {
           uint32_t *p32 =
               (uint32_t *)(dir->data + (size_t)(dir->h - 1 - py) * dir->bpr) +
               ix0;
-          for (long ci = 0; ci < ix1 - ix0; ci++) {
-            p32[ci] = q32;
+#if defined(__APPLE__)
+          if (run >= 32) {
+            memset_pattern4(p32, &q32, (size_t)run * 4u);
+          } else
+#endif
+          {
+            for (long ci = 0; ci < run; ci++) {
+              p32[ci] = q32;
+            }
           }
         } else {
-          objc2_direct_run(dir, &noclip, ix0, ix1 - ix0, py, q);
+          objc2_direct_run(dir, &noclip, ix0, run, py, q);
         }
       }
       if (ix1 < x1) {
@@ -2262,6 +2276,288 @@ static int objc2_direct_fill_rect(const objc2_direct *dir, CGContextRef ctx,
           qry[ch] = (uint8_t)(cf[ch] * fk + 0.5f);
         }
         objc2_direct_px(dir, &noclip, ix1, py, qry);
+      }
+    }
+  }
+  return 1;
+}
+
+static inline void objc2_direct_solid_span(const objc2_direct *dir,
+                                           const objc2_dclip *noclip, long x,
+                                           long run, long py, int can_store,
+                                           uint32_t q32, const uint8_t q[4]) {
+  if (run <= 0) {
+    return;
+  }
+  if (can_store) {
+    uint32_t *p32 =
+        (uint32_t *)(dir->data + (size_t)(dir->h - 1 - py) * dir->bpr) + x;
+#if defined(__APPLE__)
+    if (run >= 32) {
+      memset_pattern4(p32, &q32, (size_t)run * 4u);
+      return;
+    }
+#endif
+    for (long ci = 0; ci < run; ci++) {
+      p32[ci] = q32;
+    }
+  } else {
+    objc2_direct_run(dir, noclip, x, run, py, q);
+  }
+}
+
+static int objc2_direct_stroke_rect(const objc2_direct *dir, CGContextRef ctx,
+                                    float x, float y, float w, float h, float lw,
+                                    float r, float g, float b, float a) {
+  if (!objc2_direct_ok(dir)) {
+    return 0;
+  }
+  int k = dir->depth;
+  if (dir->dash_active[k] != 0u || dir->line_join[k] != 0u) {
+    return 0;
+  }
+  if (!isfinite(x) || !isfinite(y) || !isfinite(w) || !isfinite(h) ||
+      !isfinite(lw) || !isfinite(r) || !isfinite(g) || !isfinite(b) ||
+      !isfinite(a)) {
+    return 0;
+  }
+  if (lw <= 0.0f || w == 0.0f || h == 0.0f) {
+    return 0;
+  }
+  if (fabsf(x) > 1.0e6f || fabsf(y) > 1.0e6f || fabsf(w) > 1.0e6f ||
+      fabsf(h) > 1.0e6f || lw > 1.0e6f) {
+    return 0;
+  }
+  CGAffineTransform m = CGContextGetCTM(ctx);
+  if (fabs(m.b) > 1.0e-9 || fabs(m.c) > 1.0e-9 || fabs(m.a) <= 1.0e-12 ||
+      fabs(m.d) <= 1.0e-12 || fabs(fabs(m.a) - fabs(m.d)) > 1.0e-6) {
+    return 0;
+  }
+  float ga = dir->alpha[k];
+  float ca = a < 0.0f ? 0.0f : (a > 1.0f ? 1.0f : a);
+  if (ga <= 0.0f || ca <= 0.0f) {
+    return 1;
+  }
+  double cx0 = dir->cx0[k] > 0.0 ? dir->cx0[k] : 0.0;
+  double cx1 = dir->cx1[k] < (double)dir->w ? dir->cx1[k] : (double)dir->w;
+  double cy0 = dir->cy0[k] > 0.0 ? dir->cy0[k] : 0.0;
+  double cy1 = dir->cy1[k] < (double)dir->h ? dir->cy1[k] : (double)dir->h;
+  if (cx1 <= cx0 || cy1 <= cy0) {
+    return 1;
+  }
+  CGRect dr = CGRectStandardize(
+      CGRectApplyAffineTransform(CGRectStandardize(CGRectMake(x, y, w, h)), m));
+  double rx0 = CGRectGetMinX(dr), rx1 = CGRectGetMaxX(dr);
+  double ry0 = CGRectGetMinY(dr), ry1 = CGRectGetMaxY(dr);
+  double hwx = (double)lw * 0.5 * fabs(m.a);
+  double hwy = (double)lw * 0.5 * fabs(m.d);
+  double ox0 = rx0 - hwx, ox1 = rx1 + hwx;
+  double oy0 = ry0 - hwy, oy1 = ry1 + hwy;
+  double hx0 = rx0 + hwx, hx1 = rx1 - hwx;
+  double hy0 = ry0 + hwy, hy1 = ry1 - hwy;
+  if (!isfinite(ox0) || !isfinite(ox1) || !isfinite(oy0) || !isfinite(oy1) ||
+      ox1 - ox0 > 1.0e9 || oy1 - oy0 > 1.0e9) {
+    return 0;
+  }
+  if (ox1 <= cx0 || ox0 >= cx1 || oy1 <= cy0 || oy0 >= cy1) {
+    return 1;
+  }
+  if (hx1 <= hx0 || hy1 <= hy0) {
+    float ux0 = w >= 0.0f ? x : x + w;
+    float uy0 = h >= 0.0f ? y : y + h;
+    return objc2_direct_fill_rect(dir, ctx, ux0 - lw * 0.5f, uy0 - lw * 0.5f,
+                                  fabsf(w) + lw, fabsf(h) + lw, r, g, b, a);
+  }
+  double cox0 = ox0 > cx0 ? ox0 : cx0, cox1 = ox1 < cx1 ? ox1 : cx1;
+  double coy0 = oy0 > cy0 ? oy0 : cy0, coy1 = oy1 < cy1 ? oy1 : cy1;
+  if (cox1 <= cox0 || coy1 <= coy0) {
+    return 1;
+  }
+  double chx0 = hx0 > cx0 ? hx0 : cx0, chx1 = hx1 < cx1 ? hx1 : cx1;
+  double chy0 = hy0 > cy0 ? hy0 : cy0, chy1 = hy1 < cy1 ? hy1 : cy1;
+  long x0 = (long)floor(cox0), x1 = (long)ceil(cox1);
+  long y0 = (long)floor(coy0), y1 = (long)ceil(coy1);
+  if (x0 < 0) x0 = 0;
+  if (x1 > dir->w) x1 = dir->w;
+  if (y0 < 0) y0 = 0;
+  if (y1 > dir->h) y1 = dir->h;
+  if (x1 <= x0 || y1 <= y0) {
+    return 1;
+  }
+  float cr = r < 0.0f ? 0.0f : (r > 1.0f ? 1.0f : r);
+  float cg = g < 0.0f ? 0.0f : (g > 1.0f ? 1.0f : g);
+  float cb = b < 0.0f ? 0.0f : (b > 1.0f ? 1.0f : b);
+  float cf[4] = {
+      (dir->bgra ? cb : cr) * ca * 255.0f,
+      cg * ca * 255.0f,
+      (dir->bgra ? cr : cb) * ca * 255.0f,
+      ca * 255.0f,
+  };
+  uint8_t q[4];
+  for (int ch = 0; ch < 4; ch++) {
+    q[ch] = (uint8_t)(cf[ch] + 0.5f);
+  }
+  uint32_t q32 = 0;
+  memcpy(&q32, q, 4);
+  int can_store = (q[3] == 255u && ga >= 0.999f);
+  objc2_dclip noclip = {x0, x1, y0, y1, -1, -1, -1, -1,
+                        1.0f, 1.0f, 1.0f, 1.0f, ga};
+  float fl = (float)objc2_span_cover((double)x0, (double)(x0 + 1), cox0, cox1);
+  long ix0 = fl < 0.999f ? x0 + 1 : x0;
+  float fr = (x1 - 1 >= ix0)
+                 ? (float)objc2_span_cover((double)(x1 - 1), (double)x1, cox0,
+                                           cox1)
+                 : 1.0f;
+  long ix1 = (x1 - 1 >= ix0 && fr < 0.999f) ? x1 - 1 : x1;
+  uint8_t ql[4], qr[4];
+  for (int ch = 0; ch < 4; ch++) {
+    ql[ch] = (uint8_t)(cf[ch] * fl + 0.5f);
+    qr[ch] = (uint8_t)(cf[ch] * fr + 0.5f);
+  }
+  int has_hole = (chx1 > chx0 && chy1 > chy0);
+  long lx1 = has_hole ? (long)ceil(chx0) : x1;
+  if (lx1 < x0) lx1 = x0;
+  if (lx1 > x1) lx1 = x1;
+  long rx0_i = has_hole ? (long)floor(chx1) : x1;
+  if (rx0_i < lx1) rx0_i = lx1;
+  if (rx0_i > x1) rx0_i = x1;
+  long flx = has_hole ? (long)floor(chx0) : ix1;
+  if (flx < ix0) flx = ix0;
+  if (flx > lx1) flx = lx1;
+  long crx = has_hole ? (long)ceil(chx1) : rx0_i;
+  if (crx < rx0_i) crx = rx0_i;
+  if (crx > x1) crx = x1;
+
+  for (long py = y0; py < y1; py++) {
+    double oy_cov = objc2_span_cover((double)py, (double)(py + 1), coy0, coy1);
+    if (oy_cov <= 0.0) {
+      continue;
+    }
+    double iy_cov =
+        has_hole ? objc2_span_cover((double)py, (double)(py + 1), chy0, chy1)
+                 : 0.0;
+    if (iy_cov <= 0.0) {
+      /* Band 1: top/bottom horizontal bar row with zero inner-hole coverage. */
+      if (oy_cov >= 0.999) {
+        if (ix0 > x0) {
+          objc2_direct_px(dir, &noclip, x0, py, ql);
+        }
+        objc2_direct_solid_span(dir, &noclip, ix0, ix1 - ix0, py, can_store,
+                                q32, q);
+        if (ix1 < x1) {
+          objc2_direct_px(dir, &noclip, ix1, py, qr);
+        }
+      } else {
+        float foy = (float)oy_cov;
+        if (ix0 > x0) {
+          uint8_t qly[4];
+          float fk = foy * fl;
+          for (int ch = 0; ch < 4; ch++) {
+            qly[ch] = (uint8_t)(cf[ch] * fk + 0.5f);
+          }
+          objc2_direct_px(dir, &noclip, x0, py, qly);
+        }
+        if (ix1 > ix0) {
+          uint8_t qy[4];
+          for (int ch = 0; ch < 4; ch++) {
+            qy[ch] = (uint8_t)(cf[ch] * foy + 0.5f);
+          }
+          objc2_direct_run(dir, &noclip, ix0, ix1 - ix0, py, qy);
+        }
+        if (ix1 < x1) {
+          uint8_t qry[4];
+          float fk = foy * fr;
+          for (int ch = 0; ch < 4; ch++) {
+            qry[ch] = (uint8_t)(cf[ch] * fk + 0.5f);
+          }
+          objc2_direct_px(dir, &noclip, ix1, py, qry);
+        }
+      }
+    } else if (oy_cov >= 0.999999 && iy_cov >= 0.999999) {
+      /* Band 3: full vertical side-wall rows, skipping empty interior [lx1, rx0_i). */
+      for (long px = x0; px < ix0 && px < lx1; px++) {
+        double ox_cov = objc2_span_cover((double)px, (double)(px + 1), cox0, cox1);
+        double ix_cov = objc2_span_cover((double)px, (double)(px + 1), chx0, chx1);
+        float cov = (float)(ox_cov - ix_cov);
+        if (cov > 0.0f) {
+          if (cov > 1.0f) cov = 1.0f;
+          uint8_t qp[4];
+          for (int ch = 0; ch < 4; ch++) qp[ch] = (uint8_t)(cf[ch] * cov + 0.5f);
+          objc2_direct_px(dir, &noclip, px, py, qp);
+        }
+      }
+      objc2_direct_solid_span(dir, &noclip, ix0, flx - ix0, py, can_store, q32, q);
+      long edge_l0 = flx > ix0 ? flx : ix0;
+      for (long px = edge_l0; px < lx1; px++) {
+        double ox_cov = objc2_span_cover((double)px, (double)(px + 1), cox0, cox1);
+        double ix_cov = objc2_span_cover((double)px, (double)(px + 1), chx0, chx1);
+        float cov = (float)(ox_cov - ix_cov);
+        if (cov > 0.0f) {
+          if (cov > 1.0f) cov = 1.0f;
+          uint8_t qp[4];
+          for (int ch = 0; ch < 4; ch++) qp[ch] = (uint8_t)(cf[ch] * cov + 0.5f);
+          objc2_direct_px(dir, &noclip, px, py, qp);
+        }
+      }
+      long edge_r1 = crx < x1 ? crx : x1;
+      for (long px = rx0_i; px < edge_r1; px++) {
+        double ox_cov = objc2_span_cover((double)px, (double)(px + 1), cox0, cox1);
+        double ix_cov = objc2_span_cover((double)px, (double)(px + 1), chx0, chx1);
+        float cov = (float)(ox_cov - ix_cov);
+        if (cov > 0.0f) {
+          if (cov > 1.0f) cov = 1.0f;
+          uint8_t qp[4];
+          for (int ch = 0; ch < 4; ch++) qp[ch] = (uint8_t)(cf[ch] * cov + 0.5f);
+          objc2_direct_px(dir, &noclip, px, py, qp);
+        }
+      }
+      objc2_direct_solid_span(dir, &noclip, crx, ix1 - crx, py, can_store, q32, q);
+      long tail_r0 = ix1 > crx ? ix1 : crx;
+      for (long px = tail_r0; px < x1; px++) {
+        double ox_cov = objc2_span_cover((double)px, (double)(px + 1), cox0, cox1);
+        double ix_cov = objc2_span_cover((double)px, (double)(px + 1), chx0, chx1);
+        float cov = (float)(ox_cov - ix_cov);
+        if (cov > 0.0f) {
+          if (cov > 1.0f) cov = 1.0f;
+          uint8_t qp[4];
+          for (int ch = 0; ch < 4; ch++) qp[ch] = (uint8_t)(cf[ch] * cov + 0.5f);
+          objc2_direct_px(dir, &noclip, px, py, qp);
+        }
+      }
+    } else {
+      /* Band 2: transition rows where 0 < iy_cov < 1 (outer edges + middle constant run). */
+      for (long px = x0; px < lx1; px++) {
+        double ox_cov = objc2_span_cover((double)px, (double)(px + 1), cox0, cox1);
+        double ix_cov = objc2_span_cover((double)px, (double)(px + 1), chx0, chx1);
+        float cov = (float)(oy_cov * ox_cov - iy_cov * ix_cov);
+        if (cov > 0.0f) {
+          if (cov > 1.0f) cov = 1.0f;
+          uint8_t qp[4];
+          for (int ch = 0; ch < 4; ch++) qp[ch] = (uint8_t)(cf[ch] * cov + 0.5f);
+          objc2_direct_px(dir, &noclip, px, py, qp);
+        }
+      }
+      if (rx0_i > lx1) {
+        float mid_cov = (float)(oy_cov - iy_cov);
+        if (mid_cov > 0.0f) {
+          if (mid_cov > 1.0f) mid_cov = 1.0f;
+          uint8_t qm[4];
+          for (int ch = 0; ch < 4; ch++) {
+            qm[ch] = (uint8_t)(cf[ch] * mid_cov + 0.5f);
+          }
+          objc2_direct_run(dir, &noclip, lx1, rx0_i - lx1, py, qm);
+        }
+      }
+      for (long px = rx0_i; px < x1; px++) {
+        double ox_cov = objc2_span_cover((double)px, (double)(px + 1), cox0, cox1);
+        double ix_cov = objc2_span_cover((double)px, (double)(px + 1), chx0, chx1);
+        float cov = (float)(oy_cov * ox_cov - iy_cov * ix_cov);
+        if (cov > 0.0f) {
+          if (cov > 1.0f) cov = 1.0f;
+          uint8_t qp[4];
+          for (int ch = 0; ch < 4; ch++) qp[ch] = (uint8_t)(cf[ch] * cov + 0.5f);
+          objc2_direct_px(dir, &noclip, px, py, qp);
+        }
       }
     }
   }
@@ -2532,9 +2828,11 @@ static int32_t objc2_cg_replay_impl(CGContextRef ctx, moonbit_bytes_t commands,
       float b = objc2_cg_read_f32(buf + pos + 28);
       float a = objc2_cg_read_f32(buf + pos + 32);
       pos += 36u;
-      CGContextSetRGBStrokeColor(ctx, r, g, b, a);
-      CGContextSetLineWidth(ctx, (CGFloat)lw);
-      CGContextStrokeRect(ctx, CGRectMake(x, y, w, h));
+      if (!objc2_direct_stroke_rect(&dir, ctx, x, y, w, h, lw, r, g, b, a)) {
+        CGContextSetRGBStrokeColor(ctx, r, g, b, a);
+        CGContextSetLineWidth(ctx, (CGFloat)lw);
+        CGContextStrokeRect(ctx, CGRectMake(x, y, w, h));
+      }
       break;
     }
     case OBJC2_CG_OP_FILL_ROUNDED_RECT: {
@@ -2590,11 +2888,15 @@ static int32_t objc2_cg_replay_impl(CGContextRef ctx, moonbit_bytes_t commands,
       float a = objc2_cg_read_f32(buf + pos + 40);
       pos += 44u;
       if (w > 0.0f && h > 0.0f) {
-        CGContextSetRGBStrokeColor(ctx, r, g, b, a);
-        CGContextSetLineWidth(ctx, (CGFloat)lw);
         if (rx <= 0.0f || ry <= 0.0f) {
-          CGContextStrokeRect(ctx, CGRectMake(x, y, w, h));
+          if (!objc2_direct_stroke_rect(&dir, ctx, x, y, w, h, lw, r, g, b, a)) {
+            CGContextSetRGBStrokeColor(ctx, r, g, b, a);
+            CGContextSetLineWidth(ctx, (CGFloat)lw);
+            CGContextStrokeRect(ctx, CGRectMake(x, y, w, h));
+          }
         } else {
+          CGContextSetRGBStrokeColor(ctx, r, g, b, a);
+          CGContextSetLineWidth(ctx, (CGFloat)lw);
           CGPathRef path = objc2_cg_rounded_rect_path(x, y, w, h, rx, ry);
           if (path != NULL) {
             CGContextBeginPath(ctx);
@@ -2621,6 +2923,25 @@ static int32_t objc2_cg_replay_impl(CGContextRef ctx, moonbit_bytes_t commands,
       float b = objc2_cg_read_f32(buf + pos + 28);
       float a = objc2_cg_read_f32(buf + pos + 32);
       pos += 36u;
+      if (objc2_direct_ok(&dir) && dir.dash_active[dir.depth] == 0u &&
+          dir.line_cap[dir.depth] == 0u && isfinite(x1) && isfinite(y1) &&
+          isfinite(x2) && isfinite(y2) && isfinite(lw) && lw > 0.0f &&
+          fabsf(x1) <= 1.0e6f && fabsf(y1) <= 1.0e6f && fabsf(x2) <= 1.0e6f &&
+          fabsf(y2) <= 1.0e6f && lw <= 1.0e6f) {
+        if (y1 == y2 && x1 != x2) {
+          float lx = x1 < x2 ? x1 : x2;
+          if (objc2_direct_fill_rect(&dir, ctx, lx, y1 - lw * 0.5f,
+                                     fabsf(x2 - x1), lw, r, g, b, a)) {
+            break;
+          }
+        } else if (x1 == x2 && y1 != y2) {
+          float ly = y1 < y2 ? y1 : y2;
+          if (objc2_direct_fill_rect(&dir, ctx, x1 - lw * 0.5f, ly, lw,
+                                     fabsf(y2 - y1), r, g, b, a)) {
+            break;
+          }
+        }
+      }
       CGContextSetRGBStrokeColor(ctx, r, g, b, a);
       CGContextSetLineWidth(ctx, (CGFloat)lw);
       CGContextBeginPath(ctx);
