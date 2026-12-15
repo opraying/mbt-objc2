@@ -3088,6 +3088,8 @@ pub fn adopt_nsmodalsession(NSModalSession) -> NSModalSession?
 
 pub fn app_delegate(on_did_finish_launching? : (@Foundation.NSNotification?) -> Unit, on_will_terminate? : (@Foundation.NSNotification?) -> Unit, should_terminate_after_last_window_closed? : (NSApplication) -> Bool) -> @Foundation.NSObject?
 
+pub fn apply_frames_batch(Int32, FixedArray[UInt64], FixedArray[Double], FixedArray[Int32]) -> Unit
+
 pub fn ci_color_init_with_color(@CoreImage.CIColor, NSColor) -> @CoreImage.CIColor?
 
 pub fn ci_image_draw_at_point_from_rect_operation_fraction(@CoreImage.CIImage, @CoreFoundation.CGPoint, @CoreFoundation.CGRect, NSCompositingOperation, Double) -> Unit

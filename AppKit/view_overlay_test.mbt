@@ -1251,3 +1251,59 @@ test "Wave3E P1-3: Obc2AppKitContainerView::hitTest respects CALayer.zPosition o
   assert_true(second.is_hit_at_window_point(pt))
   assert_false(first.is_hit_at_window_point(pt))
 }
+
+///|
+test "Wave4B: apply_frames_batch updates origin-only and full frames across AppKit NSViews" {
+  let c = @AppKit.NSView::flipped_container()
+  defer @Objc2Runtime.keep_alive(c)
+  c.set_frame(@CoreFoundation.CGRect::new(1.0, 2.0, 40.0, 20.0))
+  let st = @AppKit.NSView::static_text()
+  defer @Objc2Runtime.keep_alive(st)
+  st.set_frame(@CoreFoundation.CGRect::new(0.0, 0.0, 100.0, 24.0))
+  let plain = @AppKit.NSView::new()
+  defer @Objc2Runtime.keep_alive(plain)
+  plain.set_frame(@CoreFoundation.CGRect::new(0.0, 0.0, 10.0, 10.0))
+
+  let ptrs : FixedArray[UInt64] = [
+    c.as_object().raw_ptr().addr().reinterpret_as_uint64(),
+    st.as_object().raw_ptr().addr().reinterpret_as_uint64(),
+    plain.as_object().raw_ptr().addr().reinterpret_as_uint64(),
+  ]
+  let rects : FixedArray[Double] = [
+    15.0, 25.0, 999.0, 999.0, // origin-only: must preserve (100, 24) on st, wait c is idx 0
+     10.0, 20.0, 140.0, 32.0, // full frame on st
+     5.0, 8.0, 64.0, 48.0, // full frame on plain
+  ]
+  let flags : FixedArray[Int32] = [0, 1, 1]
+  @AppKit.apply_frames_batch(3, ptrs, rects, flags)
+
+  let cf = c.frame()
+  assert_eq(cf.origin.x, 15.0)
+  assert_eq(cf.origin.y, 25.0)
+  assert_eq(cf.size.width, 40.0)
+  assert_eq(cf.size.height, 20.0)
+
+  let sf = st.frame()
+  assert_eq(sf.origin.x, 10.0)
+  assert_eq(sf.origin.y, 20.0)
+  assert_eq(sf.size.width, 140.0)
+  assert_eq(sf.size.height, 32.0)
+
+  let pf = plain.frame()
+  assert_eq(pf.origin.x, 5.0)
+  assert_eq(pf.origin.y, 8.0)
+  assert_eq(pf.size.width, 64.0)
+  assert_eq(pf.size.height, 48.0)
+
+  // Origin-only on st & plain as well.
+  let rects2 : FixedArray[Double] = [
+    3.0, 4.0, 0.0, 0.0, 30.0, 40.0, 0.0, 0.0, 12.0, 14.0, 0.0, 0.0,
+  ]
+  let flags2 : FixedArray[Int32] = [0, 0, 0]
+  @AppKit.apply_frames_batch(3, ptrs, rects2, flags2)
+  assert_eq(st.frame().origin.x, 30.0)
+  assert_eq(st.frame().origin.y, 40.0)
+  assert_eq(st.frame().size.width, 140.0)
+  assert_eq(plain.frame().origin.x, 12.0)
+  assert_eq(plain.frame().size.width, 64.0)
+}

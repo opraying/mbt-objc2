@@ -33,6 +33,15 @@ extern "C" fn objc2_appkit_container_set_subclass(
 ) -> Int32 = "objc2_appkit_container_set_subclass"
 
 ///|
+#borrow(view_ptrs, rects, flags)
+extern "C" fn objc2_appkit_apply_frames_batch(
+  count : Int32,
+  view_ptrs : FixedArray[UInt64],
+  rects : FixedArray[Double],
+  flags : FixedArray[Int32],
+) -> Unit = "objc2_appkit_apply_frames_batch"
+
+///|
 /// Return the shared Objective-C `Obc2AppKitContainerView` class object
 /// (useful as superclass when deriving interactive container subclasses).
 pub fn NSView::flipped_container_class() -> @Objc2Runtime.Class {
@@ -81,4 +90,23 @@ pub fn NSView::upgrade_container_subclass(
   cls : @Objc2Runtime.Class,
 ) -> Bool {
   objc2_appkit_container_set_subclass(self.as_object(), cls) != 0
+}
+
+///|
+/// Batch-apply `setFrameOrigin:` (`flags[i] == 0`) or `setFrame:`
+/// (`flags[i] != 0`) across `count` raw `NSView*` pointers in a tight C loop
+/// with cached IMPs for `Obc2AppKitContainerView` and `Obc2AppKitStaticTextView`.
+pub fn apply_frames_batch(
+  count : Int32,
+  view_ptrs : FixedArray[UInt64],
+  rects : FixedArray[Double],
+  flags : FixedArray[Int32],
+) -> Unit {
+  if count <= 0 ||
+    count > view_ptrs.length() ||
+    count > flags.length() ||
+    count * 4 > rects.length() {
+    return
+  }
+  objc2_appkit_apply_frames_batch(count, view_ptrs, rects, flags)
 }

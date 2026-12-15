@@ -27,7 +27,9 @@
 #if TARGET_OS_OSX
 #import <AppKit/AppKit.h>
 #import <QuartzCore/QuartzCore.h>
+#import <objc/message.h>
 #import <objc/runtime.h>
+#include <dispatch/dispatch.h>
 
 @interface NSView (Obc2AppKitContainerLayerDelegate)
 - (void)drawLayer:(CALayer *)layer inContext:(CGContextRef)ctx;
@@ -522,6 +524,72 @@ MOONBIT_FFI_EXPORT int32_t objc2_appkit_container_set_subclass(void *view,
   return [cur isSubclassOfClass:cls] ? 1 : 0;
 }
 
+MOONBIT_FFI_EXPORT void objc2_appkit_apply_frames_batch(
+    int32_t count, const uint64_t *view_ptrs, const double *rects,
+    const int32_t *flags) {
+  if (count <= 0 || view_ptrs == NULL || rects == NULL || flags == NULL) {
+    return;
+  }
+  static Class s_container_cls = Nil;
+  static Class s_static_text_cls = Nil;
+  static SEL s_sel_set_frame = NULL;
+  static SEL s_sel_set_origin = NULL;
+  static void (*s_container_set_frame)(id, SEL, NSRect) = NULL;
+  static void (*s_container_set_origin)(id, SEL, NSPoint) = NULL;
+  static void (*s_static_text_set_frame)(id, SEL, NSRect) = NULL;
+  static void (*s_static_text_set_origin)(id, SEL, NSPoint) = NULL;
+  static dispatch_once_t once;
+  dispatch_once(&once, ^{
+    s_container_cls = [Obc2AppKitContainerView class];
+    s_static_text_cls = objc_lookUpClass("Obc2AppKitStaticTextView");
+    s_sel_set_frame = @selector(setFrame:);
+    s_sel_set_origin = @selector(setFrameOrigin:);
+    s_container_set_frame =
+        (void (*)(id, SEL, NSRect))class_getMethodImplementation(
+            s_container_cls, s_sel_set_frame);
+    s_container_set_origin =
+        (void (*)(id, SEL, NSPoint))class_getMethodImplementation(
+            s_container_cls, s_sel_set_origin);
+    if (s_static_text_cls != Nil) {
+      s_static_text_set_frame =
+          (void (*)(id, SEL, NSRect))class_getMethodImplementation(
+              s_static_text_cls, s_sel_set_frame);
+      s_static_text_set_origin =
+          (void (*)(id, SEL, NSPoint))class_getMethodImplementation(
+              s_static_text_cls, s_sel_set_origin);
+    }
+  });
+  for (int32_t i = 0; i < count; i++) {
+    uint64_t raw = view_ptrs[i];
+    if (raw == 0) {
+      continue;
+    }
+    id v = (id)(uintptr_t)raw;
+    Class cls = object_getClass(v);
+    int32_t off = i * 4;
+    if (flags[i] == 0) {
+      NSPoint origin = NSMakePoint(rects[off], rects[off + 1]);
+      if (cls == s_container_cls && s_container_set_origin != NULL) {
+        s_container_set_origin(v, s_sel_set_origin, origin);
+      } else if (cls == s_static_text_cls && s_static_text_set_origin != NULL) {
+        s_static_text_set_origin(v, s_sel_set_origin, origin);
+      } else {
+        ((void (*)(id, SEL, NSPoint))objc_msgSend)(v, s_sel_set_origin, origin);
+      }
+    } else {
+      NSRect frame = NSMakeRect(rects[off], rects[off + 1], rects[off + 2],
+                                rects[off + 3]);
+      if (cls == s_container_cls && s_container_set_frame != NULL) {
+        s_container_set_frame(v, s_sel_set_frame, frame);
+      } else if (cls == s_static_text_cls && s_static_text_set_frame != NULL) {
+        s_static_text_set_frame(v, s_sel_set_frame, frame);
+      } else {
+        ((void (*)(id, SEL, NSRect))objc_msgSend)(v, s_sel_set_frame, frame);
+      }
+    }
+  }
+}
+
 #else
 
 MOONBIT_FFI_EXPORT void *objc2_appkit_container_view_new(void) {
@@ -544,6 +612,14 @@ MOONBIT_FFI_EXPORT int32_t objc2_appkit_container_set_subclass(void *view,
   (void)view;
   (void)cls_raw;
   return 0;
+}
+MOONBIT_FFI_EXPORT void objc2_appkit_apply_frames_batch(
+    int32_t count, const uint64_t *view_ptrs, const double *rects,
+    const int32_t *flags) {
+  (void)count;
+  (void)view_ptrs;
+  (void)rects;
+  (void)flags;
 }
 
 #endif
