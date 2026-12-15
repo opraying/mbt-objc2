@@ -46,6 +46,10 @@ enum { OBJC2_FAMILY_NEW_ = 1 };
   NSTextAlignment _ctAlign;
   BOOL _ctEligible;
   BOOL _ctLineDirty;
+  NSAttributedString *_measureAttr;
+  double _measureLineHeight;
+  double _measureUnwrappedWidth;
+  BOOL _measureCtEligible;
 }
 @end
 
@@ -238,6 +242,8 @@ static BOOL obc2_attr_is_ct_single_line_eligible(
     CFRelease(_ctLine);
     _ctLine = NULL;
   }
+  [_measureAttr release];
+  _measureAttr = nil;
   [_staticText release];
   [super dealloc];
 }
@@ -259,6 +265,13 @@ static BOOL obc2_attr_is_ct_single_line_eligible(
         _staticText, YES, &_ctLineHeight, &_ctBaselineOffsetFromTop, &_ctAlign);
     _ctLineDirty = _ctEligible;
     dirty = YES;
+    if (text == nil && _measureAttr != nil) {
+      [_measureAttr release];
+      _measureAttr = nil;
+      _measureLineHeight = 0.0;
+      _measureUnwrappedWidth = 0.0;
+      _measureCtEligible = NO;
+    }
   }
   if (!NSEqualRects(rect, _textRect)) {
     _textRect = rect;
@@ -271,6 +284,54 @@ static BOOL obc2_attr_is_ct_single_line_eligible(
   if (dirty) {
     [self setNeedsDisplay:YES];
   }
+}
+
+- (void)objc2MeasureAttr:(NSAttributedString *)text
+                   width:(double)width
+               truncates:(BOOL)truncates
+                     out:(double *)out {
+  out[0] = 0.0;
+  out[1] = 0.0;
+  if (text == nil) {
+    return;
+  }
+  if (text != _measureAttr) {
+    NSAttributedString *old = _measureAttr;
+    _measureAttr = [text retain];
+    [old release];
+    _measureLineHeight = 0.0;
+    _measureUnwrappedWidth = 0.0;
+    _measureCtEligible = NO;
+    double baseOff = 0.0;
+    NSTextAlignment align = NSTextAlignmentNatural;
+    if (obc2_attr_is_ct_single_line_eligible(text, NO, &_measureLineHeight,
+                                              &baseOff, &align)) {
+      _measureCtEligible = YES;
+      CTLineRef fullLine =
+          CTLineCreateWithAttributedString((CFAttributedStringRef)text);
+      if (fullLine != NULL) {
+        _measureUnwrappedWidth =
+            CTLineGetTypographicBounds(fullLine, NULL, NULL, NULL);
+        CFRelease(fullLine);
+      }
+    }
+  }
+  if (_measureCtEligible &&
+      (width <= 0.0 || _measureUnwrappedWidth <= width)) {
+    out[0] = _measureUnwrappedWidth;
+    out[1] = _measureLineHeight;
+    return;
+  }
+  NSStringDrawingOptions opts = NSStringDrawingUsesLineFragmentOrigin;
+  if (truncates) {
+    opts |= NSStringDrawingTruncatesLastVisibleLine;
+  }
+  NSRect r = [text
+      boundingRectWithSize:NSMakeSize(width > 0.0 ? width : 1.0e7, 1.0e7)
+                   options:opts
+                   context:nil];
+  out[0] = r.size.width;
+  out[1] = r.size.height;
 }
 
 - (void)viewDidChangeEffectiveAppearance {
@@ -571,6 +632,35 @@ MOONBIT_FFI_EXPORT void objc2_appkit_static_text_measure(void *attr,
   }
 }
 
+/*
+ * Cached text measurement bound to an Obc2AppKitStaticTextView: reuses a
+ * single CTTypesetter across layout passes for the same NSAttributedString so
+ * unconstrained / single-line-fit probes are O(1) and multi-line wrapping
+ * probes avoid recreating a throwaway CTLine or calling NSCoreTypesetter.
+ */
+MOONBIT_FFI_EXPORT void objc2_appkit_static_text_view_measure(
+    void *view, void *attr, double width, int32_t truncates, double *out) {
+  out[0] = 0.0;
+  out[1] = 0.0;
+  NSView *v = (NSView *)objc2_unwrap(view);
+  if (v == nil || ![v isKindOfClass:[Obc2AppKitStaticTextView class]]) {
+    objc2_appkit_static_text_measure(attr, width, truncates, out);
+    return;
+  }
+  NSAttributedString *text = (NSAttributedString *)objc2_unwrap(attr);
+  if (text == nil) {
+    return;
+  }
+  @try {
+    [(Obc2AppKitStaticTextView *)v objc2MeasureAttr:text
+                                              width:width
+                                          truncates:truncates != 0
+                                                out:out];
+  } @catch (id e) {
+    (void)e;
+  }
+}
+
 #else
 
 MOONBIT_FFI_EXPORT void *objc2_appkit_static_text_view_new(void) {
@@ -590,6 +680,12 @@ MOONBIT_FFI_EXPORT void objc2_appkit_static_text_measure(void *attr,
                                                         int32_t truncates,
                                                         double *out) {
   (void)attr; (void)width; (void)truncates;
+  out[0] = 0.0;
+  out[1] = 0.0;
+}
+MOONBIT_FFI_EXPORT void objc2_appkit_static_text_view_measure(
+    void *view, void *attr, double width, int32_t truncates, double *out) {
+  (void)view; (void)attr; (void)width; (void)truncates;
   out[0] = 0.0;
   out[1] = 0.0;
 }

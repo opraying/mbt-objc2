@@ -46104,6 +46104,7 @@ pub fn NSView::size(Self) -> (Double, Double)
 pub fn NSView::sort_subviews_using_function(Self, @Objc2Runtime.Ptr, context~ : Bytes) -> Unit
 pub fn NSView::static_class() -> @Objc2Runtime.Class?
 pub fn NSView::static_text() -> Self
+pub fn NSView::static_text_measure(Self, @Foundation.NSAttributedString, width? : Double, truncates_last_line? : Bool) -> @CoreFoundation.CGSize
 pub fn NSView::subclass(String) -> @Objc2Runtime.ClassDecl
 pub fn NSView::subclass_anonymous() -> @Objc2Runtime.ClassDecl
 pub fn NSView::subview_list(Self) -> Array[Self]

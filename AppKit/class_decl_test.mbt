@@ -166,3 +166,44 @@ test "Wave3E P1-2: static text Emoji + CJK falls back to TextKit height cleanly"
   assert_true((measured.height - br.size.height).abs() < 1.0e-3)
   assert_true((measured.width - br.size.width).abs() < 1.0e-3)
 }
+
+///|
+test "Wave4C: NSView::static_text_measure caches typesetter and matches single/multi-line" {
+  let font = @AppKit.NSFont::system_font_of_size(13.0)
+  let attrs = @Foundation.NSDictionary::from_objects(
+    [@Foundation.NSString::of("NSFont").as_nsobject()],
+    [font.as_nsobject()],
+  )
+  let text = @Foundation.NSMutableAttributedString::new_with_string_attributes(
+    "The quick brown fox jumps over the lazy dog",
+    attrs~,
+  ).as_nsattributedstring()
+  let v = @AppKit.NSView::static_text()
+  defer @Objc2Runtime.keep_alive(v)
+  defer @Objc2Runtime.keep_alive(text)
+  let u1 = v.static_text_measure(text)
+  let u_ref = @AppKit.static_text_size(text)
+  assert_eq(u1.width, u_ref.width)
+  assert_eq(u1.height, u_ref.height)
+  // Second unconstrained call & wider constrained call hit O(1) cache.
+  let u2 = v.static_text_measure(text)
+  assert_eq(u2.width, u1.width)
+  assert_eq(u2.height, u1.height)
+  let fit = v.static_text_measure(text, width=u1.width + 20.0)
+  assert_eq(fit.width, u1.width)
+  assert_eq(fit.height, u1.height)
+  // Multi-line wrapping via cached CTTypesetter.
+  let wrapped = v.static_text_measure(text, width=u1.width / 3.0)
+  assert_true(wrapped.width > 0.0 && wrapped.width <= u1.width / 3.0 + 0.5)
+  assert_true(wrapped.height >= u1.height * 2.5)
+  // Swapping attributed string invalidates cache cleanly.
+  let text2 = @Foundation.NSMutableAttributedString::new_with_string_attributes(
+    "Short",
+    attrs~,
+  ).as_nsattributedstring()
+  defer @Objc2Runtime.keep_alive(text2)
+  let s2 = v.static_text_measure(text2)
+  let s2_ref = @AppKit.static_text_size(text2)
+  assert_eq(s2.width, s2_ref.width)
+  assert_eq(s2.height, s2_ref.height)
+}
