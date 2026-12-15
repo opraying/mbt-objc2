@@ -207,3 +207,118 @@ test "Wave4C: NSView::static_text_measure caches typesetter and matches single/m
   assert_eq(s2.width, s2_ref.width)
   assert_eq(s2.height, s2_ref.height)
 }
+
+///|
+test "Wave4E: static_text_measure invalidates cache on in-place NSMutableAttributedString mutation" {
+  let font = @AppKit.NSFont::system_font_of_size(13.0)
+  let attrs = @Foundation.NSDictionary::from_objects(
+    [@Foundation.NSString::of("NSFont").as_nsobject()],
+    [font.as_nsobject()],
+  )
+  let ms = @Foundation.NSMutableAttributedString::new_with_string_attributes(
+    "Hi",
+    attrs~,
+  )
+  let suffix = @Foundation.NSMutableAttributedString::new_with_string_attributes(
+    " — extended mutable text",
+    attrs~,
+  ).as_nsattributedstring()
+  let v = @AppKit.NSView::static_text()
+  defer @Objc2Runtime.keep_alive(v)
+  defer @Objc2Runtime.keep_alive(ms)
+  defer @Objc2Runtime.keep_alive(suffix)
+  let w1 = v.static_text_measure(ms.as_nsattributedstring())
+  ms.append_attributed_string(suffix)
+  let w2 = v.static_text_measure(ms.as_nsattributedstring())
+  let ref2 = @AppKit.static_text_size(ms.as_nsattributedstring())
+  assert_true(w2.width > w1.width + 20.0)
+  assert_true((w2.width - ref2.width).abs() < 1.0e-3)
+  assert_true((w2.height - ref2.height).abs() < 1.0e-3)
+}
+
+///|
+test "Wave4E: static_text_measure and static_text_size match trailing whitespace parity" {
+  let font = @AppKit.NSFont::system_font_of_size(13.0)
+  let attrs = @Foundation.NSDictionary::from_objects(
+    [@Foundation.NSString::of("NSFont").as_nsobject()],
+    [font.as_nsobject()],
+  )
+  let plain = @Foundation.NSMutableAttributedString::new_with_string_attributes(
+    "Hello",
+    attrs~,
+  ).as_nsattributedstring()
+  let spaced = @Foundation.NSMutableAttributedString::new_with_string_attributes(
+    "Hello   ",
+    attrs~,
+  ).as_nsattributedstring()
+  let v = @AppKit.NSView::static_text()
+  defer @Objc2Runtime.keep_alive(v)
+  defer @Objc2Runtime.keep_alive(plain)
+  defer @Objc2Runtime.keep_alive(spaced)
+  let s_plain = @AppKit.static_text_size(plain)
+  let s_spaced = @AppKit.static_text_size(spaced)
+  let m_spaced = v.static_text_measure(spaced)
+  let m_constrained = v.static_text_measure(spaced, width=35.0)
+  let br_plain = @AppKit.ns_attributed_string_bounding_rect_with_size_options(
+    plain,
+    @CoreFoundation.CGSize::new(1.0e7, 1.0e7),
+    @AppKit.NSStringDrawingOptions::uses_line_fragment_origin(),
+  )
+  let br_spaced = @AppKit.ns_attributed_string_bounding_rect_with_size_options(
+    spaced,
+    @CoreFoundation.CGSize::new(1.0e7, 1.0e7),
+    @AppKit.NSStringDrawingOptions::uses_line_fragment_origin(),
+  )
+  let br_constrained = @AppKit.ns_attributed_string_bounding_rect_with_size_options(
+    spaced,
+    @CoreFoundation.CGSize::new(35.0, 1.0e7),
+    @AppKit.NSStringDrawingOptions::uses_line_fragment_origin(),
+  )
+  assert_true((s_plain.width - br_plain.size.width).abs() < 1.0e-3)
+  assert_true((s_spaced.width - br_spaced.size.width).abs() < 1.0e-3)
+  assert_true((m_spaced.width - br_spaced.size.width).abs() < 1.0e-3)
+  assert_true((m_spaced.height - br_spaced.size.height).abs() < 1.0e-3)
+  assert_true((m_constrained.width - br_constrained.size.width).abs() < 1.0e-3)
+  assert_true(
+    (m_constrained.height - br_constrained.size.height).abs() < 1.0e-3,
+  )
+}
+
+///|
+test "Wave4E: apply_frames_batch guards NaN/Inf, negative sizes, and count bounds" {
+  let v = @AppKit.NSView::flipped_container()
+  defer @Objc2Runtime.keep_alive(v)
+  v.set_frame(@CoreFoundation.CGRect::new(10.0, 20.0, 50.0, 40.0))
+  let ptr = v.as_object().raw_ptr().addr().reinterpret_as_uint64()
+  let ptrs : FixedArray[UInt64] = [ptr]
+  let flags_origin : FixedArray[Int32] = [0]
+  let flags_frame : FixedArray[Int32] = [1]
+  let nan = 0.0 / 0.0
+  let inf = 1.0 / 0.0
+  // Non-finite origins & frames are skipped cleanly.
+  @AppKit.apply_frames_batch(1, ptrs, [nan, 5.0, 0.0, 0.0], flags_origin)
+  @AppKit.apply_frames_batch(1, ptrs, [5.0, inf, 50.0, 40.0], flags_frame)
+  @AppKit.apply_frames_batch(1, ptrs, [5.0, 6.0, nan, 40.0], flags_frame)
+  let f1 = v.frame()
+  assert_eq(f1.origin.x, 10.0)
+  assert_eq(f1.origin.y, 20.0)
+  assert_eq(f1.size.width, 50.0)
+  assert_eq(f1.size.height, 40.0)
+  // Overflow count is rejected safely.
+  @AppKit.apply_frames_batch(
+    0x7fffffff,
+    ptrs,
+    [1.0, 2.0, 3.0, 4.0],
+    flags_frame,
+  )
+  let f2 = v.frame()
+  assert_eq(f2.origin.x, 10.0)
+  assert_eq(f2.size.width, 50.0)
+  // Negative sizes clamp to 0.0 without NSInvalidArgumentException.
+  @AppKit.apply_frames_batch(1, ptrs, [3.0, 4.0, -5.0, -10.0], flags_frame)
+  let f3 = v.frame()
+  assert_eq(f3.origin.x, 3.0)
+  assert_eq(f3.origin.y, 4.0)
+  assert_eq(f3.size.width, 0.0)
+  assert_eq(f3.size.height, 0.0)
+}

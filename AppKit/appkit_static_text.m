@@ -265,13 +265,17 @@ static BOOL obc2_attr_is_ct_single_line_eligible(
         _staticText, YES, &_ctLineHeight, &_ctBaselineOffsetFromTop, &_ctAlign);
     _ctLineDirty = _ctEligible;
     dirty = YES;
-    if (text == nil && _measureAttr != nil) {
-      [_measureAttr release];
-      _measureAttr = nil;
-      _measureLineHeight = 0.0;
-      _measureUnwrappedWidth = 0.0;
-      _measureCtEligible = NO;
-    }
+  }
+  if (_measureAttr != nil &&
+      (text == nil ||
+       (text != _measureAttr &&
+        !([text isKindOfClass:[NSMutableAttributedString class]] &&
+          [text isEqualToAttributedString:_measureAttr])))) {
+    [_measureAttr release];
+    _measureAttr = nil;
+    _measureLineHeight = 0.0;
+    _measureUnwrappedWidth = 0.0;
+    _measureCtEligible = NO;
   }
   if (!NSEqualRects(rect, _textRect)) {
     _textRect = rect;
@@ -295,9 +299,13 @@ static BOOL obc2_attr_is_ct_single_line_eligible(
   if (text == nil) {
     return;
   }
-  if (text != _measureAttr) {
+  BOOL isMutable = [text isKindOfClass:[NSMutableAttributedString class]];
+  BOOL cacheHit = isMutable
+      ? (_measureAttr != nil && [text isEqualToAttributedString:_measureAttr])
+      : (text == _measureAttr);
+  if (!cacheHit) {
     NSAttributedString *old = _measureAttr;
-    _measureAttr = [text retain];
+    _measureAttr = isMutable ? [text copy] : [text retain];
     [old release];
     _measureLineHeight = 0.0;
     _measureUnwrappedWidth = 0.0;
@@ -610,9 +618,9 @@ MOONBIT_FFI_EXPORT void objc2_appkit_static_text_measure(void *attr,
                                               &align)) {
       CTLineRef line =
           CTLineCreateWithAttributedString((CFAttributedStringRef)text);
-      double cw =
-          line != NULL ? CTLineGetTypographicBounds(line, NULL, NULL, NULL) : 0.0;
+      double cw = 0.0;
       if (line != NULL) {
+        cw = CTLineGetTypographicBounds(line, NULL, NULL, NULL);
         CFRelease(line);
       }
       if (width <= 0.0 || cw <= width) {
@@ -633,10 +641,10 @@ MOONBIT_FFI_EXPORT void objc2_appkit_static_text_measure(void *attr,
 }
 
 /*
- * Cached text measurement bound to an Obc2AppKitStaticTextView: reuses a
- * single CTTypesetter across layout passes for the same NSAttributedString so
- * unconstrained / single-line-fit probes are O(1) and multi-line wrapping
- * probes avoid recreating a throwaway CTLine or calling NSCoreTypesetter.
+ * Cached text measurement bound to an Obc2AppKitStaticTextView: caches the
+ * attributed string's single-line CTLine unwrapped width and line height so
+ * unconstrained / single-line-fit probes are O(1), falling back to TextKit
+ * boundingRectWithSize: for wrapped or complex text.
  */
 MOONBIT_FFI_EXPORT void objc2_appkit_static_text_view_measure(
     void *view, void *attr, double width, int32_t truncates, double *out) {

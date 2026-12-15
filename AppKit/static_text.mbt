@@ -119,10 +119,11 @@ pub fn static_text_size(
 }
 
 ///|
-/// Layout size of `text` using a per-view cached CoreText typesetter on `self`
-/// (`NSView::static_text`), avoiding repeated line/typesetter construction across
-/// layout passes with the same attributed string. Falls back to
-/// `static_text_size` if `self` is not a static text view.
+/// Layout size of `text` using per-view cached single-line `CTLine` width/height
+/// measurement on `self` (`NSView::static_text`), avoiding repeated measurement
+/// across layout passes when the attributed string fits on one line, and falling
+/// back to TextKit `boundingRectWithSize:` for wrapped or complex text (and to
+/// `static_text_size` if `self` is not a static text view).
 pub fn NSView::static_text_measure(
   self : NSView,
   text : @Foundation.NSAttributedString,

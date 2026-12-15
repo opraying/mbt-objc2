@@ -566,9 +566,14 @@ MOONBIT_FFI_EXPORT void objc2_appkit_apply_frames_batch(
     }
     id v = (id)(uintptr_t)raw;
     Class cls = object_getClass(v);
-    int32_t off = i * 4;
+    size_t off = (size_t)i * 4U;
     if (flags[i] == 0) {
-      NSPoint origin = NSMakePoint(rects[off], rects[off + 1]);
+      double x = rects[off];
+      double y = rects[off + 1];
+      if (!isfinite(x) || !isfinite(y)) {
+        continue;
+      }
+      NSPoint origin = NSMakePoint(x, y);
       if (cls == s_container_cls && s_container_set_origin != NULL) {
         s_container_set_origin(v, s_sel_set_origin, origin);
       } else if (cls == s_static_text_cls && s_static_text_set_origin != NULL) {
@@ -577,8 +582,20 @@ MOONBIT_FFI_EXPORT void objc2_appkit_apply_frames_batch(
         ((void (*)(id, SEL, NSPoint))objc_msgSend)(v, s_sel_set_origin, origin);
       }
     } else {
-      NSRect frame = NSMakeRect(rects[off], rects[off + 1], rects[off + 2],
-                                rects[off + 3]);
+      double x = rects[off];
+      double y = rects[off + 1];
+      double w = rects[off + 2];
+      double h = rects[off + 3];
+      if (!isfinite(x) || !isfinite(y) || !isfinite(w) || !isfinite(h)) {
+        continue;
+      }
+      if (w < 0.0) {
+        w = 0.0;
+      }
+      if (h < 0.0) {
+        h = 0.0;
+      }
+      NSRect frame = NSMakeRect(x, y, w, h);
       if (cls == s_container_cls && s_container_set_frame != NULL) {
         s_container_set_frame(v, s_sel_set_frame, frame);
       } else if (cls == s_static_text_cls && s_static_text_set_frame != NULL) {

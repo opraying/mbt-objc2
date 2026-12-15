@@ -105,7 +105,7 @@ pub fn apply_frames_batch(
   if count <= 0 ||
     count > view_ptrs.length() ||
     count > flags.length() ||
-    count * 4 > rects.length() {
+    count > rects.length() / 4 {
     return
   }
   objc2_appkit_apply_frames_batch(count, view_ptrs, rects, flags)
