@@ -50,6 +50,7 @@ enum { OBJC2_FAMILY_NEW_ = 1 };
   double _measureLineHeight;
   double _measureUnwrappedWidth;
   BOOL _measureCtEligible;
+  BOOL _measureCtMultilineEligible;
 }
 @end
 
@@ -223,6 +224,32 @@ static BOOL obc2_attr_is_ct_single_line_eligible(
   return YES;
 }
 
+static BOOL obc2_attr_is_ct_multiline_eligible(NSAttributedString *attr) {
+  if (attr == nil) {
+    return NO;
+  }
+  NSString *str = [attr string];
+  NSUInteger len = [str length];
+  for (NSUInteger i = 0; i < len; i++) {
+    unichar ch = [str characterAtIndex:i];
+    if (ch == '\t' || ch == 0x00AD) {
+      return NO;
+    }
+  }
+  NSParagraphStyle *ps =
+      [attr attribute:NSParagraphStyleAttributeName atIndex:0 effectiveRange:NULL];
+  if (ps != nil) {
+    if (ps.lineBreakMode != NSLineBreakByWordWrapping ||
+        ps.lineSpacing != 0.0 ||
+        ps.paragraphSpacing != 0.0 ||
+        ps.paragraphSpacingBefore != 0.0 ||
+        ps.hyphenationFactor != 0.0) {
+      return NO;
+    }
+  }
+  return YES;
+}
+
 @implementation Obc2AppKitStaticTextView
 
 - (BOOL)isFlipped {
@@ -276,6 +303,7 @@ static BOOL obc2_attr_is_ct_single_line_eligible(
     _measureLineHeight = 0.0;
     _measureUnwrappedWidth = 0.0;
     _measureCtEligible = NO;
+    _measureCtMultilineEligible = NO;
   }
   if (!NSEqualRects(rect, _textRect)) {
     _textRect = rect;
@@ -293,9 +321,13 @@ static BOOL obc2_attr_is_ct_single_line_eligible(
 - (void)objc2MeasureAttr:(NSAttributedString *)text
                    width:(double)width
                truncates:(BOOL)truncates
-                     out:(double *)out {
+                     out:(double *)out
+                outUpper:(double *)outUpper {
   out[0] = 0.0;
   out[1] = 0.0;
+  if (outUpper != NULL) {
+    *outUpper = width > 0.0 ? width : 0.0;
+  }
   if (text == nil) {
     return;
   }
@@ -310,6 +342,7 @@ static BOOL obc2_attr_is_ct_single_line_eligible(
     _measureLineHeight = 0.0;
     _measureUnwrappedWidth = 0.0;
     _measureCtEligible = NO;
+    _measureCtMultilineEligible = NO;
     double baseOff = 0.0;
     NSTextAlignment align = NSTextAlignmentNatural;
     if (obc2_attr_is_ct_single_line_eligible(text, NO, &_measureLineHeight,
@@ -322,13 +355,108 @@ static BOOL obc2_attr_is_ct_single_line_eligible(
             CTLineGetTypographicBounds(fullLine, NULL, NULL, NULL);
         CFRelease(fullLine);
       }
+      _measureCtMultilineEligible = obc2_attr_is_ct_multiline_eligible(text);
     }
   }
   if (_measureCtEligible &&
       (width <= 0.0 || _measureUnwrappedWidth <= width)) {
     out[0] = _measureUnwrappedWidth;
     out[1] = _measureLineHeight;
+    if (outUpper != NULL) {
+      *outUpper = 1.0e9;
+    }
     return;
+  }
+  if (_measureCtMultilineEligible && width > 0.0 &&
+      width < _measureUnwrappedWidth && !truncates) {
+    CTTypesetterRef ts =
+        CTTypesetterCreateWithAttributedString((CFAttributedStringRef)text);
+    if (ts != NULL) {
+      NSString *str = [text string];
+      CFIndex len = (CFIndex)[str length];
+      CFIndex start = 0;
+      double maxW = 0.0;
+      double maxRaw = 0.0;
+      double minMergeW = 1.0e9;
+      BOOL canComputeUpper = (outUpper != NULL);
+      NSInteger lines = 0;
+      BOOL ok = YES;
+      while (start < len) {
+        CFIndex cnt = CTTypesetterSuggestLineBreak(ts, start, width);
+        if (cnt <= 0) {
+          ok = NO;
+          break;
+        }
+        CTLineRef ln = CTTypesetterCreateLine(ts, CFRangeMake(start, cnt));
+        double raw =
+            ln != NULL ? CTLineGetTypographicBounds(ln, NULL, NULL, NULL) : 0.0;
+        if (ln != NULL) {
+          CFRelease(ln);
+        }
+        if (raw > maxRaw) {
+          maxRaw = raw;
+        }
+        double lw = raw > width ? width : raw;
+        if (lw > maxW) {
+          maxW = lw;
+        }
+        if (canComputeUpper && start + cnt < len) {
+          unichar lastCh = [str characterAtIndex:(NSUInteger)(start + cnt - 1)];
+          if (lastCh != ' ') {
+            canComputeUpper = NO;
+          } else {
+            CFIndex nextStart = start + cnt;
+            while (nextStart < len &&
+                   [str characterAtIndex:(NSUInteger)nextStart] == ' ') {
+              nextStart++;
+            }
+            CFIndex nextEnd = nextStart;
+            while (nextEnd < len) {
+              unichar ch = [str characterAtIndex:(NSUInteger)nextEnd];
+              if (ch == ' ') {
+                break;
+              }
+              nextEnd++;
+              if (ch == '-') {
+                break;
+              }
+            }
+            if (nextEnd > nextStart) {
+              CTLineRef merged = CTTypesetterCreateLine(
+                  ts, CFRangeMake(start, nextEnd - start));
+              if (merged != NULL) {
+                double mRaw =
+                    CTLineGetTypographicBounds(merged, NULL, NULL, NULL);
+                double mTrail = CTLineGetTrailingWhitespaceWidth(merged);
+                double mw = mRaw - mTrail;
+                if (mw > 0.0 && mw < minMergeW) {
+                  minMergeW = mw;
+                }
+                CFRelease(merged);
+              } else {
+                canComputeUpper = NO;
+              }
+            } else {
+              canComputeUpper = NO;
+            }
+          }
+        }
+        start += cnt;
+        lines++;
+      }
+      CFRelease(ts);
+      if (ok && lines > 0) {
+        out[0] = maxW;
+        out[1] = (double)lines * _measureLineHeight;
+        if (outUpper != NULL) {
+          *outUpper = (canComputeUpper && maxRaw <= width &&
+                       minMergeW > width && minMergeW < 1.0e8)
+                          ? minMergeW
+                          : width;
+        }
+        return;
+      }
+    }
   }
   NSStringDrawingOptions opts = NSStringDrawingUsesLineFragmentOrigin;
   if (truncates) {
@@ -340,6 +468,13 @@ static BOOL obc2_attr_is_ct_single_line_eligible(
                    context:nil];
   out[0] = r.size.width;
   out[1] = r.size.height;
+}
+
+- (void)objc2MeasureAttr:(NSAttributedString *)text
+                   width:(double)width
+               truncates:(BOOL)truncates
+                     out:(double *)out {
+  [self objc2MeasureAttr:text width:width truncates:truncates out:out outUpper:NULL];
 }
 
 - (void)viewDidChangeEffectiveAppearance {
@@ -643,8 +778,9 @@ MOONBIT_FFI_EXPORT void objc2_appkit_static_text_measure(void *attr,
 /*
  * Cached text measurement bound to an Obc2AppKitStaticTextView: caches the
  * attributed string's single-line CTLine unwrapped width and line height so
- * unconstrained / single-line-fit probes are O(1), falling back to TextKit
- * boundingRectWithSize: for wrapped or complex text.
+ * unconstrained / single-line-fit probes are O(1), steps multi-line eligible
+ * word-wrapping paragraphs via a temporary CTTypesetter (immediately released),
+ * and falls back to TextKit boundingRectWithSize: for truncating / complex text.
  */
 MOONBIT_FFI_EXPORT void objc2_appkit_static_text_view_measure(
     void *view, void *attr, double width, int32_t truncates, double *out) {
@@ -663,7 +799,39 @@ MOONBIT_FFI_EXPORT void objc2_appkit_static_text_view_measure(
     [(Obc2AppKitStaticTextView *)v objc2MeasureAttr:text
                                               width:width
                                           truncates:truncates != 0
-                                                out:out];
+                                                out:out
+                                           outUpper:NULL];
+  } @catch (id e) {
+    (void)e;
+  }
+}
+
+/*
+ * Two-sided measurement returning out[0]=width, out[1]=height, out[2]=upper
+ * merge threshold width (where [width, upper) produces identical line breaks).
+ */
+MOONBIT_FFI_EXPORT void objc2_appkit_static_text_view_measure_bracket(
+    void *view, void *attr, double width, int32_t truncates, double *out) {
+  out[0] = 0.0;
+  out[1] = 0.0;
+  out[2] = width > 0.0 ? width : 0.0;
+  NSView *v = (NSView *)objc2_unwrap(view);
+  if (v == nil || ![v isKindOfClass:[Obc2AppKitStaticTextView class]]) {
+    objc2_appkit_static_text_measure(attr, width, truncates, out);
+    return;
+  }
+  NSAttributedString *text = (NSAttributedString *)objc2_unwrap(attr);
+  if (text == nil) {
+    return;
+  }
+  @try {
+    double upper = width > 0.0 ? width : 0.0;
+    [(Obc2AppKitStaticTextView *)v objc2MeasureAttr:text
+                                              width:width
+                                          truncates:truncates != 0
+                                                out:out
+                                           outUpper:&upper];
+    out[2] = upper;
   } @catch (id e) {
     (void)e;
   }
@@ -696,6 +864,13 @@ MOONBIT_FFI_EXPORT void objc2_appkit_static_text_view_measure(
   (void)view; (void)attr; (void)width; (void)truncates;
   out[0] = 0.0;
   out[1] = 0.0;
+}
+MOONBIT_FFI_EXPORT void objc2_appkit_static_text_view_measure_bracket(
+    void *view, void *attr, double width, int32_t truncates, double *out) {
+  (void)view; (void)attr; (void)width; (void)truncates;
+  out[0] = 0.0;
+  out[1] = 0.0;
+  out[2] = 0.0;
 }
 
 #endif

@@ -48,6 +48,16 @@ extern "C" fn objc2_appkit_static_text_view_measure(
 ) -> Unit = "objc2_appkit_static_text_view_measure"
 
 ///|
+#borrow(view, attr, out)
+extern "C" fn objc2_appkit_static_text_view_measure_bracket(
+  view : @Objc2Runtime.Object,
+  attr : @Objc2Runtime.Object,
+  width : Double,
+  truncates : Int32,
+  out : FixedArray[Double],
+) -> Unit = "objc2_appkit_static_text_view_measure_bracket"
+
+///|
 /// A new top-left-origin (`isFlipped`) display-only text view with no text.
 /// It is not opaque, never moves the window on mouse-down, and reports the
 /// static-text accessibility role with the string as its value.
@@ -120,10 +130,10 @@ pub fn static_text_size(
 
 ///|
 /// Layout size of `text` using per-view cached single-line `CTLine` width/height
-/// measurement on `self` (`NSView::static_text`), avoiding repeated measurement
-/// across layout passes when the attributed string fits on one line, and falling
-/// back to TextKit `boundingRectWithSize:` for wrapped or complex text (and to
-/// `static_text_size` if `self` is not a static text view).
+/// measurement on `self` (`NSView::static_text`), temporary `CTTypesetter`
+/// line stepping for eligible word-wrapped paragraphs, and TextKit
+/// `boundingRectWithSize:` fallback for truncating or complex text. Falls back
+/// to `static_text_size` if `self` is not a static text view.
 pub fn NSView::static_text_measure(
   self : NSView,
   text : @Foundation.NSAttributedString,
@@ -143,4 +153,31 @@ pub fn NSView::static_text_measure(
     out,
   )
   @CoreFoundation.CGSize::new(out[0], out[1])
+}
+
+///|
+/// Two-sided measurement returning `(width, height, upper_bound)`, where
+/// `upper_bound` is a conservative exclusive upper width at which the next word
+/// from the following line could merge onto its preceding line (matching
+/// `static_text_measure` when wrapped line breaks stay invariant).
+pub fn NSView::static_text_measure_bracket(
+  self : NSView,
+  text : @Foundation.NSAttributedString,
+  width? : Double,
+  truncates_last_line~ : Bool = false,
+) -> (Double, Double, Double) {
+  let w = width.unwrap_or(0.0)
+  let out : FixedArray[Double] = [0.0, 0.0, if w > 0.0 { w } else { 0.0 }]
+  objc2_appkit_static_text_view_measure_bracket(
+    self.as_object(),
+    text.as_object(),
+    w,
+    if truncates_last_line {
+      1
+    } else {
+      0
+    },
+    out,
+  )
+  (out[0], out[1], out[2])
 }

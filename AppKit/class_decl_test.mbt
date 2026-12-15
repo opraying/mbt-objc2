@@ -322,3 +322,83 @@ test "Wave4E: apply_frames_batch guards NaN/Inf, negative sizes, and count bound
   assert_eq(f3.size.width, 0.0)
   assert_eq(f3.size.height, 0.0)
 }
+
+///|
+test "Wave5A: multi-line CTTypesetter matches boundingRectWithSize across widths and line heights" {
+  let font = @AppKit.NSFont::system_font_of_size(13.0)
+  let ps = @AppKit.NSMutableParagraphStyle::alloc().init()
+  ps.set_line_break_mode(@AppKit.NSLineBreakMode::by_word_wrapping())
+  ps.set_minimum_line_height(20.0)
+  ps.set_maximum_line_height(20.0)
+  let attrs_default = @Foundation.NSDictionary::from_objects(
+    [@Foundation.NSString::of("NSFont").as_nsobject()],
+    [font.as_nsobject()],
+  )
+  let attrs_lh = @Foundation.NSDictionary::from_objects(
+    [
+      @Foundation.NSString::of("NSFont").as_nsobject(),
+      @Foundation.NSString::of("NSParagraphStyle").as_nsobject(),
+    ],
+    [font.as_nsobject(), ps.as_nsobject()],
+  )
+  let sample = "OKLCH perceptual color space ensures uniform lightness steps across all chroma levels and hue angles."
+  let v = @AppKit.NSView::static_text()
+  defer @Objc2Runtime.keep_alive(v)
+  for attrs in [attrs_default, attrs_lh] {
+    let text = @Foundation.NSMutableAttributedString::new_with_string_attributes(
+      sample,
+      attrs~,
+    ).as_nsattributedstring()
+    defer @Objc2Runtime.keep_alive(text)
+    for w in [80.0, 120.0, 180.0, 240.0] {
+      let m = v.static_text_measure(text, width=w)
+      let br = @AppKit.ns_attributed_string_bounding_rect_with_size_options(
+        text,
+        @CoreFoundation.CGSize::new(w, 1.0e7),
+        @AppKit.NSStringDrawingOptions::uses_line_fragment_origin(),
+      )
+      assert_true((m.width - br.size.width).abs() < 1.0e-3)
+      assert_true((m.height - br.size.height).abs() < 1.0e-3)
+    }
+  }
+}
+
+///|
+test "Wave5A: static_text_measure_bracket returns sound two-sided [w, upper) invariant" {
+  let font = @AppKit.NSFont::system_font_of_size(13.0)
+  let attrs = @Foundation.NSDictionary::from_objects(
+    [@Foundation.NSString::of("NSFont").as_nsobject()],
+    [font.as_nsobject()],
+  )
+  let text = @Foundation.NSMutableAttributedString::new_with_string_attributes(
+    "The quick brown fox jumps over the lazy dog in a crisp layout.",
+    attrs~,
+  ).as_nsattributedstring()
+  let v = @AppKit.NSView::static_text()
+  defer @Objc2Runtime.keep_alive(v)
+  defer @Objc2Runtime.keep_alive(text)
+  let (w, h, upper) = v.static_text_measure_bracket(text, width=180.0)
+  assert_true(upper > 180.0)
+  // Every width inside [w, upper - 0.5] keeps exact same wrapped box.
+  for probe in [w, (w + 180.0) * 0.5, 180.0, upper - 0.5] {
+    if probe >= w {
+      let br = @AppKit.ns_attributed_string_bounding_rect_with_size_options(
+        text,
+        @CoreFoundation.CGSize::new(probe, 1.0e7),
+        @AppKit.NSStringDrawingOptions::uses_line_fragment_origin(),
+      )
+      assert_true((w - br.size.width).abs() < 1.0e-3)
+      assert_true((h - br.size.height).abs() < 1.0e-3)
+    }
+  }
+  // Above `upper + 1.0`, the next word merges and changes width or line count.
+  let br_above = @AppKit.ns_attributed_string_bounding_rect_with_size_options(
+    text,
+    @CoreFoundation.CGSize::new(upper + 1.0, 1.0e7),
+    @AppKit.NSStringDrawingOptions::uses_line_fragment_origin(),
+  )
+  assert_true(
+    (br_above.size.width - w).abs() > 0.5 ||
+    (br_above.size.height - h).abs() > 0.5,
+  )
+}
