@@ -501,3 +501,456 @@ test "cg_render_rgba8_image starts from a base image of the same size" {
   next.release()
   other.release()
 }
+
+///|
+test "Wave7A cg_render_bgra8_image matches cg_render_rgba8_image across direct and fallback ops" {
+  let w = 64
+  let h = 48
+  let build_batch = fn() {
+    let b = @CoreGraphics.CGDrawBatch::new()
+    b.save()
+    b.translate(0.0, h.to_double())
+    b.scale(1.0, -1.0)
+    // Opaque, translucent, fractional-edge, and sub-1px direct fill_rect + clear_rect
+    b.fill_rect(2.0, 2.0, 20.0, 12.0, 0.9, 0.2, 0.1, 1.0)
+    b.fill_rect(10.25, 4.5, 16.5, 8.25, 0.1, 0.8, 0.3, 0.6)
+    b.fill_rect(40.2, 5.2, 0.6, 4.0, 0.2, 0.4, 0.9, 0.8)
+    b.clear_rect(4.0, 4.0, 6.0, 4.0)
+    // Unclipped (direct) fill_band with x-varying gradient + round stroke
+    let tops : Array[Double] = [18.0, 16.0, 22.0, 19.0, 24.0, 20.0]
+    let bots : Array[Double] = [34.0, 34.0, 34.0, 34.0, 34.0, 34.0]
+    b.fill_band(
+      4.0,
+      4.0,
+      tops,
+      bots,
+      Linear(4.0, 16.0, 24.0, 34.0, [
+        (0.0, 0.9, 0.3, 0.1, 0.8),
+        (1.0, 0.1, 0.5, 0.95, 0.6),
+      ]),
+    )
+    b.begin_path()
+    b.move_to(4.0, 18.0)
+    b.line_to(12.0, 22.0)
+    b.line_to(24.0, 20.0)
+    b.stroke_path(
+      Solid(0.95, 0.4, 0.15, 0.9),
+      line_width=2.5,
+      cap=Round,
+      join=Round,
+    )
+    // Rounded clip disables direct writes -> tests CGImageCreate tile fallback on BGRA8
+    b.save()
+    b.clip_rounded_rect(30.0, 14.0, 30.0, 28.0, 4.0, 4.0)
+    b.fill_band(
+      30.0,
+      4.0,
+      tops,
+      bots,
+      Linear(30.0, 16.0, 56.0, 34.0, [
+        (0.0, 0.2, 0.9, 0.4, 0.85),
+        (1.0, 0.9, 0.2, 0.7, 0.7),
+      ]),
+    )
+    b.begin_path()
+    b.move_to(32.0, 20.0)
+    b.line_to(56.0, 28.0)
+    b.stroke_path(
+      Solid(0.1, 0.75, 0.9, 1.0),
+      line_width=2.0,
+      cap=Round,
+      join=Round,
+    )
+    b.restore()
+    b.restore()
+    b
+  }
+  guard @CoreGraphics.cg_render_rgba8_image(w, h, fn(ctx) {
+      let b = build_batch()
+      ignore(b.replay(ctx))
+    })
+    is Some(rgba_img) else {
+    fail("rgba_img")
+  }
+  guard @CoreGraphics.cg_render_bgra8_image(w, h, fn(ctx) {
+      let b = build_batch()
+      ignore(b.replay(ctx))
+    })
+    is Some(bgra_img) else {
+    fail("bgra_img")
+  }
+  guard (
+      rgba_img.raw().to_rgba_bytes(premultiplied=true),
+      bgra_img.raw().to_rgba_bytes(premultiplied=true),
+    )
+    is (Some((_, _, p_rgba)), Some((_, _, p_bgra))) else {
+    fail("readback")
+  }
+  let mut worst = 0
+  let mut non_zero = 0
+  for i in 0..<p_rgba.length() {
+    let d = (p_rgba[i].to_int() - p_bgra[i].to_int()).abs()
+    if d > worst {
+      worst = d
+    }
+    if p_bgra[i].to_int() > 0 {
+      non_zero += 1
+    }
+  }
+  assert_true(non_zero > 100)
+  assert_true(worst <= 1, msg="bgra vs rgba worst=\{worst}")
+
+  // Verify BGRA8 base partial repaint preserves untouched regions and repaints damage
+  guard @CoreGraphics.cg_render_bgra8_image(
+      w,
+      h,
+      fn(ctx) {
+        let b = @CoreGraphics.CGDrawBatch::new()
+        b.save()
+        b.translate(0.0, h.to_double())
+        b.scale(1.0, -1.0)
+        b.clip_rect(0.0, 0.0, 16.0, 16.0)
+        b.clear_rect(0.0, 0.0, 16.0, 16.0)
+        b.fill_rect(0.0, 0.0, 16.0, 16.0, 0.0, 1.0, 0.25, 1.0)
+        b.restore()
+        ignore(b.replay(ctx))
+      },
+      base=Some(bgra_img),
+    )
+    is Some(bgra_next) else {
+    fail("bgra_next")
+  }
+  guard bgra_next.raw().to_rgba_bytes(premultiplied=true)
+    is Some((_, _, p_next)) else {
+    fail("read next")
+  }
+  assert_eq(p_next[0].to_int(), 0)
+  assert_eq(p_next[1].to_int(), 255)
+  assert_eq(p_next[3].to_int(), 255)
+  // Top-right corner untouched vs bgra_img
+  let check_off = (10 * w + 50) * 4
+  for k in 0..<4 {
+    assert_eq(p_next[check_off + k], p_bgra[check_off + k])
+  }
+  rgba_img.release()
+  bgra_img.release()
+  bgra_next.release()
+}
+
+///|
+test "Wave7A CGDrawBatch::fill_band_f32_bytes matches CGDrawBatch::fill_band" {
+  let raw_bytes = Bytes::makei(16, fn(idx) {
+    let f = Float::from_double(
+      match idx / 4 {
+        0 => 4.0
+        1 => 12.0
+        2 => 20.0
+        _ => 24.0
+      },
+    )
+    let u = f.reinterpret_as_uint()
+    ((u >> ((idx % 4) * 8)) & 0xFFU).to_byte()
+  })
+  let b1 = @CoreGraphics.CGDrawBatch::new()
+  b1.fill_band(2.0, 4.0, [4.0, 12.0], [20.0, 24.0], Solid(0.5, 0.25, 0.75, 1.0))
+  let b2 = @CoreGraphics.CGDrawBatch::new()
+  b2.fill_band_f32_bytes(
+    2.0,
+    4.0,
+    2,
+    raw_bytes,
+    0,
+    8,
+    Solid(0.5, 0.25, 0.75, 1.0),
+  )
+  assert_eq(b1.to_bytes(), b2.to_bytes())
+}
+
+///|
+test "Wave7A2 cg_render_into_iosurface matches cg_render_rgba8_image (full + copy_from)" {
+  let w = 64
+  let h = 40
+  let tops : Array[Double] = Array::makei(28, fn(i) {
+    8.0 + (i % 6).to_double() * 2.0
+  })
+  let bots : Array[Double] = Array::makei(28, fn(_) { 32.0 })
+  let build_batch = fn() {
+    let b = @CoreGraphics.CGDrawBatch::new()
+    b.save()
+    b.translate(0.0, h.to_double())
+    b.scale(1.0, -1.0)
+    b.fill_rect(0.0, 0.0, w.to_double(), h.to_double(), 0.08, 0.1, 0.14, 1.0)
+    b.clip_rect(4.0, 4.0, 56.0, 32.0)
+    b.fill_band(6.0, 1.8, tops, bots, Solid(0.95, 0.45, 0.15, 0.85))
+    b.fill_band(
+      6.0,
+      1.8,
+      tops.map(fn(t) { t + 4.0 }),
+      bots,
+      Linear(6.0, 8.0, 56.0, 32.0, [
+        (0.0, 0.2, 0.8, 0.9, 0.7),
+        (1.0, 0.8, 0.2, 0.7, 0.6),
+      ]),
+    )
+    b.begin_path()
+    b.move_to(8.0, 28.0)
+    b.line_to(32.0, 10.0)
+    b.line_to(56.0, 26.0)
+    b.stroke_path(
+      Solid(0.3, 0.9, 0.5, 1.0),
+      line_width=2.0,
+      cap=Round,
+      join=Round,
+    )
+    b.restore()
+    b
+  }
+  guard @CoreGraphics.cg_render_rgba8_image(w, h, fn(ctx) {
+      let b = build_batch()
+      ignore(b.replay(ctx))
+    })
+    is Some(rgba_img) else {
+    fail("rgba_img")
+  }
+  guard @CoreGraphics.cg_create_bgra8_srgb_iosurface(w, h) is Some(surf1) else {
+    fail("surf1")
+  }
+  assert_true(
+    @CoreGraphics.cg_render_into_iosurface(surf1, fn(ctx) {
+      let b = build_batch()
+      ignore(b.replay(ctx))
+    }),
+  )
+  guard @CoreGraphics.CGImage::from_iosurface(surf1.raw()) is Some(img1) else {
+    fail("img1")
+  }
+  guard (
+      rgba_img.raw().to_rgba_bytes(premultiplied=true),
+      img1.raw().to_rgba_bytes(premultiplied=true),
+    )
+    is (Some((_, _, p_rgba)), Some((_, _, p_surf1))) else {
+    fail("readback1")
+  }
+  let mut worst = 0
+  let mut non_zero = 0
+  for i in 0..<p_rgba.length() {
+    let d = (p_rgba[i].to_int() - p_surf1[i].to_int()).abs()
+    if d > worst {
+      worst = d
+    }
+    if p_surf1[i].to_int() > 0 {
+      non_zero += 1
+    }
+  }
+  assert_true(non_zero > 100)
+  assert_true(worst <= 1, msg="iosurface vs rgba worst=\{worst}")
+
+  guard @CoreGraphics.cg_create_bgra8_srgb_iosurface(w, h) is Some(surf2) else {
+    fail("surf2")
+  }
+  assert_true(
+    @CoreGraphics.cg_render_into_iosurface(
+      surf2,
+      fn(ctx) {
+        let b = @CoreGraphics.CGDrawBatch::new()
+        b.save()
+        b.translate(0.0, h.to_double())
+        b.scale(1.0, -1.0)
+        b.clip_rect(0.0, 0.0, 16.0, 16.0)
+        b.clear_rect(0.0, 0.0, 16.0, 16.0)
+        b.fill_rect(0.0, 0.0, 16.0, 16.0, 0.0, 1.0, 0.25, 1.0)
+        b.restore()
+        ignore(b.replay(ctx))
+      },
+      clear=false,
+      copy_from=Some(surf1),
+    ),
+  )
+  guard @CoreGraphics.CGImage::from_iosurface(surf2.raw()) is Some(img2) else {
+    fail("img2")
+  }
+  guard img2.raw().to_rgba_bytes(premultiplied=true) is Some((_, _, p_surf2)) else {
+    fail("readback2")
+  }
+  assert_eq(p_surf2[0].to_int(), 0)
+  assert_eq(p_surf2[1].to_int(), 255)
+  assert_eq(p_surf2[3].to_int(), 255)
+  let check_off = (10 * w + 50) * 4
+  for k in 0..<4 {
+    assert_eq(p_surf2[check_off + k], p_surf1[check_off + k])
+  }
+  rgba_img.release()
+  img1.release()
+  img2.release()
+  surf1.release()
+  surf2.release()
+}
+
+///|
+fn wave7a3_render_pair(
+  w : Int,
+  h : Int,
+  draw : (@CoreGraphics.CGDrawBatch) -> Unit,
+) -> (Bytes, Bytes) {
+  let render = fn(fast : Bool) {
+    @CoreGraphics.cg_batch_set_fast_paths(fast)
+    let mut px : Bytes = b""
+    guard @CoreGraphics.cg_render_rgba8_image(w, h, fn(ctx) {
+        let b = @CoreGraphics.CGDrawBatch::new()
+        b.translate(0.0, h.to_double())
+        b.scale(1.0, -1.0)
+        draw(b)
+        ignore(b.replay(ctx))
+        guard ctx.read_rgba8() is Some((_, _, bytes)) else { abort("read") }
+        px = bytes
+      })
+      is Some(img) else {
+      abort("img")
+    }
+    img.release()
+    px
+  }
+  let fast = render(true)
+  let cg = render(false)
+  @CoreGraphics.cg_batch_set_fast_paths(true)
+  (fast, cg)
+}
+
+///|
+test "Wave7A3 ClearRect at SetAlpha(0.0) clears pixels identically to CG" {
+  let (fast, cg) = wave7a3_render_pair(32, 20, fn(b) {
+    b.fill_rect(0.0, 0.0, 32.0, 20.0, 1.0, 0.0, 0.0, 1.0)
+    b.set_alpha(0.0)
+    b.clear_rect(4.0, 4.0, 12.0, 10.0)
+  })
+  assert_eq(fast, cg)
+  let off = (8 * 32 + 8) * 4
+  for k in 0..<4 {
+    assert_eq(fast[off + k].to_int(), 0)
+  }
+}
+
+///|
+test "Wave7A3 FillRect subpixel clips and huge coords match CG" {
+  // Overlapping subpixel clip + rect matches exact analytical clipped rect under CG
+  let (clipped_fast, _) = wave7a3_render_pair(32, 20, fn(b) {
+    b.save()
+    b.clip_rect(10.6, 0.0, 10.0, 10.0)
+    b.fill_rect(10.3, 0.0, 5.0, 10.0, 0.2, 0.7, 0.9, 0.8)
+    b.restore()
+  })
+  let (_, exact_cg) = wave7a3_render_pair(32, 20, fn(b) {
+    b.fill_rect(10.6, 0.0, 4.7, 10.0, 0.2, 0.7, 0.9, 0.8)
+  })
+  let mut worst_exact = 0
+  for j in 0..<clipped_fast.length() {
+    worst_exact = worst_exact.max(
+      (clipped_fast[j].to_int() - exact_cg[j].to_int()).abs(),
+    )
+  }
+  assert_true(worst_exact <= 1, msg="analytical clip worst=\{worst_exact}")
+
+  let cases : Array[(@CoreGraphics.CGDrawBatch) -> Unit] = [
+    // Disjoint subpixel clip vs rect
+    fn(b) {
+      b.save()
+      b.clip_rect(10.6, 0.0, 10.0, 10.0)
+      b.fill_rect(10.0, 0.0, 0.4, 10.0, 1.0, 0.2, 0.2, 1.0)
+      b.restore()
+    },
+    // Subpixel clip + full-pixel start matches CG directly
+    fn(b) {
+      b.save()
+      b.clip_rect(10.6, 0.0, 10.0, 10.0)
+      b.fill_rect(10.0, 0.0, 5.3, 10.0, 0.2, 0.7, 0.9, 0.8)
+      b.restore()
+    },
+    // 1-pixel subpixel clip
+    fn(b) {
+      b.save()
+      b.clip_rect(5.2, 5.2, 0.6, 0.6)
+      b.fill_rect(0.0, 0.0, 32.0, 20.0, 0.9, 0.6, 0.1, 1.0)
+      b.restore()
+    },
+    // Huge finite coordinates clamped before integer cast
+    fn(b) {
+      b.fill_rect(-1.0e20, 2.0, 2.0e20, 6.0, 0.2, 0.8, 0.4, 1.0)
+    },
+  ]
+  for i in 0..<cases.length() {
+    let (fast, cg) = wave7a3_render_pair(32, 20, cases[i])
+    let mut worst = 0
+    for j in 0..<fast.length() {
+      worst = worst.max((fast[j].to_int() - cg[j].to_int()).abs())
+    }
+    assert_true(worst <= 1, msg="case \{i}: worst=\{worst}")
+    if i == 0 {
+      assert_eq(fast, cg)
+      for j in 0..<fast.length() {
+        assert_eq(fast[j].to_int(), 0)
+      }
+    }
+    if i == 3 {
+      let off = (4 * 32 + 10) * 4
+      assert_true(fast[off + 1].to_int() > 150)
+    }
+  }
+}
+
+///|
+test "Wave7A3 cg_render_into_iosurface self copy_from and mismatch rejection" {
+  guard @CoreGraphics.cg_create_bgra8_srgb_iosurface(32, 20) is Some(surf1) else {
+    fail("surf1")
+  }
+  assert_true(
+    @CoreGraphics.cg_render_into_iosurface(surf1, fn(ctx) {
+      let b = @CoreGraphics.CGDrawBatch::new()
+      b.fill_rect(0.0, 0.0, 32.0, 20.0, 1.0, 0.0, 0.0, 1.0)
+      ignore(b.replay(ctx))
+    }),
+  )
+  // Self copy_from preserves pixels even when clear=true
+  assert_true(
+    @CoreGraphics.cg_render_into_iosurface(
+      surf1,
+      fn(_ctx) {},
+      clear=true,
+      copy_from=Some(surf1),
+    ),
+  )
+  guard @CoreGraphics.CGImage::from_iosurface(surf1.raw()) is Some(img1) else {
+    fail("img1")
+  }
+  guard img1.raw().to_rgba_bytes(premultiplied=true) is Some((_, _, p1)) else {
+    fail("read1")
+  }
+  assert_eq(p1[0].to_int(), 255)
+  assert_eq(p1[1].to_int(), 0)
+  assert_eq(p1[3].to_int(), 255)
+  img1.release()
+
+  // Mismatched copy_from fails cleanly without zeroing surf1
+  guard @CoreGraphics.cg_create_bgra8_srgb_iosurface(16, 10)
+    is Some(surf_small) else {
+    fail("surf_small")
+  }
+  assert_false(
+    @CoreGraphics.cg_render_into_iosurface(
+      surf1,
+      fn(_ctx) {},
+      clear=true,
+      copy_from=Some(surf_small),
+    ),
+  )
+  guard @CoreGraphics.CGImage::from_iosurface(surf1.raw()) is Some(img2) else {
+    fail("img2")
+  }
+  guard img2.raw().to_rgba_bytes(premultiplied=true) is Some((_, _, p2)) else {
+    fail("read2")
+  }
+  assert_eq(p2[0].to_int(), 255)
+  assert_eq(p2[3].to_int(), 255)
+  img2.release()
+  surf_small.release()
+  surf1.release()
+}

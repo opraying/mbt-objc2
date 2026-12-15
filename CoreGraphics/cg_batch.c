@@ -7,6 +7,7 @@
 #include <CoreGraphics/CoreGraphics.h>
 #include <dispatch/dispatch.h>
 #include <moonbit.h>
+#include <pthread.h>
 #include "../Objc2Runtime/runtime.h"
 #include <math.h>
 #include <stdint.h>
@@ -348,6 +349,7 @@ static _Thread_local CGContextRef objc2_cg_pristine = NULL;
 
 typedef struct {
   int on;                 /* this replay may write pixels directly */
+  int bgra;               /* 1 for BGRA8 (Little PremultipliedFirst), 0 for RGBA8 */
   uint8_t *data;
   size_t bpr;
   long w, h;
@@ -378,12 +380,21 @@ static void objc2_direct_init(objc2_direct *d, CGContextRef ctx) {
   }
   uint8_t *data = (uint8_t *)CGBitmapContextGetData(ctx);
   if (data == NULL || CGBitmapContextGetBitsPerComponent(ctx) != 8u ||
-      CGBitmapContextGetBitsPerPixel(ctx) != 32u ||
-      CGBitmapContextGetBitmapInfo(ctx) !=
-          (CGBitmapInfo)(kCGImageAlphaPremultipliedLast | kCGBitmapByteOrder32Big)) {
+      CGBitmapContextGetBitsPerPixel(ctx) != 32u) {
+    return;
+  }
+  CGBitmapInfo info = CGBitmapContextGetBitmapInfo(ctx);
+  int bgra = 0;
+  if (info == (CGBitmapInfo)(kCGImageAlphaPremultipliedLast | kCGBitmapByteOrder32Big)) {
+    bgra = 0;
+  } else if (info == (CGBitmapInfo)(kCGImageAlphaPremultipliedFirst |
+                                    kCGBitmapByteOrder32Little)) {
+    bgra = 1;
+  } else {
     return;
   }
   d->on = 1;
+  d->bgra = bgra;
   d->data = data;
   d->bpr = CGBitmapContextGetBytesPerRow(ctx);
   d->w = (long)CGBitmapContextGetWidth(ctx);
@@ -621,13 +632,18 @@ static size_t objc2_cg_paint_size(const uint8_t *p, size_t avail) {
 /* Premultiplied 0..255 color table over gradient t in [0, 1] (or one
  * entry for a solid paint). Returns 1 for a gradient. */
 static int objc2_band_paint_lut(const uint8_t *p, float lut[][4],
-                                double g[4]) {
+                                double g[4], int swap_rb) {
+  int ir = swap_rb ? 2 : 0;
+  int ib = swap_rb ? 0 : 2;
   if (p[0] == 0u) {
     float a = objc2_cg_read_f32(p + 13);
     a = a < 0.0f ? 0.0f : (a > 1.0f ? 1.0f : a);
-    for (int k = 0; k < 3; k++) {
-      lut[0][k] = objc2_cg_read_f32(p + 1 + k * 4) * a * 255.0f;
-    }
+    float r = objc2_cg_read_f32(p + 1) * a * 255.0f;
+    float gr = objc2_cg_read_f32(p + 5) * a * 255.0f;
+    float b = objc2_cg_read_f32(p + 9) * a * 255.0f;
+    lut[0][ir] = r;
+    lut[0][1] = gr;
+    lut[0][ib] = b;
     lut[0][3] = a * 255.0f;
     return 0;
   }
@@ -661,9 +677,9 @@ static int objc2_band_paint_lut(const uint8_t *p, float lut[][4],
       }
     }
     float a = c[3] < 0.0f ? 0.0f : (c[3] > 1.0f ? 1.0f : c[3]);
-    lut[i][0] = c[0] * a * 255.0f;
+    lut[i][ir] = c[0] * a * 255.0f;
     lut[i][1] = c[1] * a * 255.0f;
-    lut[i][2] = c[2] * a * 255.0f;
+    lut[i][ib] = c[2] * a * 255.0f;
     lut[i][3] = a * 255.0f;
   }
   return 1;
@@ -759,9 +775,9 @@ static int objc2_direct_clip_resolve(const objc2_direct *d, objc2_dclip *c) {
   c->kya = (float)objc2_span_cover((double)c->ya, (double)c->ya + 1.0, d->cy0[k], d->cy1[k]);
   c->kyb = (float)objc2_span_cover((double)(c->yb - 1), (double)c->yb, d->cy0[k], d->cy1[k]);
   c->fxa = c->kxa < 0.999f ? c->xa : -1;
-  c->fxb = c->kxb < 0.999f ? c->xb - 1 : -1;
+  c->fxb = (c->xb - 1 > c->xa && c->kxb < 0.999f) ? c->xb - 1 : -1;
   c->fya = c->kya < 0.999f ? c->ya : -1;
-  c->fyb = c->kyb < 0.999f ? c->yb - 1 : -1;
+  c->fyb = (c->yb - 1 > c->ya && c->kyb < 0.999f) ? c->yb - 1 : -1;
   return 1;
 }
 
@@ -906,12 +922,18 @@ static void objc2_band_direct(const objc2_direct *dir, double lo[][OBJC2_BAND_SU
       g1[g] = g0[g];
     }
   }
-  uint8_t (*rowq)[4] = (uint8_t (*)[4])malloc((size_t)th * 4u);
-  float (*rowf)[4] = (float (*)[4])malloc((size_t)th * sizeof(float[4]));
-  if (rowq == NULL || rowf == NULL) {
-    free(rowq);
-    free(rowf);
-    return;
+  uint8_t stack_rowq[1024][4];
+  float stack_rowf[1024][4];
+  uint8_t (*rowq)[4] = stack_rowq;
+  float (*rowf)[4] = stack_rowf;
+  if (th > 1024) {
+    rowq = (uint8_t (*)[4])malloc((size_t)th * 4u);
+    rowf = (float (*)[4])malloc((size_t)th * sizeof(float[4]));
+    if (rowq == NULL || rowf == NULL) {
+      free(rowq);
+      free(rowf);
+      return;
+    }
   }
   for (long r = 0; r < th; r++) {
     const float *c = lut[0];
@@ -985,8 +1007,10 @@ static void objc2_band_direct(const objc2_direct *dir, double lo[][OBJC2_BAND_SU
       objc2_direct_px(dir, &clip, x, j, p);
     }
   }
-  free(rowq);
-  free(rowf);
+  if (th > 1024) {
+    free(rowq);
+    free(rowf);
+  }
 }
 
 static void objc2_band_run(CGContextRef ctx, const objc2_direct *dir,
@@ -1237,7 +1261,8 @@ static int objc2_cg_fill_band(CGContextRef ctx, const objc2_direct *dir,
   if (fast && space != NULL) {
     float lut[OBJC2_BAND_LUT][4];
     double g[4] = {0, 0, 0, 0};
-    int is_grad = objc2_band_paint_lut(paint, lut, g);
+    int swap_rb = (objc2_direct_ok(dir) && dir->bgra) ? 1 : 0;
+    int is_grad = objc2_band_paint_lut(paint, lut, g, swap_rb);
     double gd[4] = {0, 0, 0, 0};
     if (is_grad) {
       /* Gradient line in device space: t = (p - P0) . (P1 - P0) / |P1 - P0|^2. */
@@ -1292,12 +1317,13 @@ static int objc2_cg_fill_band(CGContextRef ctx, const objc2_direct *dir,
 }
 
 
-/* Bitmap context over a calloc'd buffer that outlives it: draw, then
- * objc2_cg_bitmap_context_detach_image turns the pixels into a CGImage that
- * owns them (CGBitmapContextCreateImage copies the whole bitmap instead). */
-MOONBIT_FFI_EXPORT
-void *objc2_cg_bitmap_context_rgba8_detachable(int32_t width, int32_t height,
-                                               int32_t premultiplied) {
+/* Bitmap context helper over a malloc/calloc'd buffer that outlives it: draw,
+ * then objc2_cg_bitmap_context_detach_image turns the pixels into a CGImage
+ * that owns them. */
+static void *objc2_cg_bitmap_context_detachable_impl(int32_t width,
+                                                     int32_t height,
+                                                     int32_t premultiplied,
+                                                     int bgra, CGImageRef base) {
   if (width <= 0 || height <= 0) {
     return NULL;
   }
@@ -1308,42 +1334,66 @@ void *objc2_cg_bitmap_context_rgba8_detachable(int32_t width, int32_t height,
   if (space == NULL) {
     return NULL;
   }
-  void *data = calloc((size_t)height, (size_t)width * 4u);
+  int copy_base = (base != NULL && CGImageGetWidth(base) == (size_t)width &&
+                   CGImageGetHeight(base) == (size_t)height);
+  size_t byte_len = (size_t)height * ((size_t)width * 4u);
+  void *data = copy_base ? malloc(byte_len) : calloc((size_t)height, (size_t)width * 4u);
   if (data == NULL) {
     return NULL;
   }
-  CGBitmapInfo info = (CGBitmapInfo)(
-      (premultiplied ? kCGImageAlphaPremultipliedLast : kCGImageAlphaNoneSkipLast) |
-      kCGBitmapByteOrder32Big);
+  CGBitmapInfo info =
+      bgra ? (CGBitmapInfo)((premultiplied ? kCGImageAlphaPremultipliedFirst
+                                          : kCGImageAlphaNoneSkipFirst) |
+                            kCGBitmapByteOrder32Little)
+           : (CGBitmapInfo)((premultiplied ? kCGImageAlphaPremultipliedLast
+                                          : kCGImageAlphaNoneSkipLast) |
+                            kCGBitmapByteOrder32Big);
   CGContextRef ctx = CGBitmapContextCreate(data, (size_t)width, (size_t)height,
                                            8, (size_t)width * 4u, space, info);
   if (ctx == NULL) {
     free(data);
-  } else {
-    objc2_cg_pristine = ctx;
+    return NULL;
   }
+  if (copy_base) {
+    CGContextSaveGState(ctx);
+    CGContextSetBlendMode(ctx, kCGBlendModeCopy);
+    CGContextSetInterpolationQuality(ctx, kCGInterpolationNone);
+    CGContextDrawImage(ctx, CGRectMake(0, 0, (CGFloat)width, (CGFloat)height),
+                       base);
+    CGContextRestoreGState(ctx);
+  }
+  objc2_cg_pristine = ctx;
   return (void *)ctx;
 }
 
-/* objc2_cg_bitmap_context_rgba8_detachable starting from base's pixels when
- * base is an image of the same size (a frame that repaints only part of the
- * previous one); otherwise cleared like the plain constructor. */
+MOONBIT_FFI_EXPORT
+void *objc2_cg_bitmap_context_rgba8_detachable(int32_t width, int32_t height,
+                                               int32_t premultiplied) {
+  return objc2_cg_bitmap_context_detachable_impl(width, height, premultiplied, 0,
+                                                   NULL);
+}
+
 MOONBIT_FFI_EXPORT
 void *objc2_cg_bitmap_context_rgba8_detachable_from(int32_t width, int32_t height,
                                                     int32_t premultiplied,
                                                     CGImageRef base) {
-  CGContextRef ctx = (CGContextRef)objc2_cg_bitmap_context_rgba8_detachable(
-      width, height, premultiplied);
-  if (ctx == NULL || base == NULL || CGImageGetWidth(base) != (size_t)width ||
-      CGImageGetHeight(base) != (size_t)height) {
-    return (void *)ctx;
-  }
-  CGContextSaveGState(ctx);
-  CGContextSetBlendMode(ctx, kCGBlendModeCopy);
-  CGContextSetInterpolationQuality(ctx, kCGInterpolationNone);
-  CGContextDrawImage(ctx, CGRectMake(0, 0, (CGFloat)width, (CGFloat)height), base);
-  CGContextRestoreGState(ctx);
-  return (void *)ctx;
+  return objc2_cg_bitmap_context_detachable_impl(width, height, premultiplied, 0,
+                                                   base);
+}
+
+MOONBIT_FFI_EXPORT
+void *objc2_cg_bitmap_context_bgra8_detachable(int32_t width, int32_t height,
+                                               int32_t premultiplied) {
+  return objc2_cg_bitmap_context_detachable_impl(width, height, premultiplied, 1,
+                                                   NULL);
+}
+
+MOONBIT_FFI_EXPORT
+void *objc2_cg_bitmap_context_bgra8_detachable_from(int32_t width, int32_t height,
+                                                    int32_t premultiplied,
+                                                    CGImageRef base) {
+  return objc2_cg_bitmap_context_detachable_impl(width, height, premultiplied, 1,
+                                                   base);
 }
 
 /* Consumes ctx (from objc2_cg_bitmap_context_rgba8_detachable): returns a +1
@@ -1644,6 +1694,83 @@ typedef struct {
     } \
   } while (0)
 
+typedef struct {
+  objc2_seg *segs;
+  size_t segs_cap;
+  objc2_segg *geo;
+  size_t geo_cap;
+  float *cov;
+  uint8_t *nt;
+  int32_t *touch;
+  float *touchv;
+  size_t tmax_cap;
+  int32_t *rmin;
+  int32_t *rmax;
+  size_t r_cap;
+  uint8_t rowpx[OBJC2_BAND_TILE * 4u];
+} objc2_stroke_scratch;
+
+typedef struct {
+  objc2_stroke_scratch stroke;
+  objc2_path_rec rec;
+  int key_bound;
+} objc2_tl_state;
+
+static _Thread_local objc2_tl_state objc2_tl;
+static dispatch_once_t objc2_tl_key_once;
+static pthread_key_t objc2_tl_key;
+
+static void objc2_stroke_scratch_free(objc2_stroke_scratch *sc) {
+  free(sc->segs);
+  free(sc->geo);
+  free(sc->cov);
+  free(sc->nt);
+  free(sc->touch);
+  free(sc->touchv);
+  free(sc->rmin);
+  free(sc->rmax);
+  memset(sc, 0, sizeof(*sc));
+}
+
+static void objc2_path_rec_free(objc2_path_rec *r) {
+  free(r->xy);
+  free(r->move);
+  free(r->closed_at);
+  memset(r, 0, sizeof(*r));
+}
+
+static void objc2_tl_state_dtor(void *ptr) {
+  objc2_tl_state *st = (objc2_tl_state *)ptr;
+  if (st != NULL) {
+    objc2_stroke_scratch_free(&st->stroke);
+    objc2_path_rec_free(&st->rec);
+    st->key_bound = 0;
+  }
+}
+
+static void objc2_tl_ensure_cleanup(objc2_tl_state *st) {
+  if (st->key_bound) {
+    return;
+  }
+  dispatch_once(&objc2_tl_key_once, ^{
+    pthread_key_create(&objc2_tl_key, objc2_tl_state_dtor);
+  });
+  pthread_setspecific(objc2_tl_key, st);
+  st->key_bound = 1;
+}
+
+static void objc2_stroke_scratch_trim(objc2_stroke_scratch *sc) {
+  size_t bytes =
+      sc->segs_cap * sizeof(objc2_seg) + sc->geo_cap * sizeof(objc2_segg) +
+      sc->tmax_cap *
+          (sizeof(float) + 1u +
+           OBJC2_STROKE_TOUCH * (sizeof(int32_t) + sizeof(float))) +
+      sc->r_cap * 2u * sizeof(int32_t);
+  if (bytes > 4u * 1024u * 1024u) {
+    objc2_stroke_scratch_free(sc);
+  }
+}
+
 /* Returns 1 when the stroke was drawn here. */
 static int objc2_cg_fast_stroke(CGContextRef ctx, const objc2_direct *dir,
                                 const objc2_path_rec *r, double lw,
@@ -1660,14 +1787,25 @@ static int objc2_cg_fast_stroke(CGContextRef ctx, const objc2_direct *dir,
   if (space == NULL) {
     return 0;
   }
+  objc2_tl_ensure_cleanup(&objc2_tl);
+  objc2_stroke_scratch *sc = &objc2_tl.stroke;
   double hw = lw * fabs(m.a) * 0.5;
   double reach = hw + 0.75; /* a pixel's corner reaches 0.71 px out */
   /* Device-space segments; a lone point becomes a dot (round caps). */
-  size_t cap = r->n + 8u;
-  objc2_seg *segs = (objc2_seg *)malloc(cap * sizeof(objc2_seg));
-  if (segs == NULL) {
-    return 0;
+  size_t need_segs = r->n + 8u;
+  if (need_segs > sc->segs_cap) {
+    size_t nc = sc->segs_cap ? sc->segs_cap * 2u : 256u;
+    if (nc < need_segs) {
+      nc = need_segs;
+    }
+    objc2_seg *g = (objc2_seg *)realloc(sc->segs, nc * sizeof(objc2_seg));
+    if (g == NULL) {
+      return 0;
+    }
+    sc->segs = g;
+    sc->segs_cap = nc;
   }
+  objc2_seg *segs = sc->segs;
   size_t ns = 0;
   double bx0 = INFINITY, by0 = INFINITY, bx1 = -INFINITY, by1 = -INFINITY;
   size_t i = 0;
@@ -1689,13 +1827,14 @@ static int objc2_cg_fast_stroke(CGContextRef ctx, const objc2_direct *dir,
         }
         nk = s;
       }
-      if (ns == cap) {
-        cap *= 2u;
-        objc2_seg *g = (objc2_seg *)realloc(segs, cap * sizeof(objc2_seg));
+      if (ns == sc->segs_cap) {
+        size_t nc = sc->segs_cap * 2u;
+        objc2_seg *g = (objc2_seg *)realloc(sc->segs, nc * sizeof(objc2_seg));
         if (g == NULL) {
-          free(segs);
           return 0;
         }
+        sc->segs = g;
+        sc->segs_cap = nc;
         segs = g;
       }
       objc2_seg sg;
@@ -1723,7 +1862,6 @@ static int objc2_cg_fast_stroke(CGContextRef ctx, const objc2_direct *dir,
     }
   }
   if (ns == 0u) {
-    free(segs);
     return 1;
   }
   CGRect clip = CGRectApplyAffineTransform(CGContextGetClipBoundingBox(ctx), m);
@@ -1732,49 +1870,93 @@ static int objc2_cg_fast_stroke(CGContextRef ctx, const objc2_direct *dir,
   double cy0 = by0 - reach > CGRectGetMinY(clip) ? by0 - reach : CGRectGetMinY(clip);
   double cy1 = by1 + reach < CGRectGetMaxY(clip) ? by1 + reach : CGRectGetMaxY(clip);
   if (cx1 <= cx0 || cy1 <= cy0) {
-    free(segs);
     return 1;
   }
+  int direct = objc2_direct_ok(dir);
+  int swap_rb = (direct && dir->bgra) ? 1 : 0;
   float a = rgba[3] < 0.0f ? 0.0f : (rgba[3] > 1.0f ? 1.0f : rgba[3]);
-  float col[4] = {rgba[0] * a * 255.0f, rgba[1] * a * 255.0f,
-                  rgba[2] * a * 255.0f, a * 255.0f};
+  float r_col = rgba[swap_rb ? 2 : 0] * a * 255.0f;
+  float g_col = rgba[1] * a * 255.0f;
+  float b_col = rgba[swap_rb ? 0 : 2] * a * 255.0f;
+  float col[4] = {r_col, g_col, b_col, a * 255.0f};
   long c_first = (long)floor(cx0), c_end = (long)ceil(cx1);
   long r_first = (long)floor(cy0), r_end = (long)ceil(cy1);
   long th_max = r_end - r_first;
   if (th_max <= 0 || th_max > 32768) {
-    free(segs);
     return 0;
   }
-  /* Per-segment constants. */
-  objc2_segg *geo = (objc2_segg *)malloc(ns * sizeof(objc2_segg));
+  if (ns > sc->geo_cap) {
+    size_t nc = sc->geo_cap ? sc->geo_cap * 2u : 256u;
+    if (nc < ns) {
+      nc = ns;
+    }
+    objc2_segg *g = (objc2_segg *)realloc(sc->geo, nc * sizeof(objc2_segg));
+    if (g == NULL) {
+      return 0;
+    }
+    sc->geo = g;
+    sc->geo_cap = nc;
+  }
+  objc2_segg *geo = sc->geo;
   size_t tmax = (size_t)th_max * OBJC2_BAND_TILE;
-  float *cov = (float *)malloc(tmax * sizeof(float));
-  uint8_t *nt = (uint8_t *)malloc(tmax);
-  int32_t *touch = (int32_t *)malloc(tmax * OBJC2_STROKE_TOUCH * sizeof(int32_t));
-  float *touchv = (float *)malloc(tmax * OBJC2_STROKE_TOUCH * sizeof(float));
-  /* Touched columns per tile row: work and zeroing stay on the stroke. */
-  int32_t *rmin = (int32_t *)malloc((size_t)th_max * sizeof(int32_t));
-  int32_t *rmax = (int32_t *)malloc((size_t)th_max * sizeof(int32_t));
-  uint8_t *rowpx = (uint8_t *)malloc(OBJC2_BAND_TILE * 4u);
-  if (cov != NULL) {
-    memset(cov, 0, tmax * sizeof(float));
+  if (tmax > sc->tmax_cap) {
+    size_t prev = sc->tmax_cap;
+    float *ncov = (float *)realloc(sc->cov, tmax * sizeof(float));
+    if (ncov == NULL) {
+      objc2_stroke_scratch_free(sc);
+      return 0;
+    }
+    sc->cov = ncov;
+    uint8_t *nnt = (uint8_t *)realloc(sc->nt, tmax);
+    if (nnt == NULL) {
+      objc2_stroke_scratch_free(sc);
+      return 0;
+    }
+    sc->nt = nnt;
+    int32_t *ntouch = (int32_t *)realloc(
+        sc->touch, tmax * OBJC2_STROKE_TOUCH * sizeof(int32_t));
+    if (ntouch == NULL) {
+      objc2_stroke_scratch_free(sc);
+      return 0;
+    }
+    sc->touch = ntouch;
+    float *ntouchv = (float *)realloc(
+        sc->touchv, tmax * OBJC2_STROKE_TOUCH * sizeof(float));
+    if (ntouchv == NULL) {
+      objc2_stroke_scratch_free(sc);
+      return 0;
+    }
+    sc->touchv = ntouchv;
+    memset(sc->cov + prev, 0, (tmax - prev) * sizeof(float));
+    memset(sc->nt + prev, 0, tmax - prev);
+    sc->tmax_cap = tmax;
   }
-  if (nt != NULL) {
-    memset(nt, 0, tmax);
+  float *cov = sc->cov;
+  uint8_t *nt = sc->nt;
+  int32_t *touch = sc->touch;
+  float *touchv = sc->touchv;
+  if ((size_t)th_max > sc->r_cap) {
+    size_t nc = sc->r_cap ? sc->r_cap * 2u : 256u;
+    if (nc < (size_t)th_max) {
+      nc = (size_t)th_max;
+    }
+    int32_t *nrmin = (int32_t *)realloc(sc->rmin, nc * sizeof(int32_t));
+    if (nrmin == NULL) {
+      objc2_stroke_scratch_free(sc);
+      return 0;
+    }
+    sc->rmin = nrmin;
+    int32_t *nrmax = (int32_t *)realloc(sc->rmax, nc * sizeof(int32_t));
+    if (nrmax == NULL) {
+      objc2_stroke_scratch_free(sc);
+      return 0;
+    }
+    sc->rmax = nrmax;
+    sc->r_cap = nc;
   }
-  if (geo == NULL || cov == NULL || nt == NULL || touch == NULL || touchv == NULL ||
-      rmin == NULL || rmax == NULL || rowpx == NULL) {
-    free(rmin);
-    free(rmax);
-    free(rowpx);
-    free(geo);
-    free(cov);
-    free(nt);
-    free(touch);
-    free(touchv);
-    free(segs);
-    return 0;
-  }
+  int32_t *rmin = sc->rmin;
+  int32_t *rmax = sc->rmax;
+  uint8_t *rowpx = sc->rowpx;
   for (size_t k = 0; k < ns; k++) {
     const objc2_seg *s = &segs[k];
     objc2_segg *g = &geo[k];
@@ -1885,7 +2067,6 @@ static int objc2_cg_fast_stroke(CGContextRef ctx, const objc2_direct *dir,
         }
       }
     }
-    int direct = objc2_direct_ok(dir);
     size_t bpr = (size_t)tw * 4u;
     uint8_t *px = direct ? NULL : (uint8_t *)calloc((size_t)th, bpr);
     for (long rr = 0; rr < th; rr++) {
@@ -1942,16 +2123,211 @@ static int objc2_cg_fast_stroke(CGContextRef ctx, const objc2_direct *dir,
     }
   }
   CGContextRestoreGState(ctx);
-  free(rmin);
-  free(rmax);
-  free(rowpx);
-  free(geo);
-  free(cov);
-  free(nt);
-  free(touch);
-  free(touchv);
-  free(segs);
+  objc2_stroke_scratch_trim(sc);
   CGContextBeginPath(ctx);
+  return 1;
+}
+
+static int objc2_direct_fill_rect(const objc2_direct *dir, CGContextRef ctx,
+                                  float x, float y, float w, float h,
+                                  float r, float g, float b, float a) {
+  if (!objc2_direct_ok(dir)) {
+    return 0;
+  }
+  if (!isfinite(x) || !isfinite(y) || !isfinite(w) || !isfinite(h) ||
+      !isfinite(r) || !isfinite(g) || !isfinite(b) || !isfinite(a)) {
+    return 0;
+  }
+  CGAffineTransform m = CGContextGetCTM(ctx);
+  if (fabs(m.b) > 1.0e-9 || fabs(m.c) > 1.0e-9) {
+    return 0;
+  }
+  if (w == 0.0f || h == 0.0f) {
+    return 1;
+  }
+  int k = dir->depth;
+  float ga = dir->alpha[k];
+  if (ga <= 0.0f) {
+    return 1;
+  }
+  double cx0 = dir->cx0[k] > 0.0 ? dir->cx0[k] : 0.0;
+  double cx1 = dir->cx1[k] < (double)dir->w ? dir->cx1[k] : (double)dir->w;
+  double cy0 = dir->cy0[k] > 0.0 ? dir->cy0[k] : 0.0;
+  double cy1 = dir->cy1[k] < (double)dir->h ? dir->cy1[k] : (double)dir->h;
+  if (cx1 <= cx0 || cy1 <= cy0) {
+    return 1;
+  }
+  float ca = a < 0.0f ? 0.0f : (a > 1.0f ? 1.0f : a);
+  if (ca <= 0.0f) {
+    return 1;
+  }
+  float cr = r < 0.0f ? 0.0f : (r > 1.0f ? 1.0f : r);
+  float cg = g < 0.0f ? 0.0f : (g > 1.0f ? 1.0f : g);
+  float cb = b < 0.0f ? 0.0f : (b > 1.0f ? 1.0f : b);
+  CGRect dr = CGRectStandardize(
+      CGRectApplyAffineTransform(CGRectStandardize(CGRectMake(x, y, w, h)), m));
+  double rx0 = CGRectGetMinX(dr), rx1 = CGRectGetMaxX(dr);
+  double ry0 = CGRectGetMinY(dr), ry1 = CGRectGetMaxY(dr);
+  if (!isfinite(rx0) || !isfinite(rx1) || !isfinite(ry0) || !isfinite(ry1)) {
+    return 0;
+  }
+  if (rx1 <= cx0 || rx0 >= cx1 || ry1 <= cy0 || ry0 >= cy1) {
+    return 1;
+  }
+  if (rx0 < cx0) rx0 = cx0;
+  if (rx1 > cx1) rx1 = cx1;
+  if (ry0 < cy0) ry0 = cy0;
+  if (ry1 > cy1) ry1 = cy1;
+  if (rx1 <= rx0 || ry1 <= ry0) {
+    return 1;
+  }
+  long x0 = (long)floor(rx0), x1 = (long)ceil(rx1);
+  long y0 = (long)floor(ry0), y1 = (long)ceil(ry1);
+  if (x0 < 0) x0 = 0;
+  if (x1 > dir->w) x1 = dir->w;
+  if (y0 < 0) y0 = 0;
+  if (y1 > dir->h) y1 = dir->h;
+  if (x1 <= x0 || y1 <= y0) {
+    return 1;
+  }
+  objc2_dclip noclip = {x0, x1, y0, y1, -1, -1, -1, -1, 1.0f, 1.0f, 1.0f, 1.0f, ga};
+  float cf[4] = {
+      (dir->bgra ? cb : cr) * ca * 255.0f,
+      cg * ca * 255.0f,
+      (dir->bgra ? cr : cb) * ca * 255.0f,
+      ca * 255.0f,
+  };
+  uint8_t q[4];
+  for (int ch = 0; ch < 4; ch++) {
+    q[ch] = (uint8_t)(cf[ch] + 0.5f);
+  }
+  uint32_t q32 = 0;
+  memcpy(&q32, q, 4);
+  float fl = (float)objc2_span_cover((double)x0, (double)(x0 + 1), rx0, rx1);
+  long ix0 = fl < 0.999f ? x0 + 1 : x0;
+  float fr = (x1 - 1 >= ix0)
+                 ? (float)objc2_span_cover((double)(x1 - 1), (double)x1, rx0, rx1)
+                 : 1.0f;
+  long ix1 = (x1 - 1 >= ix0 && fr < 0.999f) ? x1 - 1 : x1;
+  uint8_t ql[4], qr[4];
+  for (int ch = 0; ch < 4; ch++) {
+    ql[ch] = (uint8_t)(cf[ch] * fl + 0.5f);
+    qr[ch] = (uint8_t)(cf[ch] * fr + 0.5f);
+  }
+  int can_store = (q[3] == 255u && ga >= 0.999f);
+  for (long py = y0; py < y1; py++) {
+    float fy = (float)objc2_span_cover((double)py, (double)(py + 1), ry0, ry1);
+    if (fy <= 0.0f) {
+      continue;
+    }
+    if (fy >= 0.999f) {
+      if (ix0 > x0) {
+        objc2_direct_px(dir, &noclip, x0, py, ql);
+      }
+      if (ix1 > ix0) {
+        if (can_store) {
+          uint32_t *p32 =
+              (uint32_t *)(dir->data + (size_t)(dir->h - 1 - py) * dir->bpr) +
+              ix0;
+          for (long ci = 0; ci < ix1 - ix0; ci++) {
+            p32[ci] = q32;
+          }
+        } else {
+          objc2_direct_run(dir, &noclip, ix0, ix1 - ix0, py, q);
+        }
+      }
+      if (ix1 < x1) {
+        objc2_direct_px(dir, &noclip, ix1, py, qr);
+      }
+    } else {
+      if (ix0 > x0) {
+        uint8_t qly[4];
+        float fk = fy * fl;
+        for (int ch = 0; ch < 4; ch++) {
+          qly[ch] = (uint8_t)(cf[ch] * fk + 0.5f);
+        }
+        objc2_direct_px(dir, &noclip, x0, py, qly);
+      }
+      if (ix1 > ix0) {
+        uint8_t qy[4];
+        for (int ch = 0; ch < 4; ch++) {
+          qy[ch] = (uint8_t)(cf[ch] * fy + 0.5f);
+        }
+        objc2_direct_run(dir, &noclip, ix0, ix1 - ix0, py, qy);
+      }
+      if (ix1 < x1) {
+        uint8_t qry[4];
+        float fk = fy * fr;
+        for (int ch = 0; ch < 4; ch++) {
+          qry[ch] = (uint8_t)(cf[ch] * fk + 0.5f);
+        }
+        objc2_direct_px(dir, &noclip, ix1, py, qry);
+      }
+    }
+  }
+  return 1;
+}
+
+static int objc2_direct_clear_rect(const objc2_direct *dir, CGContextRef ctx,
+                                   float x, float y, float w, float h) {
+  if (!objc2_direct_ok(dir)) {
+    return 0;
+  }
+  if (!isfinite(x) || !isfinite(y) || !isfinite(w) || !isfinite(h)) {
+    return 0;
+  }
+  CGAffineTransform m = CGContextGetCTM(ctx);
+  if (fabs(m.b) > 1.0e-9 || fabs(m.c) > 1.0e-9) {
+    return 0;
+  }
+  if (w == 0.0f || h == 0.0f) {
+    return 1;
+  }
+  int k = dir->depth;
+  double cx0 = dir->cx0[k] > 0.0 ? dir->cx0[k] : 0.0;
+  double cx1 = dir->cx1[k] < (double)dir->w ? dir->cx1[k] : (double)dir->w;
+  double cy0 = dir->cy0[k] > 0.0 ? dir->cy0[k] : 0.0;
+  double cy1 = dir->cy1[k] < (double)dir->h ? dir->cy1[k] : (double)dir->h;
+  if (cx1 <= cx0 || cy1 <= cy0) {
+    return 1;
+  }
+  CGRect dr = CGRectStandardize(
+      CGRectApplyAffineTransform(CGRectStandardize(CGRectMake(x, y, w, h)), m));
+  double rx0 = CGRectGetMinX(dr), rx1 = CGRectGetMaxX(dr);
+  double ry0 = CGRectGetMinY(dr), ry1 = CGRectGetMaxY(dr);
+  if (!isfinite(rx0) || !isfinite(rx1) || !isfinite(ry0) || !isfinite(ry1)) {
+    return 0;
+  }
+  if (rx1 <= cx0 || rx0 >= cx1 || ry1 <= cy0 || ry0 >= cy1) {
+    return 1;
+  }
+  if (rx0 < cx0) rx0 = cx0;
+  if (rx1 > cx1) rx1 = cx1;
+  if (ry0 < cy0) ry0 = cy0;
+  if (ry1 > cy1) ry1 = cy1;
+  if (rx1 <= rx0 || ry1 <= ry0) {
+    return 1;
+  }
+  double rr_x0 = round(rx0), rr_x1 = round(rx1);
+  double rr_y0 = round(ry0), rr_y1 = round(ry1);
+  if (fabs(rx0 - rr_x0) > 1.0e-4 || fabs(rx1 - rr_x1) > 1.0e-4 ||
+      fabs(ry0 - rr_y0) > 1.0e-4 || fabs(ry1 - rr_y1) > 1.0e-4) {
+    return 0;
+  }
+  long x0 = (long)rr_x0, x1 = (long)rr_x1;
+  long y0 = (long)rr_y0, y1 = (long)rr_y1;
+  if (x0 < 0) x0 = 0;
+  if (x1 > dir->w) x1 = dir->w;
+  if (y0 < 0) y0 = 0;
+  if (y1 > dir->h) y1 = dir->h;
+  if (x1 <= x0 || y1 <= y0) {
+    return 1;
+  }
+  size_t row_bytes = (size_t)(x1 - x0) * 4u;
+  for (long py = y0; py < y1; py++) {
+    memset(dir->data + (size_t)(dir->h - 1 - py) * dir->bpr + (size_t)x0 * 4u,
+           0, row_bytes);
+  }
   return 1;
 }
 
@@ -2003,8 +2379,9 @@ static int32_t objc2_cg_replay_impl(CGContextRef ctx, moonbit_bytes_t commands,
   int32_t executed = 0;
   int32_t save_depth = 0;
   int32_t status = 0;
-  objc2_path_rec rec = {0};
-  objc2_rec_reset(&rec);
+  objc2_tl_ensure_cleanup(&objc2_tl);
+  objc2_path_rec *rec = &objc2_tl.rec;
+  objc2_rec_reset(rec);
   objc2_direct dir;
   objc2_replay_session *sess = &objc2_cg_session;
   if (session) {
@@ -2134,8 +2511,10 @@ static int32_t objc2_cg_replay_impl(CGContextRef ctx, moonbit_bytes_t commands,
       float b = objc2_cg_read_f32(buf + pos + 24);
       float a = objc2_cg_read_f32(buf + pos + 28);
       pos += 32u;
-      CGContextSetRGBFillColor(ctx, r, g, b, a);
-      CGContextFillRect(ctx, CGRectMake(x, y, w, h));
+      if (!objc2_direct_fill_rect(&dir, ctx, x, y, w, h, r, g, b, a)) {
+        CGContextSetRGBFillColor(ctx, r, g, b, a);
+        CGContextFillRect(ctx, CGRectMake(x, y, w, h));
+      }
       break;
     }
     case OBJC2_CG_OP_STROKE_RECT: {
@@ -2175,10 +2554,13 @@ static int32_t objc2_cg_replay_impl(CGContextRef ctx, moonbit_bytes_t commands,
       float a = objc2_cg_read_f32(buf + pos + 36);
       pos += 40u;
       if (w > 0.0f && h > 0.0f) {
-        CGContextSetRGBFillColor(ctx, r, g, b, a);
         if (rx <= 0.0f || ry <= 0.0f) {
-          CGContextFillRect(ctx, CGRectMake(x, y, w, h));
+          if (!objc2_direct_fill_rect(&dir, ctx, x, y, w, h, r, g, b, a)) {
+            CGContextSetRGBFillColor(ctx, r, g, b, a);
+            CGContextFillRect(ctx, CGRectMake(x, y, w, h));
+          }
         } else {
+          CGContextSetRGBFillColor(ctx, r, g, b, a);
           CGPathRef path = objc2_cg_rounded_rect_path(x, y, w, h, rx, ry);
           if (path != NULL) {
             CGContextBeginPath(ctx);
@@ -2442,12 +2824,14 @@ static int32_t objc2_cg_replay_impl(CGContextRef ctx, moonbit_bytes_t commands,
       float w = objc2_cg_read_f32(buf + pos + 8);
       float h = objc2_cg_read_f32(buf + pos + 12);
       pos += 16u;
-      CGContextClearRect(ctx, CGRectMake(x, y, w, h));
+      if (!objc2_direct_clear_rect(&dir, ctx, x, y, w, h)) {
+        CGContextClearRect(ctx, CGRectMake(x, y, w, h));
+      }
       break;
     }
     case OBJC2_CG_OP_BEGIN_PATH:
       CGContextBeginPath(ctx);
-      objc2_rec_reset(&rec);
+      objc2_rec_reset(rec);
       break;
     case OBJC2_CG_OP_MOVE_TO: {
       if (len - pos < 8u) {
@@ -2456,7 +2840,7 @@ static int32_t objc2_cg_replay_impl(CGContextRef ctx, moonbit_bytes_t commands,
       }
       CGContextMoveToPoint(ctx, objc2_cg_read_f32(buf + pos),
                            objc2_cg_read_f32(buf + pos + 4));
-      objc2_rec_push(&rec, objc2_cg_read_f32(buf + pos),
+      objc2_rec_push(rec, objc2_cg_read_f32(buf + pos),
                      objc2_cg_read_f32(buf + pos + 4), 1);
       pos += 8u;
       break;
@@ -2468,7 +2852,7 @@ static int32_t objc2_cg_replay_impl(CGContextRef ctx, moonbit_bytes_t commands,
       }
       CGContextAddLineToPoint(ctx, objc2_cg_read_f32(buf + pos),
                               objc2_cg_read_f32(buf + pos + 4));
-      objc2_rec_push(&rec, objc2_cg_read_f32(buf + pos),
+      objc2_rec_push(rec, objc2_cg_read_f32(buf + pos),
                      objc2_cg_read_f32(buf + pos + 4), 0);
       pos += 8u;
       break;
@@ -2485,8 +2869,8 @@ static int32_t objc2_cg_replay_impl(CGContextRef ctx, moonbit_bytes_t commands,
         /* Raise the quad to a cubic for the recorder. */
         float qx = objc2_cg_read_f32(buf + pos), qy = objc2_cg_read_f32(buf + pos + 4);
         float ex = objc2_cg_read_f32(buf + pos + 8), ey = objc2_cg_read_f32(buf + pos + 12);
-        float sx = rec.cx, sy = rec.cy;
-        objc2_rec_cubic(&rec, ctx, sx + 2.0f / 3.0f * (qx - sx), sy + 2.0f / 3.0f * (qy - sy),
+        float sx = rec->cx, sy = rec->cy;
+        objc2_rec_cubic(rec, ctx, sx + 2.0f / 3.0f * (qx - sx), sy + 2.0f / 3.0f * (qy - sy),
                         ex + 2.0f / 3.0f * (qx - ex), ey + 2.0f / 3.0f * (qy - ey), ex, ey);
       }
       pos += 16u;
@@ -2501,7 +2885,7 @@ static int32_t objc2_cg_replay_impl(CGContextRef ctx, moonbit_bytes_t commands,
           ctx, objc2_cg_read_f32(buf + pos), objc2_cg_read_f32(buf + pos + 4),
           objc2_cg_read_f32(buf + pos + 8), objc2_cg_read_f32(buf + pos + 12),
           objc2_cg_read_f32(buf + pos + 16), objc2_cg_read_f32(buf + pos + 20));
-      objc2_rec_cubic(&rec, ctx, objc2_cg_read_f32(buf + pos),
+      objc2_rec_cubic(rec, ctx, objc2_cg_read_f32(buf + pos),
                       objc2_cg_read_f32(buf + pos + 4), objc2_cg_read_f32(buf + pos + 8),
                       objc2_cg_read_f32(buf + pos + 12), objc2_cg_read_f32(buf + pos + 16),
                       objc2_cg_read_f32(buf + pos + 20));
@@ -2510,7 +2894,7 @@ static int32_t objc2_cg_replay_impl(CGContextRef ctx, moonbit_bytes_t commands,
     }
     case OBJC2_CG_OP_CLOSE_PATH:
       CGContextClosePath(ctx);
-      objc2_rec_close(&rec);
+      objc2_rec_close(rec);
       break;
     case OBJC2_CG_OP_FILL_PATH: {
       if (len - pos < 1u) {
@@ -2519,7 +2903,7 @@ static int32_t objc2_cg_replay_impl(CGContextRef ctx, moonbit_bytes_t commands,
       }
       int even_odd = buf[pos] == 1u;
       pos += 1u;
-      objc2_rec_reset(&rec);
+      objc2_rec_reset(rec);
       float rgba[4] = {0, 0, 0, 0};
       float line[4] = {0, 0, 0, 0};
       CGGradientRef grad = NULL;
@@ -2577,11 +2961,11 @@ static int32_t objc2_cg_replay_impl(CGContextRef ctx, moonbit_bytes_t commands,
       }
       pos += used;
       if (grad == NULL && nd == 0u && cap == 1u && join == 1u &&
-          objc2_cg_fast_stroke(ctx, &dir, &rec, (double)lw, rgba)) {
-        objc2_rec_reset(&rec);
+          objc2_cg_fast_stroke(ctx, &dir, rec, (double)lw, rgba)) {
+        objc2_rec_reset(rec);
         break;
       }
-      objc2_rec_reset(&rec);
+      objc2_rec_reset(rec);
       CGContextSaveGState(ctx);
       CGContextSetLineWidth(ctx, (CGFloat)lw);
       CGContextSetLineCap(ctx, cap == 1u   ? kCGLineCapRound
@@ -2642,21 +3026,21 @@ static int32_t objc2_cg_replay_impl(CGContextRef ctx, moonbit_bytes_t commands,
   }
 
 done:
+  if (rec->cap > 131072u) {
+    free(rec->xy);
+    free(rec->move);
+    free(rec->closed_at);
+    memset(rec, 0, sizeof(*rec));
+  }
   if (session) {
     sess->depth = save_depth;
     sess->dir = dir;
-    free(rec.xy);
-    free(rec.move);
-    free(rec.closed_at);
     return status < 0 ? status : executed;
   }
   while (save_depth > 0) {
     CGContextRestoreGState(ctx);
     save_depth--;
   }
-  free(rec.xy);
-  free(rec.move);
-  free(rec.closed_at);
   /* The replay restores its own saves; state set outside any save stays on
    * the context, which then is no longer in the default state. */
   if (dir.dirty0 && objc2_cg_pristine == ctx) {
@@ -2811,6 +3195,156 @@ int32_t objc2_cg_context_copy_to_iosurface(CGContextRef ctx, void *surf_ptr) {
   IOSurfaceUnlock(surf, 0, NULL);
   return 1;
 }
+
+MOONBIT_FFI_EXPORT
+void *objc2_cg_iosurface_create_bgra8_srgb(int32_t width, int32_t height) {
+  if (width <= 0 || height <= 0 || (size_t)width > SIZE_MAX / 4u) {
+    return NULL;
+  }
+  size_t min_bpr = (size_t)width * 4u;
+  size_t aligned_bpr = IOSurfaceAlignProperty(kIOSurfaceBytesPerRow, min_bpr);
+  if (aligned_bpr < min_bpr) {
+    aligned_bpr = min_bpr;
+  }
+  if (aligned_bpr > (size_t)INT64_MAX / (size_t)height) {
+    return NULL;
+  }
+  int64_t alloc_size = (int64_t)(aligned_bpr * (size_t)height);
+  int64_t bpr_val = (int64_t)aligned_bpr;
+  int64_t w_val = (int64_t)width;
+  int64_t h_val = (int64_t)height;
+  int64_t bpe_val = 4;
+  int64_t fmt_val = (int64_t)0x42475241u; /* 'BGRA' */
+
+  CFNumberRef n_w = CFNumberCreate(kCFAllocatorDefault, kCFNumberSInt64Type, &w_val);
+  CFNumberRef n_h = CFNumberCreate(kCFAllocatorDefault, kCFNumberSInt64Type, &h_val);
+  CFNumberRef n_bpe =
+      CFNumberCreate(kCFAllocatorDefault, kCFNumberSInt64Type, &bpe_val);
+  CFNumberRef n_bpr =
+      CFNumberCreate(kCFAllocatorDefault, kCFNumberSInt64Type, &bpr_val);
+  CFNumberRef n_sz =
+      CFNumberCreate(kCFAllocatorDefault, kCFNumberSInt64Type, &alloc_size);
+  CFNumberRef n_fmt =
+      CFNumberCreate(kCFAllocatorDefault, kCFNumberSInt64Type, &fmt_val);
+
+  IOSurfaceRef surf = NULL;
+  if (n_w && n_h && n_bpe && n_bpr && n_sz && n_fmt) {
+    const void *keys[6] = {
+        kIOSurfaceWidth,           kIOSurfaceHeight,
+        kIOSurfaceBytesPerElement, kIOSurfaceBytesPerRow,
+        kIOSurfaceAllocSize,       kIOSurfacePixelFormat,
+    };
+    const void *vals[6] = {n_w, n_h, n_bpe, n_bpr, n_sz, n_fmt};
+    CFDictionaryRef props = CFDictionaryCreate(
+        kCFAllocatorDefault, keys, vals, 6, &kCFTypeDictionaryKeyCallBacks,
+        &kCFTypeDictionaryValueCallBacks);
+    if (props != NULL) {
+      surf = IOSurfaceCreate(props);
+      CFRelease(props);
+    }
+  }
+  if (n_w) CFRelease(n_w);
+  if (n_h) CFRelease(n_h);
+  if (n_bpe) CFRelease(n_bpe);
+  if (n_bpr) CFRelease(n_bpr);
+  if (n_sz) CFRelease(n_sz);
+  if (n_fmt) CFRelease(n_fmt);
+  if (surf != NULL) {
+    IOSurfaceSetValue(surf, kIOSurfaceColorSpace, kCGColorSpaceSRGB);
+  }
+  return (void *)surf;
+}
+
+MOONBIT_FFI_EXPORT
+void *objc2_cg_iosurface_render_begin(void *surf_ptr, int32_t clear,
+                                      void *copy_from_ptr) {
+  IOSurfaceRef surf = (IOSurfaceRef)surf_ptr;
+  IOSurfaceRef copy_from = (IOSurfaceRef)copy_from_ptr;
+  if (surf == NULL) {
+    return NULL;
+  }
+  size_t w = IOSurfaceGetWidth(surf);
+  size_t h = IOSurfaceGetHeight(surf);
+  size_t bpe = IOSurfaceGetBytesPerElement(surf);
+  if (bpe != 4u || IOSurfaceGetPixelFormat(surf) != 0x42475241u || w == 0u ||
+      h == 0u || w > SIZE_MAX / 4u) {
+    return NULL;
+  }
+  if (IOSurfaceLock(surf, 0, NULL) != 0) {
+    return NULL;
+  }
+  uint8_t *dst = (uint8_t *)IOSurfaceGetBaseAddress(surf);
+  size_t dst_bpr = IOSurfaceGetBytesPerRow(surf);
+  if (dst == NULL || dst_bpr < w * 4u || dst_bpr > SIZE_MAX / h) {
+    IOSurfaceUnlock(surf, 0, NULL);
+    return NULL;
+  }
+  if (copy_from != NULL) {
+    if (copy_from != surf) {
+      int copied = 0;
+      if (IOSurfaceGetWidth(copy_from) == w &&
+          IOSurfaceGetHeight(copy_from) == h &&
+          IOSurfaceGetBytesPerElement(copy_from) == 4u &&
+          IOSurfaceGetPixelFormat(copy_from) == 0x42475241u &&
+          IOSurfaceLock(copy_from, kIOSurfaceLockReadOnly, NULL) == 0) {
+        const uint8_t *src =
+            (const uint8_t *)IOSurfaceGetBaseAddress(copy_from);
+        size_t src_bpr = IOSurfaceGetBytesPerRow(copy_from);
+        if (src != NULL && src_bpr >= w * 4u) {
+          if (src_bpr == dst_bpr) {
+            memcpy(dst, src, h * dst_bpr);
+          } else {
+            size_t row_bytes = w * 4u;
+            for (size_t y = 0; y < h; y++) {
+              memcpy(dst + y * dst_bpr, src + y * src_bpr, row_bytes);
+            }
+          }
+          copied = 1;
+        }
+        IOSurfaceUnlock(copy_from, kIOSurfaceLockReadOnly, NULL);
+      }
+      if (!copied) {
+        IOSurfaceUnlock(surf, 0, NULL);
+        return NULL;
+      }
+    }
+  } else if (clear != 0) {
+    memset(dst, 0, h * dst_bpr);
+  }
+  CGColorSpaceRef space = objc2_cg_color_space(1);
+  if (space == NULL) {
+    IOSurfaceUnlock(surf, 0, NULL);
+    return NULL;
+  }
+  CGContextRef ctx = CGBitmapContextCreate(
+      dst, w, h, 8, dst_bpr, space,
+      (CGBitmapInfo)(kCGImageAlphaPremultipliedFirst |
+                     kCGBitmapByteOrder32Little));
+  if (ctx == NULL) {
+    IOSurfaceUnlock(surf, 0, NULL);
+    return NULL;
+  }
+  objc2_cg_pristine = ctx;
+  return (void *)ctx;
+}
+
+MOONBIT_FFI_EXPORT
+void objc2_cg_iosurface_render_end(CGContextRef ctx, void *surf_ptr) {
+  if (ctx != NULL) {
+    if (objc2_cg_pristine == ctx) {
+      objc2_cg_pristine = NULL;
+    }
+    if (objc2_cg_session.ctx == ctx) {
+      objc2_cg_session.active = 0;
+      objc2_cg_session.ctx = NULL;
+    }
+    CGContextFlush(ctx);
+    CGContextRelease(ctx);
+  }
+  if (surf_ptr != NULL) {
+    IOSurfaceUnlock((IOSurfaceRef)surf_ptr, 0, NULL);
+  }
+}
 #else
 MOONBIT_FFI_EXPORT
 void *objc2_cg_image_from_iosurface(void *surf_ptr, int32_t premultiplied,
@@ -2826,5 +3360,27 @@ int32_t objc2_cg_context_copy_to_iosurface(CGContextRef ctx, void *surf_ptr) {
   (void)ctx;
   (void)surf_ptr;
   return 0;
+}
+
+MOONBIT_FFI_EXPORT
+void *objc2_cg_iosurface_create_bgra8_srgb(int32_t width, int32_t height) {
+  (void)width;
+  (void)height;
+  return NULL;
+}
+
+MOONBIT_FFI_EXPORT
+void *objc2_cg_iosurface_render_begin(void *surf_ptr, int32_t clear,
+                                      void *copy_from_ptr) {
+  (void)surf_ptr;
+  (void)clear;
+  (void)copy_from_ptr;
+  return NULL;
+}
+
+MOONBIT_FFI_EXPORT
+void objc2_cg_iosurface_render_end(CGContextRef ctx, void *surf_ptr) {
+  (void)ctx;
+  (void)surf_ptr;
 }
 #endif

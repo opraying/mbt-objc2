@@ -1,4 +1,7 @@
 #include <TargetConditionals.h>
+#if defined(__ARM_NEON)
+#include <arm_neon.h>
+#endif
 #include <CoreFoundation/CoreFoundation.h>
 #include <CoreGraphics/CoreGraphics.h>
 #include <moonbit.h>
@@ -369,7 +372,9 @@ static int objc2_cg_copy_rgba8_fast(CGImageRef image, size_t width,
     return 0;
   }
   CGBitmapInfo order = info & kCGBitmapByteOrderMask;
-  if (order != kCGBitmapByteOrderDefault && order != kCGBitmapByteOrder32Big) {
+  if (order != kCGBitmapByteOrderDefault &&
+      order != kCGBitmapByteOrder32Big &&
+      order != kCGBitmapByteOrder32Little) {
     return 0;
   }
   CGImageAlphaInfo alpha = CGImageGetAlphaInfo(image);
@@ -378,15 +383,25 @@ static int objc2_cg_copy_rgba8_fast(CGImageRef image, size_t width,
     FAST_NONE = 0,
     FAST_RGBA,
     FAST_RGBX,
+    FAST_BGRA,
+    FAST_BGRX,
     FAST_RGB,
     FAST_GRAY,
     FAST_GRAY_ALPHA
   } layout = FAST_NONE;
   switch (CGColorSpaceGetModel(space)) {
   case kCGColorSpaceModelRGB:
-    if (bpp == 32 &&
-        ((!premultiplied && alpha == kCGImageAlphaLast) ||
-         (premultiplied && alpha == kCGImageAlphaPremultipliedLast))) {
+    if (order == kCGBitmapByteOrder32Little) {
+      if (bpp == 32 &&
+          ((!premultiplied && alpha == kCGImageAlphaFirst) ||
+           (premultiplied && alpha == kCGImageAlphaPremultipliedFirst))) {
+        layout = FAST_BGRA;
+      } else if (bpp == 32 && alpha == kCGImageAlphaNoneSkipFirst) {
+        layout = FAST_BGRX;
+      }
+    } else if (bpp == 32 &&
+               ((!premultiplied && alpha == kCGImageAlphaLast) ||
+                (premultiplied && alpha == kCGImageAlphaPremultipliedLast))) {
       layout = FAST_RGBA;
     } else if (bpp == 32 && alpha == kCGImageAlphaNoneSkipLast) {
       layout = FAST_RGBX;
@@ -395,6 +410,9 @@ static int objc2_cg_copy_rgba8_fast(CGImageRef image, size_t width,
     }
     break;
   case kCGColorSpaceModelMonochrome:
+    if (order == kCGBitmapByteOrder32Little) {
+      break;
+    }
     if (bpp == 8 && alpha == kCGImageAlphaNone) {
       layout = FAST_GRAY;
     } else if (bpp == 16 && !premultiplied && alpha == kCGImageAlphaLast) {
@@ -430,6 +448,35 @@ static int objc2_cg_copy_rgba8_fast(CGImageRef image, size_t width,
     switch (layout) {
     case FAST_RGBA:
       memcpy(d, s, width * 4);
+      break;
+    case FAST_BGRA: {
+      size_t x = 0;
+#if defined(__ARM_NEON)
+      for (; x + 16 <= width; x += 16) {
+        uint8x16x4_t v = vld4q_u8(s + x * 4);
+        uint8x16_t tmp = v.val[0];
+        v.val[0] = v.val[2];
+        v.val[2] = tmp;
+        vst4q_u8(d + x * 4, v);
+      }
+#endif
+      for (; x < width; x++) {
+        const uint8_t *sp = s + x * 4;
+        uint8_t *dp = d + x * 4;
+        dp[0] = sp[2];
+        dp[1] = sp[1];
+        dp[2] = sp[0];
+        dp[3] = sp[3];
+      }
+      break;
+    }
+    case FAST_BGRX:
+      for (size_t x = 0; x < width; x++, s += 4, d += 4) {
+        d[0] = s[2];
+        d[1] = s[1];
+        d[2] = s[0];
+        d[3] = 255;
+      }
       break;
     case FAST_RGBX:
       for (size_t x = 0; x < width; x++, s += 4, d += 4) {

@@ -941,6 +941,8 @@ pub fn cg_context_translate_ctm(CGContext?, Double, Double) -> Unit
 
 pub fn[S : @CoreFoundation.AsCFDictionary] cg_convert_color_data_with_format(UInt64, UInt64, Bytes, (UInt32, @Objc2Runtime.Ptr, @Objc2Runtime.Bitflags[CGBitmapInfo], UInt64, UInt64, CGColorRenderingIntent, @Objc2Runtime.Ptr), Bytes, (UInt32, @Objc2Runtime.Ptr, @Objc2Runtime.Bitflags[CGBitmapInfo], UInt64, UInt64, CGColorRenderingIntent, @Objc2Runtime.Ptr), S) -> Bool
 
+pub fn cg_create_bgra8_srgb_iosurface(Int32, Int32) -> @Objc2Runtime.CFRetained[@IOSurface.IOSurface]?
+
 #deprecated
 pub fn cg_cursor_is_drawn_in_framebuffer() -> Int32
 
@@ -2065,6 +2067,10 @@ pub fn cg_release_display_fade_reservation_status_available() -> Bool
 
 #deprecated
 pub fn cg_release_screen_refresh_rects(@Objc2Runtime.Ptr) -> Unit
+
+pub fn cg_render_bgra8_image(Int32, Int32, (CGContext) -> Unit, premultiplied? : Bool, base? : @Objc2Runtime.CFRetained[CGImage]?) -> @Objc2Runtime.CFRetained[CGImage]?
+
+pub fn cg_render_into_iosurface(@Objc2Runtime.CFRetained[@IOSurface.IOSurface], (CGContext) -> Unit, clear? : Bool, copy_from? : @Objc2Runtime.CFRetained[@IOSurface.IOSurface]?) -> Bool
 
 pub fn cg_render_rgba8_image(Int32, Int32, (CGContext) -> Unit, premultiplied? : Bool, base? : @Objc2Runtime.CFRetained[CGImage]?) -> @Objc2Runtime.CFRetained[CGImage]?
 
@@ -4221,6 +4227,7 @@ pub fn CGDrawBatch::curve_to(Self, Double, Double, Double, Double, Double, Doubl
 pub fn CGDrawBatch::draw_image(Self, CGImage, Double, Double, Double, Double) -> Unit
 pub fn CGDrawBatch::draw_line(Self, Double, Double, Double, Double, Double, Double, Double, Double, Double) -> Unit
 pub fn CGDrawBatch::fill_band(Self, Double, Double, ArrayView[Double], ArrayView[Double], CGBatchPaint) -> Unit
+pub fn CGDrawBatch::fill_band_f32_bytes(Self, Double, Double, Int32, Bytes, Int32, Int32, CGBatchPaint) -> Unit
 pub fn CGDrawBatch::fill_circle(Self, Double, Double, Double, Double, Double, Double, Double) -> Unit
 pub fn CGDrawBatch::fill_ellipse(Self, Double, Double, Double, Double, Double, Double, Double, Double) -> Unit
 pub fn CGDrawBatch::fill_linear_gradient(Self, Double, Double, Double, Double, Double, Double, Double, Double, Array[(Double, Double, Double, Double, Double)], extends_before? : Bool, extends_after? : Bool) -> Unit

@@ -116,6 +116,21 @@ extern "C" fn objc2_cg_bitmap_context_rgba8_detachable_from(
 ) -> CGContext = "objc2_cg_bitmap_context_rgba8_detachable_from"
 
 ///|
+extern "C" fn objc2_cg_bitmap_context_bgra8_detachable(
+  width : Int32,
+  height : Int32,
+  premultiplied : Bool,
+) -> CGContext = "objc2_cg_bitmap_context_bgra8_detachable"
+
+///|
+extern "C" fn objc2_cg_bitmap_context_bgra8_detachable_from(
+  width : Int32,
+  height : Int32,
+  premultiplied : Bool,
+  base : CGImage,
+) -> CGContext = "objc2_cg_bitmap_context_bgra8_detachable_from"
+
+///|
 extern "C" fn objc2_cg_bitmap_context_detach_image(ctx : CGContext) -> CGImage = "objc2_cg_bitmap_context_detach_image"
 
 ///|
@@ -144,6 +159,32 @@ pub fn cg_render_rgba8_image(
       })
     None =>
       objc2_cg_bitmap_context_rgba8_detachable(width, height, premultiplied)
+  }
+  guard adopt_cgcontext(raw_ctx) is Some(ctx) else { return None }
+  draw(ctx)
+  @Objc2Runtime.CFRetained::adopt(objc2_cg_bitmap_context_detach_image(ctx))
+}
+
+///|
+/// Draw into a fresh sRGB 8-bpc native BGRA bitmap (`kCGBitmapByteOrder32Little |
+/// kCGImageAlphaPremultipliedFirst`, cleared) and return it as a `CGImage`
+/// that takes over the pixels without copying.
+pub fn cg_render_bgra8_image(
+  width : Int32,
+  height : Int32,
+  draw : (CGContext) -> Unit,
+  premultiplied~ : Bool = true,
+  base~ : @Objc2Runtime.CFRetained[CGImage]? = None,
+) -> @Objc2Runtime.CFRetained[CGImage]? {
+  let raw_ctx = match base {
+    Some(img) =>
+      img.with_raw(fn(raw) {
+        objc2_cg_bitmap_context_bgra8_detachable_from(
+          width, height, premultiplied, raw,
+        )
+      })
+    None =>
+      objc2_cg_bitmap_context_bgra8_detachable(width, height, premultiplied)
   }
   guard adopt_cgcontext(raw_ctx) is Some(ctx) else { return None }
   draw(ctx)
@@ -194,6 +235,25 @@ extern "C" fn objc2_cg_context_copy_to_iosurface(
   ctx : CGContext,
   surface : @IOSurface.IOSurface,
 ) -> Bool = "objc2_cg_context_copy_to_iosurface"
+
+///|
+extern "C" fn objc2_cg_iosurface_create_bgra8_srgb(
+  width : Int32,
+  height : Int32,
+) -> @IOSurface.IOSurface = "objc2_cg_iosurface_create_bgra8_srgb"
+
+///|
+extern "C" fn objc2_cg_iosurface_render_begin(
+  surface : @IOSurface.IOSurface,
+  clear : Bool,
+  copy_from : @Objc2Runtime.Ptr,
+) -> CGContext = "objc2_cg_iosurface_render_begin"
+
+///|
+extern "C" fn objc2_cg_iosurface_render_end(
+  ctx : CGContext,
+  surface : @IOSurface.IOSurface,
+) -> Unit = "objc2_cg_iosurface_render_end"
 
 ///|
 /// Create a GC-managed 8-bpc RGBA `CGImage` directly backed by MoonBit `bytes`
@@ -912,6 +972,57 @@ pub fn CGContext::copy_to_iosurface(
 }
 
 ///|
+/// Allocate a 32-bpp `'BGRA'` `IOSurface` tagged with `kCGColorSpaceSRGB`.
+pub fn cg_create_bgra8_srgb_iosurface(
+  width : Int32,
+  height : Int32,
+) -> @Objc2Runtime.CFRetained[@IOSurface.IOSurface]? {
+  if width <= 0 || height <= 0 {
+    return None
+  }
+  @Objc2Runtime.CFRetained::adopt(
+    objc2_cg_iosurface_create_bgra8_srgb(width, height),
+  )
+}
+
+///|
+/// Lock `surf`, create a direct sRGB BGRA8 `CGBitmapContext` over its pixels,
+/// run `draw(ctx)`, flush/release the context, and unlock `surf`.
+///
+/// When `copy_from` is `Some(prev)` (of matching dimensions), `prev`'s pixels
+/// are `memcpy`'d into `surf` before drawing so partial-damage repaints avoid
+/// `CGContextDrawImage`.
+pub fn cg_render_into_iosurface(
+  surf : @Objc2Runtime.CFRetained[@IOSurface.IOSurface],
+  draw : (CGContext) -> Unit,
+  clear~ : Bool = true,
+  copy_from~ : @Objc2Runtime.CFRetained[@IOSurface.IOSurface]? = None,
+) -> Bool {
+  surf.with_raw(fn(raw_surf) {
+    let raw_ctx = match copy_from {
+      Some(src) =>
+        src.with_raw(fn(raw_src) {
+          objc2_cg_iosurface_render_begin(
+            raw_surf,
+            clear,
+            raw_src.as_cftype().as_ptr(),
+          )
+        })
+      None =>
+        objc2_cg_iosurface_render_begin(
+          raw_surf,
+          clear,
+          @Objc2Runtime.null_ptr(),
+        )
+    }
+    guard adopt_cgcontext(raw_ctx) is Some(ctx) else { return false }
+    draw(ctx)
+    objc2_cg_iosurface_render_end(ctx, raw_surf)
+    true
+  })
+}
+
+///|
 /// Paint of `fill_path` / `stroke_path`.
 #derive(Eq, Debug)
 pub(all) enum CGBatchPaint {
@@ -1097,6 +1208,43 @@ pub fn CGDrawBatch::fill_band(
   }
   for i in 0..<n {
     self.push_f32(bots[i])
+  }
+  self.push_paint(paint)
+  self.count = self.count + 1
+}
+
+///|
+/// Stream a `fill_band` command whose `tops` and `bots` arrays are already
+/// packed little-endian 32-bit floats at `tops_off` / `bots_off` inside `src`.
+pub fn CGDrawBatch::fill_band_f32_bytes(
+  self : CGDrawBatch,
+  x0 : Double,
+  dx : Double,
+  n : Int32,
+  src : Bytes,
+  tops_off : Int32,
+  bots_off : Int32,
+  paint : CGBatchPaint,
+) -> Unit {
+  if n < 2 || tops_off < 0 || bots_off < 0 {
+    return
+  }
+  let bytes_n = n.to_int64() * 4L
+  let src_len = src.length().to_int64()
+  if tops_off.to_int64() + bytes_n > src_len ||
+    bots_off.to_int64() + bytes_n > src_len {
+    return
+  }
+  let nb = n * 4
+  self.buf.push(CG_BATCH_OP_FILL_BAND)
+  self.push_f32(x0)
+  self.push_f32(dx)
+  self.push_u32(n.reinterpret_as_uint())
+  for i in 0..<nb {
+    self.buf.push(src[tops_off + i])
+  }
+  for i in 0..<nb {
+    self.buf.push(src[bots_off + i])
   }
   self.push_paint(paint)
   self.count = self.count + 1
