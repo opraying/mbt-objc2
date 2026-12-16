@@ -721,7 +721,7 @@ pub fn run_app(
 /// `systemBackgroundColor`) is passed to `on_connect`, followed by
 /// `makeKeyAndVisible()`.
 pub fn run_scene_app(
-  args~ : Array[String] = ["app"],
+  args~ : ArrayView[String] = ["app"],
   on_connect~ : (UIWindow) -> Unit,
   on_resize? : (UIWindow) -> Unit,
   on_active? : () -> Unit,
@@ -836,7 +836,7 @@ pub fn run_scene_app(
     |> @Objc2Runtime.ClassDecl::register_default()
   ignore(app_del_cls)
 
-  run_application_main(args~, delegate_class=Some(app_cls_name))
+  run_application_main(args=args.to_owned(), delegate_class=Some(app_cls_name))
 }
 
 ///|

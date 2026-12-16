@@ -3926,7 +3926,7 @@ pub fn run_app(args? : Array[String], principal_class? : String?, delegate_class
 
 pub fn run_application_main(args? : Array[String], principal_class? : String?, delegate_class? : String?) -> Int32 raise @Objc2Runtime.CocoaError
 
-pub fn run_scene_app(args? : Array[String], on_connect~ : (UIWindow) -> Unit, on_resize? : (UIWindow) -> Unit, on_active? : () -> Unit, on_resign_active? : () -> Unit, on_background? : () -> Unit, on_foreground? : () -> Unit, on_disconnect? : () -> Unit) -> Int32 raise @Objc2Runtime.CocoaError
+pub fn run_scene_app(args? : ArrayView[String], on_connect~ : (UIWindow) -> Unit, on_resize? : (UIWindow) -> Unit, on_active? : () -> Unit, on_resign_active? : () -> Unit, on_background? : () -> Unit, on_foreground? : () -> Unit, on_disconnect? : () -> Unit) -> Int32 raise @Objc2Runtime.CocoaError
 
 pub fn set_clipboard_text(String) -> Unit
 
