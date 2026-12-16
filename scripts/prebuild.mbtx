@@ -364,6 +364,58 @@ async fn capture(cmd : String, args : Array[String]) -> String? {
 
 ///|
 async fn sdk_path(sdk : String) -> String {
+  if env("OBJC2_SDKROOT") is Some(explicit) {
+    let trimmed = explicit.trim().to_owned()
+    if trimmed != "" && exists(trimmed) {
+      return trimmed
+    }
+  }
+  let sdk_prefix = match sdk {
+    "iphoneos" => "iPhoneOS"
+    "iphonesimulator" => "iPhoneSimulator"
+    _ => "MacOSX"
+  }
+  let plat_subdir = match sdk {
+    "iphoneos" => "iPhoneOS.platform/Developer/SDKs"
+    "iphonesimulator" => "iPhoneSimulator.platform/Developer/SDKs"
+    _ => "MacOSX.platform/Developer/SDKs"
+  }
+  let darwin_roots : Array[String] = []
+  for key in ["DARWIN_SYSROOT", "MACOS_SYSROOT"] {
+    if env(key) is Some(v) && v.trim() != "" {
+      darwin_roots.push(v.trim().to_owned())
+    }
+  }
+  if env("HOME") is Some(h) && h.trim() != "" {
+    darwin_roots.push(join([h.trim().to_owned(), ".cache/mbt/sdk/darwin-sysroot"]))
+  }
+  for root in darwin_roots {
+    if !exists(root) {
+      continue
+    }
+    let dirs = [
+      root,
+      join([root, "Xcode.app/Contents/Developer/Platforms", plat_subdir]),
+      join([root, "Contents/Developer/Platforms", plat_subdir]),
+      join([root, "Platforms", plat_subdir]),
+      join([root, "SDKs"]),
+    ]
+    for dir in dirs {
+      if exists(join([dir, "System/Library/Frameworks"])) &&
+        dir.contains(sdk_prefix) {
+        return dir
+      }
+      for entry in read_dir_sorted(dir) {
+        if entry.has_prefix(sdk_prefix) && entry.has_suffix(".sdk") {
+          let cand = join([dir, entry])
+          if exists(join([cand, "System/Library/Frameworks"])) ||
+            exists(join([cand, "SDKSettings.json"])) {
+            return cand
+          }
+        }
+      }
+    }
+  }
   match capture("xcrun", ["--sdk", sdk, "--show-sdk-path"]) {
     Some(out) => out.trim().to_owned()
     None => ""
@@ -719,17 +771,14 @@ async fn main {
   }
   let verbose = env("OBJC2_PREBUILD_VERBOSE") == Some("1")
   let os = host_os()
-  if os != "macos" && os != "darwin" {
-    if verbose {
-      log("non-darwin host (\{os}); emitting no framework link flags")
-    }
-    emit(target, "", [])
-    return
-  }
   let sdk = sdk_path(sdk_name)
   if sdk == "" {
     if verbose {
-      log("no \{sdk_name} SDK; emitting no framework link flags")
+      if os != "macos" && os != "darwin" {
+        log("non-darwin host (\{os}) without OBJC2_SDKROOT/DARWIN_SYSROOT; emitting no framework link flags")
+      } else {
+        log("no \{sdk_name} SDK; emitting no framework link flags")
+      }
     }
     emit(target, "", [])
     return
