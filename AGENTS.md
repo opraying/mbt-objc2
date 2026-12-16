@@ -64,3 +64,4 @@ MoonBit bindings to Apple's Objective-C runtime (`opraying/objc2`, `native` targ
 
 - **Ubuntu Cloud (no-SDK hosts ONLY)**: Verify with `moon version` and `./scripts/objc2-build.sh test` (defaults to `Objc2Encode` + `Objc2Tools`). Do not run `moon test` on Apple framework packages or `examples/hello` without Xcode SDK; `LIBCLANG_PATH` is set for the translator. Never install Rust or objc2 crates.
 - **Extras**: `./scripts/objc2-build.sh env --target ios-sim`, `./scripts/objc2-build.sh test --target ios-sim Foundation UIKit`, `./scripts/objc2-build.sh run examples/hello`, `./scripts/new-app.sh <name>`, `./scripts/test-sdk-consumer.sh`.
+- **App packaging (`mx`)**: End-user Apple app bundling, signing, notarization, and Simulator/device deployment are handled by **`mx`** (`opraying/xtool`: `mx pack -t macos-arm64|macos-universal|ios-sim-arm64|ios-arm64`, `mx run`, `mx dev`, `mx sign --notarize`); `scripts/bundle-app.sh` is retained only for repo-internal examples.

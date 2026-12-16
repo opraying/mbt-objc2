@@ -36,3 +36,4 @@ fn demo_objc2() -> Unit raise @Objc2Runtime.CocoaError {
 - **Real-time thread GIL ban**: Never invoke MoonBit closures or acquire the scoped GIL from Mach real-time audio threads (`@Objc2Runtime.is_realtime_thread()`). Set `OBJC2_ABORT_ON_RT_GIL=1` in tests to catch violations.
 - **Availability floors**: APIs above the active floor (default macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0, Mac Catalyst 17.0) guard with `@Objc2Runtime.require_os` and raise `CocoaError` at runtime instead of crashing.
 - **Target selection**: Set `OBJC2_TARGET` or `MBT_TARGET` (`macos`, `ios`, `ios-sim`, `tvos-sim`, `watchos-sim`, `visionos-sim`, `maccatalyst`) when building for non-host Apple slices.
+- **App packaging (`mx`)**: Use **`mx`** (`opraying/xtool`) with `mx.toml` for `.app`/`.dmg`/`.pkg`/`macos-universal`/`.ipa` packaging, zero-config iOS `UIScene` bundling, code signing, notarization, and Simulator/device launch (`mx pack`, `mx run`, `mx dev`, `mx check`).

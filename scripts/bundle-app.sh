@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
-# Assemble and code-sign an Apple .app bundle (macOS, Mac Catalyst, iOS/tvOS/visionOS)
-# from a MoonBit executable package or pre-linked binary.
+# Legacy repo-internal helper to assemble/sign Apple .app bundles for mbt-objc2 examples.
+# For cross-platform MoonBit applications, prefer `mx` (`opraying/xtool`):
+#   mx pack -t macos-arm64|macos-universal|ios-sim-arm64|ios-arm64 [-f app|dmg|pkg|ipa]
 set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"

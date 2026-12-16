@@ -13,7 +13,7 @@ Translator internals: `Objc2Tools/TRANSLATOR.md`.
 `moon test -p opraying/objc2/Foundation` does **not** compile AppKit/UIKit.  
 A bare `moon run Objc2Tools` **does** walk every framework (use `-j` or `--only`).
 
-Link flags: `scripts/prebuild.mbtx` + `OBJC2_TARGET` (default `macos`). Switching platforms does **not** require regenerating.
+Link flags: `scripts/prebuild.mbtx` + `OBJC2_TARGET` (default `macos`). Switching platforms does **not** require regenerating. For end-user macOS/iOS app bundling, signing, notarization, and Simulator/device deployment, use **`mx`** (`opraying/xtool`: `mx pack`, `mx run`, `mx dev`, `mx check`) rather than manual `bundle-app.sh` invocations.
 
 
 ### Apple documentation links (optional)
