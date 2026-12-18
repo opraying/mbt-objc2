@@ -1009,9 +1009,13 @@ test "Wave8B1 direct stroke_rect and hv_line match CoreGraphics across 1x/2x/cli
     b.stroke_rect(10.25, 10.75, 22.5, 16.0, 1.5, 0.2, 0.7, 0.9, 0.85)
     b.stroke_rect(4.0, 6.0, 30.0, 22.0, 6.0, 0.8, 0.5, 0.1, 0.65)
   })
-  assert_close("stroke_rect_thin_degenerate_and_rounded_zero", 48, 32, 2.0, fn(b) {
+  assert_close("stroke_rect_thin_degenerate_and_rounded_zero", 48, 32, 2.0, fn(
+    b,
+  ) {
     b.stroke_rect(10.0, 10.0, 2.0, 8.0, 4.0, 0.9, 0.2, 0.5, 0.7)
-    b.stroke_rounded_rect(20.0, 6.0, 18.0, 14.0, 0.0, 0.0, 2.0, 0.2, 0.8, 0.4, 0.9)
+    b.stroke_rounded_rect(
+      20.0, 6.0, 18.0, 14.0, 0.0, 0.0, 2.0, 0.2, 0.8, 0.4, 0.9,
+    )
   })
   assert_close("stroke_rect_subpixel_clip", 48, 32, 1.0, fn(b) {
     b.save()
@@ -1044,7 +1048,9 @@ test "Wave8B1 direct stroke_rect and hv_line match CoreGraphics across 1x/2x/cli
 
   // Wave 8B-1 Hardening regressions:
   // 1) Subpixel-clipped semi-transparent stroke_rect right-edge must not double-blend
-  assert_close("stroke_rect_subpixel_right_clip_translucent", 48, 32, 1.0, fn(b) {
+  assert_close("stroke_rect_subpixel_right_clip_translucent", 48, 32, 1.0, fn(
+    b,
+  ) {
     b.fill_rect(0.0, 0.0, 48.0, 32.0, 0.1, 0.15, 0.2, 1.0)
     b.save()
     b.clip_rect(4.2, 4.0, 26.3, 20.0)
