@@ -7,7 +7,7 @@
     nixpkgs.url = "github:NixOS/nixpkgs/ef34387ddd751e1ab8857adf4676492d32eb24ec";
     # Binary MoonBit toolchain (moon / moonc / moonbit-lsp). Same pin as holt.
     # Packages exist for aarch64-darwin + x86_64-linux (see moonbit-overlay README).
-    moonbit-overlay.url = "github:moonbit-community/moonbit-overlay/dd4b15dc1801c954b571322598a943c577b5bca1";
+    moonbit-overlay.url = "github:moonbit-community/moonbit-overlay/4f969ddebb79b1968167e29518a5a8bd0df57033";
   };
 
   outputs =
@@ -32,7 +32,7 @@
           libclang = pkgs.llvmPackages.libclang;
           # Compiler every mbt-* package is built and checked with.
           # Missing on systems the overlay does not publish.
-          moonbitVersion = "v0.10.22+124d61d05+738607b";
+          moonbitVersion = "v1.0.0-rc2+ca74ebe6d+454d7df";
           moonbitToolchain = moonbit-overlay.packages.${system}.${moonbitVersion} or null;
         in
         {
