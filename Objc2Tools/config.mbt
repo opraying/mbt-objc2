@@ -360,7 +360,7 @@ pub fn TranslationConfig::apply(
     if self.belongs(c.framework, sdk_scoped) {
       match snake_group_pascal(c.group) {
         Some(p) => {
-          renamed_enum_groups.val.add(p)
+          renamed_enum_groups.val.insert(p)
           constants.push({ ..c, group: p, })
         }
         None => constants.push(c)
@@ -467,7 +467,7 @@ fn TranslationConfig::mark_input_ptr_arrays(
     match release_slot_pointee(f.name, a) {
       Some(ty) => {
         changed = true
-        active_handle_slots.val.add("\{f.name}\t\{i}")
+        active_handle_slots.val.insert("\{f.name}\t\{i}")
         return { ..a, ty, }
       }
       None => ()

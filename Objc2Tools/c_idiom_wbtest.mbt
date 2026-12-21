@@ -11,9 +11,9 @@ test "snake C enum typedefs get PascalCase newtype names" {
 
 ///|
 test "snake enum cases drop the shared prefix" {
-  renamed_enum_groups.val.add("NwConnectionState")
-  renamed_enum_groups.val.add("EsReturn")
-  renamed_enum_groups.val.add("CompressionAlgorithm")
+  renamed_enum_groups.val.insert("NwConnectionState")
+  renamed_enum_groups.val.insert("EsReturn")
+  renamed_enum_groups.val.insert("CompressionAlgorithm")
   assert_eq(
     options_case_rest("nw_connection_state_ready", "NwConnectionState"),
     "ready",
