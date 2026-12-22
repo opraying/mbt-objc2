@@ -1307,3 +1307,38 @@ test "Wave4B: apply_frames_batch updates origin-only and full frames across AppK
   assert_eq(plain.frame().origin.x, 12.0)
   assert_eq(plain.frame().size.width, 64.0)
 }
+
+///|
+test "a field edited where a transform brought it draws its text" {
+  let win = vo_make_window(300.0, 200.0)
+  defer win.close()
+  let clip = @AppKit.NSView::new()
+  clip.set_wants_layer(true)
+  clip.set_clips_to_bounds(true)
+  clip.set_frame(@CoreFoundation.CGRect::new(0.0, 0.0, 200.0, 40.0))
+  let strip = @AppKit.NSView::new()
+  strip.set_wants_layer(true)
+  strip.set_frame(@CoreFoundation.CGRect::new(0.0, 0.0, 600.0, 40.0))
+  let field = @AppKit.NSTextField::text_field_with_string("55")
+  field
+  .as_nsview()
+  .set_frame(@CoreFoundation.CGRect::new(400.0, 5.0, 100.0, 28.0))
+  win.content_view().unwrap().add_subview(clip)
+  clip.add_subview(strip)
+  strip.add_subview(field.as_nsview())
+  assert_true(
+    strip.set_layer_affine_transform({
+      a: 1.0,
+      b: 0.0,
+      c: 0.0,
+      d: 1.0,
+      tx: -350.0,
+      ty: 0.0,
+    }),
+  )
+  let sub = field.on_become_first_responder(fn(_) {  })
+  assert_true(win.make_first_responder(Some(field.as_nsresponder())))
+  let editor = field.as_nscontrol().current_editor().unwrap()
+  assert_true(editor.as_nsview().visible_rect().size.width > 0.0)
+  sub.cancel()
+}

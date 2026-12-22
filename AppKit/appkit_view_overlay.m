@@ -448,7 +448,89 @@ int32_t obc2_view_overlay_can_become_key_view_override(NSView *v) {
   return st != nil ? (int32_t)st->canBecomeKeyViewMode : -1;
 }
 
+/*
+ * The field editor draws only its visible rect, which follows the frames and
+ * not the layer transforms: a field that a transform brings into view showed no
+ * text while it was edited. In a transformed place it counts as visible as far
+ * as its own clip view shows it.
+ */
+static const char *const kObc2EditorPrefix = "Obc2AppKitFieldEditor_";
+
+static NSRect obc2_super_visible_rect(id self, SEL _cmd) {
+  Class cls = object_getClass(self);
+  while (cls != Nil && strncmp(class_getName(cls), kObc2EditorPrefix,
+                               strlen(kObc2EditorPrefix)) != 0) {
+    cls = class_getSuperclass(cls);
+  }
+  if (cls == Nil) {
+    return [(NSView *)self bounds];
+  }
+  struct objc_super sup = {self, class_getSuperclass(cls)};
+#if defined(__x86_64__)
+  return ((NSRect (*)(struct objc_super *, SEL))objc_msgSendSuper_stret)(&sup,
+                                                                         _cmd);
+#else
+  return ((NSRect (*)(struct objc_super *, SEL))objc_msgSendSuper)(&sup, _cmd);
+#endif
+}
+
+static BOOL obc2_view_is_transformed(NSView *view) {
+  for (NSView *up = [view superview]; up != nil; up = [up superview]) {
+    CALayer *layer = [up layer];
+    if (layer != nil && !CATransform3DIsIdentity([layer transform])) {
+      return YES;
+    }
+  }
+  return NO;
+}
+
+static NSRect obc2_imp_editor_visible_rect(id self, SEL _cmd) {
+  NSView *view = (NSView *)self;
+  if (obc2_view_is_transformed(view)) {
+    NSView *clip = [view superview];
+    return NSIntersectionRect([view convertRect:[clip bounds] fromView:clip],
+                              [view bounds]);
+  }
+  return obc2_super_visible_rect(self, _cmd);
+}
+
+static void obc2_field_editor_follow_transforms(NSView *field) {
+  if (![field isKindOfClass:[NSTextField class]]) {
+    return;
+  }
+  NSText *editor = [(NSTextField *)field currentEditor];
+  if (editor == nil) {
+    return;
+  }
+  if (obc2_view_is_transformed(field) &&
+      [editor isKindOfClass:[NSTextView class]]) {
+    // TextKit 2 draws each line in a view of its own, with a visible rect of its
+    // own; asking for the layout manager goes back to one drawing.
+    (void)[(NSTextView *)editor layoutManager];
+  }
+  Class cur = object_getClass(editor);
+  if (strncmp(class_getName(cur), kObc2EditorPrefix,
+              strlen(kObc2EditorPrefix)) == 0) {
+    return;
+  }
+  char name[256];
+  snprintf(name, sizeof(name), "%s%s", kObc2EditorPrefix, class_getName(cur));
+  Class sub = objc_getClass(name);
+  if (sub == Nil) {
+    sub = objc_allocateClassPair(cur, name, 0);
+    if (sub == Nil) {
+      return;
+    }
+    Method m = class_getInstanceMethod(cur, @selector(visibleRect));
+    class_addMethod(sub, @selector(visibleRect),
+                    (IMP)obc2_imp_editor_visible_rect, method_getTypeEncoding(m));
+    objc_registerClassPair(sub);
+  }
+  object_setClass(editor, sub);
+}
+
 void obc2_view_overlay_notify_become_first_responder(NSView *v) {
+  obc2_field_editor_follow_transforms(v);
   Obc2AppKitViewState *st = obc2_view_state_get(v);
   if (st != nil && st->becomeFirstResponderTarget != nil &&
       st->becomeFirstResponderAction != NULL) {
