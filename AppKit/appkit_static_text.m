@@ -506,6 +506,23 @@ static BOOL obc2_attr_is_ct_multiline_eligible(NSAttributedString *attr) {
   [self setNeedsDisplay:YES];
 }
 
+/* The picture of a drawn view is as large as its visible rect, which follows the
+ * frames around it and not the layer transforms. Text outside a clip got an
+ * empty picture and stayed blank when a transform brought it into view. It is
+ * its own size, then, with room for glyphs that reach out of their line. */
+- (NSRect)visibleRect {
+  NSRect b = [self bounds];
+  if (_staticText == nil || [self window] == nil ||
+      [self isHiddenOrHasHiddenAncestor]) {
+    return [super visibleRect];
+  }
+  if ([self clipsToBounds]) {
+    return b;
+  }
+  CGFloat out = ceil(b.size.height * 0.5) + 4.0;
+  return NSInsetRect(b, -out, -out);
+}
+
 - (void)drawRect:(NSRect)dirtyRect {
   (void)dirtyRect;
   if (_staticText == nil || _textRect.size.width <= 0.0 ||
