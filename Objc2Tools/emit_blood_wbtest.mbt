@@ -965,7 +965,7 @@ test "blood raise init: alloc outside guard, placeholder forgotten on failure" {
   )
   inspect(
     out.blood.contains(
-      "let alloc_handle = NsStringSys.nsstring_alloc(NsStringSys.cls_nsstring())",
+      "let alloc_handle = NsStringSys.nsstring_alloc(NsStringSys.cls())",
     ),
     content="true",
   )
@@ -1119,7 +1119,7 @@ test "blood raise inherited: materialized factory+init emit on subclass" {
   )
   inspect(
     out.blood.contains(
-      "let alloc_handle = NsMutableStringSys.nsmutablestring_alloc(NsMutableStringSys.cls_nsmutablestring())",
+      "let alloc_handle = NsMutableStringSys.nsmutablestring_alloc(NsMutableStringSys.cls())",
     ),
     content="true",
   )

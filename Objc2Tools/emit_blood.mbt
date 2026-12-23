@@ -77,7 +77,7 @@
 ///   selector+kind deduped.
 ///
 /// Output shape mirrors phase-1 `gen.blood` (`pub extern service <Marker>Sys`
-/// with `cls_<lower>` + `<class>_<snake>` ops) so diffs stay meaningful.
+/// with `cls` + `<class>_<snake>` ops) so diffs stay meaningful.
 /// Op-name derivation differs from phase-1 by design: snake is derived
 /// from the IR selector, not from generated MoonBit method names.
 
@@ -2014,7 +2014,7 @@ fn blood_emit_raise_method(
     bb.write_string("\n")
   }
   if is_class {
-    bb.write_string("        let cls = \{svc}.cls_\{emit_cls.to_lower()}()\n")
+    bb.write_string("        let cls = \{svc}.cls()\n")
   }
   bb.write_string("        let err_slot = RaiseErrSlot { raw: 0u64 }\n")
   let call_args : Array[String] = []
@@ -2135,9 +2135,7 @@ fn blood_emit_raise_method(
   bb.write_string("    defer RaiseHeap.release(at)\n")
   if is_init {
     let alloc_op = blood_raise_op_base(emit_cls, emit_cls, "alloc", opts, false)
-    bb.write_string(
-      "    let alloc_handle = \{svc}.\{alloc_op}(\{svc}.cls_\{emit_cls.to_lower()}())\n",
-    )
+    bb.write_string("    let alloc_handle = \{svc}.\{alloc_op}(\{svc}.cls())\n")
     bb.write_string("    let ctx = \{ctx_type} { \{ctx_fields.join(", ")} }\n")
   }
   bb.write_string(
@@ -3951,7 +3949,7 @@ fn blood_emit_class(
   state.symbols.set(cls.name, true)
   let body : Array[String] = []
   body.push(
-    "pub extern service \{blood_service_name(cls.name)} {\n    @objc_class(\"\{blood_escape(cls.name)}\")\n    fn cls_\{cls.name.to_lower()}() -> objc.ObjcClass;\n",
+    "pub extern service \{blood_service_name(cls.name)} {\n    @objc_class(\"\{blood_escape(cls.name)}\")\n    fn cls() -> objc.ObjcClass;\n",
   )
   let used_ops : Map[String, Bool] = Map([])
   let seen : Map[String, Bool] = Map([])
