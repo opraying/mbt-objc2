@@ -194,7 +194,9 @@ fn blood_fixture_ir() -> HeaderIr {
     functions: [],
     constants: [
       {
-        name: "NSUTF8_STRING_ENCODING",
+        // Real IR spelling (verbatim C name); emission screams it
+        // (Python `const_screaming` parity, pinned below).
+        name: "NSUTF8StringEncoding",
         value: 4L,
         framework: "Foundation",
         encode: "Q",
@@ -416,18 +418,90 @@ test "blood config: skip drops op, rename changes op name only" {
 ///|
 test "blood schemas: BLOOD_SCHEMA independent of EMIT_SCHEMA" {
   inspect(BLOOD_SCHEMA != EMIT_SCHEMA, content="true")
-  // blood10: out-only Option<Id>-first pack bridges in natural order
-  // (blood9: cross-package raise trampolines, blood8: GenConsts
-  // extern-var getters, blood7: bridge.m count bridges, blood6:
-  // inherited materialized raises, blood5: multi-Id raises, blood4:
-  // FnIr GenCFns ops + ^? -> Ptr<u8>, blood3: pack bridges, blood2
-  // raise trampolines, blood1 scaffold).
-  inspect(BLOOD_SCHEMA, content="blood10")
+  // blood11: marker casing + wrapper-const naming Python parity
+  // (blood10: out-only Option<Id>-first pack bridges, blood9:
+  // cross-package raise trampolines, blood8: GenConsts extern-var
+  // getters, blood7: bridge.m count bridges, blood6: inherited
+  // materialized raises, blood5: multi-Id raises, blood4: FnIr
+  // GenCFns ops + ^? -> Ptr<u8>, blood3: pack bridges, blood2 raise
+  // trampolines, blood1 scaffold).
+  inspect(BLOOD_SCHEMA, content="blood11")
   inspect(
     blood_stamp_path("Foundation"),
     content="_cache/emit-stamps/Foundation.blood-stamp",
   )
   inspect(IR_CACHE_SCHEMA, content="hir34")
+}
+
+///|
+test "blood marker casing: Python acronym parity (URL/XML/HTTP verbatim)" {
+  // Foundation NSURL* family: Ns + verbatim rest (Python census set).
+  inspect(blood_marker_name("NSURLRequest"), content="NsURLRequest")
+  inspect(
+    blood_marker_name("NSURLSessionConfiguration"),
+    content="NsURLSessionConfiguration",
+  )
+  inspect(blood_marker_name("NSURLConnection"), content="NsURLConnection")
+  inspect(blood_marker_name("NSURLComponents"), content="NsURLComponents")
+  inspect(
+    blood_marker_name("NSCachedURLResponse"),
+    content="NsCachedURLResponse",
+  )
+  inspect(blood_marker_name("NSHTTPURLResponse"), content="NsHTTPURLResponse")
+  inspect(blood_marker_name("NSHTTPCookie"), content="NsHTTPCookie")
+  inspect(blood_marker_name("NSXMLParser"), content="NsXMLParser")
+  inspect(blood_marker_name("NSXMLDocument"), content="NsXMLDocument")
+  // The three Python CLASS_MARKER exceptions normalise.
+  inspect(
+    blood_marker_name("NSJSONSerialization"),
+    content="NsJsonSerialization",
+  )
+  inspect(blood_marker_name("NSUUID"), content="NsUuid")
+  inspect(
+    blood_marker_name("NSISO8601DateFormatter"),
+    content="NsIso8601DateFormatter",
+  )
+  // Ordinary NS names and non-NS names pass through apart from Ns.
+  inspect(blood_marker_name("NSLinguisticTagger"), content="NsLinguisticTagger")
+  inspect(blood_marker_name("NSRange"), content="NsRange")
+  inspect(blood_marker_name("WidgetDelegate"), content="WidgetDelegate")
+}
+
+///|
+test "blood const screaming: Python const_screaming parity" {
+  inspect(
+    blood_const_screaming("NSUTF8StringEncoding"),
+    content="NSUTF8_STRING_ENCODING",
+  )
+  inspect(
+    blood_const_screaming("NSASCIIStringEncoding"),
+    content="NSASCII_STRING_ENCODING",
+  )
+  inspect(
+    blood_const_screaming("NSNEXTSTEPStringEncoding"),
+    content="NSNEXTSTEP_STRING_ENCODING",
+  )
+  inspect(
+    blood_const_screaming("NSISOLatin1StringEncoding"),
+    content="NSISO_LATIN1_STRING_ENCODING",
+  )
+  inspect(
+    blood_const_screaming("NSISO2022JPStringEncoding"),
+    content="NSISO2022_JP_STRING_ENCODING",
+  )
+  inspect(
+    blood_const_screaming("NSUTF16BigEndianStringEncoding"),
+    content="NSUTF16_BIG_ENDIAN_STRING_ENCODING",
+  )
+  inspect(
+    blood_const_screaming("NSUTF32LittleEndianStringEncoding"),
+    content="NSUTF32_LITTLE_ENDIAN_STRING_ENCODING",
+  )
+  // Already-screamed input is a fixed point (legacy fixtures).
+  inspect(
+    blood_const_screaming("NSUTF8_STRING_ENCODING"),
+    content="NSUTF8_STRING_ENCODING",
+  )
 }
 
 ///|

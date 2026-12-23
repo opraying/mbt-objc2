@@ -106,7 +106,11 @@
 /// tuple-parser generic drop) instead of skipping as a parser
 /// limitation. Rotation is retained when an `Option<Id>` primary lane
 /// exists alongside outs whose first lane is non-object.
-pub const BLOOD_SCHEMA : String = "blood10"
+/// blood11: marker casing + wrapper-const naming Python parity —
+/// `NS`->`Ns` with verbatim rest (URL/XML/HTTP preserved; only
+/// ISO8601/UUID/JSON normalise) and wrapper-group consts screamed
+/// (`NSUTF8StringEncoding` -> `NSUTF8_STRING_ENCODING`).
+pub const BLOOD_SCHEMA : String = "blood11"
 
 ///|
 #derive(Eq)
@@ -392,20 +396,89 @@ fn blood_replace_all(s : String, from : String, to : String) -> String {
 }
 
 ///|
-/// Phase-1 marker naming: `NS` prefix becomes `Ns`, well-known acronyms
-/// normalised the way phase-1 wrote them (`NSUUID` -> `NsUuid`,
-/// `NSJSONSerialization` -> `NsJsonSerialization`, `NSURL` -> `NsUrl`).
+/// Marker naming (Python `gen_blood_objc.py` parity): `NS` prefix
+/// becomes `Ns` and the rest is verbatim (`NSURLRequest` ->
+/// `NsURLRequest`, `NSXMLParser` -> `NsXMLParser`, `NSHTTP...` ->
+/// `NsHTTP...`), except the three explicit phase-1 exceptions
+/// `ISO8601` -> `Iso8601`, `UUID` -> `Uuid`, `JSON` -> `Json`
+/// (`NSISO8601DateFormatter` -> `NsIso8601DateFormatter`,
+/// `NSUUID` -> `NsUuid`, `NSJSONSerialization` -> `NsJsonSerialization`).
+/// `NSURL`/`NSString`/`NSData` themselves stay upstream `objc.*`
+/// handles via `blood_marker` (Python `CLASS_MARKER` parity).
 fn blood_marker_name(class_name : String) -> String {
   if class_name.has_prefix("NS") && class_name.length() > 2 {
     let rest = class_name[2:].to_owned()
+    let rest = blood_replace_all(rest, "ISO8601", "Iso8601")
     let rest = blood_replace_all(rest, "UUID", "Uuid")
     let rest = blood_replace_all(rest, "JSON", "Json")
-    let rest = blood_replace_all(rest, "URL", "Url")
-    let rest = blood_replace_all(rest, "XML", "Xml")
     "Ns\{rest}"
   } else {
     class_name
   }
+}
+
+///|
+/// Python `split_camel` parity: split before an uppercase that follows
+/// a lowercase/digit, or before the last uppercase of an acronym run
+/// that precedes a lowercase (`UTF16BigEndian` -> `[UTF16, Big, Endian]` forms).
+fn blood_split_camel(s : String) -> Array[String] {
+  let chars = s.to_array()
+  let toks : Array[String] = []
+  let mut start = 0
+  let mut i = 0
+  while i < chars.length() {
+    let c = chars[i]
+    let is_upper = 'A' <= c && c <= 'Z'
+    let prev_lower_or_digit = i > start &&
+      (
+        ('a' <= chars[i - 1] && chars[i - 1] <= 'z') ||
+        ('0' <= chars[i - 1] && chars[i - 1] <= '9')
+      )
+    let prev_upper = i > start && 'A' <= chars[i - 1] && chars[i - 1] <= 'Z'
+    let next_lower = i + 1 < chars.length() &&
+      'a' <= chars[i + 1] &&
+      chars[i + 1] <= 'z'
+    if is_upper &&
+      i > start &&
+      (prev_lower_or_digit || (prev_upper && next_lower)) {
+      toks.push(s[start:i].to_owned())
+      start = i
+    }
+    i = i + 1
+  }
+  if start < chars.length() {
+    toks.push(s[start:].to_owned())
+  }
+  toks
+}
+
+///|
+fn blood_ascii_upper(s : String) -> String {
+  let buf = StringBuilder()
+  for c in s.to_array() {
+    buf.write_char(c.to_ascii_uppercase())
+  }
+  buf.to_string()
+}
+
+///|
+/// Python `const_screaming` parity for wrapper-group consts
+/// (`NSUTF8StringEncoding` -> `NSUTF8_STRING_ENCODING`): strip the
+/// `NS` prefix, `split_camel`, uppercase tokens, rejoin with `_`
+/// under an `NS` prefix. Plain (non-wrapper) consts have no Python
+/// counterpart (Python emits no named plain consts) and stay verbatim.
+fn blood_const_screaming(objc_name : String) -> String {
+  let s = if objc_name.has_prefix("NS") {
+    objc_name[2:].to_owned()
+  } else {
+    objc_name
+  }
+  let toks = blood_split_camel(s)
+  let upper : Array[String] = []
+  for t in toks {
+    upper.push(blood_ascii_upper(t))
+  }
+  "NS\{upper.join("_")}"
 }
 
 ///|
@@ -3806,14 +3879,17 @@ fn blood_emit_consts(
   }
   for c in constants {
     if opts.enum_wrappers.contains(c.group) {
-      if state.const_names.contains(c.name) ||
+      // Python `const_screaming` parity (`NSUTF8StringEncoding` ->
+      // `NSUTF8_STRING_ENCODING`); dedupe on the emitted name.
+      let emitted_name = blood_const_screaming(c.name)
+      if state.const_names.contains(emitted_name) ||
         !blood_is_ident(c.name) ||
         c.value < 0 {
         continue
       }
-      state.const_names.set(c.name, true)
+      state.const_names.set(emitted_name, true)
       state.const_lines.push(
-        "pub const \{c.name}: \{c.group} = \{c.group} { raw: \{c.value}u64 }\n",
+        "pub const \{emitted_name}: \{c.group} = \{c.group} { raw: \{c.value}u64 }\n",
       )
     }
   }
