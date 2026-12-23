@@ -416,11 +416,11 @@ test "blood config: skip drops op, rename changes op name only" {
 ///|
 test "blood schemas: BLOOD_SCHEMA independent of EMIT_SCHEMA" {
   inspect(BLOOD_SCHEMA != EMIT_SCHEMA, content="true")
-  // blood7: bridge.m count bridges (blood6: inherited materialized
-  // raises, blood5: multi-Id raises, blood4: FnIr GenCFns ops + ^?
-  // -> Ptr<u8>, blood3: pack bridges, blood2 raise trampolines,
-  // blood1 scaffold).
-  inspect(BLOOD_SCHEMA, content="blood7")
+  // blood8: GenConsts extern-var getters (blood7: bridge.m count
+  // bridges, blood6: inherited materialized raises, blood5: multi-Id
+  // raises, blood4: FnIr GenCFns ops + ^? -> Ptr<u8>, blood3: pack
+  // bridges, blood2 raise trampolines, blood1 scaffold).
+  inspect(BLOOD_SCHEMA, content="blood8")
   inspect(
     blood_stamp_path("Foundation"),
     content="_cache/emit-stamps/Foundation.blood-stamp",
@@ -1892,6 +1892,31 @@ fn blood_fnptr_fixture_ir() -> HeaderIr {
         returns_not_retained: false,
       },
       {
+        name: "@sym:SomeVersionNumber",
+        framework: "Foundation",
+        return_ty: bt("double", "d", None),
+        args: [],
+        returns_retained: false,
+        returns_not_retained: false,
+      },
+      {
+        // Unaudited nullability: Option<Id<...>> getter form (live-probed).
+        name: "@sym:SomeOptionalNotification",
+        framework: "Foundation",
+        return_ty: bt("NSString *", "@", None),
+        args: [],
+        returns_retained: false,
+        returns_not_retained: false,
+      },
+      {
+        name: "@sym:SomeRangeValue",
+        framework: "Foundation",
+        return_ty: bns_range(),
+        args: [],
+        returns_retained: false,
+        returns_not_retained: false,
+      },
+      {
         name: "@conforms:NSString:NSCopying",
         framework: "Foundation",
         return_ty: bt("void", "v", None),
@@ -2060,6 +2085,7 @@ test "blood FnIr skips: va_list, too-wide callbacks, pseudo-fn prefixes" {
   let mut found_va = false
   let mut found_wide = false
   let mut found_sym = false
+  let mut found_struct_var = false
   let mut found_conforms = false
   let mut found_opaque = false
   for s in out.skips {
@@ -2075,6 +2101,10 @@ test "blood FnIr skips: va_list, too-wide callbacks, pseudo-fn prefixes" {
       s.contains("pseudo-fn @sym: deferred (extern var)") {
       found_sym = true
     }
+    if s.contains("@fn @sym:SomeRangeValue:") &&
+      s.contains("extern var: unsupported type NsRange") {
+      found_struct_var = true
+    }
     if s.contains("@fn @conforms:NSString:NSCopying:") &&
       s.contains("pseudo-fn @conforms: deferred (conformance input)") {
       found_conforms = true
@@ -2086,11 +2116,69 @@ test "blood FnIr skips: va_list, too-wide callbacks, pseudo-fn prefixes" {
   }
   inspect(found_va, content="true")
   inspect(found_wide, content="true")
-  inspect(found_sym, content="true")
+  // `@sym:` rows emit GenConsts getters now (no blanket deferral);
+  // the struct-typed var keeps a precise skip.
+  inspect(found_sym, content="false")
+  inspect(found_struct_var, content="true")
   inspect(found_conforms, content="true")
   inspect(found_opaque, content="true")
   // Skipped C names never reach the manifest; no deferred bucket text.
   inspect(out.manifest.contains("\"NSLogv\""), content="false")
   inspect(out.manifest.contains("@sym:"), content="false")
   inspect(out.coverage.contains("C function deferred to M2"), content="false")
+}
+
+///|
+test "blood GenConsts: extern var getter ops and bridge.m bodies" {
+  let out = blood_fnptr_fixture_out()
+  // Object-pointer var: Id-typed op over a void* C getter.
+  inspect(
+    out.blood.contains(
+      "pub extern service GenConsts {\n    fn some_notification() -> objc.Id<objc.NsString> = \"blood_foundation_sym_some_notification\";",
+    ),
+    content="true",
+  )
+  inspect(
+    out.bridge_m.contains(
+      "void * blood_foundation_sym_some_notification(void) {\n  void **p = (void **)dlsym(RTLD_DEFAULT, \"SomeNotification\");\n  return p ? *p : (void *)0;\n}",
+    ),
+    content="true",
+  )
+  inspect(out.bridge_m.contains("#include <dlfcn.h>"), content="true")
+  // Scalar var: encode-mapped C return type, value cast.
+  inspect(
+    out.blood.contains(
+      "fn some_version_number() -> f64 = \"blood_foundation_sym_some_version_number\";",
+    ),
+    content="true",
+  )
+  inspect(
+    out.bridge_m.contains(
+      "double blood_foundation_sym_some_version_number(void) {\n  double *p = (double *)dlsym(RTLD_DEFAULT, \"SomeVersionNumber\");\n  return p ? *p : (double)0;\n}",
+    ),
+    content="true",
+  )
+  // Unaudited-nullability var: Option<Id<...>> over the same getter.
+  inspect(
+    out.blood.contains(
+      "fn some_optional_notification() -> Option<objc.Id<objc.NsString>> = \"blood_foundation_sym_some_optional_notification\";",
+    ),
+    content="true",
+  )
+  inspect(
+    out.bridge_m.contains("dlsym(RTLD_DEFAULT, \"SomeOptionalNotification\")"),
+    content="true",
+  )
+  // Manifest admits the getter symbols; coverage marks extern-var.
+  inspect(
+    out.manifest.contains("\"blood_foundation_sym_some_notification\""),
+    content="true",
+  )
+  inspect(out.coverage.contains("\"kind\":\"extern-var\""), content="true")
+  inspect(
+    out.coverage.contains(
+      "\"class\":\"@fn\",\"method\":\"some_notification\",\"selector\":\"@sym:SomeNotification\"",
+    ),
+    content="true",
+  )
 }
