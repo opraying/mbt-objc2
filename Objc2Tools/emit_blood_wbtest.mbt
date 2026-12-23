@@ -416,9 +416,9 @@ test "blood config: skip drops op, rename changes op name only" {
 ///|
 test "blood schemas: BLOOD_SCHEMA independent of EMIT_SCHEMA" {
   inspect(BLOOD_SCHEMA != EMIT_SCHEMA, content="true")
-  // blood4: FnIr GenCFns ops + ^? -> Ptr<u8> (blood3: pack bridges,
-  // blood2 raise trampolines, blood1 M0 scaffold).
-  inspect(BLOOD_SCHEMA, content="blood4")
+  // blood5: multi-Id raises (blood4: FnIr GenCFns ops + ^? -> Ptr<u8>,
+  // blood3: pack bridges, blood2 raise trampolines, blood1 scaffold).
+  inspect(BLOOD_SCHEMA, content="blood5")
   inspect(
     blood_stamp_path("Foundation"),
     content="_cache/emit-stamps/Foundation.blood-stamp",
@@ -735,19 +735,14 @@ test "blood raise os-only demotion: avail-only method emits as plain op" {
 }
 
 ///|
-test "blood raise skips: unconfirmed selector, multi-Id, inherited" {
+test "blood raise skips: unconfirmed selector, inherited" {
   let out = blood_raise_fixture_out()
   let mut found_unconfirmed = false
-  let mut found_multi = false
   let mut found_inherited = false
   for s in out.skips {
     if s.contains("mysteryThing:") &&
       s.contains("raise: selector unconfirmed (colon count != arg count)") {
       found_unconfirmed = true
-    }
-    if s.contains("combine:with:error:") &&
-      s.contains("raise: multiple Id params - body lowering refused (probed)") {
-      found_multi = true
     }
     if s.contains("NSMutableString stringWithContentsOfFile:encoding:error:") &&
       s.contains("raise: inherited trampoline not duplicated per subclass") {
@@ -755,14 +750,9 @@ test "blood raise skips: unconfirmed selector, multi-Id, inherited" {
     }
   }
   inspect(found_unconfirmed, content="true")
-  inspect(found_multi, content="true")
   inspect(found_inherited, content="true")
   // No plain op / wrapper is emitted for any of the skipped shapes.
   inspect(out.blood.contains("mystery_thing_plain"), content="false")
-  inspect(
-    out.blood.contains("nsstring_combine_with_error_plain"),
-    content="false",
-  )
   inspect(
     out.blood.contains(
       "nsmutablestring_string_with_contents_of_file_encoding_plain",
@@ -775,6 +765,79 @@ test "blood raise skips: unconfirmed selector, multi-Id, inherited" {
     ),
     content="false",
   )
+}
+
+///|
+test "blood raise multi-Id: two Id params cross as ctx words" {
+  let out = blood_raise_fixture_out()
+  // Plain op: both Id params ride the send; trailing mut error slot.
+  inspect(
+    out.blood.contains(
+      "fn nsstring_combine_with_plain(cls: objc.ObjcClass, a: objc.Id<objc.NsString>, b: objc.Id<objc.NsString>, mut error_slot: RaiseErrSlot) -> Option<objc.Id<objc.NsString>>;",
+    ),
+    content="true",
+  )
+  // Ctx struct: one u64 word per Id param + result/error words.
+  inspect(
+    out.blood.contains("pub struct NsstringCombineWithCtx {"),
+    content="true",
+  )
+  inspect(
+    out.blood.contains("@c_symbol(\"blood_foundation_nsstring_combine_with\")"),
+    content="true",
+  )
+  // Body reconstructs BOTH Ids from ctx words and forgets each.
+  inspect(
+    out.blood.contains(
+      "let a = objc.Id.from_raw_unchecked<objc.NsString>(buf[0])",
+    ),
+    content="true",
+  )
+  inspect(
+    out.blood.contains(
+      "let b = objc.Id.from_raw_unchecked<objc.NsString>(buf[1])",
+    ),
+    content="true",
+  )
+  inspect(
+    out.blood.contains("objc.Id.forget<objc.NsString>(move a)"),
+    content="true",
+  )
+  inspect(
+    out.blood.contains("objc.Id.forget<objc.NsString>(move b)"),
+    content="true",
+  )
+  inspect(
+    out.blood.contains(
+      "let result = GenNSString.nsstring_combine_with_plain(cls, a, b, mut err_slot)",
+    ),
+    content="true",
+  )
+  // Wrapper packs one raw_value word per Id param, guarded + fails.
+  inspect(
+    out.blood.contains(
+      "pub fn nsstring_combine_with(a: objc.Id<objc.NsString>, b: objc.Id<objc.NsString>) -> objc.Id<objc.NsString> needs { GenNSString, RaiseHeap, RaiseMem, objc.TryRuntime, objc.Runtime, objc.AutoreleasePool, GenNSError, std.Unsafe } fails { objc.Exception } {",
+    ),
+    content="true",
+  )
+  inspect(
+    out.blood.contains(
+      "w0: objc.Id.raw_value<objc.NsString>(a), w1: objc.Id.raw_value<objc.NsString>(b), result_raw: 0u64, error_raw: 0u64",
+    ),
+    content="true",
+  )
+  // The old blanket refusal is gone from skips for this selector
+  // (the NSMutableString subclass copy still skips as inherited —
+  // that bucket is the S2 lane's target, asserted below).
+  let mut found_refusal = false
+  for s in out.skips {
+    if s.contains("combine:with:error:") &&
+      s.contains("multiple Id params - body lowering refused") {
+      found_refusal = true
+    }
+  }
+  inspect(found_refusal, content="false")
+  inspect(out.coverage.contains("emitted-guarded"), content="true")
 }
 
 ///|

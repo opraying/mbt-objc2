@@ -21,9 +21,11 @@
 ///   returns the `Retained` result word). Eligibility mirrors Python
 ///   where IR carries the fact: the `NSError **` is the true error
 ///   marker (`error_out_index`); availability-only raises have no such
-///   arg in IR and demote to plain ops. Multi-`Id`-param raises,
-///   inherited raises, non-trailing error slots, uncrossable ctx
-///   params/returns, and missing same-package
+///   arg in IR and demote to plain ops. Raises with >= 2 `Id` params
+///   cross every `Id` as one `u64` ctx word (Python round-6 parity,
+///   live-proven on `copyItemAtPath:toPath:error:`). Inherited raises
+///   (superclass-walk candidates), non-trailing error slots,
+///   uncrossable ctx params/returns, and missing same-package
 ///   `GenNSString`/`GenNSError` SKIP with precise reasons (never guess
 ///   a selector). Non-raise out shapes (`id *`, struct-by-value outs,
 ///   double outs) emit a C pack bridge into `bridge_out.m` (Python
@@ -65,7 +67,9 @@
 /// blood3: pack-bridge (`bridge_out.m`) emission for out-param shapes.
 /// blood4: `FnIr` C-function ops (`GenCFns`) + `^?` C-function-pointer /
 /// IMP types crossing as `std.ffi.Ptr<u8>` words.
-pub const BLOOD_SCHEMA : String = "blood4"
+/// blood5: multi-`Id` raise trampolines (every `Id` param crosses as
+/// one `u64` ctx word; Python round-6 parity).
+pub const BLOOD_SCHEMA : String = "blood5"
 
 ///|
 #derive(Eq)
@@ -1559,20 +1563,11 @@ fn blood_emit_raise_method(
         }
       }
   }
-  // Probed lowering refusal: plain ops with >= 2 non-receiver `Id`
-  // params are refused inside `@c_fn` bodies (Python parity).
-  let mut id_params = 0
-  for d in descs {
-    if d.bt.has_prefix("objc.Id<") || d.bt.has_prefix("Option<objc.Id<") {
-      id_params = id_params + 1
-    }
-  }
-  if id_params >= 2 {
-    blood_skip(
-      state, emit_cls, selector, "raise: multiple Id params - body lowering refused (probed)",
-    )
-    return ()
-  }
+  // >= 2 non-receiver `Id` params are allowed (Python round-6 parity):
+  // every `Id` crosses as one `u64` ctx word — the wrapper packs
+  // `Id.raw_value`, the `@c_fn` body reconstructs via
+  // `Id.from_raw_unchecked` + `Id.forget` (live-proven shape; the
+  // earlier "(probed)" blanket refusal does not reproduce on it).
   let mut opname = blood_raise_op_base(emit_cls, def_cls, selector, opts, true)
   while used_ops.contains(opname) || used_ops.contains("\{opname}_plain") {
     opname = "\{opname}_2"
