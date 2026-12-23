@@ -14,7 +14,7 @@
 /// - `NSError **` methods emit the guarded raise trampoline (design
 ///   §4.7 option B, mirroring the phase-1 Python `emit_raise`): a plain
 ///   `@objc` op carrying a trailing `mut error_slot: RaiseErrSlot`, an
-///   `@c_symbol` `_cb` accessor, a word-packed ctx struct, an `@c_fn`
+///   `@c_symbol` `_callback` accessor, a word-packed ctx struct, an `@c_fn`
 ///   body calling the plain op under `RaiseMemSys`, and a `fails
 ///   { objc.Exception }` wrapper (alloc outside the guard for `init`
 ///   families; failed init forgets the alloc placeholder, success
@@ -1528,7 +1528,7 @@ fn blood_colon_count(s : String) -> Int32 {
 /// Base op name for a raise trampoline op (and, with selector `alloc`,
 /// the alloc op an `init` wrapper calls). Mirrors the plain-path naming
 /// (rename maps, `<cls_lower>_<snake>`) with a tighter 100-char cap so
-/// the `_plain`/`_cb`/`_body` suffixes and the ctx type stay inside
+/// the `_raw`/`_callback`/`_impl` suffixes (round12 R8) and the ctx type stay inside
 /// Blood's 128-byte identifier limit.
 fn blood_selector_without_last_piece(selector : String) -> String {
   let pieces : Array[String] = []
@@ -1892,10 +1892,10 @@ fn blood_emit_raise_method(
   // `Id.from_raw_unchecked` + `Id.forget` (live-proven shape; the
   // earlier "(probed)" blanket refusal does not reproduce on it).
   let mut opname = blood_raise_op_base(emit_cls, def_cls, selector, opts, true)
-  while used_ops.contains(opname) || used_ops.contains("\{opname}_plain") {
+  while used_ops.contains(opname) || used_ops.contains("\{opname}_raw") {
     opname = "\{opname}_2"
   }
-  let plain_name = "\{opname}_plain"
+  let plain_name = "\{opname}_raw"
   used_ops.set(opname, true)
   used_ops.set(plain_name, true)
   let ctx_type = blood_ctx_type_name(opname)
@@ -1935,7 +1935,7 @@ fn blood_emit_raise_method(
     " -> \{plain_ret}"
   }
   out.push(
-    "    @objc(\"\{blood_escape(selector)}\")\n    fn \{plain_name}(\{plain_params.join(", ")})\{plain_ret_text};\n    @c_symbol(\"\{blood_escape(body_symbol)}\")\n    fn \{opname}_cb() -> std.ffi.CFn<fn(Option<std.ffi.Ptr<u8>>) -> ()>;\n",
+    "    @objc(\"\{blood_escape(selector)}\")\n    fn \{plain_name}(\{plain_params.join(", ")})\{plain_ret_text};\n    @c_symbol(\"\{blood_escape(body_symbol)}\")\n    fn \{opname}_callback() -> std.ffi.CFn<fn(Option<std.ffi.Ptr<u8>>) -> ()>;\n",
   )
   state.symbols.set(selector, true)
   state.symbols.set(body_symbol, true)
@@ -1984,7 +1984,7 @@ fn blood_emit_raise_method(
   bb.write_string("    pub result_raw: u64\n    pub error_raw: u64\n}\n\n")
   bb.write_string("@c_fn(\"\{blood_escape(body_symbol)}\")\n")
   bb.write_string(
-    "pub fn \{opname}_body(ctx: Option<std.ffi.Ptr<u8>>) needs { \{svc}, RaiseMemSys } {\n",
+    "pub fn \{opname}_impl(ctx: Option<std.ffi.Ptr<u8>>) needs { \{svc}, RaiseMemSys } {\n",
   )
   bb.write_string("    let .Some(p) = ctx else { return }\n")
   bb.write_string("    if p.raw() == 0u64 { return }\n")
@@ -2155,10 +2155,12 @@ fn blood_emit_raise_method(
   bb.write_string(
     "    std.ffi.MutPtr.from_raw<\{ctx_type}>(at.raw()).write(ctx)\n",
   )
-  bb.write_string("    if false { \{opname}_body(Option.None) }\n")
+  bb.write_string("    if false { \{opname}_impl(Option.None) }\n")
   if is_init {
     bb.write_string("    let thrown: Option<objc.Exception> = try {\n")
-    bb.write_string("        objc.try_c_fn(\{svc}.\{opname}_cb(), at.raw())?\n")
+    bb.write_string(
+      "        objc.try_c_fn(\{svc}.\{opname}_callback(), at.raw())?\n",
+    )
     bb.write_string("        Option.None\n    } catch {\n")
     bb.write_string(
       "        objc.Exception { name, reason } => Option.Some(objc.Exception { name, reason })\n",
@@ -2168,7 +2170,9 @@ fn blood_emit_raise_method(
     bb.write_string("        objc.release<\{marker}>(move alloc_handle)\n")
     bb.write_string("        fail exc\n    }\n")
   } else {
-    bb.write_string("    objc.try_c_fn(\{svc}.\{opname}_cb(), at.raw())?\n")
+    bb.write_string(
+      "    objc.try_c_fn(\{svc}.\{opname}_callback(), at.raw())?\n",
+    )
   }
   bb.write_string(
     "    let c = std.ffi.MutPtr.from_raw<\{ctx_type}>(at.raw()).read()\n",
