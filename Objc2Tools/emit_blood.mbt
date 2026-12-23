@@ -557,7 +557,7 @@ fn blood_bridge_service_name(class_name : String) -> String {
 /// (round12 R2): strip the single `<emit_cls_lower>_` prefix built
 /// at the two op-construction sites (plain path + raise-op base).
 /// The legacy prefixed name remains the source for coverage keys
-/// on wrapper lanes, wrapper/`_impl`/ctx names, and every C symbol
+/// on wrapper lanes, wrapper/`_body`/ctx names, and every C symbol
 /// (`blood_<pkg>_<opname>...`); only the in-service op name and
 /// `Svc.op(...)` call sites use the bare form — the service carries
 /// the receiver (round11 styleaudit section 1.2). Baseline census
@@ -1563,7 +1563,9 @@ fn blood_colon_count(s : String) -> Int32 {
 /// Base op name for a raise trampoline op (and, with selector `alloc`,
 /// the alloc op an `init` wrapper calls). Mirrors the plain-path naming
 /// (rename maps, `<cls_lower>_<snake>`) with a tighter 100-char cap so
-/// the `_raw`/`_callback`/`_impl` suffixes (round12 R8) and the ctx type stay inside
+/// the `_plain`/`_callback`/`_body` suffixes (round13 item 2: python
+/// production keeps `_plain`/`_body`, reversing round12 R8's
+/// `_raw`/`_impl`; `_callback` already aligned) and the ctx type stay inside
 /// Blood's 128-byte identifier limit.
 fn blood_selector_without_last_piece(selector : String) -> String {
   let pieces : Array[String] = []
@@ -1927,13 +1929,13 @@ fn blood_emit_raise_method(
   // `Id.from_raw_unchecked` + `Id.forget` (live-proven shape; the
   // earlier "(probed)" blanket refusal does not reproduce on it).
   let mut opname = blood_raise_op_base(emit_cls, def_cls, selector, opts, true)
-  while used_ops.contains(opname) || used_ops.contains("\{opname}_raw") {
+  while used_ops.contains(opname) || used_ops.contains("\{opname}_plain") {
     opname = "\{opname}_2"
   }
-  let plain_name = "\{opname}_raw"
+  let plain_name = "\{opname}_plain"
   // Service-op spellings strip the receiver prefix (round12 R2);
   // `plain_name` (legacy) stays the dedupe key.
-  let svc_plain = "\{blood_strip_op_prefix(emit_cls, opname)}_raw"
+  let svc_plain = "\{blood_strip_op_prefix(emit_cls, opname)}_plain"
   let svc_callback = "\{blood_strip_op_prefix(emit_cls, opname)}_callback"
   used_ops.set(opname, true)
   used_ops.set(plain_name, true)
@@ -2030,7 +2032,7 @@ fn blood_emit_raise_method(
   bb.write_string("    pub result_raw: u64\n    pub error_raw: u64\n}\n\n")
   bb.write_string("@c_fn(\"\{blood_escape(body_symbol)}\")\n")
   bb.write_string(
-    "pub fn \{opname}_impl(ctx: Option<std.ffi.Ptr<u8>>) needs { \{svc}, RaiseMemSys } {\n",
+    "pub fn \{opname}_body(ctx: Option<std.ffi.Ptr<u8>>) needs { \{svc}, RaiseMemSys } {\n",
   )
   bb.write_string("    let .Some(p) = ctx else { return }\n")
   bb.write_string("    if p.raw() == 0u64 { return }\n")
@@ -2203,7 +2205,7 @@ fn blood_emit_raise_method(
   bb.write_string(
     "    std.ffi.MutPtr.from_raw<\{ctx_type}>(at.raw()).write(ctx)\n",
   )
-  bb.write_string("    if false { \{opname}_impl(Option.None) }\n")
+  bb.write_string("    if false { \{opname}_body(Option.None) }\n")
   if is_init {
     bb.write_string("    let thrown: Option<objc.Exception> = try {\n")
     bb.write_string(

@@ -715,13 +715,13 @@ test "blood raise factory: plain op, cb, ctx, guarded body and wrapper" {
   // Plain op in NsStringSys: trailing mut RaiseErrSlot, Option<Id> return.
   inspect(
     out.blood.contains(
-      "fn string_with_contents_of_file_encoding_raw(cls: objc.ObjcClass, path: objc.Id<objc.NsString>, enc: NsStringEncoding, mut error_slot: RaiseErrSlot) -> Option<objc.Id<objc.NsString>>;",
+      "fn string_with_contents_of_file_encoding_plain(cls: objc.ObjcClass, path: objc.Id<objc.NsString>, enc: NsStringEncoding, mut error_slot: RaiseErrSlot) -> Option<objc.Id<objc.NsString>>;",
     ),
     content="true",
   )
   inspect(
     out.blood.contains(
-      "@objc(\"stringWithContentsOfFile:encoding:error:\")\n    fn string_with_contents_of_file_encoding_raw(",
+      "@objc(\"stringWithContentsOfFile:encoding:error:\")\n    fn string_with_contents_of_file_encoding_plain(",
     ),
     content="true",
   )
@@ -756,7 +756,7 @@ test "blood raise factory: plain op, cb, ctx, guarded body and wrapper" {
   )
   inspect(
     out.blood.contains(
-      "let result = NsStringSys.string_with_contents_of_file_encoding_raw(cls, path, enc, mut err_slot)",
+      "let result = NsStringSys.string_with_contents_of_file_encoding_plain(cls, path, enc, mut err_slot)",
     ),
     content="true",
   )
@@ -998,7 +998,7 @@ test "blood raise init: alloc outside guard, placeholder forgotten on failure" {
   let out = blood_raise_fixture_out()
   inspect(
     out.blood.contains(
-      "fn init_with_contents_of_file_used_encoding_raw(obj: objc.Id<objc.NsString>, path: objc.Id<objc.NsString>, mut usedEncoding: u64, mut error_slot: RaiseErrSlot) -> Option<objc.Id<objc.NsString>>;",
+      "fn init_with_contents_of_file_used_encoding_plain(obj: objc.Id<objc.NsString>, path: objc.Id<objc.NsString>, mut usedEncoding: u64, mut error_slot: RaiseErrSlot) -> Option<objc.Id<objc.NsString>>;",
     ),
     content="true",
   )
@@ -1068,7 +1068,7 @@ test "blood raise os-only demotion: avail-only method emits as plain op" {
     content="true",
   )
   inspect(
-    out.blood.contains("nsstring_recently_added_string_raw"),
+    out.blood.contains("nsstring_recently_added_string_plain"),
     content="false",
   )
   inspect(
@@ -1097,10 +1097,10 @@ test "blood raise skips: unconfirmed selector, inherited walk-only" {
   inspect(found_unconfirmed, content="true")
   inspect(found_inherited, content="true")
   // No plain op / wrapper is emitted for any of the skipped shapes.
-  inspect(out.blood.contains("mystery_thing_raw"), content="false")
+  inspect(out.blood.contains("mystery_thing_plain"), content="false")
   // Walk-only inherited raise (instance, non-init): no subclass copy.
   inspect(
-    out.blood.contains("nsmutablestring_validate_value_for_key_raw"),
+    out.blood.contains("nsmutablestring_validate_value_for_key_plain"),
     content="false",
   )
   inspect(
@@ -1109,7 +1109,7 @@ test "blood raise skips: unconfirmed selector, inherited walk-only" {
   )
   // Apply-materialized raises DO emit on the subclass (next test).
   inspect(
-    out.blood.contains("string_with_contents_of_file_encoding_raw"),
+    out.blood.contains("string_with_contents_of_file_encoding_plain"),
     content="true",
   )
 }
@@ -1122,7 +1122,7 @@ test "blood raise inherited: materialized factory+init emit on subclass" {
   // (defining NSString), matching the own-class shape.
   inspect(
     out.blood.contains(
-      "fn string_with_contents_of_file_encoding_raw(cls: objc.ObjcClass, path: objc.Id<objc.NsString>, enc: NsStringEncoding, mut error_slot: RaiseErrSlot) -> Option<objc.Id<objc.NsString>>;",
+      "fn string_with_contents_of_file_encoding_plain(cls: objc.ObjcClass, path: objc.Id<objc.NsString>, enc: NsStringEncoding, mut error_slot: RaiseErrSlot) -> Option<objc.Id<objc.NsString>>;",
     ),
     content="true",
   )
@@ -1134,13 +1134,13 @@ test "blood raise inherited: materialized factory+init emit on subclass" {
   )
   inspect(
     out.blood.contains(
-      "pub fn nsmutablestring_string_with_contents_of_file_encoding_impl(ctx: Option<std.ffi.Ptr<u8>>) needs { NsMutableStringSys, RaiseMemSys } {",
+      "pub fn nsmutablestring_string_with_contents_of_file_encoding_body(ctx: Option<std.ffi.Ptr<u8>>) needs { NsMutableStringSys, RaiseMemSys } {",
     ),
     content="true",
   )
   inspect(
     out.blood.contains(
-      "let result = NsMutableStringSys.string_with_contents_of_file_encoding_raw(cls, path, enc, mut err_slot)",
+      "let result = NsMutableStringSys.string_with_contents_of_file_encoding_plain(cls, path, enc, mut err_slot)",
     ),
     content="true",
   )
@@ -1160,7 +1160,7 @@ test "blood raise inherited: materialized factory+init emit on subclass" {
   // SUBCLASS marker; alloc resolves on the subclass service.
   inspect(
     out.blood.contains(
-      "fn init_with_contents_of_file_used_encoding_raw(obj: objc.Id<NsMutableString>, path: objc.Id<objc.NsString>, mut usedEncoding: u64, mut error_slot: RaiseErrSlot) -> Option<objc.Id<NsMutableString>>;",
+      "fn init_with_contents_of_file_used_encoding_plain(obj: objc.Id<NsMutableString>, path: objc.Id<objc.NsString>, mut usedEncoding: u64, mut error_slot: RaiseErrSlot) -> Option<objc.Id<NsMutableString>>;",
     ),
     content="true",
   )
@@ -1177,9 +1177,9 @@ test "blood raise inherited: materialized factory+init emit on subclass" {
     content="true",
   )
   // Walk-only instance raise: own trampoline on NSString only.
-  inspect(out.blood.contains("validate_value_for_key_raw"), content="true")
+  inspect(out.blood.contains("validate_value_for_key_plain"), content="true")
   // Multi-Id class-method copy materializes as well.
-  inspect(out.blood.contains("combine_with_raw"), content="true")
+  inspect(out.blood.contains("combine_with_plain"), content="true")
   // Coverage: subclass factory recorded as guarded on the subclass.
   inspect(
     out.coverage.contains(
@@ -1195,7 +1195,7 @@ test "blood raise multi-Id: two Id params cross as ctx words" {
   // Plain op: both Id params ride the send; trailing mut error slot.
   inspect(
     out.blood.contains(
-      "fn combine_with_raw(cls: objc.ObjcClass, a: objc.Id<objc.NsString>, b: objc.Id<objc.NsString>, mut error_slot: RaiseErrSlot) -> Option<objc.Id<objc.NsString>>;",
+      "fn combine_with_plain(cls: objc.ObjcClass, a: objc.Id<objc.NsString>, b: objc.Id<objc.NsString>, mut error_slot: RaiseErrSlot) -> Option<objc.Id<objc.NsString>>;",
     ),
     content="true",
   )
@@ -1231,7 +1231,7 @@ test "blood raise multi-Id: two Id params cross as ctx words" {
   )
   inspect(
     out.blood.contains(
-      "let result = NsStringSys.combine_with_raw(cls, a, b, mut err_slot)",
+      "let result = NsStringSys.combine_with_plain(cls, a, b, mut err_slot)",
     ),
     content="true",
   )
