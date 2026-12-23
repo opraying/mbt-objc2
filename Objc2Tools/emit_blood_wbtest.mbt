@@ -420,6 +420,9 @@ test "blood config: skip drops op, rename changes op name only" {
 ///|
 test "blood schemas: BLOOD_SCHEMA independent of EMIT_SCHEMA" {
   inspect(BLOOD_SCHEMA != EMIT_SCHEMA, content="true")
+  // blood15: round14 keyword escaping (r#self etc. at every op-name
+  // site) + missing bridges (file-manager/glyph pack, NSArray
+  // count) + mechanical naming-tail flips — C symbols frozen.
   // blood14: round13 emit-form alignment to Python post-rename
   // output (bridge `<Marker>SysBridge` first; suffixes/RaiseErrorSlot/
   // AnyObj stems/acronym tokens per-item commits follow) — C symbols
@@ -436,7 +439,7 @@ test "blood schemas: BLOOD_SCHEMA independent of EMIT_SCHEMA" {
   // materialized raises, blood5: multi-Id raises, blood4: FnIr
   // CFnsSys ops + ^? -> Ptr<u8>, blood3: pack bridges, blood2 raise
   // trampolines, blood1 scaffold).
-  inspect(BLOOD_SCHEMA, content="blood14")
+  inspect(BLOOD_SCHEMA, content="blood15")
   inspect(
     blood_stamp_path("Foundation"),
     content="_cache/emit-stamps/Foundation.blood-stamp",
@@ -564,6 +567,68 @@ test "blood round13 names: subsequent-token acronyms MTL/UI/CG (item 5)" {
   // Order guards: CString whole-token before CG, UUID before UI/ID.
   inspect(blood_marker_name("NSSimpleCString"), content="NsSimpleCStr")
   inspect(blood_marker_name("NSUUID"), content="NsUuid")
+}
+
+///|
+test "blood keyword escapes: r# op names at emission sites (round14 S1)" {
+  // Python register_op parity: exact bare keyword op names escape
+  // with the raw-identifier prefix; suffixed forms pass through.
+  inspect(blood_escape_keyword("self"), content="r#self")
+  inspect(blood_escape_keyword("class"), content="r#class")
+  inspect(blood_escape_keyword("test"), content="r#test")
+  inspect(blood_escape_keyword("type"), content="r#type")
+  inspect(blood_escape_keyword("region"), content="r#region")
+  inspect(blood_escape_keyword("length"), content="length")
+  inspect(blood_escape_keyword("self_plain"), content="self_plain")
+  inspect(blood_escape_keyword("class_bridge"), content="class_bridge")
+  inspect(blood_escape_keyword("nsobject_self"), content="nsobject_self")
+  // Fixture: NSObject self/class/test/type selectors strip to bare
+  // keyword ops and must emit escaped declarations (bare `fn
+  // self(` is a Blood parse refusal that loads-refuses the file).
+  let ir : HeaderIr = {
+    classes: [
+      {
+        name: "NSObject",
+        super_name: None,
+        framework: "Foundation",
+        methods: [
+          { class_method: false, selector: "self", return_ty: bns(), args: [], },
+          {
+            class_method: false,
+            selector: "class",
+            return_ty: bns(),
+            args: [],
+          },
+          { class_method: false, selector: "test", return_ty: bns(), args: [], },
+          { class_method: false, selector: "type", return_ty: bns(), args: [], },
+          {
+            class_method: false,
+            selector: "length",
+            return_ty: bns(),
+            args: [],
+          },
+        ],
+      },
+    ],
+    functions: [],
+    constants: [],
+    docs: Map([]),
+  }
+  let cfg = TranslationConfig::empty()
+  let opts = BloodOptions::new("foundation", "Foundation")
+  let out = ir.emit_blood_with_config("x.m", cfg, opts).unwrap()
+  inspect(out.blood.contains("fn r#self("), content="true")
+  inspect(out.blood.contains("fn r#class("), content="true")
+  inspect(out.blood.contains("fn r#test("), content="true")
+  inspect(out.blood.contains("fn r#type("), content="true")
+  inspect(out.blood.contains("fn length("), content="true")
+  inspect(out.blood.contains("fn self("), content="false")
+  inspect(out.blood.contains("fn class("), content="false")
+  inspect(out.blood.contains("fn test("), content="false")
+  inspect(out.blood.contains("fn type("), content="false")
+  // Selectors stay verbatim under the escapes.
+  inspect(out.blood.contains("@objc(\"self\")"), content="true")
+  inspect(out.blood.contains("@objc(\"test\")"), content="true")
 }
 
 ///|

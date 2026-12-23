@@ -134,7 +134,19 @@
 /// (4) AnyObj-mapped service stems pinned class-derived
 /// (already the emit form; wbtest pins added),
 /// (5) subsequent-token acronyms MTL/UI/CG in the marker table.
-pub const BLOOD_SCHEMA : String = "blood14"
+/// blood15: round14 switch-rehearsal fixes (round13-switch4
+/// FINDINGS blockers) — Blood-side names only, C symbols frozen.
+/// (1) keyword escaping: bare service ops that spell Blood
+/// keywords (`self`/`class`/`test`/`type`/... after the R2 prefix
+/// strip) emit raw-identifier escapes (`r#self` etc., Python
+/// `register_op` parity) at every op-name emission site — bare
+/// `fn self(` failed Blood parse and refused the whole package.
+/// (2) missing bridges: `NsFileManagerSysBridge` tuple-out pack
+/// bridge, NSLayoutManager glyph pack bridges, NSArray
+/// `new_with_objects_count` count bridge.
+/// (3) mechanical naming-tail flips vs Python (wrapper/bridge
+/// naming construction sites).
+pub const BLOOD_SCHEMA : String = "blood15"
 
 ///|
 #derive(Eq)
@@ -588,6 +600,33 @@ fn blood_strip_op_prefix(emit_cls : String, op : String) -> String {
     op[prefix.length():].to_owned()
   } else {
     op
+  }
+}
+
+///|
+/// Raw-identifier escape for a bare service-op name that spells a
+/// Blood keyword (round14 S1; Python `register_op` parity —
+/// Python `KEYWORDS` set plus `test`, a hard Blood keyword whose
+/// Python legacy fitted name already carried a trailing `test_`).
+/// Applied to the FINAL emitted op name at every emission site
+/// (plain ops after the R2 strip — inherited plain ops ride the
+/// same site — raise `_plain`/`_callback` spellings, bridge
+/// `_bridge` ops, the count-bridge op, `CFnsSys`/`ConstsSys`
+/// ops, and the prefixed raise/bridge wrapper `pub fn` names);
+/// suffixed forms (`self_plain`, `class_bridge`, `nsobject_self`)
+/// never match and pass through unchanged. Escaped and bare
+/// spellings are one name in Blood, so declaration and call sites
+/// written through the same helper stay consistent; coverage
+/// keys keep the bare spelling.
+fn blood_escape_keyword(name : String) -> String {
+  let keywords : Array[String] = [
+    "class", "type", "self", "in", "is", "mut", "move", "where", "fn", "let", "match",
+    "loop", "region", "test",
+  ]
+  if keywords.contains(name) {
+    "r#\{name}"
+  } else {
+    name
   }
 }
 
@@ -1954,8 +1993,12 @@ fn blood_emit_raise_method(
   let plain_name = "\{opname}_plain"
   // Service-op spellings strip the receiver prefix (round12 R2);
   // `plain_name` (legacy) stays the dedupe key.
-  let svc_plain = "\{blood_strip_op_prefix(emit_cls, opname)}_plain"
-  let svc_callback = "\{blood_strip_op_prefix(emit_cls, opname)}_callback"
+  let svc_plain = blood_escape_keyword(
+    "\{blood_strip_op_prefix(emit_cls, opname)}_plain",
+  )
+  let svc_callback = blood_escape_keyword(
+    "\{blood_strip_op_prefix(emit_cls, opname)}_callback",
+  )
   used_ops.set(opname, true)
   used_ops.set(plain_name, true)
   let ctx_type = blood_ctx_type_name(opname)
@@ -1975,11 +2018,15 @@ fn blood_emit_raise_method(
   let err_svc = if cross_err { "foundation.\{err_home}" } else { err_home }
   // Error-translation ops are bare service ops (round12 R2 strip
   // of the legacy prefixed spellings).
-  let err_domain_op = blood_strip_op_prefix("NSError", "nserror_domain")
-  let err_desc_op = blood_strip_op_prefix(
-    "NSError", "nserror_localized_description",
+  let err_domain_op = blood_escape_keyword(
+    blood_strip_op_prefix("NSError", "nserror_domain"),
   )
-  let str_utf8_op = blood_strip_op_prefix("NSString", "nsstring_utf8_string")
+  let err_desc_op = blood_escape_keyword(
+    blood_strip_op_prefix("NSError", "nserror_localized_description"),
+  )
+  let str_utf8_op = blood_escape_keyword(
+    blood_strip_op_prefix("NSString", "nsstring_utf8_string"),
+  )
   let err_marker = if cross_err {
     "foundation.NsError"
   } else {
@@ -2051,7 +2098,7 @@ fn blood_emit_raise_method(
   bb.write_string("    pub result_raw: u64\n    pub error_raw: u64\n}\n\n")
   bb.write_string("@c_fn(\"\{blood_escape(body_symbol)}\")\n")
   bb.write_string(
-    "pub fn \{opname}_body(ctx: Option<std.ffi.Ptr<u8>>) needs { \{svc}, RaiseMemSys } {\n",
+    "pub fn \{blood_escape_keyword("\{opname}_body")}(ctx: Option<std.ffi.Ptr<u8>>) needs { \{svc}, RaiseMemSys } {\n",
   )
   bb.write_string("    let .Some(p) = ctx else { return }\n")
   bb.write_string("    if p.raw() == 0u64 { return }\n")
@@ -2178,7 +2225,7 @@ fn blood_emit_raise_method(
     " -> \{wrapper_ret}"
   }
   bb.write_string(
-    "pub fn \{opname}(\{wparams.join(", ")})\{ret_clause} needs { \{needs.join(", ")} } fails { objc.Exception } {\n",
+    "pub fn \{blood_escape_keyword(opname)}(\{wparams.join(", ")})\{ret_clause} needs { \{needs.join(", ")} } fails { objc.Exception } {\n",
   )
   let word_exprs : Array[String] = []
   if is_init {
@@ -2217,14 +2264,16 @@ fn blood_emit_raise_method(
   if is_init {
     let alloc_op = blood_raise_op_base(emit_cls, emit_cls, "alloc", opts, false)
     bb.write_string(
-      "    let alloc_handle = \{svc}.\{blood_strip_op_prefix(emit_cls, alloc_op)}(\{svc}.cls())\n",
+      "    let alloc_handle = \{svc}.\{blood_escape_keyword(blood_strip_op_prefix(emit_cls, alloc_op))}(\{svc}.cls())\n",
     )
     bb.write_string("    let ctx = \{ctx_type} { \{ctx_fields.join(", ")} }\n")
   }
   bb.write_string(
     "    std.ffi.MutPtr.from_raw<\{ctx_type}>(at.raw()).write(ctx)\n",
   )
-  bb.write_string("    if false { \{opname}_body(Option.None) }\n")
+  bb.write_string(
+    "    if false { \{blood_escape_keyword("\{opname}_body")}(Option.None) }\n",
+  )
   if is_init {
     bb.write_string("    let thrown: Option<objc.Exception> = try {\n")
     bb.write_string(
@@ -3298,7 +3347,9 @@ fn blood_emit_bridge_method(
   }
   // Bridge service ops strip the receiver prefix, keep `_bridge`
   // (round12 R2; wrapper fn keeps the legacy prefixed name).
-  let svc_bridge_op = "\{blood_strip_op_prefix(emit_cls, opname)}_bridge"
+  let svc_bridge_op = blood_escape_keyword(
+    "\{blood_strip_op_prefix(emit_cls, opname)}_bridge",
+  )
   svc_ops.push(
     "    fn \{svc_bridge_op}(\{extern_params.join(", ")}) -> u64 = \"\{symbol}\";",
   )
@@ -3337,7 +3388,7 @@ fn blood_emit_bridge_method(
     "    let primary_raw = \{svc}.\{svc_bridge_op}(\{call_args.join(", ")})"
   }
   state.bridge_wrappers.push(
-    "pub fn \{opname}(\{wparams.join(", ")})\{ret_clause} needs { \{svc} } {\n    let out = \{struct_name} { \{zero_fields.join(", ")} }\n\{call_line}\n    \{tail}\n}\n\n",
+    "pub fn \{blood_escape_keyword(opname)}(\{wparams.join(", ")})\{ret_clause} needs { \{svc} } {\n    let out = \{struct_name} { \{zero_fields.join(", ")} }\n\{call_line}\n    \{tail}\n}\n\n",
   )
   let kind_s = if meth.class_method { "class" } else { "instance" }
   let status = if def_cls == emit_cls {
@@ -3555,7 +3606,7 @@ fn blood_emit_count_bridge_method(
   }
   params.push("\{count_name}: u64")
   out.push(
-    "    fn \{blood_strip_op_prefix(emit_cls, opname)}(\{params.join(", ")}) -> \{blood_ret} = \"\{blood_escape(sym)}\";\n",
+    "    fn \{blood_escape_keyword(blood_strip_op_prefix(emit_cls, opname))}(\{params.join(", ")}) -> \{blood_ret} = \"\{blood_escape(sym)}\";\n",
   )
   let kind_s = if is_class { "class" } else { "instance" }
   let status = if def_cls == emit_cls {
@@ -3758,7 +3809,7 @@ fn blood_emit_sym_const(
       state.count_bridge_needed = true
       blood_coverage_emit(state, "@fn", slug, f.name, "extern-var", "")
       state.const_ops.push(
-        "    fn \{slug}() -> \{bt} = \"\{blood_escape(gsym)}\";\n",
+        "    fn \{blood_escape_keyword(slug)}() -> \{bt} = \"\{blood_escape(gsym)}\";\n",
       )
     }
   }
@@ -3881,7 +3932,7 @@ fn blood_emit_fn(
   state.symbols.set(f.name, true)
   blood_coverage_emit(state, "@fn", op, f.name, "c-function", "")
   state.fn_ops.push(
-    "    fn \{op}(\{params.join(", ")})\{ret_text} = \"\{blood_escape(f.name)}\";\n",
+    "    fn \{blood_escape_keyword(op)}(\{params.join(", ")})\{ret_text} = \"\{blood_escape(f.name)}\";\n",
   )
 }
 
@@ -4027,7 +4078,7 @@ fn blood_emit_method(
   let svc_op = blood_strip_op_prefix(emit_cls, op)
   blood_coverage_emit(state, emit_cls, svc_op, selector, kind, def_cls)
   out.push(
-    "    @objc(\"\{blood_escape(selector)}\")\n    fn \{svc_op}(\{params.join(", ")})\{ret_text};\n",
+    "    @objc(\"\{blood_escape(selector)}\")\n    fn \{blood_escape_keyword(svc_op)}(\{params.join(", ")})\{ret_text};\n",
   )
 }
 
