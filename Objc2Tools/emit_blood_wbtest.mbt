@@ -416,9 +416,10 @@ test "blood config: skip drops op, rename changes op name only" {
 ///|
 test "blood schemas: BLOOD_SCHEMA independent of EMIT_SCHEMA" {
   inspect(BLOOD_SCHEMA != EMIT_SCHEMA, content="true")
-  // blood5: multi-Id raises (blood4: FnIr GenCFns ops + ^? -> Ptr<u8>,
-  // blood3: pack bridges, blood2 raise trampolines, blood1 scaffold).
-  inspect(BLOOD_SCHEMA, content="blood5")
+  // blood6: inherited materialized raises (blood5: multi-Id raises,
+  // blood4: FnIr GenCFns ops + ^? -> Ptr<u8>, blood3: pack bridges,
+  // blood2 raise trampolines, blood1 scaffold).
+  inspect(BLOOD_SCHEMA, content="blood6")
   inspect(
     blood_stamp_path("Foundation"),
     content="_cache/emit-stamps/Foundation.blood-stamp",
@@ -527,6 +528,18 @@ fn blood_raise_fixture_ir() -> HeaderIr {
             args: [
               { name: "a", ty: bns(), },
               { name: "b", ty: bns(), },
+              { name: "error", ty: err_ty, },
+            ],
+          },
+          {
+            // Instance non-init raise: never materialized onto
+            // subclasses by `config.apply` (walk-only candidate).
+            class_method: false,
+            selector: "validateValue:forKey:error:",
+            return_ty: bt("BOOL", "B", None),
+            args: [
+              { name: "value", ty: bns(), },
+              { name: "key", ty: bns(), },
               { name: "error", ty: err_ty, },
             ],
           },
@@ -727,7 +740,7 @@ test "blood raise os-only demotion: avail-only method emits as plain op" {
     out.blood.contains("pub fn nsstring_recently_added_string("),
     content="false",
   )
-  // Inherited plain ops still emit on subclasses (only raises skip).
+  // Inherited plain ops still emit on subclasses.
   inspect(
     out.blood.contains("fn nsmutablestring_recently_added_string("),
     content="true",
@@ -735,7 +748,7 @@ test "blood raise os-only demotion: avail-only method emits as plain op" {
 }
 
 ///|
-test "blood raise skips: unconfirmed selector, inherited" {
+test "blood raise skips: unconfirmed selector, inherited walk-only" {
   let out = blood_raise_fixture_out()
   let mut found_unconfirmed = false
   let mut found_inherited = false
@@ -744,7 +757,7 @@ test "blood raise skips: unconfirmed selector, inherited" {
       s.contains("raise: selector unconfirmed (colon count != arg count)") {
       found_unconfirmed = true
     }
-    if s.contains("NSMutableString stringWithContentsOfFile:encoding:error:") &&
+    if s.contains("NSMutableString validateValue:forKey:error:") &&
       s.contains("raise: inherited trampoline not duplicated per subclass") {
       found_inherited = true
     }
@@ -753,17 +766,102 @@ test "blood raise skips: unconfirmed selector, inherited" {
   inspect(found_inherited, content="true")
   // No plain op / wrapper is emitted for any of the skipped shapes.
   inspect(out.blood.contains("mystery_thing_plain"), content="false")
+  // Walk-only inherited raise (instance, non-init): no subclass copy.
+  inspect(
+    out.blood.contains("nsmutablestring_validate_value_for_key_plain"),
+    content="false",
+  )
+  inspect(
+    out.blood.contains("pub fn nsmutablestring_validate_value_for_key("),
+    content="false",
+  )
+  // Apply-materialized raises DO emit on the subclass (next test).
   inspect(
     out.blood.contains(
       "nsmutablestring_string_with_contents_of_file_encoding_plain",
     ),
-    content="false",
+    content="true",
+  )
+}
+
+///|
+test "blood raise inherited: materialized factory+init emit on subclass" {
+  let out = blood_raise_fixture_out()
+  // Factory (class method copied by config.apply): plain op lives in
+  // the SUBCLASS service; return marker follows the IR spelling
+  // (defining NSString), matching the own-class shape.
+  inspect(
+    out.blood.contains(
+      "fn nsmutablestring_string_with_contents_of_file_encoding_plain(cls: objc.ObjcClass, path: objc.Id<objc.NsString>, enc: NSStringEncoding, mut error_slot: RaiseErrSlot) -> Option<objc.Id<objc.NsString>>;",
+    ),
+    content="true",
   )
   inspect(
     out.blood.contains(
-      "nsmutablestring_init_with_contents_of_file_used_encoding_plain",
+      "@c_symbol(\"blood_foundation_nsmutablestring_string_with_contents_of_file_encoding\")\n    fn nsmutablestring_string_with_contents_of_file_encoding_cb() -> std.ffi.CFn<fn(Option<std.ffi.Ptr<u8>>) -> ()>;",
     ),
-    content="false",
+    content="true",
+  )
+  inspect(
+    out.blood.contains(
+      "pub fn nsmutablestring_string_with_contents_of_file_encoding_body(ctx: Option<std.ffi.Ptr<u8>>) needs { GenNSMutableString, RaiseMem } {",
+    ),
+    content="true",
+  )
+  inspect(
+    out.blood.contains(
+      "let result = GenNSMutableString.nsmutablestring_string_with_contents_of_file_encoding_plain(cls, path, enc, mut err_slot)",
+    ),
+    content="true",
+  )
+  inspect(
+    out.blood.contains(
+      "pub fn nsmutablestring_string_with_contents_of_file_encoding(path: objc.Id<objc.NsString>, enc: NSStringEncoding) -> objc.Id<objc.NsString> needs { GenNSMutableString, RaiseHeap, RaiseMem, objc.TryRuntime, objc.Runtime, objc.AutoreleasePool, GenNSString, GenNSError, std.Unsafe } fails { objc.Exception } {",
+    ),
+    content="true",
+  )
+  inspect(
+    out.blood.contains(
+      "pub struct NsmutablestringStringWithContentsOfFileEncodingCtx {",
+    ),
+    content="true",
+  )
+  // Init (instancetype instance copy): receiver/result marker is the
+  // SUBCLASS marker; alloc resolves on the subclass service.
+  inspect(
+    out.blood.contains(
+      "fn nsmutablestring_init_with_contents_of_file_used_encoding_plain(obj: objc.Id<NsMutableString>, path: objc.Id<objc.NsString>, mut usedEncoding: u64, mut error_slot: RaiseErrSlot) -> Option<objc.Id<NsMutableString>>;",
+    ),
+    content="true",
+  )
+  inspect(
+    out.blood.contains(
+      "let alloc_handle = GenNSMutableString.nsmutablestring_alloc(GenNSMutableString.cls_nsmutablestring())",
+    ),
+    content="true",
+  )
+  inspect(
+    out.blood.contains(
+      "pub fn nsmutablestring_init_with_contents_of_file_used_encoding(path: objc.Id<objc.NsString>, mut usedEncoding: u64) -> objc.Retained<NsMutableString> needs { GenNSMutableString, RaiseHeap, RaiseMem, objc.TryRuntime, objc.Runtime, objc.AutoreleasePool, GenNSString, GenNSError, std.Unsafe, objc.ObjcArc } fails { objc.Exception } {",
+    ),
+    content="true",
+  )
+  // Walk-only instance raise: own trampoline on NSString only.
+  inspect(
+    out.blood.contains("nsstring_validate_value_for_key_plain"),
+    content="true",
+  )
+  // Multi-Id class-method copy materializes as well.
+  inspect(
+    out.blood.contains("nsmutablestring_combine_with_plain"),
+    content="true",
+  )
+  // Coverage: subclass factory recorded as guarded on the subclass.
+  inspect(
+    out.coverage.contains(
+      "\"class\":\"NSMutableString\",\"method\":\"nsmutablestring_string_with_contents_of_file_encoding\"",
+    ),
+    content="true",
   )
 }
 
@@ -827,8 +925,8 @@ test "blood raise multi-Id: two Id params cross as ctx words" {
     content="true",
   )
   // The old blanket refusal is gone from skips for this selector
-  // (the NSMutableString subclass copy still skips as inherited —
-  // that bucket is the S2 lane's target, asserted below).
+  // (the apply-materialized NSMutableString copy emits too — see the
+  // inherited-raise test below).
   let mut found_refusal = false
   for s in out.skips {
     if s.contains("combine:with:error:") &&

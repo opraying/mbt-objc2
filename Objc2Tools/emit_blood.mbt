@@ -24,7 +24,10 @@
 ///   arg in IR and demote to plain ops. Raises with >= 2 `Id` params
 ///   cross every `Id` as one `u64` ctx word (Python round-6 parity,
 ///   live-proven on `copyItemAtPath:toPath:error:`). Inherited raises
-///   (superclass-walk candidates), non-trailing error slots,
+///   emit per subclass exactly where `config.apply` materialized the
+///   copy onto that subclass (Python/MoonBit parity — see
+///   `blood_emit_raise_method`); superclass-walk-only candidates,
+///   non-trailing error slots,
 ///   uncrossable ctx params/returns, and missing same-package
 ///   `GenNSString`/`GenNSError` SKIP with precise reasons (never guess
 ///   a selector). Non-raise out shapes (`id *`, struct-by-value outs,
@@ -69,7 +72,9 @@
 /// IMP types crossing as `std.ffi.Ptr<u8>` words.
 /// blood5: multi-`Id` raise trampolines (every `Id` param crosses as
 /// one `u64` ctx word; Python round-6 parity).
-pub const BLOOD_SCHEMA : String = "blood5"
+/// blood6: inherited raise trampolines for `config.apply`-materialized
+/// subclass copies (superclass-walk candidates still skip).
+pub const BLOOD_SCHEMA : String = "blood6"
 
 ///|
 #derive(Eq)
@@ -168,11 +173,6 @@ struct BloodState {
   /// Classes whose superclass chain (in this IR) carries an `alloc`
   /// class method — required for guarded `init` trampolines.
   alloc_classes : Map[String, Bool]
-  /// Own methods of the raw (pre-`apply`) IR, keyed
-  /// `"{cls}|{class_method}|{selector}"`. `config.apply` materializes
-  /// inherited methods onto subclasses, so own-vs-inherited for the
-  /// raise skiplist must be judged against the raw IR.
-  own_methods : Map[String, Bool]
   /// Protocol class names in this IR (`is_protocol_ir`): bridge C code
   /// casts receivers/out locals to `id<P>` for these (not class types).
   protocols : Map[String, Bool]
@@ -214,7 +214,6 @@ fn blood_state_new() -> BloodState {
     raise_needed: false,
     has_string_error: false,
     alloc_classes: Map([]),
-    own_methods: Map([]),
     protocols: Map([]),
     bridge_structs_blood: [],
     bridge_c_structs: [],
@@ -1321,12 +1320,20 @@ fn blood_emit_raise_method(
   out : Array[String],
 ) -> Unit {
   let selector = meth.selector
-  // Inherited raises are skiplisted (Python bulk-probe parity): the
-  // trampoline is emitted once, on the defining class only. Judged
-  // against the raw IR (`own_methods`), because `config.apply`
-  // materializes inherited methods onto subclasses.
-  let own_key = "\{emit_cls}|\{meth.class_method}|\{selector}"
-  if def_cls != emit_cls || !state.own_methods.contains(own_key) {
+  // Inherited raises: superclass-walk candidates (`def_cls != emit_cls`,
+  // the `emit_inherited` loop in `blood_emit_class`) skip — Python
+  // parity: its inherited loop never emits raises, and its surface
+  // duplicates a trampoline per subclass ONLY where MoonBit's own
+  // emitter materialized the method onto that subclass. In IR terms
+  // that materialized set is exactly the applied-IR class method list
+  // (`config.apply` copies: class methods + `instancetype` inits from
+  // superclasses via `inherit_root_class_methods`, adopted-protocol
+  // class methods via `inherit_protocol_class_methods`, allowlisted
+  // inherits) — candidates arriving with `def_cls == emit_cls` from
+  // that list, own or materialized, emit here; walk-only candidates
+  // (every other inherited raise, e.g. `validateValue:forKey:error:`
+  // on ~270 classes) keep the inherited skip.
+  if def_cls != emit_cls {
     blood_skip(
       state, emit_cls, selector, "raise: inherited trampoline not duplicated per subclass",
     )
@@ -3483,21 +3490,6 @@ pub fn HeaderIr::emit_blood_with_config(
   }
   state.has_string_error = emitted_names.contains("NSString") &&
     emitted_names.contains("NSError")
-  for cls in self.classes {
-    for m in cls.methods {
-      state.own_methods.set("\{cls.name}|\{m.class_method}|\{m.selector}", true)
-    }
-    match foreign_category_owner(cls.name) {
-      Some((owner, _fw)) =>
-        for m in cls.methods {
-          state.own_methods.set(
-            "\{owner}|\{m.class_method}|\{m.selector}",
-            true,
-          )
-        }
-      None => ()
-    }
-  }
   for cls in applied.classes {
     let mut cur = cls
     let mut depth2 = 0
