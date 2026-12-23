@@ -540,6 +540,33 @@ test "blood round13 names: AnyObj-mapped service stems class-derived (item 4)" {
 }
 
 ///|
+test "blood round13 names: subsequent-token acronyms MTL/UI/CG (item 5)" {
+  // Python _ACRONYM_TABLE parity: MTL/UI/CG title-case at EVERY
+  // token position, not only via the first-token all-caps fallback.
+  // The AppKit marker/service pair below was the one live marker
+  // divergence in the baseline inventories.
+  inspect(
+    blood_marker_name("NSAccessibilityContainsTransientUI"),
+    content="NsAccessibilityContainsTransientUi",
+  )
+  inspect(
+    blood_service_name("NSAccessibilityContainsTransientUI"),
+    content="NsAccessibilityContainsTransientUiSys",
+  )
+  inspect(blood_marker_name("NSViewCGContext"), content="NsViewCgContext")
+  inspect(blood_marker_name("NSFooMTLTexture"), content="NsFooMtlTexture")
+  // First-token forms unchanged (table now covers what the
+  // all-caps fallback used to).
+  inspect(blood_marker_name("CGPoint"), content="CgPoint")
+  inspect(blood_marker_name("MTLTexture"), content="MtlTexture")
+  inspect(blood_marker_name("UIView"), content="UiView")
+  inspect(blood_marker_name("UICollectionView"), content="UiCollectionView")
+  // Order guards: CString whole-token before CG, UUID before UI/ID.
+  inspect(blood_marker_name("NSSimpleCString"), content="NsSimpleCStr")
+  inspect(blood_marker_name("NSUUID"), content="NsUuid")
+}
+
+///|
 test "blood const screaming: word splits incl. NS prefix (round12 R5)" {
   inspect(
     blood_const_screaming("NSUTF8StringEncoding"),

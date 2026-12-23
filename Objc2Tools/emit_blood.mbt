@@ -424,7 +424,13 @@ fn blood_replace_all(s : String, from : String, to : String) -> String {
 /// Phase-B step 4): longest table key that prefixes `s`, as
 /// `(key, replacement)`. Order is longest-first so merged acronym
 /// runs split greedily (`HTTPURL` -> `Http` + `Url`, `XMLDTD` ->
-/// `Xml` + `Dtd`, `CString` whole-token before `CI`).
+/// `Xml` + `Dtd`, `CString` whole-token before `CI`/`CG`).
+/// Round13 item 5 adds `MTL`/`UI`/`CG` (Python `_ACRONYM_TABLE`
+/// parity): previously emit covered those only via the first-token
+/// all-caps fallback, so subsequent tokens stayed verbatim
+/// (`...TransientUI`); the table now applies at every token
+/// position. `CString` stays ahead of `CG` and `UUID` ahead of
+/// `ID`/`UI` in the list.
 fn blood_acronym_prefix(s : String) -> (String, String)? {
   for
     (key, rep) in [
@@ -441,10 +447,13 @@ fn blood_acronym_prefix(s : String) -> (String, String)? {
       ("ATS", "Ats"),
       ("EPS", "Eps"),
       ("PDF", "Pdf"),
+      ("MTL", "Mtl"),
       ("NS", "Ns"),
       ("ID", "Id"),
       ("GL", "Gl"),
       ("CI", "Ci"),
+      ("UI", "Ui"),
+      ("CG", "Cg"),
     ] {
     if s.has_prefix(key) {
       return Some((key, rep))
@@ -509,6 +518,9 @@ fn blood_title_token(token : String, is_first : Bool) -> String {
 /// `NSOpenGLView` -> `NsOpenGlView`, `NSCIImageRep` -> `NsCiImageRep`,
 /// `NSSimpleCString` -> `NsSimpleCStr`; the blood11 exceptions stay
 /// `ISO8601` -> `Iso8601`, `UUID` -> `Uuid`, `JSON` -> `Json`).
+/// Subsequent-token MTL/UI/CG title-case too (round13 item 5):
+/// `NSAccessibilityContainsTransientUI` ->
+/// `NsAccessibilityContainsTransientUi`.
 /// `NSURL`/`NSString`/`NSData` themselves stay upstream `objc.*`
 /// handles via `blood_marker` (Python `CLASS_MARKER` parity).
 fn blood_marker_name(class_name : String) -> String {
