@@ -15,7 +15,7 @@
 ///   §4.7 option B, mirroring the phase-1 Python `emit_raise`): a plain
 ///   `@objc` op carrying a trailing `mut error_slot: RaiseErrSlot`, an
 ///   `@c_symbol` `_cb` accessor, a word-packed ctx struct, an `@c_fn`
-///   body calling the plain op under `RaiseMem`, and a `fails
+///   body calling the plain op under `RaiseMemSys`, and a `fails
 ///   { objc.Exception }` wrapper (alloc outside the guard for `init`
 ///   families; failed init forgets the alloc placeholder, success
 ///   returns the `Retained` result word). Eligibility mirrors Python
@@ -100,7 +100,7 @@
 /// not carry `NSString`/`NSError` but declares a `foundation` dep,
 /// error-translation refs qualify as `foundation.GenNSString` /
 /// `foundation.GenNSError` / `foundation.NsError` (Python round-4
-/// parity); `RaiseHeap`/`RaiseMem`/`RaiseErrSlot` stay package-local.
+/// parity); `RaiseHeapSys`/`RaiseMemSys`/`RaiseErrSlot` stay package-local.
 /// blood10: out-only `Option<Id>`-first pack bridges emit in natural
 /// order (Python round-6 tupleopt parity; Blood 0.0.19 probes show no
 /// tuple-parser generic drop) instead of skipping as a parser
@@ -1904,7 +1904,7 @@ fn blood_emit_raise_method(
   // Cross-package error home (Python `emit_raise` round-4 parity):
   // when NSString/NSError are not emitted in this package, qualify
   // the error-translation services and the NsError marker as
-  // `foundation.*`; `RaiseHeap`/`RaiseMem`/`RaiseErrSlot` stay
+  // `foundation.*`; `RaiseHeapSys`/`RaiseMemSys`/`RaiseErrSlot` stay
   // package-local (Python emits them once per package that has any
   // trampoline, foundation included). Same-package output is
   // unchanged byte-for-byte.
@@ -1984,13 +1984,13 @@ fn blood_emit_raise_method(
   bb.write_string("    pub result_raw: u64\n    pub error_raw: u64\n}\n\n")
   bb.write_string("@c_fn(\"\{blood_escape(body_symbol)}\")\n")
   bb.write_string(
-    "pub fn \{opname}_body(ctx: Option<std.ffi.Ptr<u8>>) needs { \{svc}, RaiseMem } {\n",
+    "pub fn \{opname}_body(ctx: Option<std.ffi.Ptr<u8>>) needs { \{svc}, RaiseMemSys } {\n",
   )
   bb.write_string("    let .Some(p) = ctx else { return }\n")
   bb.write_string("    if p.raw() == 0u64 { return }\n")
   bb.write_string("    let buf: [u64; \{word_total}] = [\{zeros.join(", ")}]\n")
   bb.write_string(
-    "    let _ = RaiseMem.copy_in(buf, p, std.ffi.CSize.from_u64(\{nbytes}u64))\n",
+    "    let _ = RaiseMemSys.copy_in(buf, p, std.ffi.CSize.from_u64(\{nbytes}u64))\n",
   )
   if is_class {
     bb.write_string("    if true {\n")
@@ -2081,13 +2081,13 @@ fn blood_emit_raise_method(
   }
   bb.write_string("        buf[\{error_idx}] = err_slot.raw\n")
   bb.write_string(
-    "        let _ = RaiseMem.copy_out(p, buf, std.ffi.CSize.from_u64(\{nbytes}u64))\n",
+    "        let _ = RaiseMemSys.copy_out(p, buf, std.ffi.CSize.from_u64(\{nbytes}u64))\n",
   )
   bb.write_string("    }\n}\n\n")
   // Wrapper.
   let needs : Array[String] = []
   let raw_needs : Array[String] = [
-    svc, "RaiseHeap", "RaiseMem", "objc.TryRuntime", "objc.Runtime", "objc.AutoreleasePool",
+    svc, "RaiseHeapSys", "RaiseMemSys", "objc.TryRuntime", "objc.Runtime", "objc.AutoreleasePool",
     str_svc, err_svc, "std.Unsafe",
   ]
   for s in raw_needs {
@@ -2137,7 +2137,7 @@ fn blood_emit_raise_method(
   }
   bb.write_string("    let out: Option<std.ffi.Ptr<u8>> = Option.None\n")
   bb.write_string(
-    "    if RaiseHeap.alloc(mut out, std.ffi.CSize.from_u64(8u64), std.ffi.CSize.from_u64(\{nbytes}u64)) != 0i32 {\n",
+    "    if RaiseHeapSys.alloc(mut out, std.ffi.CSize.from_u64(8u64), std.ffi.CSize.from_u64(\{nbytes}u64)) != 0i32 {\n",
   )
   bb.write_string(
     "        fail objc.Exception { name: \"BloodRaiseHeapAlloc\", reason: \"posix_memalign failed\" }\n",
@@ -2146,7 +2146,7 @@ fn blood_emit_raise_method(
   bb.write_string(
     "    let Option.Some(at) = out else { fail objc.Exception { name: \"BloodRaiseHeapAlloc\", reason: \"posix_memalign returned null\" } }\n",
   )
-  bb.write_string("    defer RaiseHeap.release(at)\n")
+  bb.write_string("    defer RaiseHeapSys.release(at)\n")
   if is_init {
     let alloc_op = blood_raise_op_base(emit_cls, emit_cls, "alloc", opts, false)
     bb.write_string("    let alloc_handle = \{svc}.\{alloc_op}(\{svc}.cls())\n")
@@ -4376,7 +4376,7 @@ pub fn HeaderIr::emit_blood_with_config(
   }
   if state.raise_needed {
     buf.write_string(
-      "/// Raise-trampoline support: error slot plus heap/mem services.\n@derive(Copy)\n@repr(C)\npub struct RaiseErrSlot {\n    pub raw: u64\n}\n\npub extern service RaiseHeap {\n    fn alloc(mut out: Option<std.ffi.Ptr<u8>>, align: std.ffi.CSize, size: std.ffi.CSize) -> i32 = \"posix_memalign\";\n    fn release(p: std.ffi.Ptr<u8>) = \"free\";\n}\n\npub extern service RaiseMem {\n    fn copy_in(@ptr dst: [u64], src: std.ffi.Ptr<u8>, n: std.ffi.CSize) -> std.ffi.MutPtr<u8> = \"memcpy\";\n    fn copy_out(dst: std.ffi.Ptr<u8>, @ptr src: [u64], n: std.ffi.CSize) -> std.ffi.MutPtr<u8> = \"memcpy\";\n}\n\n",
+      "/// Raise-trampoline support: error slot plus heap/mem services.\n@derive(Copy)\n@repr(C)\npub struct RaiseErrSlot {\n    pub raw: u64\n}\n\npub extern service RaiseHeapSys {\n    fn alloc(mut out: Option<std.ffi.Ptr<u8>>, align: std.ffi.CSize, size: std.ffi.CSize) -> i32 = \"posix_memalign\";\n    fn release(p: std.ffi.Ptr<u8>) = \"free\";\n}\n\npub extern service RaiseMemSys {\n    fn copy_in(@ptr dst: [u64], src: std.ffi.Ptr<u8>, n: std.ffi.CSize) -> std.ffi.MutPtr<u8> = \"memcpy\";\n    fn copy_out(dst: std.ffi.Ptr<u8>, @ptr src: [u64], n: std.ffi.CSize) -> std.ffi.MutPtr<u8> = \"memcpy\";\n}\n\n",
     )
   }
   if state.block_sigs.length() > 0 {

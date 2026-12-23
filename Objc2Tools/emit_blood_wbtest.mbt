@@ -716,8 +716,14 @@ test "blood raise factory: plain op, cb, ctx, guarded body and wrapper" {
     content="true",
   )
   inspect(out.blood.contains("pub struct RaiseErrSlot {"), content="true")
-  inspect(out.blood.contains("pub extern service RaiseHeap {"), content="true")
-  inspect(out.blood.contains("pub extern service RaiseMem {"), content="true")
+  inspect(
+    out.blood.contains("pub extern service RaiseHeapSys {"),
+    content="true",
+  )
+  inspect(
+    out.blood.contains("pub extern service RaiseMemSys {"),
+    content="true",
+  )
   // Ctx struct + guarded @c_fn body.
   inspect(
     out.blood.contains(
@@ -740,7 +746,7 @@ test "blood raise factory: plain op, cb, ctx, guarded body and wrapper" {
   // Wrapper: no receiver, fails Exception, NSError translated.
   inspect(
     out.blood.contains(
-      "pub fn nsstring_string_with_contents_of_file_encoding(path: objc.Id<objc.NsString>, enc: NsStringEncoding) -> objc.Id<objc.NsString> needs { NsStringSys, RaiseHeap, RaiseMem, objc.TryRuntime, objc.Runtime, objc.AutoreleasePool, NsErrorSys, std.Unsafe } fails { objc.Exception } {",
+      "pub fn nsstring_string_with_contents_of_file_encoding(path: objc.Id<objc.NsString>, enc: NsStringEncoding) -> objc.Id<objc.NsString> needs { NsStringSys, RaiseHeapSys, RaiseMemSys, objc.TryRuntime, objc.Runtime, objc.AutoreleasePool, NsErrorSys, std.Unsafe } fails { objc.Exception } {",
     ),
     content="true",
   )
@@ -831,7 +837,7 @@ test "blood raise cross-package: foundation-qualified refs, local Raise support"
   // Wrapper needs + error translation qualify cross-package.
   inspect(
     out.blood.contains(
-      "needs { NsWorkspaceSys, RaiseHeap, RaiseMem, objc.TryRuntime, objc.Runtime, objc.AutoreleasePool, foundation.NsStringSys, foundation.NsErrorSys, std.Unsafe }",
+      "needs { NsWorkspaceSys, RaiseHeapSys, RaiseMemSys, objc.TryRuntime, objc.Runtime, objc.AutoreleasePool, foundation.NsStringSys, foundation.NsErrorSys, std.Unsafe }",
     ),
     content="true",
   )
@@ -875,14 +881,23 @@ test "blood raise cross-package: foundation-qualified refs, local Raise support"
   // Raise support stays package-local (Python parity): emitted once
   // in this package, never referenced cross-package.
   inspect(out.blood.contains("pub struct RaiseErrSlot {"), content="true")
-  inspect(out.blood.contains("pub extern service RaiseHeap {"), content="true")
-  inspect(out.blood.contains("pub extern service RaiseMem {"), content="true")
-  inspect(out.blood.contains("foundation.RaiseHeap"), content="false")
-  inspect(out.blood.contains("foundation.RaiseMem"), content="false")
+  inspect(
+    out.blood.contains("pub extern service RaiseHeapSys {"),
+    content="true",
+  )
+  inspect(
+    out.blood.contains("pub extern service RaiseMemSys {"),
+    content="true",
+  )
+  inspect(out.blood.contains("foundation.RaiseHeapSys"), content="false")
+  inspect(out.blood.contains("foundation.RaiseMemSys"), content="false")
   inspect(out.blood.contains("foundation.RaiseErrSlot"), content="false")
   inspect(out.blood.contains("mut error_slot: RaiseErrSlot"), content="true")
-  inspect(out.blood.contains("let _ = RaiseMem.copy_in(buf, p"), content="true")
-  inspect(out.blood.contains("if RaiseHeap.alloc(mut out,"), content="true")
+  inspect(
+    out.blood.contains("let _ = RaiseMemSys.copy_in(buf, p"),
+    content="true",
+  )
+  inspect(out.blood.contains("if RaiseHeapSys.alloc(mut out,"), content="true")
   // Guarded coverage; the same-package skip is gone for this selector.
   inspect(out.coverage.contains("emitted-guarded"), content="true")
   inspect(
@@ -919,7 +934,10 @@ test "blood raise cross-package gate: no foundation dep keeps the skip" {
     out.blood.contains("pub fn nsworkspace_type_of_file("),
     content="false",
   )
-  inspect(out.blood.contains("pub extern service RaiseHeap {"), content="false")
+  inspect(
+    out.blood.contains("pub extern service RaiseHeapSys {"),
+    content="false",
+  )
   inspect(
     out.coverage.contains(
       "raise: trampoline needs NsStringSys/NsErrorSys in same package",
@@ -976,7 +994,7 @@ test "blood raise init: alloc outside guard, placeholder forgotten on failure" {
   )
   inspect(
     out.blood.contains(
-      "pub fn nsstring_init_with_contents_of_file_used_encoding(path: objc.Id<objc.NsString>, mut usedEncoding: u64) -> objc.Retained<objc.NsString> needs { NsStringSys, RaiseHeap, RaiseMem, objc.TryRuntime, objc.Runtime, objc.AutoreleasePool, NsErrorSys, std.Unsafe, objc.ObjcArc } fails { objc.Exception } {",
+      "pub fn nsstring_init_with_contents_of_file_used_encoding(path: objc.Id<objc.NsString>, mut usedEncoding: u64) -> objc.Retained<objc.NsString> needs { NsStringSys, RaiseHeapSys, RaiseMemSys, objc.TryRuntime, objc.Runtime, objc.AutoreleasePool, NsErrorSys, std.Unsafe, objc.ObjcArc } fails { objc.Exception } {",
     ),
     content="true",
   )
@@ -1104,7 +1122,7 @@ test "blood raise inherited: materialized factory+init emit on subclass" {
   )
   inspect(
     out.blood.contains(
-      "pub fn nsmutablestring_string_with_contents_of_file_encoding_body(ctx: Option<std.ffi.Ptr<u8>>) needs { NsMutableStringSys, RaiseMem } {",
+      "pub fn nsmutablestring_string_with_contents_of_file_encoding_body(ctx: Option<std.ffi.Ptr<u8>>) needs { NsMutableStringSys, RaiseMemSys } {",
     ),
     content="true",
   )
@@ -1116,7 +1134,7 @@ test "blood raise inherited: materialized factory+init emit on subclass" {
   )
   inspect(
     out.blood.contains(
-      "pub fn nsmutablestring_string_with_contents_of_file_encoding(path: objc.Id<objc.NsString>, enc: NsStringEncoding) -> objc.Id<objc.NsString> needs { NsMutableStringSys, RaiseHeap, RaiseMem, objc.TryRuntime, objc.Runtime, objc.AutoreleasePool, NsStringSys, NsErrorSys, std.Unsafe } fails { objc.Exception } {",
+      "pub fn nsmutablestring_string_with_contents_of_file_encoding(path: objc.Id<objc.NsString>, enc: NsStringEncoding) -> objc.Id<objc.NsString> needs { NsMutableStringSys, RaiseHeapSys, RaiseMemSys, objc.TryRuntime, objc.Runtime, objc.AutoreleasePool, NsStringSys, NsErrorSys, std.Unsafe } fails { objc.Exception } {",
     ),
     content="true",
   )
@@ -1142,7 +1160,7 @@ test "blood raise inherited: materialized factory+init emit on subclass" {
   )
   inspect(
     out.blood.contains(
-      "pub fn nsmutablestring_init_with_contents_of_file_used_encoding(path: objc.Id<objc.NsString>, mut usedEncoding: u64) -> objc.Retained<NsMutableString> needs { NsMutableStringSys, RaiseHeap, RaiseMem, objc.TryRuntime, objc.Runtime, objc.AutoreleasePool, NsStringSys, NsErrorSys, std.Unsafe, objc.ObjcArc } fails { objc.Exception } {",
+      "pub fn nsmutablestring_init_with_contents_of_file_used_encoding(path: objc.Id<objc.NsString>, mut usedEncoding: u64) -> objc.Retained<NsMutableString> needs { NsMutableStringSys, RaiseHeapSys, RaiseMemSys, objc.TryRuntime, objc.Runtime, objc.AutoreleasePool, NsStringSys, NsErrorSys, std.Unsafe, objc.ObjcArc } fails { objc.Exception } {",
     ),
     content="true",
   )
@@ -1214,7 +1232,7 @@ test "blood raise multi-Id: two Id params cross as ctx words" {
   // Wrapper packs one raw_value word per Id param, guarded + fails.
   inspect(
     out.blood.contains(
-      "pub fn nsstring_combine_with(a: objc.Id<objc.NsString>, b: objc.Id<objc.NsString>) -> objc.Id<objc.NsString> needs { NsStringSys, RaiseHeap, RaiseMem, objc.TryRuntime, objc.Runtime, objc.AutoreleasePool, NsErrorSys, std.Unsafe } fails { objc.Exception } {",
+      "pub fn nsstring_combine_with(a: objc.Id<objc.NsString>, b: objc.Id<objc.NsString>) -> objc.Id<objc.NsString> needs { NsStringSys, RaiseHeapSys, RaiseMemSys, objc.TryRuntime, objc.Runtime, objc.AutoreleasePool, NsErrorSys, std.Unsafe } fails { objc.Exception } {",
     ),
     content="true",
   )
