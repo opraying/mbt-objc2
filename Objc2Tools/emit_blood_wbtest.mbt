@@ -411,7 +411,9 @@ test "blood config: skip drops op, rename changes op name only" {
   let cfg = TranslationConfig::empty()
   cfg.method_skipped.set("NSString\tlength", true)
   let opts = BloodOptions::new("foundation", "Foundation")
-  opts.renamed_ops.set("NSString\tcharacterAtIndex:", "charAt")
+  // Fitted display names read the config rename (blood17 stage 1:
+  // `public_method_name`), the same source the MoonBit emitter uses.
+  cfg.method_renamed.set("NSString\tcharacterAtIndex:", "char_at")
   let out = ir.emit_blood_with_config("x.m", cfg, opts).unwrap()
   inspect(out.blood.contains("fn length("), content="false")
   inspect(out.blood.contains("@objc(\"length\")"), content="false")
@@ -423,6 +425,8 @@ test "blood config: skip drops op, rename changes op name only" {
 ///|
 test "blood schemas: BLOOD_SCHEMA independent of EMIT_SCHEMA" {
   inspect(BLOOD_SCHEMA != EMIT_SCHEMA, content="true")
+  // blood17: round16 fitted-name display parity (MoonBit fitted
+  // names Python reads; C symbols frozen on legacy bases).
   // blood16: round15 maker slug parity (Python `maker_name`
   // pipeline) — display names only, no C symbol embeds a maker.
   // blood15: round14 keyword escaping (r#self etc. at every op-name
@@ -444,7 +448,7 @@ test "blood schemas: BLOOD_SCHEMA independent of EMIT_SCHEMA" {
   // materialized raises, blood5: multi-Id raises, blood4: FnIr
   // CFnsSys ops + ^? -> Ptr<u8>, blood3: pack bridges, blood2 raise
   // trampolines, blood1 scaffold).
-  inspect(BLOOD_SCHEMA, content="blood16")
+  inspect(BLOOD_SCHEMA, content="blood17")
   inspect(
     blood_stamp_path("Foundation"),
     content="_cache/emit-stamps/Foundation.blood-stamp",
@@ -650,16 +654,188 @@ test "blood keyword escapes: r# op names at emission sites (round14 S1)" {
   let out = ir.emit_blood_with_config("x.m", cfg, opts).unwrap()
   inspect(out.blood.contains("fn r#self("), content="true")
   inspect(out.blood.contains("fn r#class("), content="true")
-  inspect(out.blood.contains("fn r#test("), content="true")
-  inspect(out.blood.contains("fn r#type("), content="true")
+  // blood17 fitted parity: MoonBit `mbt_safe_ident` spells the
+  // MoonBit-reserved `test`/`type` stems `test_`/`type_` (Python
+  // production carries the same trailing underscore, no r# escape).
+  inspect(out.blood.contains("fn test_("), content="true")
+  inspect(out.blood.contains("fn type_("), content="true")
   inspect(out.blood.contains("fn length("), content="true")
   inspect(out.blood.contains("fn self("), content="false")
   inspect(out.blood.contains("fn class("), content="false")
-  inspect(out.blood.contains("fn test("), content="false")
-  inspect(out.blood.contains("fn type("), content="false")
+  inspect(out.blood.contains("fn r#test("), content="false")
+  inspect(out.blood.contains("fn r#type("), content="false")
   // Selectors stay verbatim under the escapes.
   inspect(out.blood.contains("@objc(\"self\")"), content="true")
   inspect(out.blood.contains("@objc(\"test\")"), content="true")
+}
+
+///|
+test "blood fitted names: _cls twin, mbt_safe stem (round16 slice 1)" {
+  // Python/MoonBit parity (blood17 stage 1): a class method whose
+  // selector also exists as an instance method keeps `_cls`; the
+  // MoonBit-reserved stem `member` spells `member_`.
+  let ir : HeaderIr = {
+    classes: [
+      {
+        name: "W",
+        super_name: None,
+        framework: "Foundation",
+        methods: [
+          {
+            class_method: false,
+            selector: "addObject:",
+            return_ty: bt("BOOL", "B", None),
+            args: [{ name: "obj", ty: bt("NSString *", "@", Some("nonnull")), }],
+          },
+          {
+            class_method: true,
+            selector: "addObject:",
+            return_ty: bt("BOOL", "B", None),
+            args: [{ name: "obj", ty: bt("NSString *", "@", Some("nonnull")), }],
+          },
+          {
+            class_method: false,
+            selector: "member:",
+            return_ty: bt("BOOL", "B", None),
+            args: [{ name: "obj", ty: bt("NSString *", "@", Some("nonnull")), }],
+          },
+        ],
+      },
+    ],
+    functions: [],
+    constants: [],
+    docs: Map([]),
+  }
+  let cfg = TranslationConfig::empty()
+  let opts = BloodOptions::new("foundation", "Foundation")
+  let out = ir.emit_blood_with_config("x.m", cfg, opts).unwrap()
+  inspect(out.blood.contains("fn add_object("), content="true")
+  inspect(out.blood.contains("fn add_object_cls("), content="true")
+  inspect(out.blood.contains("fn member_("), content="true")
+  inspect(out.blood.contains("@objc(\"member:\")"), content="true")
+}
+
+///|
+test "blood fitted names: _and_return_error drop, _error kept (round16)" {
+  // Stage 2 (`rewrite_error_methods` parity): a raising
+  // `…AndReturnError:` method drops the stem suffix; when the stem
+  // is already another method's name the `_error` suffix stays
+  // (the `arrayWithContentsOfURL:error:` shape). C symbols stay on
+  // the legacy selector bases either way.
+  let err_ty = bt("NSError **", "^@", None)
+  let ir : HeaderIr = {
+    classes: [
+      {
+        name: "NSString",
+        super_name: None,
+        framework: "Foundation",
+        methods: [
+          {
+            class_method: false,
+            selector: "length",
+            return_ty: bt("NSUInteger", "Q", None),
+            args: [],
+          },
+        ],
+      },
+      {
+        name: "NSError",
+        super_name: None,
+        framework: "Foundation",
+        methods: [
+          {
+            class_method: false,
+            selector: "domain",
+            return_ty: bns(),
+            args: [],
+          },
+        ],
+      },
+      {
+        name: "W",
+        super_name: None,
+        framework: "Foundation",
+        methods: [
+          {
+            class_method: false,
+            selector: "preflightAndReturnError:",
+            return_ty: bt("BOOL", "B", None),
+            args: [{ name: "error", ty: err_ty, }],
+          },
+          {
+            class_method: true,
+            selector: "arrayWithContentsOfURL:",
+            return_ty: bt("BOOL", "B", None),
+            args: [{ name: "url", ty: bt("NSString *", "@", Some("nonnull")), }],
+          },
+          {
+            class_method: true,
+            selector: "arrayWithContentsOfURL:error:",
+            return_ty: bt("BOOL", "B", None),
+            args: [
+              { name: "url", ty: bt("NSString *", "@", Some("nonnull")), },
+              { name: "error", ty: err_ty, },
+            ],
+          },
+          {
+            class_method: false,
+            selector: "copyItemAtPath:toPath:error:",
+            return_ty: bt("BOOL", "B", None),
+            args: [
+              { name: "src", ty: bt("NSString *", "@", Some("nonnull")), },
+              { name: "dst", ty: bt("NSString *", "@", Some("nonnull")), },
+              { name: "error", ty: err_ty, },
+            ],
+          },
+        ],
+      },
+    ],
+    functions: [],
+    constants: [],
+    docs: Map([]),
+  }
+  let cfg = TranslationConfig::empty()
+  let opts = BloodOptions::new("foundation", "Foundation")
+  let out = ir.emit_blood_with_config("x.m", cfg, opts).unwrap()
+  // `_and_return_error` stem drop (display only).
+  inspect(out.blood.contains("fn preflight_plain("), content="true")
+  inspect(
+    out.blood.contains("preflight_and_return_error_plain("),
+    content="false",
+  )
+  // Legacy symbol basis unchanged (single-piece selector kept whole).
+  inspect(
+    out.blood.contains("blood_foundation_w_preflight_and_return_error"),
+    content="true",
+  )
+  // Stem taken by the non-error sibling: `_error` stays.
+  inspect(
+    out.blood.contains("fn array_with_contents_of_url_error_plain("),
+    content="true",
+  )
+  inspect(
+    out.blood.contains("fn array_with_contents_of_url_plain("),
+    content="false",
+  )
+  inspect(
+    out.blood.contains("blood_foundation_w_array_with_contents_of_url"),
+    content="true",
+  )
+  // Multi-Id raise: display is the fitted stem (labelled shortening
+  // to `copy_item_at_path` lands with stage 3; slice 1 keeps the
+  // middle piece), symbol stays on the legacy base.
+  inspect(
+    out.blood.contains("fn copy_item_at_path_to_path_plain("),
+    content="true",
+  )
+  inspect(
+    out.blood.contains("blood_foundation_w_copy_item_at_path_to_path"),
+    content="true",
+  )
+  inspect(
+    out.blood.contains("@objc(\"copyItemAtPath:toPath:error:\")"),
+    content="true",
+  )
 }
 
 ///|

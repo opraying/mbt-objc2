@@ -79,8 +79,9 @@
 /// Output shape mirrors phase-1 `gen.blood` (`pub extern service <Marker>Sys`
 /// with `cls` + bare `<snake>` ops, round12 R2) so diffs stay
 /// meaningful; free-fn wrappers keep `<class>_<snake>` names.
-/// Op-name derivation differs from phase-1 by design: snake is derived
-/// from the IR selector, not from generated MoonBit method names.
+/// Op-name derivation: C symbols stay on the legacy selector-derived
+/// bases; service-op DISPLAY names follow the MoonBit fitted names
+/// (`blood_fitted_ops`, blood17) so paired phases agree.
 
 ///|
 /// Bump when Blood emitter output shape changes. Independent of
@@ -154,7 +155,16 @@
 /// Wrapper/bridge/plain op bases stay selector-derived: Python
 /// bases are MoonBit fitted names, unavailable in HeaderIr (see
 /// round15-emittail FINDINGS for the itemized STOP evidence).
-pub const BLOOD_SCHEMA : String = "blood16"
+/// blood17: round16 fitted-name display parity — service-op display
+/// bases now follow the MoonBit fitted names Python reads (stage-1
+/// `public_method_name` incl. config `method_renamed` + `_cls` +
+/// uniquify, the `_error`/`_and_return_error` stem drop, completion
+/// suffix drop, and labelled short forms; see `blood_fitted_ops`).
+/// Blood display names only: C symbols (`@c_symbol`/`@c_fn` strings,
+/// `= "<symbol>"` externs, bridge/count fn names, manifest
+/// `ffi.symbols`, ctx/struct type names) stay on the legacy
+/// selector-derived op bases, byte-identical to blood16.
+pub const BLOOD_SCHEMA : String = "blood17"
 
 ///|
 #derive(Eq)
@@ -321,6 +331,13 @@ struct BloodState {
   mut need_f64_bits : Bool
   mut need_bits_f32 : Bool
   mut need_f32_bits : Bool
+  /// MoonBit fitted public names by defining method (`blood_fitted_ops`):
+  /// `DefCls\tclass|instance\tselector` -> snake name. Service-op
+  /// DISPLAY bases only; symbols keep the legacy selector bases.
+  fitted_ops : Map[String, String]
+  /// Service display names already emitted (`Svc\tdisplay`), for the
+  /// Python `register_op` collision suffix on fitted displays.
+  fitted_svc_used : Map[String, Bool]
 }
 
 ///|
@@ -359,6 +376,8 @@ fn blood_state_new() -> BloodState {
     need_f64_bits: false,
     need_bits_f32: false,
     need_f32_bits: false,
+    fitted_ops: Map([]),
+    fitted_svc_used: Map([]),
   }
 }
 
@@ -776,6 +795,215 @@ fn blood_op_snake(selector : String) -> String {
     s = camel_to_snake(selector)
   }
   s
+}
+
+///|
+/// Fitted-name table key for one defining method.
+fn blood_fitted_key(
+  def_cls : String,
+  class_method : Bool,
+  selector : String,
+) -> String {
+  let kind = match class_method {
+    true => "class"
+    false => "instance"
+  }
+  "\{def_cls}\t\{kind}\t\{selector}"
+}
+
+///|
+/// Stem of a raising `…_error` / `…_and_return_error` name, mirroring
+/// `error_method_stem` (idiom_error.mbt) minus the `Type::` split.
+fn blood_error_stem(name : String) -> String? {
+  let stem = if name.has_suffix("_and_return_error") {
+    name[:name.length() - 17].to_owned()
+  } else if name.has_suffix("_error") {
+    name[:name.length() - 6].to_owned()
+  } else {
+    return None
+  }
+  if !is_plain_ident(stem) ||
+    is_mbt_reserved(stem) ||
+    is_opaque_builtin_method(stem) ||
+    stem.has_suffix("_") {
+    None
+  } else {
+    Some(stem)
+  }
+}
+
+///|
+/// MoonBit fitted public names for every method of `applied`, computed
+/// the way the MoonBit pipeline derives them (round16 port):
+///
+/// - Stage 1 (`emit.mbt`/`emit_class.mbt`): `public_method_name` —
+///   config `method_renamed` verbatim (plus `_cls`), else
+///   `method_ident` (whole-selector snake, `mbt_safe_ident`, `_cls`
+///   for class methods with an instance twin) — then `uniquify_ident`
+///   per defining class over the boilerplate seeds the emitter uses.
+/// - Stage 2 (`rewrite_error_methods`, idiom_error.mbt): raising
+///   methods (`error_out_index` — the IR form of the `NSError **`
+///   CocoaError marker) drop a trailing `_and_return_error`/`_error`
+///   when the stem is still free package-wide.
+/// - Stage 2b (`rewrite_completion_names`): names ending in a
+///   completion/reply suffix drop it when the last public parameter
+///   is a Block and stem (and its `_raw` form) are free.
+///
+/// Taken sets seed from stage-1 names plus `config.handwritten_methods`
+/// (the config scan of the package's hand-written `.mbt`). MoonBit-only
+/// companions (`_raw`/`_async`/struct trampolines) and hand-written
+/// bodies the config scan misses are NOT modelled; the paired
+/// inventory (round16 FINDINGS) carries the residuals. Labelled short
+/// forms (stage 3, `add_labelled_forms`) land in the next slice.
+fn blood_fitted_ops_into(
+  state : BloodState,
+  applied : HeaderIr,
+  config : TranslationConfig,
+  names : Map[String, Bool],
+) -> Unit {
+  let ordered = class_emit_order(
+    applied.classes,
+    class_names_with_methods(applied.classes),
+    applied,
+  )
+  let current : Map[String, String] = Map([])
+  let taken : Map[String, Bool] = Map([])
+  for k, _ in config.handwritten_methods {
+    match k.split_once("\t") {
+      Some((cls_name, meth_name)) =>
+        taken.set("\{cls_name}::\{meth_name}", true)
+      None => ()
+    }
+  }
+  // Stage 1: per-class public names in emission order.
+  for cls in ordered {
+    let used : Map[String, Bool] = Map([])
+    used.set("from_object", true)
+    used.set("as_object", true)
+    used.set("adopt", true)
+    used.set("static_class", true)
+    for a in emitted_ancestor_names(cls, names, applied) {
+      used.set("as_\{a.to_lower()}", true)
+    }
+    for meth in cls.methods {
+      let cls_suffix = meth.class_method &&
+        has_instance_selector(cls.methods, meth.selector)
+      let base = match
+        config.method_renamed.get(item_key(cls.name, meth.selector)) {
+        Some(r) => if cls_suffix { "\{r}_cls" } else { r }
+        None => method_ident(meth.selector, cls_suffix)
+      }
+      let name = uniquify_ident(base, used)
+      current.set(
+        blood_fitted_key(cls.name, meth.class_method, meth.selector),
+        name,
+      )
+      taken.set("\{cls.name}::\{name}", true)
+    }
+  }
+  // Stage 2: `_error` stem drops for raising methods (text order).
+  for cls in ordered {
+    for meth in cls.methods {
+      match error_out_index(meth) {
+        Some(_) => ()
+        None => continue
+      }
+      let key = blood_fitted_key(cls.name, meth.class_method, meth.selector)
+      let name = current.get(key).unwrap_or("")
+      match blood_error_stem(name) {
+        Some(stem) =>
+          if !taken.contains("\{cls.name}::\{stem}") {
+            taken.set("\{cls.name}::\{stem}", true)
+            current.set(key, stem)
+          }
+        None => ()
+      }
+    }
+  }
+  // Stage 2b: completion/reply suffix drops (last param is a Block).
+  for cls in ordered {
+    for meth in cls.methods {
+      let key = blood_fitted_key(cls.name, meth.class_method, meth.selector)
+      let name = current.get(key).unwrap_or("")
+      let stem = strip_completion_suffix(name)
+      if stem == name ||
+        !is_plain_ident(stem) ||
+        is_mbt_reserved(stem) ||
+        is_opaque_builtin_method(stem) ||
+        stem.has_suffix("_") ||
+        stem == "init" ||
+        stem == "new" {
+        continue
+      }
+      if taken.contains("\{cls.name}::\{stem}") ||
+        taken.contains("\{cls.name}::\{stem}_raw") {
+        continue
+      }
+      let mut last_block = false
+      for a in meth.args {
+        if !is_stripped_out(a) && !is_out_param(a.ty) {
+          last_block = encode_key(a.ty.encode).has_prefix("^?")
+        }
+      }
+      if last_block {
+        taken.set("\{cls.name}::\{stem}", true)
+        current.set(key, stem)
+      }
+    }
+  }
+  for k, v in current {
+    state.fitted_ops.set(k, v)
+  }
+}
+
+///|
+/// Service-op DISPLAY base for one method: the MoonBit fitted snake
+/// (prefix-fitted and stripped exactly like the legacy op, so the
+/// 120-byte budget matches Python `fit_ident`'s input), falling back
+/// to the stripped legacy op when no fitted entry exists (synthetic
+/// ops, FnIr lanes). Symbols never derive from this.
+fn blood_fitted_display(
+  state : BloodState,
+  emit_cls : String,
+  def_cls : String,
+  class_method : Bool,
+  selector : String,
+  legacy_op : String,
+) -> String {
+  match
+    state.fitted_ops.get(blood_fitted_key(def_cls, class_method, selector)) {
+    Some(snake) => {
+      let mut cand = "\{emit_cls.to_lower()}_\{snake}"
+      if cand.length() > 120 {
+        cand = "\{cand[:110]}_\{cand.length()}"
+      }
+      blood_strip_op_prefix(emit_cls, cand)
+    }
+    None => blood_strip_op_prefix(emit_cls, legacy_op)
+  }
+}
+
+///|
+/// Python `register_op` parity: suffix fitted displays that collide
+/// within one service (`_2`, `_3`, … in emission order).
+fn blood_unique_svc_op(
+  state : BloodState,
+  svc : String,
+  display : String,
+) -> String {
+  let key = "\{svc}\t\{display}"
+  if !state.fitted_svc_used.contains(key) {
+    state.fitted_svc_used.set(key, true)
+    return display
+  }
+  let mut n = 2
+  let mut cand = "\{display}_2"
+  while state.fitted_svc_used.contains("\{svc}\t\{cand}") {
+    n = n + 1
+    cand = "\{display}_\{n}"
+  }
+  state.fitted_svc_used.set("\{svc}\t\{cand}", true)
+  cand
 }
 
 ///|
@@ -2004,11 +2232,29 @@ fn blood_emit_raise_method(
   let plain_name = "\{opname}_plain"
   // Service-op spellings strip the receiver prefix (round12 R2);
   // `plain_name` (legacy) stays the dedupe key.
+  // Display bases are the MoonBit fitted names (blood17); `opname`
+  // (legacy) below stays the symbol/ctx/wrapper basis.
+  let fit_display = blood_fitted_display(
+    state,
+    emit_cls,
+    def_cls,
+    meth.class_method,
+    selector,
+    opname,
+  )
   let svc_plain = blood_escape_keyword(
-    "\{blood_strip_op_prefix(emit_cls, opname)}_plain",
+    blood_unique_svc_op(
+      state,
+      blood_service_name(emit_cls),
+      "\{fit_display}_plain",
+    ),
   )
   let svc_callback = blood_escape_keyword(
-    "\{blood_strip_op_prefix(emit_cls, opname)}_callback",
+    blood_unique_svc_op(
+      state,
+      blood_service_name(emit_cls),
+      "\{fit_display}_callback",
+    ),
   )
   used_ops.set(opname, true)
   used_ops.set(plain_name, true)
@@ -2274,8 +2520,11 @@ fn blood_emit_raise_method(
   bb.write_string("    defer RaiseHeapSys.release(at)\n")
   if is_init {
     let alloc_op = blood_raise_op_base(emit_cls, emit_cls, "alloc", opts, false)
+    let alloc_disp = blood_escape_keyword(
+      blood_fitted_display(state, emit_cls, emit_cls, true, "alloc", alloc_op),
+    )
     bb.write_string(
-      "    let alloc_handle = \{svc}.\{blood_escape_keyword(blood_strip_op_prefix(emit_cls, alloc_op))}(\{svc}.cls())\n",
+      "    let alloc_handle = \{svc}.\{alloc_disp}(\{svc}.cls())\n",
     )
     bb.write_string("    let ctx = \{ctx_type} { \{ctx_fields.join(", ")} }\n")
   }
@@ -3390,8 +3639,14 @@ fn blood_emit_bridge_method(
   }
   // Bridge service ops strip the receiver prefix, keep `_bridge`
   // (round12 R2; wrapper fn keeps the legacy prefixed name).
+  // Display base is the MoonBit fitted name (blood17); `opname` /
+  // `defop` stay the symbol/struct basis.
   let svc_bridge_op = blood_escape_keyword(
-    "\{blood_strip_op_prefix(emit_cls, opname)}_bridge",
+    blood_unique_svc_op(
+      state,
+      svc,
+      "\{blood_fitted_display(state, emit_cls, def_cls, meth.class_method, selector, opname)}_bridge",
+    ),
   )
   svc_ops.push(
     "    fn \{svc_bridge_op}(\{extern_params.join(", ")}) -> u64 = \"\{symbol}\";",
@@ -3649,7 +3904,7 @@ fn blood_emit_count_bridge_method(
   }
   params.push("\{count_name}: u64")
   out.push(
-    "    fn \{blood_escape_keyword(blood_strip_op_prefix(emit_cls, opname))}(\{params.join(", ")}) -> \{blood_ret} = \"\{blood_escape(sym)}\";\n",
+    "    fn \{blood_escape_keyword(blood_unique_svc_op(state, blood_service_name(emit_cls), blood_fitted_display(state, emit_cls, def_cls, meth.class_method, selector, opname)))}(\{params.join(", ")}) -> \{blood_ret} = \"\{blood_escape(sym)}\";\n",
   )
   // Synthetic `new_with_objects_count` (round14 S2; Python
   // `emit_variadic_bridge` new_* mode): NSArray's alloc+init
@@ -3702,7 +3957,14 @@ fn blood_emit_count_bridge_method(
   blood_coverage_emit_status(
     state,
     emit_cls,
-    blood_strip_op_prefix(emit_cls, opname),
+    blood_fitted_display(
+      state,
+      emit_cls,
+      def_cls,
+      meth.class_method,
+      selector,
+      opname,
+    ),
     selector,
     kind_s,
     def_cls,
@@ -4158,7 +4420,20 @@ fn blood_emit_method(
   let kind = if meth.class_method { "class" } else { "instance" }
   // Service ops strip the receiver prefix (round12 R2); coverage
   // keys follow the Blood-visible bare op on plain/count lanes.
-  let svc_op = blood_strip_op_prefix(emit_cls, op)
+  // Display base is the MoonBit fitted name (blood17); the legacy
+  // `op` above stays the dedupe/symbol basis only.
+  let svc_op = blood_unique_svc_op(
+    state,
+    blood_service_name(emit_cls),
+    blood_fitted_display(
+      state,
+      emit_cls,
+      def_cls,
+      meth.class_method,
+      selector,
+      op,
+    ),
+  )
   blood_coverage_emit(state, emit_cls, svc_op, selector, kind, def_cls)
   out.push(
     "    @objc(\"\{blood_escape(selector)}\")\n    fn \{blood_escape_keyword(svc_op)}(\{params.join(", ")})\{ret_text};\n",
@@ -4381,6 +4656,9 @@ pub fn HeaderIr::emit_blood_with_config(
   for k, _ in config.external_class {
     names.set(k, true)
   }
+  // MoonBit fitted names for service-op display bases (blood17);
+  // computed once over the applied IR before any lane emits.
+  blood_fitted_ops_into(state, applied, config, names)
   let root = config.root_class_name()
   let by_name : Map[String, ClassIr] = Map([])
   for c in applied.classes {
