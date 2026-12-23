@@ -668,6 +668,8 @@ pub fn adopt_iohidvalue_retained(IOHIDValue) -> @Objc2Runtime.CFRetained[IOHIDVa
 
 pub fn adopt_ionotificationport(IONotificationPort) -> IONotificationPort?
 
+pub fn internal_battery() -> InternalBattery?
+
 pub fn io_accel_find_accelerator(UInt32, @ref.Ref[UInt32], Bytes) -> Unit raise
 
 pub fn io_accel_find_accelerator_available() -> Bool
@@ -13637,6 +13639,14 @@ pub fn IOURLError::unknown_property_key_error() -> Self
 pub fn IOURLError::unknown_scheme_error() -> Self
 pub impl Show for IOURLError
 pub impl @Objc2Runtime.CEnum for IOURLError
+
+#derive(Eq, @debug.Debug)
+pub(all) struct InternalBattery {
+  level : Double
+  charging : Bool
+  full : Bool
+  plugged_in : Bool
+}
 
 #derive(Compare, Eq, Hash, @debug.Debug)
 pub(all) struct NXMouseButton(UInt32)

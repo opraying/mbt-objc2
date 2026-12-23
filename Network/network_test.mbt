@@ -525,3 +525,24 @@ test "IOS-P2-2: NWAsyncConnection start_async(fail_on_waiting=true) and next_wai
     assert_eq(client.next_waiting_error_async(), None)
   })
 }
+
+///|
+test "the network path is told, and a change reaches who asked for it" {
+  // A machine that has no network is told so; it is never left open.
+  let path = need(@Network.network_path(), "network path")
+  if path.online {
+    assert_true(path.wifi || path.cellular || path.wired || !path.expensive)
+  }
+  let seen : Array[@Network.NetworkPath] = []
+  let sub = @Network.on_network_path_change(p => seen.push(p))
+  let post = fn() {
+    @Foundation.NSNotificationCenter::default_center().post_notification_name(
+      "Objc2NetworkPathDidChange",
+    )
+  }
+  post()
+  assert_eq(seen, [path])
+  sub.cancel()
+  post()
+  assert_eq(seen.length(), 1)
+}

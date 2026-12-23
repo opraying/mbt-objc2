@@ -22,6 +22,8 @@ pub fn k_nw_error_domain_tls() -> @CoreFoundation.CFString?
 
 pub fn k_nw_error_domain_wi_fi_aware() -> @CoreFoundation.CFString?
 
+pub fn network_path() -> NetworkPath?
+
 pub let nw_browse_result_change_identical : UInt32
 
 pub let nw_browse_result_change_interface_added : UInt32
@@ -359,6 +361,8 @@ pub let nw_ws_response_status_reject : UInt32
 pub let nw_ws_version_13 : UInt32
 
 pub let nw_ws_version_invalid : UInt32
+
+pub fn on_network_path_change((NetworkPath) -> Unit) -> @Objc2Runtime.Subscription
 
 // Errors
 pub(all) suberror NWAsyncError {
@@ -967,6 +971,16 @@ pub fn NWWsResponse::from_object(@Objc2Runtime.Object) -> Self
 pub fn NWWsResponse::new(NwWsResponseStatus, selected_subprotocol? : String) -> Self
 pub fn NWWsResponse::selected_subprotocol(Self) -> String
 pub fn NWWsResponse::status(response? : Self) -> NwWsResponseStatus
+
+#derive(Eq, @debug.Debug)
+pub(all) struct NetworkPath {
+  online : Bool
+  expensive : Bool
+  constrained : Bool
+  wifi : Bool
+  cellular : Bool
+  wired : Bool
+}
 
 #derive(Compare, Eq, Hash, @debug.Debug)
 pub(all) struct NwBrowserState(UInt32)

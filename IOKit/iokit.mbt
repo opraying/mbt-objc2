@@ -133,3 +133,31 @@ pub fn io_registry_entry_cf_property(
 pub fn io_object_release_code(obj : UInt32) -> Int32 {
   objc2_iokit_object_release(obj)
 }
+
+///|
+extern "C" fn objc2_iokit_internal_battery() -> Int32 = "objc2_iokit_internal_battery"
+
+///|
+/// The battery inside the machine; `level` goes from 0 to 1.
+#derive(Eq, Debug)
+pub(all) struct InternalBattery {
+  level : Double
+  charging : Bool
+  full : Bool
+  plugged_in : Bool
+}
+
+///|
+/// `None` on a machine without a battery (and off macOS).
+pub fn internal_battery() -> InternalBattery? {
+  let raw = objc2_iokit_internal_battery()
+  if raw < 0 {
+    return None
+  }
+  Some({
+    level: (raw & 0xFFFF).to_double() / 10000.0,
+    charging: (raw & (1 << 16)) != 0,
+    full: (raw & (1 << 17)) != 0,
+    plugged_in: (raw & (1 << 18)) != 0,
+  })
+}

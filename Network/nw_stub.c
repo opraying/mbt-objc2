@@ -557,3 +557,73 @@ void *objc2_nw_cover_context(int32_t which) {
                                         : NW_CONNECTION_DEFAULT_STREAM_CONTEXT;
   return objc2_wrap_returned((void *)c, NW_STUB_FAMILY_OTHER);
 }
+
+/* --- The path the network takes now -------------------------------------- */
+
+enum {
+  NW_PATH_ONLINE = 1,
+  NW_PATH_EXPENSIVE = 2,
+  NW_PATH_CONSTRAINED = 4,
+  NW_PATH_WIFI = 8,
+  NW_PATH_CELLULAR = 16,
+  NW_PATH_WIRED = 32,
+};
+
+static _Atomic int32_t nw_path_now = -1;
+static dispatch_semaphore_t nw_path_known;
+
+static void nw_path_watch(void *unused) {
+  (void)unused;
+  nw_path_known = dispatch_semaphore_create(0);
+  /* One monitor for the life of the process, on a queue of its own: no
+   * MoonBit code runs there. */
+  nw_path_monitor_t monitor = nw_path_monitor_create();
+  nw_path_monitor_set_queue(
+      monitor, dispatch_queue_create("objc2.network.path", NULL));
+  nw_path_monitor_set_update_handler(monitor, ^(nw_path_t path) {
+    int32_t flags = 0;
+    if (nw_path_get_status(path) == nw_path_status_satisfied) {
+      flags |= NW_PATH_ONLINE;
+    }
+    if (nw_path_is_expensive(path)) {
+      flags |= NW_PATH_EXPENSIVE;
+    }
+    if (nw_path_is_constrained(path)) {
+      flags |= NW_PATH_CONSTRAINED;
+    }
+    if (nw_path_uses_interface_type(path, nw_interface_type_wifi)) {
+      flags |= NW_PATH_WIFI;
+    }
+    if (nw_path_uses_interface_type(path, nw_interface_type_cellular)) {
+      flags |= NW_PATH_CELLULAR;
+    }
+    if (nw_path_uses_interface_type(path, nw_interface_type_wired)) {
+      flags |= NW_PATH_WIRED;
+    }
+    int32_t before = atomic_exchange(&nw_path_now, flags);
+    if (before == -1) {
+      dispatch_semaphore_signal(nw_path_known);
+    } else if (before != flags) {
+      dispatch_async(dispatch_get_main_queue(), ^{
+        CFNotificationCenterPostNotification(
+            CFNotificationCenterGetLocalCenter(),
+            CFSTR("Objc2NetworkPathDidChange"), NULL, NULL, true);
+      });
+    }
+  });
+  nw_path_monitor_start(monitor);
+}
+
+/* The first call starts the monitor and waits a moment for its first word. */
+MOONBIT_FFI_EXPORT
+int32_t objc2_nw_path_flags(void) {
+  static dispatch_once_t once;
+  dispatch_once_f(&once, NULL, nw_path_watch);
+  if (atomic_load(&nw_path_now) == -1 &&
+      dispatch_semaphore_wait(nw_path_known,
+                              dispatch_time(DISPATCH_TIME_NOW,
+                                            200 * NSEC_PER_MSEC)) == 0) {
+    dispatch_semaphore_signal(nw_path_known);
+  }
+  return atomic_load(&nw_path_now);
+}

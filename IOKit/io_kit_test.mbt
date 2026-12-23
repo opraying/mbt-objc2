@@ -157,3 +157,14 @@ test "OC-09: IOKit safe helpers and K_IO_RETURN_* constants" {
     }
   }
 }
+
+///|
+test "the battery is read within its bounds, where there is one" {
+  match @IOKit.internal_battery() {
+    Some(b) => {
+      assert_true(b.level >= 0.0 && b.level <= 1.0)
+      assert_true(!b.charging || b.plugged_in)
+    }
+    None => ()
+  }
+}
