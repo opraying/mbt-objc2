@@ -45,6 +45,54 @@ fn write_out_if_changed(path : String, contents : String) -> Unit {
 }
 
 ///|
+/// `--blood-out <dir>` (Phase 2): when set, each SDK unit additionally
+/// emits Blood bindings (`emit_blood_with_config`, emit_blood.mbt) into
+/// `<dir>/{gen.blood,package.blood,coverage.json}` as a sibling pass
+/// after `emit_union`. Default empty = MoonBit generation only, unchanged.
+/// While set, the run/emit stamp fast-paths are bypassed so the Blood
+/// output is always regenerated (blood-stamp try-skip is M1).
+let blood_out_dir : Ref[String] = Ref("")
+
+///|
+fn emit_blood_sibling(
+  ir : HeaderIr,
+  u : TranslateUnit,
+  cfg : TranslationConfig,
+  pkg : String,
+  framework : String,
+) -> Bool {
+  let dir = blood_out_dir.val
+  if dir.is_empty() {
+    return true
+  }
+  let opts = BloodOptions::new(pkg.to_lower(), framework)
+  match ir.emit_blood_with_config(u.stub, cfg, opts) {
+    Err(e) => {
+      println("fail: \{u.c_out}: blood emit \{e}")
+      false
+    }
+    Ok(out) => {
+      for
+        (name, contents) in [
+          ("gen.blood", out.blood),
+          ("package.blood", out.manifest),
+          ("coverage.json", out.coverage),
+        ] {
+        match write_utf8_file("\{dir}/\{name}", contents) {
+          Err(e) => die(e)
+          Ok(_) => ()
+        }
+      }
+      blood_stamp_store(pkg, "\{framework}\n\{u.stub}")
+      println(
+        "blood: \{pkg} wrote \{dir}/gen.blood skips=\{out.skips.length()}",
+      )
+      true
+    }
+  }
+}
+
+///|
 /// Resolve `--target <platform>` / `--target=<platform>` / `-t <platform>`
 /// from CLI args, falling back to `OBJC2_TARGET` and defaulting to `MacOS`.
 pub fn parse_cli_target(
@@ -525,6 +573,11 @@ fn translate_sdk_unit(
       "timing emit_ms=\{emit_dt} pkg=\{pkg} mbt_bytes=\{out.mbt.length()} c_bytes=\{out.c.length()}",
     )
   }
+  // Phase 2 sibling pass: Blood emission from the same union IR.
+  // No-op (and no stamp interaction) unless `--blood-out` was given.
+  if !emit_blood_sibling(ir, u, cfg, pkg, framework) {
+    return false
+  }
   for s in out.skips {
     println("warn: \{u.c_out}: \{s}")
   }
@@ -845,6 +898,7 @@ fn main {
   }
   let skip_opaques = cli_flag(args, "--skip-opaques")
   let skip_moon_pkg = cli_flag(args, "--skip-moon-pkg")
+  blood_out_dir.val = cli_opt(args, "--blood-out").unwrap_or("")
   let known_file = cli_opt(args, "--known-file")
   let targets = match parse_cli_slices(args) {
     Err(e) => die(e)
@@ -874,6 +928,7 @@ fn main {
     !skip_moon_pkg &&
     known_file is None &&
     slices.length() != 0 &&
+    blood_out_dir.val.is_empty() &&
     run_stamp_try_skip(slices, units) {
     println(
       "generate slices=\{label} ok=\{units.length()} fail=0 skip=0 reused=0 ir-cache hit=0 miss=0 emit-stamp skip=\{units.length()} (run-stamp fast path)",
@@ -941,7 +996,8 @@ fn main {
           Some(c) => c
           None => load_config(u.config)
         }
-        if emit_stamp_try_skip(u, slices, cfg, known) {
+        if blood_out_dir.val.is_empty() &&
+          emit_stamp_try_skip(u, slices, cfg, known) {
           if !file_exists_nonempty("\{pkg}/README.md") {
             write_package_readme(pkg)
           }
@@ -1074,7 +1130,8 @@ fn main {
             Some(c) => c
             None => load_config(u.config)
           }
-          if emit_stamp_try_skip(u, slices, cfg, known) {
+          if blood_out_dir.val.is_empty() &&
+            emit_stamp_try_skip(u, slices, cfg, known) {
             let pkg = pkg_of(u)
             if !file_exists_nonempty("\{pkg}/README.md") {
               write_package_readme(pkg)

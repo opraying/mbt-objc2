@@ -2,6 +2,8 @@
 package "opraying/objc2/Objc2Tools"
 
 // Values
+pub const BLOOD_SCHEMA : String = "blood1"
+
 pub const CFTYPE_USING : String = "\n///|\n/// Generated code uses `CFType` (see Objc2Tools `needs_cftype_using`).\npub using @Objc2Runtime { type CFType }\n"
 
 pub const CORE_FOUNDATION_SDK_SRC : String = "#import <CoreFoundation/CoreFoundation.h>\n"
@@ -40,6 +42,10 @@ pub fn apply_pkg_deprecation(String, String) -> String
 
 pub fn apply_sdk_deprecations(String) -> String
 
+pub fn blood_stamp_path(String) -> String
+
+pub fn blood_stamp_store(String, String) -> Unit
+
 pub fn clean_doc(String) -> Array[String]
 
 pub fn common_ancestor(String, Map[String, String], String, Map[String, String]) -> String?
@@ -59,6 +65,8 @@ pub fn default_union_targets() -> Array[PlatformTarget]
 pub fn dep_closure(String, Map[String, TranslationConfig]) -> Map[String, Bool]
 
 pub fn emit(HeaderIr, String) -> Result[Emitted, String]
+
+pub fn emit_blood_with_config(HeaderIr, String, TranslationConfig, BloodOptions) -> Result[EmittedBlood, String]
 
 pub fn emit_classes_sidecar_load(String, Map[String, String]) -> Bool
 
@@ -308,6 +316,27 @@ type AvailEntry
 type AvailReq
 
 #derive(Eq)
+pub struct BloodOptions {
+  package_name : String
+  framework : String
+  emit_inherited : Bool
+  only_classes : Array[String]
+  return_overrides : Map[String, String]
+  enum_wrappers : Map[String, Bool]
+  renamed_ops : Map[String, String]
+}
+pub fn BloodOptions::equal(Self, Self) -> Bool
+pub fn BloodOptions::new(String, String) -> Self
+pub fn BloodOptions::not_equal(Self, Self) -> Bool
+
+#derive(Eq)
+type BloodPos
+pub fn BloodPos::equal(Self, Self) -> Bool
+pub fn BloodPos::not_equal(Self, Self) -> Bool
+
+type BloodState
+
+#derive(Eq)
 pub struct ClassIr {
   name : String
   super_name : String?
@@ -340,6 +369,16 @@ pub struct Emitted {
 pub fn Emitted::equal(Self, Self) -> Bool
 pub fn Emitted::not_equal(Self, Self) -> Bool
 
+#derive(Eq)
+pub struct EmittedBlood {
+  blood : String
+  manifest : String
+  coverage : String
+  skips : Array[String]
+}
+pub fn EmittedBlood::equal(Self, Self) -> Bool
+pub fn EmittedBlood::not_equal(Self, Self) -> Bool
+
 type EmittedSyncMeth
 
 #derive(Eq)
@@ -364,6 +403,7 @@ pub struct HeaderIr {
 pub fn HeaderIr::class(Self, String) -> ClassIr?
 pub fn HeaderIr::constant(Self, String) -> ConstIr?
 pub fn HeaderIr::emit(Self, String) -> Result[Emitted, String]
+pub fn HeaderIr::emit_blood_with_config(Self, String, TranslationConfig, BloodOptions) -> Result[EmittedBlood, String]
 pub fn HeaderIr::emit_with_config(Self, String, TranslationConfig) -> Result[Emitted, String]
 pub fn HeaderIr::equal(Self, Self) -> Bool
 pub fn HeaderIr::from_hir_bytes(Bytes) -> Result[Self, String]
