@@ -351,7 +351,8 @@ test "blood NSString slice: block decode + maker, raise skip" {
   )
   inspect(out.blood.contains("pub extern service BlockMkGen {"), content="true")
   inspect(out.blood.contains("@objc_block(\"repeatable\")"), content="true")
-  // Raise method skipped whole (v1, design §4.7-A): no op, skip recorded.
+  // Raise method: this fixture has no NSError class, so the guarded
+  // trampoline SKIPs with the same-package reason (no op, no wrapper).
   inspect(
     out.blood.contains("nsstring_write_to_file_atomically_encoding_error"),
     content="false",
@@ -359,13 +360,20 @@ test "blood NSString slice: block decode + maker, raise skip" {
   let mut found_raise = false
   for s in out.skips {
     if s.contains("writeToFile:atomically:encoding:error:") &&
-      s.contains("raise CocoaError: guarded trampoline phase-2") {
+      s.contains(
+        "raise: trampoline needs GenNSString/GenNSError in same package",
+      ) {
       found_raise = true
     }
   }
   inspect(found_raise, content="true")
   inspect(out.blood.contains("fails"), content="false")
-  inspect(out.coverage.contains("raise CocoaError"), content="true")
+  inspect(
+    out.coverage.contains(
+      "raise: trampoline needs GenNSString/GenNSError in same package",
+    ),
+    content="true",
+  )
 }
 
 ///|
@@ -408,9 +416,362 @@ test "blood config: skip drops op, rename changes op name only" {
 ///|
 test "blood schemas: BLOOD_SCHEMA independent of EMIT_SCHEMA" {
   inspect(BLOOD_SCHEMA != EMIT_SCHEMA, content="true")
+  // blood2: raise-trampoline emission shape (blood1 was M0 scaffold).
+  inspect(BLOOD_SCHEMA, content="blood2")
   inspect(
     blood_stamp_path("Foundation"),
     content="_cache/emit-stamps/Foundation.blood-stamp",
   )
   inspect(IR_CACHE_SCHEMA, content="hir34")
+}
+
+///|
+/// Raise-trampoline fixture: NSString + NSError in one package (the
+/// same-package prerequisite), an `alloc` for guarded init, an
+/// availability-only method (avail doc, no `NSError **`), an
+/// unconfirmable selector, a multi-`Id` raise, and a subclass that
+/// inherits the raises.
+fn blood_raise_fixture_ir() -> HeaderIr {
+  let err_ty = bt("NSError **", "^@", Some("nullable"))
+  {
+    classes: [
+      {
+        name: "NSObject",
+        super_name: None,
+        framework: "Foundation",
+        methods: [
+          {
+            class_method: false,
+            selector: "description",
+            return_ty: bns(),
+            args: [],
+          },
+        ],
+      },
+      {
+        name: "NSError",
+        super_name: Some("NSObject"),
+        framework: "Foundation",
+        methods: [
+          {
+            class_method: false,
+            selector: "domain",
+            return_ty: bns(),
+            args: [],
+          },
+          {
+            class_method: false,
+            selector: "localizedDescription",
+            return_ty: bns(),
+            args: [],
+          },
+          {
+            class_method: false,
+            selector: "code",
+            return_ty: bt("NSInteger", "q", None),
+            args: [],
+          },
+        ],
+      },
+      {
+        name: "NSString",
+        super_name: Some("NSObject"),
+        framework: "Foundation",
+        methods: [
+          {
+            class_method: true,
+            selector: "alloc",
+            return_ty: bt("instancetype", "@", Some("nonnull")),
+            args: [],
+          },
+          {
+            class_method: true,
+            selector: "stringWithContentsOfFile:encoding:error:",
+            return_ty: bns(),
+            args: [
+              { name: "path", ty: bns(), },
+              { name: "enc", ty: bt("NSStringEncoding", "Q", None), },
+              { name: "error", ty: err_ty, },
+            ],
+          },
+          {
+            class_method: false,
+            selector: "initWithContentsOfFile:usedEncoding:error:",
+            return_ty: bt("instancetype", "@", None),
+            args: [
+              { name: "path", ty: bns(), },
+              {
+                name: "usedEncoding",
+                ty: bt("NSStringEncoding *", "^Q", None),
+              },
+              { name: "error", ty: err_ty, },
+            ],
+          },
+          {
+            class_method: true,
+            selector: "recentlyAddedString:",
+            return_ty: bns(),
+            args: [{ name: "path", ty: bns(), }],
+          },
+          {
+            class_method: true,
+            selector: "mysteryThing:",
+            return_ty: bns(),
+            args: [{ name: "path", ty: bns(), }, { name: "error", ty: err_ty, }],
+          },
+          {
+            class_method: true,
+            selector: "combine:with:error:",
+            return_ty: bns(),
+            args: [
+              { name: "a", ty: bns(), },
+              { name: "b", ty: bns(), },
+              { name: "error", ty: err_ty, },
+            ],
+          },
+        ],
+      },
+      {
+        name: "NSMutableString",
+        super_name: Some("NSString"),
+        framework: "Foundation",
+        methods: [],
+      },
+    ],
+    functions: [],
+    constants: [
+      {
+        name: "NSUTF8_STRING_ENCODING",
+        value: 4L,
+        framework: "Foundation",
+        encode: "Q",
+        group: "NSStringEncoding",
+        options: false,
+        text: "",
+      },
+    ],
+    docs: Map([
+      ("avail:method:NSString +recentlyAddedString:", "macos=150000,0,0"),
+    ]),
+  }
+}
+
+///|
+fn blood_raise_fixture_out() -> EmittedBlood {
+  blood_raise_fixture_ir()
+  .emit_blood_with_config(
+    "foundation.generated.m",
+    TranslationConfig::empty(),
+    BloodOptions::new("foundation", "Foundation"),
+  )
+  .unwrap()
+}
+
+///|
+test "blood raise factory: plain op, cb, ctx, guarded body and wrapper" {
+  let out = blood_raise_fixture_out()
+  // Plain op in GenNSString: trailing mut RaiseErrSlot, Option<Id> return.
+  inspect(
+    out.blood.contains(
+      "fn nsstring_string_with_contents_of_file_encoding_plain(cls: objc.ObjcClass, path: objc.Id<objc.NsString>, enc: NSStringEncoding, mut error_slot: RaiseErrSlot) -> Option<objc.Id<objc.NsString>>;",
+    ),
+    content="true",
+  )
+  inspect(
+    out.blood.contains(
+      "@objc(\"stringWithContentsOfFile:encoding:error:\")\n    fn nsstring_string_with_contents_of_file_encoding_plain(",
+    ),
+    content="true",
+  )
+  // Callback accessor + shared support types, deduped in one package.
+  inspect(
+    out.blood.contains(
+      "@c_symbol(\"blood_foundation_nsstring_string_with_contents_of_file_encoding\")\n    fn nsstring_string_with_contents_of_file_encoding_cb() -> std.ffi.CFn<fn(Option<std.ffi.Ptr<u8>>) -> ()>;",
+    ),
+    content="true",
+  )
+  inspect(out.blood.contains("pub struct RaiseErrSlot {"), content="true")
+  inspect(out.blood.contains("pub extern service RaiseHeap {"), content="true")
+  inspect(out.blood.contains("pub extern service RaiseMem {"), content="true")
+  // Ctx struct + guarded @c_fn body.
+  inspect(
+    out.blood.contains(
+      "pub struct NsstringStringWithContentsOfFileEncodingCtx {",
+    ),
+    content="true",
+  )
+  inspect(
+    out.blood.contains(
+      "@c_fn(\"blood_foundation_nsstring_string_with_contents_of_file_encoding\")",
+    ),
+    content="true",
+  )
+  inspect(
+    out.blood.contains(
+      "let result = GenNSString.nsstring_string_with_contents_of_file_encoding_plain(cls, path, enc, mut err_slot)",
+    ),
+    content="true",
+  )
+  // Wrapper: no receiver, fails Exception, NSError translated.
+  inspect(
+    out.blood.contains(
+      "pub fn nsstring_string_with_contents_of_file_encoding(path: objc.Id<objc.NsString>, enc: NSStringEncoding) -> objc.Id<objc.NsString> needs { GenNSString, RaiseHeap, RaiseMem, objc.TryRuntime, objc.Runtime, objc.AutoreleasePool, GenNSError, std.Unsafe } fails { objc.Exception } {",
+    ),
+    content="true",
+  )
+  inspect(
+    out.blood.contains(
+      "objc.try_c_fn(GenNSString.nsstring_string_with_contents_of_file_encoding_cb(), at.raw())?",
+    ),
+    content="true",
+  )
+  inspect(
+    out.blood.contains("let dom = GenNSError.nserror_domain(err_id)"),
+    content="true",
+  )
+  inspect(
+    out.blood.contains("fail objc.Exception { name: ename, reason }"),
+    content="true",
+  )
+  inspect(out.coverage.contains("emitted-guarded"), content="true")
+  // Manifest: body symbol + C helpers + verbatim selector.
+  for
+    sym in [
+      "blood_foundation_nsstring_string_with_contents_of_file_encoding", "posix_memalign",
+      "free", "memcpy", "domain", "localizedDescription", "stringWithContentsOfFile:encoding:error:",
+    ] {
+    inspect(out.manifest.contains("\"\{sym}\""), content="true")
+  }
+}
+
+///|
+test "blood raise init: alloc outside guard, placeholder forgotten on failure" {
+  let out = blood_raise_fixture_out()
+  inspect(
+    out.blood.contains(
+      "fn nsstring_init_with_contents_of_file_used_encoding_plain(obj: objc.Id<objc.NsString>, path: objc.Id<objc.NsString>, mut usedEncoding: u64, mut error_slot: RaiseErrSlot) -> Option<objc.Id<objc.NsString>>;",
+    ),
+    content="true",
+  )
+  // Wrapper takes no receiver; alloc happens before the guarded call.
+  inspect(
+    out.blood.contains(
+      "pub fn nsstring_init_with_contents_of_file_used_encoding(obj:",
+    ),
+    content="false",
+  )
+  inspect(
+    out.blood.contains(
+      "pub fn nsstring_init_with_contents_of_file_used_encoding(path: objc.Id<objc.NsString>, mut usedEncoding: u64) -> objc.Retained<objc.NsString> needs { GenNSString, RaiseHeap, RaiseMem, objc.TryRuntime, objc.Runtime, objc.AutoreleasePool, GenNSError, std.Unsafe, objc.ObjcArc } fails { objc.Exception } {",
+    ),
+    content="true",
+  )
+  inspect(
+    out.blood.contains(
+      "let alloc_handle = GenNSString.nsstring_alloc(GenNSString.cls_nsstring())",
+    ),
+    content="true",
+  )
+  inspect(
+    out.blood.contains(
+      "w0: objc.Retained.raw_value<objc.NsString>(alloc_handle)",
+    ),
+    content="true",
+  )
+  // Thrown exception: placeholder released, never consumed as a result.
+  inspect(
+    out.blood.contains(
+      "    if thrown is .Some(exc) {\n        objc.release<objc.NsString>(move alloc_handle)\n        fail exc\n    }",
+    ),
+    content="true",
+  )
+  // NSError failure: placeholder forgotten (not consumed), then fail.
+  inspect(
+    out.blood.contains(
+      "    if c.error_raw != 0u64 {\n        objc.Retained.forget<objc.NsString>(move alloc_handle)\n        let err_id =",
+    ),
+    content="true",
+  )
+  // Body: receiver word guards reconstruction; usedEncoding ref-out
+  // crosses in, is passed mut, and is written back to the ctx word.
+  inspect(out.blood.contains("    if buf[0] != 0u64 {"), content="true")
+  inspect(out.blood.contains("let usedEncoding: u64 = buf[2]"), content="true")
+  inspect(out.blood.contains("buf[2] = usedEncoding"), content="true")
+  inspect(out.blood.contains("usedEncoding = c.w2"), content="true")
+  // Success: placeholder forgotten, result word returned as Retained.
+  inspect(
+    out.blood.contains(
+      "    objc.Retained.forget<objc.NsString>(move alloc_handle)\n    objc.Retained.from_raw_unchecked<objc.NsString>(c.result_raw)",
+    ),
+    content="true",
+  )
+}
+
+///|
+test "blood raise os-only demotion: avail-only method emits as plain op" {
+  let out = blood_raise_fixture_out()
+  // No `NSError **` in IR => plain op, even though the avail doc marks
+  // it newer than the floor (the MoonBit form would raise for OS only).
+  inspect(
+    out.blood.contains(
+      "@objc(\"recentlyAddedString:\")\n    fn nsstring_recently_added_string(cls: objc.ObjcClass, path: objc.Id<objc.NsString>) -> objc.Id<objc.NsString>;",
+    ),
+    content="true",
+  )
+  inspect(
+    out.blood.contains("nsstring_recently_added_string_plain"),
+    content="false",
+  )
+  inspect(
+    out.blood.contains("pub fn nsstring_recently_added_string("),
+    content="false",
+  )
+  // Inherited plain ops still emit on subclasses (only raises skip).
+  inspect(
+    out.blood.contains("fn nsmutablestring_recently_added_string("),
+    content="true",
+  )
+}
+
+///|
+test "blood raise skips: unconfirmed selector, multi-Id, inherited" {
+  let out = blood_raise_fixture_out()
+  let mut found_unconfirmed = false
+  let mut found_multi = false
+  let mut found_inherited = false
+  for s in out.skips {
+    if s.contains("mysteryThing:") &&
+      s.contains("raise: selector unconfirmed (colon count != arg count)") {
+      found_unconfirmed = true
+    }
+    if s.contains("combine:with:error:") &&
+      s.contains("raise: multiple Id params - body lowering refused (probed)") {
+      found_multi = true
+    }
+    if s.contains("NSMutableString stringWithContentsOfFile:encoding:error:") &&
+      s.contains("raise: inherited trampoline not duplicated per subclass") {
+      found_inherited = true
+    }
+  }
+  inspect(found_unconfirmed, content="true")
+  inspect(found_multi, content="true")
+  inspect(found_inherited, content="true")
+  // No plain op / wrapper is emitted for any of the skipped shapes.
+  inspect(out.blood.contains("mystery_thing_plain"), content="false")
+  inspect(
+    out.blood.contains("nsstring_combine_with_error_plain"),
+    content="false",
+  )
+  inspect(
+    out.blood.contains(
+      "nsmutablestring_string_with_contents_of_file_encoding_plain",
+    ),
+    content="false",
+  )
+  inspect(
+    out.blood.contains(
+      "nsmutablestring_init_with_contents_of_file_used_encoding_plain",
+    ),
+    content="false",
+  )
 }
