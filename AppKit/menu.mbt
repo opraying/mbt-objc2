@@ -56,3 +56,22 @@ pub fn NSMenu::popup_in_view(
     in_view=view,
   )
 }
+
+///|
+#borrow(menu)
+extern "C" fn objc2_appkit_set_dock_menu(menu : @Objc2Runtime.Object) -> Int32 = "objc2_appkit_set_dock_menu"
+
+///|
+/// Show `menu` above the standard entries when the application's Dock icon is
+/// pressed with the right button; `None` takes it away. The delegate the
+/// application has stays in place. Call it again after giving the application
+/// another delegate. `false` when that delegate has a Dock menu of its own.
+pub fn NSApplication::set_dock_menu(
+  _self : NSApplication,
+  menu : NSMenu?,
+) -> Bool {
+  objc2_appkit_set_dock_menu(
+    @Objc2Runtime.object_or_none(menu.map(fn(m) { m.as_object() })),
+  ) !=
+  0
+}

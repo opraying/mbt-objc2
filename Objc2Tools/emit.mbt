@@ -1434,7 +1434,11 @@ fn c_send_arg_type(encode : String) -> Result[String, String] {
     "@" | "*" | "#" | ":" => Ok("void *")
     "q" | "l" => Ok("int64_t")
     "Q" | "L" => Ok("uint64_t")
-    "i" | "I" | "s" | "S" => Ok("int32_t")
+    "i" | "I" => Ok("int32_t")
+    // Their own width: Apple's arm64 packs arguments on the stack, so a wider
+    // type here is read from the wrong place.
+    "s" => Ok("short")
+    "S" => Ok("unsigned short")
     "d" => Ok("double")
     "f" => Ok("float")
     "B" => Ok("objc2_BOOL")
@@ -1460,7 +1464,11 @@ fn c_send_ret_type(encode : String) -> Result[String, String] {
     "*" => Ok("const char *")
     "q" | "l" => Ok("int64_t")
     "Q" | "L" => Ok("uint64_t")
-    "i" | "I" | "s" | "S" => Ok("int32_t")
+    "i" | "I" => Ok("int32_t")
+    // Their own width: Apple's arm64 packs arguments on the stack, so a wider
+    // type here is read from the wrong place.
+    "s" => Ok("short")
+    "S" => Ok("unsigned short")
     "d" => Ok("double")
     "f" => Ok("float")
     "B" => Ok("objc2_BOOL")
@@ -1489,7 +1497,9 @@ fn c_send_arg_expr(a : ArgIr, name : String) -> Result[String, String] {
     "c" => Ok("(signed char)(\{name} != 0)")
     "C" => Ok("(unsigned char)(\{name} != 0)")
     "f" => Ok("(float)\{name}")
-    "*" | "#" | ":" | "q" | "l" | "i" | "I" | "s" | "S" | "d" => Ok(name)
+    "s" => Ok("(short)\{name}")
+    "S" => Ok("(unsigned short)\{name}")
+    "*" | "#" | ":" | "q" | "l" | "i" | "I" | "d" => Ok(name)
     other => Err("unsupported arg encode \{other}")
   }
 }

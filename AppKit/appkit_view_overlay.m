@@ -1807,6 +1807,64 @@ MOONBIT_FFI_EXPORT void *objc2_appkit_search_field_new_overlay(void) {
   return objc2_wrap_returned((void *)sf, OBJC2_FAMILY_NEW);
 }
 
+/* -------------------------------------------------------------------------- */
+/* Menu of the Dock icon                                                      */
+/* -------------------------------------------------------------------------- */
+
+@interface Obc2DockMenuDelegate : NSObject <NSApplicationDelegate>
+@end
+@implementation Obc2DockMenuDelegate
+@end
+
+static NSMenu *obc2_dock_menu;
+static Obc2DockMenuDelegate *obc2_dock_menu_delegate;
+
+static NSMenu *obc2_application_dock_menu(id self, SEL _cmd,
+                                          NSApplication *sender) {
+  (void)self;
+  (void)_cmd;
+  (void)sender;
+  return obc2_dock_menu;
+}
+
+/* The Dock asks the application's delegate for the menu. Whoever made that
+ * delegate keeps it: its class only learns to answer this one question, and
+ * not when it answers it already. An application without one gets one. */
+MOONBIT_FFI_EXPORT int32_t objc2_appkit_set_dock_menu(void *menu) {
+  NSMenu *m = (NSMenu *)objc2_unwrap(menu);
+  int32_t ok = 0;
+  {
+    OBJC2_GIL_RELEASE_SCOPE;
+    @try {
+      NSApplication *app = [NSApplication sharedApplication];
+      id<NSApplicationDelegate> d = [app delegate];
+      if (d == nil && m != nil) {
+        if (obc2_dock_menu_delegate == nil) {
+          obc2_dock_menu_delegate = [[Obc2DockMenuDelegate alloc] init];
+        }
+        d = obc2_dock_menu_delegate;
+        [app setDelegate:d];
+      }
+      SEL sel = @selector(applicationDockMenu:);
+      if (d != nil && ![d respondsToSelector:sel]) {
+        class_addMethod(object_getClass(d), sel,
+                        (IMP)obc2_application_dock_menu, "@@:@");
+      }
+      ok = d == nil || class_getMethodImplementation(object_getClass(d), sel) ==
+                           (IMP)obc2_application_dock_menu;
+      if (ok && m != obc2_dock_menu) {
+        [m retain];
+        [obc2_dock_menu release];
+        obc2_dock_menu = m;
+      }
+    } @catch (id e) {
+      objc2_catch_store(e);
+      ok = 0;
+    }
+  }
+  return ok;
+}
+
 #else
 
 MOONBIT_FFI_EXPORT int32_t objc2_appkit_view_set_transform3d(void *view,
@@ -1909,6 +1967,10 @@ MOONBIT_FFI_EXPORT int32_t objc2_appkit_view_clear_responder_hook(
 }
 MOONBIT_FFI_EXPORT void *objc2_appkit_search_field_new_overlay(void) {
   return (void *)0;
+}
+MOONBIT_FFI_EXPORT int32_t objc2_appkit_set_dock_menu(void *menu) {
+  (void)menu;
+  return 0;
 }
 
 #endif

@@ -2697,3 +2697,54 @@ test "NSView::set_hit_test_passthrough toggles hitTest: per instance without tou
     ),
   )
 }
+
+///|
+test "the Dock is given the menu, through the delegate that is there" {
+  let app = @AppKit.ns_app()
+  let del = need(@AppKit.app_delegate(), "delegate")
+  app.set_delegate(
+    Some(@AppKit.NSApplicationDelegate::from_object(del.as_object())),
+  )
+  let asked = fn() {
+    @Objc2Runtime.msg_send_id_id(
+      del.as_object(),
+      @Objc2Runtime.sel_register(b"applicationDockMenu:"),
+      app.as_object(),
+      @Objc2Runtime.Other,
+    )
+  }
+  let menu = @AppKit.NSMenu::new_popup(title="Dock")
+  assert_true(app.set_dock_menu(Some(menu)))
+  assert_true(need(app.delegate(), "kept").as_object() == del.as_object())
+  assert_true(asked() is Some(o) && o == menu.as_object())
+  assert_true(app.set_dock_menu(None))
+  assert_true(asked() is None)
+  app.set_delegate(None)
+}
+
+///|
+test "a key event keeps its key code and whether it repeats" {
+  let make = fn(repeats : Bool, code : UInt16) {
+    need(
+      @AppKit.NSEvent::key_event_with_type(
+        @AppKit.NSEventType::key_down(),
+        location=@CoreFoundation.CGPoint::new(1.0, 2.0),
+        modifier_flags=@Objc2Runtime.Bitflags::new(0L),
+        timestamp=0.0,
+        window_number=0L,
+        context=None,
+        characters="a",
+        characters_ignoring_modifiers="a",
+        is_a_repeat=repeats,
+        key_code=code,
+      ),
+      "event",
+    )
+  }
+  let one = make(true, (125 : UInt16))
+  assert_eq(one.key_code(), 125)
+  assert_true(one.is_a_repeat())
+  let two = make(false, (126 : UInt16))
+  assert_eq(two.key_code(), 126)
+  assert_false(two.is_a_repeat())
+}
