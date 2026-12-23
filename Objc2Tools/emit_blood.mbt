@@ -864,6 +864,17 @@ fn blood_arg_is_bitflags(ty : TypeIr, groups : Map[String, Bool]) -> Bool {
 }
 
 ///|
+/// Whether a nullable IR type publishes as a MoonBit `T?` parameter
+/// (the only shape `rewrite_trailing_optionals` makes optional).
+/// SEL (`:`), scalar refs (`^Q`, `^v`, … publish `mut`/`Ptr`) stay
+/// positional in MoonBit despite a `nullable` annotation — the
+/// round16 inventory showed both directions of this error.
+fn blood_ty_nullable_optional(ty : TypeIr) -> Bool {
+  let k = encode_key(ty.encode)
+  ty.nullability == Some("nullable") && k != ":" && !is_scalar_ptr_encode(k)
+}
+
+///|
 /// Trailing-optional flags over the public parameters, mirroring
 /// `rewrite_trailing_optionals` (idiom_optional.mbt): the trailing run
 /// of nullable / option-set parameters becomes optional, with the
@@ -889,10 +900,7 @@ fn blood_pub_optionals(
       is_id_out_arg(a) ||
       is_id_array_in(a.ty)
     if !out_shape &&
-      (
-        a.ty.nullability == Some("nullable") ||
-        blood_arg_is_bitflags(a.ty, groups)
-      ) {
+      (blood_ty_nullable_optional(a.ty) || blood_arg_is_bitflags(a.ty, groups)) {
       run = run + 1
     } else {
       break
@@ -900,7 +908,7 @@ fn blood_pub_optionals(
   }
   if n == 1 && run == 1 {
     let a = pub_args[0]
-    let nullable = a.ty.nullability == Some("nullable")
+    let nullable = blood_ty_nullable_optional(a.ty)
     if !nullable {
       return flags
     }
@@ -922,9 +930,10 @@ fn blood_pub_optionals(
 ///|
 /// Stage-3 plan for one method at base width `k` (`label_plan` parity,
 /// mains only: no `_raw`/`_async`/`new_with_` companions). Public
-/// parameters are the IR args minus stripped/data outs; struct-split
-/// shapes disqualify (their MoonBit headers take flattened params, so
-/// the piece count can never match there either).
+/// parameters mirror the MoonBit emitter's (stripped outs and folded
+/// array counts drop; data outs stay as `Out[T]` params); trampoline,
+/// struct ptr/array, and SIMD shapes disqualify (their MoonBit headers
+/// take flattened params, so the piece count cannot match there).
 fn blood_label_plan(
   meth : MethodIr,
   current_name : String,
@@ -947,9 +956,11 @@ fn blood_label_plan(
     if is_stripped_out(a) || is_count_after_array(meth.args, i) {
       continue
     }
+    // By-value named structs publish as one parameter; only SIMD
+    // spellings (and the struct ptr/array lanes) flatten in MoonBit.
     if struct_array_arg(meth.args, i, config) is Some(_) ||
       struct_ptr_arg(meth.args, i, config) is Some(_) ||
-      type_split(a.ty, config) is Some(_) {
+      simd_split(a.ty.spelling) is Some(_) {
       return None
     }
     pub_args.push(a)
@@ -1255,7 +1266,10 @@ fn blood_fitted_ops_into(
       let mut last_block = false
       for a in meth.args {
         if !is_stripped_out(a) {
-          last_block = encode_key(a.ty.encode).has_prefix("^?")
+          // ObjC Block args carry enriched `@?` encodes (clang_ir.c
+          // `enrich_block_encode`); `^?` is the C fn-pointer lane.
+          let k = encode_key(a.ty.encode)
+          last_block = k.has_prefix("@?") || k.has_prefix("^?")
         }
       }
       if last_block {
@@ -1299,26 +1313,34 @@ fn blood_fitted_display(
 }
 
 ///|
-/// Python `register_op` parity: suffix fitted displays that collide
-/// within one service (`_2`, `_3`, … in emission order).
+/// Python collision parity for fitted displays within one service:
+/// the generator suffixes an inherited collision with the defining
+/// class (`_<def.lower()>`, its `opname_override` rule) and any
+/// residual collision with `_2`, `_3`, … (`register_op`).
 fn blood_unique_svc_op(
   state : BloodState,
   svc : String,
   display : String,
+  def_cls : String,
 ) -> String {
   let key = "\{svc}\t\{display}"
   if !state.fitted_svc_used.contains(key) {
     state.fitted_svc_used.set(key, true)
     return display
   }
-  let mut n = 2
-  let mut cand = "\{display}_2"
-  while state.fitted_svc_used.contains("\{svc}\t\{cand}") {
-    n = n + 1
-    cand = "\{display}_\{n}"
+  let cand = "\{display}_\{def_cls.to_lower()}"
+  if !state.fitted_svc_used.contains("\{svc}\t\{cand}") {
+    state.fitted_svc_used.set("\{svc}\t\{cand}", true)
+    return cand
   }
-  state.fitted_svc_used.set("\{svc}\t\{cand}", true)
-  cand
+  let mut n = 2
+  let mut cand2 = "\{cand}_2"
+  while state.fitted_svc_used.contains("\{svc}\t\{cand2}") {
+    n = n + 1
+    cand2 = "\{cand}_\{n}"
+  }
+  state.fitted_svc_used.set("\{svc}\t\{cand2}", true)
+  cand2
 }
 
 ///|
@@ -2562,6 +2584,7 @@ fn blood_emit_raise_method(
       state,
       blood_service_name(emit_cls),
       "\{fit_display}_plain",
+      def_cls,
     ),
   )
   let svc_callback = blood_escape_keyword(
@@ -2569,6 +2592,7 @@ fn blood_emit_raise_method(
       state,
       blood_service_name(emit_cls),
       "\{fit_display}_callback",
+      def_cls,
     ),
   )
   used_ops.set(opname, true)
@@ -3961,6 +3985,7 @@ fn blood_emit_bridge_method(
       state,
       svc,
       "\{blood_fitted_display(state, emit_cls, def_cls, meth.class_method, selector, opname)}_bridge",
+      def_cls,
     ),
   )
   svc_ops.push(
@@ -4219,7 +4244,7 @@ fn blood_emit_count_bridge_method(
   }
   params.push("\{count_name}: u64")
   out.push(
-    "    fn \{blood_escape_keyword(blood_unique_svc_op(state, blood_service_name(emit_cls), blood_fitted_display(state, emit_cls, def_cls, meth.class_method, selector, opname)))}(\{params.join(", ")}) -> \{blood_ret} = \"\{blood_escape(sym)}\";\n",
+    "    fn \{blood_escape_keyword(blood_unique_svc_op(state, blood_service_name(emit_cls), blood_fitted_display(state, emit_cls, def_cls, meth.class_method, selector, opname), def_cls))}(\{params.join(", ")}) -> \{blood_ret} = \"\{blood_escape(sym)}\";\n",
   )
   // Synthetic `new_with_objects_count` (round14 S2; Python
   // `emit_variadic_bridge` new_* mode): NSArray's alloc+init
@@ -4748,6 +4773,7 @@ fn blood_emit_method(
       selector,
       op,
     ),
+    def_cls,
   )
   blood_coverage_emit(state, emit_cls, svc_op, selector, kind, def_cls)
   out.push(

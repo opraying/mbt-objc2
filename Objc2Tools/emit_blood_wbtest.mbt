@@ -960,6 +960,105 @@ test "blood fitted names: extending overload wins base (round16 slice 2)" {
 }
 
 ///|
+test "blood fitted names: by-value struct args keep labelled plan (round16 slice 3)" {
+  let pt = bt("NSPoint", "{_NSPoint=dd}", None)
+  let ir : HeaderIr = {
+    classes: [
+      {
+        name: "W",
+        super_name: None,
+        framework: "AppKit",
+        methods: [
+          {
+            class_method: false,
+            selector: "continueTracking:at:inView:",
+            return_ty: bt("BOOL", "B", None),
+            args: [
+              { name: "lastPoint", ty: pt, },
+              { name: "at", ty: pt, },
+              { name: "inView", ty: bt("NSView *", "@", Some("nonnull")), },
+            ],
+          },
+        ],
+      },
+    ],
+    functions: [],
+    constants: [],
+    docs: Map([]),
+  }
+  let cfg = TranslationConfig::empty()
+  let state = blood_state_new()
+  let names = class_names_with_methods(ir.classes)
+  blood_fitted_ops_into(state, ir, cfg, names)
+  inspect(
+    state.fitted_ops
+    .get(blood_fitted_key("W", false, "continueTracking:at:inView:"))
+    .unwrap_or(""),
+    content="continue_tracking",
+  )
+}
+
+///|
+test "blood fitted names: completion suffix drop on @? blocks (round16 slice 3)" {
+  let ir : HeaderIr = {
+    classes: [
+      {
+        name: "W",
+        super_name: None,
+        framework: "Foundation",
+        methods: [
+          {
+            class_method: false,
+            selector: "beginAccessingResourcesWithCompletionHandler:",
+            return_ty: bt("void", "v", None),
+            args: [
+              {
+                name: "handler",
+                ty: bt("void (^)(NSError *)", "@?\tv\t@", Some("nonnull")),
+              },
+            ],
+          },
+          {
+            class_method: false,
+            selector: "setCompletionBlock:",
+            return_ty: bt("void", "v", None),
+            args: [
+              {
+                name: "block",
+                ty: bt("void (^)(void)", "@?\tv", Some("nullable")),
+              },
+            ],
+          },
+        ],
+      },
+    ],
+    functions: [],
+    constants: [],
+    docs: Map([]),
+  }
+  let cfg = TranslationConfig::empty()
+  let state = blood_state_new()
+  let names = class_names_with_methods(ir.classes)
+  blood_fitted_ops_into(state, ir, cfg, names)
+  inspect(
+    state.fitted_ops
+    .get(
+      blood_fitted_key(
+        "W", false, "beginAccessingResourcesWithCompletionHandler:",
+      ),
+    )
+    .unwrap_or(""),
+    content="begin_accessing_resources",
+  )
+  inspect(
+    state.fitted_ops
+    .get(blood_fitted_key("W", false, "setCompletionBlock:"))
+    .unwrap_or(""),
+    content="set",
+  )
+}
+
+///|
 test "blood const screaming: word splits incl. NS prefix (round12 R5)" {
   inspect(
     blood_const_screaming("NSUTF8StringEncoding"),
