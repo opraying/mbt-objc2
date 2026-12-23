@@ -124,7 +124,17 @@
 /// acronym title-casing (this commit), then R1 services, R3 `cls`,
 /// R5 consts, R6 makers, R7 raise services, R8 suffixes, R2 op
 /// prefix strip (see round12-emitrenames FINDINGS).
-pub const BLOOD_SCHEMA : String = "blood13"
+/// blood14: round13 emit-form alignment to the Python generator's
+/// post-rename production output (canonical) — Blood-side names
+/// only, C symbols frozen as above. Items land in per-item commits
+/// under this one schema bump: (1) bridge services
+/// `<Marker>BridgeSys` -> `<Marker>SysBridge` (this commit),
+/// (2) raise suffixes `_raw` -> `_plain` / `_impl` -> `_body`,
+/// (3) `RaiseErrSlot` -> `RaiseErrorSlot`,
+/// (4) AnyObj-mapped service stems pinned class-derived
+/// (already the emit form; wbtest pins added),
+/// (5) subsequent-token acronyms MTL/UI/CG in the marker table.
+pub const BLOOD_SCHEMA : String = "blood14"
 
 ///|
 #derive(Eq)
@@ -533,9 +543,13 @@ fn blood_service_name(class_name : String) -> String {
 }
 
 ///|
-/// Pack-bridge companion service name (round12 R1): `<Marker>BridgeSys`.
+/// Pack-bridge companion service name (round13 item 1; round12 R1
+/// companion): `<Marker>SysBridge` — Python `bridge_svc_name` parity
+/// (the `Sys` stem stays attached to the marker, `Bridge` terminal;
+/// round12 emit chose `<Marker>BridgeSys`, python lane chose this form
+/// and python is canonical).
 fn blood_bridge_service_name(class_name : String) -> String {
-  "\{blood_marker_name(class_name)}BridgeSys"
+  "\{blood_marker_name(class_name)}SysBridge"
 }
 
 ///|

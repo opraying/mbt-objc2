@@ -420,6 +420,10 @@ test "blood config: skip drops op, rename changes op name only" {
 ///|
 test "blood schemas: BLOOD_SCHEMA independent of EMIT_SCHEMA" {
   inspect(BLOOD_SCHEMA != EMIT_SCHEMA, content="true")
+  // blood14: round13 emit-form alignment to Python post-rename
+  // output (bridge `<Marker>SysBridge` first; suffixes/RaiseErrorSlot/
+  // AnyObj stems/acronym tokens per-item commits follow) — C symbols
+  // frozen, buckets unchanged.
   // blood13: round12 Phase-B renames (R4 acronym-titled markers
   // first; R1/R3/R5/R6/R7/R8/R2 per-class commits follow) — C
   // symbols frozen, buckets unchanged.
@@ -432,7 +436,7 @@ test "blood schemas: BLOOD_SCHEMA independent of EMIT_SCHEMA" {
   // materialized raises, blood5: multi-Id raises, blood4: FnIr
   // CFnsSys ops + ^? -> Ptr<u8>, blood3: pack bridges, blood2 raise
   // trampolines, blood1 scaffold).
-  inspect(BLOOD_SCHEMA, content="blood13")
+  inspect(BLOOD_SCHEMA, content="blood14")
   inspect(
     blood_stamp_path("Foundation"),
     content="_cache/emit-stamps/Foundation.blood-stamp",
@@ -491,7 +495,7 @@ test "blood round12 names: service names + R2 op prefix strip" {
   inspect(blood_service_name("NSString"), content="NsStringSys")
   inspect(blood_service_name("NSURLSession"), content="NsUrlSessionSys")
   inspect(blood_service_name("NSError"), content="NsErrorSys")
-  inspect(blood_bridge_service_name("NSString"), content="NsStringBridgeSys")
+  inspect(blood_bridge_service_name("NSString"), content="NsStringSysBridge")
   inspect(
     blood_strip_op_prefix("NSString", "nsstring_string_with_utf8_string"),
     content="string_with_utf8_string",
@@ -1525,13 +1529,13 @@ test "blood bridge NSStringEncoding tuple: wrapper, extern, C send, manifest" {
   // scalar bool lane last; Option<Id> param crosses with move+forget.
   inspect(
     out.blood.contains(
-      "pub fn nsstring_string_encoding_for_data_encoding_options_converted_string_used_lossy_conversion(data: objc.Id<objc.NsData>, move encodingOptions: Option<objc.Id<NsDictionary>>) -> (NsStringEncoding, Option<objc.Id<objc.NsString> >, bool) needs { NsStringBridgeSys } {",
+      "pub fn nsstring_string_encoding_for_data_encoding_options_converted_string_used_lossy_conversion(data: objc.Id<objc.NsData>, move encodingOptions: Option<objc.Id<NsDictionary>>) -> (NsStringEncoding, Option<objc.Id<objc.NsString> >, bool) needs { NsStringSysBridge } {",
     ),
     content="true",
   )
   inspect(
     out.blood.contains(
-      "let primary_raw = NsStringBridgeSys.string_encoding_for_data_encoding_options_converted_string_used_lossy_conversion_bridge(objc.Id.raw_value<objc.NsData>(data), match move encodingOptions { .Some(id) => { let r = objc.Id.raw_value<NsDictionary>(id); objc.Id.forget<NsDictionary>(move id); r }, .None => 0u64 }, mut out)",
+      "let primary_raw = NsStringSysBridge.string_encoding_for_data_encoding_options_converted_string_used_lossy_conversion_bridge(objc.Id.raw_value<objc.NsData>(data), match move encodingOptions { .Some(id) => { let r = objc.Id.raw_value<NsDictionary>(id); objc.Id.forget<NsDictionary>(move id); r }, .None => 0u64 }, mut out)",
     ),
     content="true",
   )
@@ -1556,7 +1560,7 @@ test "blood bridge NSStringEncoding tuple: wrapper, extern, C send, manifest" {
     content="true",
   )
   inspect(
-    out.blood.contains("pub extern service NsMutableStringBridgeSys {"),
+    out.blood.contains("pub extern service NsMutableStringSysBridge {"),
     content="true",
   )
   // bridge_out.m: header, typedef, locals, verbatim-selector send in
@@ -1624,13 +1628,13 @@ test "blood bridge applyTransform: NSRange param words and range lane" {
   let out = blood_bridge_fixture_out()
   inspect(
     out.blood.contains(
-      "pub fn nsmutablestring_apply_transform_reverse_range_updated_range(obj: objc.Id<NsMutableString>, transform: objc.Id<objc.NsString>, reverse: bool, move range: NsRange) -> (bool, NsRange) needs { NsMutableStringBridgeSys } {",
+      "pub fn nsmutablestring_apply_transform_reverse_range_updated_range(obj: objc.Id<NsMutableString>, transform: objc.Id<objc.NsString>, reverse: bool, move range: NsRange) -> (bool, NsRange) needs { NsMutableStringSysBridge } {",
     ),
     content="true",
   )
   inspect(
     out.blood.contains(
-      "NsMutableStringBridgeSys.apply_transform_reverse_range_updated_range_bridge(objc.Id.raw_value<NsMutableString>(obj), objc.Id.raw_value<objc.NsString>(transform), if reverse { 1u64 } else { 0u64 }, range.location, range.length, mut out)",
+      "NsMutableStringSysBridge.apply_transform_reverse_range_updated_range_bridge(objc.Id.raw_value<NsMutableString>(obj), objc.Id.raw_value<objc.NsString>(transform), if reverse { 1u64 } else { 0u64 }, range.location, range.length, mut out)",
     ),
     content="true",
   )
@@ -1669,7 +1673,7 @@ test "blood bridge out-only completePath: primary stays first (no rotation)" {
   let out = blood_bridge_fixture_out()
   inspect(
     out.blood.contains(
-      "pub fn nsstring_complete_path_into_string_case_sensitive_matches_into_array_filter_types(obj: objc.Id<objc.NsString>, caseSensitive: bool, filterTypes: objc.Id<NsArray>) -> (u64, Option<objc.Id<objc.NsString> >, Option<objc.Id<NsArray> >) needs { NsStringBridgeSys } {",
+      "pub fn nsstring_complete_path_into_string_case_sensitive_matches_into_array_filter_types(obj: objc.Id<objc.NsString>, caseSensitive: bool, filterTypes: objc.Id<NsArray>) -> (u64, Option<objc.Id<objc.NsString> >, Option<objc.Id<NsArray> >) needs { NsStringSysBridge } {",
     ),
     content="true",
   )
@@ -1703,7 +1707,7 @@ test "blood bridge skips: unconfirmed selector; out-only Option<Id>-first natura
   // linguisticTagsInRange:/bound-streams Python round-6 analog.
   inspect(
     out.blood.contains(
-      "pub fn nsstring_fetch_into(obj: objc.Id<objc.NsString>) -> (Option<objc.Id<objc.NsString> >, Option<objc.Id<objc.NsString> >) needs { NsStringBridgeSys } {",
+      "pub fn nsstring_fetch_into(obj: objc.Id<objc.NsString>) -> (Option<objc.Id<objc.NsString> >, Option<objc.Id<objc.NsString> >) needs { NsStringSysBridge } {",
     ),
     content="true",
   )
@@ -1733,7 +1737,7 @@ test "blood bridge rotation and protocol receiver cast" {
   // Option<Id> primary rotates last behind the scalar+object lanes.
   inspect(
     out.blood.contains(
-      "pub fn nsstring_scan_into_count_into(obj: objc.Id<objc.NsString>) -> (u64, Option<objc.Id<objc.NsString> >, Option<objc.Id<objc.NsString> >) needs { NsStringBridgeSys } {",
+      "pub fn nsstring_scan_into_count_into(obj: objc.Id<objc.NsString>) -> (u64, Option<objc.Id<objc.NsString> >, Option<objc.Id<objc.NsString> >) needs { NsStringSysBridge } {",
     ),
     content="true",
   )
@@ -1746,7 +1750,7 @@ test "blood bridge rotation and protocol receiver cast" {
   // Protocol receiver: id<P> cast + protocol out local (not a class type).
   inspect(
     out.blood.contains(
-      "pub fn widgetdelegate_widget_did_finish_into(obj: objc.Id<WidgetDelegate>) -> (bool, Option<objc.Id<WidgetDelegate> >) needs { WidgetDelegateBridgeSys } {",
+      "pub fn widgetdelegate_widget_did_finish_into(obj: objc.Id<WidgetDelegate>) -> (bool, Option<objc.Id<WidgetDelegate> >) needs { WidgetDelegateSysBridge } {",
     ),
     content="true",
   )
@@ -1769,13 +1773,13 @@ test "blood bridge bound streams: unit-primary Option-first natural order" {
   // order, no rotation partner and no parser-limitation skip.
   inspect(
     out.blood.contains(
-      "pub fn nsstream_get_bound_streams_with_buffer_size_input_stream_output_stream(bufferSize: u64) -> (Option<objc.Id<NsInputStream> >, Option<objc.Id<NsOutputStream> >) needs { NsStreamBridgeSys } {",
+      "pub fn nsstream_get_bound_streams_with_buffer_size_input_stream_output_stream(bufferSize: u64) -> (Option<objc.Id<NsInputStream> >, Option<objc.Id<NsOutputStream> >) needs { NsStreamSysBridge } {",
     ),
     content="true",
   )
   inspect(
     out.blood.contains(
-      "let _ = NsStreamBridgeSys.get_bound_streams_with_buffer_size_input_stream_output_stream_bridge(bufferSize, mut out)",
+      "let _ = NsStreamSysBridge.get_bound_streams_with_buffer_size_input_stream_output_stream_bridge(bufferSize, mut out)",
     ),
     content="true",
   )
