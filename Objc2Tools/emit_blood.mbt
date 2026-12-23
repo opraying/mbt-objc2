@@ -538,6 +538,13 @@ fn blood_marker_name(class_name : String) -> String {
 /// acronym-titled marker stem (`NSString` -> `NsStringSys`,
 /// `NSURLSession` -> `NsUrlSessionSys`). The `Sys` suffix keeps the
 /// service distinct from the marker struct in the same namespace.
+/// The stem is always derived from the CLASS name via
+/// `blood_marker_name`, never from the registered marker: classes
+/// whose marker is the shared `objc.AnyObj` (`NSObject`, `Object`,
+/// `NSCoding`, `NSSecureCoding`, `NSItemProviderReading/Writing`,
+/// `NSPasteboardReading/Writing`) would otherwise all collide as
+/// `AnyObjSys`. Python `svc_stem` parity (round13 item 4 — emit
+/// already had the class-derived form; wbtest pins it).
 fn blood_service_name(class_name : String) -> String {
   "\{blood_marker_name(class_name)}Sys"
 }

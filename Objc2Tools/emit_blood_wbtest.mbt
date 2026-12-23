@@ -508,6 +508,38 @@ test "blood round12 names: service names + R2 op prefix strip" {
 }
 
 ///|
+test "blood round13 names: AnyObj-mapped service stems class-derived (item 4)" {
+  // Classes whose marker is the shared objc.AnyObj stem from the
+  // CLASS name (Python svc_stem parity), never `AnyObjSys` — the
+  // shared stem would collide across all of them. Emit already had
+  // this form (blood_marker_name over the class name); pinned here.
+  inspect(blood_service_name("NSObject"), content="NsObjectSys")
+  inspect(blood_service_name("Object"), content="ObjectSys")
+  inspect(blood_service_name("AnyObject"), content="AnyObjectSys")
+  inspect(blood_service_name("NSCoding"), content="NsCodingSys")
+  inspect(blood_service_name("NSSecureCoding"), content="NsSecureCodingSys")
+  inspect(
+    blood_service_name("NSItemProviderReading"),
+    content="NsItemProviderReadingSys",
+  )
+  inspect(
+    blood_service_name("NSItemProviderWriting"),
+    content="NsItemProviderWritingSys",
+  )
+  inspect(
+    blood_service_name("NSPasteboardReading"),
+    content="NsPasteboardReadingSys",
+  )
+  inspect(
+    blood_service_name("NSPasteboardWriting"),
+    content="NsPasteboardWritingSys",
+  )
+  inspect(blood_service_name("NSObject") == "AnyObjSys", content="false")
+  inspect(blood_bridge_service_name("NSObject"), content="NsObjectSysBridge")
+  inspect(blood_bridge_service_name("NSCoding"), content="NsCodingSysBridge")
+}
+
+///|
 test "blood const screaming: word splits incl. NS prefix (round12 R5)" {
   inspect(
     blood_const_screaming("NSUTF8StringEncoding"),
