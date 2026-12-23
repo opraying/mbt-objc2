@@ -25,8 +25,16 @@
 ///   inherited raises, non-trailing error slots, uncrossable ctx
 ///   params/returns, and missing same-package
 ///   `GenNSString`/`GenNSError` SKIP with precise reasons (never guess
-///   a selector). Non-error `T **` outs SKIP (`out-param needs C
-///   bridge`, §4.6).
+///   a selector). Non-raise out shapes (`id *`, struct-by-value outs,
+///   double outs) emit a C pack bridge into `bridge_out.m` (Python
+///   `emit_pack_bridge` parity, §4.6): primary return is the C return
+///   word, out lanes ride one `@repr(C)` out struct crossed by `mut`,
+///   and the Blood wrapper folds lanes into a tuple (`Option<Id<T>>`
+///   for object lanes, rotated last when an `Option<Id>` primary would
+///   otherwise lead). IR arg order IS selector order (colon-count
+///   checked), so placement is certain; unsupported lane/param shapes
+///   SKIP precisely. Raise+`id *` combos stay skiplisted (Python
+///   parity); raise+scalar-ref crosses via the trampoline ctx above.
 /// - `FnIr` C functions SKIP (M2, §4.10); pseudo-fns (`@sym:` etc.) SKIP.
 /// - Enums/bitflags collapse to scalars (§4.5), except groups named in
 ///   `BloodOptions.enum_wrappers` (seeded: `NSStringEncoding`, mirroring
@@ -43,7 +51,8 @@
 /// Bump when Blood emitter output shape changes. Independent of
 /// `EMIT_SCHEMA` (emit_stamp.mbt) so Blood tweaks never bust MoonBit
 /// stamps, and vice versa. Folded into `<Pkg>.blood-stamp` files only.
-pub const BLOOD_SCHEMA : String = "blood2"
+/// blood3: pack-bridge (`bridge_out.m`) emission for out-param shapes.
+pub const BLOOD_SCHEMA : String = "blood3"
 
 ///|
 #derive(Eq)
@@ -52,6 +61,10 @@ pub struct EmittedBlood {
   manifest : String
   coverage : String
   skips : Array[String]
+  /// `bridge_out.m` C pack bridges (empty when no bridge emitted);
+  /// written beside `gen.blood` by the `--blood-out` sibling pass and
+  /// linked via the manifest `macos: Link` `c_sources`.
+  bridge_out : String
 }
 
 ///|
@@ -138,6 +151,27 @@ struct BloodState {
   /// inherited methods onto subclasses, so own-vs-inherited for the
   /// raise skiplist must be judged against the raw IR.
   own_methods : Map[String, Bool]
+  /// Protocol class names in this IR (`is_protocol_ir`): bridge C code
+  /// casts receivers/out locals to `id<P>` for these (not class types).
+  protocols : Map[String, Bool]
+  /// Pack-bridge outputs (Python `emit_pack_bridge` parity): Blood out
+  /// structs + C typedefs/fns deduped by defining-class symbol, extern
+  /// ops per receiving class, and top-level wrapper functions.
+  bridge_structs_blood : Array[String]
+  bridge_c_structs : Array[String]
+  bridge_c_fns : Array[String]
+  bridge_wrappers : Array[String]
+  bridge_svc_order : Array[String]
+  bridge_svc_ops : Map[String, Array[String]]
+  /// C symbols already emitted (defining-class dedupe) and their shape
+  /// signatures (inherited re-emissions must match the defining shape).
+  bridge_seen : Map[String, Bool]
+  bridge_shapes : Map[String, String]
+  mut bridge_needed : Bool
+  mut need_bits_f64 : Bool
+  mut need_f64_bits : Bool
+  mut need_bits_f32 : Bool
+  mut need_f32_bits : Bool
 }
 
 ///|
@@ -157,6 +191,20 @@ fn blood_state_new() -> BloodState {
     has_string_error: false,
     alloc_classes: Map([]),
     own_methods: Map([]),
+    protocols: Map([]),
+    bridge_structs_blood: [],
+    bridge_c_structs: [],
+    bridge_c_fns: [],
+    bridge_wrappers: [],
+    bridge_svc_order: [],
+    bridge_svc_ops: Map([]),
+    bridge_seen: Map([]),
+    bridge_shapes: Map([]),
+    bridge_needed: false,
+    need_bits_f64: false,
+    need_f64_bits: false,
+    need_bits_f32: false,
+    need_f32_bits: false,
   }
 }
 
@@ -1792,6 +1840,1095 @@ fn blood_emit_raise_method(
 }
 
 ///|
+/// One pack-bridge out lane (Python `emit_pack_bridge` lane plan):
+/// an object out (`Option<Id<T>>` element), a scalar/wrapper out, or an
+/// `NSRange` out (two u64 words). `wkind` is the `blood_word_to_scalar`
+/// kind (`wrapper:<bt>` or the scalar Blood type itself).
+struct BloodBridgeLane {
+  kind : String
+  bt : String
+  wkind : String
+  marker : String
+  ctype : String
+  is_protocol : Bool
+}
+
+///|
+/// One normal (in) bridge param crossed as u64 word(s): `kind` is a
+/// `blood_ctx_kind` result, `"range"` for an `NsRange` param (words
+/// `<pname>_location`/`<pname>_length`), else the single word `<pname>`.
+struct BloodBridgeParam {
+  pname : String
+  bt : String
+  kind : String
+  words : Array[String]
+  ctype : String
+}
+
+///|
+/// Defensive `@<Module>.` prefix strip on a pointee spelling (Python
+/// `strip_mod_prefix`). IR spellings from clang do not carry the
+/// prefix (that is a MoonBit-codegen qualification); stripping here
+/// keeps bridge classification honest if one ever appears.
+fn blood_strip_mod_prefix(s : String) -> String {
+  if !s.has_prefix("@") {
+    return s
+  }
+  let chars = s.to_array()
+  let mut i = 1
+  while i < chars.length() {
+    let c = chars[i]
+    if c == '.' {
+      return s[i + 1:].to_owned()
+    }
+    if !(('A' <= c && c <= 'Z') ||
+      ('a' <= c && c <= 'z') ||
+      ('0' <= c && c <= '9') ||
+      c == '_') {
+      return s
+    }
+    i = i + 1
+  }
+  s
+}
+
+///|
+/// Buffer-spelling predicate mirroring `blood_ptr_type` (phase-1 `@ptr`
+/// forms stay plain ops; inside a bridge they are unsupported params).
+fn blood_is_buffer_spelling(clean : String) -> Bool {
+  clean.contains("unichar") ||
+  clean.contains("unsigned char") ||
+  clean.contains("uint8_t") ||
+  clean.contains("UInt8") ||
+  clean == "char *" ||
+  clean == "const char *"
+}
+
+///|
+/// Buffer-shaped scalar/struct out lane (never a single slot): the
+/// method carries a by-value count/size sibling AND this arg's name is
+/// a buffer word or plural (`emit_inout` neighbour heuristic,
+/// restricted to lanes). Without a count sibling the name alone does
+/// not convict (`updatedRange` stays a lane). Conservative: skipping
+/// beats fabricating a one-word slot for a caller buffer.
+fn blood_looks_like_bridge_buffer(args : Array[ArgIr], i : Int32) -> Bool {
+  let mut has_count = false
+  for a in args {
+    if is_by_value_int(a) && is_count_word(a.name.to_lower()) {
+      has_count = true
+    }
+  }
+  if !has_count {
+    return false
+  }
+  let lower = args[i].name.to_lower()
+  if is_count_name(lower) {
+    return false
+  }
+  for
+    w in [
+      "buf", "data", "bytes", "array", "list", "values", "samples", "points", "table",
+      "elements", "items", "vector", "matrix", "component", "pixel", "glyph", "rect",
+      "color", "string", "chars", "characters", "advances", "positions", "offsets",
+      "indices", "ranges", "lengths", "ptr", "str",
+    ] {
+    if lower.contains(w) {
+      return true
+    }
+  }
+  lower.length() > 2 &&
+  lower.has_suffix("s") &&
+  !lower.has_suffix("ss") &&
+  !lower.has_suffix("us") &&
+  !lower.has_suffix("is") &&
+  !lower.has_suffix("status")
+}
+
+///|
+/// Non-`const` struct-pointer arg (`^{...}`): an out lane in IR terms
+/// (placement = arg order). `const` struct pointers are inputs and do
+/// not trigger a bridge on their own.
+fn blood_is_struct_out_arg(a : ArgIr) -> Bool {
+  encode_key(a.ty.encode).has_prefix("^{") &&
+  !a.ty.encode.has_prefix("r^") &&
+  !is_const_spelling(a.ty.spelling)
+}
+
+///|
+/// Bridge candidacy from IR facts alone: a non-error `id *` out, a
+/// struct out, or a double-pointer out — shapes a plain `@objc` op
+/// cannot carry. `^?` IMP/block-pointer args exclude candidacy so
+/// those methods keep the plain-path `unsupported encode ^?` bucket.
+fn blood_is_bridge_candidate(meth : MethodIr) -> Bool {
+  for a in meth.args {
+    if encode_key(a.ty.encode).has_prefix("^?") {
+      return false
+    }
+  }
+  for a in meth.args {
+    if is_id_out_arg(a) ||
+      blood_is_struct_out_arg(a) ||
+      encode_key(a.ty.encode).has_prefix("^^") {
+      return true
+    }
+  }
+  false
+}
+
+///|
+/// C type name for a scalar bridge word/lane/local from its encode
+/// letter (Python `c_scalar_type` token table, encode-driven here;
+/// typedef names like `NSCalendarUnit` widen to `NSUInteger` — same
+/// ABI word, spelling delta documented in FINDINGS).
+fn blood_c_scalar_type(k : String, bt : String) -> String {
+  if bt == "bool" {
+    return "BOOL"
+  }
+  match k {
+    "Q" | "L" => "NSUInteger"
+    "q" | "l" => "NSInteger"
+    "I" => "uint32_t"
+    "i" => "int32_t"
+    "S" => "uint16_t"
+    "s" => "int16_t"
+    "d" => "double"
+    "f" => "float"
+    _ => "uint64_t"
+  }
+}
+
+///|
+/// Struct base name from a `{Name=...}`/`{Name}` encode (leading `_`
+/// kept; caller strips it for the `NSRange` test).
+fn blood_struct_base_name(pk : String) -> String {
+  if !pk.has_prefix("{") {
+    return pk
+  }
+  let inner = pk[1:].to_owned()
+  match inner.split_once("=") {
+    Some((n, _)) => n.to_owned()
+    None =>
+      match inner.split_once("}") {
+        Some((n, _)) => n.to_owned()
+        None => inner
+      }
+  }
+}
+
+///|
+/// Object marker inside a Retained/Id (optionally `Option<...>`)
+/// primary type; `None` for non-object primaries.
+fn blood_optid_marker(bt : String) -> String? {
+  if bt.has_prefix("Option<objc.Retained<") && bt.has_suffix(">>") {
+    return Some(bt["Option<objc.Retained<".length():bt.length() - 2].to_owned())
+  }
+  if bt.has_prefix("Option<objc.Id<") && bt.has_suffix(">>") {
+    return Some(bt["Option<objc.Id<".length():bt.length() - 2].to_owned())
+  }
+  if bt.has_prefix("objc.Retained<") && bt.has_suffix(">") {
+    return Some(bt["objc.Retained<".length():bt.length() - 1].to_owned())
+  }
+  if bt.has_prefix("objc.Id<") && bt.has_suffix(">") {
+    return Some(bt["objc.Id<".length():bt.length() - 1].to_owned())
+  }
+  None
+}
+
+///|
+/// Python `pascal_case(opname) + "Out"` (segment-initial capitals,
+/// rest unchanged — `nsstring_...` -> `Nsstring...Out`).
+fn blood_bridge_struct_name(opname : String) -> String {
+  let buf = StringBuilder()
+  for piece in opname.split("_") {
+    if piece.is_empty() {
+      continue
+    }
+    let chars = piece.to_array()
+    buf.write_char(chars[0].to_ascii_uppercase())
+    if chars.length() > 1 {
+      buf.write_string(piece[1:].to_owned())
+    }
+  }
+  buf.write_string("Out")
+  let mut s = buf.to_string()
+  if s.length() > 120 {
+    s = "\{s[:110]}_\{s.length()}"
+  }
+  s
+}
+
+///|
+/// Word expr for an `Option<Id<T>>` bridge param (Python proven form:
+/// `move` scrutinee + `forget` of the borrowed id; the raise ctx form
+/// in `blood_ctx_word_expr` borrows instead — bridges use this one).
+fn blood_bridge_optid_word(pname : String, kind : String) -> String {
+  let m = blood_kind_inner(kind)
+  "match move \{pname} { .Some(id) => { let r = objc.Id.raw_value<\{m}>(id); objc.Id.forget<\{m}>(move id); r }, .None => 0u64 }"
+}
+
+///|
+/// Pack bridge for one non-raise out-shaped method (Python
+/// `emit_pack_bridge` port to IR facts). Placement is certain: IR arg
+/// order is selector order (colon-count checked below), so lanes land
+/// in selector slots by construction — no `.m` pack-body validation is
+/// needed or guessed. The C function is deduped by defining class
+/// (Python emits one per receiving subclass; the send dispatches on
+/// the object, so the defining-class cast is honest for subclasses).
+/// Every unsupported shape SKIPs with a precise `bridge:` reason.
+fn blood_emit_bridge_method(
+  state : BloodState,
+  emit_cls : String,
+  def_cls : String,
+  meth : MethodIr,
+  names : Map[String, Bool],
+  root : String?,
+  opts : BloodOptions,
+  used_ops : Map[String, Bool],
+) -> Unit {
+  let selector = meth.selector
+  if blood_colon_count(selector) != meth.args.length() ||
+    selector.contains("::") {
+    blood_skip(
+      state, emit_cls, selector, "bridge: selector unconfirmed (colon count != arg count)",
+    )
+    return ()
+  }
+  let lanes : Array[BloodBridgeLane] = []
+  let params : Array[BloodBridgeParam] = []
+  let send_exprs : Array[String] = []
+  let used_params : Map[String, Bool] = Map([])
+  let mut ai = 0
+  for a in meth.args {
+    let pname = blood_param_name(a.name, ai, used_params)
+    let k = encode_key(a.ty.encode)
+    if is_id_out_arg(a) {
+      let pointee = out_pointee_ty(a.ty)
+      let sp = blood_strip_mod_prefix(pointee.spelling)
+      let named_ty : TypeIr = { spelling: sp, encode: "@", nullability: None, }
+      let (marker, ctype, is_proto) = match
+        named_objc_class(named_ty, emit_cls, names, root) {
+        Some(n) => (blood_marker(state, n), n, state.protocols.contains(n))
+        None => ("objc.AnyObj", "id", false)
+      }
+      lanes.push({
+        kind: "obj",
+        bt: "",
+        wkind: "",
+        marker,
+        ctype,
+        is_protocol: is_proto,
+      })
+      send_exprs.push("&o\{lanes.length() - 1}_local")
+    } else if k.has_prefix("^^") {
+      blood_skip(
+        state,
+        emit_cls,
+        selector,
+        "bridge: unmapped out param \{a.ty.spelling}",
+      )
+      return ()
+    } else if k.has_prefix("^{") {
+      if a.ty.encode.has_prefix("r^") || is_const_spelling(a.ty.spelling) {
+        blood_skip(
+          state,
+          emit_cls,
+          selector,
+          "bridge: unsupported param \{a.ty.spelling} (const struct pointer; phase-2)",
+        )
+        return ()
+      }
+      if blood_looks_like_bridge_buffer(meth.args, ai) {
+        blood_skip(
+          state,
+          emit_cls,
+          selector,
+          "bridge: unsupported param \{a.ty.spelling} (buffer; phase-2)",
+        )
+        return ()
+      }
+      let sname = blood_struct_base_name(k[1:].to_owned())
+      let base = if sname.has_prefix("_") {
+        sname[1:].to_owned()
+      } else {
+        sname
+      }
+      if base != "NSRange" {
+        blood_skip(
+          state,
+          emit_cls,
+          selector,
+          "bridge: tuple lane \{a.ty.spelling} unsupported (phase-2)",
+        )
+        return ()
+      }
+      match blood_struct_type(state, "NSRange", "{_NSRange=QQ}") {
+        Ok(_) => ()
+        Err(_) => ()
+      }
+      lanes.push({
+        kind: "range",
+        bt: "NsRange",
+        wkind: "",
+        marker: "",
+        ctype: "NSRange",
+        is_protocol: false,
+      })
+      send_exprs.push("&o\{lanes.length() - 1}_local")
+    } else if k.has_prefix("^") {
+      if k == "^@" {
+        blood_skip(
+          state,
+          emit_cls,
+          selector,
+          "bridge: unsupported out buffer param \{a.name} (id* buffer; phase-2)",
+        )
+        return ()
+      }
+      let pk = k[1:].to_owned()
+      let pkey = encode_key(pk)
+      if pkey == "v" {
+        blood_skip(
+          state,
+          emit_cls,
+          selector,
+          "bridge: unsupported param \{a.ty.spelling} (void*; phase-2)",
+        )
+        return ()
+      }
+      if pkey.has_prefix("@?") ||
+        pkey == "?" ||
+        pkey.has_prefix("(") ||
+        pkey.has_prefix("[") ||
+        pkey.has_prefix("{") {
+        blood_skip(
+          state,
+          emit_cls,
+          selector,
+          "bridge: unmapped out param \{a.ty.spelling}",
+        )
+        return ()
+      }
+      if blood_is_buffer_spelling(clean_objc_spelling(a.ty.spelling)) {
+        blood_skip(
+          state,
+          emit_cls,
+          selector,
+          "bridge: unsupported param \{a.ty.spelling} (buffer; phase-2)",
+        )
+        return ()
+      }
+      if a.ty.encode.has_prefix("r^") || is_const_spelling(a.ty.spelling) {
+        blood_skip(
+          state,
+          emit_cls,
+          selector,
+          "bridge: unsupported param \{a.ty.spelling} (const pointer; phase-2)",
+        )
+        return ()
+      }
+      if blood_looks_like_bridge_buffer(meth.args, ai) {
+        blood_skip(
+          state,
+          emit_cls,
+          selector,
+          "bridge: unsupported param \{a.ty.spelling} (buffer; phase-2)",
+        )
+        return ()
+      }
+      let pointee_sp = blood_strip_mod_prefix(out_pointee_ty(a.ty).spelling)
+      let pointee_clean = clean_objc_spelling(pointee_sp)
+      let mut lane_bt = ""
+      let mut lane_wkind = ""
+      if opts.enum_wrappers.contains(pointee_clean) {
+        state.wrappers_used.set(pointee_clean, true)
+        lane_bt = pointee_clean
+        lane_wkind = "wrapper:\{pointee_clean}"
+      } else {
+        match blood_scalar_by_encode(pkey, pointee_sp) {
+          Err(_) => {
+            blood_skip(
+              state,
+              emit_cls,
+              selector,
+              "bridge: unmapped out param \{a.ty.spelling}",
+            )
+            return ()
+          }
+          Ok(s) => {
+            lane_bt = s
+            lane_wkind = s
+          }
+        }
+      }
+      lanes.push({
+        kind: "scalar",
+        bt: lane_bt,
+        wkind: lane_wkind,
+        marker: "",
+        ctype: blood_c_scalar_type(pkey, lane_bt),
+        is_protocol: false,
+      })
+      send_exprs.push("&o\{lanes.length() - 1}_local")
+    } else {
+      match
+        blood_type(
+          state,
+          a.ty,
+          Param,
+          emit_cls,
+          names,
+          root,
+          opts,
+          emit_cls,
+          selector,
+          Other,
+        ) {
+        Err(e) => {
+          blood_skip(state, emit_cls, selector, e)
+          return ()
+        }
+        Ok((binder, bt)) =>
+          if bt == "NsRange" {
+            params.push({
+              pname,
+              bt,
+              kind: "range",
+              words: ["\{pname}_location", "\{pname}_length"],
+              ctype: "NSRange",
+            })
+            send_exprs.push("a_\{pname}")
+          } else if binder == "@ptr " {
+            blood_skip(
+              state,
+              emit_cls,
+              selector,
+              "bridge: unsupported param \{a.ty.spelling} (buffer; phase-2)",
+            )
+            return ()
+          } else if bt.has_prefix("objc.ObjcBlock<") {
+            blood_skip(
+              state,
+              emit_cls,
+              selector,
+              "bridge: unsupported param \{a.ty.spelling} (block; phase-2)",
+            )
+            return ()
+          } else if bt == "std.ffi.CStr" || bt == "Option<std.ffi.CStr>" {
+            blood_skip(
+              state,
+              emit_cls,
+              selector,
+              "bridge: unsupported param \{a.ty.spelling} (CStr; phase-2)",
+            )
+            return ()
+          } else if bt.has_prefix("std.ffi.Ptr") ||
+            bt.has_prefix("Option<std.ffi.Ptr") {
+            blood_skip(
+              state,
+              emit_cls,
+              selector,
+              "bridge: unsupported param \{a.ty.spelling} (raw pointer; phase-2)",
+            )
+            return ()
+          } else if binder == "move " {
+            blood_skip(
+              state,
+              emit_cls,
+              selector,
+              "bridge: unsupported param \{a.ty.spelling} (struct by value; phase-2)",
+            )
+            return ()
+          } else if binder == "mut " {
+            blood_skip(
+              state,
+              emit_cls,
+              selector,
+              "bridge: unsupported param \{a.ty.spelling} (mut; phase-2)",
+            )
+            return ()
+          } else {
+            match blood_ctx_kind(opts, bt) {
+              None => {
+                blood_skip(
+                  state,
+                  emit_cls,
+                  selector,
+                  "bridge: unsupported param \{a.ty.spelling} (blood type \{bt})",
+                )
+                return ()
+              }
+              Some(kind) => {
+                let ctype = if kind.has_prefix("id:") ||
+                  kind.has_prefix("optid:") {
+                  "id"
+                } else if kind == "cls" {
+                  "Class"
+                } else if kind == "sel" {
+                  "SEL"
+                } else if kind.has_prefix("wrapper:") {
+                  bt
+                } else if bt == "bool" {
+                  "BOOL"
+                } else if bt == "f64" {
+                  "double"
+                } else if bt == "f32" {
+                  "float"
+                } else {
+                  blood_c_scalar_type(k, bt)
+                }
+                params.push({ pname, bt, kind, words: [pname], ctype, })
+                send_exprs.push("a_\{pname}")
+              }
+            }
+          }
+      }
+    }
+    ai = ai + 1
+  }
+  // Primary return (C return word). Object primaries degrade to
+  // `Option<Id<T>>` (plain send is +0; Python parity).
+  let family = retain_family(selector)
+  let ret_base = match meth.return_ty.encode.split_once("\t") {
+    Some((b, _)) => b.to_owned()
+    None => meth.return_ty.encode
+  }
+  let ret_k = encode_key(ret_base)
+  let mut primary_kind = "unit"
+  let mut primary_bt = ""
+  let mut primary_marker = ""
+  let mut primary_wkind = ""
+  let mut primary_ctype = ""
+  if ret_k == "v" {
+    primary_kind = "unit"
+  } else if ret_k.has_prefix("{") {
+    blood_skip(
+      state, emit_cls, selector, "bridge: record primary return cannot cross as one word",
+    )
+    return ()
+  } else {
+    match
+      blood_type(
+        state,
+        meth.return_ty,
+        Return,
+        emit_cls,
+        names,
+        root,
+        opts,
+        emit_cls,
+        selector,
+        family,
+      ) {
+      Err(e) => {
+        blood_skip(state, emit_cls, selector, e)
+        return ()
+      }
+      Ok((_, bt)) =>
+        if bt == "()" {
+          primary_kind = "unit"
+        } else if blood_optid_marker(bt) is Some(m) {
+          primary_kind = "optid"
+          primary_bt = bt
+          primary_marker = m
+          primary_ctype = "id"
+        } else if bt == "std.ffi.CStr" ||
+          bt == "std.ffi.Ptr<u8>" ||
+          bt.has_prefix("Option<std.ffi.") {
+          blood_skip(
+            state,
+            emit_cls,
+            selector,
+            "bridge: primary return \{bt} unsupported (phase-2)",
+          )
+          return ()
+        } else if bt.has_prefix("objc.ObjcBlock<") {
+          blood_skip(
+            state, emit_cls, selector, "bridge: primary return block unsupported (phase-2)",
+          )
+          return ()
+        } else if bt.has_prefix("Option<") {
+          blood_skip(
+            state,
+            emit_cls,
+            selector,
+            "bridge: primary return \{bt} unsupported (phase-2)",
+          )
+          return ()
+        } else {
+          match blood_ctx_kind(opts, bt) {
+            None => {
+              blood_skip(
+                state,
+                emit_cls,
+                selector,
+                "bridge: primary return uncrossable type \{bt}",
+              )
+              return ()
+            }
+            Some(kind) => {
+              primary_kind = "scalar"
+              primary_bt = bt
+              primary_wkind = kind
+              primary_ctype = if kind.has_prefix("wrapper:") {
+                bt
+              } else if bt == "bool" {
+                "BOOL"
+              } else {
+                blood_c_scalar_type(ret_k, bt)
+              }
+            }
+          }
+        }
+    }
+  }
+  // Return components in selector order (IR-native; Python grafts
+  // param-outs before tuple extras — documented delta, no MoonBit
+  // tuple order exists in IR). An `Option<Id>` primary rotates last
+  // (tuple-type parser limitation, probed in Python).
+  let comp_types : Array[String] = []
+  let comp_exprs : Array[String] = []
+  if primary_kind == "scalar" {
+    comp_types.push(primary_bt)
+    comp_exprs.push(
+      blood_word_to_scalar("primary_raw", primary_bt, primary_wkind),
+    )
+  } else if primary_kind == "optid" {
+    comp_types.push("Option<objc.Id<\{primary_marker}>>")
+    comp_exprs.push(
+      "if primary_raw == 0u64 { Option.None } else { Option.Some(objc.Id.from_raw_unchecked<\{primary_marker}>(primary_raw)) }",
+    )
+  }
+  let mut li = 0
+  for lane in lanes {
+    if lane.kind == "obj" {
+      comp_types.push("Option<objc.Id<\{lane.marker}>>")
+      comp_exprs.push(
+        "if out.o\{li}_raw == 0u64 { Option.None } else { Option.Some(objc.Id.from_raw_unchecked<\{lane.marker}>(out.o\{li}_raw)) }",
+      )
+    } else if lane.kind == "range" {
+      comp_types.push("NsRange")
+      comp_exprs.push(
+        "NsRange { location: out.o\{li}_location, length: out.o\{li}_length }",
+      )
+    } else {
+      comp_types.push(lane.bt)
+      comp_exprs.push(blood_word_to_scalar("out.o\{li}", lane.bt, lane.wkind))
+    }
+    li = li + 1
+  }
+  if comp_types.length() == 0 {
+    blood_skip(state, emit_cls, selector, "bridge: no return lanes")
+    return ()
+  }
+  let mut rotate = false
+  if comp_types.length() > 1 && comp_types[0].has_prefix("Option<objc.Id<") {
+    if primary_kind == "unit" {
+      blood_skip(
+        state, emit_cls, selector, "tuple first element Option<Id<>>: tuple-type parser limitation (probed)",
+      )
+      return ()
+    }
+    rotate = true
+  }
+  let fin_types : Array[String] = []
+  let fin_exprs : Array[String] = []
+  let mut ci = if rotate { 1 } else { 0 }
+  while ci < comp_types.length() {
+    fin_types.push(comp_types[ci])
+    fin_exprs.push(comp_exprs[ci])
+    ci = ci + 1
+  }
+  if rotate {
+    fin_types.push(comp_types[0])
+    fin_exprs.push(comp_exprs[0])
+    if fin_types[0].has_prefix("Option<objc.Id<") {
+      blood_skip(
+        state, emit_cls, selector, "tuple first element Option<Id<>>: tuple-type parser limitation (probed)",
+      )
+      return ()
+    }
+  }
+  // Shape signature guards the defining-class C dedupe: an inherited
+  // re-emission must classify identically or it skips honestly.
+  let sig_parts : Array[String] = []
+  sig_parts.push("\{primary_kind}:\{primary_bt}:\{primary_marker}")
+  for lane in lanes {
+    sig_parts.push("\{lane.kind}:\{lane.bt}:\{lane.wkind}:\{lane.marker}")
+  }
+  for p in params {
+    sig_parts.push("\{p.kind}:\{p.bt}:\{p.pname}:\{p.words.join(",")}")
+  }
+  let sig = sig_parts.join("|")
+  let defop = blood_raise_op_base(def_cls, def_cls, selector, opts, false)
+  let symbol = "blood_\{opts.package_name}_\{defop}_bridge"
+  match state.bridge_shapes.get(symbol) {
+    Some(prev) =>
+      if prev != sig {
+        blood_skip(
+          state, emit_cls, selector, "bridge: inherited shape differs from defining bridge (phase-2)",
+        )
+        return ()
+      }
+    None => state.bridge_shapes.set(symbol, sig)
+  }
+  let mut opname = blood_raise_op_base(emit_cls, def_cls, selector, opts, false)
+  while used_ops.contains(opname) {
+    opname = "\{opname}_2"
+  }
+  used_ops.set(opname, true)
+  let struct_name = blood_bridge_struct_name(defop)
+  let svc = "Gen\{emit_cls}Bridge"
+  // --- C typedef + Blood struct + C fn (once per defining symbol) ---
+  if !state.bridge_seen.contains(symbol) {
+    state.bridge_seen.set(symbol, true)
+    let c_fields : Array[String] = []
+    let b_fields : Array[String] = []
+    let zero_lines : Array[String] = []
+    let mut zi = 0
+    for lane in lanes {
+      if lane.kind == "obj" {
+        c_fields.push("  void *o\{zi}_raw;")
+        b_fields.push("    pub o\{zi}_raw: u64")
+        zero_lines.push("  out->o\{zi}_raw = NULL;")
+      } else if lane.kind == "range" {
+        c_fields.push("  uint64_t o\{zi}_location;")
+        c_fields.push("  uint64_t o\{zi}_length;")
+        b_fields.push("    pub o\{zi}_location: u64")
+        b_fields.push("    pub o\{zi}_length: u64")
+        zero_lines.push("  out->o\{zi}_location = 0;")
+        zero_lines.push("  out->o\{zi}_length = 0;")
+      } else {
+        c_fields.push("  uint64_t o\{zi};")
+        b_fields.push("    pub o\{zi}: u64")
+        zero_lines.push("  out->o\{zi} = 0;")
+      }
+      zi = zi + 1
+    }
+    state.bridge_c_structs.push(
+      "typedef struct {\n\{c_fields.join("\n")}\n} Blood\{struct_name};",
+    )
+    state.bridge_structs_blood.push(
+      "@derive(Copy)\n@repr(C)\npub struct \{struct_name} {\n\{b_fields.join("\n")}\n}\n\n",
+    )
+    let c_params : Array[String] = []
+    if !meth.class_method {
+      c_params.push("void *obj")
+    }
+    for p in params {
+      for w in p.words {
+        if p.kind.has_prefix("id:") ||
+          p.kind.has_prefix("optid:") ||
+          p.kind == "cls" {
+          c_params.push("void *\{w}")
+        } else {
+          c_params.push("uint64_t \{w}")
+        }
+      }
+    }
+    c_params.push("Blood\{struct_name} *out")
+    let raw_segs : Array[String] = []
+    for pc in selector.split(":") {
+      raw_segs.push(pc.to_owned())
+    }
+    let mut seg_n = raw_segs.length()
+    while seg_n > 0 && raw_segs[seg_n - 1].is_empty() {
+      seg_n = seg_n - 1
+    }
+    if seg_n != send_exprs.length() {
+      blood_skip(
+        state, emit_cls, selector, "bridge: selector unconfirmed (colon count != arg count)",
+      )
+      return ()
+    }
+    let send_parts : Array[String] = []
+    let mut si = 0
+    while si < seg_n {
+      send_parts.push("\{raw_segs[si]}:\{send_exprs[si]}")
+      si = si + 1
+    }
+    let recv = if meth.class_method {
+      "[\{def_cls} "
+    } else if state.protocols.contains(def_cls) {
+      "[(id<\{def_cls}>)obj "
+    } else {
+      "[(\{def_cls} *)obj "
+    }
+    let send_expr = recv + send_parts.join(" ") + "]"
+    let body_lines : Array[String] = []
+    body_lines.push("uint64_t \{symbol}(\{c_params.join(", ")}) {")
+    for zl in zero_lines {
+      body_lines.push(zl)
+    }
+    body_lines.push("  @try {")
+    for p in params {
+      if p.kind == "range" {
+        body_lines.push(
+          "    NSRange a_\{p.pname} = NSMakeRange((NSUInteger)\{p.words[0]}, (NSUInteger)\{p.words[1]});",
+        )
+      } else if p.kind.has_prefix("id:") || p.kind.has_prefix("optid:") {
+        body_lines.push("    id a_\{p.pname} = (id)\{p.words[0]};")
+      } else if p.kind == "cls" {
+        body_lines.push(
+          "    Class a_\{p.pname} = (Class)(uintptr_t)\{p.words[0]};",
+        )
+      } else if p.kind == "sel" {
+        body_lines.push("    SEL a_\{p.pname} = (SEL)(uintptr_t)\{p.words[0]};")
+      } else if p.bt == "bool" {
+        body_lines.push("    BOOL a_\{p.pname} = (BOOL)(\{p.words[0]} != 0);")
+      } else if p.bt == "f64" {
+        state.need_bits_f64 = true
+        body_lines.push(
+          "    double a_\{p.pname} = blood_bits_f64(\{p.words[0]});",
+        )
+      } else if p.bt == "f32" {
+        state.need_bits_f32 = true
+        body_lines.push(
+          "    float a_\{p.pname} = blood_bits_f32(\{p.words[0]});",
+        )
+      } else {
+        body_lines.push(
+          "    \{p.ctype} a_\{p.pname} = (\{p.ctype})\{p.words[0]};",
+        )
+      }
+    }
+    let mut oi = 0
+    for lane in lanes {
+      if lane.kind == "obj" {
+        if lane.is_protocol {
+          body_lines.push("    id<\{lane.ctype}> o\{oi}_local = nil;")
+        } else if lane.ctype == "id" {
+          body_lines.push("    id o\{oi}_local = nil;")
+        } else {
+          body_lines.push("    \{lane.ctype} *o\{oi}_local = nil;")
+        }
+      } else if lane.kind == "range" {
+        body_lines.push("    NSRange o\{oi}_local = NSMakeRange(0, 0);")
+      } else if lane.bt == "bool" {
+        body_lines.push("    BOOL o\{oi}_local = NO;")
+      } else if lane.bt == "f64" {
+        body_lines.push("    double o\{oi}_local = 0.0;")
+      } else if lane.bt == "f32" {
+        body_lines.push("    float o\{oi}_local = 0.0f;")
+      } else if lane.wkind.has_prefix("wrapper:") {
+        body_lines.push("    \{lane.bt} o\{oi}_local = 0;")
+      } else if lane.bt == "i64" ||
+        lane.bt == "i32" ||
+        lane.bt == "i16" ||
+        lane.bt == "i8" {
+        body_lines.push("    int64_t o\{oi}_local = 0;")
+      } else {
+        body_lines.push("    uint64_t o\{oi}_local = 0;")
+      }
+      oi = oi + 1
+    }
+    if primary_kind == "unit" {
+      body_lines.push("    (void)\{send_expr};")
+    } else if primary_kind == "optid" {
+      body_lines.push("    id ret_primary = \{send_expr};")
+    } else {
+      body_lines.push("    \{primary_ctype} ret_primary = \{send_expr};")
+    }
+    let mut ai2 = 0
+    for lane in lanes {
+      if lane.kind == "obj" {
+        body_lines.push(
+          "    out->o\{ai2}_raw = (__bridge void *)o\{ai2}_local;",
+        )
+      } else if lane.kind == "range" {
+        body_lines.push(
+          "    out->o\{ai2}_location = (uint64_t)o\{ai2}_local.location;",
+        )
+        body_lines.push(
+          "    out->o\{ai2}_length = (uint64_t)o\{ai2}_local.length;",
+        )
+      } else if lane.bt == "bool" {
+        body_lines.push("    out->o\{ai2} = o\{ai2}_local ? 1u : 0u;")
+      } else if lane.bt == "f64" {
+        state.need_f64_bits = true
+        body_lines.push("    out->o\{ai2} = blood_f64_bits(o\{ai2}_local);")
+      } else if lane.bt == "f32" {
+        state.need_f32_bits = true
+        body_lines.push(
+          "    out->o\{ai2} = (uint64_t)blood_f32_bits(o\{ai2}_local);",
+        )
+      } else {
+        body_lines.push("    out->o\{ai2} = (uint64_t)o\{ai2}_local;")
+      }
+      ai2 = ai2 + 1
+    }
+    if primary_kind == "unit" {
+      body_lines.push("    return 0;")
+    } else if primary_kind == "optid" {
+      body_lines.push(
+        "    return (uint64_t)(uintptr_t)(__bridge void *)ret_primary;",
+      )
+    } else if primary_bt == "bool" {
+      body_lines.push("    return ret_primary ? 1u : 0u;")
+    } else if primary_bt == "f64" {
+      state.need_f64_bits = true
+      body_lines.push("    return blood_f64_bits(ret_primary);")
+    } else if primary_bt == "f32" {
+      state.need_f32_bits = true
+      body_lines.push("    return (uint64_t)blood_f32_bits(ret_primary);")
+    } else {
+      body_lines.push("    return (uint64_t)ret_primary;")
+    }
+    body_lines.push("  } @catch (NSException *exception) {")
+    body_lines.push("    (void)exception;")
+    body_lines.push("    return 0;")
+    body_lines.push("  }")
+    body_lines.push("}")
+    state.bridge_c_fns.push(body_lines.join("\n"))
+  }
+  state.symbols.set(symbol, true)
+  state.bridge_needed = true
+  // --- Blood extern op (per receiving class) ---
+  let extern_params : Array[String] = []
+  let word_exprs : Array[String] = []
+  if !meth.class_method {
+    extern_params.push("obj_raw: u64")
+    let obj_marker = blood_marker(state, emit_cls)
+    word_exprs.push("objc.Id.raw_value<\{obj_marker}>(obj)")
+  }
+  let wparams : Array[String] = []
+  if !meth.class_method {
+    let obj_marker = blood_marker(state, emit_cls)
+    wparams.push("obj: objc.Id<\{obj_marker}>")
+  }
+  for p in params {
+    for w in p.words {
+      extern_params.push("\{w}: u64")
+    }
+    let binder = if p.bt == "NsRange" || p.bt.has_prefix("Option<objc.Id<") {
+      "move "
+    } else {
+      ""
+    }
+    wparams.push("\{binder}\{p.pname}: \{p.bt}")
+    if p.kind == "range" {
+      word_exprs.push("\{p.pname}.location")
+      word_exprs.push("\{p.pname}.length")
+    } else if p.kind.has_prefix("optid:") {
+      word_exprs.push(blood_bridge_optid_word(p.pname, p.kind))
+    } else {
+      word_exprs.push(blood_ctx_word_expr(p.pname, p.bt, p.kind))
+    }
+  }
+  extern_params.push("mut out: \{struct_name}")
+  let svc_ops : Array[String] = match state.bridge_svc_ops.get(emit_cls) {
+    Some(a) => a
+    None => {
+      state.bridge_svc_order.push(emit_cls)
+      []
+    }
+  }
+  svc_ops.push(
+    "    fn \{opname}_bridge(\{extern_params.join(", ")}) -> u64 = \"\{symbol}\";",
+  )
+  state.bridge_svc_ops.set(emit_cls, svc_ops)
+  // --- Blood wrapper ---
+  let zero_fields : Array[String] = []
+  let mut zi2 = 0
+  for lane in lanes {
+    if lane.kind == "obj" {
+      zero_fields.push("o\{zi2}_raw: 0u64")
+    } else if lane.kind == "range" {
+      zero_fields.push("o\{zi2}_location: 0u64")
+      zero_fields.push("o\{zi2}_length: 0u64")
+    } else {
+      zero_fields.push("o\{zi2}: 0u64")
+    }
+    zi2 = zi2 + 1
+  }
+  let (ret_clause, tail) = if fin_types.length() == 1 {
+    (" -> \{fin_types[0]}", fin_exprs[0])
+  } else {
+    let ttypes : Array[String] = []
+    for t in fin_types {
+      ttypes.push(blood_replace_all(t, ">>", "> >"))
+    }
+    (" -> (\{ttypes.join(", ")})", "(\{fin_exprs.join(", ")})")
+  }
+  let call_args : Array[String] = []
+  for e in word_exprs {
+    call_args.push(e)
+  }
+  call_args.push("mut out")
+  let call_line = if primary_kind == "unit" {
+    "    let _ = \{svc}.\{opname}_bridge(\{call_args.join(", ")})"
+  } else {
+    "    let primary_raw = \{svc}.\{opname}_bridge(\{call_args.join(", ")})"
+  }
+  state.bridge_wrappers.push(
+    "pub fn \{opname}(\{wparams.join(", ")})\{ret_clause} needs { \{svc} } {\n    let out = \{struct_name} { \{zero_fields.join(", ")} }\n\{call_line}\n    \{tail}\n}\n\n",
+  )
+  let kind_s = if meth.class_method { "class" } else { "instance" }
+  let status = if def_cls == emit_cls {
+    "emitted-bridge"
+  } else {
+    "emitted-bridge-inherited"
+  }
+  blood_coverage_emit_status(
+    state, emit_cls, opname, selector, kind_s, def_cls, status,
+  )
+}
+
+///|
+/// `bridge_out.m` source text (empty when no bridge was emitted).
+/// Mirrors the Python header/helpers assembly; imports follow the
+/// package framework (Foundation always, plus the unit framework).
+fn blood_bridge_out_source(state : BloodState, blood : BloodOptions) -> String {
+  if !state.bridge_needed {
+    return ""
+  }
+  let buf = StringBuilder()
+  buf.write_string(
+    "// GENERATED by emit_blood (Objc2Tools prototype) — do not edit.\n",
+  )
+  buf.write_string(
+    "// Pack bridges for tuple-return / object-Out methods. MRC (no -fobjc-arc);\n// @try/@catch lanes: on exception out fields stay zeroed, return word 0.\n",
+  )
+  buf.write_string("#import <Foundation/Foundation.h>\n")
+  if blood.framework != "" && blood.framework != "Foundation" {
+    buf.write_string("#import <\{blood.framework}/\{blood.framework}.h>\n")
+  }
+  buf.write_string("#include <stdint.h>\n#include <stddef.h>\n")
+  let helpers : Array[String] = []
+  if state.need_bits_f64 {
+    helpers.push(
+      "static inline double blood_bits_f64(uint64_t w) { union { uint64_t u; double d; } v; v.u = w; return v.d; }",
+    )
+  }
+  if state.need_f64_bits {
+    helpers.push(
+      "static inline uint64_t blood_f64_bits(double d) { union { uint64_t u; double d; } v; v.d = d; return v.u; }",
+    )
+  }
+  if state.need_bits_f32 {
+    helpers.push(
+      "static inline float blood_bits_f32(uint64_t w) { union { uint64_t u; float f; } v; v.u = (uint32_t)w; return v.f; }",
+    )
+  }
+  if state.need_f32_bits {
+    helpers.push(
+      "static inline uint32_t blood_f32_bits(float f) { union { uint64_t u; float f; } v; v.f = f; return (uint32_t)v.u; }",
+    )
+  }
+  for h in helpers {
+    buf.write_string(h)
+    buf.write_string("\n")
+  }
+  if helpers.length() > 0 {
+    buf.write_string("\n")
+  }
+  buf.write_string(state.bridge_c_structs.join("\n\n"))
+  buf.write_string("\n\n")
+  buf.write_string(state.bridge_c_fns.join("\n\n"))
+  buf.write_string("\n")
+  buf.to_string()
+}
+
+///|
 fn blood_emit_method(
   state : BloodState,
   emit_cls : String,
@@ -1817,6 +2954,14 @@ fn blood_emit_method(
       return ()
     }
     None => ()
+  }
+  // Non-raise out shapes route to the pack bridge; the `^?`-excluded
+  // remainder keeps the plain-path skip below (unchanged bucket).
+  if blood_is_bridge_candidate(meth) {
+    blood_emit_bridge_method(
+      state, emit_cls, def_cls, meth, names, root, opts, used_ops,
+    )
+    return ()
   }
   for a in meth.args {
     if is_id_out_arg(a) {
@@ -2125,6 +3270,9 @@ pub fn HeaderIr::emit_blood_with_config(
   let by_name : Map[String, ClassIr] = Map([])
   for c in applied.classes {
     by_name.set(c.name, c)
+    if is_protocol_ir(c, config) {
+      state.protocols.set(c.name, true)
+    }
   }
   let only : Map[String, Bool] = Map([])
   for c in blood.only_classes {
@@ -2272,6 +3420,29 @@ pub fn HeaderIr::emit_blood_with_config(
     buf.write_string(svc)
     buf.write_string("\n")
   }
+  for bstruct in state.bridge_structs_blood {
+    buf.write_string(bstruct)
+  }
+  for bcls in state.bridge_svc_order {
+    buf.write_string("pub extern service Gen\{bcls}Bridge {\n")
+    match state.bridge_svc_ops.get(bcls) {
+      Some(ops) =>
+        for line in ops {
+          buf.write_string(line)
+          buf.write_string("\n")
+        }
+      None => ()
+    }
+    buf.write_string("}\n\n")
+  }
+  if state.bridge_wrappers.length() > 0 {
+    buf.write_string(
+      "/// Pack-bridge wrappers for tuple-return / object-Out methods (`bridge_out.m`).\n",
+    )
+    for wrap in state.bridge_wrappers {
+      buf.write_string(wrap)
+    }
+  }
   if state.raise_wrappers.length() > 0 {
     buf.write_string(
       "/// Guarded trampolines for `raise CocoaError` methods (see gen_blood_objc.py).\n/// Roots using these wrappers must `provide { std.Unsafe }`.\n",
@@ -2314,12 +3485,25 @@ pub fn HeaderIr::emit_blood_with_config(
   for sym in blood_sorted_keys(state.symbols) {
     mbuf.write_string("            \"\{blood_escape(sym)}\",\n")
   }
-  mbuf.write_string("        ]\n    }\n}\n")
+  mbuf.write_string("        ]\n")
+  if state.bridge_needed {
+    let fw_list = if blood.framework.is_empty() ||
+      blood.framework == "Foundation" {
+      "\"Foundation\""
+    } else {
+      "\"\{blood_escape(blood.framework)}\", \"Foundation\""
+    }
+    mbuf.write_string(
+      "        macos: Link {\n            c_sources: [\"bridge_out.m\"]\n            frameworks: [\{fw_list}]\n        }\n",
+    )
+  }
+  mbuf.write_string("    }\n}\n")
   let coverage = "[\n  \{state.coverage.join(",\n  ")}\n]\n"
   Ok({
     blood: buf.to_string(),
     manifest: mbuf.to_string(),
     coverage,
     skips: state.skips,
+    bridge_out: blood_bridge_out_source(state, blood),
   })
 }

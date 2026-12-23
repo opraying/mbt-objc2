@@ -416,8 +416,9 @@ test "blood config: skip drops op, rename changes op name only" {
 ///|
 test "blood schemas: BLOOD_SCHEMA independent of EMIT_SCHEMA" {
   inspect(BLOOD_SCHEMA != EMIT_SCHEMA, content="true")
-  // blood2: raise-trampoline emission shape (blood1 was M0 scaffold).
-  inspect(BLOOD_SCHEMA, content="blood2")
+  // blood3: pack-bridge emission shape (blood2 raise trampolines,
+  // blood1 M0 scaffold).
+  inspect(BLOOD_SCHEMA, content="blood3")
   inspect(
     blood_stamp_path("Foundation"),
     content="_cache/emit-stamps/Foundation.blood-stamp",
@@ -773,5 +774,453 @@ test "blood raise skips: unconfirmed selector, multi-Id, inherited" {
       "nsmutablestring_init_with_contents_of_file_used_encoding_plain",
     ),
     content="false",
+  )
+}
+
+///|
+/// Pack-bridge fixture: NSStringEncoding tuple (a), applyTransform
+/// analog (b), out-only completePath analog (c), unplaceable selector +
+/// all-`Option<Id>` tuple skips (d), rotation-positive scan (e), and a
+/// protocol-receiver bridge (f). Shapes mirror parsed Foundation IR.
+fn blood_bridge_fixture_ir() -> HeaderIr {
+  {
+    classes: [
+      {
+        name: "NSObject",
+        super_name: None,
+        framework: "Foundation",
+        methods: [
+          {
+            class_method: false,
+            selector: "description",
+            return_ty: bns(),
+            args: [],
+          },
+        ],
+      },
+      {
+        name: "NSData",
+        super_name: Some("NSObject"),
+        framework: "Foundation",
+        methods: [
+          {
+            class_method: false,
+            selector: "length",
+            return_ty: bt("NSUInteger", "Q", None),
+            args: [],
+          },
+        ],
+      },
+      {
+        name: "NSDictionary",
+        super_name: Some("NSObject"),
+        framework: "Foundation",
+        methods: [
+          {
+            class_method: false,
+            selector: "count",
+            return_ty: bt("NSUInteger", "Q", None),
+            args: [],
+          },
+        ],
+      },
+      {
+        name: "NSArray",
+        super_name: Some("NSObject"),
+        framework: "Foundation",
+        methods: [
+          {
+            class_method: false,
+            selector: "count",
+            return_ty: bt("NSUInteger", "Q", None),
+            args: [],
+          },
+        ],
+      },
+      {
+        name: "NSString",
+        super_name: Some("NSObject"),
+        framework: "Foundation",
+        methods: [
+          {
+            class_method: true,
+            selector: "stringEncodingForData:encodingOptions:convertedString:usedLossyConversion:",
+            return_ty: bt("NSStringEncoding", "Q", None),
+            args: [
+              { name: "data", ty: bt("NSData *", "@", Some("nonnull")), },
+              {
+                name: "encodingOptions",
+                ty: bt("NSDictionary *", "@", Some("nullable")),
+              },
+              { name: "convertedString", ty: bt("NSString **", "^@", None), },
+              { name: "usedLossyConversion", ty: bt("BOOL *", "^B", None), },
+            ],
+          },
+          {
+            class_method: false,
+            selector: "completePathIntoString:caseSensitive:matchesIntoArray:filterTypes:",
+            return_ty: bt("NSUInteger", "Q", None),
+            args: [
+              { name: "into", ty: bt("NSString **", "^@", None), },
+              { name: "caseSensitive", ty: bt("BOOL", "B", None), },
+              { name: "matchesIntoArray", ty: bt("NSArray **", "^@", None), },
+              { name: "filterTypes", ty: bt("NSArray *", "@", None), },
+            ],
+          },
+          {
+            class_method: false,
+            selector: "mysteryOut:",
+            return_ty: bt("BOOL", "B", None),
+            args: [
+              { name: "path", ty: bns(), },
+              { name: "out", ty: bt("NSString **", "^@", None), },
+            ],
+          },
+          {
+            class_method: false,
+            selector: "fetchInto:",
+            return_ty: bt("NSString *", "@", Some("nullable")),
+            args: [{ name: "into", ty: bt("NSString **", "^@", None), }],
+          },
+          {
+            class_method: false,
+            selector: "scanIntoCount:into:",
+            return_ty: bt("NSString *", "@", Some("nullable")),
+            args: [
+              { name: "count", ty: bt("NSUInteger *", "^Q", None), },
+              { name: "into", ty: bt("NSString **", "^@", None), },
+            ],
+          },
+        ],
+      },
+      {
+        name: "NSMutableString",
+        super_name: Some("NSString"),
+        framework: "Foundation",
+        methods: [
+          {
+            class_method: false,
+            selector: "applyTransform:reverse:range:updatedRange:",
+            return_ty: bt("BOOL", "B", None),
+            args: [
+              { name: "transform", ty: bt("NSString *", "@", Some("nonnull")), },
+              { name: "reverse", ty: bt("BOOL", "B", None), },
+              { name: "range", ty: bns_range(), },
+              {
+                name: "updatedRange",
+                ty: bt("NSRange *", "^{_NSRange=QQ}", None),
+              },
+            ],
+          },
+        ],
+      },
+      {
+        name: "NSIndexSet",
+        super_name: Some("NSObject"),
+        framework: "Foundation",
+        methods: [
+          {
+            class_method: false,
+            selector: "count",
+            return_ty: bt("NSUInteger", "Q", None),
+            args: [],
+          },
+          {
+            class_method: false,
+            selector: "getIndexes:maxCount:inIndexRange:",
+            return_ty: bt("NSUInteger", "Q", None),
+            args: [
+              { name: "indexes", ty: bt("unsigned int *", "^I", None), },
+              { name: "bufferSize", ty: bt("NSUInteger", "Q", None), },
+              {
+                name: "inIndexRange",
+                ty: bt("NSRange *", "^{_NSRange=QQ}", None),
+              },
+            ],
+          },
+        ],
+      },
+      {
+        name: "WidgetDelegate",
+        super_name: None,
+        framework: "Foundation",
+        methods: [
+          {
+            class_method: false,
+            selector: "widgetDidFinishInto:",
+            return_ty: bt("BOOL", "B", None),
+            args: [
+              { name: "into", ty: bt("id<WidgetDelegate> **", "^@", None), },
+            ],
+          },
+        ],
+      },
+    ],
+    functions: [],
+    constants: [
+      {
+        name: "NSUTF8_STRING_ENCODING",
+        value: 4L,
+        framework: "Foundation",
+        encode: "Q",
+        group: "NSStringEncoding",
+        options: false,
+        text: "",
+      },
+      {
+        name: "NSASCII_STRING_ENCODING",
+        value: 1L,
+        framework: "Foundation",
+        encode: "Q",
+        group: "NSStringEncoding",
+        options: false,
+        text: "",
+      },
+    ],
+    docs: Map([]),
+  }
+}
+
+///|
+fn blood_bridge_fixture_out() -> EmittedBlood {
+  blood_bridge_fixture_ir()
+  .emit_blood_with_config(
+    "foundation.generated.m",
+    TranslationConfig::empty(),
+    BloodOptions::new("foundation", "Foundation"),
+  )
+  .unwrap()
+}
+
+///|
+test "blood bridge NSStringEncoding tuple: wrapper, extern, C send, manifest" {
+  let out = blood_bridge_fixture_out()
+  // Wrapper: primary wrapper lane first, object lane Option<Id>,
+  // scalar bool lane last; Option<Id> param crosses with move+forget.
+  inspect(
+    out.blood.contains(
+      "pub fn nsstring_string_encoding_for_data_encoding_options_converted_string_used_lossy_conversion(data: objc.Id<objc.NsData>, move encodingOptions: Option<objc.Id<NsDictionary>>) -> (NSStringEncoding, Option<objc.Id<objc.NsString> >, bool) needs { GenNSStringBridge } {",
+    ),
+    content="true",
+  )
+  inspect(
+    out.blood.contains(
+      "let primary_raw = GenNSStringBridge.nsstring_string_encoding_for_data_encoding_options_converted_string_used_lossy_conversion_bridge(objc.Id.raw_value<objc.NsData>(data), match move encodingOptions { .Some(id) => { let r = objc.Id.raw_value<NsDictionary>(id); objc.Id.forget<NsDictionary>(move id); r }, .None => 0u64 }, mut out)",
+    ),
+    content="true",
+  )
+  inspect(
+    out.blood.contains(
+      "(NSStringEncoding.from_raw(primary_raw), if out.o0_raw == 0u64 { Option.None } else { Option.Some(objc.Id.from_raw_unchecked<objc.NsString>(out.o0_raw)) }, out.o1 != 0u64)",
+    ),
+    content="true",
+  )
+  // Extern op in the per-class bridge service; inherited wrapper on
+  // NSMutableString points at the same defining-class C symbol.
+  inspect(
+    out.blood.contains(
+      "fn nsstring_string_encoding_for_data_encoding_options_converted_string_used_lossy_conversion_bridge(data: u64, encodingOptions: u64, mut out: NsstringStringEncodingForDataEncodingOptionsConvertedStringUsedLossyConversionOut) -> u64 = \"blood_foundation_nsstring_string_encoding_for_data_encoding_options_converted_string_used_lossy_conversion_bridge\";",
+    ),
+    content="true",
+  )
+  inspect(
+    out.blood.contains(
+      "pub fn nsmutablestring_string_encoding_for_data_encoding_options_converted_string_used_lossy_conversion(",
+    ),
+    content="true",
+  )
+  inspect(
+    out.blood.contains("pub extern service GenNSMutableStringBridge {"),
+    content="true",
+  )
+  // bridge_out.m: header, typedef, locals, verbatim-selector send in
+  // IR arg order, lane assigns, primary word return.
+  inspect(
+    out.bridge_out.contains("#import <Foundation/Foundation.h>"),
+    content="true",
+  )
+  inspect(
+    out.bridge_out.contains(
+      "typedef struct {\n  void *o0_raw;\n  uint64_t o1;\n} BloodNsstringStringEncodingForDataEncodingOptionsConvertedStringUsedLossyConversionOut;",
+    ),
+    content="true",
+  )
+  inspect(
+    out.bridge_out.contains(
+      "NSStringEncoding ret_primary = [NSString stringEncodingForData:a_data encodingOptions:a_encodingOptions convertedString:&o0_local usedLossyConversion:&o1_local];",
+    ),
+    content="true",
+  )
+  inspect(out.bridge_out.contains("NSString *o0_local = nil;"), content="true")
+  inspect(out.bridge_out.contains("BOOL o1_local = NO;"), content="true")
+  inspect(
+    out.bridge_out.contains("out->o0_raw = (__bridge void *)o0_local;"),
+    content="true",
+  )
+  inspect(
+    out.bridge_out.contains("out->o1 = o1_local ? 1u : 0u;"),
+    content="true",
+  )
+  inspect(
+    out.bridge_out.contains("return (uint64_t)ret_primary;"),
+    content="true",
+  )
+  // Defining-class dedupe: exactly one C fn for the symbol despite the
+  // inherited NSMutableString wrapper.
+  let parts = out.bridge_out.split(
+    "blood_foundation_nsstring_string_encoding_for_data_encoding_options_converted_string_used_lossy_conversion_bridge",
+  )
+  inspect(parts.count(), content="2")
+  // Manifest: C symbol + macos Link c_sources wiring.
+  inspect(
+    out.manifest.contains(
+      "\"blood_foundation_nsstring_string_encoding_for_data_encoding_options_converted_string_used_lossy_conversion_bridge\"",
+    ),
+    content="true",
+  )
+  inspect(
+    out.manifest.contains("c_sources: [\"bridge_out.m\"]"),
+    content="true",
+  )
+  inspect(out.manifest.contains("frameworks: [\"Foundation\"]"), content="true")
+  inspect(
+    out.coverage.contains("\"status\":\"emitted-bridge\""),
+    content="true",
+  )
+  inspect(
+    out.coverage.contains("\"status\":\"emitted-bridge-inherited\""),
+    content="true",
+  )
+}
+
+///|
+test "blood bridge applyTransform: NSRange param words and range lane" {
+  let out = blood_bridge_fixture_out()
+  inspect(
+    out.blood.contains(
+      "pub fn nsmutablestring_apply_transform_reverse_range_updated_range(obj: objc.Id<NsMutableString>, transform: objc.Id<objc.NsString>, reverse: bool, move range: NsRange) -> (bool, NsRange) needs { GenNSMutableStringBridge } {",
+    ),
+    content="true",
+  )
+  inspect(
+    out.blood.contains(
+      "GenNSMutableStringBridge.nsmutablestring_apply_transform_reverse_range_updated_range_bridge(objc.Id.raw_value<NsMutableString>(obj), objc.Id.raw_value<objc.NsString>(transform), if reverse { 1u64 } else { 0u64 }, range.location, range.length, mut out)",
+    ),
+    content="true",
+  )
+  inspect(
+    out.blood.contains(
+      "(primary_raw != 0u64, NsRange { location: out.o0_location, length: out.o0_length })",
+    ),
+    content="true",
+  )
+  inspect(
+    out.bridge_out.contains(
+      "uint64_t blood_foundation_nsmutablestring_apply_transform_reverse_range_updated_range_bridge(void *obj, void *transform, uint64_t reverse, uint64_t range_location, uint64_t range_length, BloodNsmutablestringApplyTransformReverseRangeUpdatedRangeOut *out) {",
+    ),
+    content="true",
+  )
+  inspect(
+    out.bridge_out.contains(
+      "NSRange a_range = NSMakeRange((NSUInteger)range_location, (NSUInteger)range_length);",
+    ),
+    content="true",
+  )
+  inspect(
+    out.bridge_out.contains(
+      "BOOL ret_primary = [(NSMutableString *)obj applyTransform:a_transform reverse:a_reverse range:a_range updatedRange:&o0_local];",
+    ),
+    content="true",
+  )
+  inspect(
+    out.bridge_out.contains("return ret_primary ? 1u : 0u;"),
+    content="true",
+  )
+}
+
+///|
+test "blood bridge out-only completePath: primary stays first (no rotation)" {
+  let out = blood_bridge_fixture_out()
+  inspect(
+    out.blood.contains(
+      "pub fn nsstring_complete_path_into_string_case_sensitive_matches_into_array_filter_types(obj: objc.Id<objc.NsString>, caseSensitive: bool, filterTypes: objc.Id<NsArray>) -> (u64, Option<objc.Id<objc.NsString> >, Option<objc.Id<NsArray> >) needs { GenNSStringBridge } {",
+    ),
+    content="true",
+  )
+  inspect(
+    out.bridge_out.contains(
+      "[(NSString *)obj completePathIntoString:&o0_local caseSensitive:a_caseSensitive matchesIntoArray:&o1_local filterTypes:a_filterTypes]",
+    ),
+    content="true",
+  )
+  inspect(out.bridge_out.contains("NSUInteger ret_primary ="), content="true")
+}
+
+///|
+test "blood bridge skips: unconfirmed selector, all-Option<Id> tuple" {
+  let out = blood_bridge_fixture_out()
+  let mut found_unconfirmed = false
+  let mut found_parser = false
+  for s in out.skips {
+    if s.contains("NSString mysteryOut:") &&
+      s.contains("bridge: selector unconfirmed (colon count != arg count)") {
+      found_unconfirmed = true
+    }
+    if s.contains("NSString fetchInto:") &&
+      s.contains(
+        "tuple first element Option<Id<>>: tuple-type parser limitation (probed)",
+      ) {
+      found_parser = true
+    }
+  }
+  inspect(found_unconfirmed, content="true")
+  inspect(found_parser, content="true")
+  // No wrapper/op text for the skipped shapes in gen.blood.
+  inspect(out.blood.contains("mysteryOut"), content="false")
+  inspect(out.blood.contains("fetch_into"), content="false")
+  // Buffer out with a count sibling is never a single-slot lane.
+  let mut found_buffer = false
+  for s in out.skips {
+    if s.contains("getIndexes:maxCount:inIndexRange:") &&
+      s.contains("(buffer; phase-2)") {
+      found_buffer = true
+    }
+  }
+  inspect(found_buffer, content="true")
+  inspect(out.bridge_out.contains("get_indexes_max_count"), content="false")
+}
+
+///|
+test "blood bridge rotation and protocol receiver cast" {
+  let out = blood_bridge_fixture_out()
+  // Option<Id> primary rotates last behind the scalar+object lanes.
+  inspect(
+    out.blood.contains(
+      "pub fn nsstring_scan_into_count_into(obj: objc.Id<objc.NsString>) -> (u64, Option<objc.Id<objc.NsString> >, Option<objc.Id<objc.NsString> >) needs { GenNSStringBridge } {",
+    ),
+    content="true",
+  )
+  inspect(
+    out.blood.contains(
+      "(out.o0, if out.o1_raw == 0u64 { Option.None } else { Option.Some(objc.Id.from_raw_unchecked<objc.NsString>(out.o1_raw)) }, if primary_raw == 0u64 { Option.None } else { Option.Some(objc.Id.from_raw_unchecked<objc.NsString>(primary_raw)) })",
+    ),
+    content="true",
+  )
+  // Protocol receiver: id<P> cast + protocol out local (not a class type).
+  inspect(
+    out.blood.contains(
+      "pub fn widgetdelegate_widget_did_finish_into(obj: objc.Id<WidgetDelegate>) -> (bool, Option<objc.Id<WidgetDelegate> >) needs { GenWidgetDelegateBridge } {",
+    ),
+    content="true",
+  )
+  inspect(
+    out.bridge_out.contains(
+      "[(id<WidgetDelegate>)obj widgetDidFinishInto:&o0_local]",
+    ),
+    content="true",
+  )
+  inspect(
+    out.bridge_out.contains("id<WidgetDelegate> o0_local = nil;"),
+    content="true",
   )
 }
