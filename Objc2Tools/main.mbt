@@ -65,7 +65,14 @@ fn emit_blood_sibling(
   if dir.is_empty() {
     return true
   }
-  let opts = BloodOptions::new(pkg.to_lower(), framework)
+  // Deps mirror phase-1 `spec.package.deps`: `bloodobjc` always,
+  // `foundation` when this unit's required crates include it
+  // (AppKit/UIKit) — that dep legalizes cross-package raise refs
+  // and lands in the emitted `package.blood`.
+  let opts = {
+    ..BloodOptions::new(pkg.to_lower(), framework),
+    deps: blood_deps_for_config(cfg),
+  }
   match ir.emit_blood_with_config(u.stub, cfg, opts) {
     Err(e) => {
       println("fail: \{u.c_out}: blood emit \{e}")

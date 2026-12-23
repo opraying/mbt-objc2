@@ -416,11 +416,12 @@ test "blood config: skip drops op, rename changes op name only" {
 ///|
 test "blood schemas: BLOOD_SCHEMA independent of EMIT_SCHEMA" {
   inspect(BLOOD_SCHEMA != EMIT_SCHEMA, content="true")
-  // blood8: GenConsts extern-var getters (blood7: bridge.m count
-  // bridges, blood6: inherited materialized raises, blood5: multi-Id
-  // raises, blood4: FnIr GenCFns ops + ^? -> Ptr<u8>, blood3: pack
-  // bridges, blood2 raise trampolines, blood1 scaffold).
-  inspect(BLOOD_SCHEMA, content="blood8")
+  // blood9: cross-package raise trampolines (blood8: GenConsts
+  // extern-var getters, blood7: bridge.m count bridges, blood6:
+  // inherited materialized raises, blood5: multi-Id raises, blood4:
+  // FnIr GenCFns ops + ^? -> Ptr<u8>, blood3: pack bridges, blood2
+  // raise trampolines, blood1 scaffold).
+  inspect(BLOOD_SCHEMA, content="blood9")
   inspect(
     blood_stamp_path("Foundation"),
     content="_cache/emit-stamps/Foundation.blood-stamp",
@@ -657,6 +658,195 @@ test "blood raise factory: plain op, cb, ctx, guarded body and wrapper" {
     ] {
     inspect(out.manifest.contains("\"\{sym}\""), content="true")
   }
+}
+
+///|
+/// Cross-package raise fixture (AppKit-like): `NSWorkspace` only — no
+/// `NSString`/`NSError` classes in this package, so the guarded
+/// trampoline's error home is the `foundation` dependency (Python
+/// round-4 parity: `foundation.GenNSString`/`foundation.GenNSError`/
+/// `foundation.NsError`; `Raise*` support stays package-local).
+fn blood_cross_raise_fixture_ir() -> HeaderIr {
+  let err_ty = bt("NSError **", "^@", Some("nullable"))
+  {
+    classes: [
+      {
+        name: "NSObject",
+        super_name: None,
+        framework: "Foundation",
+        methods: [
+          {
+            class_method: false,
+            selector: "description",
+            return_ty: bns(),
+            args: [],
+          },
+        ],
+      },
+      {
+        name: "NSWorkspace",
+        super_name: Some("NSObject"),
+        framework: "AppKit",
+        methods: [
+          {
+            class_method: false,
+            selector: "typeOfFile:error:",
+            return_ty: bns(),
+            args: [
+              { name: "absoluteFilePath", ty: bns(), },
+              { name: "error", ty: err_ty, },
+            ],
+          },
+        ],
+      },
+    ],
+    functions: [],
+    constants: [],
+    docs: Map([]),
+  }
+}
+
+///|
+test "blood raise cross-package: foundation-qualified refs, local Raise support" {
+  let opts = {
+    ..BloodOptions::new("appkit", "AppKit"),
+    deps: ["bloodobjc", "foundation"],
+  }
+  let out = blood_cross_raise_fixture_ir()
+    .emit_blood_with_config(
+      "app-kit.generated.m",
+      TranslationConfig::empty(),
+      opts,
+    )
+    .unwrap()
+  // Wrapper needs + error translation qualify cross-package.
+  inspect(
+    out.blood.contains(
+      "needs { GenNSWorkspace, RaiseHeap, RaiseMem, objc.TryRuntime, objc.Runtime, objc.AutoreleasePool, foundation.GenNSString, foundation.GenNSError, std.Unsafe }",
+    ),
+    content="true",
+  )
+  inspect(
+    out.blood.contains(
+      "let err_id = objc.Id.from_raw_unchecked<foundation.NsError>(c.error_raw)",
+    ),
+    content="true",
+  )
+  inspect(
+    out.blood.contains("let dom = foundation.GenNSError.nserror_domain(err_id)"),
+    content="true",
+  )
+  inspect(
+    out.blood.contains(
+      "let ename = foundation.GenNSString.nsstring_utf8_string(dom).to_str() ?? \"\"",
+    ),
+    content="true",
+  )
+  inspect(
+    out.blood.contains(
+      "let desc = foundation.GenNSError.nserror_localized_description(err_id)",
+    ),
+    content="true",
+  )
+  inspect(
+    out.blood.contains(
+      "let reason = foundation.GenNSString.nsstring_utf8_string(desc).to_str() ?? \"\"",
+    ),
+    content="true",
+  )
+  inspect(
+    out.blood.contains("objc.end_autoreleased<foundation.NsError>(move err_id)"),
+    content="true",
+  )
+  // No unqualified error-service leak; no local NsError marker from
+  // the raise path (other ops may still register one — none here).
+  inspect(out.blood.contains("let dom = GenNSError."), content="false")
+  inspect(out.blood.contains("let ename = GenNSString."), content="false")
+  inspect(out.blood.contains("pub struct NsError {}"), content="false")
+  // Raise support stays package-local (Python parity): emitted once
+  // in this package, never referenced cross-package.
+  inspect(out.blood.contains("pub struct RaiseErrSlot {"), content="true")
+  inspect(out.blood.contains("pub extern service RaiseHeap {"), content="true")
+  inspect(out.blood.contains("pub extern service RaiseMem {"), content="true")
+  inspect(out.blood.contains("foundation.RaiseHeap"), content="false")
+  inspect(out.blood.contains("foundation.RaiseMem"), content="false")
+  inspect(out.blood.contains("foundation.RaiseErrSlot"), content="false")
+  inspect(out.blood.contains("mut error_slot: RaiseErrSlot"), content="true")
+  inspect(out.blood.contains("let _ = RaiseMem.copy_in(buf, p"), content="true")
+  inspect(out.blood.contains("if RaiseHeap.alloc(mut out,"), content="true")
+  // Guarded coverage; the same-package skip is gone for this selector.
+  inspect(out.coverage.contains("emitted-guarded"), content="true")
+  inspect(
+    out.coverage.contains(
+      "raise: trampoline needs GenNSString/GenNSError in same package",
+    ),
+    content="false",
+  )
+  // Manifest carries both deps + the trampoline body symbol.
+  inspect(
+    out.manifest.contains("Dep { name: \"bloodobjc\", allow_ffi: true }"),
+    content="true",
+  )
+  inspect(
+    out.manifest.contains("Dep { name: \"foundation\", allow_ffi: true }"),
+    content="true",
+  )
+  inspect(
+    out.manifest.contains("\"blood_appkit_nsworkspace_type_of_file\""),
+    content="true",
+  )
+}
+
+///|
+test "blood raise cross-package gate: no foundation dep keeps the skip" {
+  let out = blood_cross_raise_fixture_ir()
+    .emit_blood_with_config(
+      "app-kit.generated.m",
+      TranslationConfig::empty(),
+      BloodOptions::new("appkit", "AppKit"),
+    )
+    .unwrap()
+  inspect(
+    out.blood.contains("pub fn nsworkspace_type_of_file("),
+    content="false",
+  )
+  inspect(out.blood.contains("pub extern service RaiseHeap {"), content="false")
+  inspect(
+    out.coverage.contains(
+      "raise: trampoline needs GenNSString/GenNSError in same package",
+    ),
+    content="true",
+  )
+  inspect(
+    out.manifest.contains("Dep { name: \"foundation\", allow_ffi: true }"),
+    content="false",
+  )
+}
+
+///|
+test "blood deps: required-crates widen deps with foundation only" {
+  let plain = blood_deps_for_config(TranslationConfig::empty())
+  inspect(plain.length() == 1, content="true")
+  inspect(plain[0], content="bloodobjc")
+  let cfg = TranslationConfig::empty()
+  cfg.required_crates.push("objc2")
+  cfg.required_crates.push("objc2-foundation")
+  let wide = blood_deps_for_config(cfg)
+  inspect(wide.length() == 2, content="true")
+  inspect(wide[0], content="bloodobjc")
+  inspect(wide[1], content="foundation")
+  // Same-package Foundation output keeps the single-dep manifest.
+  let fout = blood_raise_fixture_out()
+  inspect(
+    fout.manifest.contains(
+      "deps: [Dep { name: \"bloodobjc\", allow_ffi: true }]",
+    ),
+    content="true",
+  )
+  inspect(
+    fout.manifest.contains("Dep { name: \"foundation\", allow_ffi: true }"),
+    content="false",
+  )
 }
 
 ///|

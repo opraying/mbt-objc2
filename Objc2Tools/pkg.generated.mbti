@@ -2,7 +2,7 @@
 package "opraying/objc2/Objc2Tools"
 
 // Values
-pub const BLOOD_SCHEMA : String = "blood8"
+pub const BLOOD_SCHEMA : String = "blood9"
 
 pub const CFTYPE_USING : String = "\n///|\n/// Generated code uses `CFType` (see Objc2Tools `needs_cftype_using`).\npub using @Objc2Runtime { type CFType }\n"
 
@@ -325,6 +325,7 @@ type BloodCtxDesc
 pub struct BloodOptions {
   package_name : String
   framework : String
+  deps : Array[String]
   emit_inherited : Bool
   only_classes : Array[String]
   return_overrides : Map[String, String]

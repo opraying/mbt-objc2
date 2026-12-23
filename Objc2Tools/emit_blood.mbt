@@ -28,8 +28,10 @@
 ///   copy onto that subclass (Python/MoonBit parity — see
 ///   `blood_emit_raise_method`); superclass-walk-only candidates,
 ///   non-trailing error slots,
-///   uncrossable ctx params/returns, and missing same-package
-///   `GenNSString`/`GenNSError` SKIP with precise reasons (never guess
+///   uncrossable ctx params/returns, and a missing
+///   `GenNSString`/`GenNSError` home (same package, or a declared
+///   `foundation` dep — cross-package qualified refs, Python
+///   round-4 parity) SKIP with precise reasons (never guess
 ///   a selector). Non-raise out shapes (`id *`, struct-by-value outs,
 ///   double outs) emit a C pack bridge into `bridge_out.m` (Python
 ///   `emit_pack_bridge` parity, §4.6): primary return is the C return
@@ -92,7 +94,12 @@
 /// (`...WithObjects:count:` family, `@ptr [u64]` + `count: u64`).
 /// blood8: `GenConsts` extern-var getters for `@sym:` rows (C getter
 /// bodies in `bridge.m`).
-pub const BLOOD_SCHEMA : String = "blood8"
+/// blood9: cross-package raise trampolines — when this package does
+/// not carry `NSString`/`NSError` but declares a `foundation` dep,
+/// error-translation refs qualify as `foundation.GenNSString` /
+/// `foundation.GenNSError` / `foundation.NsError` (Python round-4
+/// parity); `RaiseHeap`/`RaiseMem`/`RaiseErrSlot` stay package-local.
+pub const BLOOD_SCHEMA : String = "blood9"
 
 ///|
 #derive(Eq)
@@ -121,6 +128,13 @@ pub extend EmittedBlood with Eq::{equal, not_equal}
 pub struct BloodOptions {
   package_name : String
   framework : String
+  /// Blood package dependencies (`package.blood` `deps:`, Python
+  /// `spec.package.deps` parity). Seeded `["bloodobjc"]` by
+  /// `BloodOptions::new`; the `--blood-out` sibling pass widens it
+  /// from the unit's `required-crates` (see
+  /// `blood_deps_for_config`). A `foundation` dep both legalizes
+  /// cross-package raise refs and is emitted in the manifest.
+  deps : Array[String]
   emit_inherited : Bool
   only_classes : Array[String]
   return_overrides : Map[String, String]
@@ -150,12 +164,36 @@ pub fn BloodOptions::new(
   {
     package_name,
     framework,
+    deps: ["bloodobjc"],
     emit_inherited: true,
     only_classes: [],
     return_overrides: ro,
     enum_wrappers: ew,
     renamed_ops: Map([]),
   }
+}
+
+///|
+/// Blood `deps:` for one SDK unit (Python `spec.package.deps`
+/// parity): `bloodobjc` always, plus `foundation` when the unit's
+/// `required-crates` (plus its `Cargo.toml` crates) name the
+/// Foundation package — e.g. AppKit/UIKit dep `objc2-foundation`,
+/// Foundation itself does not. Only Blood packages emit_blood can
+/// produce are listed; other framework crates have no Blood package
+/// yet and never appear (mirroring phase-1, whose specs dep only
+/// `bloodobjc` + `foundation`).
+fn blood_deps_for_config(cfg : TranslationConfig) -> Array[String] {
+  let deps : Array[String] = ["bloodobjc"]
+  for p in cfg.dep_packages() {
+    match p {
+      "Foundation" =>
+        if !deps.contains("foundation") {
+          deps.push("foundation")
+        }
+      _ => ()
+    }
+  }
+  deps
 }
 
 ///|
@@ -189,7 +227,9 @@ struct BloodState {
   raise_wrappers : Array[String]
   mut raise_needed : Bool
   /// `GenNSString` + `GenNSError` will both be emitted in this package
-  /// (same-package trampoline requirement, Python parity).
+  /// (same-package trampoline home, Python parity). When false but
+  /// `opts.deps` declares `foundation`, trampolines qualify the
+  /// error services cross-package instead (Python round-4 parity).
   mut has_string_error : Bool
   /// Classes whose superclass chain (in this IR) carries an `alloc`
   /// class method — required for guarded `init` trampolines.
@@ -1374,7 +1414,11 @@ fn blood_emit_raise_method(
     )
     return ()
   }
-  if !state.has_string_error {
+  // Python round-4 gate (`emit()` in gen_blood_objc.py): without a
+  // same-package NSString+NSError home, trampolines may still emit
+  // when this package deps `foundation` — `blood_emit_raise_method`
+  // then qualifies the error-translation refs cross-package.
+  if !state.has_string_error && !opts.deps.contains("foundation") {
     blood_skip(
       state, emit_cls, selector, "raise: trampoline needs GenNSString/GenNSError in same package",
     )
@@ -1620,7 +1664,21 @@ fn blood_emit_raise_method(
   let ctx_type = blood_ctx_type_name(opname)
   let body_symbol = "blood_\{opts.package_name}_\{opname}"
   let svc = "Gen\{emit_cls}"
-  let err_marker = blood_marker(state, "NSError")
+  // Cross-package error home (Python `emit_raise` round-4 parity):
+  // when NSString/NSError are not emitted in this package, qualify
+  // the error-translation services and the NsError marker as
+  // `foundation.*`; `RaiseHeap`/`RaiseMem`/`RaiseErrSlot` stay
+  // package-local (Python emits them once per package that has any
+  // trampoline, foundation included). Same-package output is
+  // unchanged byte-for-byte.
+  let cross_err = !state.has_string_error
+  let str_svc = if cross_err { "foundation.GenNSString" } else { "GenNSString" }
+  let err_svc = if cross_err { "foundation.GenNSError" } else { "GenNSError" }
+  let err_marker = if cross_err {
+    "foundation.NsError"
+  } else {
+    blood_marker(state, "NSError")
+  }
   // --- plain op + callback accessor (in the class service) ---
   let plain_params : Array[String] = []
   if is_class {
@@ -1791,7 +1849,7 @@ fn blood_emit_raise_method(
   let needs : Array[String] = []
   let raw_needs : Array[String] = [
     svc, "RaiseHeap", "RaiseMem", "objc.TryRuntime", "objc.Runtime", "objc.AutoreleasePool",
-    "GenNSString", "GenNSError", "std.Unsafe",
+    str_svc, err_svc, "std.Unsafe",
   ]
   for s in raw_needs {
     if !needs.contains(s) {
@@ -1887,15 +1945,15 @@ fn blood_emit_raise_method(
   bb.write_string(
     "        let err_id = objc.Id.from_raw_unchecked<\{err_marker}>(c.error_raw)\n",
   )
-  bb.write_string("        let dom = GenNSError.nserror_domain(err_id)\n")
+  bb.write_string("        let dom = \{err_svc}.nserror_domain(err_id)\n")
   bb.write_string(
-    "        let ename = GenNSString.nsstring_utf8_string(dom).to_str() ?? \"\"\n",
+    "        let ename = \{str_svc}.nsstring_utf8_string(dom).to_str() ?? \"\"\n",
   )
   bb.write_string(
-    "        let desc = GenNSError.nserror_localized_description(err_id)\n",
+    "        let desc = \{err_svc}.nserror_localized_description(err_id)\n",
   )
   bb.write_string(
-    "        let reason = GenNSString.nsstring_utf8_string(desc).to_str() ?? \"\"\n",
+    "        let reason = \{str_svc}.nsstring_utf8_string(desc).to_str() ?? \"\"\n",
   )
   bb.write_string("        objc.end_autoreleased<objc.NsString>(move dom)\n")
   bb.write_string("        objc.end_autoreleased<objc.NsString>(move desc)\n")
@@ -3872,7 +3930,9 @@ pub fn HeaderIr::emit_blood_with_config(
   }
   // Raise-trampoline prerequisites, computed over the classes this run
   // will actually emit: same-package `GenNSString`/`GenNSError`
-  // services, and an `alloc` op reachable from each class's chain.
+  // services (or a declared `foundation` dep for cross-package
+  // qualified refs), and an `alloc` op reachable from each class's
+  // chain.
   let emitted_names : Map[String, Bool] = Map([])
   for cls in applied.classes {
     if only.is_empty() || only.contains(cls.name) {
@@ -4077,9 +4137,14 @@ pub fn HeaderIr::emit_blood_with_config(
   mbuf.write_string("    name: \"\{blood_escape(blood.package_name)}\"\n")
   mbuf.write_string("    version: \"0.1.0\"\n")
   mbuf.write_string("    entry: \"\{blood_escape(blood.package_name)}.main\"\n")
-  mbuf.write_string(
-    "    deps: [Dep { name: \"bloodobjc\", allow_ffi: true }]\n",
-  )
+  let dep_entries : Array[String] = []
+  for d in blood.deps {
+    let entry = "Dep { name: \"\{blood_escape(d)}\", allow_ffi: true }"
+    if !dep_entries.contains(entry) {
+      dep_entries.push(entry)
+    }
+  }
+  mbuf.write_string("    deps: [\{dep_entries.join(", ")}]\n")
   mbuf.write_string("    ffi: Ffi {\n        symbols: [\n")
   for sym in blood_sorted_keys(state.symbols) {
     mbuf.write_string("            \"\{blood_escape(sym)}\",\n")
