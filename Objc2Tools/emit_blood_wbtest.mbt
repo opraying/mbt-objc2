@@ -321,12 +321,12 @@ test "blood NSString slice: nullability, enum wrapper, markers, inheritance" {
   )
   inspect(
     out.blood.contains(
-      "pub const NSUTF8_STRING_ENCODING: NsStringEncoding = NsStringEncoding { raw: 4u64 }",
+      "pub const NS_UTF8_STRING_ENCODING: NsStringEncoding = NsStringEncoding { raw: 4u64 }",
     ),
     content="true",
   )
   inspect(
-    out.blood.contains("pub const NSMaxValue: i64 = -1i64"),
+    out.blood.contains("pub const NS_MAX_VALUE: i64 = -1i64"),
     content="true",
   )
   inspect(out.blood.contains("pub struct NsDictionary {}"), content="true")
@@ -485,39 +485,50 @@ test "blood marker casing: acronym title-casing (round12 R4)" {
 }
 
 ///|
-test "blood const screaming: Python const_screaming parity" {
+test "blood const screaming: word splits incl. NS prefix (round12 R5)" {
   inspect(
     blood_const_screaming("NSUTF8StringEncoding"),
-    content="NSUTF8_STRING_ENCODING",
+    content="NS_UTF8_STRING_ENCODING",
   )
   inspect(
     blood_const_screaming("NSASCIIStringEncoding"),
-    content="NSASCII_STRING_ENCODING",
+    content="NS_ASCII_STRING_ENCODING",
   )
   inspect(
     blood_const_screaming("NSNEXTSTEPStringEncoding"),
-    content="NSNEXTSTEP_STRING_ENCODING",
+    content="NS_NEXTSTEP_STRING_ENCODING",
   )
   inspect(
     blood_const_screaming("NSISOLatin1StringEncoding"),
-    content="NSISO_LATIN1_STRING_ENCODING",
+    content="NS_ISO_LATIN1_STRING_ENCODING",
   )
   inspect(
     blood_const_screaming("NSISO2022JPStringEncoding"),
-    content="NSISO2022_JP_STRING_ENCODING",
+    content="NS_ISO2022_JP_STRING_ENCODING",
   )
   inspect(
     blood_const_screaming("NSUTF16BigEndianStringEncoding"),
-    content="NSUTF16_BIG_ENDIAN_STRING_ENCODING",
+    content="NS_UTF16_BIG_ENDIAN_STRING_ENCODING",
   )
   inspect(
     blood_const_screaming("NSUTF32LittleEndianStringEncoding"),
-    content="NSUTF32_LITTLE_ENDIAN_STRING_ENCODING",
+    content="NS_UTF32_LITTLE_ENDIAN_STRING_ENCODING",
   )
-  // Already-screamed input is a fixed point (legacy fixtures).
+  // Plain (non-wrapper) const shapes: NS splits as its own word,
+  // non-NS names simply scream; snake input stays snake.
+  inspect(
+    blood_const_screaming("NSOrderedAscending"),
+    content="NS_ORDERED_ASCENDING",
+  )
+  inspect(
+    blood_const_screaming("CGBlendModeNormal"),
+    content="CG_BLEND_MODE_NORMAL",
+  )
+  inspect(blood_const_screaming("someConst"), content="SOME_CONST")
+  // Already-screamed input re-splits the merged NS token.
   inspect(
     blood_const_screaming("NSUTF8_STRING_ENCODING"),
-    content="NSUTF8_STRING_ENCODING",
+    content="NS_UTF8_STRING_ENCODING",
   )
 }
 

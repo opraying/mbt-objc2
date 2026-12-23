@@ -604,23 +604,37 @@ fn blood_ascii_upper(s : String) -> String {
 }
 
 ///|
-/// Python `const_screaming` parity for wrapper-group consts
-/// (`NSUTF8StringEncoding` -> `NSUTF8_STRING_ENCODING`): strip the
-/// `NS` prefix, `split_camel`, uppercase tokens, rejoin with `_`
-/// under an `NS` prefix. Plain (non-wrapper) consts have no Python
-/// counterpart (Python emits no named plain consts) and stay verbatim.
+/// SCREAMING_SNAKE const naming with word splits (round12 R5,
+/// round11 styleaudit D6): split on `_`, `split_camel` each piece,
+/// uppercase tokens, rejoin with `_`. A leading merged `NS` token
+/// splits as its own word (`NSOrderedAscending` ->
+/// `NS_ORDERED_ASCENDING`, `NSUTF8StringEncoding` ->
+/// `NS_UTF8_STRING_ENCODING`, `NSASCIIStringEncoding` ->
+/// `NS_ASCII_STRING_ENCODING`). Applies to wrapper-group consts
+/// and plain consts alike (plain consts stayed verbatim ObjC
+/// PascalCase through blood12).
 fn blood_const_screaming(objc_name : String) -> String {
-  let s = if objc_name.has_prefix("NS") {
-    objc_name[2:].to_owned()
-  } else {
-    objc_name
+  let toks : Array[String] = []
+  for piece in objc_name.split("_") {
+    for tok in blood_split_camel(piece.to_owned()) {
+      if toks.is_empty() &&
+        tok.has_prefix("NS") &&
+        tok != "NS" &&
+        tok.length() > 2 {
+        toks.push("NS")
+        toks.push(tok[2:].to_owned())
+      } else {
+        toks.push(tok)
+      }
+    }
   }
-  let toks = blood_split_camel(s)
   let upper : Array[String] = []
   for t in toks {
-    upper.push(blood_ascii_upper(t))
+    if !t.is_empty() {
+      upper.push(blood_ascii_upper(t))
+    }
   }
-  "NS\{upper.join("_")}"
+  upper.join("_")
 }
 
 ///|
@@ -4023,8 +4037,9 @@ fn blood_emit_consts(
   }
   for c in constants {
     if opts.enum_wrappers.contains(c.group) {
-      // Python `const_screaming` parity (`NSUTF8StringEncoding` ->
-      // `NSUTF8_STRING_ENCODING`); dedupe on the emitted name.
+      // Screamed with word splits (`NSUTF8StringEncoding` ->
+      // `NS_UTF8_STRING_ENCODING`, round12 R5); dedupe on the
+      // emitted name.
       let emitted_name = blood_const_screaming(c.name)
       if state.const_names.contains(emitted_name) ||
         !blood_is_ident(c.name) ||
@@ -4046,10 +4061,16 @@ fn blood_emit_consts(
       blood_skip(state, "@consts", c.name, "string/float const (M0 skip)")
       continue
     }
-    if state.const_names.contains(c.name) || !blood_is_ident(c.name) {
+    // Plain consts scream with word splits too (round12 R5:
+    // `NSOrderedAscending` -> `NS_ORDERED_ASCENDING`); dedupe on
+    // the emitted name (two ObjC names screaming alike emit once).
+    let emitted_name = blood_const_screaming(c.name)
+    if emitted_name.is_empty() ||
+      state.const_names.contains(emitted_name) ||
+      !blood_is_ident(c.name) {
       continue
     }
-    state.const_names.set(c.name, true)
+    state.const_names.set(emitted_name, true)
     // Negative values (bitflags with the sign bit set) must not carry a
     // `u64` literal suffix — Blood rejects out-of-range literals (probed).
     let (ty, suffix) = if c.value < 0 {
@@ -4060,7 +4081,9 @@ fn blood_emit_consts(
         _ => ("i64", "i64")
       }
     }
-    state.const_lines.push("pub const \{c.name}: \{ty} = \{c.value}\{suffix}\n")
+    state.const_lines.push(
+      "pub const \{emitted_name}: \{ty} = \{c.value}\{suffix}\n",
+    )
   }
 }
 
