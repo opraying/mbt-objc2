@@ -2,7 +2,7 @@
 package "opraying/objc2/Objc2Tools"
 
 // Values
-pub const BLOOD_SCHEMA : String = "blood6"
+pub const BLOOD_SCHEMA : String = "blood7"
 
 pub const CFTYPE_USING : String = "\n///|\n/// Generated code uses `CFType` (see Objc2Tools `needs_cftype_using`).\npub using @Objc2Runtime { type CFType }\n"
 
@@ -382,6 +382,7 @@ pub struct EmittedBlood {
   coverage : String
   skips : Array[String]
   bridge_out : String
+  bridge_m : String
 }
 pub fn EmittedBlood::equal(Self, Self) -> Bool
 pub fn EmittedBlood::not_equal(Self, Self) -> Bool

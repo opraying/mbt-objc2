@@ -40,6 +40,15 @@
 ///   checked), so placement is certain; unsupported lane/param shapes
 ///   SKIP precisely. Raise+`id *` combos stay skiplisted (Python
 ///   parity); raise+scalar-ref crosses via the trampoline ctx above.
+/// - Pointer+count selectors (`...WithObjects:count:` family) emit a
+///   plain-extern C count bridge into `bridge.m` (Python
+///   `emit_variadic_bridge` parity): the Blood op in `Gen<C>` takes
+///   `@ptr <arr>: [u64]` raw element words + trailing `count: u64`;
+///   the C function forwards to the verbatim selector (class captured
+///   via `objc_getClass`; factory +0 / init +1 ownership mirrors the
+///   plain path). Input arrays are IR `const[]` `^@` spellings;
+///   output buffers (`getObjects:...`), sibling params, and
+///   non-`Id` returns SKIP precisely.
 /// - `FnIr` C functions emit plain extern ops in `GenCFns` (§4.10):
 ///   type mapping reuses `blood_type` under the `FnParam`/`FnReturn`
 ///   positions; ineligible shapes SKIP with precise `C function: ...`
@@ -74,7 +83,9 @@
 /// one `u64` ctx word; Python round-6 parity).
 /// blood6: inherited raise trampolines for `config.apply`-materialized
 /// subclass copies (superclass-walk candidates still skip).
-pub const BLOOD_SCHEMA : String = "blood6"
+/// blood7: `bridge.m` count bridges for pointer+count selectors
+/// (`...WithObjects:count:` family, `@ptr [u64]` + `count: u64`).
+pub const BLOOD_SCHEMA : String = "blood7"
 
 ///|
 #derive(Eq)
@@ -87,6 +98,9 @@ pub struct EmittedBlood {
   /// written beside `gen.blood` by the `--blood-out` sibling pass and
   /// linked via the manifest `macos: Link` `c_sources`.
   bridge_out : String
+  /// `bridge.m` C count bridges (empty when none emitted); same
+  /// sibling-pass writing / manifest linking as `bridge_out`.
+  bridge_m : String
 }
 
 ///|
@@ -190,6 +204,11 @@ struct BloodState {
   bridge_seen : Map[String, Bool]
   bridge_shapes : Map[String, String]
   mut bridge_needed : Bool
+  /// `bridge.m` pointer+count bridges (Python `emit_variadic_bridge`
+  /// parity): C bodies deduped by symbol (per receiving class).
+  count_bridge_c_fns : Array[String]
+  count_bridge_seen : Map[String, Bool]
+  mut count_bridge_needed : Bool
   /// `GenCFns` extern C-function ops (one line per emitted `FnIr`).
   fn_ops : Array[String]
   mut need_bits_f64 : Bool
@@ -224,6 +243,9 @@ fn blood_state_new() -> BloodState {
     bridge_seen: Map([]),
     bridge_shapes: Map([]),
     bridge_needed: false,
+    count_bridge_c_fns: [],
+    count_bridge_seen: Map([]),
+    count_bridge_needed: false,
     fn_ops: [],
     need_bits_f64: false,
     need_f64_bits: false,
@@ -2949,6 +2971,246 @@ fn blood_emit_bridge_method(
 }
 
 ///|
+/// Input C-array-of-`id` arg (`ObjectType _Nonnull const[]` spellings,
+/// encode `^@`): the caller-owned element buffer of a pointer+count
+/// selector. Output buffers (`ObjectType _Nonnull[]`, no `const`)
+/// never match — `getObjects:...` stays on the plain skip.
+fn blood_is_const_id_array_arg(a : ArgIr) -> Bool {
+  encode_key(a.ty.encode) == "^@" &&
+  a.ty.spelling.contains("[]") &&
+  a.ty.spelling.contains("const")
+}
+
+///|
+/// Pointer+count candidacy (Python `ArrayView` analog from IR facts):
+/// the selector's last piece is exactly `count`, the trailing arg is
+/// an integer word, and at least one leading arg is a const `id[]`
+/// input array. Sibling params are classified inside the emitter.
+fn blood_is_count_bridge_candidate(meth : MethodIr) -> Bool {
+  if meth.args.length() < 2 {
+    return false
+  }
+  let pieces : Array[String] = []
+  for p in meth.selector.split(":") {
+    pieces.push(p.to_owned())
+  }
+  let mut end = pieces.length()
+  while end > 0 && pieces[end - 1].is_empty() {
+    end = end - 1
+  }
+  if end == 0 || pieces[end - 1] != "count" {
+    return false
+  }
+  let last = meth.args[meth.args.length() - 1]
+  match encode_key(last.ty.encode) {
+    "Q" | "L" | "I" | "q" | "l" => ()
+    _ => return false
+  }
+  let mut i = 0
+  while i < meth.args.length() - 1 {
+    if blood_is_const_id_array_arg(meth.args[i]) {
+      return true
+    }
+    i = i + 1
+  }
+  false
+}
+
+///|
+/// Pointer+count bridge for one method (Python `emit_variadic_bridge`
+/// port to IR facts). Pure `@objc` ops cannot carry these (colon-count
+/// rule; a slice-of-Id param is likewise refused at access), so the
+/// Blood op is a plain extern in `Gen<emit_cls>` taking `@ptr [u64]`
+/// raw element words + trailing `count: u64`, backed by a generated
+/// C function forwarding to the `:count:` selector. Class bridges
+/// capture the (receiving) class in C via `objc_getClass`, so they
+/// take no `cls` param; instance bridges take the receiver.
+/// Ownership mirrors the plain path: class factories +0 (`Id`),
+/// init +1 (`Retained`). Every unsupported shape SKIPs precisely.
+fn blood_emit_count_bridge_method(
+  state : BloodState,
+  emit_cls : String,
+  def_cls : String,
+  meth : MethodIr,
+  names : Map[String, Bool],
+  root : String?,
+  opts : BloodOptions,
+  used_ops : Map[String, Bool],
+  out : Array[String],
+) -> Unit {
+  let selector = meth.selector
+  if blood_colon_count(selector) != meth.args.length() ||
+    selector.contains("::") {
+    blood_skip(
+      state, emit_cls, selector, "variadic bridge: selector unconfirmed (colon count != arg count)",
+    )
+    return ()
+  }
+  let n_arr = meth.args.length() - 1
+  let mut ai = 0
+  while ai < n_arr {
+    if !blood_is_const_id_array_arg(meth.args[ai]) {
+      blood_skip(
+        state, emit_cls, selector, "variadic bridge: sibling params unsupported (phase-2)",
+      )
+      return ()
+    }
+    ai = ai + 1
+  }
+  let raw_segs : Array[String] = []
+  for pc in selector.split(":") {
+    raw_segs.push(pc.to_owned())
+  }
+  let mut seg_n = raw_segs.length()
+  while seg_n > 0 && raw_segs[seg_n - 1].is_empty() {
+    seg_n = seg_n - 1
+  }
+  if seg_n != n_arr + 1 || seg_n == 0 || raw_segs[seg_n - 1] != "count" {
+    blood_skip(
+      state, emit_cls, selector, "variadic bridge: selector/param mismatch",
+    )
+    return ()
+  }
+  let is_class = meth.class_method
+  let family = retain_family(selector)
+  let is_init = !is_class &&
+    (match family {
+      Init => true
+      _ => false
+    })
+  let marker = blood_marker(state, emit_cls)
+  let mut blood_ret = ""
+  match
+    blood_type(
+      state,
+      meth.return_ty,
+      Return,
+      emit_cls,
+      names,
+      root,
+      opts,
+      emit_cls,
+      selector,
+      family,
+    ) {
+    Err(e) => {
+      blood_skip(state, emit_cls, selector, "variadic bridge: return: \{e}")
+      return ()
+    }
+    Ok((_, bt)) =>
+      if is_init {
+        blood_ret = "objc.Retained<\{marker}>"
+      } else if bt.has_prefix("objc.Id<") && bt.has_suffix(">") {
+        blood_ret = bt
+      } else {
+        blood_skip(
+          state,
+          emit_cls,
+          selector,
+          "variadic bridge: non-Id return \{bt}",
+        )
+        return ()
+      }
+  }
+  // Blood param names: receiver seed, then one per array arg (IR arg
+  // names), then the trailing count (Python always names it `count`).
+  let used_params : Map[String, Bool] = Map([])
+  if !is_class {
+    used_params.set("obj", true)
+  }
+  let cnames : Array[String] = []
+  let mut bi = 0
+  while bi < n_arr {
+    cnames.push(blood_param_name(meth.args[bi].name, bi, used_params))
+    bi = bi + 1
+  }
+  let count_name = blood_param_name(
+    "count",
+    meth.args.length() - 1,
+    used_params,
+  )
+  let mut opname = blood_raise_op_base(emit_cls, def_cls, selector, opts, false)
+  while used_ops.contains(opname) {
+    opname = "\{opname}_2"
+  }
+  used_ops.set(opname, true)
+  let sym = "blood_\{opts.package_name}_\{opname}"
+  // --- C bridge body (once per symbol) ---
+  if !state.count_bridge_seen.contains(sym) {
+    state.count_bridge_seen.set(sym, true)
+    let c_params : Array[String] = []
+    if !is_class {
+      c_params.push("void *obj")
+    }
+    for c in cnames {
+      c_params.push("void **\{c}")
+    }
+    c_params.push("int64_t \{count_name}")
+    let send_parts : Array[String] = []
+    let mut si = 0
+    while si < seg_n - 1 {
+      send_parts.push("\{raw_segs[si]}:\{cnames[si]}")
+      si = si + 1
+    }
+    send_parts.push("count:(NSUInteger)\{count_name}")
+    let recv = if is_class {
+      "[objc_getClass(\"\{blood_escape(emit_cls)}\") "
+    } else {
+      "[(id)obj "
+    }
+    let send_expr = recv + send_parts.join(" ") + "]"
+    state.count_bridge_c_fns.push(
+      "void *\{sym}(\{c_params.join(", ")}) {\n  return \{send_expr};\n}",
+    )
+  }
+  state.symbols.set(sym, true)
+  state.count_bridge_needed = true
+  // --- Blood extern op (in the receiving class service) ---
+  let params : Array[String] = []
+  if !is_class {
+    params.push("obj: objc.Id<\{marker}>")
+  }
+  for c in cnames {
+    params.push("@ptr \{c}: [u64]")
+  }
+  params.push("\{count_name}: u64")
+  out.push(
+    "    fn \{opname}(\{params.join(", ")}) -> \{blood_ret} = \"\{blood_escape(sym)}\";\n",
+  )
+  let kind_s = if is_class { "class" } else { "instance" }
+  let status = if def_cls == emit_cls {
+    "emitted-bridge"
+  } else {
+    "emitted-bridge-inherited"
+  }
+  blood_coverage_emit_status(
+    state, emit_cls, opname, selector, kind_s, def_cls, status,
+  )
+}
+
+///|
+/// `bridge.m` source text (empty when no count bridge was emitted).
+/// Mirrors the Python header: MRC (no ARC), class-factory (+0)
+/// returns are autoreleased, init (+1) returns pass through.
+fn blood_bridge_m_source(state : BloodState, blood : BloodOptions) -> String {
+  if !state.count_bridge_needed {
+    return ""
+  }
+  let buf = StringBuilder()
+  buf.write_string(
+    "// GENERATED by emit_blood — do not edit.\n// C bridges for pointer+count (`:count:`) methods: plain-extern ops\n// cannot use @objc for these (selector colon-count rule), so each\n// forwards to the pointer+count selector exactly as phase-1's\n// bridge.m does. Compiled MRC (no ARC): class-factory (+0)\n// returns are autoreleased; init (+1) returns pass through.\n",
+  )
+  buf.write_string("#import <Foundation/Foundation.h>\n")
+  if blood.framework != "" && blood.framework != "Foundation" {
+    buf.write_string("#import <\{blood.framework}/\{blood.framework}.h>\n")
+  }
+  buf.write_string("#import <objc/runtime.h>\n#include <stdint.h>\n\n")
+  buf.write_string(state.count_bridge_c_fns.join("\n\n"))
+  buf.write_string("\n")
+  buf.to_string()
+}
+
+///|
 /// `bridge_out.m` source text (empty when no bridge was emitted).
 /// Mirrors the Python header/helpers assembly; imports follow the
 /// package framework (Foundation always, plus the unit framework).
@@ -3148,6 +3410,14 @@ fn blood_emit_method(
       return ()
     }
     None => ()
+  }
+  // Pointer+count selectors route to the count bridge first (their
+  // `const[]` args are inputs, never pack lanes).
+  if blood_is_count_bridge_candidate(meth) {
+    blood_emit_count_bridge_method(
+      state, emit_cls, def_cls, meth, names, root, opts, used_ops, out,
+    )
+    return ()
   }
   // Non-raise out shapes route to the pack bridge; the `^?`-excluded
   // remainder keeps the plain-path skip below (unchanged bucket).
@@ -3676,15 +3946,22 @@ pub fn HeaderIr::emit_blood_with_config(
     mbuf.write_string("            \"\{blood_escape(sym)}\",\n")
   }
   mbuf.write_string("        ]\n")
-  if state.bridge_needed {
+  if state.bridge_needed || state.count_bridge_needed {
     let fw_list = if blood.framework.is_empty() ||
       blood.framework == "Foundation" {
       "\"Foundation\""
     } else {
       "\"\{blood_escape(blood.framework)}\", \"Foundation\""
     }
+    let sources = if state.bridge_needed && state.count_bridge_needed {
+      "\"bridge_out.m\", \"bridge.m\""
+    } else if state.bridge_needed {
+      "\"bridge_out.m\""
+    } else {
+      "\"bridge.m\""
+    }
     mbuf.write_string(
-      "        macos: Link {\n            c_sources: [\"bridge_out.m\"]\n            frameworks: [\{fw_list}]\n        }\n",
+      "        macos: Link {\n            c_sources: [\{sources}]\n            frameworks: [\{fw_list}]\n        }\n",
     )
   }
   mbuf.write_string("    }\n}\n")
@@ -3695,5 +3972,6 @@ pub fn HeaderIr::emit_blood_with_config(
     coverage,
     skips: state.skips,
     bridge_out: blood_bridge_out_source(state, blood),
+    bridge_m: blood_bridge_m_source(state, blood),
   })
 }

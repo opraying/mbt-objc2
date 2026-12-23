@@ -89,6 +89,12 @@ fn emit_blood_sibling(
           Ok(_) => ()
         }
       }
+      if !out.bridge_m.is_empty() {
+        match write_utf8_file("\{dir}/bridge.m", out.bridge_m) {
+          Err(e) => die(e)
+          Ok(_) => ()
+        }
+      }
       blood_stamp_store(pkg, "\{framework}\n\{u.stub}")
       println(
         "blood: \{pkg} wrote \{dir}/gen.blood skips=\{out.skips.length()}",

@@ -416,10 +416,11 @@ test "blood config: skip drops op, rename changes op name only" {
 ///|
 test "blood schemas: BLOOD_SCHEMA independent of EMIT_SCHEMA" {
   inspect(BLOOD_SCHEMA != EMIT_SCHEMA, content="true")
-  // blood6: inherited materialized raises (blood5: multi-Id raises,
-  // blood4: FnIr GenCFns ops + ^? -> Ptr<u8>, blood3: pack bridges,
-  // blood2 raise trampolines, blood1 scaffold).
-  inspect(BLOOD_SCHEMA, content="blood6")
+  // blood7: bridge.m count bridges (blood6: inherited materialized
+  // raises, blood5: multi-Id raises, blood4: FnIr GenCFns ops + ^?
+  // -> Ptr<u8>, blood3: pack bridges, blood2 raise trampolines,
+  // blood1 scaffold).
+  inspect(BLOOD_SCHEMA, content="blood7")
   inspect(
     blood_stamp_path("Foundation"),
     content="_cache/emit-stamps/Foundation.blood-stamp",
@@ -1383,6 +1384,231 @@ test "blood bridge rotation and protocol receiver cast" {
   inspect(
     out.bridge_out.contains("id<WidgetDelegate> o0_local = nil;"),
     content="true",
+  )
+}
+
+///|
+/// Pointer+count fixture: `...WithObjects:count:` family shapes
+/// mirror parsed Foundation IR (`const[]` input spellings, `cnt`
+/// trailing arg, `instancetype` returns), plus a void count method,
+/// a sibling-param count method, and an output-buffer
+/// `getObjects:andKeys:count:` that must NOT become a count bridge.
+fn blood_count_bridge_fixture_ir() -> HeaderIr {
+  let const_arr = bt("ObjectType _Nonnull const[]", "^@", Some("nullable"))
+  let const_keys = bt(
+    "KeyType<NSCopying> _Nonnull const[]",
+    "^@",
+    Some("nullable"),
+  )
+  let out_buf = bt("ObjectType _Nonnull[]", "^@", Some("nullable"))
+  let cnt_ty = bt("NSUInteger", "Q", None)
+  let inst = bt("instancetype", "@", Some("nonnull"))
+  let void_ty = bt("void", "v", None)
+  {
+    classes: [
+      {
+        name: "NSObject",
+        super_name: None,
+        framework: "Foundation",
+        methods: [
+          {
+            class_method: false,
+            selector: "description",
+            return_ty: bns(),
+            args: [],
+          },
+        ],
+      },
+      {
+        name: "NSArray",
+        super_name: Some("NSObject"),
+        framework: "Foundation",
+        methods: [
+          {
+            class_method: true,
+            selector: "arrayWithObjects:count:",
+            return_ty: inst,
+            args: [
+              { name: "objects", ty: const_arr, },
+              { name: "cnt", ty: cnt_ty, },
+            ],
+          },
+          {
+            class_method: false,
+            selector: "initWithObjects:count:",
+            return_ty: inst,
+            args: [
+              { name: "objects", ty: const_arr, },
+              { name: "cnt", ty: cnt_ty, },
+            ],
+          },
+          {
+            class_method: false,
+            selector: "addObjects:count:",
+            return_ty: void_ty,
+            args: [
+              { name: "objects", ty: const_arr, },
+              { name: "count", ty: cnt_ty, },
+            ],
+          },
+          {
+            class_method: false,
+            selector: "replaceObjectsInRange:withObjects:count:",
+            return_ty: void_ty,
+            args: [
+              { name: "range", ty: bns_range(), },
+              { name: "objects", ty: const_arr, },
+              { name: "count", ty: cnt_ty, },
+            ],
+          },
+          {
+            class_method: false,
+            selector: "getObjects:andKeys:count:",
+            return_ty: void_ty,
+            args: [
+              { name: "objects", ty: out_buf, },
+              { name: "keys", ty: out_buf, },
+              { name: "count", ty: cnt_ty, },
+            ],
+          },
+        ],
+      },
+      {
+        name: "NSDictionary",
+        super_name: Some("NSObject"),
+        framework: "Foundation",
+        methods: [
+          {
+            class_method: true,
+            selector: "dictionaryWithObjects:forKeys:count:",
+            return_ty: inst,
+            args: [
+              { name: "objects", ty: const_arr, },
+              { name: "keys", ty: const_keys, },
+              { name: "cnt", ty: cnt_ty, },
+            ],
+          },
+        ],
+      },
+      {
+        name: "NSMutableArray",
+        super_name: Some("NSArray"),
+        framework: "Foundation",
+        methods: [],
+      },
+    ],
+    functions: [],
+    constants: [],
+    docs: Map([]),
+  }
+}
+
+///|
+fn blood_count_bridge_fixture_out() -> EmittedBlood {
+  blood_count_bridge_fixture_ir()
+  .emit_blood_with_config(
+    "foundation.generated.m",
+    TranslationConfig::empty(),
+    BloodOptions::new("foundation", "Foundation"),
+  )
+  .unwrap()
+}
+
+///|
+test "blood count bridge: factory/init/dict extern ops + bridge.m bodies" {
+  let out = blood_count_bridge_fixture_out()
+  // Blood ops live in the receiving class services (Python shape):
+  // class factories take no cls param; init takes the receiver.
+  inspect(
+    out.blood.contains(
+      "fn nsarray_array_with_objects_count(@ptr objects: [u64], count: u64) -> objc.Id<NsArray> = \"blood_foundation_nsarray_array_with_objects_count\";",
+    ),
+    content="true",
+  )
+  inspect(
+    out.blood.contains(
+      "fn nsarray_init_with_objects_count(obj: objc.Id<NsArray>, @ptr objects: [u64], count: u64) -> objc.Retained<NsArray> = \"blood_foundation_nsarray_init_with_objects_count\";",
+    ),
+    content="true",
+  )
+  inspect(
+    out.blood.contains(
+      "fn nsdictionary_dictionary_with_objects_for_keys_count(@ptr objects: [u64], @ptr keys: [u64], count: u64) -> objc.Id<NsDictionary> = \"blood_foundation_nsdictionary_dictionary_with_objects_for_keys_count\";",
+    ),
+    content="true",
+  )
+  // Inherited factory on the subclass: own extern op + C capture.
+  inspect(
+    out.blood.contains(
+      "fn nsmutablearray_array_with_objects_count(@ptr objects: [u64], count: u64) -> objc.Id<NsMutableArray> = \"blood_foundation_nsmutablearray_array_with_objects_count\";",
+    ),
+    content="true",
+  )
+  // bridge.m C bodies: verbatim-selector forwards.
+  inspect(
+    out.bridge_m.contains(
+      "void *blood_foundation_nsarray_array_with_objects_count(void **objects, int64_t count) {\n  return [objc_getClass(\"NSArray\") arrayWithObjects:objects count:(NSUInteger)count];\n}",
+    ),
+    content="true",
+  )
+  inspect(
+    out.bridge_m.contains(
+      "void *blood_foundation_nsarray_init_with_objects_count(void *obj, void **objects, int64_t count) {\n  return [(id)obj initWithObjects:objects count:(NSUInteger)count];\n}",
+    ),
+    content="true",
+  )
+  inspect(
+    out.bridge_m.contains(
+      "void *blood_foundation_nsdictionary_dictionary_with_objects_for_keys_count(void **objects, void **keys, int64_t count) {\n  return [objc_getClass(\"NSDictionary\") dictionaryWithObjects:objects forKeys:keys count:(NSUInteger)count];\n}",
+    ),
+    content="true",
+  )
+  inspect(
+    out.bridge_m.contains(
+      "return [objc_getClass(\"NSMutableArray\") arrayWithObjects:objects count:(NSUInteger)count];",
+    ),
+    content="true",
+  )
+  inspect(out.bridge_m.contains("#import <objc/runtime.h>"), content="true")
+  // Manifest links bridge.m (no pack bridges in this fixture).
+  inspect(out.manifest.contains("c_sources: [\"bridge.m\"]"), content="true")
+  inspect(
+    out.manifest.contains(
+      "\"blood_foundation_nsarray_array_with_objects_count\"",
+    ),
+    content="true",
+  )
+  inspect(out.coverage.contains("emitted-bridge"), content="true")
+}
+
+///|
+test "blood count bridge skips: void return, sibling param, output buffer" {
+  let out = blood_count_bridge_fixture_out()
+  let mut found_void = false
+  let mut found_sibling = false
+  let mut found_buffer = false
+  for s in out.skips {
+    if s.contains("NSArray addObjects:count:") &&
+      s.contains("variadic bridge: non-Id return ()") {
+      found_void = true
+    }
+    if s.contains("NSArray replaceObjectsInRange:withObjects:count:") &&
+      s.contains("variadic bridge: sibling params unsupported (phase-2)") {
+      found_sibling = true
+    }
+    if s.contains("NSArray getObjects:andKeys:count:") &&
+      s.contains("out-param needs C bridge") {
+      found_buffer = true
+    }
+  }
+  inspect(found_void, content="true")
+  inspect(found_sibling, content="true")
+  // Output buffers keep the pre-existing generic bucket untouched.
+  inspect(found_buffer, content="true")
+  inspect(out.blood.contains("nsarray_add_objects_count"), content="false")
+  inspect(
+    out.blood.contains("nsarray_get_objects_and_keys_count"),
+    content="false",
   )
 }
 
