@@ -821,12 +821,13 @@ test "blood fitted names: _and_return_error drop, _error kept (round16)" {
     out.blood.contains("blood_foundation_w_array_with_contents_of_url"),
     content="true",
   )
-  // Multi-Id raise: display is the fitted stem (labelled shortening
-  // to `copy_item_at_path` lands with stage 3; slice 1 keeps the
-  // middle piece), symbol stays on the legacy base.
+  // Multi-Id raise: stage-3 labelled shortening drops the middle
+  // `toPath` label from the display (`copy_item_at_path_plain`, the
+  // Python production spelling); the symbol stays on the legacy base.
+  inspect(out.blood.contains("fn copy_item_at_path_plain("), content="true")
   inspect(
-    out.blood.contains("fn copy_item_at_path_to_path_plain("),
-    content="true",
+    out.blood.contains("copy_item_at_path_to_path_plain("),
+    content="false",
   )
   inspect(
     out.blood.contains("blood_foundation_w_copy_item_at_path_to_path"),
@@ -835,6 +836,126 @@ test "blood fitted names: _and_return_error drop, _error kept (round16)" {
   inspect(
     out.blood.contains("@objc(\"copyItemAtPath:toPath:error:\")"),
     content="true",
+  )
+}
+
+///|
+test "blood fitted names: labelled owner, retry, taken (round16 slice 2)" {
+  // Stage 3 (`add_labelled_forms` parity): the extending overload
+  // wins the one-piece base, tied groups retry wider (keeping their
+  // long names), and a hand-written name blocks the base outright.
+  let s = bt("NSString *", "@", Some("nonnull"))
+  let s_opt = bt("NSString *", "@", Some("nullable"))
+  let ir : HeaderIr = {
+    classes: [
+      {
+        name: "W",
+        super_name: None,
+        framework: "Foundation",
+        methods: [
+          {
+            class_method: false,
+            selector: "openDoc:name:",
+            return_ty: bt("BOOL", "B", None),
+            args: [{ name: "p1", ty: s, }, { name: "p2", ty: s, }],
+          },
+          {
+            class_method: false,
+            selector: "openDoc:name:mode:",
+            return_ty: bt("BOOL", "B", None),
+            args: [
+              { name: "p1", ty: s, },
+              { name: "p2", ty: s, },
+              { name: "p3", ty: s_opt, },
+            ],
+          },
+          {
+            class_method: false,
+            selector: "fooBar:baz:",
+            return_ty: bt("BOOL", "B", None),
+            args: [{ name: "p1", ty: s, }, { name: "p2", ty: s, }],
+          },
+          {
+            class_method: false,
+            selector: "fooBar:qux:",
+            return_ty: bt("BOOL", "B", None),
+            args: [{ name: "p1", ty: s, }, { name: "p2", ty: s, }],
+          },
+        ],
+      },
+      {
+        name: "V",
+        super_name: None,
+        framework: "Foundation",
+        methods: [
+          {
+            class_method: false,
+            selector: "watchThing:forKey:options:",
+            return_ty: bt("BOOL", "B", None),
+            args: [
+              { name: "p1", ty: s, },
+              { name: "p2", ty: s, },
+              { name: "p3", ty: bt("NSUInteger", "Q", None), },
+            ],
+          },
+        ],
+      },
+    ],
+    functions: [],
+    constants: [],
+    docs: Map([]),
+  }
+  let cfg = TranslationConfig::empty()
+  cfg.handwritten_methods.set("V\twatch_thing", true)
+  let opts = BloodOptions::new("foundation", "Foundation")
+  let out = ir.emit_blood_with_config("x.m", cfg, opts).unwrap()
+  // Extending overload wins the base; the shorter sibling keeps its
+  // long name.
+  inspect(out.blood.contains("fn open_doc("), content="true")
+  inspect(out.blood.contains("fn open_doc_name("), content="true")
+  inspect(out.blood.contains("fn open_doc_name_mode("), content="false")
+  // Tied one-label groups: no winner at k=1, names stay long.
+  inspect(out.blood.contains("fn foo_bar("), content="false")
+  inspect(out.blood.contains("fn foo_bar_baz("), content="true")
+  inspect(out.blood.contains("fn foo_bar_qux("), content="true")
+  // Hand-written `watch_thing` blocks the k=1 base; the k=2 retry
+  // still wins its wider base.
+  inspect(out.blood.contains("fn watch_thing_for_key("), content="true")
+  inspect(
+    out.blood.contains("fn watch_thing_for_key_options("),
+    content="false",
+  )
+  inspect(out.blood.contains("fn watch_thing("), content="false")
+  inspect(
+    out.blood.contains("@objc(\"watchThing:forKey:options:\")"),
+    content="true",
+  )
+}
+
+///|
+test "blood fitted names: extending overload wins base (round16 slice 2)" {
+  let ir = blood_fnptr_fixture_ir()
+  let cfg = TranslationConfig::empty()
+  let state = blood_state_new()
+  let names = class_names_with_methods(ir.classes)
+  blood_fitted_ops_into(state, ir, cfg, names)
+  inspect(
+    state.fitted_ops
+    .get(
+      blood_fitted_key("NSArray", false, "sortedArrayUsingFunction:context:"),
+    )
+    .unwrap_or(""),
+    content="sorted_array_using_function_context",
+  )
+  inspect(
+    state.fitted_ops
+    .get(
+      blood_fitted_key(
+        "NSArray", false, "sortedArrayUsingFunction:context:hint:",
+      ),
+    )
+    .unwrap_or(""),
+    content="sorted_array_using_function",
   )
 }
 
@@ -1046,20 +1167,20 @@ test "blood raise factory: plain op, cb, ctx, guarded body and wrapper" {
   // Plain op in NsStringSys: trailing mut RaiseErrorSlot, Option<Id> return.
   inspect(
     out.blood.contains(
-      "fn string_with_contents_of_file_encoding_plain(cls: objc.ObjcClass, path: objc.Id<objc.NsString>, enc: NsStringEncoding, mut error_slot: RaiseErrorSlot) -> Option<objc.Id<objc.NsString>>;",
+      "fn string_with_contents_of_file_plain(cls: objc.ObjcClass, path: objc.Id<objc.NsString>, enc: NsStringEncoding, mut error_slot: RaiseErrorSlot) -> Option<objc.Id<objc.NsString>>;",
     ),
     content="true",
   )
   inspect(
     out.blood.contains(
-      "@objc(\"stringWithContentsOfFile:encoding:error:\")\n    fn string_with_contents_of_file_encoding_plain(",
+      "@objc(\"stringWithContentsOfFile:encoding:error:\")\n    fn string_with_contents_of_file_plain(",
     ),
     content="true",
   )
   // Callback accessor + shared support types, deduped in one package.
   inspect(
     out.blood.contains(
-      "@c_symbol(\"blood_foundation_nsstring_string_with_contents_of_file_encoding\")\n    fn string_with_contents_of_file_encoding_callback() -> std.ffi.CFn<fn(Option<std.ffi.Ptr<u8>>) -> ()>;",
+      "@c_symbol(\"blood_foundation_nsstring_string_with_contents_of_file_encoding\")\n    fn string_with_contents_of_file_callback() -> std.ffi.CFn<fn(Option<std.ffi.Ptr<u8>>) -> ()>;",
     ),
     content="true",
   )
@@ -1087,7 +1208,7 @@ test "blood raise factory: plain op, cb, ctx, guarded body and wrapper" {
   )
   inspect(
     out.blood.contains(
-      "let result = NsStringSys.string_with_contents_of_file_encoding_plain(cls, path, enc, mut err_slot)",
+      "let result = NsStringSys.string_with_contents_of_file_plain(cls, path, enc, mut err_slot)",
     ),
     content="true",
   )
@@ -1100,7 +1221,7 @@ test "blood raise factory: plain op, cb, ctx, guarded body and wrapper" {
   )
   inspect(
     out.blood.contains(
-      "objc.try_c_fn(NsStringSys.string_with_contents_of_file_encoding_callback(), at.raw())?",
+      "objc.try_c_fn(NsStringSys.string_with_contents_of_file_callback(), at.raw())?",
     ),
     content="true",
   )
@@ -1329,7 +1450,7 @@ test "blood raise init: alloc outside guard, placeholder forgotten on failure" {
   let out = blood_raise_fixture_out()
   inspect(
     out.blood.contains(
-      "fn init_with_contents_of_file_used_encoding_plain(obj: objc.Id<objc.NsString>, path: objc.Id<objc.NsString>, mut usedEncoding: u64, mut error_slot: RaiseErrorSlot) -> Option<objc.Id<objc.NsString>>;",
+      "fn init_with_contents_of_file_plain(obj: objc.Id<objc.NsString>, path: objc.Id<objc.NsString>, mut usedEncoding: u64, mut error_slot: RaiseErrorSlot) -> Option<objc.Id<objc.NsString>>;",
     ),
     content="true",
   )
@@ -1440,7 +1561,7 @@ test "blood raise skips: unconfirmed selector, inherited walk-only" {
   )
   // Apply-materialized raises DO emit on the subclass (next test).
   inspect(
-    out.blood.contains("string_with_contents_of_file_encoding_plain"),
+    out.blood.contains("string_with_contents_of_file_plain"),
     content="true",
   )
 }
@@ -1453,13 +1574,13 @@ test "blood raise inherited: materialized factory+init emit on subclass" {
   // (defining NSString), matching the own-class shape.
   inspect(
     out.blood.contains(
-      "fn string_with_contents_of_file_encoding_plain(cls: objc.ObjcClass, path: objc.Id<objc.NsString>, enc: NsStringEncoding, mut error_slot: RaiseErrorSlot) -> Option<objc.Id<objc.NsString>>;",
+      "fn string_with_contents_of_file_plain(cls: objc.ObjcClass, path: objc.Id<objc.NsString>, enc: NsStringEncoding, mut error_slot: RaiseErrorSlot) -> Option<objc.Id<objc.NsString>>;",
     ),
     content="true",
   )
   inspect(
     out.blood.contains(
-      "@c_symbol(\"blood_foundation_nsmutablestring_string_with_contents_of_file_encoding\")\n    fn string_with_contents_of_file_encoding_callback() -> std.ffi.CFn<fn(Option<std.ffi.Ptr<u8>>) -> ()>;",
+      "@c_symbol(\"blood_foundation_nsmutablestring_string_with_contents_of_file_encoding\")\n    fn string_with_contents_of_file_callback() -> std.ffi.CFn<fn(Option<std.ffi.Ptr<u8>>) -> ()>;",
     ),
     content="true",
   )
@@ -1471,7 +1592,7 @@ test "blood raise inherited: materialized factory+init emit on subclass" {
   )
   inspect(
     out.blood.contains(
-      "let result = NsMutableStringSys.string_with_contents_of_file_encoding_plain(cls, path, enc, mut err_slot)",
+      "let result = NsMutableStringSys.string_with_contents_of_file_plain(cls, path, enc, mut err_slot)",
     ),
     content="true",
   )
@@ -1491,7 +1612,7 @@ test "blood raise inherited: materialized factory+init emit on subclass" {
   // SUBCLASS marker; alloc resolves on the subclass service.
   inspect(
     out.blood.contains(
-      "fn init_with_contents_of_file_used_encoding_plain(obj: objc.Id<NsMutableString>, path: objc.Id<objc.NsString>, mut usedEncoding: u64, mut error_slot: RaiseErrorSlot) -> Option<objc.Id<NsMutableString>>;",
+      "fn init_with_contents_of_file_plain(obj: objc.Id<NsMutableString>, path: objc.Id<objc.NsString>, mut usedEncoding: u64, mut error_slot: RaiseErrorSlot) -> Option<objc.Id<NsMutableString>>;",
     ),
     content="true",
   )
@@ -1508,9 +1629,9 @@ test "blood raise inherited: materialized factory+init emit on subclass" {
     content="true",
   )
   // Walk-only instance raise: own trampoline on NSString only.
-  inspect(out.blood.contains("validate_value_for_key_plain"), content="true")
+  inspect(out.blood.contains("validate_value_plain"), content="true")
   // Multi-Id class-method copy materializes as well.
-  inspect(out.blood.contains("combine_with_plain"), content="true")
+  inspect(out.blood.contains("combine_plain"), content="true")
   // Coverage: subclass factory recorded as guarded on the subclass.
   inspect(
     out.coverage.contains(
@@ -1526,7 +1647,7 @@ test "blood raise multi-Id: two Id params cross as ctx words" {
   // Plain op: both Id params ride the send; trailing mut error slot.
   inspect(
     out.blood.contains(
-      "fn combine_with_plain(cls: objc.ObjcClass, a: objc.Id<objc.NsString>, b: objc.Id<objc.NsString>, mut error_slot: RaiseErrorSlot) -> Option<objc.Id<objc.NsString>>;",
+      "fn combine_plain(cls: objc.ObjcClass, a: objc.Id<objc.NsString>, b: objc.Id<objc.NsString>, mut error_slot: RaiseErrorSlot) -> Option<objc.Id<objc.NsString>>;",
     ),
     content="true",
   )
@@ -1562,7 +1683,7 @@ test "blood raise multi-Id: two Id params cross as ctx words" {
   )
   inspect(
     out.blood.contains(
-      "let result = NsStringSys.combine_with_plain(cls, a, b, mut err_slot)",
+      "let result = NsStringSys.combine_plain(cls, a, b, mut err_slot)",
     ),
     content="true",
   )
@@ -2110,7 +2231,7 @@ test "blood bridge bound streams: unit-primary Option-first natural order" {
   )
   inspect(
     out.blood.contains(
-      "let _ = NsStreamSysBridge.get_bound_streams_with_buffer_size_input_stream_output_stream_bridge(bufferSize, mut out)",
+      "let _ = NsStreamSysBridge.get_bound_streams_with_buffer_size_bridge(bufferSize, mut out)",
     ),
     content="true",
   )
@@ -2881,13 +3002,13 @@ test "blood caret-question: IMP returns, comparator params, nullable fn pointers
   )
   inspect(
     out.blood.contains(
-      "fn sorted_array_using_function_context_hint(obj: objc.Id<NsArray>, comparator: std.ffi.Ptr<u8>, context: Option<std.ffi.Ptr<u8>>, hint: Option<objc.Id<objc.NsData>>) -> objc.Id<NsArray>;",
+      "fn sorted_array_using_function(obj: objc.Id<NsArray>, comparator: std.ffi.Ptr<u8>, context: Option<std.ffi.Ptr<u8>>, hint: Option<objc.Id<objc.NsData>>) -> objc.Id<NsArray>;",
     ),
     content="true",
   )
   inspect(
     out.blood.contains(
-      "fn sort_using_function_context(obj: objc.Id<NsMutableArray>, compare: std.ffi.Ptr<u8>, context: Option<std.ffi.Ptr<u8>>);",
+      "fn sort_using_function(obj: objc.Id<NsMutableArray>, compare: std.ffi.Ptr<u8>, context: Option<std.ffi.Ptr<u8>>);",
     ),
     content="true",
   )

@@ -833,6 +833,318 @@ fn blood_error_stem(name : String) -> String? {
 }
 
 ///|
+/// One labelled-form candidate (stage 3 plan, `LabelPlan` parity).
+struct BloodLabelPlan {
+  key : String
+  short : String
+  labels : Array[String]
+  /// Index in `names` of the first labelled parameter.
+  first : Int32
+  /// Bare parameter names, `self` placeholder first for instance methods.
+  names : Array[String]
+  /// Trailing-optional flags aligned with `names`.
+  optionals : Array[Bool]
+}
+
+///|
+/// The class's options-enum groups (`Bitflags[…]` parameter types).
+fn blood_bitflags_groups(applied : HeaderIr) -> Map[String, Bool] {
+  let groups : Map[String, Bool] = Map([])
+  for c in applied.constants {
+    if c.options && !c.group.is_empty() {
+      groups.set(c.group, true)
+    }
+  }
+  groups
+}
+
+///|
+fn blood_arg_is_bitflags(ty : TypeIr, groups : Map[String, Bool]) -> Bool {
+  groups.contains(clean_objc_spelling(ty.spelling).trim().to_owned())
+}
+
+///|
+/// Trailing-optional flags over the public parameters, mirroring
+/// `rewrite_trailing_optionals` (idiom_optional.mbt): the trailing run
+/// of nullable / option-set parameters becomes optional, with the
+/// single-argument exceptions (lone option set; `set_*` / self-named /
+/// name-suffixed lone nullable).
+fn blood_pub_optionals(
+  pub_args : Array[ArgIr],
+  bare_names : Array[String],
+  current_name : String,
+  groups : Map[String, Bool],
+) -> Array[Bool] {
+  let n = pub_args.length()
+  let flags : Array[Bool] = []
+  for _ in 0..<n {
+    flags.push(false)
+  }
+  let mut run = 0
+  while run < n {
+    let a = pub_args[n - 1 - run]
+    // Out/array parameters publish non-Option types (`Out[T]`,
+    // ArrayView, inout) and never become trailing optionals.
+    let out_shape = is_out_param(a.ty) ||
+      is_id_out_arg(a) ||
+      is_id_array_in(a.ty)
+    if !out_shape &&
+      (
+        a.ty.nullability == Some("nullable") ||
+        blood_arg_is_bitflags(a.ty, groups)
+      ) {
+      run = run + 1
+    } else {
+      break
+    }
+  }
+  if n == 1 && run == 1 {
+    let a = pub_args[0]
+    let nullable = a.ty.nullability == Some("nullable")
+    if !nullable {
+      return flags
+    }
+    let pname = bare_names[0]
+    if current_name.has_prefix("set_") ||
+      current_name == pname ||
+      current_name.has_suffix("_\{pname}") {
+      return flags
+    }
+  }
+  let mut t = 0
+  while t < run {
+    flags[n - 1 - t] = true
+    t = t + 1
+  }
+  flags
+}
+
+///|
+/// Stage-3 plan for one method at base width `k` (`label_plan` parity,
+/// mains only: no `_raw`/`_async`/`new_with_` companions). Public
+/// parameters are the IR args minus stripped/data outs; struct-split
+/// shapes disqualify (their MoonBit headers take flattened params, so
+/// the piece count can never match there either).
+fn blood_label_plan(
+  meth : MethodIr,
+  current_name : String,
+  k : Int32,
+  config : TranslationConfig,
+  groups : Map[String, Bool],
+) -> BloodLabelPlan? {
+  if current_name.has_suffix("_cls") {
+    return None
+  }
+  if meth_split_struct(meth, config) is Some(_) {
+    return None
+  }
+  let pub_args : Array[ArgIr] = []
+  let bare_names : Array[String] = []
+  for i, a in meth.args {
+    // MoonBit public params drop only stripped outs; data outs stay
+    // as `Out[T]` / inout params, and a `count:` right after an id
+    // array folds into the array length (emit.mbt param loop).
+    if is_stripped_out(a) || is_count_after_array(meth.args, i) {
+      continue
+    }
+    if struct_array_arg(meth.args, i, config) is Some(_) ||
+      struct_ptr_arg(meth.args, i, config) is Some(_) ||
+      type_split(a.ty, config) is Some(_) {
+      return None
+    }
+    pub_args.push(a)
+    bare_names.push(arg_ident(a, i))
+  }
+  let pieces = selector_pieces(meth.selector)
+  if pieces.iter().any(fn(p) { p.contains("_") }) {
+    return None
+  }
+  let n = pub_args.length()
+  let pieces2 : Array[String] = pieces.copy()
+  if pieces2.length() == n + 1 && pieces2[pieces2.length() - 1] == "error" {
+    ignore(pieces2.pop())
+  }
+  if pieces2.length() != n || n <= k {
+    return None
+  }
+  let base0 = pieces2[:k].map(piece_ident).join("_")
+  if base0 == current_name || !is_plain_ident(base0) {
+    return None
+  }
+  let labels = pieces2[k:].map(piece_ident)
+  let self_off = if meth.class_method { 0 } else { 1 }
+  let names : Array[String] = []
+  if self_off == 1 {
+    names.push("self")
+  }
+  for nm in bare_names {
+    names.push(nm)
+  }
+  for li, label in labels {
+    if !is_plain_ident(label) || label == "self" {
+      return None
+    }
+    for lj, other in labels {
+      if lj != li && other == label {
+        return None
+      }
+    }
+    for j, nm in names {
+      if nm == label && j != self_off + k + li {
+        return None
+      }
+    }
+  }
+  let pub_opts = blood_pub_optionals(pub_args, bare_names, current_name, groups)
+  let optionals : Array[Bool] = []
+  if self_off == 1 {
+    optionals.push(false)
+  }
+  for o in pub_opts {
+    optionals.push(o)
+  }
+  Some({ key: "", short: base0, labels, first: self_off + k, names, optionals, })
+}
+
+///|
+/// `blood_label_plan` with the fitted-table key stamped by the caller
+/// (the plan itself is class-agnostic).
+fn blood_label_plan_for(
+  cls_name : String,
+  meth : MethodIr,
+  current_name : String,
+  k : Int32,
+  config : TranslationConfig,
+  groups : Map[String, Bool],
+) -> BloodLabelPlan? {
+  match blood_label_plan(meth, current_name, k, config, groups) {
+    Some(p) =>
+      Some({
+        key: blood_fitted_key(cls_name, meth.class_method, meth.selector),
+        short: p.short,
+        labels: p.labels,
+        first: p.first,
+        names: p.names,
+        optionals: p.optionals,
+      })
+    None => None
+  }
+}
+
+///|
+/// Group owner exactly as `group_owner` (idiom_labels.mbt): the member
+/// extending every other with optional-only extra labels, else the
+/// unique fewest-labels member; `None` on a tie. Returns the member
+/// index and whether the win extends (siblings stay unrelabelled).
+fn blood_label_group_owner(members : Array[BloodLabelPlan]) -> (Int32, Bool)? {
+  for idx, cand in members {
+    let mut ok = true
+    for o in members {
+      if o.labels.length() > cand.labels.length() {
+        ok = false
+        break
+      }
+      for t, l in o.labels {
+        if cand.labels[t] != l {
+          ok = false
+          break
+        }
+      }
+      if !ok {
+        break
+      }
+      for t in o.labels.length()..<cand.labels.length() {
+        if !cand.optionals[cand.first + t] {
+          ok = false
+          break
+        }
+      }
+      if !ok {
+        break
+      }
+    }
+    if ok {
+      return Some((idx, true))
+    }
+  }
+  let mut best : Int32 = -1
+  let mut tie = false
+  for idx, m in members {
+    if best < 0 {
+      best = idx
+    } else if m.labels.length() < members[best].labels.length() {
+      best = idx
+      tie = false
+    } else if m.labels.length() == members[best].labels.length() {
+      tie = true
+    }
+  }
+  if tie || best < 0 {
+    None
+  } else {
+    Some((best, false))
+  }
+}
+
+///|
+/// Stage 3 — labelled short forms (`add_labelled_forms` parity):
+/// rounds widen the base from one to three selector pieces; per round,
+/// same-base groups elect an owner (taken names block the base for
+/// that round). Only the elected owner is renamed; an extending win
+/// finishes the whole group, others retry wider.
+fn blood_labelled_forms(
+  applied : HeaderIr,
+  config : TranslationConfig,
+  ordered : Array[ClassIr],
+  current : Map[String, String],
+  taken : Map[String, Bool],
+) -> Unit {
+  let groups = blood_bitflags_groups(applied)
+  let done : Map[String, Bool] = Map([])
+  for k in 1..<4 {
+    let by_short : Map[String, Array[BloodLabelPlan]] = Map([])
+    for cls in ordered {
+      for meth in cls.methods {
+        let key = blood_fitted_key(cls.name, meth.class_method, meth.selector)
+        if done.contains(key) {
+          continue
+        }
+        let name = current.get(key).unwrap_or("")
+        match blood_label_plan_for(cls.name, meth, name, k, config, groups) {
+          Some(p) => {
+            let gkey = "\{cls.name}::\{p.short}"
+            match by_short.get(gkey) {
+              Some(arr) => arr.push(p)
+              None => by_short.set(gkey, [p])
+            }
+          }
+          None => ()
+        }
+      }
+    }
+    for gkey, members in by_short {
+      if taken.contains(gkey) {
+        continue
+      }
+      match blood_label_group_owner(members) {
+        Some((idx, extends)) => {
+          taken.set(gkey, true)
+          let owner = members[idx]
+          current.set(owner.key, owner.short)
+          done.set(owner.key, true)
+          if extends {
+            for m in members {
+              done.set(m.key, true)
+            }
+          }
+        }
+        None => ()
+      }
+    }
+  }
+}
+
+///|
 /// MoonBit fitted public names for every method of `applied`, computed
 /// the way the MoonBit pipeline derives them (round16 port):
 ///
@@ -853,8 +1165,9 @@ fn blood_error_stem(name : String) -> String? {
 /// (the config scan of the package's hand-written `.mbt`). MoonBit-only
 /// companions (`_raw`/`_async`/struct trampolines) and hand-written
 /// bodies the config scan misses are NOT modelled; the paired
-/// inventory (round16 FINDINGS) carries the residuals. Labelled short
-/// forms (stage 3, `add_labelled_forms`) land in the next slice.
+/// inventory (round16 FINDINGS) carries the residuals. Stage 3
+/// (`add_labelled_forms`) runs over the stage-2 names in
+/// `blood_labelled_forms`.
 fn blood_fitted_ops_into(
   state : BloodState,
   applied : HeaderIr,
@@ -941,7 +1254,7 @@ fn blood_fitted_ops_into(
       }
       let mut last_block = false
       for a in meth.args {
-        if !is_stripped_out(a) && !is_out_param(a.ty) {
+        if !is_stripped_out(a) {
           last_block = encode_key(a.ty.encode).has_prefix("^?")
         }
       }
@@ -951,6 +1264,8 @@ fn blood_fitted_ops_into(
       }
     }
   }
+  // Stage 3: labelled short forms over the stage-2 names.
+  blood_labelled_forms(applied, config, ordered, current, taken)
   for k, v in current {
     state.fitted_ops.set(k, v)
   }
