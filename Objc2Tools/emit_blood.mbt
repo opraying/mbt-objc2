@@ -146,7 +146,15 @@
 /// `new_with_objects_count` count bridge.
 /// (3) mechanical naming-tail flips vs Python (wrapper/bridge
 /// naming construction sites).
-pub const BLOOD_SCHEMA : String = "blood15"
+/// blood16: round15 emit-tail flips — Blood-side names only, C
+/// symbols frozen (maker ops embed no C symbol). Maker slug parity:
+/// `blood_maker_name` now applies Python `maker_name`'s exact
+/// replacement pipeline (`objc.Id<objc.AnyObj>` -> `id_anyobj`,
+/// `Option<` -> `opt_`, `fn(` dropped, ` -> ` -> `_ret_`, ...).
+/// Wrapper/bridge/plain op bases stay selector-derived: Python
+/// bases are MoonBit fitted names, unavailable in HeaderIr (see
+/// round15-emittail FINDINGS for the itemized STOP evidence).
+pub const BLOOD_SCHEMA : String = "blood16"
 
 ///|
 #derive(Eq)
@@ -1314,36 +1322,39 @@ fn blood_block_type(
 }
 
 ///|
-/// Maker name for a block signature string (deterministic; phase-1 used
-/// type-token names — M0 uses a compressed token form, documented delta).
+/// Maker name for a block signature string: Python `maker_name`
+/// slug parity (blood16) — the exact token-replacement pipeline of
+/// gen_blood_objc.py, in order: the two special Id forms first,
+/// then generic `objc.Id<` / `Option<` / Ptr forms, `mut bool`,
+/// `fn(` dropped, ` -> ` -> `_ret_`, punctuation folds (`,`/`<`/`.`
+/// -> `_`, spaces/`>`/parens dropped). Maker ops embed no C symbol
+/// (`@objc_block` lowering keys on the result type), so this flip
+/// is display-name only. sig spelling is this emitter's own
+/// `fn(types) -> ret` block-sig rendering.
 fn blood_maker_name(sig : String) -> String {
-  let buf = StringBuilder()
-  buf.write_string("make_")
-  let mut n = 0
-  for c in sig.to_array() {
-    if ('A' <= c && c <= 'Z') ||
-      ('a' <= c && c <= 'z') ||
-      ('0' <= c && c <= '9') ||
-      c == '_' {
-      buf.write_char(c)
-      n = n + 1
-    } else if c == ' ' {
-      // drop spaces (mut bool -> mutbool via the space drop)
-      ()
-    } else {
-      buf.write_char('_')
-      n = n + 1
-    }
+  let mut s = blood_replace_all(sig, "objc.Id<objc.AnyObj>", "id_anyobj")
+  s = blood_replace_all(s, "objc.Id<objc.NsString>", "id_nsstring")
+  s = blood_replace_all(s, "objc.Id<", "id_")
+  s = blood_replace_all(s, "Option<", "opt_")
+  s = blood_replace_all(s, "std.ffi.Ptr<u8>", "ptr_u8")
+  s = blood_replace_all(s, "mut bool", "mutbool")
+  s = blood_replace_all(s, "fn(", "")
+  s = blood_replace_all(s, " -> ", "_ret_")
+  s = blood_replace_all(s, ",", "_")
+  s = blood_replace_all(s, " ", "")
+  s = blood_replace_all(s, "<", "_")
+  s = blood_replace_all(s, ">", "")
+  s = blood_replace_all(s, "(", "")
+  s = blood_replace_all(s, ")", "")
+  s = blood_replace_all(s, ".", "_")
+  let mut name = "make_\{s}"
+  // Python `fit_ident` caps at 120 with an md5 suffix; no current
+  // package maker reaches the cap (longest flipped forms are far
+  // shorter), so a deterministic length suffix keeps the bound.
+  if name.length() > 120 {
+    name = "\{name[:111]}_\{name.length()}"
   }
-  let mut s = buf.to_string()
-  // Collapse runs of `_` textually cheap: leave as-is (stable, readable).
-  if s.has_suffix("_") {
-    s = s[:s.length() - 1].to_owned()
-  }
-  if s.length() > 120 {
-    s = "\{s[:110]}_\{s.length()}"
-  }
-  s
+  name
 }
 
 // ---------------------------------------------------------------------------

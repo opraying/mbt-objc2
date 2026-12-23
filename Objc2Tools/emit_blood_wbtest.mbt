@@ -351,8 +351,11 @@ test "blood NSString slice: block decode + maker, raise skip" {
   inspect(out.blood.contains("@objc_block(\"repeatable\")"), content="true")
   // Maker ops spell `make_` (round12 R6; `@objc_block` lowering keys
   // on the result type, not the op name — no C symbol embeds it).
+  // blood16: Python `maker_name` slug parity — the fixture sig
+  // `fn(objc.Id<objc.NsString>, mut bool) -> ()` slugs to
+  // `make_id_nsstring_mutbool_ret_`.
   inspect(
-    out.blood.contains("fn make_fn_objc_Id_objc_NsString"),
+    out.blood.contains("fn make_id_nsstring_mutbool_ret_"),
     content="true",
   )
   // Raise method: this fixture has no NSError class, so the guarded
@@ -420,6 +423,8 @@ test "blood config: skip drops op, rename changes op name only" {
 ///|
 test "blood schemas: BLOOD_SCHEMA independent of EMIT_SCHEMA" {
   inspect(BLOOD_SCHEMA != EMIT_SCHEMA, content="true")
+  // blood16: round15 maker slug parity (Python `maker_name`
+  // pipeline) — display names only, no C symbol embeds a maker.
   // blood15: round14 keyword escaping (r#self etc. at every op-name
   // site) + missing bridges (file-manager/glyph pack, NSArray
   // count) + mechanical naming-tail flips — C symbols frozen.
@@ -439,12 +444,38 @@ test "blood schemas: BLOOD_SCHEMA independent of EMIT_SCHEMA" {
   // materialized raises, blood5: multi-Id raises, blood4: FnIr
   // CFnsSys ops + ^? -> Ptr<u8>, blood3: pack bridges, blood2 raise
   // trampolines, blood1 scaffold).
-  inspect(BLOOD_SCHEMA, content="blood15")
+  inspect(BLOOD_SCHEMA, content="blood16")
   inspect(
     blood_stamp_path("Foundation"),
     content="_cache/emit-stamps/Foundation.blood-stamp",
   )
   inspect(IR_CACHE_SCHEMA, content="hir34")
+}
+
+///|
+test "blood maker slug: Python maker_name pipeline parity (blood16)" {
+  // Expected values computed by gen_blood_objc.py `maker_name` on
+  // the same sig strings (round15-emittail inventory: the pipeline
+  // reconstructs every Python BlockMkSys name from its sig).
+  inspect(
+    blood_maker_name("fn(u64, mut bool) -> ()"),
+    content="make_u64_mutbool_ret_",
+  )
+  inspect(blood_maker_name("fn() -> ()"), content="make__ret_")
+  inspect(
+    blood_maker_name("fn(Option<objc.Id<NsArray>>) -> bool"),
+    content="make_opt_id_NsArray_ret_bool",
+  )
+  inspect(
+    blood_maker_name(
+      "fn(objc.Id<objc.AnyObj>, objc.Id<objc.NsString>) -> objc.Id<NsError>",
+    ),
+    content="make_id_anyobj_id_nsstring_ret_id_NsError",
+  )
+  inspect(
+    blood_maker_name("fn(std.ffi.Ptr<u8>, NsRange) -> u64"),
+    content="make_ptr_u8_NsRange_ret_u64",
+  )
 }
 
 ///|
