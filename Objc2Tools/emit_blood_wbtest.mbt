@@ -418,6 +418,8 @@ test "blood config: skip drops op, rename changes op name only" {
 ///|
 test "blood schemas: BLOOD_SCHEMA independent of EMIT_SCHEMA" {
   inspect(BLOOD_SCHEMA != EMIT_SCHEMA, content="true")
+  // blood12: style-only Blood-native layout (header/namespace;
+  // section lines; @derive before @repr) — no renames/buckets.
   // blood11: marker casing + wrapper-const naming Python parity
   // (blood10: out-only Option<Id>-first pack bridges, blood9:
   // cross-package raise trampolines, blood8: GenConsts extern-var
@@ -425,7 +427,7 @@ test "blood schemas: BLOOD_SCHEMA independent of EMIT_SCHEMA" {
   // materialized raises, blood5: multi-Id raises, blood4: FnIr
   // GenCFns ops + ^? -> Ptr<u8>, blood3: pack bridges, blood2 raise
   // trampolines, blood1 scaffold).
-  inspect(BLOOD_SCHEMA, content="blood11")
+  inspect(BLOOD_SCHEMA, content="blood12")
   inspect(
     blood_stamp_path("Foundation"),
     content="_cache/emit-stamps/Foundation.blood-stamp",
