@@ -416,12 +416,13 @@ test "blood config: skip drops op, rename changes op name only" {
 ///|
 test "blood schemas: BLOOD_SCHEMA independent of EMIT_SCHEMA" {
   inspect(BLOOD_SCHEMA != EMIT_SCHEMA, content="true")
-  // blood9: cross-package raise trampolines (blood8: GenConsts
+  // blood10: out-only Option<Id>-first pack bridges in natural order
+  // (blood9: cross-package raise trampolines, blood8: GenConsts
   // extern-var getters, blood7: bridge.m count bridges, blood6:
   // inherited materialized raises, blood5: multi-Id raises, blood4:
   // FnIr GenCFns ops + ^? -> Ptr<u8>, blood3: pack bridges, blood2
   // raise trampolines, blood1 scaffold).
-  inspect(BLOOD_SCHEMA, content="blood9")
+  inspect(BLOOD_SCHEMA, content="blood10")
   inspect(
     blood_stamp_path("Foundation"),
     content="_cache/emit-stamps/Foundation.blood-stamp",
@@ -1131,9 +1132,11 @@ test "blood raise multi-Id: two Id params cross as ctx words" {
 
 ///|
 /// Pack-bridge fixture: NSStringEncoding tuple (a), applyTransform
-/// analog (b), out-only completePath analog (c), unplaceable selector +
-/// all-`Option<Id>` tuple skips (d), rotation-positive scan (e), and a
-/// protocol-receiver bridge (f). Shapes mirror parsed Foundation IR.
+/// analog (b), out-only completePath analog (c), unplaceable-selector
+/// skip + out-only `Option<Id>`-first natural tuple (d), rotation-
+/// positive scan (e), protocol-receiver bridge (f), and the
+/// bound-streams unit-primary shape (g). Shapes mirror parsed
+/// Foundation IR.
 fn blood_bridge_fixture_ir() -> HeaderIr {
   {
     classes: [
@@ -1288,6 +1291,49 @@ fn blood_bridge_fixture_ir() -> HeaderIr {
                 name: "inIndexRange",
                 ty: bt("NSRange *", "^{_NSRange=QQ}", None),
               },
+            ],
+          },
+        ],
+      },
+      {
+        name: "NSInputStream",
+        super_name: Some("NSObject"),
+        framework: "Foundation",
+        methods: [
+          {
+            class_method: false,
+            selector: "hasBytesAvailable",
+            return_ty: bt("BOOL", "B", None),
+            args: [],
+          },
+        ],
+      },
+      {
+        name: "NSOutputStream",
+        super_name: Some("NSObject"),
+        framework: "Foundation",
+        methods: [
+          {
+            class_method: false,
+            selector: "hasSpaceAvailable",
+            return_ty: bt("BOOL", "B", None),
+            args: [],
+          },
+        ],
+      },
+      {
+        name: "NSStream",
+        super_name: Some("NSObject"),
+        framework: "Foundation",
+        methods: [
+          {
+            class_method: true,
+            selector: "getBoundStreamsWithBufferSize:inputStream:outputStream:",
+            return_ty: bt("void", "v", None),
+            args: [
+              { name: "bufferSize", ty: bt("NSUInteger", "Q", None), },
+              { name: "inputStream", ty: bt("NSInputStream **", "^@", None), },
+              { name: "outputStream", ty: bt("NSOutputStream **", "^@", None), },
             ],
           },
         ],
@@ -1509,7 +1555,7 @@ test "blood bridge out-only completePath: primary stays first (no rotation)" {
 }
 
 ///|
-test "blood bridge skips: unconfirmed selector, all-Option<Id> tuple" {
+test "blood bridge skips: unconfirmed selector; out-only Option<Id>-first natural" {
   let out = blood_bridge_fixture_out()
   let mut found_unconfirmed = false
   let mut found_parser = false
@@ -1518,18 +1564,29 @@ test "blood bridge skips: unconfirmed selector, all-Option<Id> tuple" {
       s.contains("bridge: selector unconfirmed (colon count != arg count)") {
       found_unconfirmed = true
     }
-    if s.contains("NSString fetchInto:") &&
-      s.contains(
-        "tuple first element Option<Id<>>: tuple-type parser limitation (probed)",
-      ) {
+    if s.contains("tuple first element Option<Id<>>") {
       found_parser = true
     }
   }
   inspect(found_unconfirmed, content="true")
-  inspect(found_parser, content="true")
-  // No wrapper/op text for the skipped shapes in gen.blood.
+  inspect(found_parser, content="false")
+  // Out-only Option<Id>-first shape (`fetchInto:`: object primary +
+  // object out, no scalar/range lane) emits in natural order — the
+  // linguisticTagsInRange:/bound-streams Python round-6 analog.
+  inspect(
+    out.blood.contains(
+      "pub fn nsstring_fetch_into(obj: objc.Id<objc.NsString>) -> (Option<objc.Id<objc.NsString> >, Option<objc.Id<objc.NsString> >) needs { GenNSStringBridge } {",
+    ),
+    content="true",
+  )
+  inspect(
+    out.blood.contains(
+      "(if primary_raw == 0u64 { Option.None } else { Option.Some(objc.Id.from_raw_unchecked<objc.NsString>(primary_raw)) }, if out.o0_raw == 0u64 { Option.None } else { Option.Some(objc.Id.from_raw_unchecked<objc.NsString>(out.o0_raw)) })",
+    ),
+    content="true",
+  )
+  // No wrapper/op text for the skipped shape in gen.blood.
   inspect(out.blood.contains("mysteryOut"), content="false")
-  inspect(out.blood.contains("fetch_into"), content="false")
   // Buffer out with a count sibling is never a single-slot lane.
   let mut found_buffer = false
   for s in out.skips {
@@ -1573,6 +1630,43 @@ test "blood bridge rotation and protocol receiver cast" {
   )
   inspect(
     out.bridge_out.contains("id<WidgetDelegate> o0_local = nil;"),
+    content="true",
+  )
+}
+
+///|
+test "blood bridge bound streams: unit-primary Option-first natural order" {
+  let out = blood_bridge_fixture_out()
+  // Unit primary + two object outs: natural (Option<Id<A>>, Option<Id<B>>)
+  // order, no rotation partner and no parser-limitation skip.
+  inspect(
+    out.blood.contains(
+      "pub fn nsstream_get_bound_streams_with_buffer_size_input_stream_output_stream(bufferSize: u64) -> (Option<objc.Id<NsInputStream> >, Option<objc.Id<NsOutputStream> >) needs { GenNSStreamBridge } {",
+    ),
+    content="true",
+  )
+  inspect(
+    out.blood.contains(
+      "let _ = GenNSStreamBridge.nsstream_get_bound_streams_with_buffer_size_input_stream_output_stream_bridge(bufferSize, mut out)",
+    ),
+    content="true",
+  )
+  inspect(
+    out.blood.contains(
+      "(if out.o0_raw == 0u64 { Option.None } else { Option.Some(objc.Id.from_raw_unchecked<NsInputStream>(out.o0_raw)) }, if out.o1_raw == 0u64 { Option.None } else { Option.Some(objc.Id.from_raw_unchecked<NsOutputStream>(out.o1_raw)) })",
+    ),
+    content="true",
+  )
+  inspect(
+    out.bridge_out.contains(
+      "[NSStream getBoundStreamsWithBufferSize:a_bufferSize inputStream:&o0_local outputStream:&o1_local];",
+    ),
+    content="true",
+  )
+  inspect(
+    out.bridge_out.contains(
+      "uint64_t blood_foundation_nsstream_get_bound_streams_with_buffer_size_input_stream_output_stream_bridge(uint64_t bufferSize, BloodNsstreamGetBoundStreamsWithBufferSizeInputStreamOutputStreamOut *out)",
+    ),
     content="true",
   )
 }

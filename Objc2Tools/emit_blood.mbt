@@ -37,8 +37,10 @@
 ///   `emit_pack_bridge` parity, §4.6): primary return is the C return
 ///   word, out lanes ride one `@repr(C)` out struct crossed by `mut`,
 ///   and the Blood wrapper folds lanes into a tuple (`Option<Id<T>>`
-///   for object lanes, rotated last when an `Option<Id>` primary would
-///   otherwise lead). IR arg order IS selector order (colon-count
+///   for object lanes; emitted in natural order, rotated last only
+///   when an `Option<Id>` primary exists alongside outs whose first
+///   lane is non-object — Python round-6 tupleopt parity, probed on
+///   Blood 0.0.19). IR arg order IS selector order (colon-count
 ///   checked), so placement is certain; unsupported lane/param shapes
 ///   SKIP precisely. Raise+`id *` combos stay skiplisted (Python
 ///   parity); raise+scalar-ref crosses via the trampoline ctx above.
@@ -99,7 +101,12 @@
 /// error-translation refs qualify as `foundation.GenNSString` /
 /// `foundation.GenNSError` / `foundation.NsError` (Python round-4
 /// parity); `RaiseHeap`/`RaiseMem`/`RaiseErrSlot` stay package-local.
-pub const BLOOD_SCHEMA : String = "blood9"
+/// blood10: out-only `Option<Id>`-first pack bridges emit in natural
+/// order (Python round-6 tupleopt parity; Blood 0.0.19 probes show no
+/// tuple-parser generic drop) instead of skipping as a parser
+/// limitation. Rotation is retained when an `Option<Id>` primary lane
+/// exists alongside outs whose first lane is non-object.
+pub const BLOOD_SCHEMA : String = "blood10"
 
 ///|
 #derive(Eq)
@@ -2651,8 +2658,13 @@ fn blood_emit_bridge_method(
   }
   // Return components in selector order (IR-native; Python grafts
   // param-outs before tuple extras — documented delta, no MoonBit
-  // tuple order exists in IR). An `Option<Id>` primary rotates last
-  // (tuple-type parser limitation, probed in Python).
+  // tuple order exists in IR). Out-only `Option<Id>`-first tuples emit
+  // in natural order (Python round-6 tupleopt parity: Blood 0.0.19
+  // hand-probes accept `Option<Id<...>>`-first tuples with `>>`/`> >`
+  // and if-expr elements, no generic level dropped). Rotation (primary
+  // lane last) is retained only when an `Option<Id>` primary exists
+  // alongside outs whose first lane is non-object (the IR analog of
+  // Python's true-tuple extras, e.g. `attributeAtIndex:effectiveRange:`).
   let comp_types : Array[String] = []
   let comp_exprs : Array[String] = []
   if primary_kind == "scalar" {
@@ -2690,13 +2702,11 @@ fn blood_emit_bridge_method(
   }
   let mut rotate = false
   if comp_types.length() > 1 && comp_types[0].has_prefix("Option<objc.Id<") {
-    if primary_kind == "unit" {
-      blood_skip(
-        state, emit_cls, selector, "tuple first element Option<Id<>>: tuple-type parser limitation (probed)",
-      )
-      return ()
+    // `len(comp_types) > 1` with an `Option<Id>` head implies a primary
+    // component plus >= 1 lane (`lanes` is non-empty here).
+    if primary_kind == "optid" && lanes[0].kind != "obj" {
+      rotate = true
     }
-    rotate = true
   }
   let fin_types : Array[String] = []
   let fin_exprs : Array[String] = []
@@ -2709,12 +2719,6 @@ fn blood_emit_bridge_method(
   if rotate {
     fin_types.push(comp_types[0])
     fin_exprs.push(comp_exprs[0])
-    if fin_types[0].has_prefix("Option<objc.Id<") {
-      blood_skip(
-        state, emit_cls, selector, "tuple first element Option<Id<>>: tuple-type parser limitation (probed)",
-      )
-      return ()
-    }
   }
   // Shape signature guards the defining-class C dedupe: an inherited
   // re-emission must classify identically or it skips honestly.
