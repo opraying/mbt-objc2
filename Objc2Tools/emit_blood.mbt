@@ -77,7 +77,8 @@
 ///   selector+kind deduped.
 ///
 /// Output shape mirrors phase-1 `gen.blood` (`pub extern service <Marker>Sys`
-/// with `cls` + `<class>_<snake>` ops) so diffs stay meaningful.
+/// with `cls` + bare `<snake>` ops, round12 R2) so diffs stay
+/// meaningful; free-fn wrappers keep `<class>_<snake>` names.
 /// Op-name derivation differs from phase-1 by design: snake is derived
 /// from the IR selector, not from generated MoonBit method names.
 
@@ -535,6 +536,26 @@ fn blood_service_name(class_name : String) -> String {
 /// Pack-bridge companion service name (round12 R1): `<Marker>BridgeSys`.
 fn blood_bridge_service_name(class_name : String) -> String {
   "\{blood_marker_name(class_name)}BridgeSys"
+}
+
+///|
+/// Service-op spelling of a legacy receiver-prefixed op name
+/// (round12 R2): strip the single `<emit_cls_lower>_` prefix built
+/// at the two op-construction sites (plain path + raise-op base).
+/// The legacy prefixed name remains the source for coverage keys
+/// on wrapper lanes, wrapper/`_impl`/ctx names, and every C symbol
+/// (`blood_<pkg>_<opname>...`); only the in-service op name and
+/// `Svc.op(...)` call sites use the bare form — the service carries
+/// the receiver (round11 styleaudit section 1.2). Baseline census
+/// (Foundation + AppKit `--blood-out`): 0 within-service collisions
+/// after stripping, bridge services included.
+fn blood_strip_op_prefix(emit_cls : String, op : String) -> String {
+  let prefix = "\{emit_cls.to_lower()}_"
+  if op.has_prefix(prefix) {
+    op[prefix.length():].to_owned()
+  } else {
+    op
+  }
 }
 
 ///|
@@ -1896,6 +1917,10 @@ fn blood_emit_raise_method(
     opname = "\{opname}_2"
   }
   let plain_name = "\{opname}_raw"
+  // Service-op spellings strip the receiver prefix (round12 R2);
+  // `plain_name` (legacy) stays the dedupe key.
+  let svc_plain = "\{blood_strip_op_prefix(emit_cls, opname)}_raw"
+  let svc_callback = "\{blood_strip_op_prefix(emit_cls, opname)}_callback"
   used_ops.set(opname, true)
   used_ops.set(plain_name, true)
   let ctx_type = blood_ctx_type_name(opname)
@@ -1913,6 +1938,13 @@ fn blood_emit_raise_method(
   let err_home = blood_service_name("NSError")
   let str_svc = if cross_err { "foundation.\{str_home}" } else { str_home }
   let err_svc = if cross_err { "foundation.\{err_home}" } else { err_home }
+  // Error-translation ops are bare service ops (round12 R2 strip
+  // of the legacy prefixed spellings).
+  let err_domain_op = blood_strip_op_prefix("NSError", "nserror_domain")
+  let err_desc_op = blood_strip_op_prefix(
+    "NSError", "nserror_localized_description",
+  )
+  let str_utf8_op = blood_strip_op_prefix("NSString", "nsstring_utf8_string")
   let err_marker = if cross_err {
     "foundation.NsError"
   } else {
@@ -1935,7 +1967,7 @@ fn blood_emit_raise_method(
     " -> \{plain_ret}"
   }
   out.push(
-    "    @objc(\"\{blood_escape(selector)}\")\n    fn \{plain_name}(\{plain_params.join(", ")})\{plain_ret_text};\n    @c_symbol(\"\{blood_escape(body_symbol)}\")\n    fn \{opname}_callback() -> std.ffi.CFn<fn(Option<std.ffi.Ptr<u8>>) -> ()>;\n",
+    "    @objc(\"\{blood_escape(selector)}\")\n    fn \{svc_plain}(\{plain_params.join(", ")})\{plain_ret_text};\n    @c_symbol(\"\{blood_escape(body_symbol)}\")\n    fn \{svc_callback}() -> std.ffi.CFn<fn(Option<std.ffi.Ptr<u8>>) -> ()>;\n",
   )
   state.symbols.set(selector, true)
   state.symbols.set(body_symbol, true)
@@ -2046,7 +2078,7 @@ fn blood_emit_raise_method(
   }
   call_args.push("mut err_slot")
   bb.write_string(
-    "        let result = \{svc}.\{plain_name}(\{call_args.join(", ")})\n",
+    "        let result = \{svc}.\{svc_plain}(\{call_args.join(", ")})\n",
   )
   if result_kind == "id" || result_kind == "optid" {
     bb.write_string("        let result_raw: u64 = match result {\n")
@@ -2149,7 +2181,9 @@ fn blood_emit_raise_method(
   bb.write_string("    defer RaiseHeapSys.release(at)\n")
   if is_init {
     let alloc_op = blood_raise_op_base(emit_cls, emit_cls, "alloc", opts, false)
-    bb.write_string("    let alloc_handle = \{svc}.\{alloc_op}(\{svc}.cls())\n")
+    bb.write_string(
+      "    let alloc_handle = \{svc}.\{blood_strip_op_prefix(emit_cls, alloc_op)}(\{svc}.cls())\n",
+    )
     bb.write_string("    let ctx = \{ctx_type} { \{ctx_fields.join(", ")} }\n")
   }
   bb.write_string(
@@ -2159,7 +2193,7 @@ fn blood_emit_raise_method(
   if is_init {
     bb.write_string("    let thrown: Option<objc.Exception> = try {\n")
     bb.write_string(
-      "        objc.try_c_fn(\{svc}.\{opname}_callback(), at.raw())?\n",
+      "        objc.try_c_fn(\{svc}.\{svc_callback}(), at.raw())?\n",
     )
     bb.write_string("        Option.None\n    } catch {\n")
     bb.write_string(
@@ -2170,9 +2204,7 @@ fn blood_emit_raise_method(
     bb.write_string("        objc.release<\{marker}>(move alloc_handle)\n")
     bb.write_string("        fail exc\n    }\n")
   } else {
-    bb.write_string(
-      "    objc.try_c_fn(\{svc}.\{opname}_callback(), at.raw())?\n",
-    )
+    bb.write_string("    objc.try_c_fn(\{svc}.\{svc_callback}(), at.raw())?\n")
   }
   bb.write_string(
     "    let c = std.ffi.MutPtr.from_raw<\{ctx_type}>(at.raw()).read()\n",
@@ -2186,15 +2218,13 @@ fn blood_emit_raise_method(
   bb.write_string(
     "        let err_id = objc.Id.from_raw_unchecked<\{err_marker}>(c.error_raw)\n",
   )
-  bb.write_string("        let dom = \{err_svc}.nserror_domain(err_id)\n")
+  bb.write_string("        let dom = \{err_svc}.\{err_domain_op}(err_id)\n")
   bb.write_string(
-    "        let ename = \{str_svc}.nsstring_utf8_string(dom).to_str() ?? \"\"\n",
+    "        let ename = \{str_svc}.\{str_utf8_op}(dom).to_str() ?? \"\"\n",
   )
+  bb.write_string("        let desc = \{err_svc}.\{err_desc_op}(err_id)\n")
   bb.write_string(
-    "        let desc = \{err_svc}.nserror_localized_description(err_id)\n",
-  )
-  bb.write_string(
-    "        let reason = \{str_svc}.nsstring_utf8_string(desc).to_str() ?? \"\"\n",
+    "        let reason = \{str_svc}.\{str_utf8_op}(desc).to_str() ?? \"\"\n",
   )
   bb.write_string("        objc.end_autoreleased<objc.NsString>(move dom)\n")
   bb.write_string("        objc.end_autoreleased<objc.NsString>(move desc)\n")
@@ -3231,8 +3261,11 @@ fn blood_emit_bridge_method(
       []
     }
   }
+  // Bridge service ops strip the receiver prefix, keep `_bridge`
+  // (round12 R2; wrapper fn keeps the legacy prefixed name).
+  let svc_bridge_op = "\{blood_strip_op_prefix(emit_cls, opname)}_bridge"
   svc_ops.push(
-    "    fn \{opname}_bridge(\{extern_params.join(", ")}) -> u64 = \"\{symbol}\";",
+    "    fn \{svc_bridge_op}(\{extern_params.join(", ")}) -> u64 = \"\{symbol}\";",
   )
   state.bridge_svc_ops.set(emit_cls, svc_ops)
   // --- Blood wrapper ---
@@ -3264,9 +3297,9 @@ fn blood_emit_bridge_method(
   }
   call_args.push("mut out")
   let call_line = if primary_kind == "unit" {
-    "    let _ = \{svc}.\{opname}_bridge(\{call_args.join(", ")})"
+    "    let _ = \{svc}.\{svc_bridge_op}(\{call_args.join(", ")})"
   } else {
-    "    let primary_raw = \{svc}.\{opname}_bridge(\{call_args.join(", ")})"
+    "    let primary_raw = \{svc}.\{svc_bridge_op}(\{call_args.join(", ")})"
   }
   state.bridge_wrappers.push(
     "pub fn \{opname}(\{wparams.join(", ")})\{ret_clause} needs { \{svc} } {\n    let out = \{struct_name} { \{zero_fields.join(", ")} }\n\{call_line}\n    \{tail}\n}\n\n",
@@ -3487,7 +3520,7 @@ fn blood_emit_count_bridge_method(
   }
   params.push("\{count_name}: u64")
   out.push(
-    "    fn \{opname}(\{params.join(", ")}) -> \{blood_ret} = \"\{blood_escape(sym)}\";\n",
+    "    fn \{blood_strip_op_prefix(emit_cls, opname)}(\{params.join(", ")}) -> \{blood_ret} = \"\{blood_escape(sym)}\";\n",
   )
   let kind_s = if is_class { "class" } else { "instance" }
   let status = if def_cls == emit_cls {
@@ -3495,8 +3528,16 @@ fn blood_emit_count_bridge_method(
   } else {
     "emitted-bridge-inherited"
   }
+  // Coverage key is the bare service op (this lane's Blood-visible
+  // name; the C symbol above still derives from legacy `opname`).
   blood_coverage_emit_status(
-    state, emit_cls, opname, selector, kind_s, def_cls, status,
+    state,
+    emit_cls,
+    blood_strip_op_prefix(emit_cls, opname),
+    selector,
+    kind_s,
+    def_cls,
+    status,
   )
 }
 
@@ -3946,9 +3987,12 @@ fn blood_emit_method(
   used_ops.set(op, true)
   state.symbols.set(selector, true)
   let kind = if meth.class_method { "class" } else { "instance" }
-  blood_coverage_emit(state, emit_cls, op, selector, kind, def_cls)
+  // Service ops strip the receiver prefix (round12 R2); coverage
+  // keys follow the Blood-visible bare op on plain/count lanes.
+  let svc_op = blood_strip_op_prefix(emit_cls, op)
+  blood_coverage_emit(state, emit_cls, svc_op, selector, kind, def_cls)
   out.push(
-    "    @objc(\"\{blood_escape(selector)}\")\n    fn \{op}(\{params.join(", ")})\{ret_text};\n",
+    "    @objc(\"\{blood_escape(selector)}\")\n    fn \{svc_op}(\{params.join(", ")})\{ret_text};\n",
   )
 }
 
