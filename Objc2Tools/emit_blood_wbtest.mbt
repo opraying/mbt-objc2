@@ -351,8 +351,14 @@ test "blood NSString slice: block decode + maker, raise skip" {
     ),
     content="true",
   )
-  inspect(out.blood.contains("pub extern service BlockMkGen {"), content="true")
+  inspect(out.blood.contains("pub extern service BlockMkSys {"), content="true")
   inspect(out.blood.contains("@objc_block(\"repeatable\")"), content="true")
+  // Maker ops spell `make_` (round12 R6; `@objc_block` lowering keys
+  // on the result type, not the op name — no C symbol embeds it).
+  inspect(
+    out.blood.contains("fn make_fn_objc_Id_objc_NsString"),
+    content="true",
+  )
   // Raise method: this fixture has no NSError class, so the guarded
   // trampoline SKIPs with the same-package reason (no op, no wrapper).
   inspect(

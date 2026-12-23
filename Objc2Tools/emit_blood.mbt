@@ -1225,7 +1225,7 @@ fn blood_block_type(
 /// type-token names — M0 uses a compressed token form, documented delta).
 fn blood_maker_name(sig : String) -> String {
   let buf = StringBuilder()
-  buf.write_string("mk_")
+  buf.write_string("make_")
   let mut n = 0
   for c in sig.to_array() {
     if ('A' <= c && c <= 'Z') ||
@@ -4381,7 +4381,7 @@ pub fn HeaderIr::emit_blood_with_config(
   }
   if state.block_sigs.length() > 0 {
     buf.write_string(
-      "/// Block makers: convert a pure Blood closure to an ObjC heap block.\n/// Block bodies must be pure (no service calls); captures are copyable values.\npub extern service BlockMkGen {\n",
+      "/// Block makers: convert a pure Blood closure to an ObjC heap block.\n/// Block bodies must be pure (no service calls); captures are copyable values.\npub extern service BlockMkSys {\n",
     )
     state.symbols.set("_Block_copy", true)
     for sig in state.block_sigs {
