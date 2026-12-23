@@ -2071,6 +2071,14 @@ test "blood count bridge: factory/init/dict extern ops + bridge.m bodies" {
     ),
     content="true",
   )
+  // Synthetic alloc+init composite (round14 S2, Python new_* mode):
+  // NSArray only, no receiver param, Retained return.
+  inspect(
+    out.blood.contains(
+      "fn new_with_objects_count(@ptr objects: [u64], count: u64) -> objc.Retained<NsArray> = \"blood_foundation_nsarray_new_with_objects_count\";",
+    ),
+    content="true",
+  )
   inspect(
     out.blood.contains(
       "fn dictionary_with_objects_for_keys_count(@ptr objects: [u64], @ptr keys: [u64], count: u64) -> objc.Id<NsDictionary> = \"blood_foundation_nsdictionary_dictionary_with_objects_for_keys_count\";",
@@ -2094,6 +2102,12 @@ test "blood count bridge: factory/init/dict extern ops + bridge.m bodies" {
   inspect(
     out.bridge_m.contains(
       "void *blood_foundation_nsarray_init_with_objects_count(void *obj, void **objects, int64_t count) {\n  return [(id)obj initWithObjects:objects count:(NSUInteger)count];\n}",
+    ),
+    content="true",
+  )
+  inspect(
+    out.bridge_m.contains(
+      "void *blood_foundation_nsarray_new_with_objects_count(void **objects, int64_t count) {\n  return [[objc_getClass(\"NSArray\") alloc] initWithObjects:objects count:(NSUInteger)count];\n}",
     ),
     content="true",
   )
@@ -2150,6 +2164,155 @@ test "blood count bridge skips: void return, sibling param, output buffer" {
     out.blood.contains("nsarray_get_objects_and_keys_count"),
     content="false",
   )
+}
+
+///|
+test "blood bool-out pack bridges: fileExists/glyph tuples (round14 S2)" {
+  // Lone `BOOL *` out + word primary -> pack bridge tuple
+  // (Python fitted `(Bool, Bool)` / `(CGGlyph, Bool)` parity);
+  // a lone `NSUInteger *` out stays a plain mut-out op and a
+  // record primary never enters the bridge lane.
+  let bool_out = bt("BOOL *", "^B", None)
+  let bool_ty = bt("BOOL", "B", None)
+  let ir : HeaderIr = {
+    classes: [
+      {
+        name: "NSObject",
+        super_name: None,
+        framework: "Foundation",
+        methods: [],
+      },
+      {
+        name: "NSString",
+        super_name: Some("NSObject"),
+        framework: "Foundation",
+        methods: [
+          {
+            class_method: false,
+            selector: "length",
+            return_ty: bt("NSUInteger", "Q", None),
+            args: [],
+          },
+        ],
+      },
+      {
+        name: "NSFileManager",
+        super_name: Some("NSObject"),
+        framework: "Foundation",
+        methods: [
+          {
+            class_method: false,
+            selector: "fileExistsAtPath:isDirectory:",
+            return_ty: bool_ty,
+            args: [
+              { name: "path", ty: bns(), },
+              { name: "isDirectory", ty: bool_out, },
+            ],
+          },
+        ],
+      },
+      {
+        name: "NSLayoutManager",
+        super_name: Some("NSObject"),
+        framework: "AppKit",
+        methods: [
+          {
+            class_method: false,
+            selector: "glyphAtIndex:isValidIndex:",
+            return_ty: bt("CGGlyph", "I", None),
+            args: [
+              { name: "glyphIndex", ty: bt("NSUInteger", "Q", None), },
+              { name: "isValidIndex", ty: bool_out, },
+            ],
+          },
+        ],
+      },
+      {
+        name: "NSWidget",
+        super_name: Some("NSObject"),
+        framework: "Foundation",
+        methods: [
+          {
+            class_method: false,
+            selector: "totalCount:",
+            return_ty: bool_ty,
+            args: [{ name: "total", ty: bt("NSUInteger *", "^Q", None), }],
+          },
+          {
+            class_method: false,
+            selector: "rangeWithBoolOut:",
+            return_ty: bns_range(),
+            args: [{ name: "flag", ty: bool_out, }],
+          },
+        ],
+      },
+    ],
+    functions: [],
+    constants: [],
+    docs: Map([]),
+  }
+  let out = ir
+    .emit_blood_with_config(
+      "x.generated.m",
+      TranslationConfig::empty(),
+      BloodOptions::new("foundation", "Foundation"),
+    )
+    .unwrap()
+  // File-manager tuple bridge: service, extern op, wrapper, C body.
+  inspect(
+    out.blood.contains("pub extern service NsFileManagerSysBridge {"),
+    content="true",
+  )
+  inspect(
+    out.blood.contains(
+      "fn file_exists_at_path_is_directory_bridge(obj_raw: u64, path: u64, mut out: NsfilemanagerFileExistsAtPathIsDirectoryOut) -> u64 = \"blood_foundation_nsfilemanager_file_exists_at_path_is_directory_bridge\";",
+    ),
+    content="true",
+  )
+  inspect(
+    out.blood.contains(
+      "pub fn nsfilemanager_file_exists_at_path_is_directory(obj: objc.Id<NsFileManager>, path: objc.Id<objc.NsString>) -> (bool, bool) needs { NsFileManagerSysBridge } {",
+    ),
+    content="true",
+  )
+  inspect(
+    out.blood.contains("(primary_raw != 0u64, out.o0 != 0u64)"),
+    content="true",
+  )
+  inspect(
+    out.bridge_out.contains("fileExistsAtPath:a_path isDirectory:&o0_local"),
+    content="true",
+  )
+  // Glyph tuple bridge: (u32, bool) primary-first tuple.
+  inspect(
+    out.blood.contains("pub extern service NsLayoutManagerSysBridge {"),
+    content="true",
+  )
+  inspect(
+    out.blood.contains(
+      "pub fn nslayoutmanager_glyph_at_index_is_valid_index(obj: objc.Id<NsLayoutManager>, glyphIndex: u64) -> (u32, bool) needs { NsLayoutManagerSysBridge } {",
+    ),
+    content="true",
+  )
+  inspect(
+    out.bridge_out.contains("glyphAtIndex:a_glyphIndex isValidIndex:&o0_local"),
+    content="true",
+  )
+  // Controls stay plain: ^Q scalar out and record-primary ^B.
+  inspect(
+    out.blood.contains(
+      "fn total_count(obj: objc.Id<NsWidget>, mut total: u64) -> bool;",
+    ),
+    content="true",
+  )
+  inspect(
+    out.blood.contains(
+      "fn range_with_bool_out(obj: objc.Id<NsWidget>, mut flag: bool) -> NsRange;",
+    ),
+    content="true",
+  )
+  inspect(out.blood.contains("NsWidgetSysBridge"), content="false")
+  inspect(out.coverage.contains("emitted-bridge"), content="true")
 }
 
 ///|

@@ -2495,7 +2495,39 @@ fn blood_is_bridge_candidate(meth : MethodIr) -> Bool {
       return true
     }
   }
-  false
+  // BOOL-out pack lanes (round14 S2): a lone non-const `BOOL *`
+  // out whose primary return crosses as one word rides the pack
+  // bridge as a `(primary, bool)` tuple — Python parity for the
+  // fitted `(Bool, Bool)` / `(CGGlyph, Bool)` tuple returns
+  // (`fileExistsAtPath:isDirectory:`,
+  // `*GlyphAtIndex:isValidIndex:`). Every other scalar out stays
+  // a plain mut-out op (Python `Out[T]` fitted params); record
+  // primaries cannot cross as one word and never enter here.
+  if meth.return_ty.encode.has_prefix("{") {
+    return false
+  }
+  let mut bool_outs = 0
+  let mut other_outs = 0
+  for a in meth.args {
+    if blood_is_bool_out_arg(a) {
+      bool_outs = bool_outs + 1
+    } else if encode_key(a.ty.encode).has_prefix("^") &&
+      !a.ty.encode.has_prefix("r^") &&
+      !is_const_spelling(a.ty.spelling) {
+      other_outs = other_outs + 1
+    }
+  }
+  bool_outs == 1 && other_outs == 0
+}
+
+///|
+/// Non-const `BOOL *` out arg (`^B` encode): the pack-bridge bool
+/// lane shape (round14 S2). Const-qualified spellings are inputs,
+/// never lanes.
+fn blood_is_bool_out_arg(a : ArgIr) -> Bool {
+  encode_key(a.ty.encode) == "^B" &&
+  !a.ty.encode.has_prefix("r^") &&
+  !is_const_spelling(a.ty.spelling)
 }
 
 ///|
@@ -3608,6 +3640,46 @@ fn blood_emit_count_bridge_method(
   out.push(
     "    fn \{blood_escape_keyword(blood_strip_op_prefix(emit_cls, opname))}(\{params.join(", ")}) -> \{blood_ret} = \"\{blood_escape(sym)}\";\n",
   )
+  // Synthetic `new_with_objects_count` (round14 S2; Python
+  // `emit_variadic_bridge` new_* mode): NSArray's alloc+init
+  // composite over the sibling `initWithObjects:count:` bridge —
+  // `[[NSArray alloc] initWithObjects:objects count:]`. No
+  // selector of its own and no coverage row (Python `new_*`
+  // fitted-entry shape); scoped to NSArray, the
+  // switch-blocking variadic-tests site.
+  if emit_cls == "NSArray" &&
+    def_cls == "NSArray" &&
+    selector == "initWithObjects:count:" {
+    let new_sym = "blood_\{opts.package_name}_nsarray_new_with_objects_count"
+    if !state.count_bridge_seen.contains(new_sym) {
+      state.count_bridge_seen.set(new_sym, true)
+      let new_c_params : Array[String] = []
+      for c in cnames {
+        new_c_params.push("void **\{c}")
+      }
+      new_c_params.push("int64_t \{count_name}")
+      let new_parts : Array[String] = []
+      let mut nsi = 0
+      while nsi < seg_n - 1 {
+        new_parts.push("\{raw_segs[nsi]}:\{cnames[nsi]}")
+        nsi = nsi + 1
+      }
+      new_parts.push("count:(NSUInteger)\{count_name}")
+      state.count_bridge_c_fns.push(
+        "void *\{new_sym}(\{new_c_params.join(", ")}) {\n  return [[objc_getClass(\"\{blood_escape(emit_cls)}\") alloc] \{new_parts.join(" ")}];\n}",
+      )
+    }
+    state.symbols.set(new_sym, true)
+    state.count_bridge_needed = true
+    let new_params : Array[String] = []
+    for c in cnames {
+      new_params.push("@ptr \{c}: [u64]")
+    }
+    new_params.push("\{count_name}: u64")
+    out.push(
+      "    fn new_with_objects_count(\{new_params.join(", ")}) -> \{blood_ret} = \"\{blood_escape(new_sym)}\";\n",
+    )
+  }
   let kind_s = if is_class { "class" } else { "instance" }
   let status = if def_cls == emit_cls {
     "emitted-bridge"
