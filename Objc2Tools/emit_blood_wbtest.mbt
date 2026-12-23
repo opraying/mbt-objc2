@@ -363,7 +363,7 @@ test "blood NSString slice: block decode + maker, raise skip" {
   for s in out.skips {
     if s.contains("writeToFile:atomically:encoding:error:") &&
       s.contains(
-        "raise: trampoline needs GenNSString/GenNSError in same package",
+        "raise: trampoline needs NsStringSys/NsErrorSys in same package",
       ) {
       found_raise = true
     }
@@ -372,7 +372,7 @@ test "blood NSString slice: block decode + maker, raise skip" {
   inspect(out.blood.contains("fails"), content="false")
   inspect(
     out.coverage.contains(
-      "raise: trampoline needs GenNSString/GenNSError in same package",
+      "raise: trampoline needs NsStringSys/NsErrorSys in same package",
     ),
     content="true",
   )
@@ -425,10 +425,10 @@ test "blood schemas: BLOOD_SCHEMA independent of EMIT_SCHEMA" {
   // section lines; @derive before @repr) — no renames/buckets.
   // blood11: marker casing + wrapper-const naming Python parity
   // (blood10: out-only Option<Id>-first pack bridges, blood9:
-  // cross-package raise trampolines, blood8: GenConsts extern-var
+  // cross-package raise trampolines, blood8: ConstsSys extern-var
   // getters, blood7: bridge.m count bridges, blood6: inherited
   // materialized raises, blood5: multi-Id raises, blood4: FnIr
-  // GenCFns ops + ^? -> Ptr<u8>, blood3: pack bridges, blood2 raise
+  // CFnsSys ops + ^? -> Ptr<u8>, blood3: pack bridges, blood2 raise
   // trampolines, blood1 scaffold).
   inspect(BLOOD_SCHEMA, content="blood13")
   inspect(
@@ -678,7 +678,7 @@ fn blood_raise_fixture_out() -> EmittedBlood {
 ///|
 test "blood raise factory: plain op, cb, ctx, guarded body and wrapper" {
   let out = blood_raise_fixture_out()
-  // Plain op in GenNSString: trailing mut RaiseErrSlot, Option<Id> return.
+  // Plain op in NsStringSys: trailing mut RaiseErrSlot, Option<Id> return.
   inspect(
     out.blood.contains(
       "fn nsstring_string_with_contents_of_file_encoding_plain(cls: objc.ObjcClass, path: objc.Id<objc.NsString>, enc: NsStringEncoding, mut error_slot: RaiseErrSlot) -> Option<objc.Id<objc.NsString>>;",
@@ -716,25 +716,25 @@ test "blood raise factory: plain op, cb, ctx, guarded body and wrapper" {
   )
   inspect(
     out.blood.contains(
-      "let result = GenNSString.nsstring_string_with_contents_of_file_encoding_plain(cls, path, enc, mut err_slot)",
+      "let result = NsStringSys.nsstring_string_with_contents_of_file_encoding_plain(cls, path, enc, mut err_slot)",
     ),
     content="true",
   )
   // Wrapper: no receiver, fails Exception, NSError translated.
   inspect(
     out.blood.contains(
-      "pub fn nsstring_string_with_contents_of_file_encoding(path: objc.Id<objc.NsString>, enc: NsStringEncoding) -> objc.Id<objc.NsString> needs { GenNSString, RaiseHeap, RaiseMem, objc.TryRuntime, objc.Runtime, objc.AutoreleasePool, GenNSError, std.Unsafe } fails { objc.Exception } {",
+      "pub fn nsstring_string_with_contents_of_file_encoding(path: objc.Id<objc.NsString>, enc: NsStringEncoding) -> objc.Id<objc.NsString> needs { NsStringSys, RaiseHeap, RaiseMem, objc.TryRuntime, objc.Runtime, objc.AutoreleasePool, NsErrorSys, std.Unsafe } fails { objc.Exception } {",
     ),
     content="true",
   )
   inspect(
     out.blood.contains(
-      "objc.try_c_fn(GenNSString.nsstring_string_with_contents_of_file_encoding_cb(), at.raw())?",
+      "objc.try_c_fn(NsStringSys.nsstring_string_with_contents_of_file_encoding_cb(), at.raw())?",
     ),
     content="true",
   )
   inspect(
-    out.blood.contains("let dom = GenNSError.nserror_domain(err_id)"),
+    out.blood.contains("let dom = NsErrorSys.nserror_domain(err_id)"),
     content="true",
   )
   inspect(
@@ -756,7 +756,7 @@ test "blood raise factory: plain op, cb, ctx, guarded body and wrapper" {
 /// Cross-package raise fixture (AppKit-like): `NSWorkspace` only — no
 /// `NSString`/`NSError` classes in this package, so the guarded
 /// trampoline's error home is the `foundation` dependency (Python
-/// round-4 parity: `foundation.GenNSString`/`foundation.GenNSError`/
+/// round-4 parity: `foundation.NsStringSys`/`foundation.NsErrorSys`/
 /// `foundation.NsError`; `Raise*` support stays package-local).
 fn blood_cross_raise_fixture_ir() -> HeaderIr {
   let err_ty = bt("NSError **", "^@", Some("nullable"))
@@ -814,7 +814,7 @@ test "blood raise cross-package: foundation-qualified refs, local Raise support"
   // Wrapper needs + error translation qualify cross-package.
   inspect(
     out.blood.contains(
-      "needs { GenNSWorkspace, RaiseHeap, RaiseMem, objc.TryRuntime, objc.Runtime, objc.AutoreleasePool, foundation.GenNSString, foundation.GenNSError, std.Unsafe }",
+      "needs { NsWorkspaceSys, RaiseHeap, RaiseMem, objc.TryRuntime, objc.Runtime, objc.AutoreleasePool, foundation.NsStringSys, foundation.NsErrorSys, std.Unsafe }",
     ),
     content="true",
   )
@@ -825,24 +825,24 @@ test "blood raise cross-package: foundation-qualified refs, local Raise support"
     content="true",
   )
   inspect(
-    out.blood.contains("let dom = foundation.GenNSError.nserror_domain(err_id)"),
+    out.blood.contains("let dom = foundation.NsErrorSys.nserror_domain(err_id)"),
     content="true",
   )
   inspect(
     out.blood.contains(
-      "let ename = foundation.GenNSString.nsstring_utf8_string(dom).to_str() ?? \"\"",
+      "let ename = foundation.NsStringSys.nsstring_utf8_string(dom).to_str() ?? \"\"",
     ),
     content="true",
   )
   inspect(
     out.blood.contains(
-      "let desc = foundation.GenNSError.nserror_localized_description(err_id)",
+      "let desc = foundation.NsErrorSys.nserror_localized_description(err_id)",
     ),
     content="true",
   )
   inspect(
     out.blood.contains(
-      "let reason = foundation.GenNSString.nsstring_utf8_string(desc).to_str() ?? \"\"",
+      "let reason = foundation.NsStringSys.nsstring_utf8_string(desc).to_str() ?? \"\"",
     ),
     content="true",
   )
@@ -852,8 +852,8 @@ test "blood raise cross-package: foundation-qualified refs, local Raise support"
   )
   // No unqualified error-service leak; no local NsError marker from
   // the raise path (other ops may still register one — none here).
-  inspect(out.blood.contains("let dom = GenNSError."), content="false")
-  inspect(out.blood.contains("let ename = GenNSString."), content="false")
+  inspect(out.blood.contains("let dom = NsErrorSys."), content="false")
+  inspect(out.blood.contains("let ename = NsStringSys."), content="false")
   inspect(out.blood.contains("pub struct NsError {}"), content="false")
   // Raise support stays package-local (Python parity): emitted once
   // in this package, never referenced cross-package.
@@ -870,7 +870,7 @@ test "blood raise cross-package: foundation-qualified refs, local Raise support"
   inspect(out.coverage.contains("emitted-guarded"), content="true")
   inspect(
     out.coverage.contains(
-      "raise: trampoline needs GenNSString/GenNSError in same package",
+      "raise: trampoline needs NsStringSys/NsErrorSys in same package",
     ),
     content="false",
   )
@@ -905,7 +905,7 @@ test "blood raise cross-package gate: no foundation dep keeps the skip" {
   inspect(out.blood.contains("pub extern service RaiseHeap {"), content="false")
   inspect(
     out.coverage.contains(
-      "raise: trampoline needs GenNSString/GenNSError in same package",
+      "raise: trampoline needs NsStringSys/NsErrorSys in same package",
     ),
     content="true",
   )
@@ -959,13 +959,13 @@ test "blood raise init: alloc outside guard, placeholder forgotten on failure" {
   )
   inspect(
     out.blood.contains(
-      "pub fn nsstring_init_with_contents_of_file_used_encoding(path: objc.Id<objc.NsString>, mut usedEncoding: u64) -> objc.Retained<objc.NsString> needs { GenNSString, RaiseHeap, RaiseMem, objc.TryRuntime, objc.Runtime, objc.AutoreleasePool, GenNSError, std.Unsafe, objc.ObjcArc } fails { objc.Exception } {",
+      "pub fn nsstring_init_with_contents_of_file_used_encoding(path: objc.Id<objc.NsString>, mut usedEncoding: u64) -> objc.Retained<objc.NsString> needs { NsStringSys, RaiseHeap, RaiseMem, objc.TryRuntime, objc.Runtime, objc.AutoreleasePool, NsErrorSys, std.Unsafe, objc.ObjcArc } fails { objc.Exception } {",
     ),
     content="true",
   )
   inspect(
     out.blood.contains(
-      "let alloc_handle = GenNSString.nsstring_alloc(GenNSString.cls_nsstring())",
+      "let alloc_handle = NsStringSys.nsstring_alloc(NsStringSys.cls_nsstring())",
     ),
     content="true",
   )
@@ -1087,19 +1087,19 @@ test "blood raise inherited: materialized factory+init emit on subclass" {
   )
   inspect(
     out.blood.contains(
-      "pub fn nsmutablestring_string_with_contents_of_file_encoding_body(ctx: Option<std.ffi.Ptr<u8>>) needs { GenNSMutableString, RaiseMem } {",
+      "pub fn nsmutablestring_string_with_contents_of_file_encoding_body(ctx: Option<std.ffi.Ptr<u8>>) needs { NsMutableStringSys, RaiseMem } {",
     ),
     content="true",
   )
   inspect(
     out.blood.contains(
-      "let result = GenNSMutableString.nsmutablestring_string_with_contents_of_file_encoding_plain(cls, path, enc, mut err_slot)",
+      "let result = NsMutableStringSys.nsmutablestring_string_with_contents_of_file_encoding_plain(cls, path, enc, mut err_slot)",
     ),
     content="true",
   )
   inspect(
     out.blood.contains(
-      "pub fn nsmutablestring_string_with_contents_of_file_encoding(path: objc.Id<objc.NsString>, enc: NsStringEncoding) -> objc.Id<objc.NsString> needs { GenNSMutableString, RaiseHeap, RaiseMem, objc.TryRuntime, objc.Runtime, objc.AutoreleasePool, GenNSString, GenNSError, std.Unsafe } fails { objc.Exception } {",
+      "pub fn nsmutablestring_string_with_contents_of_file_encoding(path: objc.Id<objc.NsString>, enc: NsStringEncoding) -> objc.Id<objc.NsString> needs { NsMutableStringSys, RaiseHeap, RaiseMem, objc.TryRuntime, objc.Runtime, objc.AutoreleasePool, NsStringSys, NsErrorSys, std.Unsafe } fails { objc.Exception } {",
     ),
     content="true",
   )
@@ -1119,13 +1119,13 @@ test "blood raise inherited: materialized factory+init emit on subclass" {
   )
   inspect(
     out.blood.contains(
-      "let alloc_handle = GenNSMutableString.nsmutablestring_alloc(GenNSMutableString.cls_nsmutablestring())",
+      "let alloc_handle = NsMutableStringSys.nsmutablestring_alloc(NsMutableStringSys.cls_nsmutablestring())",
     ),
     content="true",
   )
   inspect(
     out.blood.contains(
-      "pub fn nsmutablestring_init_with_contents_of_file_used_encoding(path: objc.Id<objc.NsString>, mut usedEncoding: u64) -> objc.Retained<NsMutableString> needs { GenNSMutableString, RaiseHeap, RaiseMem, objc.TryRuntime, objc.Runtime, objc.AutoreleasePool, GenNSString, GenNSError, std.Unsafe, objc.ObjcArc } fails { objc.Exception } {",
+      "pub fn nsmutablestring_init_with_contents_of_file_used_encoding(path: objc.Id<objc.NsString>, mut usedEncoding: u64) -> objc.Retained<NsMutableString> needs { NsMutableStringSys, RaiseHeap, RaiseMem, objc.TryRuntime, objc.Runtime, objc.AutoreleasePool, NsStringSys, NsErrorSys, std.Unsafe, objc.ObjcArc } fails { objc.Exception } {",
     ),
     content="true",
   )
@@ -1190,14 +1190,14 @@ test "blood raise multi-Id: two Id params cross as ctx words" {
   )
   inspect(
     out.blood.contains(
-      "let result = GenNSString.nsstring_combine_with_plain(cls, a, b, mut err_slot)",
+      "let result = NsStringSys.nsstring_combine_with_plain(cls, a, b, mut err_slot)",
     ),
     content="true",
   )
   // Wrapper packs one raw_value word per Id param, guarded + fails.
   inspect(
     out.blood.contains(
-      "pub fn nsstring_combine_with(a: objc.Id<objc.NsString>, b: objc.Id<objc.NsString>) -> objc.Id<objc.NsString> needs { GenNSString, RaiseHeap, RaiseMem, objc.TryRuntime, objc.Runtime, objc.AutoreleasePool, GenNSError, std.Unsafe } fails { objc.Exception } {",
+      "pub fn nsstring_combine_with(a: objc.Id<objc.NsString>, b: objc.Id<objc.NsString>) -> objc.Id<objc.NsString> needs { NsStringSys, RaiseHeap, RaiseMem, objc.TryRuntime, objc.Runtime, objc.AutoreleasePool, NsErrorSys, std.Unsafe } fails { objc.Exception } {",
     ),
     content="true",
   )
@@ -1488,13 +1488,13 @@ test "blood bridge NSStringEncoding tuple: wrapper, extern, C send, manifest" {
   // scalar bool lane last; Option<Id> param crosses with move+forget.
   inspect(
     out.blood.contains(
-      "pub fn nsstring_string_encoding_for_data_encoding_options_converted_string_used_lossy_conversion(data: objc.Id<objc.NsData>, move encodingOptions: Option<objc.Id<NsDictionary>>) -> (NsStringEncoding, Option<objc.Id<objc.NsString> >, bool) needs { GenNSStringBridge } {",
+      "pub fn nsstring_string_encoding_for_data_encoding_options_converted_string_used_lossy_conversion(data: objc.Id<objc.NsData>, move encodingOptions: Option<objc.Id<NsDictionary>>) -> (NsStringEncoding, Option<objc.Id<objc.NsString> >, bool) needs { NsStringBridgeSys } {",
     ),
     content="true",
   )
   inspect(
     out.blood.contains(
-      "let primary_raw = GenNSStringBridge.nsstring_string_encoding_for_data_encoding_options_converted_string_used_lossy_conversion_bridge(objc.Id.raw_value<objc.NsData>(data), match move encodingOptions { .Some(id) => { let r = objc.Id.raw_value<NsDictionary>(id); objc.Id.forget<NsDictionary>(move id); r }, .None => 0u64 }, mut out)",
+      "let primary_raw = NsStringBridgeSys.nsstring_string_encoding_for_data_encoding_options_converted_string_used_lossy_conversion_bridge(objc.Id.raw_value<objc.NsData>(data), match move encodingOptions { .Some(id) => { let r = objc.Id.raw_value<NsDictionary>(id); objc.Id.forget<NsDictionary>(move id); r }, .None => 0u64 }, mut out)",
     ),
     content="true",
   )
@@ -1519,7 +1519,7 @@ test "blood bridge NSStringEncoding tuple: wrapper, extern, C send, manifest" {
     content="true",
   )
   inspect(
-    out.blood.contains("pub extern service GenNSMutableStringBridge {"),
+    out.blood.contains("pub extern service NsMutableStringBridgeSys {"),
     content="true",
   )
   // bridge_out.m: header, typedef, locals, verbatim-selector send in
@@ -1587,13 +1587,13 @@ test "blood bridge applyTransform: NSRange param words and range lane" {
   let out = blood_bridge_fixture_out()
   inspect(
     out.blood.contains(
-      "pub fn nsmutablestring_apply_transform_reverse_range_updated_range(obj: objc.Id<NsMutableString>, transform: objc.Id<objc.NsString>, reverse: bool, move range: NsRange) -> (bool, NsRange) needs { GenNSMutableStringBridge } {",
+      "pub fn nsmutablestring_apply_transform_reverse_range_updated_range(obj: objc.Id<NsMutableString>, transform: objc.Id<objc.NsString>, reverse: bool, move range: NsRange) -> (bool, NsRange) needs { NsMutableStringBridgeSys } {",
     ),
     content="true",
   )
   inspect(
     out.blood.contains(
-      "GenNSMutableStringBridge.nsmutablestring_apply_transform_reverse_range_updated_range_bridge(objc.Id.raw_value<NsMutableString>(obj), objc.Id.raw_value<objc.NsString>(transform), if reverse { 1u64 } else { 0u64 }, range.location, range.length, mut out)",
+      "NsMutableStringBridgeSys.nsmutablestring_apply_transform_reverse_range_updated_range_bridge(objc.Id.raw_value<NsMutableString>(obj), objc.Id.raw_value<objc.NsString>(transform), if reverse { 1u64 } else { 0u64 }, range.location, range.length, mut out)",
     ),
     content="true",
   )
@@ -1632,7 +1632,7 @@ test "blood bridge out-only completePath: primary stays first (no rotation)" {
   let out = blood_bridge_fixture_out()
   inspect(
     out.blood.contains(
-      "pub fn nsstring_complete_path_into_string_case_sensitive_matches_into_array_filter_types(obj: objc.Id<objc.NsString>, caseSensitive: bool, filterTypes: objc.Id<NsArray>) -> (u64, Option<objc.Id<objc.NsString> >, Option<objc.Id<NsArray> >) needs { GenNSStringBridge } {",
+      "pub fn nsstring_complete_path_into_string_case_sensitive_matches_into_array_filter_types(obj: objc.Id<objc.NsString>, caseSensitive: bool, filterTypes: objc.Id<NsArray>) -> (u64, Option<objc.Id<objc.NsString> >, Option<objc.Id<NsArray> >) needs { NsStringBridgeSys } {",
     ),
     content="true",
   )
@@ -1666,7 +1666,7 @@ test "blood bridge skips: unconfirmed selector; out-only Option<Id>-first natura
   // linguisticTagsInRange:/bound-streams Python round-6 analog.
   inspect(
     out.blood.contains(
-      "pub fn nsstring_fetch_into(obj: objc.Id<objc.NsString>) -> (Option<objc.Id<objc.NsString> >, Option<objc.Id<objc.NsString> >) needs { GenNSStringBridge } {",
+      "pub fn nsstring_fetch_into(obj: objc.Id<objc.NsString>) -> (Option<objc.Id<objc.NsString> >, Option<objc.Id<objc.NsString> >) needs { NsStringBridgeSys } {",
     ),
     content="true",
   )
@@ -1696,7 +1696,7 @@ test "blood bridge rotation and protocol receiver cast" {
   // Option<Id> primary rotates last behind the scalar+object lanes.
   inspect(
     out.blood.contains(
-      "pub fn nsstring_scan_into_count_into(obj: objc.Id<objc.NsString>) -> (u64, Option<objc.Id<objc.NsString> >, Option<objc.Id<objc.NsString> >) needs { GenNSStringBridge } {",
+      "pub fn nsstring_scan_into_count_into(obj: objc.Id<objc.NsString>) -> (u64, Option<objc.Id<objc.NsString> >, Option<objc.Id<objc.NsString> >) needs { NsStringBridgeSys } {",
     ),
     content="true",
   )
@@ -1709,7 +1709,7 @@ test "blood bridge rotation and protocol receiver cast" {
   // Protocol receiver: id<P> cast + protocol out local (not a class type).
   inspect(
     out.blood.contains(
-      "pub fn widgetdelegate_widget_did_finish_into(obj: objc.Id<WidgetDelegate>) -> (bool, Option<objc.Id<WidgetDelegate> >) needs { GenWidgetDelegateBridge } {",
+      "pub fn widgetdelegate_widget_did_finish_into(obj: objc.Id<WidgetDelegate>) -> (bool, Option<objc.Id<WidgetDelegate> >) needs { WidgetDelegateBridgeSys } {",
     ),
     content="true",
   )
@@ -1732,13 +1732,13 @@ test "blood bridge bound streams: unit-primary Option-first natural order" {
   // order, no rotation partner and no parser-limitation skip.
   inspect(
     out.blood.contains(
-      "pub fn nsstream_get_bound_streams_with_buffer_size_input_stream_output_stream(bufferSize: u64) -> (Option<objc.Id<NsInputStream> >, Option<objc.Id<NsOutputStream> >) needs { GenNSStreamBridge } {",
+      "pub fn nsstream_get_bound_streams_with_buffer_size_input_stream_output_stream(bufferSize: u64) -> (Option<objc.Id<NsInputStream> >, Option<objc.Id<NsOutputStream> >) needs { NsStreamBridgeSys } {",
     ),
     content="true",
   )
   inspect(
     out.blood.contains(
-      "let _ = GenNSStreamBridge.nsstream_get_bound_streams_with_buffer_size_input_stream_output_stream_bridge(bufferSize, mut out)",
+      "let _ = NsStreamBridgeSys.nsstream_get_bound_streams_with_buffer_size_input_stream_output_stream_bridge(bufferSize, mut out)",
     ),
     content="true",
   )
@@ -2381,9 +2381,9 @@ test "blood caret-question: IMP returns, comparator params, nullable fn pointers
 }
 
 ///|
-test "blood FnIr: GenCFns extern ops, slug dedup, struct-pointer words" {
+test "blood FnIr: CFnsSys extern ops, slug dedup, struct-pointer words" {
   let out = blood_fnptr_fixture_out()
-  inspect(out.blood.contains("pub extern service GenCFns {"), content="true")
+  inspect(out.blood.contains("pub extern service CFnsSys {"), content="true")
   inspect(
     out.blood.contains(
       "fn ns_string_from_selector(aSelector: objc.ObjcSel) -> objc.Id<objc.NsString> = \"NSStringFromSelector\";",
@@ -2491,7 +2491,7 @@ test "blood FnIr skips: va_list, too-wide callbacks, pseudo-fn prefixes" {
   }
   inspect(found_va, content="true")
   inspect(found_wide, content="true")
-  // `@sym:` rows emit GenConsts getters now (no blanket deferral);
+  // `@sym:` rows emit ConstsSys getters now (no blanket deferral);
   // the struct-typed var keeps a precise skip.
   inspect(found_sym, content="false")
   inspect(found_struct_var, content="true")
@@ -2504,12 +2504,12 @@ test "blood FnIr skips: va_list, too-wide callbacks, pseudo-fn prefixes" {
 }
 
 ///|
-test "blood GenConsts: extern var getter ops and bridge.m bodies" {
+test "blood ConstsSys: extern var getter ops and bridge.m bodies" {
   let out = blood_fnptr_fixture_out()
   // Object-pointer var: Id-typed op over a void* C getter.
   inspect(
     out.blood.contains(
-      "pub extern service GenConsts {\n    fn some_notification() -> objc.Id<objc.NsString> = \"blood_foundation_sym_some_notification\";",
+      "pub extern service ConstsSys {\n    fn some_notification() -> objc.Id<objc.NsString> = \"blood_foundation_sym_some_notification\";",
     ),
     content="true",
   )

@@ -29,7 +29,7 @@
 ///   `blood_emit_raise_method`); superclass-walk-only candidates,
 ///   non-trailing error slots,
 ///   uncrossable ctx params/returns, and a missing
-///   `GenNSString`/`GenNSError` home (same package, or a declared
+///   `NsStringSys`/`NsErrorSys` home (same package, or a declared
 ///   `foundation` dep — cross-package qualified refs, Python
 ///   round-4 parity) SKIP with precise reasons (never guess
 ///   a selector). Non-raise out shapes (`id *`, struct-by-value outs,
@@ -46,20 +46,20 @@
 ///   parity); raise+scalar-ref crosses via the trampoline ctx above.
 /// - Pointer+count selectors (`...WithObjects:count:` family) emit a
 ///   plain-extern C count bridge into `bridge.m` (Python
-///   `emit_variadic_bridge` parity): the Blood op in `Gen<C>` takes
+///   `emit_variadic_bridge` parity): the Blood op in `<Marker>Sys` takes
 ///   `@ptr <arr>: [u64]` raw element words + trailing `count: u64`;
 ///   the C function forwards to the verbatim selector (class captured
 ///   via `objc_getClass`; factory +0 / init +1 ownership mirrors the
 ///   plain path). Input arrays are IR `const[]` `^@` spellings;
 ///   output buffers (`getObjects:...`), sibling params, and
 ///   non-`Id` returns SKIP precisely.
-/// - `FnIr` C functions emit plain extern ops in `GenCFns` (§4.10):
+/// - `FnIr` C functions emit plain extern ops in `CFnsSys` (§4.10):
 ///   type mapping reuses `blood_type` under the `FnParam`/`FnReturn`
 ///   positions; ineligible shapes SKIP with precise `C function: ...`
 ///   reasons and pseudo-fns (`@conforms:`/`@opaque:`/`@typedef:`)
 ///   SKIP with `pseudo-fn ...` reasons (never guessed). `@sym:` extern
 ///   variables have no Blood extern-var form (probed refusals in
-///   FINDINGS): eligible rows emit `GenConsts` ops backed by generated
+///   FINDINGS): eligible rows emit `ConstsSys` ops backed by generated
 ///   C getters in `bridge.m` returning the variable's value (the
 ///   proven `void *` -> `Id` ABI of the count bridges); ineligible
 ///   rows SKIP with precise `extern var: ...` reasons.
@@ -76,7 +76,7 @@
 /// - Inherited methods are re-emitted per subclass (§4.9 default),
 ///   selector+kind deduped.
 ///
-/// Output shape mirrors phase-1 `gen.blood` (`pub extern service Gen<C>`
+/// Output shape mirrors phase-1 `gen.blood` (`pub extern service <Marker>Sys`
 /// with `cls_<lower>` + `<class>_<snake>` ops) so diffs stay meaningful.
 /// Op-name derivation differs from phase-1 by design: snake is derived
 /// from the IR selector, not from generated MoonBit method names.
@@ -250,7 +250,7 @@ struct BloodState {
   const_names : Map[String, Bool]
   raise_wrappers : Array[String]
   mut raise_needed : Bool
-  /// `GenNSString` + `GenNSError` will both be emitted in this package
+  /// `NsStringSys` + `NsErrorSys` will both be emitted in this package
   /// (same-package trampoline home, Python parity). When false but
   /// `opts.deps` declares `foundation`, trampolines qualify the
   /// error services cross-package instead (Python round-4 parity).
@@ -280,11 +280,11 @@ struct BloodState {
   count_bridge_c_fns : Array[String]
   count_bridge_seen : Map[String, Bool]
   mut count_bridge_needed : Bool
-  /// `GenConsts` extern-var ops + their C getter bodies in `bridge.m`
+  /// `ConstsSys` extern-var ops + their C getter bodies in `bridge.m`
   /// (`@sym:` rows; getter emission also sets `count_bridge_needed`).
   const_ops : Array[String]
   const_c_fns : Array[String]
-  /// `GenCFns` extern C-function ops (one line per emitted `FnIr`).
+  /// `CFnsSys` extern C-function ops (one line per emitted `FnIr`).
   fn_ops : Array[String]
   mut need_bits_f64 : Bool
   mut need_f64_bits : Bool
@@ -520,6 +520,21 @@ fn blood_marker_name(class_name : String) -> String {
     }
   }
   buf.to_string()
+}
+
+///|
+/// Per-class service name (round12 R1): `<Marker>Sys` over the
+/// acronym-titled marker stem (`NSString` -> `NsStringSys`,
+/// `NSURLSession` -> `NsUrlSessionSys`). The `Sys` suffix keeps the
+/// service distinct from the marker struct in the same namespace.
+fn blood_service_name(class_name : String) -> String {
+  "\{blood_marker_name(class_name)}Sys"
+}
+
+///|
+/// Pack-bridge companion service name (round12 R1): `<Marker>BridgeSys`.
+fn blood_bridge_service_name(class_name : String) -> String {
+  "\{blood_marker_name(class_name)}BridgeSys"
 }
 
 ///|
@@ -1628,7 +1643,7 @@ fn blood_emit_raise_method(
   // then qualifies the error-translation refs cross-package.
   if !state.has_string_error && !opts.deps.contains("foundation") {
     blood_skip(
-      state, emit_cls, selector, "raise: trampoline needs GenNSString/GenNSError in same package",
+      state, emit_cls, selector, "raise: trampoline needs NsStringSys/NsErrorSys in same package",
     )
     return ()
   }
@@ -1871,7 +1886,7 @@ fn blood_emit_raise_method(
   used_ops.set(plain_name, true)
   let ctx_type = blood_ctx_type_name(opname)
   let body_symbol = "blood_\{opts.package_name}_\{opname}"
-  let svc = "Gen\{emit_cls}"
+  let svc = blood_service_name(emit_cls)
   // Cross-package error home (Python `emit_raise` round-4 parity):
   // when NSString/NSError are not emitted in this package, qualify
   // the error-translation services and the NsError marker as
@@ -1880,8 +1895,10 @@ fn blood_emit_raise_method(
   // trampoline, foundation included). Same-package output is
   // unchanged byte-for-byte.
   let cross_err = !state.has_string_error
-  let str_svc = if cross_err { "foundation.GenNSString" } else { "GenNSString" }
-  let err_svc = if cross_err { "foundation.GenNSError" } else { "GenNSError" }
+  let str_home = blood_service_name("NSString")
+  let err_home = blood_service_name("NSError")
+  let str_svc = if cross_err { "foundation.\{str_home}" } else { str_home }
+  let err_svc = if cross_err { "foundation.\{err_home}" } else { err_home }
   let err_marker = if cross_err {
     "foundation.NsError"
   } else {
@@ -2953,7 +2970,7 @@ fn blood_emit_bridge_method(
   }
   used_ops.set(opname, true)
   let struct_name = blood_bridge_struct_name(defop)
-  let svc = "Gen\{emit_cls}Bridge"
+  let svc = blood_bridge_service_name(emit_cls)
   // --- C typedef + Blood struct + C fn (once per defining symbol) ---
   if !state.bridge_seen.contains(symbol) {
     state.bridge_seen.set(symbol, true)
@@ -3299,7 +3316,7 @@ fn blood_is_count_bridge_candidate(meth : MethodIr) -> Bool {
 /// Pointer+count bridge for one method (Python `emit_variadic_bridge`
 /// port to IR facts). Pure `@objc` ops cannot carry these (colon-count
 /// rule; a slice-of-Id param is likewise refused at access), so the
-/// Blood op is a plain extern in `Gen<emit_cls>` taking `@ptr [u64]`
+/// Blood op is a plain extern in `<Marker>Sys` taking `@ptr [u64]`
 /// raw element words + trailing `count: u64`, backed by a generated
 /// C function forwarding to the `:count:` selector. Class bridges
 /// capture the (receiving) class in C via `objc_getClass`, so they
@@ -3477,7 +3494,7 @@ fn blood_bridge_m_source(state : BloodState, blood : BloodOptions) -> String {
   }
   let buf = StringBuilder()
   buf.write_string(
-    "// GENERATED by emit_blood — do not edit by hand.\n// C bridges for pointer+count (`:count:`) methods: plain-extern ops\n// cannot use @objc for these (selector colon-count rule), so each\n// forwards to the pointer+count selector exactly as phase-1's\n// bridge.m does. Compiled MRC (no ARC): class-factory (+0)\n// returns are autoreleased; init (+1) returns pass through.\n// GenConsts extern-variable getters follow (Blood has no extern-var\n// form; each getter dlsym-resolves and dereferences its variable,\n// reading absent slice-only symbols as NULL/0).\n",
+    "// GENERATED by emit_blood — do not edit by hand.\n// C bridges for pointer+count (`:count:`) methods: plain-extern ops\n// cannot use @objc for these (selector colon-count rule), so each\n// forwards to the pointer+count selector exactly as phase-1's\n// bridge.m does. Compiled MRC (no ARC): class-factory (+0)\n// returns are autoreleased; init (+1) returns pass through.\n// ConstsSys extern-variable getters follow (Blood has no extern-var\n// form; each getter dlsym-resolves and dereferences its variable,\n// reading absent slice-only symbols as NULL/0).\n",
   )
   buf.write_string("#import <Foundation/Foundation.h>\n")
   if blood.framework != "" && blood.framework != "Foundation" {
@@ -3558,7 +3575,7 @@ fn blood_bridge_out_source(state : BloodState, blood : BloodOptions) -> String {
 /// (probed: `extern let` / service `let` / `@c_symbol` const all
 /// refused by the 0.0.19 parser; a direct `fn ... = "VAR"` op binds
 /// data as code and is refused at the manifest gate), so eligible
-/// rows emit a `GenConsts` op backed by a generated C getter in
+/// rows emit a `ConstsSys` op backed by a generated C getter in
 /// `bridge.m` — the proven `void *` -> `Id<...>` ABI of the count
 /// bridges for object pointers, encode-mapped C scalar returns for
 /// scalars. Getters resolve the variable with `dlsym(RTLD_DEFAULT)`
@@ -3657,7 +3674,7 @@ fn blood_emit_sym_const(
 
 ///|
 /// One `FnIr` row (§4.10): pseudo-fns skip precisely by prefix; a real
-/// C function emits one plain extern op into `GenCFns` when every type
+/// C function emits one plain extern op into `CFnsSys` when every type
 /// maps under the `FnParam`/`FnReturn` positions, else it skips with
 /// the precise `C function: ...` reason. Op names are the house
 /// `camel_to_snake` of the C name, deduplicated with `_2` suffixes in
@@ -3934,7 +3951,7 @@ fn blood_emit_class(
   state.symbols.set(cls.name, true)
   let body : Array[String] = []
   body.push(
-    "pub extern service Gen\{cls.name} {\n    @objc_class(\"\{blood_escape(cls.name)}\")\n    fn cls_\{cls.name.to_lower()}() -> objc.ObjcClass;\n",
+    "pub extern service \{blood_service_name(cls.name)} {\n    @objc_class(\"\{blood_escape(cls.name)}\")\n    fn cls_\{cls.name.to_lower()}() -> objc.ObjcClass;\n",
   )
   let used_ops : Map[String, Bool] = Map([])
   let seen : Map[String, Bool] = Map([])
@@ -4139,7 +4156,7 @@ pub fn HeaderIr::emit_blood_with_config(
     only.set(c, true)
   }
   // Raise-trampoline prerequisites, computed over the classes this run
-  // will actually emit: same-package `GenNSString`/`GenNSError`
+  // will actually emit: same-package `NsStringSys`/`NsErrorSys`
   // services (or a declared `foundation` dep for cross-package
   // qualified refs), and an `alloc` op reachable from each class's
   // chain.
@@ -4190,7 +4207,7 @@ pub fn HeaderIr::emit_blood_with_config(
       Some((owner, _fw)) =>
         // Foreign category (design §4.9): if the owner is emitted as a
         // normal class here, its methods already merged; otherwise emit
-        // on a Gen<Owner> service in this package. M0 keeps it simple:
+        // on a <Marker>Sys service in this package. M0 keeps it simple:
         // skip when the owner class is present, else emit as owner.
         if by_name.contains(owner) {
           for m in cls.methods {
@@ -4224,8 +4241,8 @@ pub fn HeaderIr::emit_blood_with_config(
     }
   }
   blood_emit_consts(state, applied.constants, blood)
-  // §4.10 FnIr C functions emit into GenCFns; `@sym:` rows emit
-  // GenConsts getters; other pseudo-fns and ineligible shapes skip
+  // §4.10 FnIr C functions emit into CFnsSys; `@sym:` rows emit
+  // ConstsSys getters; other pseudo-fns and ineligible shapes skip
   // precisely inside `blood_emit_fn`.
   let fn_used_ops : Map[String, Bool] = Map([])
   let sym_used_ops : Map[String, Bool] = Map([])
@@ -4280,7 +4297,7 @@ pub fn HeaderIr::emit_blood_with_config(
   }
   if state.fn_ops.length() > 0 {
     buf.write_string(
-      "/// C functions (`FnIr` extern ops; `^?` fn-pointer/IMP values cross as raw `Ptr<u8>` words).\npub extern service GenCFns {\n",
+      "/// C functions (`FnIr` extern ops; `^?` fn-pointer/IMP values cross as raw `Ptr<u8>` words).\npub extern service CFnsSys {\n",
     )
     for line in state.fn_ops {
       buf.write_string(line)
@@ -4289,7 +4306,7 @@ pub fn HeaderIr::emit_blood_with_config(
   }
   if state.const_ops.length() > 0 {
     buf.write_string(
-      "/// Extern variables (`@sym:` rows) via generated C getters in `bridge.m` (handles are +0 constants: consume with `Id.forget`, never release).\npub extern service GenConsts {\n",
+      "/// Extern variables (`@sym:` rows) via generated C getters in `bridge.m` (handles are +0 constants: consume with `Id.forget`, never release).\npub extern service ConstsSys {\n",
     )
     for line in state.const_ops {
       buf.write_string(line)
@@ -4306,7 +4323,9 @@ pub fn HeaderIr::emit_blood_with_config(
     buf.write_string(bstruct)
   }
   for bcls in state.bridge_svc_order {
-    buf.write_string("pub extern service Gen\{bcls}Bridge {\n")
+    buf.write_string(
+      "pub extern service \{blood_bridge_service_name(bcls)} {\n",
+    )
     match state.bridge_svc_ops.get(bcls) {
       Some(ops) =>
         for line in ops {
