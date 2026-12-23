@@ -312,7 +312,7 @@ test "blood NSString slice: structs by value, ptr buffers, mut outs" {
 test "blood NSString slice: nullability, enum wrapper, markers, inheritance" {
   let out = blood_fixture_out()
   inspect(
-    out.blood.contains("encoding: NSStringEncoding, lossy: bool"),
+    out.blood.contains("encoding: NsStringEncoding, lossy: bool"),
     content="true",
   )
   inspect(
@@ -321,7 +321,7 @@ test "blood NSString slice: nullability, enum wrapper, markers, inheritance" {
   )
   inspect(
     out.blood.contains(
-      "pub const NSUTF8_STRING_ENCODING: NSStringEncoding = NSStringEncoding { raw: 4u64 }",
+      "pub const NSUTF8_STRING_ENCODING: NsStringEncoding = NsStringEncoding { raw: 4u64 }",
     ),
     content="true",
   )
@@ -418,6 +418,9 @@ test "blood config: skip drops op, rename changes op name only" {
 ///|
 test "blood schemas: BLOOD_SCHEMA independent of EMIT_SCHEMA" {
   inspect(BLOOD_SCHEMA != EMIT_SCHEMA, content="true")
+  // blood13: round12 Phase-B renames (R4 acronym-titled markers
+  // first; R1/R3/R5/R6/R7/R8/R2 per-class commits follow) — C
+  // symbols frozen, buckets unchanged.
   // blood12: style-only Blood-native layout (header/namespace;
   // section lines; @derive before @repr) — no renames/buckets.
   // blood11: marker casing + wrapper-const naming Python parity
@@ -427,7 +430,7 @@ test "blood schemas: BLOOD_SCHEMA independent of EMIT_SCHEMA" {
   // materialized raises, blood5: multi-Id raises, blood4: FnIr
   // GenCFns ops + ^? -> Ptr<u8>, blood3: pack bridges, blood2 raise
   // trampolines, blood1 scaffold).
-  inspect(BLOOD_SCHEMA, content="blood12")
+  inspect(BLOOD_SCHEMA, content="blood13")
   inspect(
     blood_stamp_path("Foundation"),
     content="_cache/emit-stamps/Foundation.blood-stamp",
@@ -436,24 +439,30 @@ test "blood schemas: BLOOD_SCHEMA independent of EMIT_SCHEMA" {
 }
 
 ///|
-test "blood marker casing: Python acronym parity (URL/XML/HTTP verbatim)" {
-  // Foundation NSURL* family: Ns + verbatim rest (Python census set).
-  inspect(blood_marker_name("NSURLRequest"), content="NsURLRequest")
+test "blood marker casing: acronym title-casing (round12 R4)" {
+  // Foundation NSURL* family: acronym tokens title-case (styleaudit
+  // D4; reverses the blood11 verbatim-rest parity).
+  inspect(blood_marker_name("NSURLRequest"), content="NsUrlRequest")
   inspect(
     blood_marker_name("NSURLSessionConfiguration"),
-    content="NsURLSessionConfiguration",
+    content="NsUrlSessionConfiguration",
   )
-  inspect(blood_marker_name("NSURLConnection"), content="NsURLConnection")
-  inspect(blood_marker_name("NSURLComponents"), content="NsURLComponents")
+  inspect(blood_marker_name("NSURLConnection"), content="NsUrlConnection")
+  inspect(blood_marker_name("NSURLComponents"), content="NsUrlComponents")
   inspect(
     blood_marker_name("NSCachedURLResponse"),
-    content="NsCachedURLResponse",
+    content="NsCachedUrlResponse",
   )
-  inspect(blood_marker_name("NSHTTPURLResponse"), content="NsHTTPURLResponse")
-  inspect(blood_marker_name("NSHTTPCookie"), content="NsHTTPCookie")
-  inspect(blood_marker_name("NSXMLParser"), content="NsXMLParser")
-  inspect(blood_marker_name("NSXMLDocument"), content="NsXMLDocument")
-  // The three Python CLASS_MARKER exceptions normalise.
+  inspect(blood_marker_name("NSHTTPURLResponse"), content="NsHttpUrlResponse")
+  inspect(blood_marker_name("NSHTTPCookie"), content="NsHttpCookie")
+  inspect(blood_marker_name("NSXMLParser"), content="NsXmlParser")
+  inspect(blood_marker_name("NSXMLDocument"), content="NsXmlDocument")
+  inspect(blood_marker_name("NSXMLDTDNode"), content="NsXmlDtdNode")
+  inspect(blood_marker_name("NSOpenGLView"), content="NsOpenGlView")
+  inspect(blood_marker_name("NSCIImageRep"), content="NsCiImageRep")
+  inspect(blood_marker_name("NSSimpleCString"), content="NsSimpleCStr")
+  inspect(blood_marker_name("NSURL"), content="NsUrl")
+  // The three Python CLASS_MARKER exceptions normalise (unchanged).
   inspect(
     blood_marker_name("NSJSONSerialization"),
     content="NsJsonSerialization",
@@ -463,10 +472,16 @@ test "blood marker casing: Python acronym parity (URL/XML/HTTP verbatim)" {
     blood_marker_name("NSISO8601DateFormatter"),
     content="NsIso8601DateFormatter",
   )
-  // Ordinary NS names and non-NS names pass through apart from Ns.
+  // Ordinary NS names pass through apart from Ns; non-NS leading
+  // acronyms title-case as one word (Python derive_marker parity).
   inspect(blood_marker_name("NSLinguisticTagger"), content="NsLinguisticTagger")
   inspect(blood_marker_name("NSRange"), content="NsRange")
+  inspect(blood_marker_name("CALayer"), content="CaLayer")
+  inspect(blood_marker_name("CIImage"), content="CiImage")
+  inspect(blood_marker_name("UTType"), content="UtType")
+  inspect(blood_marker_name("CAOpenGLLayer"), content="CaOpenGlLayer")
   inspect(blood_marker_name("WidgetDelegate"), content="WidgetDelegate")
+  inspect(blood_marker_name("NSStringEncoding"), content="NsStringEncoding")
 }
 
 ///|
@@ -666,7 +681,7 @@ test "blood raise factory: plain op, cb, ctx, guarded body and wrapper" {
   // Plain op in GenNSString: trailing mut RaiseErrSlot, Option<Id> return.
   inspect(
     out.blood.contains(
-      "fn nsstring_string_with_contents_of_file_encoding_plain(cls: objc.ObjcClass, path: objc.Id<objc.NsString>, enc: NSStringEncoding, mut error_slot: RaiseErrSlot) -> Option<objc.Id<objc.NsString>>;",
+      "fn nsstring_string_with_contents_of_file_encoding_plain(cls: objc.ObjcClass, path: objc.Id<objc.NsString>, enc: NsStringEncoding, mut error_slot: RaiseErrSlot) -> Option<objc.Id<objc.NsString>>;",
     ),
     content="true",
   )
@@ -708,7 +723,7 @@ test "blood raise factory: plain op, cb, ctx, guarded body and wrapper" {
   // Wrapper: no receiver, fails Exception, NSError translated.
   inspect(
     out.blood.contains(
-      "pub fn nsstring_string_with_contents_of_file_encoding(path: objc.Id<objc.NsString>, enc: NSStringEncoding) -> objc.Id<objc.NsString> needs { GenNSString, RaiseHeap, RaiseMem, objc.TryRuntime, objc.Runtime, objc.AutoreleasePool, GenNSError, std.Unsafe } fails { objc.Exception } {",
+      "pub fn nsstring_string_with_contents_of_file_encoding(path: objc.Id<objc.NsString>, enc: NsStringEncoding) -> objc.Id<objc.NsString> needs { GenNSString, RaiseHeap, RaiseMem, objc.TryRuntime, objc.Runtime, objc.AutoreleasePool, GenNSError, std.Unsafe } fails { objc.Exception } {",
     ),
     content="true",
   )
@@ -1060,7 +1075,7 @@ test "blood raise inherited: materialized factory+init emit on subclass" {
   // (defining NSString), matching the own-class shape.
   inspect(
     out.blood.contains(
-      "fn nsmutablestring_string_with_contents_of_file_encoding_plain(cls: objc.ObjcClass, path: objc.Id<objc.NsString>, enc: NSStringEncoding, mut error_slot: RaiseErrSlot) -> Option<objc.Id<objc.NsString>>;",
+      "fn nsmutablestring_string_with_contents_of_file_encoding_plain(cls: objc.ObjcClass, path: objc.Id<objc.NsString>, enc: NsStringEncoding, mut error_slot: RaiseErrSlot) -> Option<objc.Id<objc.NsString>>;",
     ),
     content="true",
   )
@@ -1084,7 +1099,7 @@ test "blood raise inherited: materialized factory+init emit on subclass" {
   )
   inspect(
     out.blood.contains(
-      "pub fn nsmutablestring_string_with_contents_of_file_encoding(path: objc.Id<objc.NsString>, enc: NSStringEncoding) -> objc.Id<objc.NsString> needs { GenNSMutableString, RaiseHeap, RaiseMem, objc.TryRuntime, objc.Runtime, objc.AutoreleasePool, GenNSString, GenNSError, std.Unsafe } fails { objc.Exception } {",
+      "pub fn nsmutablestring_string_with_contents_of_file_encoding(path: objc.Id<objc.NsString>, enc: NsStringEncoding) -> objc.Id<objc.NsString> needs { GenNSMutableString, RaiseHeap, RaiseMem, objc.TryRuntime, objc.Runtime, objc.AutoreleasePool, GenNSString, GenNSError, std.Unsafe } fails { objc.Exception } {",
     ),
     content="true",
   )
@@ -1473,7 +1488,7 @@ test "blood bridge NSStringEncoding tuple: wrapper, extern, C send, manifest" {
   // scalar bool lane last; Option<Id> param crosses with move+forget.
   inspect(
     out.blood.contains(
-      "pub fn nsstring_string_encoding_for_data_encoding_options_converted_string_used_lossy_conversion(data: objc.Id<objc.NsData>, move encodingOptions: Option<objc.Id<NsDictionary>>) -> (NSStringEncoding, Option<objc.Id<objc.NsString> >, bool) needs { GenNSStringBridge } {",
+      "pub fn nsstring_string_encoding_for_data_encoding_options_converted_string_used_lossy_conversion(data: objc.Id<objc.NsData>, move encodingOptions: Option<objc.Id<NsDictionary>>) -> (NsStringEncoding, Option<objc.Id<objc.NsString> >, bool) needs { GenNSStringBridge } {",
     ),
     content="true",
   )
@@ -1485,7 +1500,7 @@ test "blood bridge NSStringEncoding tuple: wrapper, extern, C send, manifest" {
   )
   inspect(
     out.blood.contains(
-      "(NSStringEncoding.from_raw(primary_raw), if out.o0_raw == 0u64 { Option.None } else { Option.Some(objc.Id.from_raw_unchecked<objc.NsString>(out.o0_raw)) }, out.o1 != 0u64)",
+      "(NsStringEncoding.from_raw(primary_raw), if out.o0_raw == 0u64 { Option.None } else { Option.Some(objc.Id.from_raw_unchecked<objc.NsString>(out.o0_raw)) }, out.o1 != 0u64)",
     ),
     content="true",
   )
@@ -2409,10 +2424,10 @@ test "blood FnIr: GenCFns extern ops, slug dedup, struct-pointer words" {
     content="true",
   )
   // By-value callback struct: ^? fields are raw Ptr<u8> words.
-  inspect(out.blood.contains("pub struct VTValueCallBacks {"), content="true")
+  inspect(out.blood.contains("pub struct VtValueCallBacks {"), content="true")
   inspect(
     out.blood.contains(
-      "fn vt_create_table(move valueCallBacks: VTValueCallBacks, capacity: u64) -> objc.Id<objc.AnyObj> = \"VTCreateTable\";",
+      "fn vt_create_table(move valueCallBacks: VtValueCallBacks, capacity: u64) -> objc.Id<objc.AnyObj> = \"VTCreateTable\";",
     ),
     content="true",
   )

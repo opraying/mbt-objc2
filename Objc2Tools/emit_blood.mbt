@@ -115,7 +115,15 @@
 /// <pkg>;` terminator, `///` section lines for the consts/services/
 /// bridge/raise-support runs, `@derive` before `@repr` on
 /// transparent wrappers. No name, bucket, or symbol changes.
-pub const BLOOD_SCHEMA : String = "blood12"
+/// blood13: round12 Phase-B renames (r11 audits) — Blood-side names
+/// only; emitted C symbols (`@c_symbol`/`@c_fn` strings, `=
+/// "<symbol>"` externs, C bridge fn names, manifest `ffi.symbols`)
+/// are byte-identical (derived from the legacy op names). Classes
+/// land in per-class commits under this one schema bump: R4 marker
+/// acronym title-casing (this commit), then R1 services, R3 `cls`,
+/// R5 consts, R6 makers, R7 raise services, R8 suffixes, R2 op
+/// prefix strip (see round12-emitrenames FINDINGS).
+pub const BLOOD_SCHEMA : String = "blood13"
 
 ///|
 #derive(Eq)
@@ -401,25 +409,139 @@ fn blood_replace_all(s : String, from : String, to : String) -> String {
 }
 
 ///|
-/// Marker naming (Python `gen_blood_objc.py` parity): `NS` prefix
-/// becomes `Ns` and the rest is verbatim (`NSURLRequest` ->
-/// `NsURLRequest`, `NSXMLParser` -> `NsXMLParser`, `NSHTTP...` ->
-/// `NsHTTP...`), except the three explicit phase-1 exceptions
-/// `ISO8601` -> `Iso8601`, `UUID` -> `Uuid`, `JSON` -> `Json`
-/// (`NSISO8601DateFormatter` -> `NsIso8601DateFormatter`,
-/// `NSUUID` -> `NsUuid`, `NSJSONSerialization` -> `NsJsonSerialization`).
+/// Acronym table for marker title-casing (round11 styleaudit D4 /
+/// Phase-B step 4): longest table key that prefixes `s`, as
+/// `(key, replacement)`. Order is longest-first so merged acronym
+/// runs split greedily (`HTTPURL` -> `Http` + `Url`, `XMLDTD` ->
+/// `Xml` + `Dtd`, `CString` whole-token before `CI`).
+fn blood_acronym_prefix(s : String) -> (String, String)? {
+  for
+    (key, rep) in [
+      ("ISO8601", "Iso8601"),
+      ("CString", "CStr"),
+      ("HTTP", "Http"),
+      ("UUID", "Uuid"),
+      ("JSON", "Json"),
+      ("PICT", "Pict"),
+      ("URL", "Url"),
+      ("XML", "Xml"),
+      ("XPC", "Xpc"),
+      ("DTD", "Dtd"),
+      ("ATS", "Ats"),
+      ("EPS", "Eps"),
+      ("PDF", "Pdf"),
+      ("NS", "Ns"),
+      ("ID", "Id"),
+      ("GL", "Gl"),
+      ("CI", "Ci"),
+    ] {
+    if s.has_prefix(key) {
+      return Some((key, rep))
+    }
+  }
+  None
+}
+
+///|
+/// Title-case one camel token of a class name: greedily rewrite
+/// leading acronym-table spans; a first token that is an all-caps
+/// run of length >= 2 with no table match title-cases as one word
+/// (Python `derive_marker` parity: `CALayer` -> `Ca...`,
+/// `UTType` -> `Ut...`, `CGPoint` -> `Cg...`).
+fn blood_title_token(token : String, is_first : Bool) -> String {
+  let buf = StringBuilder()
+  let mut rest = token
+  let mut matched = false
+  while !rest.is_empty() {
+    match blood_acronym_prefix(rest) {
+      Some((key, rep)) => {
+        buf.write_string(rep)
+        rest = rest[key.length():].to_owned()
+        matched = true
+      }
+      None => {
+        buf.write_string(rest)
+        rest = ""
+      }
+    }
+  }
+  if matched {
+    return buf.to_string()
+  }
+  if is_first && token.length() >= 2 {
+    let chars = token.to_array()
+    let mut all_upper = true
+    for c in chars {
+      if !('A' <= c && c <= 'Z') {
+        all_upper = false
+      }
+    }
+    if all_upper {
+      let titled = StringBuilder()
+      titled.write_char(chars[0].to_ascii_uppercase())
+      let mut i = 1
+      while i < chars.length() {
+        titled.write_char(chars[i].to_ascii_lowercase())
+        i = i + 1
+      }
+      return titled.to_string()
+    }
+  }
+  token
+}
+
+///|
+/// Marker naming: camel tokens with acronym-table title-casing
+/// (round11 styleaudit D4 — reverses the blood11 "verbatim rest"
+/// parity: `NSURLRequest` -> `NsUrlRequest`, `NSXMLParser` ->
+/// `NsXmlParser`, `NSHTTPURLResponse` -> `NsHttpUrlResponse`,
+/// `NSOpenGLView` -> `NsOpenGlView`, `NSCIImageRep` -> `NsCiImageRep`,
+/// `NSSimpleCString` -> `NsSimpleCStr`; the blood11 exceptions stay
+/// `ISO8601` -> `Iso8601`, `UUID` -> `Uuid`, `JSON` -> `Json`).
 /// `NSURL`/`NSString`/`NSData` themselves stay upstream `objc.*`
 /// handles via `blood_marker` (Python `CLASS_MARKER` parity).
 fn blood_marker_name(class_name : String) -> String {
-  if class_name.has_prefix("NS") && class_name.length() > 2 {
-    let rest = class_name[2:].to_owned()
-    let rest = blood_replace_all(rest, "ISO8601", "Iso8601")
-    let rest = blood_replace_all(rest, "UUID", "Uuid")
-    let rest = blood_replace_all(rest, "JSON", "Json")
-    "Ns\{rest}"
-  } else {
-    class_name
+  let toks = blood_split_camel(class_name)
+  if toks.is_empty() {
+    return class_name
   }
+  let buf = StringBuilder()
+  let mut i = 0
+  while i < toks.length() {
+    let tok = toks[i]
+    // `split_camel` breaks `CString` into `C` + `String`; the
+    // acronym table entry applies to the merged token.
+    if tok == "C" && i + 1 < toks.length() && toks[i + 1] == "String" {
+      buf.write_string("CStr")
+      i = i + 2
+    } else {
+      buf.write_string(blood_title_token(tok, i == 0))
+      i = i + 1
+    }
+  }
+  buf.to_string()
+}
+
+///|
+/// Emitted name for an enum-wrapper group (round12 R4): the group
+/// is an ObjC type name (`NSStringEncoding`); its Blood struct and
+/// every type reference use the acronym-titled marker form
+/// (`NsStringEncoding`).
+fn blood_wrapper_name(group : String) -> String {
+  blood_marker_name(group)
+}
+
+///|
+/// True when a Blood type string is the emitted (titled) name of
+/// any enum-wrapper group (`blood_type` returns titled names, so
+/// ctx-kind classification must recognize them).
+fn blood_is_wrapper_bt(opts : BloodOptions, bt : String) -> Bool {
+  for group, _ in opts.enum_wrappers {
+    if blood_wrapper_name(group) == bt {
+      return true
+    }
+  }
+  false
 }
 
 ///|
@@ -790,8 +912,9 @@ fn blood_type(
 
   // Enum-wrapper groups (seeded: NSStringEncoding) cross as the wrapper.
   if opts.enum_wrappers.contains(clean) {
-    state.wrappers_used.set(clean, true)
-    return Ok(("", clean))
+    let emitted = blood_wrapper_name(clean)
+    state.wrappers_used.set(emitted, true)
+    return Ok(("", emitted))
   }
 
   if k == "@" {
@@ -1214,7 +1337,7 @@ fn blood_ctx_kind(opts : BloodOptions, bt : String) -> String? {
     }
     return Some("id:\{inner}")
   }
-  if opts.enum_wrappers.contains(bt) {
+  if opts.enum_wrappers.contains(bt) || blood_is_wrapper_bt(opts, bt) {
     return Some("wrapper:\{bt}")
   }
   if bt == "objc.ObjcClass" {
@@ -2493,9 +2616,10 @@ fn blood_emit_bridge_method(
       let mut lane_bt = ""
       let mut lane_wkind = ""
       if opts.enum_wrappers.contains(pointee_clean) {
-        state.wrappers_used.set(pointee_clean, true)
-        lane_bt = pointee_clean
-        lane_wkind = "wrapper:\{pointee_clean}"
+        let emitted = blood_wrapper_name(pointee_clean)
+        state.wrappers_used.set(emitted, true)
+        lane_bt = emitted
+        lane_wkind = "wrapper:\{emitted}"
       } else {
         match blood_scalar_by_encode(pkey, pointee_sp) {
           Err(_) => {
@@ -2723,7 +2847,9 @@ fn blood_emit_bridge_method(
               primary_bt = bt
               primary_wkind = kind
               primary_ctype = if kind.has_prefix("wrapper:") {
-                bt
+                // C declaration keeps the ObjC spelling; only the
+                // Blood type name is acronym-titled (round12 R4).
+                clean_objc_spelling(meth.return_ty.spelling)
               } else if bt == "bool" {
                 "BOOL"
               } else {
@@ -3878,7 +4004,7 @@ fn blood_emit_consts(
     }
   }
   for group, _ in groups {
-    state.wrappers_used.set(group, true)
+    state.wrappers_used.set(blood_wrapper_name(group), true)
   }
   for c in constants {
     if opts.enum_wrappers.contains(c.group) {
@@ -3891,8 +4017,9 @@ fn blood_emit_consts(
         continue
       }
       state.const_names.set(emitted_name, true)
+      let wrapper_ty = blood_wrapper_name(c.group)
       state.const_lines.push(
-        "pub const \{emitted_name}: \{c.group} = \{c.group} { raw: \{c.value}u64 }\n",
+        "pub const \{emitted_name}: \{wrapper_ty} = \{wrapper_ty} { raw: \{c.value}u64 }\n",
       )
     }
   }
