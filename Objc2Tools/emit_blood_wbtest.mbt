@@ -416,9 +416,9 @@ test "blood config: skip drops op, rename changes op name only" {
 ///|
 test "blood schemas: BLOOD_SCHEMA independent of EMIT_SCHEMA" {
   inspect(BLOOD_SCHEMA != EMIT_SCHEMA, content="true")
-  // blood3: pack-bridge emission shape (blood2 raise trampolines,
-  // blood1 M0 scaffold).
-  inspect(BLOOD_SCHEMA, content="blood3")
+  // blood4: FnIr GenCFns ops + ^? -> Ptr<u8> (blood3: pack bridges,
+  // blood2 raise trampolines, blood1 M0 scaffold).
+  inspect(BLOOD_SCHEMA, content="blood4")
   inspect(
     blood_stamp_path("Foundation"),
     content="_cache/emit-stamps/Foundation.blood-stamp",
@@ -1223,4 +1223,487 @@ test "blood bridge rotation and protocol receiver cast" {
     out.bridge_out.contains("id<WidgetDelegate> o0_local = nil;"),
     content="true",
   )
+}
+
+///|
+/// FnIr + `^?` fixture (round7): shapes mirror the parsed Foundation
+/// union IR — IMP returns (`methodForSelector:`), elaborated-prototype
+/// comparator params (`sortedArrayUsingFunction:context:`), nullable
+/// nested-prototype fn pointers (`NSPointerFunctions`), and real
+/// `FnIr` rows (opaque-zone, const-decimal-pointer, callback-struct,
+/// va_list, pseudo-fn prefixes).
+fn blood_fnptr_fixture_ir() -> HeaderIr {
+  let cmp_ty = bt(
+    "NSInteger (*)(ObjectType _Nonnull, ObjectType _Nonnull, void * _Nullable)",
+    "^?",
+    Some("nonnull"),
+  )
+  let hash_ty = bt(
+    "NSUInteger (*)(const void * _Nonnull, NSUInteger (* _Nullable)(const void * _Nonnull))",
+    "^?",
+    Some("nullable"),
+  )
+  let handler_ty = bt("NSUncaughtExceptionHandler *", "^?", Some("nullable"))
+  {
+    classes: [
+      {
+        name: "NSData",
+        super_name: Some("NSObject"),
+        framework: "Foundation",
+        methods: [
+          {
+            class_method: false,
+            selector: "length",
+            return_ty: bt("NSUInteger", "Q", None),
+            args: [],
+          },
+        ],
+      },
+      {
+        name: "NSString",
+        super_name: Some("NSObject"),
+        framework: "Foundation",
+        methods: [
+          {
+            class_method: false,
+            selector: "length",
+            return_ty: bt("NSUInteger", "Q", None),
+            args: [],
+          },
+        ],
+      },
+      {
+        name: "NSObject",
+        super_name: None,
+        framework: "Foundation",
+        methods: [
+          {
+            class_method: false,
+            selector: "methodForSelector:",
+            return_ty: bt("IMP", "^?", None),
+            args: [{ name: "aSelector", ty: bt("SEL", ":", None), }],
+          },
+        ],
+      },
+      {
+        name: "NSArray",
+        super_name: Some("NSObject"),
+        framework: "Foundation",
+        methods: [
+          {
+            class_method: false,
+            selector: "sortedArrayUsingFunction:context:",
+            return_ty: bt("NSArray *", "@", Some("nonnull")),
+            args: [
+              { name: "comparator", ty: cmp_ty, },
+              { name: "context", ty: bt("void *", "^v", Some("nullable")), },
+            ],
+          },
+          {
+            class_method: false,
+            selector: "sortedArrayUsingFunction:context:hint:",
+            return_ty: bt("NSArray *", "@", Some("nonnull")),
+            args: [
+              { name: "comparator", ty: cmp_ty, },
+              { name: "context", ty: bt("void *", "^v", Some("nullable")), },
+              { name: "hint", ty: bt("NSData *", "@", Some("nullable")), },
+            ],
+          },
+        ],
+      },
+      {
+        name: "NSMutableArray",
+        super_name: Some("NSArray"),
+        framework: "Foundation",
+        methods: [
+          {
+            class_method: false,
+            selector: "sortUsingFunction:context:",
+            return_ty: bt("void", "v", None),
+            args: [
+              { name: "compare", ty: cmp_ty, },
+              { name: "context", ty: bt("void *", "^v", Some("nullable")), },
+            ],
+          },
+        ],
+      },
+      {
+        name: "NSInvocation",
+        super_name: Some("NSObject"),
+        framework: "Foundation",
+        methods: [
+          {
+            class_method: false,
+            selector: "invokeUsingIMP:",
+            return_ty: bt("void", "v", None),
+            args: [{ name: "imp", ty: bt("IMP", "^?", Some("nonnull")), }],
+          },
+        ],
+      },
+      {
+        name: "NSPointerFunctions",
+        super_name: Some("NSObject"),
+        framework: "Foundation",
+        methods: [
+          {
+            class_method: false,
+            selector: "hashFunction",
+            return_ty: hash_ty,
+            args: [],
+          },
+          {
+            class_method: false,
+            selector: "setHashFunction:",
+            return_ty: bt("void", "v", None),
+            args: [{ name: "value", ty: hash_ty, }],
+          },
+        ],
+      },
+    ],
+    functions: [
+      {
+        name: "NSStringFromSelector",
+        framework: "Foundation",
+        return_ty: bns(),
+        args: [{ name: "aSelector", ty: bt("SEL", ":", None), }],
+        returns_retained: false,
+        returns_not_retained: false,
+      },
+      {
+        name: "NSUnionRange",
+        framework: "Foundation",
+        return_ty: bns_range(),
+        args: [{ name: "a", ty: bns_range(), }, { name: "b", ty: bns_range(), }],
+        returns_retained: false,
+        returns_not_retained: false,
+      },
+      {
+        name: "NSGetUncaughtExceptionHandler",
+        framework: "Foundation",
+        return_ty: handler_ty,
+        args: [],
+        returns_retained: false,
+        returns_not_retained: false,
+      },
+      {
+        name: "NSSetUncaughtExceptionHandler",
+        framework: "Foundation",
+        return_ty: bt("void", "v", None),
+        args: [{ name: "", ty: handler_ty, }],
+        returns_retained: false,
+        returns_not_retained: false,
+      },
+      {
+        name: "NSZoneMalloc",
+        framework: "Foundation",
+        return_ty: bt("void *", "^v", Some("nonnull")),
+        args: [
+          { name: "zone", ty: bt("NSZone *", "^{_NSZone=}", Some("nonnull")), },
+          { name: "size", ty: bt("NSUInteger", "Q", None), },
+        ],
+        returns_retained: false,
+        returns_not_retained: false,
+      },
+      {
+        name: "NSDecimalCompare",
+        framework: "Foundation",
+        return_ty: bt("NSComparisonResult", "q", None),
+        args: [
+          {
+            name: "leftOperand",
+            ty: bt(
+              "const NSDecimal *",
+              "r^{?=b8b4b1b1b18[8S]}",
+              Some("nonnull"),
+            ),
+          },
+          {
+            name: "rightOperand",
+            ty: bt(
+              "const NSDecimal *",
+              "r^{?=b8b4b1b1b18[8S]}",
+              Some("nonnull"),
+            ),
+          },
+        ],
+        returns_retained: false,
+        returns_not_retained: false,
+      },
+      {
+        name: "NSCreateHashTable",
+        framework: "Foundation",
+        return_ty: bt("NSHashTable *", "@", Some("nonnull")),
+        args: [
+          {
+            name: "callBacks",
+            ty: bt("NSHashTableCallBacks", "{?=^?^?^?^?^?}", None),
+          },
+          { name: "capacity", ty: bt("NSUInteger", "Q", None), },
+        ],
+        returns_retained: false,
+        returns_not_retained: false,
+      },
+      {
+        name: "VTCreateTable",
+        framework: "Foundation",
+        return_ty: bt("VTTable *", "@", Some("nonnull")),
+        args: [
+          {
+            name: "valueCallBacks",
+            ty: bt("VTValueCallBacks", "{?=^?^?^?}", None),
+          },
+          { name: "capacity", ty: bt("NSUInteger", "Q", None), },
+        ],
+        returns_retained: false,
+        returns_not_retained: false,
+      },
+      {
+        name: "NSLogv",
+        framework: "Foundation",
+        return_ty: bt("void", "v", None),
+        args: [
+          { name: "format", ty: bns(), },
+          { name: "args", ty: bt("va_list", "*", None), },
+        ],
+        returns_retained: false,
+        returns_not_retained: false,
+      },
+      {
+        name: "NSGetSizeAndAlignment",
+        framework: "Foundation",
+        return_ty: bt("const char *", "r*", Some("nonnull")),
+        args: [
+          { name: "typePtr", ty: bt("const char *", "r*", Some("nonnull")), },
+          { name: "sizep", ty: bt("NSUInteger *", "^Q", Some("nullable")), },
+          { name: "alignp", ty: bt("NSUInteger *", "^Q", Some("nullable")), },
+        ],
+        returns_retained: false,
+        returns_not_retained: false,
+      },
+      {
+        name: "NSFoo",
+        framework: "Foundation",
+        return_ty: bt("void", "v", None),
+        args: [],
+        returns_retained: false,
+        returns_not_retained: false,
+      },
+      {
+        name: "NsFoo",
+        framework: "Foundation",
+        return_ty: bt("void", "v", None),
+        args: [],
+        returns_retained: false,
+        returns_not_retained: false,
+      },
+      {
+        name: "@sym:SomeNotification",
+        framework: "Foundation",
+        return_ty: bns(),
+        args: [],
+        returns_retained: false,
+        returns_not_retained: false,
+      },
+      {
+        name: "@conforms:NSString:NSCopying",
+        framework: "Foundation",
+        return_ty: bt("void", "v", None),
+        args: [],
+        returns_retained: false,
+        returns_not_retained: false,
+      },
+      {
+        name: "@opaque:MyThing",
+        framework: "Foundation",
+        return_ty: bt("void", "v", None),
+        args: [],
+        returns_retained: false,
+        returns_not_retained: false,
+      },
+    ],
+    constants: [],
+    docs: Map([]),
+  }
+}
+
+///|
+fn blood_fnptr_fixture_out() -> EmittedBlood {
+  blood_fnptr_fixture_ir()
+  .emit_blood_with_config(
+    "foundation.generated.m",
+    TranslationConfig::empty(),
+    BloodOptions::new("foundation", "Foundation"),
+  )
+  .unwrap()
+}
+
+///|
+test "blood caret-question: IMP returns, comparator params, nullable fn pointers" {
+  let out = blood_fnptr_fixture_out()
+  // IMP return crosses as a raw Ptr<u8> word (MoonBit Ptr / phase-1
+  // @Objc2Runtime.Ptr parity), own and inherited.
+  inspect(
+    out.blood.contains(
+      "fn nsobject_method_for_selector(obj: objc.Id<objc.AnyObj>, aSelector: objc.ObjcSel) -> std.ffi.Ptr<u8>;",
+    ),
+    content="true",
+  )
+  inspect(out.blood.contains("fn nsarray_method_for_selector("), content="true")
+  // Elaborated comparator prototype: raw word param; nullable void*
+  // context stays Option<Ptr<u8>>.
+  inspect(
+    out.blood.contains(
+      "fn nsarray_sorted_array_using_function_context(obj: objc.Id<NsArray>, comparator: std.ffi.Ptr<u8>, context: Option<std.ffi.Ptr<u8>>) -> objc.Id<NsArray>;",
+    ),
+    content="true",
+  )
+  inspect(
+    out.blood.contains(
+      "fn nsarray_sorted_array_using_function_context_hint(obj: objc.Id<NsArray>, comparator: std.ffi.Ptr<u8>, context: Option<std.ffi.Ptr<u8>>, hint: Option<objc.Id<objc.NsData>>) -> objc.Id<NsArray>;",
+    ),
+    content="true",
+  )
+  inspect(
+    out.blood.contains(
+      "fn nsmutablearray_sort_using_function_context(obj: objc.Id<NsMutableArray>, compare: std.ffi.Ptr<u8>, context: Option<std.ffi.Ptr<u8>>);",
+    ),
+    content="true",
+  )
+  // Nullable nested-prototype fn pointer wraps Option on both sides.
+  inspect(
+    out.blood.contains("fn nspointerfunctions_hash_function("),
+    content="true",
+  )
+  inspect(
+    out.blood.contains(
+      "fn nspointerfunctions_set_hash_function(obj: objc.Id<NsPointerFunctions>, value: Option<std.ffi.Ptr<u8>>);",
+    ),
+    content="true",
+  )
+  inspect(out.blood.contains("-> Option<std.ffi.Ptr<u8>>;"), content="true")
+  // IMP-typed param (nonnull) is a plain raw word.
+  inspect(out.blood.contains("imp: std.ffi.Ptr<u8>"), content="true")
+  // No ^? record skips any more in this fixture.
+  let mut found_caret_skip = false
+  for s in out.skips {
+    if s.contains("unsupported encode ^?") {
+      found_caret_skip = true
+    }
+  }
+  inspect(found_caret_skip, content="false")
+}
+
+///|
+test "blood FnIr: GenCFns extern ops, slug dedup, struct-pointer words" {
+  let out = blood_fnptr_fixture_out()
+  inspect(out.blood.contains("pub extern service GenCFns {"), content="true")
+  inspect(
+    out.blood.contains(
+      "fn ns_string_from_selector(aSelector: objc.ObjcSel) -> objc.Id<objc.NsString> = \"NSStringFromSelector\";",
+    ),
+    content="true",
+  )
+  inspect(
+    out.blood.contains(
+      "fn ns_union_range(move a: NsRange, move b: NsRange) -> NsRange = \"NSUnionRange\";",
+    ),
+    content="true",
+  )
+  // ^? returns/params on C functions: nullable wraps Option.
+  inspect(
+    out.blood.contains(
+      "fn ns_get_uncaught_exception_handler() -> Option<std.ffi.Ptr<u8>> = \"NSGetUncaughtExceptionHandler\";",
+    ),
+    content="true",
+  )
+  inspect(
+    out.blood.contains(
+      "fn ns_set_uncaught_exception_handler(arg0: Option<std.ffi.Ptr<u8>>) = \"NSSetUncaughtExceptionHandler\";",
+    ),
+    content="true",
+  )
+  // Opaque empty-body struct pointer (NSZone *) crosses as a raw word.
+  inspect(
+    out.blood.contains(
+      "fn ns_zone_malloc(zone: std.ffi.Ptr<u8>, size: u64) -> std.ffi.Ptr<u8> = \"NSZoneMalloc\";",
+    ),
+    content="true",
+  )
+  // Const bitfield-struct pointer (NSDecimal *) crosses as a raw word.
+  inspect(
+    out.blood.contains(
+      "fn ns_decimal_compare(leftOperand: std.ffi.Ptr<u8>, rightOperand: std.ffi.Ptr<u8>) -> i64 = \"NSDecimalCompare\";",
+    ),
+    content="true",
+  )
+  // By-value callback struct: ^? fields are raw Ptr<u8> words.
+  inspect(out.blood.contains("pub struct VTValueCallBacks {"), content="true")
+  inspect(
+    out.blood.contains(
+      "fn vt_create_table(move valueCallBacks: VTValueCallBacks, capacity: u64) -> objc.Id<objc.AnyObj> = \"VTCreateTable\";",
+    ),
+    content="true",
+  )
+  // char* return raw Ptr, CStr param, scalar outs as mut (plain-path
+  // convention shared with methods).
+  inspect(
+    out.blood.contains(
+      "fn ns_get_size_and_alignment(typePtr: std.ffi.CStr, mut sizep: u64, mut alignp: u64) -> std.ffi.Ptr<u8> = \"NSGetSizeAndAlignment\";",
+    ),
+    content="true",
+  )
+  // Slug dedup: NSFoo/NsFoo snake-collide; second op suffixes _2, IR
+  // order preserved, C symbol untouched.
+  inspect(out.blood.contains("fn ns_foo() = \"NSFoo\";"), content="true")
+  inspect(out.blood.contains("fn ns_foo_2() = \"NsFoo\";"), content="true")
+  // Manifest carries emitted C symbols + method selectors.
+  for
+    sym in [
+      "NSUnionRange", "NSStringFromSelector", "methodForSelector:", "sortedArrayUsingFunction:context:",
+    ] {
+    inspect(out.manifest.contains("\"\{sym}\""), content="true")
+  }
+  inspect(out.coverage.contains("\"status\":\"emitted\""), content="true")
+  inspect(out.coverage.contains("\"kind\":\"c-function\""), content="true")
+}
+
+///|
+test "blood FnIr skips: va_list, too-wide callbacks, pseudo-fn prefixes" {
+  let out = blood_fnptr_fixture_out()
+  let mut found_va = false
+  let mut found_wide = false
+  let mut found_sym = false
+  let mut found_conforms = false
+  let mut found_opaque = false
+  for s in out.skips {
+    if s.contains("@fn NSLogv:") &&
+      s.contains("C function: va_list param unsupported") {
+      found_va = true
+    }
+    if s.contains("@fn NSCreateHashTable:") &&
+      s.contains("C function: struct too wide") {
+      found_wide = true
+    }
+    if s.contains("@fn @sym:SomeNotification:") &&
+      s.contains("pseudo-fn @sym: deferred (extern var)") {
+      found_sym = true
+    }
+    if s.contains("@fn @conforms:NSString:NSCopying:") &&
+      s.contains("pseudo-fn @conforms: deferred (conformance input)") {
+      found_conforms = true
+    }
+    if s.contains("@fn @opaque:MyThing:") &&
+      s.contains("pseudo-fn @opaque: deferred (opaque typedef input)") {
+      found_opaque = true
+    }
+  }
+  inspect(found_va, content="true")
+  inspect(found_wide, content="true")
+  inspect(found_sym, content="true")
+  inspect(found_conforms, content="true")
+  inspect(found_opaque, content="true")
+  // Skipped C names never reach the manifest; no deferred bucket text.
+  inspect(out.manifest.contains("\"NSLogv\""), content="false")
+  inspect(out.manifest.contains("@sym:"), content="false")
+  inspect(out.coverage.contains("C function deferred to M2"), content="false")
 }

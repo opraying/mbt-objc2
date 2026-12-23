@@ -35,7 +35,18 @@
 ///   checked), so placement is certain; unsupported lane/param shapes
 ///   SKIP precisely. Raise+`id *` combos stay skiplisted (Python
 ///   parity); raise+scalar-ref crosses via the trampoline ctx above.
-/// - `FnIr` C functions SKIP (M2, §4.10); pseudo-fns (`@sym:` etc.) SKIP.
+/// - `FnIr` C functions emit plain extern ops in `GenCFns` (§4.10):
+///   type mapping reuses `blood_type` under the `FnParam`/`FnReturn`
+///   positions; ineligible shapes SKIP with precise `C function: ...`
+///   reasons and pseudo-fns (`@sym:`/`@conforms:`/`@opaque:`/`@typedef:`)
+///   SKIP with `pseudo-fn ...` reasons (never guessed).
+/// - `^?` C-function-pointer/IMP types (encode `^?`, no enriched
+///   signature in IR) cross as raw `std.ffi.Ptr<u8>` words (`Option<`
+///   when nullable), mirroring MoonBit's `Ptr` and phase-1's
+///   `@Objc2Runtime.Ptr` -> `Ptr<u8>` mapping: callers pass `NULL` or a
+///   `@c_fn` thunk's address (`CFn.raw()` under `std.Unsafe`). Opaque /
+///   const struct pointers on C functions likewise cross as `Ptr<u8>`
+///   (FnIr positions only; method out-struct pointers still skip).
 /// - Enums/bitflags collapse to scalars (§4.5), except groups named in
 ///   `BloodOptions.enum_wrappers` (seeded: `NSStringEncoding`, mirroring
 ///   phase-1's transparent wrapper + const table).
@@ -52,7 +63,9 @@
 /// `EMIT_SCHEMA` (emit_stamp.mbt) so Blood tweaks never bust MoonBit
 /// stamps, and vice versa. Folded into `<Pkg>.blood-stamp` files only.
 /// blood3: pack-bridge (`bridge_out.m`) emission for out-param shapes.
-pub const BLOOD_SCHEMA : String = "blood3"
+/// blood4: `FnIr` C-function ops (`GenCFns`) + `^?` C-function-pointer /
+/// IMP types crossing as `std.ffi.Ptr<u8>` words.
+pub const BLOOD_SCHEMA : String = "blood4"
 
 ///|
 #derive(Eq)
@@ -122,6 +135,11 @@ enum BloodPos {
   Return
   BlockArg
   BlockRet
+  /// `FnIr` C-function parameter: like `Param`, plus opaque/const
+  /// struct pointers cross as raw `Ptr<u8>` words (see `blood_ptr_type`).
+  FnParam
+  /// `FnIr` C-function return: like `Return`, same pointer exemption.
+  FnReturn
 }
 
 ///|
@@ -168,6 +186,8 @@ struct BloodState {
   bridge_seen : Map[String, Bool]
   bridge_shapes : Map[String, String]
   mut bridge_needed : Bool
+  /// `GenCFns` extern C-function ops (one line per emitted `FnIr`).
+  fn_ops : Array[String]
   mut need_bits_f64 : Bool
   mut need_f64_bits : Bool
   mut need_bits_f32 : Bool
@@ -201,6 +221,7 @@ fn blood_state_new() -> BloodState {
     bridge_seen: Map([]),
     bridge_shapes: Map([]),
     bridge_needed: false,
+    fn_ops: [],
     need_bits_f64: false,
     need_f64_bits: false,
     need_bits_f32: false,
@@ -438,13 +459,23 @@ fn blood_encoding_scalar(enc : @Objc2Encode.Encoding) -> Result[String, String] 
 /// Blood type name for a by-value struct encode (`{Name=...}`, tab
 /// extensions already split by the caller). Registers the `@repr(C)`
 /// definition on first use. CG geometry reuses upstream `objc.Cg*`.
+/// `fn_pos` (C-function param/return only): `^?` fn-pointer fields are
+/// reduced to `^v` before parsing (the MoonBit `struct_layout_encode`
+/// reduction) so callback-table structs parse with raw-word fields;
+/// method struct decoding is unchanged.
 fn blood_struct_type(
   state : BloodState,
   spelling : String,
   base_encode : String,
+  fn_pos : Bool,
 ) -> Result[String, String] {
-  match @Objc2Encode.Encoding::parse(base_encode) {
-    Err(_) => Err("struct encode unparsed: \{base_encode}")
+  let enc = if fn_pos {
+    blood_replace_all(base_encode, "^?", "^v")
+  } else {
+    base_encode
+  }
+  match @Objc2Encode.Encoding::parse(enc) {
+    Err(_) => Err("struct encode unparsed: \{enc}")
     Ok(@Objc2Encode.Encoding::Struct(raw_name, fields)) => {
       let mut name = raw_name
       if name.has_prefix("_") {
@@ -560,8 +591,8 @@ fn blood_wrap_option(
     Some(_) => ty
     None =>
       match pos {
-        Return => "Option<\{ty}>"
-        Param | BlockArg | BlockRet => ty
+        Return | FnReturn => "Option<\{ty}>"
+        Param | BlockArg | BlockRet | FnParam => ty
       }
   }
 }
@@ -644,19 +675,26 @@ fn blood_type(
       // Raw `char *` returns cross as `Ptr<u8>` (phase-1 majority form;
       // an Id<NsString> bridge would need a conversion the compiler does
       // not synthesize). Return overrides (UTF8String etc.) still win.
-      Return =>
+      // C-function returns take the same raw form (§4.10).
+      Return | FnReturn =>
         Ok(("", blood_wrap_option("std.ffi.Ptr<u8>", ty.nullability, BlockRet)))
-      Param | BlockArg =>
+      Param | BlockArg | FnParam =>
         Ok(("", blood_wrap_option("std.ffi.CStr", ty.nullability, pos)))
       BlockRet => Ok(("", "std.ffi.CStr"))
     }
   } else if k.has_prefix("{") {
-    match blood_struct_type(state, ty.spelling, k) {
+    match
+      blood_struct_type(
+        state,
+        ty.spelling,
+        k,
+        pos == FnParam || pos == FnReturn,
+      ) {
       Err(e) => Err(e)
       Ok(name) =>
         match pos {
-          Param | BlockArg => Ok(("move ", name))
-          Return | BlockRet => Ok(("", name))
+          Param | BlockArg | FnParam => Ok(("move ", name))
+          Return | BlockRet | FnReturn => Ok(("", name))
         }
     }
   } else if k.has_prefix("(") {
@@ -700,14 +738,48 @@ fn blood_ptr_type(
     }
     return Ok(("", wrapped))
   }
+  if pk == "?" {
+    // `^?` C function pointer / IMP: IR carries no enriched signature
+    // (clang_ir.c enriches only `@?` blocks), so — like MoonBit's raw
+    // `Ptr` (emit_raw_ptr.mbt) and phase-1's `@Objc2Runtime.Ptr` ->
+    // `Ptr<u8>` — it crosses as one raw word. Callers pass `NULL` or a
+    // `@c_fn` thunk address (`CFn.raw()` under `std.Unsafe`); an `IMP`
+    // returned here (`methodForSelector:`) can be passed back into an
+    // IMP-typed param or wrapped with `CFn.from_raw` by the caller.
+    let wrapped = match ty.nullability {
+      Some("nullable") => "Option<std.ffi.Ptr<u8>>"
+      _ => "std.ffi.Ptr<u8>"
+    }
+    return Ok(("", wrapped))
+  }
   if pk == "@" {
     // `id *` out slots (error slots are handled at method level).
     return Err("out-param needs C bridge")
   }
-  if pk.has_prefix("@?") || pk == "?" {
+  if pk.has_prefix("@?") {
     return Err("unsupported encode \{k}")
   }
   if pk.has_prefix("{") {
+    // Struct pointers: method params are out slots (bridge territory,
+    // unchanged). On C functions (`FnParam`/`FnReturn`) an opaque
+    // empty-body struct (`^{_NSZone=}` handles) or a `const` struct
+    // pointer (input buffers like `NSDecimal *`) crosses as one raw
+    // word — the design §4.2 CF/opaque degradation, FnIr-scoped so
+    // method buckets are untouched. A non-const, non-opaque struct
+    // pointer is an out slot and stays precisely skipped.
+    let fn_pos = pos == FnParam || pos == FnReturn
+    let is_opaque_handle = match @Objc2Encode.Encoding::parse(pointee) {
+      Ok(@Objc2Encode.Encoding::Struct(_, fields)) => fields.is_empty()
+      _ => false
+    }
+    let const_spelling = ty.spelling.trim().has_prefix("const ")
+    if fn_pos && (is_opaque_handle || const_spelling) {
+      let wrapped = match ty.nullability {
+        Some("nullable") => "Option<std.ffi.Ptr<u8>>"
+        _ => "std.ffi.Ptr<u8>"
+      }
+      return Ok(("", wrapped))
+    }
     return Err("out-param needs C bridge")
   }
   if pk.has_prefix("^") {
@@ -723,8 +795,8 @@ fn blood_ptr_type(
     clean == "char *" ||
     clean == "const char *"
   match pos {
-    Return | BlockRet => Ok(("", "std.ffi.Ptr<u8>"))
-    Param | BlockArg =>
+    Return | BlockRet | FnReturn => Ok(("", "std.ffi.Ptr<u8>"))
+    Param | BlockArg | FnParam =>
       if is_buffer {
         Ok(("@ptr ", "[u8]"))
       } else {
@@ -1957,8 +2029,9 @@ fn blood_is_struct_out_arg(a : ArgIr) -> Bool {
 ///|
 /// Bridge candidacy from IR facts alone: a non-error `id *` out, a
 /// struct out, or a double-pointer out — shapes a plain `@objc` op
-/// cannot carry. `^?` IMP/block-pointer args exclude candidacy so
-/// those methods keep the plain-path `unsupported encode ^?` bucket.
+/// cannot carry. `^?` IMP/block-pointer args exclude candidacy (the
+/// pack bridge has no proven word crossing for them); such methods
+/// take the plain path, which types `^?` as a raw `Ptr<u8>` word.
 fn blood_is_bridge_candidate(meth : MethodIr) -> Bool {
   for a in meth.args {
     if encode_key(a.ty.encode).has_prefix("^?") {
@@ -2161,7 +2234,7 @@ fn blood_emit_bridge_method(
         )
         return ()
       }
-      match blood_struct_type(state, "NSRange", "{_NSRange=QQ}") {
+      match blood_struct_type(state, "NSRange", "{_NSRange=QQ}", false) {
         Ok(_) => ()
         Err(_) => ()
       }
@@ -2929,6 +3002,125 @@ fn blood_bridge_out_source(state : BloodState, blood : BloodOptions) -> String {
 }
 
 ///|
+
+///|
+/// One `FnIr` row (§4.10): pseudo-fns skip precisely by prefix; a real
+/// C function emits one plain extern op into `GenCFns` when every type
+/// maps under the `FnParam`/`FnReturn` positions, else it skips with
+/// the precise `C function: ...` reason. Op names are the house
+/// `camel_to_snake` of the C name, deduplicated with `_2` suffixes in
+/// IR order (the slug-stability rule; identifiers are scoped to the
+/// service, so no class prefix is needed).
+fn blood_emit_fn(
+  state : BloodState,
+  f : FnIr,
+  names : Map[String, Bool],
+  root : String?,
+  opts : BloodOptions,
+  used_ops : Map[String, Bool],
+) -> Unit {
+  for
+    (prefix, what) in [
+      ("@sym:", "extern var"),
+      ("@conforms:", "conformance input"),
+      ("@opaque:", "opaque typedef input"),
+      ("@typedef:", "typedef input"),
+    ] {
+    if f.name.has_prefix(prefix) {
+      blood_skip(state, "@fn", f.name, "pseudo-fn \{prefix} deferred (\{what})")
+      return ()
+    }
+  }
+  if f.name.has_prefix("@") {
+    blood_skip(state, "@fn", f.name, "pseudo-fn deferred")
+    return ()
+  }
+  for a in f.args {
+    if a.ty.spelling.contains("va_list") {
+      blood_skip(
+        state,
+        "@fn",
+        f.name,
+        "C function: va_list param unsupported (variadic absent from IR)",
+      )
+      return ()
+    }
+  }
+  let family = if f.returns_retained { Alloc } else { Other }
+  let params : Array[String] = []
+  let used_params : Map[String, Bool] = Map([])
+  let mut ai = 0
+  for a in f.args {
+    let pname = blood_param_name(a.name, ai, used_params)
+    match
+      blood_type(
+        state,
+        a.ty,
+        FnParam,
+        "",
+        names,
+        root,
+        opts,
+        "",
+        f.name,
+        family,
+      ) {
+      Err(e) => {
+        blood_skip(state, "@fn", f.name, "C function: \{e}")
+        return ()
+      }
+      Ok((binder, bt)) => params.push("\{binder}\{pname}: \{bt}")
+    }
+    ai = ai + 1
+  }
+  let ret_text = match
+    blood_type(
+      state,
+      f.return_ty,
+      FnReturn,
+      "",
+      names,
+      root,
+      opts,
+      "",
+      f.name,
+      family,
+    ) {
+    Err(e) => {
+      blood_skip(state, "@fn", f.name, "C function: \{e}")
+      return ()
+    }
+    Ok((_, bt)) => if bt == "()" { "" } else { " -> \{bt}" }
+  }
+  let mut op = camel_to_snake(f.name)
+  if op.is_empty() {
+    op = "fn_op"
+  }
+  if used_ops.contains(op) {
+    let mut n = 2
+    let mut cand = "\{op}_\{n}"
+    while used_ops.contains(cand) {
+      n = n + 1
+      cand = "\{op}_\{n}"
+    }
+    op = cand
+  }
+  // Same 120-byte identifier cap as method ops (probed Blood limit).
+  if op.length() > 120 {
+    op = "\{op[:110]}_\{op.length()}"
+  }
+  while used_ops.contains(op) {
+    op = "\{op}_2"
+  }
+  used_ops.set(op, true)
+  state.symbols.set(f.name, true)
+  blood_coverage_emit(state, "@fn", op, f.name, "c-function", "")
+  state.fn_ops.push(
+    "    fn \{op}(\{params.join(", ")})\{ret_text} = \"\{blood_escape(f.name)}\";\n",
+  )
+}
+
+///|
 fn blood_emit_method(
   state : BloodState,
   emit_cls : String,
@@ -3377,9 +3569,11 @@ pub fn HeaderIr::emit_blood_with_config(
     }
   }
   blood_emit_consts(state, applied.constants, blood)
-  // §4.10 FnIr ops are M2; record honestly instead of dropping silently.
+  // §4.10 FnIr C functions emit into GenCFns; pseudo-fns and
+  // ineligible shapes skip precisely inside `blood_emit_fn`.
+  let fn_used_ops : Map[String, Bool] = Map([])
   for f in applied.functions {
-    blood_skip(state, "@fn", f.name, "C function deferred to M2 (§4.10)")
+    blood_emit_fn(state, f, names, root, blood, fn_used_ops)
   }
   // Assemble gen.blood (phase-1 order: structs, wrappers, consts,
   // markers, services, block makers).
@@ -3419,6 +3613,15 @@ pub fn HeaderIr::emit_blood_with_config(
   for svc in services {
     buf.write_string(svc)
     buf.write_string("\n")
+  }
+  if state.fn_ops.length() > 0 {
+    buf.write_string(
+      "/// C functions (`FnIr` extern ops; `^?` fn-pointer/IMP values cross as raw `Ptr<u8>` words).\npub extern service GenCFns {\n",
+    )
+    for line in state.fn_ops {
+      buf.write_string(line)
+    }
+    buf.write_string("}\n\n")
   }
   for bstruct in state.bridge_structs_blood {
     buf.write_string(bstruct)
